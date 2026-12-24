@@ -1,3 +1,5 @@
+**English** | [Polski](README.pl.md)
+
 <img src="public/spdpage/logo.svg" width="96" alt="">
 
 # SPDpage
@@ -30,7 +32,8 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 - **Six languages:** English, Polish, German, Spanish, French and Italian, chosen in the settings
 - **About 4900 application icons** in the image, picked automatically for a new shortcut
 - **Backup** and restore as one ZIP; passwords and keys only encrypted, and only when you ask
-- Wallpaper upload, foldable sections, bookmarks in menus, layouts for phones and desktops
+- Bookmarks as buttons with a list above or below the hosts, or classic at the bottom of the page
+- Wallpaper upload, foldable sections, layouts for phones and desktops
 
 Existing Homepage configuration is used as it is. See [docs/spdpage.md](docs/spdpage.md).
 
