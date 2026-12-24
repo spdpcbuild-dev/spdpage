@@ -153,6 +153,13 @@ module.exports = {
           return `${formatted} ${sizes[i]}/s`;
         });
 
+        // Some browsers write temperatures in words ("5 st. C" in Polish); the sign is understood everywhere.
+        i18next.services.formatter.add("number", (value, lng, options) => {
+          const degrees = { celsius: "°C", fahrenheit: "°F" }[options.unit];
+          if (!degrees || options.unitDisplay) return new Intl.NumberFormat(lng, options).format(value);
+          return `${new Intl.NumberFormat(lng, { ...options, style: "decimal", unit: undefined }).format(value)}${degrees}`;
+        });
+
         i18next.services.formatter.add("percent", (value, lng, options) =>
           new Intl.NumberFormat(lng, { style: "percent", ...options }).format(parseFloat(value) / 100.0),
         );
