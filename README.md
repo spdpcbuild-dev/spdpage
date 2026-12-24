@@ -222,4 +222,4 @@ SPDpage is built after hours by one person. If it is useful to you, you can [buy
 
 ## Licence
 
-[GPL-3.0](LICENSE), the same as Homepage. Parts of SPDpage are written with the help of AI tools.
+[GPL-3.0](LICENSE), the same as Homepage.

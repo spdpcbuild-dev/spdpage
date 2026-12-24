@@ -222,4 +222,4 @@ SPDpage tworzy po godzinach jedna osoba. Jeśli Ci się przydaje, możesz [posta
 
 ## Licencja
 
-[GPL-3.0](LICENSE), taka sama jak Homepage. Części SPDpage powstają z pomocą narzędzi AI.
+[GPL-3.0](LICENSE), taka sama jak Homepage.
