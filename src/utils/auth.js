@@ -10,7 +10,7 @@ export function isAllowedHost(host) {
   );
   if (host && allowedHosts.includes(host)) return true;
   console.error(
-    `Host validation failed for: ${host}. Hint: Set the HOMEPAGE_ALLOWED_HOSTS environment variable to allow requests from this host / port.`,
+    `Host validation failed for: ${host}. Hint: Set the SPDPAGE_ALLOWED_HOSTS (or HOMEPAGE_ALLOWED_HOSTS) environment variable to allow requests from this host / port.`,
   );
   return false;
 }

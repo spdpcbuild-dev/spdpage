@@ -57,7 +57,7 @@ services:
     ports:
       - 2233:3000
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:2233 # the address you type in the browser
+      SPDPAGE_ALLOWED_HOSTS: 192.168.1.10:2233 # the address you type in the browser
     volumes:
       - ./config:/app/config
       # - ./icons:/app/public/icons # your own icons
@@ -67,7 +67,7 @@ services:
 
 The page opens on port **2233**. To use another one, change the number before the colon in `ports`; the 3000 after it stays.
 
-`HOMEPAGE_ALLOWED_HOSTS` must hold every address you open the page with, with the port, separated by commas: `192.168.1.10:2233,home.example.com`. Otherwise the page answers "Host validation failed".
+`SPDPAGE_ALLOWED_HOSTS` must hold every address you open the page with, with the port, separated by commas: `192.168.1.10:2233,home.example.com`. Otherwise the page answers "Host validation failed". Every variable of Homepage works with both beginnings, `SPDPAGE_` and `HOMEPAGE_`, so an older compose file needs no change. Up to version 1.0.2 only `HOMEPAGE_` works.
 
 **2.** Start it:
 
@@ -84,7 +84,7 @@ Without Compose:
 ```bash
 docker pull ghcr.io/spdpcbuild-dev/spdpage:latest
 docker run -d --name spdpage --restart unless-stopped -p 2233:3000 \
-  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.10:2233 \
+  -e SPDPAGE_ALLOWED_HOSTS=192.168.1.10:2233 \
   -v /path/to/config:/app/config \
   ghcr.io/spdpcbuild-dev/spdpage:latest
 ```
@@ -99,7 +99,7 @@ Copy your `config` folder, then change only the `image` line of your compose fil
 docker compose pull && docker compose up -d
 ```
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.2`.
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.3`.
 
 ### Configuration
 

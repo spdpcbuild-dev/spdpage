@@ -10,6 +10,12 @@ export PGID=${PGID:-0}
 # while also supporting the lscr.io /config directory
 [ ! -d "/app/config" ] && ln -s /config /app/config
 
+# SPDPAGE_ALLOWED_HOSTS and the like mean the same as Homepage's HOMEPAGE_ names, which keep working.
+# When both are set, the SPDPAGE_ one counts. Only names made of safe characters reach eval.
+for name in $(awk 'BEGIN { for (key in ENVIRON) if (key ~ /^SPDPAGE_[A-Za-z0-9_]+$/) print substr(key, 9) }'); do
+  eval "export HOMEPAGE_$name=\"\$SPDPAGE_$name\""
+done
+
 export HOMEPAGE_BUILDTIME=$(date +%s)
 
 # Try IPv6 first (dual stack when available), but fall back to IPv4 if the bind fails

@@ -94,7 +94,7 @@ jobs:
           IMAGE: ghcr.io/${{ github.repository }}@${{ needs.image.outputs.digest }}
         run: |
           uname -m
-          docker run -d --name page -p 3000:3000 -e HOMEPAGE_ALLOWED_HOSTS=localhost:3000 "$IMAGE"
+          docker run -d --name page -p 3000:3000 -e SPDPAGE_ALLOWED_HOSTS=localhost:3000 "$IMAGE"
           for _ in $(seq 1 30); do
             [ "$(docker inspect page --format '{{.State.Health.Status}}')" = healthy ] && break
             sleep 3

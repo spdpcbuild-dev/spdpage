@@ -1,6 +1,6 @@
 # SPDpage
 
-SPDpage reads the same configuration as Homepage 2.11. To switch, change only the `image` line of your compose file. The `/app/config` folder, port 3000 and all `HOMEPAGE_*` variables stay the same. Your YAML files change only when you edit them in the browser.
+SPDpage reads the same configuration as Homepage 2.11. To switch, change only the `image` line of your compose file. The `/app/config` folder, port 3000 and all `HOMEPAGE_*` variables stay the same; `SPDPAGE_*` works as well. Your YAML files change only when you edit them in the browser.
 
 ## Appearance
 

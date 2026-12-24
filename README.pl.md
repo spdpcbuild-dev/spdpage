@@ -57,7 +57,7 @@ services:
     ports:
       - 2233:3000
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:2233 # adres, który wpisujesz w przeglądarce
+      SPDPAGE_ALLOWED_HOSTS: 192.168.1.10:2233 # adres, który wpisujesz w przeglądarce
     volumes:
       - ./config:/app/config
       # - ./icons:/app/public/icons # własne ikony
@@ -67,7 +67,7 @@ services:
 
 Strona działa na porcie **2233**. Żeby użyć innego, zmień w `ports` liczbę przed dwukropkiem; 3000 za nim zostaje.
 
-`HOMEPAGE_ALLOWED_HOSTS` musi zawierać każdy adres, pod którym otwierasz stronę, razem z portem, po przecinku: `192.168.1.10:2233,home.example.com`. Inaczej strona odpowie „Host validation failed”.
+`SPDPAGE_ALLOWED_HOSTS` musi zawierać każdy adres, pod którym otwierasz stronę, razem z portem, po przecinku: `192.168.1.10:2233,home.example.com`. Inaczej strona odpowie „Host validation failed”. Każda zmienna z Homepage działa z oboma początkami, `SPDPAGE_` i `HOMEPAGE_`, więc starszego pliku compose nie trzeba zmieniać. Do wersji 1.0.2 działa tylko `HOMEPAGE_`.
 
 **2.** Uruchom:
 
@@ -84,7 +84,7 @@ Bez Compose:
 ```bash
 docker pull ghcr.io/spdpcbuild-dev/spdpage:latest
 docker run -d --name spdpage --restart unless-stopped -p 2233:3000 \
-  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.10:2233 \
+  -e SPDPAGE_ALLOWED_HOSTS=192.168.1.10:2233 \
   -v /sciezka/do/config:/app/config \
   ghcr.io/spdpcbuild-dev/spdpage:latest
 ```
@@ -99,7 +99,7 @@ Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `imag
 docker compose pull && docker compose up -d
 ```
 
-`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.2`.
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.3`.
 
 ### Konfiguracja
 
