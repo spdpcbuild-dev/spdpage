@@ -10,7 +10,8 @@ import { shared } from "spdpage/server/shared";
 import createLogger from "utils/logger";
 
 const logger = createLogger("spdpage");
-export const WINDOW = 5 * 60 * 1000;
+const POINTS = 60; // on a chart: the last minute at 1 s, the last ten minutes at 10 s
+const LONGEST = POINTS * 10_000;
 const IDLE = 25_000; // stops this long after the last look
 const RETRY = 5000;
 
@@ -104,7 +105,7 @@ function start(host, session) {
   const add = (reading) => {
     const now = Date.now();
     session.points.push([now, ...reading]);
-    while (session.points[0][0] < now - WINDOW - 15_000) session.points.shift();
+    while (session.points[0][0] < now - LONGEST - 15_000) session.points.shift();
     session.problem = null;
   };
   const failed = (error) => {
@@ -147,7 +148,7 @@ export function average(points, step, now = Date.now()) {
   const groups = new Map();
   points.forEach(([time, ...values]) => {
     const slot = Math.floor(time / step) * step;
-    if (slot + step > now || slot < now - WINDOW) return;
+    if (slot + step > now || slot < now - POINTS * step) return;
     groups.set(slot, [...(groups.get(slot) ?? []), values]);
   });
   return [...groups].map(([slot, rows]) => [
@@ -187,18 +188,23 @@ export async function livePoints(name, seconds) {
   return {
     step,
     last: session.points.at(-1),
-    window: WINDOW,
+    window: POINTS * step,
     problem: session.problem ?? (silent ? (session.member === false ? "access" : "silent") : null),
     points: average(session.points, step),
   };
 }
 
-// The usual readings with what changes quickly taken from the live ones.
-export async function withLive(hosts, seconds) {
+// The usual readings with what changes quickly taken from the live ones. Hosts whose live chart is open get its
+// points in the same answer, so the numbers and the chart always show the same moment.
+export async function withLive(hosts, seconds, charts = []) {
   return Promise.all(
-    hosts.map(async (host) => {
+    hosts.map(async (reading) => {
+      const wanted = charts.includes(reading.name);
+      if (!reading.online && !wanted) return reading;
+      const live = await livePoints(reading.name, seconds).catch(() => null);
+      const { step, window, points, problem } = live ?? { problem: "failed" };
+      const host = wanted ? { ...reading, live: { step, window, points, problem } } : reading;
       if (!host.online) return host;
-      const live = await livePoints(host.name, seconds).catch(() => null);
       if (!live?.last || Date.now() - live.last[0] > 15_000) return host;
       const [, cpu, memory, temperature, load] = live.points.at(-1) ?? live.last;
       return {

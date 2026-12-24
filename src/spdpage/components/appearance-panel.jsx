@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   MdArrowBack,
+  MdBookmarkAdd,
   MdChevronRight,
   MdClose,
   MdDashboard,
@@ -13,12 +14,13 @@ import {
 } from "react-icons/md";
 
 import { useAppearance } from "../context";
+import { lookKeys, lookOf, scales } from "../defaults";
 import { useEditor } from "../editor-context";
 import { languageOptions } from "../forms";
 import useText from "../text";
 
 import AboutView from "./about-view";
-import Access from "./access";
+import Access, { PasswordChange } from "./access";
 import { Field } from "./fields";
 
 const WIDE = "(min-width: 761px)";
@@ -28,7 +30,7 @@ const watchWidth = (onChange) => {
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 };
-const builtin = ["nebula", "planet", "eclipse", "dawn"];
+const builtin = ["nebula", "planet", "aurora", "eclipse", "dawn", "sahara"];
 
 function WallpaperLink({ upload }) {
   const text = useText();
@@ -59,12 +61,40 @@ function WallpaperLink({ upload }) {
 }
 
 // One setting: what it is on the left, the control on the right.
-function Card({ label, hint, wide, children }) {
+const differs = (left, right, name) => JSON.stringify(left[name]) !== JSON.stringify(right[name]);
+
+// "sets" names the settings of a card: once one is changed, the card gets its own buttons to save it or to go back.
+function Card({ label, hint, wide, sets = [], children }) {
+  const text = useText();
+  const { appearance, saved, status, saveOnly, discardOnly } = useAppearance();
+  const changed = sets.some((name) => differs(appearance, saved, name));
   return (
-    <div className="sp-card" data-wide={wide} role="group" aria-label={label}>
+    <div className="sp-card" data-wide={wide} data-changed={changed} role="group" aria-label={label}>
       <div>
-        <b>{label}</b>
-        {hint && <small>{hint}</small>}
+        <div>
+          <b>{label}</b>
+          {hint && <small>{hint}</small>}
+        </div>
+        {changed && (
+          <span className="sp-card-save">
+            <button
+              type="button"
+              className="sp-button"
+              disabled={status === "saving"}
+              onClick={() => discardOnly(sets)}
+            >
+              {text("discard")}
+            </button>
+            <button
+              type="button"
+              className="sp-button sp-primary"
+              disabled={status === "saving"}
+              onClick={() => saveOnly(sets)}
+            >
+              {text("save")}
+            </button>
+          </span>
+        )}
       </div>
       <div className="sp-control">{children}</div>
     </div>
@@ -92,6 +122,83 @@ function Pick({ label, value, options, disabled, onChange }) {
         </option>
       ))}
     </select>
+  );
+}
+
+// The present look kept under a name. A click brings it back at once, for all devices.
+function Styles({ thumbOf }) {
+  const text = useText();
+  const { appearance, access, change, saveOnly } = useAppearance();
+  const [name, setName] = useState(null);
+  const { styles } = appearance;
+  const now = JSON.stringify(lookOf(appearance));
+  const keep = (next) => {
+    change({ styles: next });
+    saveOnly(["styles"]);
+  };
+  if (!styles.length && access !== "open") return null;
+  return (
+    <Card label={text("styles")} hint={text("stylesHint")} wide>
+      {styles.length > 0 && (
+        <div className="sp-walls">
+          {styles.map((style) => (
+            <div key={style.name}>
+              <button
+                type="button"
+                aria-pressed={JSON.stringify(lookOf(style)) === now}
+                onClick={() => {
+                  change(lookOf(style));
+                  saveOnly(lookKeys);
+                }}
+              >
+                {thumbOf(style)}
+                <span>{style.name}</span>
+              </button>
+              {access === "open" && (
+                <button
+                  type="button"
+                  className="sp-remove"
+                  aria-label={`${text("styleRemove")}: ${style.name}`}
+                  onClick={() => keep(styles.filter((other) => other !== style))}
+                >
+                  <MdDelete />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {access === "open" && name === null && (
+        <button type="button" className="sp-button sp-style-new" onClick={() => setName("")}>
+          <MdBookmarkAdd aria-hidden="true" />
+          {text("styleSave")}
+        </button>
+      )}
+      {access === "open" && name !== null && (
+        <form
+          className="sp-style-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const title = name.trim();
+            // The same name again replaces the style.
+            const style = { name: title, ...lookOf(appearance) };
+            const known = styles.some((other) => other.name === title);
+            keep(known ? styles.map((other) => (other.name === title ? style : other)) : [...styles, style]);
+            setName(null);
+          }}
+        >
+          <Field label={text("styleName")} value={name} required maxLength={40} onChange={setName} />
+          <div className="sp-row">
+            <button type="button" className="sp-button" onClick={() => setName(null)}>
+              {text("cancel")}
+            </button>
+            <button type="submit" className="sp-button sp-primary" disabled={!name.trim()}>
+              {text("save")}
+            </button>
+          </div>
+        </form>
+      )}
+    </Card>
   );
 }
 
@@ -154,6 +261,7 @@ export default function AppearancePanel({ first = null, onClose }) {
     access,
     status,
     dirty,
+    saved,
     change,
     save,
     discard,
@@ -163,6 +271,7 @@ export default function AppearancePanel({ first = null, onClose }) {
     removeUpload,
   } = useAppearance();
   const panel = useRef(null);
+  const several = Object.keys(appearance).filter((name) => differs(appearance, saved, name)).length;
   const wide = useSyncExternalStore(watchWidth, isWide, () => true);
   const [chosen, setPage] = useState(first);
   // A phone starts with the list of pages, a wide screen with the first page beside it.
@@ -197,13 +306,22 @@ export default function AppearancePanel({ first = null, onClose }) {
     ...(configWallpaper ? [["config", text("fromConfig"), configWallpaper]] : []),
     ...uploads.map((name) => [`upload:${name}`, text("own"), `/api/spdpage/wallpaper/${name}`]),
   ];
+  const styleWalls = appearance.styles.map((style) => style.wallpaper); // removed together with the style
+  const thumbOf = (style) => {
+    const own = themes.find((item) => item.id === style.theme);
+    const id = style.wallpaper === "theme" && own?.wallpaper ? `builtin:${own.wallpaper}` : style.wallpaper;
+    const url = wallpapers.find(([known]) => known === id)?.[2];
+    // eslint-disable-next-line @next/next/no-img-element
+    return url ? <img src={url} alt="" loading="lazy" /> : <i className="sp-no-wall" aria-hidden="true" />;
+  };
   const theme = themes.find((item) => item.id === appearance.theme);
   const shown =
     appearance.wallpaper === "theme" && theme?.wallpaper ? `builtin:${theme.wallpaper}` : appearance.wallpaper;
 
   const lookPage = (
     <>
-      <Card label={text("theme")} hint={text("themeHint")}>
+      <Styles thumbOf={thumbOf} />
+      <Card label={text("theme")} sets={["theme"]} hint={text("themeHint")}>
         <Segments
           value={appearance.theme}
           options={[...themes.map((item) => [item.id, item.name]), ["classic", text("classic")]]}
@@ -212,7 +330,7 @@ export default function AppearancePanel({ first = null, onClose }) {
       </Card>
       {!classic && (
         <>
-          <Card label={text("wallpaper")} wide>
+          <Card label={text("wallpaper")} sets={["wallpaper"]} wide>
             <div className="sp-walls">
               {wallpapers.map(([id, name, url]) => (
                 <div key={id}>
@@ -221,7 +339,7 @@ export default function AppearancePanel({ first = null, onClose }) {
                     <img src={url} alt="" loading="lazy" />
                     <span>{name}</span>
                   </button>
-                  {id.startsWith("upload:") && access === "open" && (
+                  {id.startsWith("upload:") && access === "open" && !styleWalls.includes(id) && (
                     <button
                       type="button"
                       className="sp-remove"
@@ -269,7 +387,7 @@ export default function AppearancePanel({ first = null, onClose }) {
             </div>
             {access === "open" && <WallpaperLink upload={upload} />}
           </Card>
-          <Card label={text("blur")} hint={text("blurHint")}>
+          <Card label={text("blur")} sets={["blur"]} hint={text("blurHint")}>
             <Slider
               label={text("blur")}
               max="40"
@@ -278,10 +396,10 @@ export default function AppearancePanel({ first = null, onClose }) {
               onChange={(blur) => change({ blur })}
             />
           </Card>
-          <Card label={text("dim")} hint={text("dimHint")}>
+          <Card label={text("dim")} sets={["dim"]} hint={text("dimHint")}>
             <Slider label={text("dim")} max="80" value={appearance.dim} unit="%" onChange={(dim) => change({ dim })} />
           </Card>
-          <Card label={text("icons")} hint={text("iconsHint")}>
+          <Card label={text("icons")} sets={["icons"]} hint={text("iconsHint")}>
             <Pick
               label={text("icons")}
               value={appearance.icons}
@@ -298,28 +416,36 @@ export default function AppearancePanel({ first = null, onClose }) {
     <p className="sp-hint">{text("classicHint")}</p>
   ) : (
     <>
-      <Card label={text("layout")} hint={text("layoutHint")}>
+      <Card label={text("scale")} sets={["scale"]} hint={text("scaleHint")}>
+        <Pick
+          label={text("scale")}
+          value={String(appearance.scale)}
+          options={scales.map((value) => [String(value), `${value}%${value === 100 ? ` (${text("usual")})` : ""}`])}
+          onChange={(value) => change({ scale: Number(value) })}
+        />
+      </Card>
+      <Card label={text("layout")} sets={["layout"]} hint={text("layoutHint")}>
         <Segments
           value={appearance.layout}
           options={["rows", "columns"].map((id) => [id, text(id)])}
           onChange={(layout) => change({ layout })}
         />
       </Card>
-      <Card label={text("tiles")} hint={text("tilesHint")}>
+      <Card label={text("tiles")} sets={["tiles"]} hint={text("tilesHint")}>
         <Segments
           value={appearance.tiles}
           options={["fill", "even"].map((id) => [id, text(`tiles_${id}`)])}
           onChange={(tiles) => change({ tiles })}
         />
       </Card>
-      <Card label={text("status")} hint={text("statusHint")}>
+      <Card label={text("status")} sets={["status"]} hint={text("statusHint")}>
         <Segments
           value={appearance.status}
           options={["hide", "dot", "time"].map((id) => [id, text(`status_${id}`)])}
           onChange={(status) => change({ status })}
         />
       </Card>
-      <Card label={text("searchTop")} hint={text("searchHintPlace")}>
+      <Card label={text("searchTop")} sets={["searchPlace"]} hint={text("searchHintPlace")}>
         <Segments
           value={appearance.searchPlace}
           options={["row", "name", "off"].map((id) => [id, text(`place_${id}`)])}
@@ -327,7 +453,7 @@ export default function AppearancePanel({ first = null, onClose }) {
         />
       </Card>
       {appearance.searchPlace !== "off" && (
-        <Card label={text("searchSize")} hint={text("searchSizeHint")}>
+        <Card label={text("searchSize")} sets={["searchSize"]} hint={text("searchSizeHint")}>
           <Segments
             value={appearance.searchSize}
             options={["icon", "short", "large", "fill"].map((id) => [id, text(`search_${id}`)])}
@@ -346,7 +472,7 @@ export default function AppearancePanel({ first = null, onClose }) {
         </span>
         <MdChevronRight aria-hidden="true" />
       </button>
-      <Card label={text("hosts")} hint={text("hostsHint")}>
+      <Card label={text("hosts")} sets={["hosts"]} hint={text("hostsHint")}>
         <Segments
           value={appearance.hosts}
           options={[
@@ -362,11 +488,19 @@ export default function AppearancePanel({ first = null, onClose }) {
   const accessPage = (
     <>
       <Language access={access} />
+      <Card label={text("clock")} sets={["clock"]} hint={text("clockHint")}>
+        <Segments
+          value={appearance.clock}
+          options={["auto", "24", "12"].map((id) => [id, text(`clock_${id}`)])}
+          onChange={(clock) => change({ clock })}
+        />
+      </Card>
       {access === "open" && (
         <Card label={text("editAccess")} hint={text("editAccessHint")}>
           <button type="button" className="sp-button" onClick={lock}>
             {text("lockButton")}
           </button>
+          <PasswordChange />
         </Card>
       )}
     </>
@@ -422,21 +556,21 @@ export default function AppearancePanel({ first = null, onClose }) {
           </div>
         )}
       </div>
-      <div className="sp-actions" hidden={!dirty && !status}>
+      <div className="sp-actions" hidden={several < 2 && !status}>
         <p className="sp-status" role="status">
-          {status ? text(status) : dirty && text("unsaved")}
+          {status ? text(status) : text("unsaved")}
         </p>
-        <div className="sp-row">
+        <div className="sp-row" hidden={several < 2}>
           <button
             type="button"
             className="sp-button sp-primary"
             disabled={!dirty || status === "saving"}
             onClick={save}
           >
-            {text("saveSettings")}
+            {text("saveAll")}
           </button>
           <button type="button" className="sp-button" disabled={!dirty || status === "saving"} onClick={discard}>
-            {text("discard")}
+            {text("discardAll")}
           </button>
         </div>
       </div>

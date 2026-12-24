@@ -28,6 +28,8 @@ const json = (method, body) => ({
   body: JSON.stringify(body),
 });
 
+const only = (values, names) => Object.fromEntries(names.map((name) => [name, values[name]]));
+
 // How the search field looks among the header widgets.
 export const rowSearch = (appearance) => (appearance?.searchPlace === "row" ? appearance.searchSize : "off");
 
@@ -87,7 +89,8 @@ export function AppearanceProvider({ initial, children }) {
     root.dataset.spLayout = appearance?.layout ?? "";
     root.dataset.spSearch = searchInRow ?? "";
     root.dataset.spTiles = appearance?.tiles ?? "";
-  }, [active, appearance?.icons, appearance?.layout, searchInRow, appearance?.tiles]);
+    root.style.setProperty("--sp-scale-set", (appearance?.scale ?? 100) / 100);
+  }, [active, appearance?.icons, appearance?.layout, searchInRow, appearance?.tiles, appearance?.scale]);
 
   useEffect(() => {
     if (theme && setMode && mode !== theme.mode) setMode(theme.mode);
@@ -102,26 +105,35 @@ export function AppearanceProvider({ initial, children }) {
     }
   }, []);
 
-  const save = useCallback(async () => {
-    setStatus("saving");
-    const sent = latest.current;
-    try {
-      const result = await request("/api/spdpage/appearance", json("PUT", sent));
-      if (result.status === 401) {
-        setAccess(result.data.access ?? "locked");
-        setStatus("needPassword");
-      } else if (result.ok) {
-        const next = result.data.appearance;
-        keep(next);
-        setUploads(result.data.uploads);
-        // Closing the panel meanwhile put the old look back; a newer choice stays a preview.
-        if (latest.current === sent || !document.querySelector(".sp-panel")) show(next);
-        setStatus("saved");
-      } else setStatus("saveFailed");
-    } catch {
-      setStatus("offline");
-    }
-  }, [keep, show]);
+  // With names, only those settings are saved and the other changes stay a preview.
+  const store = useCallback(
+    async (names) => {
+      setStatus("saving");
+      const before = latest.current;
+      const sent = names ? { ...stored.current, ...only(before, names) } : before;
+      try {
+        const result = await request("/api/spdpage/appearance", json("PUT", sent));
+        if (result.status === 401) {
+          setAccess(result.data.access ?? "locked");
+          setStatus("needPassword");
+        } else if (result.ok) {
+          const next = result.data.appearance;
+          keep(next);
+          setUploads(result.data.uploads);
+          // Closing the panel meanwhile put the old look back; a newer choice stays a preview.
+          if (latest.current === before && !names) show(next);
+          else if (!document.querySelector(".sp-panel")) show(next);
+          else if (names) show({ ...latest.current, ...only(next, names) });
+          setStatus("saved");
+        } else setStatus("saveFailed");
+      } catch {
+        setStatus("offline");
+      }
+    },
+    [keep, show],
+  );
+  const save = useCallback(() => store(), [store]);
+  const saveOnly = useCallback((names) => store(names), [store]);
 
   // Only a preview: nothing is stored until save.
   const change = useCallback(
@@ -136,6 +148,13 @@ export function AppearanceProvider({ initial, children }) {
     show(stored.current);
     setStatus(null);
   }, [show]);
+  const discardOnly = useCallback(
+    (names) => {
+      show({ ...latest.current, ...only(stored.current, names) });
+      setStatus(null);
+    },
+    [show],
+  );
 
   const enterPassword = useCallback(
     async (password, create) => {
@@ -212,6 +231,9 @@ export function AppearanceProvider({ initial, children }) {
             access,
             status,
             dirty,
+            saved,
+            saveOnly,
+            discardOnly,
             change,
             save,
             discard,
@@ -232,6 +254,9 @@ export function AppearanceProvider({ initial, children }) {
       access,
       status,
       dirty,
+      saved,
+      saveOnly,
+      discardOnly,
       change,
       save,
       discard,

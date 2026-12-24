@@ -1,11 +1,12 @@
 name: Docker image
 
 # Runs when a release or version tag (1.0.0) is made, or when started by hand in the Actions tab.
+# A tag such as 1.0.4-dev publishes that tag and "dev", never "latest".
 # By hand on "dev" it publishes the image tag "dev"; on "latest" the tags "latest" and the version number.
 on:
   workflow_dispatch:
   push:
-    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+    tags: ["[0-9]+.[0-9]+.[0-9]+", "[0-9]+.[0-9]+.[0-9]+-dev"]
 
 permissions: {}
 
@@ -30,6 +31,7 @@ jobs:
           tags: |
             type=ref,event=branch
             type=semver,pattern={{version}}
+            type=raw,value=dev,enable=${{ endsWith(github.ref, '-dev') }}
             type=raw,value=${{ steps.package.outputs.version }},enable=${{ github.ref == 'refs/heads/latest' }}
           flavor: latest=auto
 

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 
+import useClock from "../clock";
 import { useAppearance } from "../context";
 import useText from "../text";
+import { zoomOf } from "../zoom";
 
 const HEIGHT = 128;
 const edges = { top: 10, right: 6, bottom: 22, left: 34 };
@@ -44,6 +46,7 @@ export function temperatureRange(values, limit) {
 
 function Chart({ label, unit, points, step, range, limit, language, now, span = DAY, gap = step }) {
   const text = useText();
+  const hours = useClock();
   const [box, width] = useWidth();
   const [at, setAt] = useState(null);
   const measured = points.filter(([, value]) => value !== null);
@@ -54,6 +57,7 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
     new Date(time).toLocaleTimeString(language, {
       hour: "2-digit",
       minute: "2-digit",
+      ...hours,
       ...(seconds ? { second: "2-digit" } : {}),
     });
   const [low, high] = values.length ? range(values) : [0, 100];
@@ -63,15 +67,18 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
   const y = (value) => edges.top + (1 - (value - low) / (high - low)) * (HEIGHT - edges.top - edges.bottom);
   const lines = runs(points, gap);
   const path = (run) => run.map(([time, value], index) => `${index ? "L" : "M"}${x(time)},${y(value)}`).join("");
+  // Up to five marks, at full minutes or at a round part of one when only a minute or two are shown.
+  const beat = [15_000, 30_000, 60_000, 120_000].find((time) => span / time <= 5) ?? 300_000;
   const marks = [0, 1, 2, 3, 4].map((index) => {
-    if (live) return (Math.ceil(from / 60_000) + index) * 60_000;
+    if (live) return (Math.ceil(from / beat) + index) * beat;
     const first = new Date(from);
     first.setMinutes(0, 0, 0);
     first.setHours(Math.ceil((first.getHours() + 1) / 6) * 6);
     return first.getTime() + index * 6 * 60 * 60 * 1000;
   });
   const nearest = (clientX) => {
-    const time = from + ((clientX - box.current.getBoundingClientRect().left - edges.left) / inner) * span;
+    const time =
+      from + (((clientX - box.current.getBoundingClientRect().left) / zoomOf(box.current) - edges.left) / inner) * span;
     return measured.reduce((best, point) => (Math.abs(point[0] - time) < Math.abs(best[0] - time) ? point : best));
   };
   const average = values.reduce((sum, value) => sum + value, 0) / (values.length || 1);
@@ -94,7 +101,7 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
             width={width}
             height={HEIGHT}
             role="img"
-            aria-label={`${label}, ${text(live ? "lastMinutes" : "lastDay")}`}
+            aria-label={`${label}, ${text(live ? "chartLive" : "lastDay")}`}
             onPointerMove={(event) => setAt(nearest(event.clientX))}
             onPointerDown={(event) => setAt(nearest(event.clientX))}
             onPointerLeave={() => setAt(null)}
@@ -111,7 +118,7 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
               .filter((time) => x(time) > edges.left + 14 && x(time) < width - 18)
               .map((time) => (
                 <text key={time} x={x(time)} y={HEIGHT - 5} textAnchor="middle">
-                  {clock(time)}
+                  {clock(time, live && beat < 60_000)}
                 </text>
               ))}
             {limit > low && limit < high && (
@@ -156,7 +163,7 @@ function Row({ host, points, step, now, span, gap }) {
   const of = (index) => points.map((point) => [point[0], point[index]]);
   const shared = { step, language: text.language, now, span, gap };
   return (
-    <div className="sp-charts" aria-label={text(span ? "lastMinutes" : "lastDay")} role="group">
+    <div className="sp-charts" aria-label={text(span ? "chartLive" : "lastDay")} role="group">
       <Chart {...shared} label="CPU" unit="%" points={of(1)} range={() => [0, 100]} />
       <Chart {...shared} label={text("memory")} unit="%" points={of(2)} range={() => [0, 100]} />
       <Chart
@@ -182,18 +189,14 @@ function Day({ host }) {
   return <Row host={host} points={points} step={step} now={points.at(-1)[0] + step} />;
 }
 
-function Live({ host, every }) {
+// The points come together with the readings of the host.
+function Live({ host }) {
   const text = useText();
-  const { data, error } = useSWR(`/api/spdpage/live?${new URLSearchParams({ host: host.name, every })}`, {
-    refreshInterval: every * 1000,
-    dedupingInterval: 500,
-    keepPreviousData: true,
-    revalidateOnFocus: false,
-  });
+  const data = host.live;
   const points = data?.points ?? [];
-  if (error || data?.error || data?.problem) {
+  if (data?.problem) {
     const reasons = { access: "liveAccess", silent: "liveSilent" };
-    return <p className="sp-hint">{text(reasons[data?.problem] ?? "liveFailed")}</p>;
+    return <p className="sp-hint">{text(reasons[data.problem] ?? "liveFailed")}</p>;
   }
   if (!points.length) return <p className="sp-hint">{text("liveSoon")}</p>;
   return (
@@ -212,12 +215,6 @@ function Live({ host, every }) {
 export default function Charts({ host }) {
   const { appearance } = useAppearance();
   return (
-    <div className="sp-chart-box">
-      {appearance?.hostCharts === "live" ? (
-        <Live host={host} every={appearance.hostsEvery || 2} />
-      ) : (
-        <Day host={host} />
-      )}
-    </div>
+    <div className="sp-chart-box">{appearance?.hostCharts === "live" ? <Live host={host} /> : <Day host={host} />}</div>
   );
 }

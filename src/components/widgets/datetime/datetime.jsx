@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import Container from "../widget/container";
 import Raw from "../widget/raw";
 
+import useClock from "spdpage/clock";
 import useCurrentTime from "utils/hooks/use-current-time";
 
 const textSizes = {
@@ -22,7 +23,11 @@ export default function DateTime({ options }) {
   const { i18n } = useTranslation();
   const dateLocale = locale ?? i18n.language;
   const currentTime = useCurrentTime(1000);
-  const dateFormatter = useMemo(() => new Intl.DateTimeFormat(dateLocale, { ...format }), [dateLocale, format]);
+  const clock = useClock();
+  const dateFormatter = useMemo(
+    () => new Intl.DateTimeFormat(dateLocale, { ...format, ...clock }),
+    [dateLocale, format, clock],
+  );
   const date = currentTime === null ? "" : dateFormatter.format(new Date(currentTime));
 
   return (

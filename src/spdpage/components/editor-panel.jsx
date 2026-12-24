@@ -21,6 +21,7 @@ import { applications } from "../glyphs";
 import { sideOf, sides } from "../header-sides";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
 import { guideFor, integrations } from "../integrations";
+import { menuGroups } from "../menu-order";
 import { sectionIcons, suggestIcons } from "../section-icons";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
@@ -690,10 +691,114 @@ function LinksLook() {
   );
 }
 
+// The bookmarks menu: how it opens, and an order of its own.
+function MenuSettings() {
+  const text = useText();
+  const { data } = useEditor();
+  const { appearance, change, save } = useAppearance();
+  const own = appearance.menuOrder;
+  // As on the page: names in the layout first, then as they stand in bookmarks.yaml.
+  const shown = displayOrder({ ...data, services: [] });
+  const groups = menuGroups(
+    data.bookmarks
+      .filter((group) => group.group)
+      .sort((left, right) => shown.indexOf(left.name) - shown.indexOf(right.name))
+      .map(({ name, items }) => ({ name, bookmarks: items })),
+    own,
+  );
+  const set = (values) => {
+    change(values);
+    save();
+  };
+  const swapped = (items, index, by) => {
+    const names = items.map((item) => item.name);
+    [names[index], names[index + by]] = [names[index + by], names[index]];
+    return names;
+  };
+  const order = { groups: own?.groups ?? [], links: own?.links ?? {} };
+  const buttons = (name, index, count, move) =>
+    [
+      ["moveUp", MdArrowUpward, -1],
+      ["moveDown", MdArrowDownward, 1],
+    ].map(([label, Icon, by]) => (
+      <button
+        key={label}
+        type="button"
+        className="sp-icon-button"
+        aria-label={`${text(label)}: ${name}`}
+        disabled={index + by < 0 || index + by >= count}
+        onClick={(event) => {
+          event.preventDefault();
+          move(by);
+        }}
+      >
+        <Icon />
+      </button>
+    ));
+  return (
+    <>
+      <Choice
+        label={text("menuOpens")}
+        value={appearance.menuOpens}
+        options={["drop", "window"].map((id) => [id, text(`menuOpens_${id}`)])}
+        onChange={(menuOpens) => set({ menuOpens })}
+      />
+      <p className="sp-hint">{text("menuSize")}</p>
+      <h3>{text("menuOrder")}</h3>
+      <p className="sp-hint">{text("menuOrderHint")}</p>
+      {groups.map((group, index) => (
+        <details key={group.name} className="sp-group sp-menu-group">
+          <summary>
+            {data.layout[group.name]?.icon && (
+              <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
+            )}
+            <span>{group.name}</span>
+            {buttons(group.name, index, groups.length, (by) =>
+              set({ menuOrder: { ...order, groups: swapped(groups, index, by) } }),
+            )}
+          </summary>
+          <ul className="sp-list">
+            {group.bookmarks.map((link, place) => (
+              <li key={`${link.name}-${place}`}>
+                <div className="sp-list-row">
+                  <span className="sp-list-main">{link.name}</span>
+                  {buttons(link.name, place, group.bookmarks.length, (by) =>
+                    set({
+                      menuOrder: {
+                        ...order,
+                        links: { ...order.links, [group.name]: swapped(group.bookmarks, place, by) },
+                      },
+                    }),
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+      <button type="button" className="sp-button" disabled={!own} onClick={() => set({ menuOrder: null })}>
+        <MdUndo />
+        {text("menuOrderReset")}
+      </button>
+    </>
+  );
+}
+
 function Bookmarks() {
+  const text = useText();
+  const { go } = useEditor();
+  const { active, appearance } = useAppearance();
   return (
     <>
       <LinksLook />
+      {active && appearance.bookmarks !== "bottom" && appearance.linksView === "single" && (
+        <nav className="sp-links">
+          <button type="button" onClick={() => go({ page: "menu", kind: "bookmarks" })}>
+            {text("menuSettings")}
+            <MdChevronRight aria-hidden="true" />
+          </button>
+        </nav>
+      )}
       <Groups kind="bookmarks" page="bookmark" />
       <AddGroup kind="bookmarks" label="addGroup" />
     </>
@@ -1211,7 +1316,7 @@ function HeaderList() {
       ) : (
         <Entries kind="widgets" items={row} page="header" />
       )}
-      {row.some((item) => item.name === "search") && <SearchPlace />}
+      {row.some((item) => item.name === "search") && <ToSettings page="layout" label="searchSize" />}
       {greetings.length > 0 && (
         <section>
           <h3>{text("besideName")}</h3>
@@ -1238,6 +1343,12 @@ function HeaderList() {
     </>
   );
 }
+
+// The header widgets described in the documentation of Homepage.
+const infoPages =
+  "datetime glances greeting kubernetes logo longhorn openmeteo openweathermap resources search stocks unifi_controller".split(
+    " ",
+  );
 
 function HeaderForm({ given, fallback = "openmeteo" }) {
   const text = useText();
@@ -1283,7 +1394,8 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
           setExtra(type === entry?.name ? entry.extra : "");
         }}
       />
-      {name === "search" && <SearchPlace />}
+      {name === "search" && <ToSettings page="layout" label="searchSize" />}
+      {name === "datetime" && <ToSettings page="access" label="clock" />}
       {form?.help && (
         <p className="sp-hint">
           {say(form.help, text.language)}{" "}
@@ -1311,7 +1423,9 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
         <div onBlur={isLink ? () => icons.find(false) : undefined}>
           <FormFields
             key={name}
-            fields={form.fields.filter((field) => !field.ownControl)}
+            fields={form.fields.filter(
+              (field) => !field.ownControl && !(active && field.name === "format.hour12" && !main["format.hour12"]),
+            )}
             values={main}
             onChange={(field, value) => setMain((current) => ({ ...current, [field]: value }))}
           />
@@ -1330,6 +1444,11 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
       <a className="sp-docs" href="https://gethomepage.dev/widgets/" target="_blank" rel="noreferrer">
         {text("docs")}
       </a>
+      {infoPages.includes(name) && (
+        <a className="sp-docs" href={`https://gethomepage.dev/widgets/info/${name}/`} target="_blank" rel="noreferrer">
+          {text("docs")}: {say(form?.title ?? name, text.language)}
+        </a>
+      )}
       <SaveRow
         busy={busy}
         onDelete={
@@ -1343,18 +1462,15 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
   );
 }
 
-// Place and size of the search field are set in one place only; this leads there.
-function SearchPlace() {
+// Some things are set in one place only, in the gear panel; this leads there.
+function ToSettings({ page, label }) {
   const text = useText();
   const { active } = useAppearance();
   if (!active) return null;
   return (
     <nav className="sp-links">
-      <button
-        type="button"
-        onClick={() => window.dispatchEvent(new CustomEvent("spdpage-settings", { detail: "layout" }))}
-      >
-        {text("searchSize")}
+      <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("spdpage-settings", { detail: page }))}>
+        {text(label)}
         <MdChevronRight aria-hidden="true" />
       </button>
     </nav>
@@ -1379,6 +1495,7 @@ const pages = {
   group: ["editSection", GroupForm],
   hosts: ["hostsTitle", HostList],
   host: ["addHost", HostForm, "hosts"],
+  menu: ["menuSettings", MenuSettings, "bookmarks"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
   search: ["searchSettings", SearchForm],

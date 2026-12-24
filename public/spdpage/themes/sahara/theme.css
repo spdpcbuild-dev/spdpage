@@ -1,0 +1,15 @@
+:root {
+  --sp-ink: 58 36 24;
+  --sp-muted: 112 80 60;
+  --sp-accent: 168 72 32;
+  --sp-on-accent: 255 255 255;
+  --sp-base: 250 234 214;
+  --sp-solid: 255 248 238;
+  --sp-panel: 255 250 242 / 0.62;
+  --sp-tile: 255 255 255 / 0.55;
+  --sp-tile-hover: 255 255 255 / 0.85;
+  --sp-line: 176 120 80 / 0.24;
+  --sp-edge: 255 255 255 / 0.9;
+  --sp-icon: 140 66 34;
+  --sp-radius: 20px;
+}

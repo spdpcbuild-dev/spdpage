@@ -1,9 +1,14 @@
 import ResolvedIcon from "components/resolvedicon";
 import { useEffect, useRef, useState } from "react";
-import { MdLink } from "react-icons/md";
+import { createPortal } from "react-dom";
+import { MdClose, MdLink } from "react-icons/md";
 
 import { useAppearance } from "../context";
+import { menuGroups } from "../menu-order";
 import useText from "../text";
+import { zoomOf } from "../zoom";
+
+import useMenuBox from "./menu-box";
 
 function Links({ group, target, icons }) {
   return group.bookmarks.map((bookmark) => (
@@ -28,13 +33,13 @@ function Links({ group, target, icons }) {
 }
 
 // One open list at a time; a click elsewhere, Escape or following a link folds it.
-function useMenu() {
+function useMenu(stays = false) {
   const [menu, setMenu] = useState(null);
   const area = useRef(null);
   useEffect(() => {
     if (menu === null) return undefined;
     const outside = (event) => {
-      if (!area.current?.contains(event.target)) setMenu(null);
+      if (!stays && !area.current?.contains(event.target)) setMenu(null);
     };
     const escape = (event) => {
       if (event.key === "Escape") setMenu(null);
@@ -45,41 +50,77 @@ function useMenu() {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, [menu]);
+  }, [menu, stays]);
   // The click itself must finish first.
-  const followed = (event) => event.target.closest("a") && setTimeout(() => setMenu(null));
+  const followed = (event) => !stays && event.target.closest("a") && setTimeout(() => setMenu(null));
   return { menu, setMenu, area, followed };
 }
 
-// All groups under one button.
-export function LinksMenu({ groups, layout, target, icons, className = "" }) {
+// All groups under one button: a list that unfolds, or a window that stays open and can be moved.
+export function LinksMenu({ groups, layout, target, icons, from = "right", className = "" }) {
   const text = useText();
-  const { menu, setMenu, area, followed } = useMenu();
+  const { appearance } = useAppearance();
+  const isWindow = appearance?.menuOpens === "window";
+  const { menu, setMenu, area, followed } = useMenu(isWindow);
+  const frame = useRef(null);
+  const open = menu !== null;
+  const box = useMenuBox(frame, open);
+  const sides = isWindow ? ["l", "r", "b", "lb", "rb"] : from === "right" ? ["l", "b", "lb"] : ["r", "b", "rb"];
+  const list = open && (
+    <nav
+      className="sp-pop sp-pop-all"
+      data-window={isWindow}
+      data-placed={box.placed}
+      style={box.style}
+      aria-label={text("links_single")}
+      ref={frame}
+      onClick={followed}
+    >
+      {isWindow && (
+        <div className="sp-pop-head" title={text("movePanel")} onPointerDown={box.drag("")}>
+          <b>{text("links_single")}</b>
+          <button type="button" className="sp-icon-button" aria-label={text("close")} onClick={() => setMenu(null)}>
+            <MdClose />
+          </button>
+        </div>
+      )}
+      <div className="sp-pop-in">
+        {menuGroups(groups, appearance?.menuOrder).map((group) => (
+          <div key={group.name} data-icons={icons}>
+            <h2>
+              {layout?.[group.name]?.icon && <ResolvedIcon icon={layout[group.name].icon} width={18} height={18} />}
+              {group.name}
+            </h2>
+            <Links group={group} target={target} icons={icons} />
+          </div>
+        ))}
+      </div>
+      {sides.map((edge) => (
+        <i
+          key={edge}
+          className="sp-stretch"
+          data-edge={edge}
+          title={text("stretch")}
+          aria-hidden="true"
+          onPointerDown={box.drag(edge)}
+          onDoubleClick={box.reset}
+        />
+      ))}
+    </nav>
+  );
   return (
     <div className={`sp-menu ${className}`} ref={area}>
       <button
         type="button"
         className="sp-button"
         aria-label={text("links_single")}
-        aria-expanded={menu !== null}
-        onClick={() => setMenu(menu === null ? "*" : null)}
+        aria-expanded={open}
+        onClick={() => setMenu(open ? null : "*")}
       >
         <MdLink />
         <span className="sp-label">{text("links_single")}</span>
       </button>
-      {menu !== null && (
-        <nav className="sp-pop sp-pop-all" aria-label={text("links_single")} onClick={followed}>
-          {groups.map((group) => (
-            <div key={group.name} data-icons={icons}>
-              <h2>
-                {layout?.[group.name]?.icon && <ResolvedIcon icon={layout[group.name].icon} width={18} height={18} />}
-                {group.name}
-              </h2>
-              <Links group={group} target={target} icons={icons} />
-            </div>
-          ))}
-        </nav>
-      )}
+      {list && isWindow ? createPortal(list, document.body) : list}
     </div>
   );
 }
@@ -91,7 +132,7 @@ export function LinksRow({ groups, layout, target, icons, view }) {
   const align = useAppearance().appearance?.linksAlign;
   // Near the right edge a list opens towards the left.
   const toggle = (name, event) => {
-    setFlip(event.currentTarget.getBoundingClientRect().left + 296 > window.innerWidth);
+    setFlip(event.currentTarget.getBoundingClientRect().left + 296 * zoomOf(event.currentTarget) > window.innerWidth);
     setMenu(menu === name ? null : name);
   };
   return (

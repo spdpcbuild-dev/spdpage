@@ -317,7 +317,7 @@ try:
 
         # Desktop
         page = fresh(1)
-        for theme in ("nebula", "orbit", "glass", "classic"):
+        for theme in ("nebula", "orbit", "aurora", "glass", "sahara", "classic"):
             show(theme=theme, height=1000)
             save(f"desktop-{theme}")
         for wall in ("planet", "eclipse", "dawn"):
@@ -345,6 +345,12 @@ try:
         page.locator(".sp-links-row button").nth(1).click()
         page.wait_for_timeout(300)
         save("links-large", box={"x": 0, "y": 0, "width": 1440, "height": 420})
+        show(theme="aurora", linksView="single", menuOpens="window")
+        page.locator(".sp-bar .sp-menu button").first.click()
+        page.wait_for_timeout(300)
+        save("links-window")
+        show(theme="aurora", scale=125)
+        save("scaling")
         show(theme="orbit", bookmarks="below")
         page.locator(".sp-links-row button").nth(1).click()
         settle()
@@ -374,7 +380,7 @@ try:
         # Phone
         page = fresh(2)
         phone = {"width": 390, "height": 844}
-        for theme in ("nebula", "orbit", "glass", "classic"):
+        for theme in ("nebula", "orbit", "aurora", "glass", "sahara", "classic"):
             show(theme=theme, **phone)
             save(f"mobile-{theme}")
         show(theme="nebula", **phone)

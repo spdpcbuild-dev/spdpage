@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { zoomOf } from "../zoom";
+
 const storageKey = "spdpage-editor-side";
 const SNAP = 24; // px from the edge of the screen
 const GAP = 12;
@@ -8,10 +10,14 @@ const narrow = () => window.innerWidth <= 760; // there the panel covers the who
 const clamp = (value, low, high) => Math.round(Math.min(Math.max(value, low), Math.max(low, high)));
 
 // The whole window stays on the screen.
-const fit = (left, top, box) => ({
-  left: clamp(left, GAP, window.innerWidth - box.offsetWidth - GAP),
-  top: clamp(top, GAP, window.innerHeight - box.offsetHeight - GAP),
-});
+const fit = (left, top, element) => {
+  const { width, height } = element.getBoundingClientRect();
+  return {
+    left: clamp(left, GAP, window.innerWidth - width - GAP),
+    top: clamp(top, GAP, window.innerHeight - height - GAP),
+    zoom: zoomOf(element),
+  };
+};
 
 // The panel opens at an edge of the screen. Dragged by its heading it becomes a window, and at the left or right
 // edge it is docked again. The side it was docked at last is remembered.
@@ -57,9 +63,12 @@ export default function useMovePanel(panel, open) {
       moving = true;
       const element = panel.current;
       if (!element) return;
-      const left = clientX - grip.x * element.offsetWidth;
+      const left = clientX - grip.x * element.getBoundingClientRect().width;
       edge = clientX < SNAP * 2 || left < -SNAP ? "left" : null;
-      if (clientX > window.innerWidth - SNAP * 2 || left + element.offsetWidth > window.innerWidth + SNAP)
+      if (
+        clientX > window.innerWidth - SNAP * 2 ||
+        left + element.getBoundingClientRect().width > window.innerWidth + SNAP
+      )
         edge = "right";
       if (edge) root.dataset.spSnap = edge;
       else delete root.dataset.spSnap;
@@ -80,7 +89,9 @@ export default function useMovePanel(panel, open) {
   return {
     look: {
       "data-side": place ? "none" : side,
-      style: place ? { "--sp-left": `${place.left}px`, "--sp-top": `${place.top}px` } : undefined,
+      style: place
+        ? { "--sp-left": `${place.left / place.zoom}px`, "--sp-top": `${place.top / place.zoom}px` }
+        : undefined,
     },
     onPointerDown: start,
     floating: place !== null,

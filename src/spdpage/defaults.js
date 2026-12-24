@@ -1,3 +1,7 @@
+import { normalizeMenuOrder } from "./menu-order";
+
+export const scales = [80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 140, 150]; // percent
+
 // Shared by the server and the browser.
 export const defaults = {
   theme: "nebula",
@@ -18,6 +22,11 @@ export const defaults = {
   tiles: "fill",
   linksView: "small",
   linksAlign: "left",
+  menuOpens: "drop",
+  menuOrder: null, // of the bookmarks menu, when it differs from that of the page
+  clock: "auto",
+  scale: 100,
+  styles: [], // looks saved under a name: theme, wallpaper, blur, dim and icons
 };
 
 const choices = {
@@ -31,6 +40,8 @@ const choices = {
   tiles: ["fill", "even"],
   linksView: ["small", "large", "single"],
   linksAlign: ["left", "center", "right"],
+  menuOpens: ["drop", "window"],
+  clock: ["auto", "24", "12"],
   searchPlace: ["row", "name", "off"], // among the header widgets, beside the page name, or nowhere
   searchSize: ["icon", "short", "large", "fill"],
   headerRow: ["split", "left", "center", "right"],
@@ -60,6 +71,22 @@ function clamp(value, max, fallback) {
     : fallback;
 }
 
+export const lookKeys = ["theme", "wallpaper", "blur", "dim", "icons"];
+export const lookOf = (appearance) => Object.fromEntries(lookKeys.map((key) => [key, appearance[key]]));
+
+function normalizeStyles(value) {
+  const seen = new Set();
+  return (Array.isArray(value) ? value : [])
+    .map((style) => ({
+      name: String(style?.name ?? "")
+        .trim()
+        .slice(0, 40),
+      ...lookOf(normalizeAppearance({ ...style, styles: undefined })),
+    }))
+    .filter(({ name }) => name && !seen.has(name) && seen.add(name))
+    .slice(0, 30);
+}
+
 // Unknown keys are dropped and bad values fall back, so a hand-edited file can never break the page.
 export function normalizeAppearance(input, base = defaults) {
   const given = input && typeof input === "object" ? input : {};
@@ -70,6 +97,9 @@ export function normalizeAppearance(input, base = defaults) {
     dim: clamp(source.dim ?? base.dim, 80, base.dim),
     hostsEvery: clamp(source.hostsEvery ?? base.hostsEvery, 10, base.hostsEvery),
   };
+  if (source.styles !== undefined) result.styles = normalizeStyles(source.styles);
+  if (scales.includes(Number(source.scale))) result.scale = Number(source.scale);
+  if (source.menuOrder !== undefined) result.menuOrder = normalizeMenuOrder(source.menuOrder);
   if (typeof source.theme === "string" && idPattern.test(source.theme)) result.theme = source.theme;
   if (typeof source.wallpaper === "string" && wallpaperPattern.test(source.wallpaper)) {
     result.wallpaper = source.wallpaper;

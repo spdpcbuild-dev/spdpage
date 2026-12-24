@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MdDelete, MdDownload, MdRestore } from "react-icons/md";
 
+import useClock from "../clock";
 import { request } from "../context";
 import useText from "../text";
 
@@ -19,6 +20,7 @@ const plain = ({ on, every, weekday, hour, keep, password }) =>
 
 export default function AutoBackup({ onSave, onRestore }) {
   const text = useText();
+  const hours = useClock();
   const [data, setData] = useState(null);
   const [settings, setSettings] = useState(null);
   const [message, setMessage] = useState(null);
@@ -167,7 +169,7 @@ export default function AutoBackup({ onSave, onRestore }) {
             {data.files.map(({ name, size: bytes, time }) => (
               <li key={name}>
                 <span>
-                  {new Date(time).toLocaleString(text.language, { dateStyle: "medium", timeStyle: "short" })}
+                  {new Date(time).toLocaleString(text.language, { dateStyle: "medium", timeStyle: "short", ...hours })}
                   <small>{size(bytes, text.language)}</small>
                 </span>
                 <button

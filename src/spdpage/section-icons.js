@@ -116,3 +116,7 @@ export function sectionIconUrl(icon) {
   const name = /^mdi-(.+?)(\.svg)?$/.exec(icon)?.[1];
   return names.has(name) ? `/spdpage/sections/${name}.svg` : null;
 }
+
+// Among application icons in their own colours a drawing has one too, always the same for the same picture.
+const hues = [168, 205, 232, 268, 325, 2, 22, 145];
+export const hueOf = (icon) => hues[[...icon].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % 8];

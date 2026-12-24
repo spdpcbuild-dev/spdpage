@@ -72,6 +72,10 @@ describe("live readings", () => {
     expect((await live.livePoints("NAS", 1)).points[0].slice(1)).toEqual([40, 25, 61, 1.5]);
     const [host] = await live.withLive([{ name: "NAS", online: true, cpu: 1, memoryTotal: 200, memoryUsed: 1 }], 1);
     expect(host).toMatchObject({ cpu: 40, memoryUsed: 50, temperature: 61, load: 1.5 });
+    expect(host.live).toBeUndefined();
+    const [charted] = await live.withLive([{ name: "NAS", online: true, memoryTotal: 200 }], 1, ["NAS"]);
+    expect(charted.live).toMatchObject({ step: 1000, problem: null });
+    expect(charted.live.points.at(-1)[1]).toBe(charted.cpu);
     expect(asked).toEqual([["member", 'rt_metrics?options={"query":{"system":"s1"}}']]);
     expect(streams).toHaveLength(1);
     expect(await live.livePoints("Nobody", 1)).toBeNull();

@@ -6,7 +6,7 @@ import { SettingsContext } from "utils/contexts/settings";
 import { ThemeContext } from "utils/contexts/theme";
 
 import { iconUrl, packName, readable } from "spdpage/icon-names";
-import { sectionIconUrl } from "spdpage/section-icons";
+import { hueOf, sectionIconUrl } from "spdpage/section-icons";
 
 const iconSetURLs = {
   mdi: "https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/",
@@ -165,7 +165,11 @@ export default function ResolvedIcon({ icon, width = 32, height = 32, alt = "log
   const drawn = sectionIconUrl(icon);
   if (drawn) {
     const mask = `url("${drawn}") no-repeat center / contain`;
-    return <div className="sp-glyph" style={{ width, height, maxWidth: "100%", mask, WebkitMask: mask }} />;
+    return (
+      <span className="sp-drawn" style={{ width, height, "--sp-hue": hueOf(icon) }}>
+        <i className="sp-glyph" style={{ mask, WebkitMask: mask }} />
+      </span>
+    );
   }
   if (["color", "tile"].includes(appearance.icons)) {
     const seen = bundled ? readable(bundled, theme.mode) : null;

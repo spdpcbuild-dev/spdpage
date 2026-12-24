@@ -47,7 +47,7 @@ afterEach(() => {
 describe("appearance storage", () => {
   it("starts with the built-in themes and no files written", () => {
     const state = store.readAppearance({ background: { image: "https://example.com/a.jpg" } });
-    expect(state.themes.map((theme) => theme.id)).toEqual(["nebula", "orbit", "glass"]);
+    expect(state.themes.map((theme) => theme.id)).toEqual(["nebula", "orbit", "aurora", "glass", "sahara"]);
     expect(state.appearance.theme).toBe("nebula");
     expect(state.configWallpaper).toBe("https://example.com/a.jpg");
   });
@@ -86,6 +86,22 @@ describe("appearance storage", () => {
   });
 });
 
+describe("saved styles", () => {
+  it("keep their wallpaper on the disk until they are removed", () => {
+    const walls = join(folder, "spdpage", "wallpapers");
+    mkdirSync(walls, { recursive: true });
+    const [mine, next] = ["a".repeat(16), "b".repeat(16)].map((name) => `${name}.webp`);
+    [mine, next].forEach((name) => writeFileSync(join(walls, name), "x"));
+    const look = { theme: "aurora", wallpaper: `upload:${mine}`, blur: 5, dim: 10, icons: "flat" };
+    const style = { name: " Evening ", ...look, extra: 1 };
+    const saved = store.saveAppearance({ wallpaper: `upload:${next}`, styles: [style, style, { name: "" }] }, {});
+    expect(saved.styles).toEqual([{ name: "Evening", ...look }]);
+    expect(store.listUploads().sort()).toEqual([mine, next]);
+    store.saveAppearance({ styles: [] }, {});
+    expect(store.listUploads()).toEqual([next]);
+  });
+});
+
 describe("edit password", () => {
   it("is set once, stored only as a hash and opens editing", async () => {
     expect(access.accessState({ headers: {} })).toBe("setup");
@@ -107,6 +123,19 @@ describe("edit password", () => {
     expect(await access.unlock({ headers: {} }, response(), "long enough")).toBe("wait");
     access.resetFailures();
     expect(await access.unlock({ headers: {} }, response(), "long enough")).toBe("ok");
+  });
+
+  it("changes only with the present password, and signs the others out", async () => {
+    const first = response();
+    await access.setup({ headers: {} }, first, "long enough");
+    expect(await access.changePassword({ headers: {} }, response(), "wrong", "another password")).toBe("wrong");
+    expect(await access.changePassword({ headers: {} }, response(), "long enough", "short")).toBe("short");
+    const second = response();
+    expect(await access.changePassword({ headers: {} }, second, "long enough", "another password")).toBe("ok");
+    expect(access.canEdit(withCookie(first))).toBe(false);
+    expect(access.canEdit(withCookie(second))).toBe(true);
+    expect(await access.unlock({ headers: {} }, response(), "long enough")).toBe("wrong");
+    expect(await access.unlock({ headers: {} }, response(), "another password")).toBe("ok");
   });
 
   it("does not accept a changed or expired cookie", async () => {

@@ -12,6 +12,7 @@ export default function Document({ __NEXT_DATA__ }) {
         "data-sp-layout": appearance.layout,
         "data-sp-search": appearance.searchPlace === "row" ? appearance.searchSize : "off",
         "data-sp-tiles": appearance.tiles,
+        style: { "--sp-scale-set": appearance.scale / 100 },
       }
     : {};
   return (

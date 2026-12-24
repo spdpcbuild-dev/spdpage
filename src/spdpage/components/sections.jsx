@@ -166,6 +166,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
         <div className="sp-links-below">
           {view !== "large" && (
             <LinksMenu
+              from="left"
               groups={below}
               layout={settings.layout}
               target={settings.target}

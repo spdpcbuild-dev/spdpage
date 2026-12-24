@@ -179,7 +179,7 @@ function Home({ initialSettings }) {
   const { asPath } = useRouter();
   const spdpage = useAppearance();
   const showHosts = spdpage.active && spdpage.appearance.hosts === "panel";
-  const hosts = useHosts(showHosts, spdpage.appearance?.hostsEvery);
+  const hosts = useHosts(showHosts, spdpage.appearance);
 
   useEffect(() => {
     setSettings(initialSettings);

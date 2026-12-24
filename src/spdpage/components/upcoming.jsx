@@ -1,9 +1,11 @@
 import { DateTime } from "luxon";
 import { MdCheckCircleOutline } from "react-icons/md";
 
+import useClock from "../clock";
 import useText from "../text";
 
 function Row({ event, colorVariants, language, day, time }) {
+  const hours = useClock();
   const content = (
     <>
       <time dateTime={event.date.toISODate()}>
@@ -15,7 +17,7 @@ function Row({ event, colorVariants, language, day, time }) {
         {event.additional && <small>{event.additional}</small>}
       </span>
       {event.isCompleted && <MdCheckCircleOutline aria-hidden="true" />}
-      {time && <small>{event.date.setLocale(language).toLocaleString(DateTime.TIME_24_SIMPLE)}</small>}
+      {time && <small>{event.date.setLocale(language).toLocaleString({ ...DateTime.TIME_24_SIMPLE, ...hours })}</small>}
     </>
   );
   return (

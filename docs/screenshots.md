@@ -1,6 +1,6 @@
 # Screenshots
 
-Taken from a demo of version 1.0.0. All machines, services, titles and numbers are made up. To take them again: `scripts/screenshots.py`.
+Taken from a demo of version 1.0.4. All machines, services, titles and numbers are made up. To take them again: `scripts/screenshots.py`.
 
 ## Themes
 
@@ -8,6 +8,10 @@ Taken from a demo of version 1.0.0. All machines, services, titles and numbers a
   <tr>
     <td width="50%"><img src="screenshots/desktop-nebula.webp" alt="Nebula"><br>Nebula</td>
     <td width="50%"><img src="screenshots/desktop-orbit.webp" alt="Orbit"><br>Orbit</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/desktop-aurora.webp" alt="Aurora"><br>Aurora</td>
+    <td width="50%"><img src="screenshots/desktop-sahara.webp" alt="Sahara"><br>Sahara</td>
   </tr>
   <tr>
     <td width="50%"><img src="screenshots/desktop-glass.webp" alt="Glass"><br>Glass</td>
@@ -19,10 +23,14 @@ Taken from a demo of version 1.0.0. All machines, services, titles and numbers a
 
 <table>
   <tr>
-    <td width="25%"><img src="screenshots/mobile-nebula.webp" alt="Nebula"><br>Nebula</td>
-    <td width="25%"><img src="screenshots/mobile-orbit.webp" alt="Orbit"><br>Orbit</td>
-    <td width="25%"><img src="screenshots/mobile-glass.webp" alt="Glass"><br>Glass</td>
-    <td width="25%"><img src="screenshots/mobile-classic.webp" alt="Classic"><br>Classic</td>
+    <td width="33%"><img src="screenshots/mobile-nebula.webp" alt="Nebula"><br>Nebula</td>
+    <td width="33%"><img src="screenshots/mobile-orbit.webp" alt="Orbit"><br>Orbit</td>
+    <td width="33%"><img src="screenshots/mobile-aurora.webp" alt="Aurora"><br>Aurora</td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="screenshots/mobile-glass.webp" alt="Glass"><br>Glass</td>
+    <td width="33%"><img src="screenshots/mobile-sahara.webp" alt="Sahara"><br>Sahara</td>
+    <td width="33%"><img src="screenshots/mobile-classic.webp" alt="Classic"><br>Classic</td>
   </tr>
 </table>
 
@@ -60,6 +68,10 @@ Taken from a demo of version 1.0.0. All machines, services, titles and numbers a
   <tr>
     <td width="50%"><img src="screenshots/links-small.webp" alt="Links as small tiles"><br>Links as small tiles</td>
     <td width="50%"><img src="screenshots/links-large.webp" alt="Links as large tiles"><br>Links as large tiles</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/links-window.webp" alt="Bookmarks menu as a window"><br>Bookmarks menu as a window</td>
+    <td width="50%"><img src="screenshots/scaling.webp" alt="The page scaled to 125%"><br>The page scaled to 125%</td>
   </tr>
   <tr>
     <td width="50%"><img src="screenshots/search.webp" alt="Quick search"><br>Quick search</td>

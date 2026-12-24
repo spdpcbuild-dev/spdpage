@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+import { zoomOf } from "../zoom";
+
 const HOLD = 320; // ms a finger rests before it drags; a shorter touch taps or scrolls
 const START = 6; // px a mouse moves before it drags
 
@@ -71,11 +73,12 @@ export default function useDrag(area, { active, finder = tilesAndSections, onDro
       const { source, x, y } = drag;
       const box = source.getBoundingClientRect();
       const ghost = source.cloneNode(true);
+      const zoom = zoomOf(root);
       ghost.classList.add("sp-ghost");
       ghost.removeAttribute("id");
-      Object.assign(ghost.style, { width: `${box.width}px`, height: `${Math.min(box.height, 160)}px` });
+      Object.assign(ghost.style, { width: `${box.width / zoom}px`, height: `${Math.min(box.height / zoom, 160)}px` });
       root.append(ghost);
-      Object.assign(drag, { ghost, on: true, shiftX: x - box.left, shiftY: Math.min(y - box.top, 40) });
+      Object.assign(drag, { ghost, zoom, on: true, shiftX: x - box.left, shiftY: Math.min(y - box.top, 40) });
       source.dataset.dragged = "true";
       document.documentElement.classList.add("sp-dragging");
       if (drag.touch) navigator.vibrate?.(15);
@@ -85,7 +88,7 @@ export default function useDrag(area, { active, finder = tilesAndSections, onDro
     const scroller = root.closest("#inner_wrapper") ?? document.scrollingElement;
     const show = (x, y) => {
       Object.assign(drag, { x, y });
-      drag.ghost.style.transform = `translate(${x - drag.shiftX}px, ${y - drag.shiftY}px)`;
+      drag.ghost.style.transform = `translate(${(x - drag.shiftX) / drag.zoom}px, ${(y - drag.shiftY) / drag.zoom}px)`;
       clearMarks();
       const target = finder.find(drag.kind, x, y, drag.source);
       drag.target = target;

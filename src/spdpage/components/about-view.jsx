@@ -3,6 +3,7 @@ import { useState } from "react";
 import { MdCheckCircle, MdErrorOutline, MdRefresh, MdUpgrade } from "react-icons/md";
 import useSWR from "swr";
 
+import useClock from "../clock";
 import { request, useAppearance } from "../context";
 import useText from "../text";
 
@@ -10,7 +11,6 @@ import { duration, size } from "./hosts";
 
 const repository = "https://github.com/spdpcbuild-dev/spdpage";
 const version = process.env.SPDPAGE_VERSION;
-const base = process.env.HOMEPAGE_BASE;
 const revision = process.env.NEXT_PUBLIC_REVISION;
 const built = process.env.NEXT_PUBLIC_BUILDTIME;
 
@@ -63,6 +63,7 @@ function Updates() {
 
 export default function AboutView() {
   const text = useText();
+  const hours = useClock();
   const { access } = useAppearance();
   const { data } = useSWR(access === "open" ? "/api/spdpage/about" : null, async (url) => {
     const result = await request(url);
@@ -70,14 +71,13 @@ export default function AboutView() {
   });
   const [copied, setCopied] = useState(false);
   const { language } = text;
-  const date = (value) => (Number.isNaN(Date.parse(value)) ? "" : new Date(value).toLocaleString(language));
+  const date = (value) => (Number.isNaN(Date.parse(value)) ? "" : new Date(value).toLocaleString(language, hours));
 
   const groups = [
     [
       "SPDpage",
       [
         [text("aboutVersion"), version],
-        [text("aboutBase"), base && `Homepage ${base}`],
         [text("aboutBuilt"), built && date(built)],
         [text("aboutRevision"), revision && revision !== "dev" && revision.slice(0, 8)],
       ],

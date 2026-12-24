@@ -125,6 +125,11 @@ export function readAppearance(settings) {
   if (appearance.wallpaper.startsWith("upload:") && !uploads.includes(appearance.wallpaper.slice(7))) {
     appearance.wallpaper = "theme";
   }
+  appearance.styles = appearance.styles.map((style) =>
+    style.wallpaper.startsWith("upload:") && !uploads.includes(style.wallpaper.slice(7))
+      ? { ...style, wallpaper: "theme" }
+      : style,
+  );
   return { appearance, themes, uploads, configWallpaper: configWallpaper(settings) };
 }
 
@@ -134,9 +139,11 @@ export function saveAppearance(input, settings) {
   if (next.theme !== "classic" && !themes.some((theme) => theme.id === next.theme)) next.theme = current.theme;
   writeAtomic(APPEARANCE_FILE, `${JSON.stringify(next, null, 2)}\n`);
   // A new wallpaper of one's own replaces the earlier ones, so they do not pile up on the disk.
+  // Those of saved styles stay.
+  const used = [next, ...next.styles].map(({ wallpaper }) => wallpaper);
   if (next.wallpaper.startsWith("upload:")) {
     listUploads()
-      .filter((name) => name !== next.wallpaper.slice(7))
+      .filter((name) => !used.includes(`upload:${name}`))
       .forEach((name) => {
         try {
           unlinkSync(join(WALLPAPER_DIR, name));

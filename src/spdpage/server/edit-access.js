@@ -71,20 +71,40 @@ function startSession(req, res, secret) {
   setCookie(req, res, `${expires}.${sign(expires, secret)}`, LIFETIME);
 }
 
+const allowed = (password) => typeof password === "string" && password.length >= MIN_PASSWORD && password.length <= 200;
+
+// The new secret signs everyone else out.
+async function write(req, res, password) {
+  const salt = randomBytes(16).toString("hex");
+  const secret = randomBytes(32).toString("hex");
+  const hash = (await derive(password, salt, 64)).toString("hex");
+  writeAtomic(FILE, JSON.stringify({ salt, hash, secret }), 0o600);
+  startSession(req, res, secret);
+}
+
+// With Homepage's own login there is no edit password to change.
+export const hasPassword = () => !isAuthEnabled() && stored() !== null;
+
 export async function setup(req, res, password) {
   if (settingUp || existsSync(FILE)) return "exists";
-  if (typeof password !== "string" || password.length < MIN_PASSWORD || password.length > 200) return "short";
+  if (!allowed(password)) return "short";
   settingUp = true;
   try {
-    const salt = randomBytes(16).toString("hex");
-    const secret = randomBytes(32).toString("hex");
-    const hash = (await derive(password, salt, 64)).toString("hex");
-    writeAtomic(FILE, JSON.stringify({ salt, hash, secret }), 0o600);
-    startSession(req, res, secret);
+    await write(req, res, password);
     return "ok";
   } finally {
     settingUp = false;
   }
+}
+
+// An open session is not enough: the present password is asked for again.
+export async function changePassword(req, res, password, next) {
+  if (!hasPassword()) return "wrong";
+  if (!allowed(next)) return "short";
+  const result = await unlock(req, res, password);
+  if (result !== "ok") return result;
+  await write(req, res, next);
+  return "ok";
 }
 
 export async function unlock(req, res, password) {

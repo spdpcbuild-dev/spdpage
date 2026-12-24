@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { FaMemory, FaRegClock, FaThermometerHalf } from "react-icons/fa";
 import { FiCpu } from "react-icons/fi";
 import {
@@ -113,8 +113,47 @@ function Drives({ smart }) {
   );
 }
 
-export function useHosts(active, every) {
-  const { data } = useSWR(active ? `/api/spdpage/hosts${every ? `?every=${every}` : ""}` : null, {
+const CHARTED = "spdpage-charts";
+const listeners = new Set();
+let charted = null;
+
+// Charts stay open in this browser until they are closed by hand.
+function readCharted() {
+  if (charted) return charted;
+  try {
+    const names = JSON.parse(localStorage.getItem(CHARTED));
+    charted = Array.isArray(names) ? names : [];
+  } catch {
+    charted = [];
+  }
+  return charted;
+}
+
+function toggleCharts(name) {
+  const open = readCharted();
+  charted = open.includes(name) ? open.filter((other) => other !== name) : [...open, name];
+  try {
+    localStorage.setItem(CHARTED, JSON.stringify(charted));
+  } catch {
+    // no storage: they stay open until the page is closed
+  }
+  listeners.forEach((listener) => listener());
+}
+
+const listen = (listener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+const none = [];
+const useCharted = () => useSyncExternalStore(listen, readCharted, () => none);
+
+// One answer brings the readings and the open live charts, so both change at the same time.
+export function useHosts(active, appearance) {
+  const open = useCharted();
+  const charts = appearance?.hostCharts === "live" ? open : none;
+  const every = appearance?.hostsEvery || (charts.length ? 2 : 0);
+  const query = new URLSearchParams([...(every ? [["every", every]] : []), ...charts.map((name) => ["chart", name])]);
+  const { data } = useSWR(active ? `/api/spdpage/hosts?${query}` : null, {
     refreshInterval: every ? every * 1000 : 5000,
     dedupingInterval: every ? 500 : 2000,
     keepPreviousData: true,
@@ -123,33 +162,13 @@ export function useHosts(active, every) {
   return active ? data?.hosts : undefined;
 }
 
-const CHARTED = "spdpage-charts";
-
-// Charts stay open in this browser until they are closed by hand.
-function readCharted() {
-  try {
-    return Object.fromEntries(JSON.parse(localStorage.getItem(CHARTED)).map((name) => [name, true]));
-  } catch {
-    return {};
-  }
-}
-
 export default function Hosts({ hosts }) {
   const text = useText();
   const { editing, openHost } = useEditor();
   const free = useAppearance().appearance?.diskSpace === "free";
   const language = text.language;
   const [unfolded, setUnfolded] = useState(false);
-  const [charted, setCharted] = useState(readCharted);
-  const toggleCharts = (name) => {
-    const next = { ...charted, [name]: !charted[name] };
-    setCharted(next);
-    try {
-      localStorage.setItem(CHARTED, JSON.stringify(Object.keys(next).filter((key) => next[key])));
-    } catch {
-      // no storage: they stay open until the page is closed
-    }
-  };
+  const open = useCharted();
   if (!hosts?.length) return null;
 
   const folded = hosts.filter((host) => host.folded);
@@ -165,7 +184,7 @@ export default function Hosts({ hosts }) {
               <button
                 type="button"
                 className="sp-host-name"
-                aria-expanded={Boolean(charted[host.name])}
+                aria-expanded={open.includes(host.name)}
                 title={text("chartView")}
                 onClick={() => toggleCharts(host.name)}
               >
@@ -218,7 +237,7 @@ export default function Hosts({ hosts }) {
                 <Reading icon={FaRegClock} label={text("uptime")} value={duration(host.uptime, text)} />
               </div>
             )}
-            {charted[host.name] && <Charts host={host} />}
+            {open.includes(host.name) && <Charts host={host} />}
             {host.online && host.knownDisks && host.disks.some((disk) => disk.missing) && (
               <p className="sp-host-reason">
                 {text("disksMissing")}{" "}
