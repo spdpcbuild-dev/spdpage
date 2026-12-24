@@ -22,7 +22,9 @@ function Links({ group, target }) {
   ));
 }
 
-export default function Bar({ title, bookmarks, settings, onSearch, hasSearch }) {
+const plain = (text) => String(text).replace(/[’`´]/g, "'").trim().toLowerCase();
+
+export default function Bar({ title, greetings = [], bookmarks, settings, onSearch, hasSearch }) {
   const text = useText();
   const { active, appearance } = useAppearance();
   const [menu, setMenu] = useState(null);
@@ -57,11 +59,20 @@ export default function Bar({ title, bookmarks, settings, onSearch, hasSearch })
     setMenu(menu === id ? null : id);
   };
   const view = appearance.linksView;
+  // The list folds once a link in it was opened; the click itself must finish first.
+  const followed = (event) => event.target.closest("a") && setTimeout(() => setMenu(null));
 
   return (
     <header className="sp-top" ref={bar}>
       <div className="sp-bar">
         <h1>{title}</h1>
+        {greetings
+          .filter((greeting) => greeting && plain(greeting) !== plain(title))
+          .map((greeting) => (
+            <p key={greeting} className="sp-greeting">
+              {greeting}
+            </p>
+          ))}
         <span className="sp-spacer" />
         {onSearch && ["short", "full"].includes(search) && (
           <button type="button" className="sp-search" data-size={search} onClick={onSearch}>
@@ -87,7 +98,7 @@ export default function Bar({ title, bookmarks, settings, onSearch, hasSearch })
               <span className="sp-label">{text("links")}</span>
             </button>
             {menu === "*" && (
-              <nav className="sp-pop sp-pop-all" aria-label={text("links")}>
+              <nav className="sp-pop sp-pop-all" aria-label={text("links")} onClick={followed}>
                 {groups.map((group) => (
                   <div key={group.name}>
                     <h2>{group.name}</h2>
@@ -123,7 +134,7 @@ export default function Bar({ title, bookmarks, settings, onSearch, hasSearch })
                 )}
               </button>
               {menu === group.name && (
-                <nav className="sp-pop" data-flip={flip} aria-label={group.name}>
+                <nav className="sp-pop" data-flip={flip} aria-label={group.name} onClick={followed}>
                   <Links group={group} target={settings.target} />
                 </nav>
               )}

@@ -13,6 +13,7 @@ import {
 
 import { request, useAppearance } from "../context";
 import { useEditor } from "../editor-context";
+import { generalFields, headerForms, optionName, say } from "../forms";
 import { applications } from "../glyphs";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
 import useText from "../text";
@@ -74,7 +75,8 @@ function Entries({ kind, items, page }) {
           ) : (
             <div className="sp-list-row">
               <button type="button" className="sp-list-main" onClick={() => go({ page, entry: item })}>
-                {item.name}
+                {item.title || item.name}
+                {item.title && item.main?.label ? ` · ${item.main.label}` : ""}
               </button>
               <RowButtons kind={kind} item={item} index={index} count={items.length} />
             </div>
@@ -186,6 +188,7 @@ function Home() {
     ["bookmarks", "bookmarks"],
     ["hosts", "hostsTitle"],
     ["widgets", "headerWidgets"],
+    ["general", "general"],
     ["files", "files"],
     ["backup", "backup"],
   ];
@@ -336,6 +339,17 @@ function WidgetFields({ widget, onChange }) {
 
   return (
     <>
+      {(known?.help || known?.link) && (
+        <div className="sp-help">
+          <b>{text("keyHelp")}</b>
+          {known.help && <p lang="en">{known.help}</p>}
+          {known.link && (
+            <a href={known.link} target="_blank" rel="noreferrer">
+              {known.link}
+            </a>
+          )}
+        </div>
+      )}
       {[...names, ...others.map((name) => ({ name }))].map((option) => {
         const value = widget.values[option.name] ?? "";
         const label = option.optional ? `${option.name} (${text("optional")})` : option.name;
@@ -464,8 +478,8 @@ function EntryForm({ kind, groupLabel, fields }) {
           key={key}
           label={text(key)}
           value={main[key] ?? ""}
-          placeholder={["href", "siteMonitor"].includes(key) ? "http://192.168.1.10:8080" : undefined}
-          inputMode={["href", "siteMonitor"].includes(key) ? "url" : undefined}
+          placeholder={key === "href" ? "http://192.168.1.10:8080" : undefined}
+          inputMode={key === "href" ? "url" : undefined}
           onChange={set(key)}
           onBlur={key === "href" ? () => icons.find(false) : undefined}
         />
@@ -494,6 +508,15 @@ function EntryForm({ kind, groupLabel, fields }) {
           />
           {widget.type && <WidgetFields widget={widget} onChange={setWidget} />}
         </>
+      )}
+      {kind === "services" && (
+        <Field
+          label={text("siteMonitor")}
+          help={text("siteMonitorHelp")}
+          value={main.siteMonitor ?? ""}
+          inputMode="url"
+          onChange={set("siteMonitor")}
+        />
       )}
       <TextArea label={text("more")} value={extra} onChange={setExtra} />
       <SaveRow
@@ -605,6 +628,73 @@ function HostList() {
   );
 }
 
+function CopyBlock({ code }) {
+  const text = useText();
+  const [copied, setCopied] = useState(false);
+  const area = useRef(null);
+  return (
+    <div className="sp-copy">
+      <textarea ref={area} readOnly rows={code.split("\n").length} wrap="off" value={code} aria-label={text("copy")} />
+      <button
+        type="button"
+        className="sp-button"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(code);
+          } catch {
+            // Without https the browser only copies what is selected.
+            area.current.select();
+            document.execCommand("copy");
+          }
+          setCopied(true);
+        }}
+      >
+        {text(copied ? "copied" : "copy")}
+      </button>
+    </div>
+  );
+}
+
+// Ready lines for the disks typed into the form.
+export function beszelLines(disks) {
+  const typed = String(disks ?? "")
+    .split("\n")
+    .map((line) => line.split("=")[0].trim())
+    .filter((path) => /^\/[\w./-]+$/.test(path));
+  const paths = typed.length ? typed.map((path) => path.replace(/\/+$/, "")) : ["/mnt/disk1", "/mnt/disk2"];
+  const name = (path) => path.split("/").pop();
+  return {
+    own: typed.length > 0,
+    docker: paths.map((path) => `- ${path}/.beszel:/extra-filesystems/${name(path)}:ro`).join("\n"),
+    folders: `sudo mkdir -p ${paths.map((path) => `${path}/.beszel`).join(" ")}`,
+    service: [
+      "sudo mkdir -p /etc/systemd/system/beszel-agent.service.d",
+      `printf '[Service]\\nEnvironment="EXTRA_FILESYSTEMS=${paths.map((path) => `${path}__${name(path)}`).join(",")}"\\n' | sudo tee /etc/systemd/system/beszel-agent.service.d/disks.conf`,
+      "sudo systemctl daemon-reload && sudo systemctl restart beszel-agent",
+    ].join("\n"),
+  };
+}
+
+function BeszelDisks({ disks }) {
+  const text = useText();
+  const lines = beszelLines(disks);
+  return (
+    <details className="sp-help">
+      <summary>{text("beszelDisks")}</summary>
+      <p>{text("beszelDisksHelp")}</p>
+      {!lines.own && <p>{text("beszelExample")}</p>}
+      <p>{text("beszelDocker")}</p>
+      <CopyBlock code={lines.folders} />
+      <CopyBlock code={lines.docker} />
+      <p>{text("beszelService")}</p>
+      <CopyBlock code={lines.service} />
+      <a href="https://beszel.dev/guide/additional-disks" target="_blank" rel="noreferrer">
+        beszel.dev
+      </a>
+    </details>
+  );
+}
+
 function HostForm() {
   const text = useText();
   const { view, run, go, busy } = useEditor();
@@ -677,6 +767,7 @@ function HostForm() {
         <Field label={text("system")} value={main.system ?? ""} placeholder={name} onChange={set("system")} />
       )}
       <TextArea label={text("disks")} help={text("disksHelp")} value={main.disks ?? ""} onChange={set("disks")} />
+      {main.type === "beszel" && <BeszelDisks disks={main.disks} />}
       <Field
         label={text("warnTemperature")}
         value={main.warnTemperature ?? ""}
@@ -704,23 +795,122 @@ function HostForm() {
   );
 }
 
-const headerTypes = {
-  datetime: "text_size: xl\nformat:\n  dateStyle: short\n  timeStyle: short\n",
-  search: "provider: google\ntarget: _blank\n",
-  openmeteo: "label: London\nlatitude: 51.51\nlongitude: -0.13\nunits: metric\n",
-  openweathermap: "latitude: 51.51\nlongitude: -0.13\nunits: metric\nprovider: openweathermap\napiKey: \n",
-  resources: "cpu: true\nmemory: true\ndisk: /\n",
-  glances: "url: http://192.168.1.11:61208\nversion: 4\ncputemp: true\nuptime: true\ndisk: /\n",
-  greeting: "text_size: xl\ntext: SPDpage\n",
-  logo: "icon: /spdpage/logo.svg\n",
-};
+function FormFields({ fields, values, onChange }) {
+  const text = useText();
+  return fields.map(({ name, label, options, kind, secret, example }) => {
+    const shared = {
+      label: say(label, text.language),
+      value: values[name] ?? "",
+      onChange: (next) => onChange(name, next),
+    };
+    if (secret) return <SecretField key={name} {...shared} />;
+    const choices = kind === "boolean" ? ["true", "false"] : options;
+    if (!choices) return <Field key={name} {...shared} placeholder={example} />;
+    const known = shared.value === "" || choices.includes(shared.value) ? choices : [...choices, shared.value];
+    return (
+      <Select
+        key={name}
+        {...shared}
+        options={[["", text("asDefault")], ...known.map((option) => [option, optionName(option, name, text.language)])]}
+      />
+    );
+  });
+}
+
+function TownSearch({ onChoose }) {
+  const text = useText();
+  const id = useId();
+  const [query, setQuery] = useState("");
+  const [places, setPlaces] = useState(null);
+  const [state, setState] = useState(null);
+  const find = async () => {
+    if (query.trim().length < 2) return;
+    setState("searchingTown");
+    const parameters = new URLSearchParams({ name: query, language: text.language });
+    const result = await request(`/api/spdpage/places?${parameters}`).catch(() => ({ ok: false }));
+    setPlaces(result.ok ? result.data.places : null);
+    if (!result.ok) setState("townFailed");
+    else setState(result.data.places.length ? null : "noTown");
+  };
+  return (
+    <div className="sp-help">
+      <label htmlFor={id}>{text("town")}</label>
+      <div className="sp-row">
+        <input
+          id={id}
+          value={query}
+          autoComplete="off"
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            event.preventDefault(); // looks for the town instead of saving the form
+            find();
+          }}
+        />
+        <button type="button" className="sp-button" onClick={find}>
+          {text("findTown")}
+        </button>
+      </div>
+      {state && <p role="status">{text(state)}</p>}
+      {places?.map((place) => (
+        <button
+          key={`${place.latitude},${place.longitude}`}
+          type="button"
+          className="sp-town"
+          onClick={() => {
+            onChoose(place);
+            setPlaces(null);
+            setQuery("");
+          }}
+        >
+          <b>{place.name}</b> {place.region}
+        </button>
+      ))}
+      <small>
+        {text("townSource")}{" "}
+        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+          Open-Meteo
+        </a>
+        , GeoNames
+      </small>
+    </div>
+  );
+}
+
+function GeneralForm() {
+  const text = useText();
+  const { data, run, go, busy } = useEditor();
+  const [values, setValues] = useState(data.general);
+  return (
+    <form
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const all = Object.fromEntries(generalFields.map(({ name }) => [name, values[name] ?? ""]));
+        if (await run({ action: "general", values: all })) go({ page: "home" });
+      }}
+    >
+      <p className="sp-hint">{text("generalHelp")}</p>
+      <FormFields
+        fields={generalFields}
+        values={values}
+        onChange={(name, value) => setValues((current) => ({ ...current, [name]: value }))}
+      />
+      <SaveRow busy={busy} />
+    </form>
+  );
+}
 
 function HeaderList() {
   const text = useText();
   const { data, go } = useEditor();
   return (
     <>
-      <Entries kind="widgets" items={data.widgets} page="header" />
+      <p className="sp-hint">{text("headerHelp")}</p>
+      <Entries
+        kind="widgets"
+        items={data.widgets.map((item) => ({ ...item, title: say(headerForms[item.name]?.title, text.language) }))}
+        page="header"
+      />
       <button type="button" className="sp-button" onClick={() => go({ page: "header" })}>
         <MdAdd />
         {text("addWidget")}
@@ -733,28 +923,62 @@ function HeaderForm() {
   const text = useText();
   const { view, run, go, busy } = useEditor();
   const { entry } = view;
-  const [name, setName] = useState(entry?.name ?? "datetime");
-  const [extra, setExtra] = useState(entry?.extra ?? headerTypes.datetime);
-  const types = Object.keys(headerTypes);
-  if (!types.includes(name)) types.push(name);
+  const [name, setName] = useState(entry?.name ?? "openmeteo");
+  const [main, setMain] = useState(entry?.main ?? headerForms.openmeteo.start);
+  const [extra, setExtra] = useState(entry?.extra ?? "");
+  const form = headerForms[name];
+  const types = Object.entries(headerForms).map(([type, { title }]) => [type, say(title, text.language)]);
+  if (!form) types.push([name, name]);
   return (
     <form
       onSubmit={async (event) => {
         event.preventDefault();
         const change = { action: "save", kind: "widgets", path: entry?.path, parent: [], name };
-        if (await run({ ...change, entry: { main: {}, extra } })) go({ page: "widgets" });
+        if (await run({ ...change, entry: { main, extra } })) go({ page: "widgets" });
       }}
     >
       <Select
         label={text("type")}
         value={name}
-        options={types.map((type) => [type, type])}
+        options={types}
         onChange={(type) => {
           setName(type);
-          setExtra(type === entry?.name ? entry.extra : (headerTypes[type] ?? ""));
+          setMain(type === entry?.name ? entry.main : (headerForms[type]?.start ?? {}));
+          setExtra(type === entry?.name ? entry.extra : "");
         }}
       />
-      <TextArea label={text("options")} rows={10} value={extra} onChange={setExtra} />
+      {form?.help && (
+        <p className="sp-hint">
+          {say(form.help, text.language)}{" "}
+          {form.link && (
+            <a href={form.link} target="_blank" rel="noreferrer">
+              {text("getKey")}
+            </a>
+          )}
+        </p>
+      )}
+      {form?.places && (
+        <TownSearch
+          onChoose={(place) =>
+            setMain((current) => ({
+              ...current,
+              label: place.name,
+              latitude: place.latitude,
+              longitude: place.longitude,
+              ...(name === "openmeteo" ? { timezone: place.timezone } : {}),
+            }))
+          }
+        />
+      )}
+      {form && (
+        <FormFields
+          key={name}
+          fields={form.fields}
+          values={main}
+          onChange={(field, value) => setMain((current) => ({ ...current, [field]: value }))}
+        />
+      )}
+      <TextArea label={text("more")} rows={form ? 3 : 10} value={extra} onChange={setExtra} />
       <a className="sp-docs" href="https://gethomepage.dev/widgets/" target="_blank" rel="noreferrer">
         {text("docs")}
       </a>
@@ -773,10 +997,7 @@ function HeaderForm() {
 
 const pages = {
   home: ["edit", Home],
-  service: [
-    "addService",
-    () => <EntryForm kind="services" groupLabel="section" fields={["href", "description", "siteMonitor"]} />,
-  ],
+  service: ["addService", () => <EntryForm kind="services" groupLabel="section" fields={["href", "description"]} />],
   bookmarks: ["bookmarks", Bookmarks],
   bookmark: [
     "addBookmark",
@@ -788,6 +1009,7 @@ const pages = {
   host: ["addHost", HostForm, "hosts"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
+  general: ["general", GeneralForm],
   files: ["files", FilesView],
   backup: ["backup", BackupView],
 };
@@ -842,7 +1064,7 @@ export default function EditorPanel() {
             <MdArrowBack />
           </button>
         )}
-        <h2>{view.entry?.name ?? text(title)}</h2>
+        <h2>{view.entry?.title || (view.entry?.name ?? text(title))}</h2>
         <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
           <MdClose />
         </button>

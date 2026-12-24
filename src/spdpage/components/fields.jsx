@@ -45,12 +45,12 @@ export function SecretField({ label, value, onChange }) {
   );
 }
 
-export function Select({ label, value, options, onChange }) {
+export function Select({ label, value, options, disabled, onChange }) {
   const id = useId();
   return (
     <div className="sp-field">
       <label htmlFor={id}>{label}</label>
-      <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
+      <select id={id} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
         {options.map(([key, name]) => (
           <option key={key} value={key}>
             {name}

@@ -265,6 +265,68 @@ describe("backup", () => {
   });
 });
 
+describe("forms for the header and the page", () => {
+  it("edits a weather widget by its fields and keeps the rest", () => {
+    put(
+      "widgets.yaml",
+      "- weatherapi: # my town\n    label: Oslo\n    latitude: 59.9\n    longitude: 10.7\n    apiKey: WEATHERKEY\n    format:\n      maximumFractionDigits: 1\n",
+    );
+    const [entry] = edit.overview().widgets;
+    expect(entry.main).toMatchObject({ label: "Oslo", latitude: "59.9" });
+    expect(entry.main.apiKey).toMatch(/^__SPDPAGE_SECRET_/);
+    expect(entry.extra).toContain("maximumFractionDigits: 1");
+    const main = { ...entry.main, label: "Bergen", latitude: "60.3913", units: "metric" };
+    change({ action: "save", kind: "widgets", path: [0], parent: [], name: "weatherapi", entry: { ...entry, main } });
+    const text = get("widgets.yaml");
+    expect(text).toContain("# my town");
+    expect(text).toContain("label: Bergen\n    latitude: 60.3913\n    longitude: 10.7\n");
+    expect(text).toContain("apiKey: WEATHERKEY");
+    expect(text).toContain("maximumFractionDigits: 1");
+  });
+
+  it("writes values one level deeper", () => {
+    put("widgets.yaml", "- datetime:\n    format:\n      weekday: long\n      timeStyle: short\n");
+    const [entry] = edit.overview().widgets;
+    expect(entry.main).toEqual({ "format.timeStyle": "short" });
+    const main = { "format.dateStyle": "long", "format.timeStyle": "", "format.hour12": "false" };
+    change({ action: "save", kind: "widgets", path: [0], parent: [], name: "datetime", entry: { ...entry, main } });
+    expect(get("widgets.yaml")).toBe(
+      "- datetime:\n    format:\n      weekday: long\n      dateStyle: long\n      hour12: false\n",
+    );
+  });
+
+  it("changes page settings in place", () => {
+    put(
+      "settings.yaml",
+      "# mine\ntitle: Old # name\nproviders:\n  weatherapi: SECRETKEY\nquicklaunch:\n  hideInternetSearch: true\nlayout:\n  Media:\n    style: row\n",
+    );
+    expect(edit.overview().general).toEqual({ title: "Old", "quicklaunch.hideInternetSearch": "true" });
+    change({
+      action: "general",
+      values: {
+        title: "New: page",
+        language: "pl",
+        hideVersion: "true",
+        "quicklaunch.hideInternetSearch": "",
+        bad: "x",
+      },
+    });
+    const text = get("settings.yaml");
+    expect(text).toContain('# mine\ntitle: "New: page" # name');
+    expect(text).toContain("weatherapi: SECRETKEY");
+    expect(text).toContain("language: pl\nhideVersion: true");
+    expect(text).not.toContain("quicklaunch");
+    expect(text).not.toContain("bad");
+    expect(text).toContain("Media:\n    style: row");
+  });
+
+  it("starts from an empty settings file", () => {
+    put("settings.yaml", "");
+    change({ action: "general", values: { title: "Home", "quicklaunch.searchDescriptions": "true" } });
+    expect(get("settings.yaml")).toBe("title: Home\nquicklaunch:\n  searchDescriptions: true\n");
+  });
+});
+
 describe("hosts", () => {
   it("reads them from widgets.yaml until hosts.yaml exists", async () => {
     put(

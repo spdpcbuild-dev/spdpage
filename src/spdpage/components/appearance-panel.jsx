@@ -5,6 +5,8 @@ import useSWR from "swr";
 
 import { useAppearance } from "../context";
 import { placeOf } from "../defaults";
+import { useEditor } from "../editor-context";
+import { languageOptions } from "../forms";
 import useText from "../text";
 
 import Access from "./access";
@@ -88,6 +90,26 @@ function Places({ appearance, change }) {
   );
 }
 
+function Language({ access }) {
+  const text = useText();
+  const { setLanguage, busy, error } = useEditor();
+  const options = languageOptions(text("partly"));
+  const current = options.find(([id]) => id === text.language) ?? options.find(([id]) => text.language.startsWith(id));
+  return (
+    <fieldset>
+      <Select
+        label={text.language.startsWith("en") ? text("language") : `${text("language")} / Language`}
+        value={current?.[0] ?? "en"}
+        options={options}
+        disabled={access !== "open" || busy}
+        onChange={setLanguage}
+      />
+      {access !== "open" && <p className="sp-hint">{text("languageLocked")}</p>}
+      {error && <p role="alert">{text(error.key)}</p>}
+    </fieldset>
+  );
+}
+
 export default function AppearancePanel({ onClose }) {
   const text = useText();
   const {
@@ -159,6 +181,7 @@ export default function AppearancePanel({ onClose }) {
         </button>
       </div>
       {(access === "setup" || access === "locked") && <Access />}
+      <Language access={access} />
       <Choice
         label={text("theme")}
         value={appearance.theme}
@@ -262,6 +285,12 @@ export default function AppearancePanel({ onClose }) {
             value={appearance.tiles}
             options={["fill", "even"].map((id) => [id, text(`tiles_${id}`)])}
             onChange={(tiles) => change({ tiles })}
+          />
+          <Choice
+            label={text("status")}
+            value={appearance.status}
+            options={["hide", "dot", "time"].map((id) => [id, text(`status_${id}`)])}
+            onChange={(status) => change({ status })}
           />
           <Places appearance={appearance} change={change} />
           <Choice

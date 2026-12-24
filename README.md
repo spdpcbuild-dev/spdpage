@@ -12,11 +12,47 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 
 - **Themes** with a live preview: Nebula, Orbit, Glass, or the original look. A theme is a folder with colours, wallpaper and icons.
 - **Editing in the browser:** shortcuts, options for Homepage's service widgets, sections, bookmarks, hosts and whole files, saved to the same YAML with undo
-- **Hosts panel:** CPU, load, memory, temperature, uptime and every disk's used and total space, for several machines, from the machine itself, Glances or Beszel
+- **Hosts panel:** up to 10 machines with CPU, memory, temperature, uptime and their disks, read locally, from [Beszel](https://beszel.dev/) or from [Glances](https://github.com/nicolargo/glances). See [Monitoring several machines](#monitoring-several-machines)
+- **Forms instead of YAML** for weather (search for your town), clock, search and the page settings, with links to the pages that give API keys
+- **Six languages:** English, Polish, German, Spanish, French and Italian, chosen in the settings
+- **About 4900 application icons** in the image, picked automatically for a new shortcut
 - **Backup** and restore as one ZIP; passwords and keys only encrypted, and only when you ask
 - Wallpaper upload, foldable sections, bookmarks in menus, layouts for phones and desktops
 
 Existing Homepage configuration is used as it is. See [docs/spdpage.md](docs/spdpage.md).
+
+## Monitoring several machines
+
+Everything is set in the browser: **Edit > Hosts and disks > Add host**. SPDpage only reads the data; it installs nothing on the other machines.
+
+| Source           | For                                         | You enter                                                    |
+| ---------------- | ------------------------------------------- | ------------------------------------------------------------ |
+| **This machine** | the machine SPDpage runs on                 | paths of disks mounted into the container                    |
+| **Beszel**       | machines a Beszel hub already watches       | address of the hub, login, password, the system's name       |
+| **Glances**      | any machine with Glances in web server mode | address with port 61208, and a login if Glances asks for one |
+
+Shown for each host, as far as the source reports it:
+
+- CPU use and load, free and total memory, temperature with your own warning level, uptime
+- every disk with used and total space and a warning level, under headings of your choice such as `[Archive]`
+- when a host does not answer, the reason: wrong login, wrong address, unknown system name or a stopped agent
+
+A host can always be visible or wait under the **Other hosts** button.
+
+### Disks of a machine watched by Beszel
+
+The Beszel agent reports only the system disk until you add the others to it. With the agent in Docker, mount a folder of each disk; the name after the double underscore is the one shown:
+
+```yaml
+volumes:
+  - /mnt/disk1/.beszel:/extra-filesystems/sdb1__Films:ro
+```
+
+With the agent as a system service, set `EXTRA_FILESYSTEMS=/mnt/disk1__Films`. Then leave **Disks** empty in SPDpage to see all of them, or list the ones you want by these names. The host form has these lines ready to copy. More in the [Beszel documentation](https://beszel.dev/guide/additional-disks).
+
+### Disks of a machine with Glances
+
+If Glances runs in Docker, mount the machine's file system into it (`-v /:/rootfs:ro`); its disks then appear as `/rootfs/...`. The full command is in [docs/spdpage.md](docs/spdpage.md#add-a-second-host). Do not open the Glances port to the internet.
 
 ## Planned for 1.0
 

@@ -20,7 +20,8 @@
         "secret": true
       }
     ],
-    "fields": ["queries", "blocked", "filtered", "latency"]
+    "fields": ["queries", "blocked", "filtered", "latency"],
+    "help": "The username and password are the same as used to login to the web interface."
   },
   "apcups": {
     "title": "APC UPS Monitoring",
@@ -82,7 +83,8 @@
         "secret": true
       }
     ],
-    "fields": ["apps", "synced", "outOfSync", "healthy", "progressing", "degraded", "suspended", "missing"]
+    "fields": ["apps", "synced", "outOfSync", "healthy", "progressing", "degraded", "suspended", "missing"],
+    "link": "https://argo-cd.readthedocs.io/en/latest/developer-guide/api-docs/#authorization"
   },
   "atsumeru": {
     "title": "Atsumeru",
@@ -105,7 +107,8 @@
         "secret": true
       }
     ],
-    "fields": ["series", "archives", "chapters", "categories"]
+    "fields": ["series", "archives", "chapters", "categories"],
+    "help": "Define same username and password that is used for login from web or supported apps"
   },
   "audiobookshelf": {
     "title": "Audiobookshelf",
@@ -123,7 +126,8 @@
         "secret": true
       }
     ],
-    "fields": ["podcasts", "podcastsDuration", "books", "booksDuration"]
+    "fields": ["podcasts", "podcastsDuration", "books", "booksDuration"],
+    "help": "You can find your API token by logging into the Audiobookshelf web app as an admin, go to the config → users page, and click on your account."
   },
   "authentik": {
     "title": "Authentik",
@@ -148,7 +152,8 @@
         "note": "optional, default is 1"
       }
     ],
-    "fields": ["users", "loginsLast24H", "failedLoginsLast24H", "authorizationsLast24H"]
+    "fields": ["users", "loginsLast24H", "failedLoginsLast24H", "authorizationsLast24H"],
+    "help": "You will need to generate an API token for an existing user under Admin Portal > Directory > Tokens & App passwords. Make sure to set Intent to \"API Token\". The account you made the API token for also needs the following Assigned global permissions in Authentik:"
   },
   "autobrr": {
     "title": "Autobrr",
@@ -166,7 +171,8 @@
         "secret": true
       }
     ],
-    "fields": ["approvedPushes", "rejectedPushes", "filters", "indexers"]
+    "fields": ["approvedPushes", "rejectedPushes", "filters", "indexers"],
+    "help": "Find your API key under Settings > API Keys. Read-only permissions are required for Filters, Releases and Indexers."
   },
   "azuredevops": {
     "title": "Azure DevOps",
@@ -214,7 +220,9 @@
         "secret": true
       }
     ],
-    "fields": ["result", "status", "totalPrs", "myPrs", "approved"]
+    "fields": ["result", "status", "totalPrs", "myPrs", "approved"],
+    "help": "You will need to generate a personal access token for an existing user, see the azure documentation",
+    "link": "https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops&tabs=Windows#create-a-pat"
   },
   "backrest": {
     "title": "Backrest",
@@ -266,7 +274,8 @@
         "secret": true
       }
     ],
-    "fields": ["missingEpisodes", "missingMovies"]
+    "fields": ["missingEpisodes", "missingMovies"],
+    "help": "Find your API key under Settings > General."
   },
   "beszel": {
     "title": "Beszel",
@@ -345,7 +354,8 @@
         "secret": true
       }
     ],
-    "fields": []
+    "fields": [],
+    "help": "The widget authenticates with your Booklore credentials to surface total libraries, books, and reading progress counts for your account."
   },
   "bookorbit": {
     "title": "BookOrbit",
@@ -387,7 +397,8 @@
         "note": "optional, takes precedence over username/password"
       }
     ],
-    "fields": ["books", "authors", "series", "storage", "reading", "finished"]
+    "fields": ["books", "authors", "series", "storage", "reading", "finished"],
+    "help": "API key authentication requires BookOrbit 3.8.0 or later."
   },
   "caddy": {
     "title": "Caddy",
@@ -488,7 +499,8 @@
         "secret": true
       }
     ],
-    "fields": ["diffsDetected", "totalObserved"]
+    "fields": ["diffsDetected", "totalObserved"],
+    "help": "Find your API key under Settings > API."
   },
   "channelsdvrserver": {
     "title": "Channels DVR Server",
@@ -528,7 +540,8 @@
         "secret": true
       }
     ],
-    "fields": []
+    "fields": [],
+    "link": "https://docs.checkmk.com/latest/en/rest_api.html?lquery=api#bearerauth"
   },
   "cloudflared": {
     "title": "Cloudflare Tunnels",
@@ -554,7 +567,9 @@
         "note": "api token with `Account.Cloudflare Tunnel:Read` https://dash.cloudflare.com/profile/api-tokens"
       }
     ],
-    "fields": ["status", "origin_ip"]
+    "fields": ["status", "origin_ip"],
+    "help": "As of v0.6.10 this widget no longer accepts a Cloudflare global API key (or account email) due to security concerns. Instead, you should setup an API token which only requires the permissions Account.Cloudflare Tunnel:Read.",
+    "link": "https://dash.cloudflare.com/profile/api-tokens"
   },
   "coinmarketcap": {
     "title": "Coin Market Cap",
@@ -585,7 +600,9 @@
         "note": "Optional"
       }
     ],
-    "fields": []
+    "fields": [],
+    "help": "Get your API key from your CoinMarketCap Pro Dashboard.",
+    "link": "https://coinmarketcap.com/api"
   },
   "crowdsec": {
     "title": "Crowdsec",
@@ -609,7 +626,9 @@
         "secret": true
       }
     ],
-    "fields": ["alerts", "bans"]
+    "fields": ["alerts", "bans"],
+    "help": "See the crowdsec docs for information about registering a machine, in most instances you can use the default credentials (/etc/crowdsec/localapicredentials.yaml). alerts counts alerts raised by your own engine in the last 24 hours.",
+    "link": "https://docs.crowdsec.net/docs/local_api/intro/#machines"
   },
   "customapi": {
     "title": "Custom API",
@@ -698,7 +717,8 @@
         "note": "optional, defaults to false"
       }
     ],
-    "fields": ["leech", "download", "seed", "upload"]
+    "fields": ["leech", "download", "seed", "upload"],
+    "help": "Uses the same password used to login to the webui, see the deluge FAQ."
   },
   "develancacheui": {
     "title": "DeveLanCacheUI",
@@ -740,7 +760,8 @@
         "note": "optional"
       }
     ],
-    "fields": ["uptime", "volumeAvailable", "resources.cpu", "resources.mem"]
+    "fields": ["uptime", "volumeAvailable", "resources.cpu", "resources.mem"],
+    "help": "To access these system metrics you need to connect to the DiskStation (DSM) with an account that is a member of the default Administrators group. In order to keep the security impact as small as possible we can set the account in DSM up to limit the user's permissions inside the Synology system. Set up a strong password for the new user 3. On the Permissions tab check the top box for No Access, effectively prohibiting the user from accessing anything in the shared folders. 5."
   },
   "dispatcharr": {
     "title": "Dispatcharr",
@@ -911,7 +932,8 @@
         "note": "optional, defaults to true"
       }
     ],
-    "fields": ["movies", "series", "episodes", "songs"]
+    "fields": ["movies", "series", "episodes", "songs"],
+    "help": "You can create an API key from inside Emby at Settings > Advanced > Api Keys."
   },
   "esphome": {
     "title": "ESPHome",
@@ -1010,7 +1032,8 @@
         "note": "If using Proxy header authentication"
       }
     ],
-    "fields": ["available", "used", "total"]
+    "fields": ["available", "used", "total"],
+    "help": "If you are using Proxy header authentication you have to set authHeader and username."
   },
   "fileflows": {
     "title": "Fileflows",
@@ -1036,7 +1059,8 @@
         "note": "required for version 2"
       }
     ],
-    "fields": ["queue", "processing", "processed", "time"]
+    "fields": ["queue", "processing", "processed", "time"],
+    "help": "Use the token shown there as the key."
   },
   "firefly": {
     "title": "Firefly III",
@@ -1054,7 +1078,8 @@
         "secret": true
       }
     ],
-    "fields": ["networth", "budget"]
+    "fields": ["networth", "budget"],
+    "help": "Find your API key under Options > Profile > OAuth > Personal Access Tokens."
   },
   "flood": {
     "title": "Flood",
@@ -1102,7 +1127,9 @@
         "secret": true
       }
     ],
-    "fields": ["subscriptions", "unread"]
+    "fields": ["subscriptions", "unread"],
+    "help": "Please refer to Enable the API in FreshRSS for the \"API password\" to be entered in the password field.",
+    "link": "https://freshrss.github.io/FreshRSS/en/users/06_Mobile_access.html#enable-the-api-in-freshrss"
   },
   "frigate": {
     "title": "Frigate",
@@ -1215,7 +1242,9 @@
         "secret": true
       }
     ],
-    "fields": ["gross_percent_today", "gross_percent_1y", "gross_percent_max", "net_worth"]
+    "fields": ["gross_percent_today", "gross_percent_1y", "gross_percent_max", "net_worth"],
+    "help": "Authentication requires manually obtaining a Bearer token which can be obtained by make a POST request to the API e.g.",
+    "link": "https://github.com/ghostfolio/ghostfolio#authorization-bearer-token"
   },
   "gitea": {
     "title": "Gitea",
@@ -1233,7 +1262,9 @@
         "secret": true
       }
     ],
-    "fields": ["repositories", "notifications", "issues", "pulls"]
+    "fields": ["repositories", "notifications", "issues", "pulls"],
+    "help": "API token requires notifications, repository and issue permissions. See the gitea documentation for details on generating tokens.",
+    "link": "https://docs.gitea.com/development/api-usage#generating-and-listing-api-tokens"
   },
   "gitlab": {
     "title": "Gitlab",
@@ -1256,7 +1287,9 @@
         "example": "123456"
       }
     ],
-    "fields": ["events", "issues", "merges", "projects"]
+    "fields": ["events", "issues", "merges", "projects"],
+    "help": "API requires a personal access token with either readapi` or api permission.",
+    "link": "https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token"
   },
   "glances": {
     "title": "Glances",
@@ -1356,7 +1389,8 @@
         "note": "optional, default is 1"
       }
     ],
-    "fields": ["public_ip", "region", "country", "port_forwarded"]
+    "fields": ["public_ip", "region", "country", "port_forwarded"],
+    "help": "Note that to use the api key method, you must add the route GET /v1/publicip/ip to the routes array in your Gluetun config.toml."
   },
   "gotify": {
     "title": "Gotify",
@@ -1374,7 +1408,8 @@
         "secret": true
       }
     ],
-    "fields": ["apps", "clients", "messages"]
+    "fields": ["apps", "clients", "messages"],
+    "help": "Get a Gotify client token from an existing client or create a new one on your Gotify admin page."
   },
   "grafana": {
     "title": "Grafana",
@@ -1464,7 +1499,9 @@
         "secret": true
       }
     ],
-    "fields": ["name", "address", "last_seen", "status"]
+    "fields": ["name", "address", "last_seen", "status"],
+    "help": "You will need to generate an API access token from the command line using headscale apikeys create command.",
+    "link": "https://headscale.net/ref/remote-cli/#create-an-api-key"
   },
   "healthchecks": {
     "title": "Health checks",
@@ -1489,7 +1526,8 @@
         "note": "optional, if not included total statistics for all checks is shown"
       }
     ],
-    "fields": ["status", "last_ping"]
+    "fields": ["status", "last_ping"],
+    "help": "To use the Health Checks widget, you first need to generate an API key. 1. Click on API key (read-only) and then click Create. 3. Copy the API key that is generated for you."
   },
   "homeassistant": {
     "title": "Home Assistant",
@@ -1511,7 +1549,8 @@
         "kind": "yaml"
       }
     ],
-    "fields": ["people_home", "lights_on", "switches_on"]
+    "fields": ["people_home", "lights_on", "switches_on"],
+    "help": "You will need to generate a long-lived access token for an existing Home Assistant user in its profile."
   },
   "homebox": {
     "title": "Homebox",
@@ -1534,7 +1573,8 @@
         "secret": true
       }
     ],
-    "fields": ["items", "totalWithWarranty", "locations", "labels", "users", "totalValue"]
+    "fields": ["items", "totalWithWarranty", "locations", "labels", "users", "totalValue"],
+    "help": "Uses the same username and password used to login from the web."
   },
   "homebridge": {
     "title": "Homebridge",
@@ -1599,7 +1639,8 @@
         "note": "optional, default is 1"
       }
     ],
-    "fields": ["users", "photos", "videos", "storage"]
+    "fields": ["users", "photos", "videos", "storage"],
+    "help": "Find your API key under Account Settings > API Keys. The key should have the server.statistics permission."
   },
   "jackett": {
     "title": "Jackett",
@@ -1619,7 +1660,8 @@
         "note": "optional"
       }
     ],
-    "fields": ["configured", "errored"]
+    "fields": ["configured", "errored"],
+    "help": "If Jackett has an admin password set, you must set the password field for the widget to work."
   },
   "jdownloader": {
     "title": "JDownloader",
@@ -1709,7 +1751,8 @@
         "note": "optional, defaults to true"
       }
     ],
-    "fields": ["movies", "series", "episodes", "songs", "albums"]
+    "fields": ["movies", "series", "episodes", "songs", "albums"],
+    "help": "You can create an API key from inside the Jellyfin Administration Dashboard under Advanced > API Keys."
   },
   "jellystat": {
     "title": "Jellystat",
@@ -1734,7 +1777,8 @@
         "note": "optional, defaults to 30"
       }
     ],
-    "fields": ["songs", "movies", "episodes", "other"]
+    "fields": ["songs", "movies", "episodes", "other"],
+    "help": "You can create an API key from inside Jellystat at Settings > API Key."
   },
   "karakeep": {
     "title": "Karakeep",
@@ -1752,7 +1796,8 @@
         "secret": true
       }
     ],
-    "fields": ["bookmarks", "favorites", "archived", "highlights", "lists", "tags"]
+    "fields": ["bookmarks", "favorites", "archived", "highlights", "lists", "tags"],
+    "help": "Generate an API key for your user at User Settings > API Keys."
   },
   "kavita": {
     "title": "Kavita",
@@ -1783,7 +1828,8 @@
         "note": "Optional, e.g. if not using username and password"
       }
     ],
-    "fields": ["seriesCount", "totalFiles"]
+    "fields": ["seriesCount", "totalFiles"],
+    "help": "Uses the same admin role username and password used to login from the web."
   },
   "komga": {
     "title": "Komga",
@@ -1814,7 +1860,8 @@
         "note": "optional"
       }
     ],
-    "fields": ["libraries", "series", "books"]
+    "fields": ["libraries", "series", "books"],
+    "help": "Uses the same username and password used to login from the web."
   },
   "komodo": {
     "title": "Komodo",
@@ -1852,7 +1899,8 @@
         "note": "optional, default: false"
       }
     ],
-    "fields": ["total", "running", "stopped", "unhealthy", "unknown"]
+    "fields": ["total", "running", "stopped", "unhealthy", "unknown"],
+    "help": "The api key and secret can be found in the Komodo settings."
   },
   "kopia": {
     "title": "Kopia",
@@ -1907,7 +1955,8 @@
         "secret": true
       }
     ],
-    "fields": ["wanted", "queued", "artists"]
+    "fields": ["wanted", "queued", "artists"],
+    "help": "Find your API key under Settings > General."
   },
   "linkwarden": {
     "title": "Linkwarden",
@@ -2033,7 +2082,8 @@
         "note": "only required if version > 1, defaults to 1"
       }
     ],
-    "fields": ["recipes", "users", "categories", "tags"]
+    "fields": ["recipes", "users", "categories", "tags"],
+    "help": "Generate a user API key under Profile > Manage Your API Tokens > Generate."
   },
   "medusa": {
     "title": "Medusa",
@@ -2074,7 +2124,8 @@
         "secret": true
       }
     ],
-    "fields": ["uptime", "cpuLoad", "memoryUsed", "numberOfLeases"]
+    "fields": ["uptime", "cpuLoad", "memoryUsed", "numberOfLeases"],
+    "link": "https://help.mikrotik.com/docs/display/ROS/REST+API#RESTAPI-Overview"
   },
   "minecraft": {
     "title": "Minecraft",
@@ -2104,7 +2155,8 @@
         "secret": true
       }
     ],
-    "fields": ["unread", "read"]
+    "fields": ["unread", "read"],
+    "help": "Api key is found under Settings > API keys"
   },
   "mjpeg": {
     "title": "MJPEG",
@@ -2128,7 +2180,8 @@
         "example": "http://moonraker.host.or.ip:port"
       }
     ],
-    "fields": ["printer_state", "print_status", "print_progress", "layers"]
+    "fields": ["printer_state", "print_status", "print_progress", "layers"],
+    "link": "https://moonraker.readthedocs.io/en/latest/web_api/#authorization"
   },
   "mylar": {
     "title": "Mylar3",
@@ -2194,7 +2247,8 @@
         "example": "randomsalt"
       }
     ],
-    "fields": []
+    "fields": [],
+    "help": "For detailed information about how to generate the token see http://www.subsonic.org/pages/api.jsp."
   },
   "netalertx": {
     "title": "NetAlertX",
@@ -2220,7 +2274,8 @@
         "note": "optional, default is 1"
       }
     ],
-    "fields": ["total", "connected", "new_devices", "down_alerts"]
+    "fields": ["total", "connected", "new_devices", "down_alerts"],
+    "help": "Provide the APITOKEN` (f.k.a. SYNCapitoken) as the key in your config."
   },
   "netbird": {
     "title": "NetBird",
@@ -2238,7 +2293,9 @@
         "secret": true
       }
     ],
-    "fields": ["online", "users", "login_expired"]
+    "fields": ["online", "users", "login_expired"],
+    "help": "You will need a personal access token from an account with the Admin role, preferably a service user.",
+    "link": "https://docs.netbird.io/manage/public-api"
   },
   "netdata": {
     "title": "Netdata",
@@ -2268,7 +2325,8 @@
         "secret": true
       }
     ],
-    "fields": ["cpuload", "memoryusage", "freespace", "activeusers", "numfiles", "numshares"]
+    "fields": ["cpuload", "memoryusage", "freespace", "activeusers", "numfiles", "numshares"],
+    "help": "Use username & password, or the NC-Token key. Information about the token can be found under Settings > System. If both are provided, NC-Token will be used."
   },
   "nextdns": {
     "title": "NextDNS",
@@ -2286,7 +2344,8 @@
         "secret": true
       }
     ],
-    "fields": []
+    "fields": [],
+    "help": "Api key is found under Account > API, profile ID is found under Setup > Endpoints > ID"
   },
   "npm": {
     "title": "Nginx Proxy Manager",
@@ -2309,7 +2368,8 @@
         "secret": true
       }
     ],
-    "fields": ["enabled", "disabled", "total"]
+    "fields": ["enabled", "disabled", "total"],
+    "help": "Use a \"view-only\" user for the username and password."
   },
   "ntfy": {
     "title": "ntfy",
@@ -2328,7 +2388,8 @@
         "note": "required"
       }
     ],
-    "fields": ["title", "message", "priority", "lastReceived", "tags"]
+    "fields": ["title", "message", "priority", "lastReceived", "tags"],
+    "help": "For private instances or access-controlled topics, you can authenticate using either a Bearer token (ntfy access token) or Basic auth (username/password)."
   },
   "nzbget": {
     "title": "NZBget",
@@ -2351,7 +2412,8 @@
         "secret": true
       }
     ],
-    "fields": ["rate", "remaining", "downloaded"]
+    "fields": ["rate", "remaining", "downloaded"],
+    "help": "This widget uses the same authentication method as your browser when logging in (HTTP Basic Auth), and is often referred to as the ControlUsername and ControlPassword inside of Nzbget documentation."
   },
   "octoprint": {
     "title": "OctoPrint",
@@ -2415,7 +2477,8 @@
         "secret": true
       }
     ],
-    "fields": ["pending", "approved", "available"]
+    "fields": ["pending", "approved", "available"],
+    "help": "Find your API key under Settings > Configuration > General."
   },
   "opendtu": {
     "title": "OpenDTU",
@@ -2516,7 +2579,8 @@
         "note": "optional, defaults to wan"
       }
     ],
-    "fields": ["cpu", "memory", "wanUpload", "wanDownload"]
+    "fields": ["cpu", "memory", "wanUpload", "wanDownload"],
+    "help": "The API key & secret can be generated via the webui by creating a new user at System/Access/Users. Ensure \"Generate a scrambled password to prevent local database logins for this user\" is checked and then edit the effective privileges selecting only: Finally, create a new API key which will download an apikey.txt file with your key and secret in it. Use the values as the username and password fields, respectively, in your homepage config."
   },
   "pangolin": {
     "title": "Pangolin",
@@ -2539,7 +2603,8 @@
         "example": "your-org-id"
       }
     ],
-    "fields": ["sites", "resources", "targets", "traffic", "in", "out"]
+    "fields": ["sites", "resources", "targets", "traffic", "in", "out"],
+    "link": "https://docs.pangolin.net/self-host/advanced/integration-api"
   },
   "paperlessngx": {
     "title": "Paperless-ngx",
@@ -2562,7 +2627,9 @@
         "secret": true
       }
     ],
-    "fields": ["total", "inbox"]
+    "fields": ["total", "inbox"],
+    "help": "Use username & password, or the token key. Information about the token can be found in the Paperless-ngx API documentation. If both are provided, the token will be used.",
+    "link": "https://docs.paperless-ngx.com/api/#authorization"
   },
   "peanut": {
     "title": "PeaNUT",
@@ -2636,7 +2703,9 @@
         "note": "optional, defaults to 1 for api v1"
       }
     ],
-    "fields": ["load", "memory", "temp", "wanStatus", "wanIP", "disk"]
+    "fields": ["load", "memory", "temp", "wanStatus", "wanIP", "disk"],
+    "help": "There are two currently supported authentication modes: 'Local Database' and 'API Key' (v2) / 'API Token' (v1). For 'Local Database', use username and password with the credentials of an admin user. The specifics of using the API key / token depend on the version of the pfSense API, see the config examples below. Do not use both headers and username / password.",
+    "link": "https://github.com/jaredhendrickson13/pfsense-api"
   },
   "photoprism": {
     "title": "PhotoPrism",
@@ -2667,7 +2736,8 @@
         "note": "required only if using app passwords"
       }
     ],
-    "fields": ["albums", "photos", "videos", "people"]
+    "fields": ["albums", "photos", "videos", "people"],
+    "help": "Authentication is possible via app passwords or username/password."
   },
   "pihole": {
     "title": "PiHole",
@@ -2713,7 +2783,8 @@
         "secret": true
       }
     ],
-    "fields": ["events", "plants", "photos", "species"]
+    "fields": ["events", "plants", "photos", "species"],
+    "help": "API key can be created from the REST API."
   },
   "plex": {
     "title": "Plex",
@@ -2732,7 +2803,8 @@
         "note": "see https://www.plexopedia.com/plex-media-server/general/plex-token/"
       }
     ],
-    "fields": ["streams", "albums", "movies", "tv"]
+    "fields": ["streams", "albums", "movies", "tv"],
+    "link": "https://www.plexopedia.com/plex-media-server/general/plex-token/"
   },
   "portainer": {
     "title": "Portainer",
@@ -2762,7 +2834,9 @@
         "secret": true
       }
     ],
-    "fields": []
+    "fields": [],
+    "help": "In order to generate an API key, please follow the steps outlined here https://docs.portainer.io/api/access.",
+    "link": "https://docs.portainer.io/api/access"
   },
   "prometheus": {
     "title": "Prometheus",
@@ -2815,7 +2889,8 @@
         "secret": true
       }
     ],
-    "fields": ["numberOfGrabs", "numberOfQueries", "numberOfFailGrabs", "numberOfFailQueries"]
+    "fields": ["numberOfGrabs", "numberOfQueries", "numberOfFailGrabs", "numberOfFailQueries"],
+    "help": "Find your API key under Settings > General."
   },
   "proxmox": {
     "title": "Proxmox",
@@ -2845,7 +2920,8 @@
         "note": "optional"
       }
     ],
-    "fields": ["vms", "lxc", "resources.cpu", "resources.mem"]
+    "fields": ["vms", "lxc", "resources.cpu", "resources.mem"],
+    "help": "See the Proxmox configuration documentation for details on creating API tokens. Use username@pam!Token ID as the username (e.g api@pam!homepage) setting and Secret as the password setting."
   },
   "proxmoxbackupserver": {
     "title": "Proxmox Backup Server",
@@ -2875,7 +2951,8 @@
         "note": "optional; if omitted, will display a combination of all datastores used / total"
       }
     ],
-    "fields": ["datastore_usage", "failed_tasks_24h", "cpu_usage", "memory_usage"]
+    "fields": ["datastore_usage", "failed_tasks_24h", "cpu_usage", "memory_usage"],
+    "help": "Create a user and an API token similar to the Proxmox VE description. The \"Audit\" role is required for both the user and token (not group)."
   },
   "pterodactyl": {
     "title": "Pterodactyl",
@@ -2994,7 +3071,8 @@
         "note": "optional, defaults to false"
       }
     ],
-    "fields": ["leech", "download", "seed", "upload", "complete"]
+    "fields": ["leech", "download", "seed", "upload", "complete"],
+    "help": "Authenticate using the WebUI username and password or the API Key (qBittorrent ≥ v5.2.0). API Key is located in Options > WebUI > Authentication > API Key."
   },
   "qnap": {
     "title": "QNAP",
@@ -3042,7 +3120,8 @@
         "note": "optional; omit for aggregated stats across all instances"
       }
     ],
-    "fields": ["leech", "download", "seed", "upload", "total", "errored", "ratio", "freeSpace"]
+    "fields": ["leech", "download", "seed", "upload", "total", "errored", "ratio", "freeSpace"],
+    "help": "Generate an API key in qui under Settings → API Keys."
   },
   "radarr": {
     "title": "Radarr",
@@ -3067,7 +3146,8 @@
         "note": "optional, defaults to false"
       }
     ],
-    "fields": ["wanted", "missing", "queued", "movies"]
+    "fields": ["wanted", "missing", "queued", "movies"],
+    "help": "Find your API key under Settings > General."
   },
   "readarr": {
     "title": "Readarr",
@@ -3085,7 +3165,8 @@
         "secret": true
       }
     ],
-    "fields": ["wanted", "queued", "books"]
+    "fields": ["wanted", "queued", "books"],
+    "help": "Find your API key under Settings > General."
   },
   "romm": {
     "title": "Romm",
@@ -3117,7 +3198,8 @@
         "note": "required if no token (v5.5.0+)"
       }
     ],
-    "fields": ["platforms", "totalRoms", "saves", "states", "screenshots", "totalfilesize"]
+    "fields": ["platforms", "totalRoms", "saves", "states", "screenshots", "totalfilesize"],
+    "help": "RomM 5.5.0 and later need user credentials or a Client API Token with the roms.read scope."
   },
   "rutorrent": {
     "title": "ruTorrent",
@@ -3162,7 +3244,8 @@
         "secret": true
       }
     ],
-    "fields": ["rate", "queue", "timeleft"]
+    "fields": ["rate", "queue", "timeleft"],
+    "help": "Find your API key under Config > General."
   },
   "scrutiny": {
     "title": "Scrutiny",
@@ -3192,7 +3275,8 @@
         "secret": true
       }
     ],
-    "fields": ["pending", "approved", "available", "completed", "processing", "issues"]
+    "fields": ["pending", "approved", "available", "completed", "processing", "issues"],
+    "help": "Find your API key under Settings > General > API Key."
   },
   "slskd": {
     "title": "Slskd",
@@ -3210,7 +3294,8 @@
         "secret": true
       }
     ],
-    "fields": ["slskStatus", "updateStatus", "downloads", "uploads", "sharedFiles"]
+    "fields": ["slskStatus", "updateStatus", "downloads", "uploads", "sharedFiles"],
+    "help": "Generate an API key for slskd with openssl rand -base64 48. Add it to your path/to/config/slskd.yml in web > authentication > apikeys`:"
   },
   "sonarr": {
     "title": "Sonarr",
@@ -3235,7 +3320,8 @@
         "note": "optional, defaults to false"
       }
     ],
-    "fields": ["wanted", "queued", "series"]
+    "fields": ["wanted", "queued", "series"],
+    "help": "Find your API key under Settings > General."
   },
   "sparkyfitness": {
     "title": "SparkyFitness",
@@ -3322,7 +3408,8 @@
         "secret": true
       }
     ],
-    "fields": ["wanted", "queued", "leagues"]
+    "fields": ["wanted", "queued", "leagues"],
+    "help": "Find your API key under Settings > General."
   },
   "stash": {
     "title": "Stash",
@@ -3355,7 +3442,8 @@
       "movies",
       "tags",
       "oCount"
-    ]
+    ],
+    "help": "Find your API key from inside Stash at Settings > Security > API Key. Note that the API key is only required if your Stash instance has login credentials."
   },
   "stocks": {
     "title": "Stocks",
@@ -3378,7 +3466,8 @@
         "kind": "yaml"
       }
     ],
-    "fields": []
+    "fields": [],
+    "help": "You can sign up for a free api key at finnhub.io."
   },
   "strelaysrv": {
     "title": "Syncthing Relay Server",
@@ -3488,7 +3577,9 @@
       "is_external",
       "update_available",
       "tags"
-    ]
+    ],
+    "help": "You will need to generate an API access token from the keys page on the Tailscale dashboard.",
+    "link": "https://login.tailscale.com/admin/settings/keys"
   },
   "tandoor": {
     "title": "Tandoor",
@@ -3506,7 +3597,8 @@
         "secret": true
       }
     ],
-    "fields": ["users", "recipes", "keywords"]
+    "fields": ["users", "recipes", "keywords"],
+    "help": "Generate a user API key under Settings > API > Generate. For the token's scope, use read."
   },
   "tautulli": {
     "title": "Tautulli (Plex)",
@@ -3545,7 +3637,8 @@
         "note": "optional, defaults to true"
       }
     ],
-    "fields": []
+    "fields": [],
+    "help": "You can find the API key from inside Tautulli at Settings > Web Interface > API."
   },
   "tdarr": {
     "title": "Tdarr",
@@ -3609,7 +3702,8 @@
       "totalBlocked",
       "totalDropped",
       "totalClients"
-    ]
+    ],
+    "link": "https://github.com/TechnitiumSoftware/DnsServer/blob/master/APIDOCS.md#dashboard-api-calls"
   },
   "tracearr": {
     "title": "Tracearr",
@@ -3682,7 +3776,8 @@
         "note": "optional"
       }
     ],
-    "fields": ["routers", "services", "middleware"]
+    "fields": ["routers", "services", "middleware"],
+    "help": "If your traefik install requires authentication, include the username and password used to login to the web interface."
   },
   "transmission": {
     "title": "Transmission",
@@ -3712,7 +3807,8 @@
         "note": "Optional. Matches the value of \"rpc-url\" in your Transmission's settings.json file"
       }
     ],
-    "fields": ["leech", "download", "seed", "upload"]
+    "fields": ["leech", "download", "seed", "upload"],
+    "help": "Uses the same username and password used to login from the web."
   },
   "trilium": {
     "title": "Trilium",
@@ -3730,7 +3826,8 @@
         "secret": true
       }
     ],
-    "fields": ["version", "notesCount", "dbSize"]
+    "fields": ["version", "notesCount", "dbSize"],
+    "help": "Find (or create) your ETAPI key under Options > ETAPI > Create new ETAPI token."
   },
   "truenas": {
     "title": "TrueNas",
@@ -3783,7 +3880,9 @@
         "note": "defaults to scale, must be set to 'core' if using enablePools with TrueNAS Core"
       }
     ],
-    "fields": ["load", "uptime", "alerts"]
+    "fields": ["load", "uptime", "alerts"],
+    "help": "To create an API Key, follow the official TrueNAS documentation.",
+    "link": "https://www.truenas.com/docs/scale/scaletutorials/toptoolbar/managingapikeys/"
   },
   "tubearchivist": {
     "title": "Tube Archivist",
@@ -3838,7 +3937,8 @@
         "note": "required if using API key instead of username/password"
       }
     ],
-    "fields": ["uptime", "wan", "lan", "lan_users", "lan_devices", "wlan", "wlan_users", "wlan_devices"]
+    "fields": ["uptime", "wan", "lan", "lan_users", "lan_devices", "wlan", "wlan_users", "wlan_devices"],
+    "help": "When authenticating you will want to use a local account that has at least read privileges. If you enter e.g. incorrect credentials and receive an \"API Error\", you may need to recreate the container or restart the service to clear the cache."
   },
   "unifi_drive": {
     "title": "UniFi Drive",
@@ -3861,7 +3961,8 @@
         "secret": true
       }
     ],
-    "fields": ["total", "used", "available", "status"]
+    "fields": ["total", "used", "available", "status"],
+    "help": "Requires a local UniFi account with at least read privileges."
   },
   "unmanic": {
     "title": "Unmanic",
@@ -3937,7 +4038,8 @@
       "pool4UsedSpace",
       "pool4FreeSpace",
       "pool4UsedPercent"
-    ]
+    ],
+    "link": "https://docs.unraid.net/go/managing-api-keys"
   },
   "uptimekuma": {
     "title": "Uptime Kuma",
@@ -3972,7 +4074,8 @@
         "secret": true
       }
     ],
-    "fields": ["status", "uptime", "lastDown", "downDuration", "sitesUp", "sitesDown"]
+    "fields": ["status", "uptime", "lastDown", "downDuration", "sitesUp", "sitesDown"],
+    "help": "To generate an API key, select My Settings, and either Monitor-Specific API Key or Read-Only API Key. A Monitor-Specific API Key will provide the following detailed information for the selected monitor: A Read-Only API Key will provide a summary of all monitors in your account:"
   },
   "urbackup": {
     "title": "UrBackup",
@@ -4002,7 +4105,8 @@
         "note": "optional"
       }
     ],
-    "fields": ["ok", "errored", "noRecent", "totalUsed"]
+    "fields": ["ok", "errored", "noRecent", "totalUsed"],
+    "help": "Disk Usage shown is the total for all backups, regardless of permissions."
   },
   "vikunja": {
     "title": "Vikunja",
@@ -4058,7 +4162,8 @@
       "previousMonthlyCost",
       "thisMonthlyCost",
       "nextMonthlyCost"
-    ]
+    ],
+    "help": "If you're using more than one currency to record subscriptions then you should also have your \"Fixer API\" key set-up (Settings > Fixer API Key). > Please Note: The monthly cost displayed is the total cost of subscriptions in that month, not the \"monthly\" average cost. Get your API key under Profile > API Key."
   },
   "watchtower": {
     "title": "Watchtower",
@@ -4076,7 +4181,8 @@
         "secret": true
       }
     ],
-    "fields": ["containers_scanned", "containers_updated", "containers_failed"]
+    "fields": ["containers_scanned", "containers_updated", "containers_failed"],
+    "link": "https://watchtower.nickfedor.com/dev/advanced-features/metrics-api/"
   },
   "wgeasy": {
     "title": "Wg-Easy",
@@ -4202,7 +4308,8 @@
         "note": "optional, defaults to week"
       }
     ],
-    "fields": ["songs", "time", "artists"]
+    "fields": ["songs", "time", "artists"],
+    "help": "Find your API key under Settings > Account > Public token, click Generate if not yet generated, copy key after ?token=."
   },
   "zabbix": {
     "title": "Zabbix",
@@ -4220,6 +4327,7 @@
         "secret": true
       }
     ],
-    "fields": ["unclassified", "information", "warning", "average", "high", "disaster"]
+    "fields": ["unclassified", "information", "warning", "average", "high", "disaster"],
+    "link": "https://www.zabbix.com/documentation/current/en/manual/web_interface/frontend_sections/users/api_tokens"
   }
 }

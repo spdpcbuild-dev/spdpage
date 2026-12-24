@@ -22,6 +22,27 @@ for (const file of readdirSync(docs).filter((name) => name.endsWith(".md") && na
       }),
     ),
   ].filter((name) => typeof name === "string");
+  // Where to find the key: the sentences about it above the first example.
+  const help = text
+    .replace(/^---[\s\S]*?---/, "")
+    .split("```")[0]
+    .split(/\n\s*\n/)
+    .filter((part) => !/^\s*([|!#*-]|Learn more|Allowed fields)/.test(part))
+    .join(" ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_]{1,2}(\S[^`*]*?)[`*_]{1,2}/g, "$1")
+    .replace(/\s[-*]\s.*$/gm, "")
+    .replace(/\s+/g, " ")
+    .split(/(?<=[.!?])\s+(?=[A-Z])/)
+    .filter((sentence) =>
+      /(api[ -]?key|token|password|username|credential|permission|settings? >|account)/i.test(sentence),
+    )
+    .join(" ")
+    .slice(0, 480)
+    .trim();
+  const link = `${help} ${text}`
+    .match(/https:\/\/(?!api\.|example)[^\s)`"'>]*(?:api|token|key)[^\s)`"'>]*/i)?.[0]
+    .replace(/[.,]$/, "");
   for (const block of text.matchAll(/```yaml\n([\s\S]*?)```/g)) {
     const node = parseDocument(block[1]).get?.("widget");
     const type = node?.get?.("type");
@@ -45,7 +66,7 @@ for (const file of readdirSync(docs).filter((name) => name.endsWith(".md") && na
           note: note || undefined,
         };
       });
-    result[type] = { title, page: file.slice(0, -3), options, fields };
+    result[type] = { title, page: file.slice(0, -3), options, fields, help: help || undefined, link };
   }
 }
 

@@ -89,6 +89,7 @@ export default function Hosts({ hosts }) {
                 </button>
               )}
             </h2>
+            {!host.online && host.reason && <p className="sp-host-reason">{text(`host_${host.reason}`)}</p>}
             {host.online && (
               <div className="sp-readings">
                 <Reading
@@ -125,6 +126,16 @@ export default function Hosts({ hosts }) {
                 />
                 <Reading icon={FaRegClock} label={text("uptime")} value={duration(host.uptime, text)} />
               </div>
+            )}
+            {host.online && host.knownDisks && host.disks.some((disk) => disk.missing) && (
+              <p className="sp-host-reason">
+                {text("disksMissing")}{" "}
+                {host.disks
+                  .filter((disk) => disk.missing)
+                  .map((disk) => disk.path)
+                  .join(", ")}
+                . {text("disksKnown")} {host.knownDisks.join(", ") || "–"}.
+              </p>
             )}
             {diskGroups(host.disks).map(({ name, disks }) => (
               <div key={`${name}-${disks[0].path}`} className="sp-disk-group">

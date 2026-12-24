@@ -188,9 +188,11 @@ function Home({ initialSettings }) {
   const { data: bookmarks } = useSWR("/api/bookmarks");
   const { data: allWidgets } = useSWR("/api/widgets");
   // The host panel shows what these two show.
-  const widgets = showHosts
-    ? allWidgets?.filter((widget) => !["resources", "glances"].includes(widget.type))
-    : allWidgets;
+  const drawnElsewhere = [
+    ...(showHosts ? ["resources", "glances"] : []),
+    ...(spdpage.active ? ["greeting"] : []), // stands in the top bar, next to the name of the page
+  ];
+  const widgets = allWidgets?.filter((widget) => !drawnElsewhere.includes(widget.type));
 
   const servicesAndBookmarks = [...bookmarks.map((bg) => bg.bookmarks).flat(), ...getAllServices(services)].filter(
     (i) => i?.href,
@@ -426,6 +428,7 @@ function Home({ initialSettings }) {
         {spdpage.available && (
           <Bar
             title={initialSettings.title || "SPDpage"}
+            greetings={allWidgets?.filter((widget) => widget.type === "greeting").map((widget) => widget.options?.text)}
             bookmarks={bookmarks}
             settings={settings}
             onSearch={quicklaunchDisabled ? undefined : () => setSearching(true)}
@@ -436,7 +439,7 @@ function Home({ initialSettings }) {
           id="information-widgets"
           className={classNames(
             "flex flex-row flex-wrap justify-between z-20",
-            showHosts && !widgets?.length && "hidden",
+            spdpage.active && !widgets?.length && "hidden",
             headerStyles[headerStyle],
             settings.cardBlur !== undefined &&
               headerStyle === "boxed" &&

@@ -34,6 +34,12 @@ function normalizeDisks(disks) {
 
 const diskName = (path) => (path === "/" ? "/" : basename(path) || path);
 
+// "/mnt/disk1" and "DISK_1" are the same disk.
+const plainName = (path) =>
+  diskName(path)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, "");
+
 function deriveHosts(widgets) {
   const hosts = [];
   let local;
@@ -120,6 +126,8 @@ async function getJson(url, options = {}) {
   });
   try {
     const [status, , data] = await Promise.race([httpProxy(url, { method: "GET", ...options }), timeout]);
+    // httpProxy turns a failed connection into its own answer with status 500.
+    if (data?.error?.rawError) throw new Error(data.error.message);
     if (status !== 200) {
       const error = new Error(`HTTP ${status}`);
       error.status = status;
@@ -134,10 +142,14 @@ async function getJson(url, options = {}) {
 function chooseDisks(available, wanted) {
   if (!wanted.length) return available;
   return wanted.map(({ path, name, group }) => {
-    const found = available.find((disk) => disk.path === path || disk.name === path);
+    // Beszel and Glances often know a disk by the last part of its path only.
+    const last = plainName(path);
+    const found =
+      available.find((disk) => disk.path === path || disk.name === path) ??
+      available.find((disk) => path !== "/" && plainName(disk.path) === last);
     return found
-      ? { ...found, name: name ?? found.name, group }
-      : { path, name: name ?? diskName(path), group, used: null, total: null };
+      ? { ...found, name: name ?? diskName(path), group }
+      : { path, name: name ?? diskName(path), group, used: null, total: null, missing: true };
   });
 }
 
@@ -216,6 +228,7 @@ async function readGlances(host) {
     temperature: temperatures.length ? Math.max(...temperatures) : null,
     uptime: glancesUptime(uptime),
     disks: chooseDisks(available, host.disks),
+    knownDisks: available.map((disk) => disk.path),
   };
 }
 
@@ -252,7 +265,7 @@ async function readBeszel(host) {
   const system =
     items.find((item) => item.id === host.system) ?? items.find((item) => item.name?.toLowerCase() === wanted);
   if (!system) throw new Error("system not found");
-  if (system.status !== "up") return { online: false, disks: chooseDisks([], host.disks) };
+  if (system.status !== "up") return { online: false, reason: "down", disks: chooseDisks([], host.disks) };
   const filter = encodeURIComponent(`system="${system.id}" && type="1m"`);
   const stats = (await get(`system_stats/records?perPage=1&skipTotal=1&sort=-created&filter=${filter}`)).items?.[0]
     ?.stats;
@@ -277,7 +290,19 @@ async function readBeszel(host) {
     temperature: number(info.dt),
     uptime: number(info.u),
     disks: chooseDisks(available, host.disks),
+    knownDisks: available.map((disk) => disk.path),
   };
+}
+
+// What to tell the page. The full reason goes to the log only: it can hold an address.
+function reasonOf(error, host) {
+  const message = String(error?.message ?? error);
+  if (message === "missing url") return "url";
+  if (message === "system not found") return "system";
+  if (message === "timeout") return "timeout";
+  if ([400, 401, 403].includes(error?.status)) return "login";
+  if (error?.status || error instanceof SyntaxError) return host.type === "beszel" ? "notBeszel" : "notGlances";
+  return "unreachable";
 }
 
 const readers = { local: readLocal, glances: readGlances, beszel: readBeszel };
@@ -295,9 +320,8 @@ async function readHost(host, index) {
     if (host.type !== "local" && !/^https?:\/\//.test(host.url ?? "")) throw new Error("missing url");
     return { online: true, ...(await readers[host.type](host)), ...base };
   } catch (error) {
-    // The reason goes to the log only: it can hold an address.
-    logger.error("Host %s: %s", base.name || index, error.message);
-    return { ...base, online: false, disks: [] };
+    logger.error("Host %s: %s", base.name || index, error?.message ?? error);
+    return { ...base, online: false, reason: reasonOf(error, host), disks: [] };
   }
 }
 

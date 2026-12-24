@@ -1,7 +1,9 @@
 import { useTranslation } from "next-i18next/pages";
 import { useMemo } from "react";
 
-const en = {
+import { translations } from "./languages";
+
+export const en = {
   links: "Links",
   search: "Search",
   appearance: "Appearance",
@@ -69,6 +71,33 @@ const en = {
   placeEnd: "At the bottom",
   upcoming: "Coming up",
   nothingPlanned: "Nothing planned.",
+  host_down: "Beszel itself gets no data from this machine now. Check that the Beszel agent runs there.",
+  host_url: "Enter the full address, starting with http:// or https://.",
+  host_system:
+    "Beszel has no system with this name. Copy the name exactly as Beszel shows it, and check that this account can see it.",
+  host_timeout: "The address did not answer in time. Check the port and the firewall.",
+  host_login:
+    "Login refused. Check the user name and password. An account that only signs in through GitHub or Google has no password.",
+  host_notBeszel:
+    "Something answers at this address, but it is not Beszel. Use the address of the Beszel page, without anything after the port.",
+  host_notGlances:
+    "Something answers at this address, but not the Glances API. Check the port and the Glances version.",
+  host_unreachable:
+    "Nothing answers at this address. Check the address and the port. Use the machine's IP address: localhost here means the SPDpage container itself.",
+  disksMissing: "No reading for:",
+  disksKnown: "Disks reported:",
+  beszelDisks: "A disk is missing? How to add it in Beszel",
+  beszelDisksHelp:
+    "By itself the Beszel agent reports only the system disk. Others are added to the agent on the watched machine; then restart the agent and wait 1–2 minutes.",
+  beszelDocker:
+    "Agent in Docker: paste these lines under volumes: in the agent's stack. Each disk needs a folder named .beszel.",
+  beszelService: "Agent as a system service: run this block in a terminal on that machine.",
+  beszelExample: "Enter your own paths under Disks above and this example follows them.",
+  copy: "Copy",
+  copied: "Copied",
+  language: "Language",
+  partly: "partly translated",
+  languageLocked: "To change it, enter the edit password first.",
   otherHosts: "Other hosts",
   hostShow: "On the page",
   hostShown: "Always visible",
@@ -120,7 +149,25 @@ const en = {
   icon: "Icon",
   iconHelp: "Pick one, or type a file name or an address.",
   abbr: "Short label",
-  siteMonitor: "Address to check (optional)",
+  siteMonitor: "Status check (optional)",
+  siteMonitorHelp:
+    "Only if you want a mark on the tile that says whether the application answers. Usually the same address as above. Leave it empty for no mark.",
+  status: "Status marks on tiles",
+  status_hide: "Hide",
+  status_dot: "Dot",
+  status_time: "Response time",
+  general: "Page settings",
+  generalHelp: "Kept in settings.yaml. Theme and wallpaper are under the gear at the bottom of the page.",
+  headerHelp: "The row under the title: weather, clock, search and so on.",
+  asDefault: "Default",
+  keyHelp: "Where to find the key or login",
+  getKey: "Get the key",
+  town: "Town",
+  findTown: "Search",
+  searchingTown: "Searching…",
+  noTown: "No such town. Check the spelling.",
+  townFailed: "The search did not answer. You can type the coordinates below.",
+  townSource: "Towns:",
   widget: "Widget",
   noWidget: "No widget",
   optional: "optional",
@@ -203,7 +250,7 @@ const en = {
   update: "Update available:",
 };
 
-const pl = {
+export const pl = {
   links: "Skróty",
   search: "Szukaj",
   appearance: "Wygląd",
@@ -272,6 +319,30 @@ const pl = {
   placeEnd: "Na samym dole",
   upcoming: "Nadchodzące",
   nothingPlanned: "Nic nie zaplanowano.",
+  host_down: "Sam Beszel nie dostaje teraz danych z tej maszyny. Sprawdź, czy działa na niej agent Beszela.",
+  host_url: "Podaj pełny adres zaczynający się od http:// lub https://.",
+  host_system:
+    "Beszel nie ma systemu o tej nazwie. Przepisz nazwę dokładnie tak, jak pokazuje ją Beszel, i sprawdź, czy to konto go widzi.",
+  host_timeout: "Adres nie odpowiedział na czas. Sprawdź port i zaporę.",
+  host_login: "Logowanie odrzucone. Sprawdź login i hasło. Konto logowane tylko przez GitHuba lub Google nie ma hasła.",
+  host_notBeszel: "Pod tym adresem coś działa, ale to nie Beszel. Podaj adres strony Beszela, bez niczego za portem.",
+  host_notGlances: "Pod tym adresem coś działa, ale to nie API Glances. Sprawdź port i wersję Glances.",
+  host_unreachable:
+    "Pod tym adresem nic nie odpowiada. Sprawdź adres i port. Podaj adres IP maszyny: localhost oznacza tu sam kontener SPDpage.",
+  disksMissing: "Brak odczytu dla:",
+  disksKnown: "Zgłaszane dyski:",
+  beszelDisks: "Brakuje dysku? Jak dodać go w Beszelu",
+  beszelDisksHelp:
+    "Agent Beszela sam zgłasza tylko dysk systemowy. Pozostałe dopisuje się w agencie na monitorowanej maszynie, potem trzeba uruchomić agenta ponownie i odczekać 1–2 minuty.",
+  beszelDocker:
+    "Agent w Dockerze: wklej te linie pod volumes: w stacku agenta. Na każdym dysku musi być folder .beszel.",
+  beszelService: "Agent jako usługa systemowa: wykonaj ten blok w terminalu tamtej maszyny.",
+  beszelExample: "Wpisz swoje ścieżki powyżej w polu Dyski, a przykład się dopasuje.",
+  copy: "Kopiuj",
+  copied: "Skopiowano",
+  language: "Język",
+  partly: "częściowo",
+  languageLocked: "Żeby zmienić, najpierw podaj hasło edycji.",
   otherHosts: "Pozostałe hosty",
   hostShow: "Na stronie",
   hostShown: "Zawsze widoczny",
@@ -323,7 +394,25 @@ const pl = {
   icon: "Ikona",
   iconHelp: "Wybierz albo wpisz nazwę pliku lub adres.",
   abbr: "Skrót literowy",
-  siteMonitor: "Adres do sprawdzania (opcjonalnie)",
+  siteMonitor: "Kontrola działania (opcjonalnie)",
+  siteMonitorHelp:
+    "Tylko jeśli chcesz na kaflu znacznik, czy aplikacja odpowiada. Zwykle ten sam adres co wyżej. Puste pole: bez znacznika.",
+  status: "Znaczniki działania na kaflach",
+  status_hide: "Ukryj",
+  status_dot: "Kropka",
+  status_time: "Czas odpowiedzi",
+  general: "Ustawienia strony",
+  generalHelp: "Zapisywane w settings.yaml. Motyw i tapeta są pod ikoną koła zębatego na dole strony.",
+  headerHelp: "Wiersz pod nazwą strony: pogoda, zegar, wyszukiwarka i inne.",
+  asDefault: "Domyślnie",
+  keyHelp: "Skąd wziąć klucz lub dane logowania",
+  getKey: "Pobierz klucz",
+  town: "Miejscowość",
+  findTown: "Szukaj",
+  searchingTown: "Szukam…",
+  noTown: "Nie ma takiej miejscowości. Sprawdź pisownię.",
+  townFailed: "Wyszukiwarka nie odpowiada. Współrzędne możesz wpisać poniżej.",
+  townSource: "Miejscowości:",
   widget: "Widget",
   noWidget: "Bez widgetu",
   optional: "opcjonalnie",
@@ -410,7 +499,8 @@ export default function useText() {
   const { i18n } = useTranslation();
   const language = i18n?.language || "en";
   return useMemo(() => {
-    const table = language.toLowerCase().startsWith("pl") ? pl : en;
+    const short = language.slice(0, 2).toLowerCase();
+    const table = short === "pl" ? pl : (translations[short]?.text ?? en);
     return Object.assign((key) => table[key] ?? en[key] ?? key, { language });
   }, [language]);
 }

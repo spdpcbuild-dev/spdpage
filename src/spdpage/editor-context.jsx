@@ -122,6 +122,18 @@ export function EditorProvider({ children }) {
     [data, send],
   );
 
+  // For the settings panel, where the configuration may not be loaded yet.
+  const setLanguage = useCallback(
+    async (language) => {
+      const current = await load();
+      if (!current) return;
+      const change = { action: "general", values: { language }, revision: current.revision };
+      const result = await send("/api/spdpage/config", json("POST", change));
+      if (result) setData(result);
+    },
+    [load, send],
+  );
+
   const undo = useCallback(async () => {
     const result = await send("/api/spdpage/config", { method: "DELETE" });
     if (result) setData(result);
@@ -184,6 +196,7 @@ export function EditorProvider({ children }) {
             stop,
             load,
             run,
+            setLanguage,
             undo,
             send,
             openService,
@@ -205,6 +218,7 @@ export function EditorProvider({ children }) {
       stop,
       load,
       run,
+      setLanguage,
       undo,
       send,
       openService,
