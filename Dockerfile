@@ -31,12 +31,11 @@ RUN if [ "$CI" != "true" ]; then \
 # Runtime Stage
 # =========================
 FROM node:24-alpine AS runner
-LABEL org.opencontainers.image.title="Homepage"
-LABEL org.opencontainers.image.description="A self-hosted services landing page, with docker and service integrations."
-LABEL org.opencontainers.image.url="https://github.com/gethomepage/homepage"
-LABEL org.opencontainers.image.documentation='https://github.com/gethomepage/homepage/wiki'
-LABEL org.opencontainers.image.source='https://github.com/gethomepage/homepage'
-LABEL org.opencontainers.image.licenses='Apache-2.0'
+LABEL org.opencontainers.image.title="SPDpage"
+LABEL org.opencontainers.image.description="A self-hosted start page for homelabs. Modified version of Homepage."
+LABEL org.opencontainers.image.url="https://github.com/spdpcbuild-dev/spdpage"
+LABEL org.opencontainers.image.source="https://github.com/spdpcbuild-dev/spdpage"
+LABEL org.opencontainers.image.licenses="GPL-3.0-only"
 
 # Setup
 WORKDIR /app

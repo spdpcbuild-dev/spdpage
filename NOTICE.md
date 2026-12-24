@@ -1,0 +1,24 @@
+# Notice
+
+SPDpage is a modified version of Homepage.
+
+- Original work: Homepage, https://github.com/gethomepage/homepage
+- Forked from: release v2.11.0, commit 97a69822, on 2026-12-24
+- Original authors: the Homepage contributors; their commits are kept in this repository's history
+- Licence of the original and of SPDpage as a whole: GNU General Public License v3.0, see [LICENSE](LICENSE)
+
+The name and logo of Homepage belong to their owners. Logo files still present in this repository come from the original and will be replaced before the first release.
+
+## Changes
+
+| Date | Change |
+| --- | --- |
+| 2026-12-24 | Fork created. Removed the original's GitHub automation, funding and Crowdin settings. New README, notice and contributor files. Corrected the licence label of the Docker image to GPL-3.0. |
+
+## Bundled third-party parts
+
+- IBM Plex Mono, SIL Open Font License 1.1 (`src/styles/font/IBMPlexMono-LICENSE.txt`)
+- Manrope, SIL Open Font License 1.1, Copyright 2019-2021 The Manrope Project Authors (https://github.com/sharanda/manrope)
+- npm packages under their own licences, listed in `pnpm-lock.yaml`
+
+Product logos shown by the dashboard are trademarks of their owners.
