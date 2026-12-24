@@ -4,6 +4,8 @@ import { MdSearch } from "react-icons/md";
 import { useAppearance } from "../context";
 import useText from "../text";
 
+import { getStoredProvider, searchProviders } from "components/widgets/search/providers";
+
 const never = () => () => {};
 const onApple = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -14,6 +16,15 @@ export function Keys() {
       {apple ? "⌘K" : "Ctrl+K"}
     </kbd>
   );
+}
+
+// The mark of the search engine that the search window uses: the same choice as in quicklaunch.jsx.
+export function Provider({ quicklaunch, widget }) {
+  const stored = useSyncExternalStore(never, getStoredProvider, () => null);
+  const wanted = quicklaunch?.provider ?? widget?.options?.provider;
+  const provider = Array.isArray(wanted) ? (stored ?? searchProviders[wanted[0]]) : searchProviders[wanted];
+  if (!provider) return null;
+  return <provider.icon className="sp-provider" title={provider.name} />;
 }
 
 // The magnifier and the shortcut inside Homepage's own search field.

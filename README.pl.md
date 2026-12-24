@@ -8,7 +8,7 @@ Własna strona startowa dla homelabu: motywy, edycja z przeglądarki i monitorin
 
 SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/homepage)**, wydzielona z wydania 2.11.0 w dniu 24.12.2026. To niezależny projekt, niezwiązany z autorami Homepage i przez nich nie firmowany. Zobacz [NOTICE.md](NOTICE.md) (po angielsku).
 
-> **Stan: wczesny rozwój.** Do wersji 1.0 zostaw sobie dotychczasowy kontener Homepage.
+> Przechodzisz z Homepage? Najpierw skopiuj folder `config`. Powrót to zmiana jednej linii.
 
 ![SPDpage z motywem Nebula](docs/screenshots/desktop-nebula.webp)
 
@@ -98,7 +98,7 @@ Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `imag
 docker compose pull && docker compose up -d
 ```
 
-`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:0.9.9`.
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.0`.
 
 ### Konfiguracja
 
@@ -204,7 +204,7 @@ Gdy agent działa jako usługa systemowa, ustaw `EXTRA_FILESYSTEMS=/mnt/disk1__F
 
 Jeśli Glances działa w Dockerze, podłącz do niego system plików maszyny (`-v /:/rootfs:ro`). Jej dyski pojawią się wtedy jako `/rootfs/...`. Pełne polecenie jest w [docs/spdpage.md](docs/spdpage.md#add-a-second-host). Nie wystawiaj portu Glances do internetu.
 
-## Plany na 1.0
+## Plany
 
 - widżet MikroTik Manager
 

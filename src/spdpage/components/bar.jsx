@@ -4,17 +4,17 @@ import { useAppearance } from "../context";
 import useText from "../text";
 
 import { LinksMenu, LinksRow } from "./links";
-import { Keys } from "./search-parts";
+import { Keys, Provider } from "./search-parts";
 
 const plain = (text) => String(text).replace(/[’`´]/g, "'").trim().toLowerCase();
 
-export default function Bar({ title, greetings = [], bookmarks, settings, onSearch, hasSearch }) {
+export default function Bar({ title, greetings = [], bookmarks, settings, onSearch, searchWidget }) {
   const text = useText();
   const { active, appearance } = useAppearance();
   const view = appearance?.linksView;
   const groups = appearance?.bookmarks === "above" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
   // By itself the button only appears where the page has no search field.
-  const fieldBelow = hasSearch && appearance.searchBox !== "off";
+  const fieldBelow = searchWidget && appearance.searchBox !== "off";
   const search = appearance.searchTop === "auto" ? (fieldBelow ? "off" : "icon") : appearance.searchTop;
 
   if (!active) return null;
@@ -44,6 +44,7 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
             <MdSearch aria-hidden="true" />
             <span>{text("search")}</span>
             <Keys />
+            <Provider quicklaunch={settings.quicklaunch} widget={searchWidget} />
           </button>
         )}
         {onSearch && search === "icon" && (

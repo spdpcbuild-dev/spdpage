@@ -436,7 +436,7 @@ function Home({ initialSettings }) {
             bookmarks={bookmarks}
             settings={settings}
             onSearch={quicklaunchDisabled ? undefined : () => setSearching(true)}
-            hasSearch={Boolean(widgets?.some((widget) => widget.type === "search"))}
+            searchWidget={widgets?.find((widget) => widget.type === "search")}
           />
         )}
         <div

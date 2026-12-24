@@ -82,8 +82,9 @@ export function AppearanceProvider({ initial, children }) {
     root.dataset.spIcons = appearance?.icons ?? "";
     root.dataset.spLayout = appearance?.layout ?? "";
     root.dataset.spSearch = appearance?.searchBox ?? "";
+    root.dataset.spRow = appearance?.headerRow ?? "";
     root.dataset.spTiles = appearance?.tiles ?? "";
-  }, [active, appearance?.icons, appearance?.layout, appearance?.searchBox, appearance?.tiles]);
+  }, [active, appearance?.headerRow, appearance?.icons, appearance?.layout, appearance?.searchBox, appearance?.tiles]);
 
   useEffect(() => {
     if (theme && setMode && mode !== theme.mode) setMode(theme.mode);

@@ -255,6 +255,12 @@ export default function AppearancePanel({ onClose }) {
             onChange={(searchBox) => change({ searchBox })}
           />
           <Choice
+            label={text("headerRow")}
+            value={appearance.headerRow}
+            options={["split", "left", "center", "right"].map((id) => [id, text(`row_${id}`)])}
+            onChange={(headerRow) => change({ headerRow })}
+          />
+          <Choice
             label={text("hosts")}
             value={appearance.hosts}
             options={[

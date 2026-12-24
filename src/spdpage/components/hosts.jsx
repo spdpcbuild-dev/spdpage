@@ -118,12 +118,32 @@ export function useHosts(active) {
   return active ? data?.hosts : undefined;
 }
 
+const CHARTED = "spdpage-charts";
+
+// Charts stay open in this browser until they are closed by hand.
+function readCharted() {
+  try {
+    return Object.fromEntries(JSON.parse(localStorage.getItem(CHARTED)).map((name) => [name, true]));
+  } catch {
+    return {};
+  }
+}
+
 export default function Hosts({ hosts }) {
   const text = useText();
   const { editing, openHost } = useEditor();
   const language = text.language;
   const [unfolded, setUnfolded] = useState(false);
-  const [charted, setCharted] = useState({});
+  const [charted, setCharted] = useState(readCharted);
+  const toggleCharts = (name) => {
+    const next = { ...charted, [name]: !charted[name] };
+    setCharted(next);
+    try {
+      localStorage.setItem(CHARTED, JSON.stringify(Object.keys(next).filter((key) => next[key])));
+    } catch {
+      // no storage: they stay open until the page is closed
+    }
+  };
   if (!hosts?.length) return null;
 
   const folded = hosts.filter((host) => host.folded);
@@ -139,9 +159,9 @@ export default function Hosts({ hosts }) {
               <button
                 type="button"
                 className="sp-host-name"
-                aria-expanded={Boolean(charted[host.id])}
+                aria-expanded={Boolean(charted[host.name])}
                 title={text("lastDay")}
-                onClick={() => setCharted({ ...charted, [host.id]: !charted[host.id] })}
+                onClick={() => toggleCharts(host.name)}
               >
                 <MdDns aria-hidden="true" />
                 <span>{host.name || text("hostLocal")}</span>
@@ -192,7 +212,7 @@ export default function Hosts({ hosts }) {
                 <Reading icon={FaRegClock} label={text("uptime")} value={duration(host.uptime, text)} />
               </div>
             )}
-            {charted[host.id] && <Charts host={host} />}
+            {charted[host.name] && <Charts host={host} />}
             {host.online && host.knownDisks && host.disks.some((disk) => disk.missing) && (
               <p className="sp-host-reason">
                 {text("disksMissing")}{" "}

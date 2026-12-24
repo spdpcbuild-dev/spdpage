@@ -8,7 +8,7 @@ A self-hosted start page for your homelab: themes, editing from the browser and 
 
 SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/homepage)**, forked from release 2.11.0 on 2026-12-24. It is an independent project and is not affiliated with or endorsed by the Homepage authors. See [NOTICE.md](NOTICE.md).
 
-> **Status: early development.** Keep your Homepage container until 1.0.
+> Moving from Homepage? Copy your `config` folder first. Going back is one changed line.
 
 ![SPDpage with the Nebula theme](docs/screenshots/desktop-nebula.webp)
 
@@ -98,7 +98,7 @@ Copy your `config` folder, then change only the `image` line of your compose fil
 docker compose pull && docker compose up -d
 ```
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:0.9.9`.
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.0`.
 
 ### Configuration
 
@@ -204,7 +204,7 @@ With the agent as a system service, set `EXTRA_FILESYSTEMS=/mnt/disk1__Films`. T
 
 If Glances runs in Docker, mount the machine's file system into it (`-v /:/rootfs:ro`); its disks then appear as `/rootfs/...`. The full command is in [docs/spdpage.md](docs/spdpage.md#add-a-second-host). Do not open the Glances port to the internet.
 
-## Planned for 1.0
+## Planned
 
 - MikroTik Manager widget
 

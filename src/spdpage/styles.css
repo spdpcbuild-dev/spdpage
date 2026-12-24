@@ -245,6 +245,25 @@ html.spdpage #information-widgets {
   -webkit-backdrop-filter: blur(var(--sp-blur, 16px));
   backdrop-filter: blur(var(--sp-blur, 16px));
 }
+/* Everything in the row on one side or in the middle. A full search field still takes the room that is left. */
+html:is([data-sp-row="left"], [data-sp-row="center"], [data-sp-row="right"]).spdpage #information-widgets-right {
+  flex: 0 1 auto;
+  margin: 0;
+  justify-content: inherit;
+}
+html[data-sp-search="full"]:is([data-sp-row="left"], [data-sp-row="center"], [data-sp-row="right"]).spdpage
+  #information-widgets-right:has(.information-widget-search) {
+  flex-grow: 1;
+}
+html[data-sp-row="left"].spdpage #widgets-wrap {
+  justify-content: flex-start;
+}
+html[data-sp-row="center"].spdpage #widgets-wrap {
+  justify-content: center;
+}
+html[data-sp-row="right"].spdpage #widgets-wrap {
+  justify-content: flex-end;
+}
 html.spdpage #tabs {
   margin: 12px max(16px, 2.2vw) 0;
 }
@@ -426,6 +445,11 @@ html[data-sp-search="short"].spdpage .information-widget-search {
 .sp-search .sp-keys {
   margin-left: auto;
 }
+.sp-search .sp-provider {
+  width: 16px;
+  height: 16px;
+  color: rgb(var(--sp-ink));
+}
 html.spdpage .information-widget-search input {
   padding-left: 38px;
   padding-right: 122px;
@@ -454,6 +478,10 @@ html:has(.sp-search) .information-widget-search .sp-keys {
 @media (hover: none) {
   .sp-keys {
     display: none;
+  }
+  .sp-search .sp-provider,
+  .sp-search[data-size="full"] .sp-provider {
+    margin-left: auto;
   }
   html.spdpage .information-widget-search input {
     padding-right: 52px;
@@ -902,6 +930,12 @@ html:not(.spdpage) {
   }
   .sp-search[data-size="short"] .sp-keys {
     display: none;
+  }
+  .sp-search .sp-provider {
+    margin-left: auto;
+  }
+  .sp-search[data-size="full"] .sp-provider {
+    margin-left: 0;
   }
   .sp-search[data-size="full"] {
     order: 9;

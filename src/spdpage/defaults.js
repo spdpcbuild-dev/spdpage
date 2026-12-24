@@ -10,6 +10,7 @@ export const defaults = {
   hosts: "panel",
   searchTop: "auto",
   searchBox: "full",
+  headerRow: "split",
   status: "dot",
   tiles: "fill",
   linksView: "small",
@@ -25,6 +26,7 @@ const choices = {
   linksView: ["small", "large", "single"],
   searchTop: ["auto", "off", "icon", "short", "full"],
   searchBox: ["full", "short", "off"],
+  headerRow: ["split", "left", "center", "right"],
 };
 
 const wallpaperPattern = /^(theme|config|none|builtin:[a-z0-9-]{1,40}|upload:[a-f0-9]{16}\.(jpg|png|webp))$/;

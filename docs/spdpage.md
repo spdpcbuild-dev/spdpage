@@ -6,7 +6,7 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 Open **Appearance** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
-Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The two search settings choose an icon, a short or a full field at the top, below, or both. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
+Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The two search settings choose an icon, a short or a full field at the top, below, or both. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the search engine chosen in **Edit > Header widgets > Web search**. **Row with clock and weather** places everything in that row left, in the middle, right or on both sides. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
 
 When you add a shortcut or bookmark, SPDpage looks for its icon by name, by the title of the page, and otherwise takes the picture the page shows in a browser tab. About 4900 application icons are part of the image, so they work without internet.
 
@@ -99,7 +99,7 @@ The same in `hosts.yaml`:
 
 ### Charts
 
-Press the name of a host to see its processor, memory and temperature over the last 24 hours. SPDpage collects the readings itself, every minute, and keeps averages of five minutes, so the charts fill up after the first start.
+Press the name of a host to see its processor, memory and temperature over the last 24 hours. SPDpage collects the readings itself, every minute, and keeps averages of five minutes, so the charts fill up after the first start. Open charts stay open in that browser until you close them.
 
 ### Drive health and notifications
 

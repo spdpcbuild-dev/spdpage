@@ -11,6 +11,7 @@ export default function Document({ __NEXT_DATA__ }) {
         "data-sp-icons": appearance.icons,
         "data-sp-layout": appearance.layout,
         "data-sp-search": appearance.searchBox,
+        "data-sp-row": appearance.headerRow,
         "data-sp-tiles": appearance.tiles,
       }
     : {};

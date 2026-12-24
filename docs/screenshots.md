@@ -1,6 +1,6 @@
 # Screenshots
 
-Taken from a demo of version 0.9.8. All machines, services, titles and numbers are made up. To take them again: `scripts/screenshots.py`.
+Taken from a demo of version 1.0.0. All machines, services, titles and numbers are made up. To take them again: `scripts/screenshots.py`.
 
 ## Themes
 
