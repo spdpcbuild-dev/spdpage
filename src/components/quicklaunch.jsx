@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { useTranslation } from "next-i18next/pages";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
+import { usePlaceholder } from "spdpage/components/search-parts";
 import useSWR from "swr";
 import { SettingsContext } from "utils/contexts/settings";
 
@@ -79,6 +80,7 @@ function getSearchResults({
 
 export default function QuickLaunch({ servicesAndBookmarks, searchString, setSearchString, isOpen, setSearching }) {
   const { t } = useTranslation();
+  const placeholder = usePlaceholder("Search", "searchHint");
 
   const { settings } = useContext(SettingsContext);
   const { searchDescriptions = false, hideVisitURL = false } = settings?.quicklaunch ?? {};
@@ -294,7 +296,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
               className="mt-[10%] mx-auto min-w-[90%] max-w-[90%] md:min-w-[40%] md:max-w-[40%] rounded-md p-0 block font-medium text-theme-700 dark:text-theme-200 dark:hover:text-theme-300 shadow-md shadow-theme-900/10 dark:shadow-theme-900/20 bg-theme-50 dark:bg-theme-800"
             >
               <input
-                placeholder="Search"
+                placeholder={placeholder}
                 className={classNames(
                   results.length > 0 && "rounded-t-md",
                   results.length === 0 && "rounded-md",

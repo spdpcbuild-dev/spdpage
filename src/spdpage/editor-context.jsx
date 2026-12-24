@@ -10,6 +10,11 @@ export const EditorContext = createContext(inactive);
 
 export const useEditor = () => useContext(EditorContext);
 
+export function displayOrder(data) {
+  const names = [...data.services, ...data.bookmarks].map((group) => group.name);
+  return [...new Set([...data.order.filter((name) => names.includes(name)), ...names])];
+}
+
 const errors = {
   changed: "errChanged",
   yaml: "errYaml",
@@ -31,6 +36,15 @@ const json = (method, body) => ({
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(body),
 });
+
+function findGroup(items, name) {
+  for (const item of items) {
+    if (item.group && item.name === name) return item;
+    const inner = item.group && findGroup(item.items, name);
+    if (inner) return inner;
+  }
+  return null;
+}
 
 function findEntry(items, group, name) {
   for (const item of items) {
@@ -122,6 +136,37 @@ export function EditorProvider({ children }) {
     [data, send],
   );
 
+  // Dropped tiles and sections. What comes from Docker labels is not in the files and stays where it is.
+  const moveService = useCallback(
+    async (from, to) => {
+      const current = data ?? (await load());
+      const entry = findEntry(current?.services ?? [], from.group, from.name);
+      const group = findGroup(current?.services ?? [], to.group);
+      if (!entry || !group) {
+        setOpen(true);
+        setError({ key: "cannotMove" });
+        return;
+      }
+      const beside = to.name === undefined ? null : findEntry(current.services, to.group, to.name);
+      const index = beside ? beside.path.at(-1) + (to.after ? 1 : 0) : group.items.length;
+      await run({ action: "place", kind: "services", path: entry.path, parent: group.path, index });
+    },
+    [data, load, run],
+  );
+
+  const moveSection = useCallback(
+    async (from, to, after) => {
+      const current = data ?? (await load());
+      if (!current) return;
+      const names = displayOrder(current).filter((name) => name !== from);
+      const place = names.indexOf(to);
+      if (place < 0) return;
+      names.splice(place + (after ? 1 : 0), 0, from);
+      await run({ action: "order", names });
+    },
+    [data, load, run],
+  );
+
   // For the settings panel, where the configuration may not be loaded yet.
   const setLanguage = useCallback(
     async (language) => {
@@ -197,6 +242,8 @@ export function EditorProvider({ children }) {
             load,
             run,
             setLanguage,
+            moveService,
+            moveSection,
             undo,
             send,
             openService,
@@ -219,6 +266,8 @@ export function EditorProvider({ children }) {
       load,
       run,
       setLanguage,
+      moveService,
+      moveSection,
       undo,
       send,
       openService,

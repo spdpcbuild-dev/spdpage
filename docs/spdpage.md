@@ -6,7 +6,7 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 Open **Appearance** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
-Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The two search settings choose an icon, a short or a full field at the top, below, or both.
+Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The two search settings choose an icon, a short or a full field at the top, below, or both. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
 
 When you add a shortcut or bookmark, SPDpage looks for its icon by name, by the title of the page, and otherwise takes the picture the page shows in a browser tab. About 4900 application icons are part of the image, so they work without internet.
 
@@ -36,11 +36,14 @@ A `greeting` widget is not repeated in the header row: the name of the page stan
 
 **Edit** in the top bar opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** edits a whole file.
 
+- The editor opens at the edge of the page. Drag it by its heading to make it a window, or on to the left or right edge to dock it there.
+- Drag tiles and sections to move them, also between sections. On a phone hold for a moment first.
 - Changes go to the same YAML files Homepage uses. Comments stay; spacing may be tidied up.
 - Saved passwords and API keys are never sent to the browser. `{{HOMEPAGE_VAR_...}}` stays as it is.
 - **Undo last change** steps back through the last 50 saves. Earlier versions, keys included, are kept in `config/spdpage/history/`, readable only by the container's user.
 - **Page settings** covers the options of `settings.yaml`: name, language, how links open, folding sections and more.
 - **Header widgets** has a form for each kind, such as weather, clock and search. For weather, type the town and pick it from the list; the names come from Open-Meteo, so SPDpage needs internet for that search. Weather from Open-Meteo needs no key. Where a key is needed, the form links to the page that gives it.
+- A **Link** in the header (Homepage's `logo` widget) has a name, an address and an icon chosen like that of a shortcut. For a website its own picture is taken.
 - Many service widgets show where their API key comes from.
 - Services found through Docker labels or Kubernetes are not in the files, so they are edited where they are defined.
 
@@ -94,9 +97,19 @@ The same in `hosts.yaml`:
     warnDisk: 90 # default 85
 ```
 
+### Charts
+
+Press the name of a host to see its processor, memory and temperature over the last 24 hours. SPDpage collects the readings itself, every minute, and keeps averages of five minutes, so the charts fill up after the first start.
+
+### Drive health and notifications
+
+Both are described in [Added integrations](integrations.md): [drive health (SMART)](integrations.md#drive-health-smart) and [notifications](integrations.md#notifications) through ntfy, Discord and Telegram.
+
 ## Backup
 
 **Edit > Backup** makes one ZIP with the YAML files, `custom.css`, `custom.js`, themes, wallpapers, and your own files from `/app/public/icons` and `/app/public/images`. Passwords and API keys are left out unless you tick them; then they are encrypted (AES-256-GCM) with the password you choose. Restoring shows what will change first and can be undone. A key missing from the backup is kept from the current setup where the same entry exists.
+
+**Automatic backup** in the same place is off until you switch it on. Choose every day or a day of the week, the hour, how many copies to keep (older ones are deleted) and, if keys should be included, a password. Copies are kept in `config/spdpage/backups/` and can be downloaded, restored or deleted from the list. They lie on the same disk as the settings, so download one now and then or include that folder in the backup of your server.
 
 ## Your own theme
 
@@ -110,4 +123,4 @@ The theme appears in the panel after a page reload.
 
 ## Files SPDpage writes
 
-Everything is kept in `config/spdpage/`: `appearance.json`, `edit-access.json` (a password hash), `wallpapers/` and `history/`. The editor also writes the YAML files, `custom.css` and `custom.js`.
+Everything is kept in `config/spdpage/`: `appearance.json`, `edit-access.json` (a password hash), `alerts.json`, `metrics.json` (the charts), `icons/` (pictures of linked pages), `wallpapers/`, `backups/` and `history/`. The editor also writes the YAML files, `custom.css` and `custom.js`.

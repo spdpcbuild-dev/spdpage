@@ -1,11 +1,21 @@
 import { useState } from "react";
 import { FaMemory, FaRegClock, FaThermometerHalf } from "react-icons/fa";
 import { FiCpu } from "react-icons/fi";
-import { MdDns, MdKeyboardArrowDown } from "react-icons/md";
+import {
+  MdCheckCircle,
+  MdDns,
+  MdError,
+  MdHelpOutline,
+  MdKeyboardArrowDown,
+  MdShowChart,
+  MdWarning,
+} from "react-icons/md";
 import useSWR from "swr";
 
 import { useEditor } from "../editor-context";
 import useText from "../text";
+
+import Charts from "./charts";
 
 const share = (part, whole) => (whole > 0 && part !== null ? Math.min(100, Math.max(0, (part / whole) * 100)) : null);
 
@@ -58,9 +68,54 @@ function Reading({ icon: Icon, label, value, note, percent, hot }) {
   );
 }
 
+const levelIcons = { ok: MdCheckCircle, warn: MdWarning, fail: MdError, unknown: MdHelpOutline };
+
+// Health of the drives, told by an icon and a word, never by colour alone.
+function Drives({ smart }) {
+  const text = useText();
+  const { language } = text;
+  if (!smart.drives.length) return <p className="sp-host-reason">{text(`smart_${smart.problem}`)}</p>;
+  return (
+    <div className="sp-disk-group">
+      <h3>{text("smart")}</h3>
+      <ul className="sp-drives">
+        {smart.drives.map((drive) => {
+          const Icon = levelIcons[drive.level];
+          const facts = [
+            drive.temperature && `${drive.temperature}°C`,
+            drive.hours && `${text("driveHours")} ${Math.round(drive.hours).toLocaleString(language)} h`,
+            drive.capacity && size(drive.capacity, language),
+          ].filter(Boolean);
+          return (
+            <li key={`${drive.name}-${drive.model}`} data-level={drive.level}>
+              <Icon aria-hidden="true" />
+              <div>
+                <p>
+                  <b>{drive.model || drive.name}</b>
+                  <strong>{text(`drive_${drive.level}`)}</strong>
+                </p>
+                <small>{[drive.model && drive.name, ...facts].filter(Boolean).join(" · ")}</small>
+                {drive.signs.map((sign) => (
+                  <small key={`${sign.kind}-${sign.name ?? ""}`} className="sp-sign">
+                    {text(`sign_${sign.kind}`)}
+                    {sign.name && ` ${sign.name}`}
+                    {sign.count !== undefined && `: ${sign.count.toLocaleString(language)}`}
+                    {["worn", "spare"].includes(sign.kind) && "%"}
+                  </small>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 export function useHosts(active) {
   const { data } = useSWR(active ? "/api/spdpage/hosts" : null, { refreshInterval: 5000, keepPreviousData: true });
-  return data?.hosts;
+  // keepPreviousData would leave the panel next to the classic readings after switching to them.
+  return active ? data?.hosts : undefined;
 }
 
 export default function Hosts({ hosts }) {
@@ -68,6 +123,7 @@ export default function Hosts({ hosts }) {
   const { editing, openHost } = useEditor();
   const language = text.language;
   const [unfolded, setUnfolded] = useState(false);
+  const [charted, setCharted] = useState({});
   if (!hosts?.length) return null;
 
   const folded = hosts.filter((host) => host.folded);
@@ -80,8 +136,17 @@ export default function Hosts({ hosts }) {
         return (
           <article key={host.id} className="sp-host">
             <h2>
-              <MdDns aria-hidden="true" />
-              <span>{host.name || text("hostLocal")}</span>
+              <button
+                type="button"
+                className="sp-host-name"
+                aria-expanded={Boolean(charted[host.id])}
+                title={text("lastDay")}
+                onClick={() => setCharted({ ...charted, [host.id]: !charted[host.id] })}
+              >
+                <MdDns aria-hidden="true" />
+                <span>{host.name || text("hostLocal")}</span>
+                <MdShowChart aria-hidden="true" />
+              </button>
               {!host.online && <small>{text("offlineHost")}</small>}
               {editing && (
                 <button type="button" className="sp-button" onClick={() => openHost(host.name)}>
@@ -127,6 +192,7 @@ export default function Hosts({ hosts }) {
                 <Reading icon={FaRegClock} label={text("uptime")} value={duration(host.uptime, text)} />
               </div>
             )}
+            {charted[host.id] && <Charts host={host} />}
             {host.online && host.knownDisks && host.disks.some((disk) => disk.missing) && (
               <p className="sp-host-reason">
                 {text("disksMissing")}{" "}
@@ -161,6 +227,7 @@ export default function Hosts({ hosts }) {
                 </ul>
               </div>
             ))}
+            {host.online && host.smart && <Drives smart={host.smart} />}
           </article>
         );
       })}

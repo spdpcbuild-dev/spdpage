@@ -8,7 +8,20 @@ import options from "spdpage/widget-options.json";
 const plainFields = {
   services: ["icon", "href", "description", "siteMonitor", "ping", "server", "container"],
   bookmarks: ["icon", "abbr", "href", "description"],
-  hosts: ["type", "url", "username", "password", "version", "system", "warnTemperature", "warnDisk", "folded"],
+  hosts: [
+    "type",
+    "url",
+    "username",
+    "password",
+    "version",
+    "system",
+    "warnTemperature",
+    "warnDisk",
+    "folded",
+    "smart",
+    "smartUrl",
+    "smartSystem",
+  ],
   widgets: [],
 };
 const MAX_HOSTS = 10;
@@ -368,6 +381,20 @@ const actions = {
     if (next < 0 || next >= sequence.items.length) return;
     const [item] = sequence.items.splice(index, 1);
     sequence.items.splice(next, 0, item);
+  },
+  // Dropped by dragging: before the entry that stood at `index` in the list of `parent`.
+  place(document, { path, parent, index }) {
+    const wanted = Number.isInteger(index) && index >= 0;
+    if (!validPath(path) || !Array.isArray(parent) || (parent.length && !validPath(parent)) || !wanted)
+      throw new EditError("shape");
+    const root = listOf(document);
+    const from = at(root, path);
+    const target = childrenOf(root, parent);
+    const own = from.map.items[0].value;
+    if (own === target || same(path, parent.slice(0, path.length))) throw new EditError("shape"); // not into itself
+    from.sequence.items.splice(from.index, 1);
+    const shift = from.sequence === target && from.index < index ? 1 : 0;
+    target.items.splice(Math.min(index - shift, target.items.length), 0, from.map);
   },
   addGroup(document, { name }) {
     const root = listOf(document);

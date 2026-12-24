@@ -4,6 +4,7 @@ import { useAppearance } from "../context";
 import useText from "../text";
 
 import { LinksMenu, LinksRow } from "./links";
+import { Keys } from "./search-parts";
 
 const plain = (text) => String(text).replace(/[’`´]/g, "'").trim().toLowerCase();
 
@@ -33,9 +34,16 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
         </div>
         <span className="sp-spacer" />
         {onSearch && ["short", "full"].includes(search) && (
-          <button type="button" className="sp-search" data-size={search} onClick={onSearch}>
+          <button
+            type="button"
+            className="sp-search"
+            data-size={search}
+            aria-keyshortcuts="Control+K Meta+K"
+            onClick={onSearch}
+          >
             <MdSearch aria-hidden="true" />
-            {text("searchHint")}
+            <span>{text("search")}</span>
+            <Keys />
           </button>
         )}
         {onSearch && search === "icon" && (
@@ -44,10 +52,17 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
           </button>
         )}
         {groups.length > 0 && view !== "large" && (
-          <LinksMenu groups={groups} target={settings.target} className={view === "small" ? "sp-narrow-only" : ""} />
+          <LinksMenu
+            groups={groups}
+            target={settings.target}
+            icons={settings.bookmarksStyle === "icons"}
+            className={view === "small" ? "sp-narrow-only" : ""}
+          />
         )}
       </div>
-      {groups.length > 0 && view !== "single" && <LinksRow groups={groups} target={settings.target} view={view} />}
+      {groups.length > 0 && view !== "single" && (
+        <LinksRow groups={groups} target={settings.target} icons={settings.bookmarksStyle === "icons"} view={view} />
+      )}
     </header>
   );
 }

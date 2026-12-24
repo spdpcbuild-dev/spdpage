@@ -6,6 +6,8 @@ const nextConfig = {
   reactStrictMode: true,
   env: { SPDPAGE_VERSION: version },
   output: "standalone",
+  // The background work starts from instrumentation.js, where Next.js would otherwise bundle these with their native parts.
+  serverExternalPackages: ["dockerode", "@kubernetes/client-node"],
   // for serverSideTranslations
   outputFileTracingIncludes: {
     "/**": ["./next-i18next.config.js"],

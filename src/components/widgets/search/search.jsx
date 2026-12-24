@@ -15,6 +15,7 @@ import { Fragment, useEffect, useMemo, useState, useSyncExternalStore } from "re
 import { BiLogoBing } from "react-icons/bi";
 import { FiSearch } from "react-icons/fi";
 import { SiBaidu, SiBrave, SiDuckduckgo, SiGoogle } from "react-icons/si";
+import { FieldParts, usePlaceholder } from "spdpage/components/search-parts";
 
 import ContainerForm from "../widget/container_form";
 import Raw from "../widget/raw";
@@ -90,6 +91,7 @@ function subscribeToStoredProvider(onStoreChange) {
 
 export default function Search({ options }) {
   const { t } = useTranslation();
+  const placeholder = usePlaceholder(t("search.placeholder"), "search");
 
   // options is a fresh object each render, so memo on provider itself
   const availableProviderIds = useMemo(() => getAvailableProviderIds(options.provider) ?? [], [options.provider]);
@@ -183,8 +185,8 @@ export default function Search({ options }) {
               focus:ring-theme-500 dark:focus:ring-white/50
               focus:border-theme-500 dark:focus:border-white/50
               border border-theme-300 dark:border-theme-200/50"
-              placeholder={t("search.placeholder")}
-              aria-label={t("search.placeholder")}
+              placeholder={placeholder}
+              aria-label={placeholder}
               onChange={(event) => {
                 setQuery(event.target.value);
               }}
@@ -196,6 +198,7 @@ export default function Search({ options }) {
               onBlur={(e) => e.preventDefault()}
               onKeyDown={handleSearchKeyDown}
             />
+            <FieldParts />
             <Listbox
               as="div"
               value={selectedProvider}

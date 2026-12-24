@@ -9,7 +9,9 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 | [NetMap](#netmap)                                 | kafel usługi            | urządzenia w sieci: wszystkie, aktywne, nieaktywne; opóźnienie | klucz API                           |
 | [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk          | login i hasło                       |
 | [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                        | adres i login, jeśli jest ustawiony |
+| [Stan dysków (SMART)](#stan-dysków-smart)         | panel hostów            | stan każdego dysku i objawy zbliżającej się awarii             | Beszel lub Scrutiny                 |
 | [Pogoda po miejscowości](#pogoda-po-miejscowości) | wiersz pod nazwą strony | pogoda dla miejscowości znalezionej po nazwie                  | niczego                             |
+| [Powiadomienia](#powiadomienia)                   | ntfy, Discord, Telegram | wiadomości o hostach, temperaturach i dyskach                  | temat, webhook lub bot              |
 
 ## Widżety usług
 
@@ -109,8 +111,54 @@ Potem dodaj host ze **Źródłem danych:** Glances i adresem `http://IP-MASZYNY:
 
 Glances pokazuje dane systemu każdemu, kto ma dostęp do tego portu, więc nie wystawiaj go do internetu.
 
+### Stan dysków (SMART)
+
+Pod woluminami każdy host może pokazywać swoje dyski: sprawny, objawy awarii albo awaria, z temperaturą i godzinami pracy. Objawy awarii to liczniki, które w zdrowym dysku stoją na zerze (sektory realokowane, oczekujące i nieodczytywalne, błędy nie do naprawienia i błędy nośnika), wyczerpane bloki zapasowe oraz zużycie od 90%. Ostrzegają przed kłopotem, ale ich brak nie gwarantuje, że dysk przetrwa, więc kopia zapasowa i tak jest potrzebna.
+
+SPDpage nie może sam zapytać dysków, więc bierze odczyty z jednego z tych źródeł:
+
+**Beszel** pokazuje je samoczynnie dla hostów odczytywanych z Beszela, gdy jego agent ma dostęp do dysków ([instrukcja Beszela](https://beszel.dev/guide/smart-data), po angielsku):
+
+```yaml
+# compose agenta Beszela na tej maszynie
+services:
+  beszel-agent:
+    image: henrygd/beszel-agent:alpine # zwykły obraz nie ma smartctl; -intel i -nvidia mają
+    devices:
+      - /dev/sda:/dev/sda
+      - /dev/nvme0:/dev/nvme0
+    cap_add:
+      - SYS_RAWIO # SATA
+      - SYS_ADMIN # NVMe
+```
+
+Dla maszyny lokalnej albo hosta z Glances otwórz go w **Edytuj > Hosty i dyski** i w polu **Stan dysków (SMART)** wybierz **Z Beszela**, a potem podaj nazwę systemu w Beszelu. Używany jest login pierwszego hosta z Beszela.
+
+**[Scrutiny](https://github.com/AnalogJ/scrutiny)** działa dla maszyny lokalnej i hostów z Glances: wybierz **Ze Scrutiny** i wpisz adres, np. `http://192.168.1.10:8080`. Gdy Scrutiny pilnuje kilku maszyn, dodaj identyfikator hosta ustawiony w jego kolektorze. Sprawdzone tylko na danych testowych.
+
+```yaml
+# hosts.yaml
+- NAS:
+    type: local
+    smart: beszel # albo scrutiny; "hide" przy hoście z Beszela chowa dyski
+    smartSystem: nas # nazwa w Beszelu albo identyfikator hosta w Scrutiny
+    # smartUrl: http://192.168.1.10:8080 # tylko Scrutiny
+```
+
 ## Widżety nagłówka
 
 ### Pogoda po miejscowości
 
 Same widżety pogody pochodzą z Homepage. SPDpage dodaje wyszukiwanie miejscowości, więc nie trzeba znać współrzędnych. **Edytuj > Widgety nagłówka > Dodaj widget nagłówka**, wybierz **Pogoda (Open-Meteo, bez klucza)**, wpisz miejscowość, naciśnij **Szukaj**, stuknij właściwą i zapisz. Nazwy pochodzą z [Open-Meteo](https://open-meteo.com/) i GeoNames, więc do wyszukiwania SPDpage potrzebuje internetu.
+
+## Powiadomienia
+
+**Edytuj > Powiadomienia** wysyła wiadomość, gdy host przestaje odpowiadać, temperatura lub dysk przekracza próg, SMART zgłasza dysk z objawami awarii oraz gdy wszystko wraca do normy. Dopóki nie włączysz kanału, nic nie jest wysyłane. Przycisk testu sprawdza kanał przed zapisaniem.
+
+| Kanał                             | Czego potrzeba                                                                                                                                                 |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ntfy](https://ntfy.sh/)          | adres serwera, temat i token dostępu, jeśli temat jest chroniony. Na publicznym ntfy.sh temat może czytać każdy, kto zna jego nazwę                            |
+| [Discord](https://discord.com/)   | adres webhooka: ustawienia kanału > **Integracje > Webhooki > Nowy webhook > Kopiuj adres URL webhooka**                                                       |
+| [Telegram](https://telegram.org/) | token bota od [@BotFather](https://t.me/BotFather) (`/newbot`) i identyfikator czatu. Najpierw napisz do swojego bota, inaczej nie będzie mógł pisać do ciebie |
+
+Ustawienia są w `config/spdpage/alerts.json`, do odczytu tylko dla użytkownika kontenera. Tokeny nie trafiają do przeglądarki.

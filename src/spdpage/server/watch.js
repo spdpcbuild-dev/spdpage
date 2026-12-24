@@ -1,0 +1,46 @@
+// Work that goes on without an open page: once a minute the hosts are read for the charts and notifications,
+// and a backup is made when it is due.
+import { checkAlerts } from "spdpage/server/alerts";
+import { checkBackup } from "spdpage/server/auto-backup";
+import { readHosts } from "spdpage/server/hosts";
+import { record } from "spdpage/server/metrics";
+import { shared } from "spdpage/server/shared";
+import createLogger from "utils/logger";
+
+const logger = createLogger("spdpage");
+const MINUTE = 60_000;
+
+const attempt = async (name, work) => {
+  try {
+    return await work();
+  } catch (error) {
+    logger.error("%s: %s", name, error?.message ?? error);
+    return null;
+  }
+};
+
+export async function round(now = Date.now()) {
+  const hosts = await attempt("Reading the hosts", readHosts);
+  if (hosts) {
+    await attempt("Saving the readings", () => record(hosts, now));
+    await attempt("Notifications", () => checkAlerts(hosts, now));
+  }
+  await attempt("Automatic backup", () => checkBackup(now));
+}
+
+export function startWatch() {
+  const watch = shared("watch", () => ({ timer: null, busy: false }));
+  if (watch.timer) return;
+  const run = async () => {
+    if (watch.busy) return;
+    watch.busy = true;
+    try {
+      await round();
+    } finally {
+      watch.busy = false;
+    }
+  };
+  watch.timer = setInterval(run, MINUTE);
+  watch.timer.unref?.();
+  setTimeout(run, 5000).unref?.();
+}

@@ -17,6 +17,7 @@ import Backdrop from "spdpage/components/backdrop";
 import Bar from "spdpage/components/bar";
 import { AppVersion, EditButton, SettingsButton } from "spdpage/components/footer";
 import { useHosts } from "spdpage/components/hosts";
+import { useSearchKeys } from "spdpage/components/search-parts";
 import Sections from "spdpage/components/sections";
 import { AppearanceProvider, useAppearance } from "spdpage/context";
 import { EditorProvider } from "spdpage/editor-context";
@@ -217,6 +218,8 @@ function Home({ initialSettings }) {
   const [searchString, setSearchString] = useState("");
   const headerStyle = settings?.headerStyle || "underlined";
   const quicklaunchDisabled = settings?.quicklaunch?.disabled === true;
+  const openSearch = useCallback(() => setSearching(true), []);
+  useSearchKeys(spdpage.active, quicklaunchDisabled ? null : openSearch);
 
   useEffect(() => {
     if (quicklaunchDisabled) return undefined;

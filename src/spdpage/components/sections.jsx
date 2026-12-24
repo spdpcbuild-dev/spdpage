@@ -1,13 +1,14 @@
 import BookmarkList from "components/bookmarks/list";
 import ResolvedIcon from "components/resolvedicon";
 import Item from "components/services/item";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import useText from "../text";
 
+import useDrag from "./drag";
 import Hosts from "./hosts";
 import { LinksMenu, LinksRow } from "./links";
 
@@ -31,7 +32,7 @@ function Tiles({ group, depth = 0 }) {
     <>
       {depth > 0 && <h3 className="sp-subgroup">{group.name}</h3>}
       {group.services.length > 0 && (
-        <ul className="sp-tiles services-list" onClickCapture={intercept}>
+        <ul className="sp-tiles services-list" data-list={group.name} onClickCapture={intercept}>
           {group.services.map((service) => (
             <Item
               key={[service.container, service.app, service.name].filter(Boolean).join("-")}
@@ -50,7 +51,7 @@ function Tiles({ group, depth = 0 }) {
 
 export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const text = useText();
-  const { editing } = useEditor();
+  const { editing, busy, moveService, moveSection } = useEditor();
   const { appearance } = useAppearance();
   const [changed, setChanged] = useState({});
 
@@ -78,6 +79,8 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
     fixed(name) ||
     (changed[name] ?? !(layoutOf(name).initiallyCollapsed ?? settings.groupsInitiallyCollapsed ?? false));
 
+  const area = useRef(null);
+  useDrag(area, { active: editing && !busy, onTile: moveService, onSection: moveSection });
   const view = appearance.linksView;
   const below = appearance.bookmarks === "below" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
   const main = [
@@ -98,6 +101,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
         className={`sp-section ${links ? "bookmark-group" : "services-group"}`}
         style={{ "--sp-count": Math.min(count, 12) }}
         data-open={open}
+        data-group={links ? undefined : group.name}
         data-small={count < 4}
       >
         {layout.header !== false && (
@@ -129,14 +133,21 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   };
 
   return (
-    <div className="sp-content" data-editing={editing}>
+    <div className="sp-content" data-editing={editing} ref={area}>
       <Hosts hosts={hosts} />
       {below.length > 0 && (
         <div className="sp-links-below">
           {view !== "large" && (
-            <LinksMenu groups={below} target={settings.target} className={view === "small" ? "sp-narrow-only" : ""} />
+            <LinksMenu
+              groups={below}
+              target={settings.target}
+              icons={settings.bookmarksStyle === "icons"}
+              className={view === "small" ? "sp-narrow-only" : ""}
+            />
           )}
-          {view !== "single" && <LinksRow groups={below} target={settings.target} view={view} />}
+          {view !== "single" && (
+            <LinksRow groups={below} target={settings.target} icons={settings.bookmarksStyle === "icons"} view={view} />
+          )}
         </div>
       )}
       {foldable.length > 1 && (

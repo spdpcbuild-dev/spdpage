@@ -265,6 +265,42 @@ describe("backup", () => {
   });
 });
 
+describe("moving by dragging", () => {
+  const names = () => edit.overview().services.map((group) => [group.name, group.items.map((item) => item.name)]);
+  const place = (path, parent, index) => change({ action: "place", kind: "services", path, parent, index });
+
+  it("moves within a section, between sections and into a nested group, with comments", () => {
+    put(
+      "services.yaml",
+      "- A:\n    - One: {}\n    - Two: # note\n        href: http://two\n    - Three: {}\n- B:\n    - Four: {}\n",
+    );
+    place([0, 0], [0], 3);
+    expect(names()[0]).toEqual(["A", ["Two", "Three", "One"]]);
+    place([0, 2], [0], 0);
+    expect(names()[0]).toEqual(["A", ["One", "Two", "Three"]]);
+    place([0, 1], [1], 0);
+    expect(names()).toEqual([
+      ["A", ["One", "Three"]],
+      ["B", ["Two", "Four"]],
+    ]);
+    expect(get("services.yaml")).toContain("# note");
+    place([0, 0], [1], 99);
+    place([0, 0], [1], 0);
+    expect(names()).toEqual([
+      ["A", []],
+      ["B", ["Three", "Two", "Four", "One"]],
+    ]);
+  });
+
+  it("keeps keys and refuses to put a group into itself", () => {
+    place([1, 0], [0, 1], 0);
+    expect(names()[0][1]).toEqual(["Plex", "Inner"]);
+    expect(get("services.yaml")).toContain("password: {{HOMEPAGE_VAR_DNS}}");
+    expect(reason(() => place([0], [0, 1], 0))).toBe("shape");
+    expect(reason(() => place([0, 1], [0, 1], 0))).toBe("shape");
+  });
+});
+
 describe("forms for the header and the page", () => {
   it("edits a weather widget by its fields and keeps the rest", () => {
     put(

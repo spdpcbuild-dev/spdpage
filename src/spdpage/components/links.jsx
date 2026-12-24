@@ -4,18 +4,24 @@ import { MdLink } from "react-icons/md";
 
 import useText from "../text";
 
-function Links({ group, target }) {
+function Links({ group, target, icons }) {
   return group.bookmarks.map((bookmark) => (
     <a
       key={`${bookmark.name}-${bookmark.href}`}
       href={bookmark.href}
       target={bookmark.target ?? target ?? "_blank"}
       rel="noreferrer"
+      title={icons ? bookmark.name : undefined}
+      aria-label={icons ? bookmark.name : undefined}
     >
       <span className="sp-link-icon">
-        {bookmark.icon ? <ResolvedIcon icon={bookmark.icon} width={20} height={20} /> : bookmark.abbr}
+        {bookmark.icon ? (
+          <ResolvedIcon icon={bookmark.icon} width={icons ? 28 : 20} height={icons ? 28 : 20} />
+        ) : (
+          bookmark.abbr || (icons && bookmark.name.slice(0, 2))
+        )}
       </span>
-      {bookmark.name}
+      {!icons && bookmark.name}
     </a>
   ));
 }
@@ -45,7 +51,7 @@ function useMenu() {
 }
 
 // All groups under one button.
-export function LinksMenu({ groups, target, className = "" }) {
+export function LinksMenu({ groups, target, icons, className = "" }) {
   const text = useText();
   const { menu, setMenu, area, followed } = useMenu();
   return (
@@ -63,9 +69,9 @@ export function LinksMenu({ groups, target, className = "" }) {
       {menu !== null && (
         <nav className="sp-pop sp-pop-all" aria-label={text("links")} onClick={followed}>
           {groups.map((group) => (
-            <div key={group.name}>
+            <div key={group.name} data-icons={icons}>
               <h2>{group.name}</h2>
-              <Links group={group} target={target} />
+              <Links group={group} target={target} icons={icons} />
             </div>
           ))}
         </nav>
@@ -75,7 +81,7 @@ export function LinksMenu({ groups, target, className = "" }) {
 }
 
 // A button for each group.
-export function LinksRow({ groups, target, view }) {
+export function LinksRow({ groups, target, icons, view }) {
   const { menu, setMenu, area, followed } = useMenu();
   const [flip, setFlip] = useState(false);
   // Near the right edge a list opens towards the left.
@@ -107,8 +113,8 @@ export function LinksRow({ groups, target, view }) {
             )}
           </button>
           {menu === group.name && (
-            <nav className="sp-pop" data-flip={flip} aria-label={group.name} onClick={followed}>
-              <Links group={group} target={target} />
+            <nav className="sp-pop" data-icons={icons} data-flip={flip} aria-label={group.name} onClick={followed}>
+              <Links group={group} target={target} icons={icons} />
             </nav>
           )}
         </div>

@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MdDownload, MdUpload } from "react-icons/md";
 
 import { useEditor } from "../editor-context";
 import useText from "../text";
 
+import AutoBackup from "./auto-backup";
 import { Field } from "./fields";
 
 const states = { new: "stateNew", changed: "stateChanged", same: "stateSame" };
@@ -18,6 +19,15 @@ export default function BackupView() {
   const [plan, setPlan] = useState(null);
   const [filePassword, setFilePassword] = useState("");
   const [done, setDone] = useState(false);
+  const restoring = useRef(null);
+
+  const saveFile = (blob, name) => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  };
 
   const download = async (event) => {
     event.preventDefault();
@@ -33,11 +43,7 @@ export default function BackupView() {
       if (!response.ok) throw new Error(String(response.status));
       const name =
         response.headers.get("Content-Disposition")?.match(/filename="([^"]+)"/)?.[1] ?? "spdpage-backup.zip";
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(await response.blob());
-      link.download = name;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+      saveFile(await response.blob(), name);
       setPassword("");
     } catch {
       setProblem("offline");
@@ -64,6 +70,14 @@ export default function BackupView() {
       setFile(null);
       await load();
     } else setPlan(result);
+  };
+
+  const choose = (chosen) => {
+    setDone(false);
+    setPlan(null);
+    setFile(chosen);
+    restore(chosen, false);
+    restoring.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
 
   const changes = plan?.files.filter((item) => item.state !== "same") ?? [];
@@ -95,7 +109,7 @@ export default function BackupView() {
           {text("download")}
         </button>
       </form>
-      <h3>{text("restore")}</h3>
+      <h3 ref={restoring}>{text("restore")}</h3>
       <p className="sp-hint">{text("restoreHelp")}</p>
       <label className="sp-button sp-upload">
         <MdUpload />
@@ -106,11 +120,7 @@ export default function BackupView() {
           onChange={(event) => {
             const chosen = event.target.files?.[0];
             event.target.value = "";
-            if (!chosen) return;
-            setDone(false);
-            setPlan(null);
-            setFile(chosen);
-            restore(chosen, false);
+            if (chosen) choose(chosen);
           }}
         />
       </label>
@@ -164,6 +174,7 @@ export default function BackupView() {
           )}
         </form>
       )}
+      <AutoBackup onSave={saveFile} onRestore={choose} />
     </>
   );
 }

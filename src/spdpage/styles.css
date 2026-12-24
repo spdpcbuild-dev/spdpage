@@ -380,7 +380,7 @@ html[data-sp-icons="tint"].spdpage {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 0 1 190px;
+  flex: 0 1 300px;
   min-width: 0;
   height: 44px;
   padding: 0 14px;
@@ -410,7 +410,54 @@ html[data-sp-search="full"].spdpage .information-widget-search {
   max-width: none;
 }
 html[data-sp-search="short"].spdpage .information-widget-search {
-  flex: 0 1 260px;
+  flex: 0 1 400px;
+}
+.sp-keys {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid rgb(var(--sp-edge));
+  border-radius: 6px;
+  color: rgb(var(--sp-muted));
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.sp-search .sp-keys {
+  margin-left: auto;
+}
+html.spdpage .information-widget-search input {
+  padding-left: 38px;
+  padding-right: 122px;
+  font-size: 15px;
+}
+.information-widget-search .sp-lens {
+  position: absolute;
+  top: 6px;
+  left: 11px;
+  width: 20px;
+  height: 20px;
+  color: rgb(var(--sp-muted));
+  pointer-events: none;
+}
+.information-widget-search .sp-keys {
+  position: absolute;
+  top: 6px;
+  right: 54px;
+  pointer-events: none;
+}
+/* The shortcut belongs to the field in the top bar when there are two */
+html:has(.sp-search) .information-widget-search .sp-keys {
+  display: none;
+}
+/* No keyboard, no shortcut */
+@media (hover: none) {
+  .sp-keys {
+    display: none;
+  }
+  html.spdpage .information-widget-search input {
+    padding-right: 52px;
+  }
 }
 
 html.spdpage .service-card,
@@ -535,6 +582,49 @@ html:not(.spdpage) {
   border-left: 1px solid rgb(var(--sp-line));
   box-shadow: -20px 0 60px rgb(0 0 0 / 0.4);
   color: rgb(var(--sp-ink));
+}
+@media (min-width: 761px) {
+  .sp-grip {
+    margin: -18px -18px 0;
+    padding: 18px 18px 6px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .sp-grip:active {
+    cursor: grabbing;
+  }
+  .sp-panel[data-side="left"] {
+    inset: 0 auto 0 0;
+    border-right: 1px solid rgb(var(--sp-line));
+    border-left: 0;
+    box-shadow: 20px 0 60px rgb(0 0 0 / 0.4);
+  }
+  .sp-panel[data-side="none"] {
+    inset: var(--sp-top) auto auto var(--sp-left);
+    width: min(560px, calc(100vw - 24px));
+    max-height: min(820px, calc(100dvh - 24px));
+    border: 1px solid rgb(var(--sp-line));
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+  }
+  [data-sp-snap]::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 59;
+    width: 420px;
+    background: rgb(var(--sp-accent) / 0.18);
+    border: 2px solid rgb(var(--sp-accent));
+    pointer-events: none;
+  }
+  [data-sp-snap="left"]::after {
+    left: 0;
+  }
+  [data-sp-snap="right"]::after {
+    right: 0;
+  }
 }
 .sp-panel:focus {
   outline: none;
@@ -808,7 +898,10 @@ html:not(.spdpage) {
     display: none;
   }
   .sp-search {
-    flex-basis: 130px;
+    flex-basis: 150px;
+  }
+  .sp-search[data-size="short"] .sp-keys {
+    display: none;
   }
   .sp-search[data-size="full"] {
     order: 9;
@@ -970,6 +1063,108 @@ html.spdpage .sp-section:has(.sp-calendar) {
   min-height: 30px;
   font-size: 18px;
   font-weight: 700;
+}
+.sp-host-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  margin: -7px 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sp-host-name > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-host-name > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.sp-host-name > svg:last-child {
+  width: 20px;
+  height: 20px;
+  color: rgb(var(--sp-muted));
+}
+.sp-host-name:hover > svg:last-child,
+.sp-host-name[aria-expanded="true"] > svg:last-child {
+  color: rgb(var(--sp-accent));
+}
+.sp-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px 22px;
+  margin: 4px 0 16px;
+}
+.sp-chart {
+  min-width: 0;
+  margin: 0;
+}
+.sp-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  font-size: 14px;
+}
+.sp-chart figcaption span {
+  color: rgb(var(--sp-muted));
+  font-variant-numeric: tabular-nums;
+}
+.sp-chart > div {
+  position: relative;
+}
+.sp-chart svg {
+  display: block;
+  touch-action: pan-y;
+}
+.sp-chart text {
+  fill: rgb(var(--sp-muted));
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sp-grid {
+  stroke: rgb(var(--sp-line));
+}
+.sp-line {
+  fill: none;
+  stroke: rgb(var(--sp-accent));
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sp-area {
+  fill: rgb(var(--sp-accent) / 0.12);
+}
+.sp-dot {
+  fill: rgb(var(--sp-accent));
+  stroke: rgb(var(--sp-solid));
+  stroke-width: 2;
+}
+.sp-limit {
+  stroke: #e88b4d;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.sp-cross {
+  stroke: rgb(var(--sp-muted));
+}
+.sp-tip {
+  position: absolute;
+  top: -4px;
+  padding: 3px 9px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background: rgb(var(--sp-solid));
+  color: rgb(var(--sp-ink));
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .sp-host h2 > svg {
   width: 22px;
@@ -1423,4 +1618,174 @@ html.spdpage .service-card details > summary[class*="rose"] {
 }
 html.spdpage .sp-footer {
   padding: 16px max(16px, 2.2vw);
+}
+
+.sp-content[data-editing="true"] .service,
+.sp-content[data-editing="true"] .services-group > h2 {
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.sp-content[data-editing="true"] .service,
+.sp-content[data-editing="true"] .services-group > h2 button {
+  position: relative;
+  cursor: grab;
+}
+.sp-dragging,
+.sp-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.sp-ghost {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  overflow: hidden;
+  border-radius: var(--sp-radius);
+  background: rgb(var(--sp-solid));
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+  opacity: 0.9;
+  list-style: none;
+  pointer-events: none;
+}
+[data-dragged="true"] {
+  opacity: 0.35;
+}
+.sp-section[data-group] {
+  position: relative;
+}
+[data-drop="into"] {
+  outline: 2px dashed rgb(var(--sp-accent));
+  outline-offset: 2px;
+}
+[data-drop]::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  border-radius: 2px;
+  background: rgb(var(--sp-accent));
+  pointer-events: none;
+}
+[data-drop="into"]::after {
+  content: none;
+}
+[data-drop$="-column"]::after {
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+[data-drop$="-row"]::after {
+  right: 0;
+  left: 0;
+  height: 4px;
+}
+[data-drop="before-column"]::after {
+  left: -7px;
+}
+[data-drop="after-column"]::after {
+  right: -7px;
+}
+[data-drop="before-row"]::after {
+  top: -7px;
+}
+[data-drop="after-row"]::after {
+  bottom: -7px;
+}
+.sp-pop[data-icons="true"],
+.sp-pop > [data-icons="true"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  align-content: start;
+  gap: 4px;
+}
+.sp-pop > [data-icons="true"] > h2 {
+  grid-column: 1 / -1;
+}
+[data-icons="true"] > a {
+  justify-content: center;
+  min-height: 52px;
+  padding: 0;
+}
+.sp-channel {
+  padding-bottom: 4px;
+}
+.sp-covered {
+  margin-top: 18px;
+}
+.sp-backups {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.sp-backups li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sp-backups li > span {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+}
+.sp-backups small {
+  display: block;
+  color: rgb(var(--sp-muted));
+}
+
+.sp-drives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px 22px;
+}
+.sp-drives li {
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+}
+.sp-drives svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: rgb(var(--sp-muted));
+}
+.sp-drives li > div {
+  flex: 1;
+  min-width: 0;
+}
+.sp-drives p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  font-size: 15px;
+}
+.sp-drives b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-drives strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sp-drives small {
+  display: block;
+  color: rgb(var(--sp-muted));
+  font-size: 14px;
+}
+.sp-drives [data-level="ok"] svg {
+  color: #2fb67c;
+}
+.sp-drives [data-level="warn"] svg {
+  color: #e88b4d;
+}
+.sp-drives [data-level="fail"] svg {
+  color: #ef5a5a;
+}
+.sp-drives .sp-sign {
+  color: rgb(var(--sp-ink));
+}
+.sp-disk-group + .sp-host-reason {
+  margin-top: 14px;
 }

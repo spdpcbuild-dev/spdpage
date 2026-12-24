@@ -83,12 +83,14 @@ export const headerForms = {
     start: { text: "SPDpage", text_size: "xl" },
   },
   logo: {
-    title: ["Logo", "Logo"],
+    // Homepage calls it a logo. The form adds the icon picker of the shortcuts.
+    title: ["Link", "Link"],
     fields: [
-      { name: "icon", label: ["Image", "Obraz"], example: "/icons/logo.png" },
-      { name: "href", label: ["Address opened by a click", "Adres po kliknięciu"] },
+      { name: "label", label: ["Name", "Nazwa"] },
+      { name: "href", label: ["Address opened by a click", "Adres po kliknięciu"], example: "https://example.com" },
+      { name: "icon", ownControl: true },
     ],
-    start: { icon: "/spdpage/logo.svg" },
+    start: {},
   },
   resources: {
     title: ["This machine: resources", "Ta maszyna: zasoby"],
@@ -150,7 +152,12 @@ export const generalFields = [
     label: ["Sections folded when the page opens", "Sekcje zwinięte po otwarciu strony"],
   },
   { name: "disableCollapse", kind: yesNo, label: ["Sections cannot be folded", "Sekcji nie da się zwijać"] },
-  { name: "bookmarksStyle", options: ["icons"], label: ["Links as icons only", "Linki jako same ikony"] },
+  {
+    name: "bookmarksStyle",
+    elsewhere: true,
+    options: ["icons"],
+    label: ["Links as icons only", "Linki jako same ikony"],
+  },
   {
     name: "showStats",
     kind: yesNo,

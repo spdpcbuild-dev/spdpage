@@ -8,11 +8,12 @@ import {
   MdChevronRight,
   MdClose,
   MdEdit,
+  MdOutlineViewSidebar,
   MdUndo,
 } from "react-icons/md";
 
 import { request, useAppearance } from "../context";
-import { useEditor } from "../editor-context";
+import { displayOrder, useEditor } from "../editor-context";
 import { generalFields, headerForms, optionName, say } from "../forms";
 import { applications } from "../glyphs";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
@@ -21,9 +22,11 @@ import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
 import Access from "./access";
+import AlertsView from "./alerts-view";
 import BackupView from "./backup-view";
 import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import FilesView from "./files-view";
+import useMovePanel from "./move-panel";
 
 const json = (method, body) => ({
   method,
@@ -77,7 +80,7 @@ function Entries({ kind, items, page }) {
             <div className="sp-list-row">
               <button type="button" className="sp-list-main" onClick={() => go({ page, entry: item })}>
                 {item.title || item.name}
-                {item.title && item.main?.label ? ` · ${item.main.label}` : ""}
+                {item.title && item.main?.label && item.main.label !== item.title ? ` · ${item.main.label}` : ""}
               </button>
               <RowButtons kind={kind} item={item} index={index} count={items.length} />
             </div>
@@ -127,11 +130,6 @@ function AddGroup({ kind, label }) {
 }
 
 // The order on the page: names in the layout first, then the rest as they stand in their files.
-export function displayOrder(data) {
-  const names = [...data.services, ...data.bookmarks].map((group) => group.name);
-  return [...new Set([...data.order.filter((name) => names.includes(name)), ...names])];
-}
-
 function Groups({ kind, page }) {
   const text = useText();
   const { data, run, go, busy } = useEditor();
@@ -189,13 +187,16 @@ function Home() {
     ["bookmarks", "bookmarks"],
     ["hosts", "hostsTitle"],
     ["widgets", "headerWidgets"],
+    ["alerts", "alerts"],
     ["general", "general"],
     ["files", "files"],
     ["backup", "backup"],
   ];
   return (
     <>
-      <p className="sp-hint">{text("editHint")}</p>
+      <p className="sp-hint">
+        {text("editHint")} {text("dragHint")}
+      </p>
       {Object.entries(data.broken).map(([name, reason]) => (
         <p key={name} role="alert" className="sp-alert">
           {text("broken")} {name}. {reason}
@@ -589,7 +590,19 @@ function GroupForm() {
 function LinksLook() {
   const text = useText();
   const { active, appearance, change, save, status } = useAppearance();
-  if (!active) return null;
+  const { data, run } = useEditor();
+  const names = (
+    <Choice
+      label={text("linkNames")}
+      value={data.general.bookmarksStyle ?? ""}
+      options={[
+        ["", text("linkNames_on")],
+        ["icons", text("linkNames_off")],
+      ]}
+      onChange={(bookmarksStyle) => run({ action: "general", values: { bookmarksStyle } })}
+    />
+  );
+  if (!active) return names;
   const set = (values) => {
     change(values);
     save();
@@ -610,6 +623,7 @@ function LinksLook() {
           onChange={(linksView) => set({ linksView })}
         />
       )}
+      {names}
       <p className="sp-hint" role="status">
         {status && text(status)}
       </p>
@@ -732,6 +746,57 @@ function BeszelDisks({ disks }) {
   );
 }
 
+function SmartFields({ main, set, name }) {
+  const text = useText();
+  const beszel = main.type === "beszel";
+  const source = beszel ? "beszel" : main.smart;
+  const options = beszel
+    ? [
+        ["", text("smartShow")],
+        ["hide", text("status_hide")],
+      ]
+    : [
+        ["", text("status_hide")],
+        ["beszel", text("smartBeszel")],
+        ["scrutiny", text("smartScrutiny")],
+      ];
+  return (
+    <>
+      <Select label={text("smart")} value={main.smart ?? ""} options={options} onChange={set("smart")} />
+      {source === "scrutiny" && (
+        <Field
+          label={text("smartUrl")}
+          value={main.smartUrl ?? ""}
+          required
+          inputMode="url"
+          placeholder="http://192.168.1.10:8080"
+          onChange={set("smartUrl")}
+        />
+      )}
+      {!beszel && source && (
+        <Field
+          label={source === "beszel" ? text("system") : `${text("smartHost")} (${text("optional")})`}
+          value={main.smartSystem ?? ""}
+          placeholder={source === "beszel" ? name : ""}
+          onChange={set("smartSystem")}
+        />
+      )}
+      {main.smart !== "hide" && source && (
+        <p className="sp-hint">
+          {text(source === "beszel" ? "smartHelpBeszel" : "smartHelpScrutiny")}{" "}
+          <a
+            href={source === "beszel" ? "https://beszel.dev/guide/smart-data" : "https://github.com/AnalogJ/scrutiny"}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {text("guide")}
+          </a>
+        </p>
+      )}
+    </>
+  );
+}
+
 function HostForm() {
   const text = useText();
   const { view, run, go, busy } = useEditor();
@@ -772,7 +837,7 @@ function HostForm() {
       <p className="sp-hint">
         {text({ local: "helpLocal", glances: "helpGlances", beszel: "helpBeszel" }[main.type] ?? "helpLocal")}{" "}
         <a
-          href="https://github.com/spdpcbuild-dev/spdpage/blob/dev/docs/spdpage.md#hosts"
+          href="https://github.com/spdpcbuild-dev/spdpage/blob/latest/docs/spdpage.md#hosts"
           target="_blank"
           rel="noreferrer"
         >
@@ -805,6 +870,7 @@ function HostForm() {
       )}
       <TextArea label={text("disks")} help={text("disksHelp")} value={main.disks ?? ""} onChange={set("disks")} />
       {main.type === "beszel" && <BeszelDisks disks={main.disks} />}
+      <SmartFields main={main} set={set} name={name} />
       <Field
         label={text("warnTemperature")}
         value={main.warnTemperature ?? ""}
@@ -928,7 +994,7 @@ function GeneralForm() {
     >
       <p className="sp-hint">{text("generalHelp")}</p>
       <FormFields
-        fields={generalFields}
+        fields={generalFields.filter(({ elsewhere }) => !elsewhere)}
         values={values}
         onChange={(name, value) => setValues((current) => ({ ...current, [name]: value }))}
       />
@@ -937,21 +1003,50 @@ function GeneralForm() {
   );
 }
 
+function linkName({ label, href } = {}) {
+  if (label) return label;
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return href;
+  }
+}
+
 function HeaderList() {
   const text = useText();
   const { data, go } = useEditor();
+  const { active, appearance } = useAppearance();
+  const all = data.widgets.map((item) => ({
+    ...item,
+    // A link goes by its own name, or its address when it has none.
+    title: (item.name === "logo" && linkName(item.main)) || say(headerForms[item.name]?.title, text.language),
+  }));
+  // What the hosts panel shows already; these only count in the classic look.
+  const covered =
+    active && appearance.hosts === "panel" && data.hosts.length > 0
+      ? all.filter((item) => ["resources", "glances"].includes(item.name))
+      : [];
   return (
     <>
       <p className="sp-hint">{text("headerHelp")}</p>
-      <Entries
-        kind="widgets"
-        items={data.widgets.map((item) => ({ ...item, title: say(headerForms[item.name]?.title, text.language) }))}
-        page="header"
-      />
+      <Entries kind="widgets" items={all.filter((item) => !covered.includes(item))} page="header" />
       <button type="button" className="sp-button" onClick={() => go({ page: "header" })}>
         <MdAdd />
         {text("addWidget")}
       </button>
+      {covered.length > 0 && (
+        <details className="sp-help sp-covered" open>
+          <summary>
+            {text("coveredWidgets")} ({covered.length})
+          </summary>
+          <p>{text("coveredHelp")}</p>
+          <button type="button" className="sp-button" onClick={() => go({ page: "hosts" })}>
+            {text("hostsTitle")}
+            <MdChevronRight />
+          </button>
+          <Entries kind="widgets" items={covered} page="header" />
+        </details>
+      )}
     </>
   );
 }
@@ -964,6 +1059,13 @@ function HeaderForm() {
   const [main, setMain] = useState(entry?.main ?? headerForms.openmeteo.start);
   const [extra, setExtra] = useState(entry?.extra ?? "");
   const form = headerForms[name];
+  const isLink = name === "logo";
+  const icons = useIconFinder({
+    name: main.label ?? "",
+    href: main.href ?? "",
+    icon: main.icon,
+    setIcon: (icon) => setMain((current) => ({ ...current, icon })),
+  });
   const types = Object.entries(headerForms).map(([type, { title }]) => [type, say(title, text.language)]);
   if (!form) types.push([name, name]);
   return (
@@ -971,7 +1073,9 @@ function HeaderForm() {
       onSubmit={async (event) => {
         event.preventDefault();
         const change = { action: "save", kind: "widgets", path: entry?.path, parent: [], name };
-        if (await run({ ...change, entry: { main, extra } })) go({ page: "widgets" });
+        const icon = isLink ? main.icon || (await icons.find(false)) || "mdi-link-variant" : undefined;
+        const values = isLink ? { ...main, icon } : main;
+        if (await run({ ...change, entry: { main: values, extra } })) go({ page: "widgets" });
       }}
     >
       <Select
@@ -1008,11 +1112,22 @@ function HeaderForm() {
         />
       )}
       {form && (
-        <FormFields
-          key={name}
-          fields={form.fields}
-          values={main}
-          onChange={(field, value) => setMain((current) => ({ ...current, [field]: value }))}
+        <div onBlur={isLink ? () => icons.find(false) : undefined}>
+          <FormFields
+            key={name}
+            fields={form.fields.filter((field) => !field.ownControl)}
+            values={main}
+            onChange={(field, value) => setMain((current) => ({ ...current, [field]: value }))}
+          />
+        </div>
+      )}
+      {isLink && (
+        <IconField
+          value={main.icon ?? ""}
+          onChange={icons.choose}
+          found={icons.found}
+          searching={icons.searching}
+          onFind={() => icons.find(true)}
         />
       )}
       <TextArea label={text("more")} rows={form ? 3 : 10} value={extra} onChange={setExtra} />
@@ -1046,6 +1161,7 @@ const pages = {
   host: ["addHost", HostForm, "hosts"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
+  alerts: ["alerts", AlertsView],
   general: ["general", GeneralForm],
   files: ["files", FilesView],
   backup: ["backup", BackupView],
@@ -1057,6 +1173,7 @@ export default function EditorPanel() {
   const { appearance } = useAppearance();
   const panel = useRef(null);
   const [title, Page, parentPage] = pages[view.page];
+  const place = useMovePanel(panel, open);
   const back = parentPage ?? (view.kind === "bookmarks" ? "bookmarks" : "home");
 
   useEffect(() => {
@@ -1081,6 +1198,7 @@ export default function EditorPanel() {
   return createPortal(
     <aside
       className="sp-panel sp-editor"
+      {...place.look}
       role="dialog"
       aria-label={text("edit")}
       tabIndex={-1}
@@ -1090,7 +1208,7 @@ export default function EditorPanel() {
         if (event.key === "Escape") close();
       }}
     >
-      <div className="sp-panel-head">
+      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
         {view.page !== "home" && (
           <button
             type="button"
@@ -1102,6 +1220,11 @@ export default function EditorPanel() {
           </button>
         )}
         <h2>{view.entry?.title || (view.entry?.name ?? text(title))}</h2>
+        {place.floating && (
+          <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
+            <MdOutlineViewSidebar />
+          </button>
+        )}
         <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
           <MdClose />
         </button>

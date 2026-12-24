@@ -8,6 +8,7 @@ import si from "systeminformation";
 import { stringify } from "yaml";
 
 import { readRaw, writeFiles } from "spdpage/server/config-files";
+import { fromBeszel, fromScrutiny } from "spdpage/server/smart";
 import { parse, protect, unprotect } from "spdpage/server/yaml-text";
 import { substituteEnvironmentVars } from "utils/config/config";
 import { widgetsFromConfig } from "utils/config/widget-helpers";
@@ -232,7 +233,8 @@ async function readGlances(host) {
   };
 }
 
-async function readBeszel(host) {
+// Signs in once and finds the machine. Used for the readings and for the health of the drives.
+async function beszelSystem(host) {
   const base = String(host.url).replace(/\/+$/, "");
   const tokenKey = `spdpage-beszel|${base}|${host.username}`;
   const login = async () => {
@@ -265,6 +267,11 @@ async function readBeszel(host) {
   const system =
     items.find((item) => item.id === host.system) ?? items.find((item) => item.name?.toLowerCase() === wanted);
   if (!system) throw new Error("system not found");
+  return { get, system };
+}
+
+async function readBeszel(host) {
+  const { get, system } = await beszelSystem(host);
   if (system.status !== "up") return { online: false, reason: "down", disks: chooseDisks([], host.disks) };
   const filter = encodeURIComponent(`system="${system.id}" && type="1m"`);
   const stats = (await get(`system_stats/records?perPage=1&skipTotal=1&sort=-created&filter=${filter}`)).items?.[0]
@@ -305,9 +312,43 @@ function reasonOf(error, host) {
   return "unreachable";
 }
 
+const SMART_FRESH = 5 * 60 * 1000;
+
+// Drives change slowly, so they are asked for every five minutes. Trouble here never hides the host itself.
+async function readSmart(host, all) {
+  const source = host.type === "beszel" ? (host.smart === "hide" ? null : "beszel") : host.smart;
+  if (!["beszel", "scrutiny"].includes(source)) return undefined;
+  const hub = host.type === "beszel" ? host : all.find((item) => item.type === "beszel");
+  const system = host.type === "beszel" ? host.system : (host.smartSystem ?? (source === "beszel" ? host.name : ""));
+  const key = `spdpage-smart|${source}|${source === "beszel" ? hub?.url : host.smartUrl}|${system ?? host.name}`;
+  const known = cache.get(key);
+  if (known) return known;
+  let result;
+  try {
+    if (source === "scrutiny") {
+      if (!/^https?:\/\//.test(host.smartUrl ?? "")) throw new Error("missing url");
+      const answer = await getJson(`${String(host.smartUrl).replace(/\/+$/, "")}/api/summary`);
+      result = { drives: fromScrutiny(answer, system) };
+    } else {
+      if (!hub) throw new Error("no hub");
+      const { get, system: found } = await beszelSystem({ ...hub, name: host.name, system });
+      const filter = encodeURIComponent(`system="${found.id}"`);
+      const records = await get(`smart_devices/records?perPage=100&skipTotal=1&filter=${filter}`);
+      result = { drives: fromBeszel(records.items ?? []) };
+    }
+    if (!result.drives.length) result.problem = "none";
+  } catch (error) {
+    logger.error("Drives of %s: %s", host.name, error?.message ?? error);
+    const reasons = { "no hub": "noHub", "system not found": "system" };
+    result = { drives: [], problem: reasons[error?.message] ?? (error?.status === 404 ? "none" : "failed") };
+  }
+  cache.put(key, result, result.problem ? 30_000 : SMART_FRESH);
+  return result;
+}
+
 const readers = { local: readLocal, glances: readGlances, beszel: readBeszel };
 
-async function readHost(host, index) {
+async function readHost(host, index, all) {
   const base = {
     id: index,
     name: String(host.name || ""),
@@ -318,7 +359,8 @@ async function readHost(host, index) {
   try {
     if (!readers[host.type]) throw new Error("unknown type");
     if (host.type !== "local" && !/^https?:\/\//.test(host.url ?? "")) throw new Error("missing url");
-    return { online: true, ...(await readers[host.type](host)), ...base };
+    const [reading, smart] = await Promise.all([readers[host.type](host), readSmart(host, all)]);
+    return { online: true, ...reading, ...(smart ? { smart } : {}), ...base };
   } catch (error) {
     logger.error("Host %s: %s", base.name || index, error?.message ?? error);
     return { ...base, online: false, reason: reasonOf(error, host), disks: [] };

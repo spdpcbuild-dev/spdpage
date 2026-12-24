@@ -7,6 +7,7 @@ import { promisify } from "util";
 
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 
+import { normalize as normalizeAlerts, publicAlerts, readAlerts, withoutIncomplete } from "spdpage/server/alerts";
 import { editable, locate, open, readRaw, writeFiles } from "spdpage/server/config-files";
 import { EditError, mask, parse, protect, unmask, unprotect } from "spdpage/server/yaml-text";
 
@@ -23,9 +24,10 @@ const folders = [
   { path: "spdpage/wallpapers", pattern: /^spdpage\/wallpapers\/[a-f0-9]{16}\.(jpg|png|webp)$/ },
 ];
 const appearance = "spdpage/appearance.json";
+const alerts = "spdpage/alerts.json";
 const isYaml = (name) => name.endsWith(".yaml");
 const allowed = (name) =>
-  editable.includes(name) || name === appearance || folders.some((folder) => folder.pattern.test(name));
+  editable.includes(name) || [appearance, alerts].includes(name) || folders.some((folder) => folder.pattern.test(name));
 
 function walk(folder) {
   if (!existsSync(locate(folder))) return [];
@@ -72,6 +74,10 @@ export async function createBackup(password) {
   const others = [appearance, ...folders.flatMap((folder) => walk(folder.path))].filter(
     (name) => allowed(name) && existsSync(locate(name)),
   );
+  if (existsSync(locate(alerts))) {
+    files[alerts] = strToU8(JSON.stringify(publicAlerts(), null, 2));
+    secrets[alerts] = readAlerts();
+  }
   let total = 0;
   others.forEach((name) => {
     total += statSync(locate(name)).size;
@@ -174,6 +180,12 @@ export async function restoreBackup(buffer, { password, write }) {
         parse(protect(restored.text));
         missing += restored.missing;
         content = Buffer.from(restored.text);
+      }
+      if (name === alerts) {
+        // Without the password the tokens in use are kept.
+        const tokens = secrets?.[alerts] ? normalizeAlerts(secrets[alerts]) : readAlerts();
+        const settings = withoutIncomplete(normalizeAlerts(JSON.parse(strFromU8(data)), tokens));
+        content = Buffer.from(`${JSON.stringify(settings, null, 2)}\n`);
       }
       const target = locate(name);
       const state = !existsSync(target) ? "new" : readFileSync(target).equals(content) ? "same" : "changed";

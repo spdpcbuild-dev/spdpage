@@ -28,10 +28,14 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 - **Themes** with a live preview: Nebula, Orbit, Glass, or the original look. A theme is a folder with colours, wallpaper and icons.
 - **Editing in the browser:** shortcuts, options for Homepage's service widgets, sections, bookmarks, hosts and whole files, saved to the same YAML with undo
 - **Hosts panel:** up to 10 machines with CPU, memory, temperature, uptime and their disks, read locally, from [Beszel](https://beszel.dev/) or from [Glances](https://github.com/nicolargo/glances). See [Monitoring several machines](#monitoring-several-machines)
+- **Charts of the last 24 hours** for each host: processor, memory and temperature
+- **Drive health (SMART)** with signs of a coming failure, from Beszel or Scrutiny
+- **Notifications** through ntfy, Discord or Telegram when a host stops answering, gets hot, runs out of space or a drive starts to fail
+- **Dragging** tiles and sections with a mouse or a finger
 - **Forms instead of YAML** for weather (search for your town), clock, search and the page settings, with links to the pages that give API keys
 - **Six languages:** English, Polish, German, Spanish, French and Italian, chosen in the settings
 - **About 4900 application icons** in the image, picked automatically for a new shortcut
-- **Backup** and restore as one ZIP; passwords and keys only encrypted, and only when you ask
+- **Backup** and restore as one ZIP; passwords and keys only encrypted, and only when you ask. Optional automatic backups, with how many to keep
 - Bookmarks as buttons with a list above or below the hosts, or classic at the bottom of the page
 - Wallpaper upload, foldable sections, layouts for phones and desktops
 
@@ -39,7 +43,7 @@ Existing Homepage configuration is used as it is. See [docs/spdpage.md](docs/spd
 
 ## Install
 
-You need Docker on a 64-bit PC or server (amd64). An image for arm64, such as a Raspberry Pi, is planned for 1.0.
+You need Docker on a 64-bit PC or server (amd64) or a 64-bit ARM board such as a Raspberry Pi 4 or 5 (arm64).
 
 **1.** Create a folder with a `compose.yaml`:
 
@@ -94,7 +98,7 @@ Copy your `config` folder, then change only the `image` line of your compose fil
 docker compose pull && docker compose up -d
 ```
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:0.9.8`.
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:0.9.9`.
 
 ### Configuration
 
@@ -203,7 +207,6 @@ If Glances runs in Docker, mount the machine's file system into it (`-v /:/rootf
 ## Planned for 1.0
 
 - MikroTik Manager widget
-- A Docker image for arm64
 
 The [Homepage documentation](https://gethomepage.dev/) covers everything SPDpage takes over unchanged.
 

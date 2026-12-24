@@ -89,3 +89,64 @@ describe("reasons why a host does not answer", () => {
     expect(answer).not.toContain("secret");
   });
 });
+
+describe("health of the drives", () => {
+  const drive = (values) => ({ name: "/dev/sda", model: "Disk A", state: "PASSED", temp: 34, hours: 100, ...values });
+
+  it("comes from Beszel and tells signs of a failure", async () => {
+    answers["/api/collections/smart_devices/records"] = [
+      200,
+      {
+        items: [
+          drive({ name: "/dev/sdb", attributes: [{ id: 5, n: "Reallocated_Sector_Ct", rv: 8 }] }),
+          drive({ attributes: [{ id: 5, n: "Reallocated_Sector_Ct", rv: 0 }] }),
+          drive({
+            name: "/dev/nvme0",
+            attributes: [
+              { n: "MediaErrors", rv: 0 },
+              { n: "AvailableSpare", rv: 4 },
+              { n: "AvailableSpareThreshold", rv: 10 },
+              { n: "PercentageUsed", rv: 97 },
+            ],
+          }),
+          drive({ name: "/dev/sdc", state: "FAILED", attributes: null }),
+        ],
+      },
+    ];
+    const { smart } = await read(beszel());
+    expect(smart.drives.map(({ name, level, signs }) => [name, level, signs.map(({ kind }) => kind)])).toEqual([
+      ["nvme0", "warn", ["spare", "worn"]],
+      ["sda", "ok", []],
+      ["sdb", "warn", ["reallocated"]],
+      ["sdc", "fail", []],
+    ]);
+  });
+
+  it("can be hidden, and an older Beszel without it does no harm", async () => {
+    expect(await read(beszel())).toMatchObject({ online: true, smart: { drives: [], problem: "none" } });
+    expect((await read({ ...beszel(), smart: "hide" })).smart).toBeUndefined();
+  });
+
+  it("comes from Scrutiny for this machine", async () => {
+    const device = { device_name: "sda", model_name: "Disk A", capacity: 4e12 };
+    answers["/api/summary"] = [
+      200,
+      {
+        data: {
+          summary: {
+            a: { device: { ...device, host_id: "nas", device_status: 0 }, smart: { temp: 30, power_on_hours: 5 } },
+            b: { device: { ...device, device_name: "sdb", host_id: "nas", device_status: 2 }, smart: { temp: 31 } },
+            c: { device: { ...device, host_id: "other", device_status: 1 }, smart: {} },
+          },
+        },
+      },
+    ];
+    const host = await read({ type: "local", smart: "scrutiny", smartUrl: base, smartSystem: "NAS" });
+    expect(host.smart.drives.map(({ name, level }) => [name, level])).toEqual([
+      ["sda", "ok"],
+      ["sdb", "warn"],
+    ]);
+    expect((await read({ type: "local", smart: "beszel" })).smart.problem).toBe("noHub");
+    expect((await read({ type: "local" })).smart).toBeUndefined();
+  });
+});

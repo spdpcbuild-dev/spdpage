@@ -1,0 +1,54 @@
+name: Homepage releases
+
+# Once a day: when Homepage has a newer release than the one SPDpage is based on, an issue is opened with its
+# changes and the files that both projects have changed. HOMEPAGE_VERSION holds the release taken over last.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.repository == 'spdpcbuild-dev/spdpage'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare with the latest release of Homepage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ours=$(cat HOMEPAGE_VERSION)
+          theirs=$(gh api repos/gethomepage/homepage/releases/latest --jq .tag_name)
+          echo "SPDpage is based on $ours, the latest Homepage is $theirs"
+          [ "$ours" = "$theirs" ] && exit 0
+          title="Homepage $theirs is out"
+          if [ "$(gh issue list --state all --search "\"$title\" in:title" --json title --jq "map(select(.title == \"$title\")) | length")" != 0 ]; then
+            echo "There is an issue about it already"
+            exit 0
+          fi
+          git fetch -q --no-tags https://github.com/gethomepage/homepage.git "refs/tags/$ours:refs/upstream/old" "refs/tags/$theirs:refs/upstream/new"
+          git diff --name-only refs/upstream/old refs/upstream/new | sort > theirs.txt
+          git diff --name-only refs/upstream/old HEAD | sort > ours.txt
+          comm -12 theirs.txt ours.txt > both.txt
+          {
+            echo "SPDpage is based on Homepage $ours."
+            echo
+            echo "- [What is new](https://github.com/gethomepage/homepage/releases/tag/$theirs)"
+            echo "- [All changes since $ours](https://github.com/gethomepage/homepage/compare/$ours...$theirs)"
+            echo "- Files changed there: $(wc -l < theirs.txt), of them changed in SPDpage too: $(wc -l < both.txt)"
+            echo
+            echo "To look at by hand when merging:"
+            echo
+            sed 's/^/- `/; s/$/`/' both.txt | head -100
+            echo
+            echo 'After merging, put the new version in `HOMEPAGE_VERSION`.'
+          } > body.md
+          gh issue create --title "$title" --body-file body.md

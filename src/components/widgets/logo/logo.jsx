@@ -11,8 +11,8 @@ export default function Logo({ options }) {
     >
       <Raw>
         {options.icon ? (
-          <div className="resolved mr-3">
-            <ResolvedIcon icon={options.icon} width={48} height={48} />
+          <div className="resolved mr-3" title={options.label}>
+            <ResolvedIcon icon={options.icon} width={48} height={48} alt={options.label || "logo"} />
           </div>
         ) : (
           // fallback to homepage logo
