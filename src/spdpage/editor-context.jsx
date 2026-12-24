@@ -3,17 +3,14 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 import { useSWRConfig } from "swr";
 
 import { request, useAppearance } from "./context";
+import { displayOrder } from "./order";
 
 const inactive = { editing: false };
 
+export { displayOrder };
 export const EditorContext = createContext(inactive);
 
 export const useEditor = () => useContext(EditorContext);
-
-export function displayOrder(data) {
-  const names = [...data.services, ...data.bookmarks].map((group) => group.name);
-  return [...new Set([...data.order.filter((name) => names.includes(name)), ...names])];
-}
 
 const errors = {
   changed: "errChanged",

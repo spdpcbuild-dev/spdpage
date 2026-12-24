@@ -55,6 +55,7 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
         {groups.length > 0 && view !== "large" && (
           <LinksMenu
             groups={groups}
+            layout={settings.layout}
             target={settings.target}
             icons={settings.bookmarksStyle === "icons"}
             className={view === "small" ? "sp-narrow-only" : ""}
@@ -62,7 +63,13 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
         )}
       </div>
       {groups.length > 0 && view !== "single" && (
-        <LinksRow groups={groups} target={settings.target} icons={settings.bookmarksStyle === "icons"} view={view} />
+        <LinksRow
+          groups={groups}
+          layout={settings.layout}
+          target={settings.target}
+          icons={settings.bookmarksStyle === "icons"}
+          view={view}
+        />
       )}
     </header>
   );

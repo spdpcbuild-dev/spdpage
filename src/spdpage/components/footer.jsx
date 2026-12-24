@@ -28,6 +28,16 @@ export function SettingsButton() {
     if (editorOpen) setOpen(false);
   }, [editorOpen]);
 
+  // The editor leads here for what is set in this panel.
+  useEffect(() => {
+    const show = (event) => {
+      close();
+      setOpen(event.detail);
+    };
+    window.addEventListener("spdpage-settings", show);
+    return () => window.removeEventListener("spdpage-settings", show);
+  }, [close]);
+
   if (!available) return null;
   return (
     <>
@@ -36,7 +46,7 @@ export function SettingsButton() {
         className="sp-footer-button"
         aria-label={text("settings")}
         title={text("settings")}
-        aria-expanded={open}
+        aria-expanded={Boolean(open)}
         onClick={() => {
           close();
           setOpen(!open);
@@ -44,7 +54,7 @@ export function SettingsButton() {
       >
         <MdSettings />
       </button>
-      {open && <AppearancePanel onClose={() => setOpen(false)} />}
+      {open && <AppearancePanel first={typeof open === "string" ? open : null} onClose={() => setOpen(false)} />}
     </>
   );
 }

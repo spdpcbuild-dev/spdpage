@@ -1,3 +1,4 @@
+import ResolvedIcon from "components/resolvedicon";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -20,6 +21,7 @@ import { applications } from "../glyphs";
 import { sideOf, sides } from "../header-sides";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
 import { guideFor, integrations } from "../integrations";
+import { sectionIcons, suggestIcons } from "../section-icons";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
@@ -111,13 +113,16 @@ function AddGroup({ kind, label }) {
   const text = useText();
   const { run, busy } = useEditor();
   const [name, setName] = useState("");
+  const [icon, setIcon] = useState("");
   const id = useId();
   return (
     <form
       className="sp-add"
       onSubmit={async (event) => {
         event.preventDefault();
-        if (await run({ action: "addGroup", kind, name })) setName("");
+        if (!(await run({ action: "addGroup", kind, name, icon }))) return;
+        setName("");
+        setIcon("");
       }}
     >
       <label htmlFor={id}>{text(label)}</label>
@@ -128,6 +133,7 @@ function AddGroup({ kind, label }) {
           {text(label)}
         </button>
       </div>
+      {name.trim().length > 1 && <SectionIcon name={name} value={icon} onChange={setIcon} />}
     </form>
   );
 }
@@ -150,6 +156,9 @@ function Groups({ kind, page }) {
   return groups.map((group, index) => (
     <details key={group.name} className="sp-group">
       <summary>
+        {data.layout[group.name]?.icon && (
+          <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
+        )}
         <span>{group.name}</span>
         <small>{group.items.length}</small>
       </summary>
@@ -294,6 +303,44 @@ function IconField({ value, onChange, found, searching, onFind }) {
         ))}
       </div>
     </>
+  );
+}
+
+// Icons that fit the name of a section; nothing has to be chosen.
+function SectionIcon({ name, value, onChange, more = false }) {
+  const text = useText();
+  const suggested = suggestIcons(name);
+  const own = value && !suggested.includes(value) ? [value] : [];
+  const choices = (icons) =>
+    icons.map((icon) => (
+      <button
+        key={icon}
+        type="button"
+        title={icon.replace(/^mdi-/, "")}
+        aria-label={icon.replace(/^mdi-/, "")}
+        aria-pressed={value === icon}
+        onClick={() => onChange(value === icon ? "" : icon)}
+      >
+        <ResolvedIcon icon={icon} width={26} height={26} />
+      </button>
+    ));
+  return (
+    <div className="sp-field">
+      <b>{text("sectionIcon")}</b>
+      <div className="sp-icons">{choices([...own, ...suggested])}</div>
+      {more && (
+        <>
+          <details className="sp-help">
+            <summary>{text("allIcons")}</summary>
+            <div className="sp-icons">{choices(sectionIcons.map((icon) => `mdi-${icon}`))}</div>
+          </details>
+          <details className="sp-help">
+            <summary>{text("otherIcon")}</summary>
+            <IconField value={value} onChange={onChange} />
+          </details>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -575,7 +622,7 @@ function GroupForm() {
       }}
     >
       <Field label={text("name")} value={name} required maxLength={120} onChange={setName} />
-      <IconField value={icon} onChange={setIcon} />
+      <SectionIcon name={name} value={icon} onChange={setIcon} more />
       <label className="sp-check">
         <input type="checkbox" checked={folded} onChange={(event) => setFolded(event.target.checked)} />
         {text("collapsed")}
@@ -1164,6 +1211,7 @@ function HeaderList() {
       ) : (
         <Entries kind="widgets" items={row} page="header" />
       )}
+      {row.some((item) => item.name === "search") && <SearchPlace />}
       {greetings.length > 0 && (
         <section>
           <h3>{text("besideName")}</h3>
@@ -1235,6 +1283,7 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
           setExtra(type === entry?.name ? entry.extra : "");
         }}
       />
+      {name === "search" && <SearchPlace />}
       {form?.help && (
         <p className="sp-hint">
           {say(form.help, text.language)}{" "}
@@ -1291,6 +1340,24 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
         }
       />
     </form>
+  );
+}
+
+// Place and size of the search field are set in one place only; this leads there.
+function SearchPlace() {
+  const text = useText();
+  const { active } = useAppearance();
+  if (!active) return null;
+  return (
+    <nav className="sp-links">
+      <button
+        type="button"
+        onClick={() => window.dispatchEvent(new CustomEvent("spdpage-settings", { detail: "layout" }))}
+      >
+        {text("searchSize")}
+        <MdChevronRight aria-hidden="true" />
+      </button>
+    </nav>
   );
 }
 

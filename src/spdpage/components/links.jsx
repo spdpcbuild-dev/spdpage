@@ -52,7 +52,7 @@ function useMenu() {
 }
 
 // All groups under one button.
-export function LinksMenu({ groups, target, icons, className = "" }) {
+export function LinksMenu({ groups, layout, target, icons, className = "" }) {
   const text = useText();
   const { menu, setMenu, area, followed } = useMenu();
   return (
@@ -71,7 +71,10 @@ export function LinksMenu({ groups, target, icons, className = "" }) {
         <nav className="sp-pop sp-pop-all" aria-label={text("links_single")} onClick={followed}>
           {groups.map((group) => (
             <div key={group.name} data-icons={icons}>
-              <h2>{group.name}</h2>
+              <h2>
+                {layout?.[group.name]?.icon && <ResolvedIcon icon={layout[group.name].icon} width={18} height={18} />}
+                {group.name}
+              </h2>
               <Links group={group} target={target} icons={icons} />
             </div>
           ))}
@@ -82,7 +85,7 @@ export function LinksMenu({ groups, target, icons, className = "" }) {
 }
 
 // A button for each group.
-export function LinksRow({ groups, target, icons, view }) {
+export function LinksRow({ groups, layout, target, icons, view }) {
   const { menu, setMenu, area, followed } = useMenu();
   const [flip, setFlip] = useState(false);
   const align = useAppearance().appearance?.linksAlign;
@@ -108,9 +111,12 @@ export function LinksRow({ groups, target, icons, view }) {
           >
             {/* The names of all groups lie unseen under each one, so that every button is as wide as the widest. */}
             <span className="sp-same">
-              <span>{group.name}</span>
+              <span>
+                {layout?.[group.name]?.icon && <ResolvedIcon icon={layout[group.name].icon} width={20} height={20} />}
+                {group.name}
+              </span>
               {groups.map(({ name }) => (
-                <i key={name} data-name={name} aria-hidden="true" />
+                <i key={name} data-name={name} data-icon={Boolean(layout?.[name]?.icon)} aria-hidden="true" />
               ))}
             </span>
             {view === "large" && (

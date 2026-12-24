@@ -4,6 +4,8 @@ import { join } from "path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { displayOrder } from "spdpage/order";
+
 let folder;
 let edit;
 let files;
@@ -146,6 +148,18 @@ describe("changing the configuration", () => {
     expect(edit.overview().layout.Films).toEqual({ initiallyCollapsed: true, icon: "plex.png" });
     change({ action: "delete", kind: "services", path: [0, 0] });
     expect(get("services.yaml")).not.toContain("PLEXKEY");
+  });
+
+  it("gives a section an icon without moving it", () => {
+    const names = () => displayOrder(edit.overview());
+    change({ action: "addGroup", kind: "services", name: "Last", icon: "mdi-lan" });
+    expect(edit.overview().layout.Last).toEqual({ icon: "mdi-lan" });
+    const before = names();
+    expect(before.indexOf("Last")).toBeGreaterThan(before.indexOf("Media"));
+    change({ action: "addGroup", kind: "bookmarks", name: "Plain" });
+    const all = names();
+    change({ action: "layout", name: "Plain", values: { icon: "mdi-web" } });
+    expect(names()).toEqual(all);
   });
 
   it("adds a bookmark and an entry to an empty file", () => {

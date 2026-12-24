@@ -2,6 +2,7 @@ import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
+import { displayOrder } from "spdpage/order";
 import { close, historyEntries, open, revision, structured, writeFiles } from "spdpage/server/config-files";
 import { EditError, parse, print, protect, unprotect } from "spdpage/server/yaml-text";
 import options from "spdpage/widget-options.json";
@@ -457,8 +458,12 @@ function editSettings(document, change) {
     if (pair) pair.key = document.createNode(cleanName(change.name));
   }
   if (change.action === "layout") {
-    const layout = layoutMap(document, true);
     const title = cleanName(change.name);
+    // Homepage shows the sections named in the layout first. A new one must not jump over the others.
+    if (change.shown && !layoutMap(document, false)?.has(title)) {
+      editSettings(document, { action: "order", names: change.shown });
+    }
+    const layout = layoutMap(document, true);
     let current = layout.get(title, true);
     if (!isMap(current)) {
       current = new YAMLMap();
@@ -505,9 +510,15 @@ export function apply(change) {
       const group = overview()[change.kind].find((item) => same(item.path, change.path));
       if (group?.group) edit("settings.yaml", (document) => editSettings(document, { ...change, oldName: group.name }));
     }
+    if (change.action === "addGroup" && change.icon) {
+      const shown = [...displayOrder(overview()), cleanName(change.name)];
+      const look = { action: "layout", name: change.name, values: { icon: change.icon }, shown };
+      edit("settings.yaml", (document) => editSettings(document, look));
+    }
     edit(file(change.kind), (document) => actions[change.action](document, change));
   } else if (["layout", "order", "general"].includes(change.action)) {
-    edit("settings.yaml", (document) => editSettings(document, change));
+    const shown = change.action === "layout" ? displayOrder(overview()) : undefined;
+    edit("settings.yaml", (document) => editSettings(document, { ...change, shown }));
   } else throw new EditError("shape");
   writeFiles(changes);
   return overview();

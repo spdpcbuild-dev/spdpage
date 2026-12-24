@@ -51,7 +51,7 @@ function WallpaperLink({ upload }) {
         placeholder="https://"
         onChange={setUrl}
       />
-      <button type="submit" className="sp-button">
+      <button type="submit" className="sp-button sp-wall-fetch">
         {text("wallpaperGet")}
       </button>
     </form>
@@ -143,7 +143,7 @@ const pages = [
   ["about", MdInfoOutline],
 ];
 
-export default function AppearancePanel({ onClose }) {
+export default function AppearancePanel({ first = null, onClose }) {
   const text = useText();
   const { start } = useEditor();
   const {
@@ -164,7 +164,7 @@ export default function AppearancePanel({ onClose }) {
   } = useAppearance();
   const panel = useRef(null);
   const wide = useSyncExternalStore(watchWidth, isWide, () => true);
-  const [chosen, setPage] = useState(null);
+  const [chosen, setPage] = useState(first);
   // A phone starts with the list of pages, a wide screen with the first page beside it.
   const page = chosen ?? (wide ? "look" : null);
   const classic = appearance.theme === "classic";
@@ -234,7 +234,7 @@ export default function AppearancePanel({ onClose }) {
                 </div>
               ))}
             </div>
-            <div className="sp-row">
+            <div className="sp-wall-buttons">
               {access === "open" && (
                 <label className="sp-button sp-upload">
                   <MdUpload />

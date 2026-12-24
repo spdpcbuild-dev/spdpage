@@ -26,7 +26,7 @@ The name and logo of Homepage belong to their owners. SPDpage uses its own logo;
 
 - IBM Plex Mono, SIL Open Font License 1.1 (`src/styles/font/IBMPlexMono-LICENSE.txt`)
 - Manrope, SIL Open Font License 1.1, Copyright 2019-2021 The Manrope Project Authors (https://github.com/sharanda/manrope)
-- Material Design Icons, Apache License 2.0 (`src/spdpage/glyphs-LICENSE.txt`)
+- Material Design Icons, Apache License 2.0 (`src/spdpage/glyphs-LICENSE.txt`, section icons in `public/spdpage/sections`)
 - npm packages under their own licences, listed in `pnpm-lock.yaml`
 
 Bundled application icons: [dashboard-icons](https://github.com/homarr-labs/dashboard-icons) by Homarr Labs, Apache-2.0 (`LICENSE-Apache-2.0.txt` in `public/spdpage/icons`), resized to 128 px, with a one-colour version of each made by `scripts/icon-pack.py`.

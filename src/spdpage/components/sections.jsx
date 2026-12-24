@@ -167,13 +167,20 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
           {view !== "large" && (
             <LinksMenu
               groups={below}
+              layout={settings.layout}
               target={settings.target}
               icons={settings.bookmarksStyle === "icons"}
               className={view === "small" ? "sp-narrow-only" : ""}
             />
           )}
           {view !== "single" && (
-            <LinksRow groups={below} target={settings.target} icons={settings.bookmarksStyle === "icons"} view={view} />
+            <LinksRow
+              groups={below}
+              layout={settings.layout}
+              target={settings.target}
+              icons={settings.bookmarksStyle === "icons"}
+              view={view}
+            />
           )}
         </div>
       )}
