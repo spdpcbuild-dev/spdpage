@@ -118,6 +118,7 @@ nav:
           - widgets/services/navidrome.md
           - widgets/services/netdata.md
           - widgets/services/netalertx.md
+          - widgets/services/netmap.md
           - widgets/services/netbird.md
           - widgets/services/nextcloud.md
           - widgets/services/nextdns.md

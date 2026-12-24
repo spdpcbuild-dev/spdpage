@@ -1,6 +1,9 @@
+import { readFileSync } from "fs";
+
 import { describe, expect, it, vi } from "vitest";
 
 import { complete, generalFields, headerForms, languageOptions, optionName, say } from "../forms";
+import { integrations } from "../integrations";
 import { en, pl } from "../text";
 
 import { translations } from "./index";
@@ -14,6 +17,7 @@ const formTexts = [
     ...fields.map(({ label }) => label),
   ]),
   ...generalFields.map(({ label }) => label),
+  ...Object.values(integrations).map(({ help }) => help),
 ]
   .filter(Boolean)
   .map(([english]) => english);
@@ -38,5 +42,12 @@ describe("languages", () => {
     expect(say(["Date", "Data"], "de")).toBe("Datum");
     expect(say(["Date", "Data"], "pl")).toBe("Data");
     expect(say(["Date", "Data"], "nl")).toBe("Date");
+  });
+
+  it("describes every added integration in both guides", () => {
+    for (const file of ["docs/integrations.md", "docs/integrations.pl.md"]) {
+      const headings = [...readFileSync(file, "utf8").matchAll(/^### (.+)$/gm)].map((match) => match[1].toLowerCase());
+      expect(headings).toEqual(expect.arrayContaining(Object.keys(integrations)));
+    }
   });
 });

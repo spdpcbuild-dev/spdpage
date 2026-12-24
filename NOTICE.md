@@ -17,6 +17,7 @@ The name and logo of Homepage belong to their owners. SPDpage uses its own logo;
 | 2026-12-24 | Added themes, wallpapers, one-colour icons, the appearance panel, the edit password and a new section layout (`src/spdpage`, `public/spdpage`, `src/pages/api/spdpage`), and connected them in the main page, document and icon components.   |
 | 2026-12-24 | Added the editor, hosts panel, ZIP backup, own logo and an image build started by hand or by a version tag. Links to releases point to SPDpage.                                                                                               |
 | 2026-12-24 | 0.9.5-0.9.8: bundled application icons and icon search, links as buttons above or below the hosts, up to 10 hosts, disk groups, wide calendar, forms for header widgets and page settings, six languages, reasons why a host does not answer. |
+| 2026-12-24 | 0.9.9: NetMap widget, guides for added integrations, image for arm64 built and tried by GitHub Actions.                                                                                                                                       |
 
 ## Bundled third-party parts
 

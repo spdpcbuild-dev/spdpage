@@ -317,4 +317,6 @@ export const forms = {
   yes: "oui",
   no: "non",
   custom: "personnalisé",
+  "In NetMap open Profile > API keys, create a key and copy it at once: it is shown only then. A user with the Viewer role is enough.":
+    "Dans NetMap, ouvrez Profile > API keys, créez une clé et copiez-la aussitôt : elle n’est affichée qu’à ce moment. Un utilisateur avec le rôle Viewer suffit.",
 };

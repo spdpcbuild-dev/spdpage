@@ -82,6 +82,7 @@ import mylar from "./mylar/widget";
 import myspeed from "./myspeed/widget";
 import navidrome from "./navidrome/widget";
 import netalertx from "./netalertx/widget";
+import netmap from "./netmap/widget";
 import netbird from "./netbird/widget";
 import netdata from "./netdata/widget";
 import nextcloud from "./nextcloud/widget";
@@ -249,6 +250,7 @@ const widgets = {
   myspeed,
   navidrome,
   netalertx,
+  netmap,
   netbird,
   netdata,
   nextcloud,

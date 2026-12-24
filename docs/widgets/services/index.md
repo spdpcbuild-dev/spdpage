@@ -91,6 +91,7 @@ You can also find a list of all available service widgets in the sidebar navigat
 - [MySpeed](myspeed.md)
 - [Navidrome](navidrome.md)
 - [NetAlertX](netalertx.md)
+- [NetMap](netmap.md)
 - [Netdata](netdata.md)
 - [Nextcloud](nextcloud.md)
 - [NextDNS](nextdns.md)

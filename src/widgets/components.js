@@ -91,6 +91,7 @@ const components = {
   myspeed: dynamic(() => import("./myspeed/component")),
   navidrome: dynamic(() => import("./navidrome/component")),
   netalertx: dynamic(() => import("./netalertx/component")),
+  netmap: dynamic(() => import("./netmap/component")),
   netbird: dynamic(() => import("./netbird/component")),
   netdata: dynamic(() => import("./netdata/component")),
   nextcloud: dynamic(() => import("./nextcloud/component")),

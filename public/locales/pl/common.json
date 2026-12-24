@@ -1307,5 +1307,13 @@
     },
     "feed": {
         "noItems": "Brak elementów"
+    },
+    "netmap": {
+        "total": "Urządzenia",
+        "online": "Aktywne",
+        "offline": "Nieaktywne",
+        "unhealthy": "Z problemem",
+        "paused": "Wstrzymane",
+        "latency": "Opóźnienie"
     }
 }

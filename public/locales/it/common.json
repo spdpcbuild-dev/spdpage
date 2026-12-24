@@ -1307,5 +1307,13 @@
     },
     "feed": {
         "noItems": "No items"
+    },
+    "netmap": {
+        "total": "Dispositivi",
+        "online": "In linea",
+        "offline": "Non in linea",
+        "unhealthy": "Con problemi",
+        "paused": "In pausa",
+        "latency": "Latenza"
     }
 }

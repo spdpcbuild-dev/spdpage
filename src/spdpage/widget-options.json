@@ -2309,6 +2309,25 @@
     ],
     "fields": ["warnings", "criticals"]
   },
+  "netmap": {
+    "title": "NetMap",
+    "page": "netmap",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://netmap.host.or.ip:8080"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "nm_yourapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["total", "online", "offline", "unhealthy", "paused", "latency"],
+    "help": "Create an API key in NetMap under Profile > API keys."
+  },
   "nextcloud": {
     "title": "Nextcloud",
     "page": "nextcloud",

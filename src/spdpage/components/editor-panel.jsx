@@ -16,6 +16,7 @@ import { useEditor } from "../editor-context";
 import { generalFields, headerForms, optionName, say } from "../forms";
 import { applications } from "../glyphs";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
+import { guideFor, integrations } from "../integrations";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
@@ -332,6 +333,7 @@ function useIconFinder({ name, href, icon, setIcon }) {
 function WidgetFields({ widget, onChange }) {
   const text = useText();
   const known = widgetOptions[widget.type];
+  const added = integrations[widget.type];
   const names = (known?.options ?? []).filter((option) => option.kind !== "yaml");
   const others = Object.keys(widget.values).filter((name) => !names.some((option) => option.name === name));
   const set = (name, value) => onChange({ ...widget, values: { ...widget.values, [name]: value } });
@@ -342,7 +344,7 @@ function WidgetFields({ widget, onChange }) {
       {(known?.help || known?.link) && (
         <div className="sp-help">
           <b>{text("keyHelp")}</b>
-          {known.help && <p lang="en">{known.help}</p>}
+          {added ? <p>{say(added.help, text.language)}</p> : known.help && <p lang="en">{known.help}</p>}
           {known.link && (
             <a href={known.link} target="_blank" rel="noreferrer">
               {known.link}
@@ -416,7 +418,9 @@ function WidgetFields({ widget, onChange }) {
       {known && (
         <a
           className="sp-docs"
-          href={`https://gethomepage.dev/widgets/services/${known.page}/`}
+          href={
+            added ? guideFor(widget.type, text.language) : `https://gethomepage.dev/widgets/services/${known.page}/`
+          }
           target="_blank"
           rel="noreferrer"
         >

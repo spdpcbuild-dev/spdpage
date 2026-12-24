@@ -155,6 +155,16 @@ language: en
 
 All options: [docs/spdpage.md](docs/spdpage.md) for what SPDpage adds, the [Homepage documentation](https://gethomepage.dev/configs/) for the rest.
 
+## Added integrations (widgets)
+
+Beyond the widgets of Homepage, SPDpage adds:
+
+- [**NetMap**](docs/integrations.md#netmap): devices in your network, online and offline, on a tile
+- [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
+- [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key
+
+Each one has step-by-step instructions in [docs/integrations.md](docs/integrations.md).
+
 ## Monitoring several machines
 
 Everything is set in the browser: **Edit > Hosts and disks > Add host**. SPDpage only reads the data; it installs nothing on the other machines.
@@ -190,7 +200,7 @@ If Glances runs in Docker, mount the machine's file system into it (`-v /:/rootf
 
 ## Planned for 1.0
 
-- NetMap and MikroTik Manager widgets
+- MikroTik Manager widget
 - A Docker image for arm64
 
 The [Homepage documentation](https://gethomepage.dev/) covers everything SPDpage takes over unchanged.

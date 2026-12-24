@@ -1307,5 +1307,13 @@
     },
     "feed": {
         "noItems": "Keine Einträge"
+    },
+    "netmap": {
+        "total": "Geräte",
+        "online": "Online",
+        "offline": "Offline",
+        "unhealthy": "Mit Problem",
+        "paused": "Pausiert",
+        "latency": "Latenz"
     }
 }

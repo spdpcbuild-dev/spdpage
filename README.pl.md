@@ -155,6 +155,16 @@ language: pl
 
 Wszystkie opcje (po angielsku): [docs/spdpage.md](docs/spdpage.md) dla dodatków SPDpage i [dokumentacja Homepage](https://gethomepage.dev/configs/) dla reszty.
 
+## Dodane integracje (widżety)
+
+Poza widżetami z Homepage SPDpage dodaje:
+
+- [**NetMap**](docs/integrations.pl.md#netmap): urządzenia w Twojej sieci, aktywne i nieaktywne, na kaflu
+- [**Hosty z Beszela**](docs/integrations.pl.md#hosty-z-beszela) i [**hosty z Glances**](docs/integrations.pl.md#hosty-z-glances): procesor, pamięć, temperatura i każdy dysk nawet 10 maszyn
+- [**Pogoda po miejscowości**](docs/integrations.pl.md#pogoda-po-miejscowości): bez współrzędnych i bez klucza
+
+Do każdej jest instrukcja krok po kroku: [docs/integrations.pl.md](docs/integrations.pl.md).
+
 ## Monitoring wielu maszyn
 
 Wszystko ustawia się w przeglądarce: **Edytuj > Hosty i dyski > Dodaj host**. SPDpage tylko odczytuje dane i niczego nie instaluje na innych maszynach.
@@ -190,7 +200,7 @@ Jeśli Glances działa w Dockerze, podłącz do niego system plików maszyny (`-
 
 ## Plany na 1.0
 
-- widżety NetMap i MikroTik Manager
+- widżet MikroTik Manager
 - obraz Dockera dla arm64
 
 Wszystko, co SPDpage przejmuje bez zmian, opisuje [dokumentacja Homepage](https://gethomepage.dev/) (po angielsku).
