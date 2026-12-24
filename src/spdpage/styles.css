@@ -1343,7 +1343,7 @@ html:not(.spdpage) {
   .sp-search[data-size="short"] .sp-keys {
     display: none;
   }
-  /* In one line the places stand at both ends; what falls into a line of its own begins at the left */
+  /* The right place keeps to the right edge, also in a line of its own */
   html[data-sp-search="fill"].spdpage .sp-header-widget[data-type="search"] {
     margin-inline: 0;
   }
@@ -1354,7 +1354,7 @@ html:not(.spdpage) {
     flex-grow: 0;
   }
   .sp-row-places:not([data-editing="true"]) > .sp-side[data-side="right"] {
-    justify-content: flex-start;
+    margin-left: auto;
   }
   :is(.sp-search[data-size="large"], .sp-search[data-size="fill"]) {
     order: 9;
