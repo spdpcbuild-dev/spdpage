@@ -272,11 +272,64 @@ html.spdpage #tabs {
 .sp-content {
   padding: 14px max(16px, 2.2vw) 0;
 }
-.sp-chips {
+.sp-switches {
+  padding-bottom: 10px;
+}
+.sp-switches > .sp-button {
+  display: none;
+}
+.sp-switches > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-bottom: 14px;
+  gap: 0 22px;
+}
+.sp-switch,
+.sp-switch-all {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 40px;
+  color: rgb(var(--sp-ink));
+  font-size: 15px;
+  text-align: left;
+}
+.sp-switch span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.sp-switch i {
+  flex: none;
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid rgb(var(--sp-edge));
+  border-radius: 10px;
+  background: rgb(var(--sp-tile));
+  transition: background 0.15s;
+}
+.sp-switch i::after {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(var(--sp-muted));
+  transition: transform 0.15s;
+}
+.sp-switch[aria-checked="true"] i {
+  border-color: transparent;
+  background: rgb(var(--sp-accent));
+}
+.sp-switch[aria-checked="true"] i::after {
+  background: rgb(var(--sp-solid));
+  transform: translateX(14px);
+}
+.sp-switch-all {
+  color: rgb(var(--sp-muted));
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .sp-sections {
   display: flex;
@@ -961,15 +1014,33 @@ html:not(.spdpage) {
   }
 }
 @media (max-width: 760px) {
-  .sp-chips {
-    flex-wrap: nowrap;
-    margin-inline: -16px;
-    padding-inline: 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .sp-switches > .sp-button {
+    display: flex;
   }
-  .sp-chips .sp-button {
-    flex: none;
+  .sp-switches > .sp-button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .sp-switches > div {
+    display: none;
+  }
+  .sp-switches > div[data-open="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+    margin-top: 8px;
+    padding: 6px 14px;
+    border: 1px solid rgb(var(--sp-line));
+    border-radius: var(--sp-radius);
+    background: rgb(var(--sp-panel));
+    -webkit-backdrop-filter: blur(var(--sp-blur, 16px));
+    backdrop-filter: blur(var(--sp-blur, 16px));
+  }
+  .sp-switch,
+  .sp-switch-all {
+    min-height: 44px;
+  }
+  .sp-switch-all {
+    grid-column: 1 / -1;
   }
   .sp-section-body {
     padding: 0 10px 10px;

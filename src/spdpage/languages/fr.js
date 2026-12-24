@@ -25,6 +25,7 @@ export const text = {
   bookmarks: "Favoris",
   menu: "Dans des menus",
   sections: "Dans des sections",
+  sectionMenu: "Sections",
   expandAll: "Tout déplier",
   collapseAll: "Tout replier",
   setupTitle: "Choisissez un mot de passe d’édition",

@@ -25,6 +25,7 @@ export const text = {
   bookmarks: "Segnalibri",
   menu: "Nei menu",
   sections: "Nelle sezioni",
+  sectionMenu: "Sezioni",
   expandAll: "Espandi tutto",
   collapseAll: "Comprimi tutto",
   setupTitle: "Scegli una password di modifica",

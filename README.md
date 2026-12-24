@@ -98,7 +98,7 @@ Copy your `config` folder, then change only the `image` line of your compose fil
 docker compose pull && docker compose up -d
 ```
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.0`.
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.1`.
 
 ### Configuration
 

@@ -50,9 +50,18 @@ describe("Sections", () => {
     expect(screen.getByText("Plex")).toBeTruthy();
   });
 
+  it("folds a section with its switch", () => {
+    const { container } = show();
+    const media = screen.getByRole("switch", { name: "Media" });
+    expect(media.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(media);
+    expect(screen.queryByText("Plex")).toBeNull();
+    expect(container.querySelector(".sp-switches > button .sp-count").textContent).toBe("1/2");
+  });
+
   it("respects disableCollapse and header: false", () => {
     const { container } = show({ disableCollapse: true, layout: { Media: { header: false } } });
-    expect(container.querySelector(".sp-chips")).toBeNull();
+    expect(container.querySelector(".sp-switches")).toBeNull();
     expect(container.querySelectorAll(".sp-section h2")).toHaveLength(1);
   });
 

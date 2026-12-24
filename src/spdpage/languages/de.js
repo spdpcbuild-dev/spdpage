@@ -25,6 +25,7 @@ export const text = {
   bookmarks: "Lesezeichen",
   menu: "In Menüs",
   sections: "In Bereichen",
+  sectionMenu: "Bereiche",
   expandAll: "Alle ausklappen",
   collapseAll: "Alle einklappen",
   setupTitle: "Bearbeitungspasswort festlegen",

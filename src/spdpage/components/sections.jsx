@@ -54,6 +54,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const { editing, busy, moveService, moveSection } = useEditor();
   const { appearance } = useAppearance();
   const [changed, setChanged] = useState({});
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     try {
@@ -151,25 +152,37 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
         </div>
       )}
       {foldable.length > 1 && (
-        <div className="sp-chips">
-          {foldable.map((group) => (
-            <button
-              key={`${!group.services}-${group.name}`}
-              type="button"
-              className="sp-button"
-              aria-pressed={isOpen(group.name)}
-              onClick={() => update({ [group.name]: !isOpen(group.name) })}
-            >
-              {group.name}
-            </button>
-          ))}
-          <button
-            type="button"
-            className="sp-button"
-            onClick={() => update(Object.fromEntries(foldable.map((group) => [group.name, !allOpen])))}
-          >
-            {text(allOpen ? "collapseAll" : "expandAll")}
+        <div className="sp-switches">
+          {/* Only on narrow screens; wider ones show the switches in a row */}
+          <button type="button" className="sp-button" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            {text("sectionMenu")}
+            <span className="sp-count">
+              {foldable.filter((group) => isOpen(group.name)).length}/{foldable.length}
+            </span>
+            <MdKeyboardArrowDown aria-hidden="true" />
           </button>
+          <div data-open={menu}>
+            {foldable.map((group) => (
+              <button
+                key={`${!group.services}-${group.name}`}
+                type="button"
+                role="switch"
+                className="sp-switch"
+                aria-checked={isOpen(group.name)}
+                onClick={() => update({ [group.name]: !isOpen(group.name) })}
+              >
+                <i aria-hidden="true" />
+                <span>{group.name}</span>
+              </button>
+            ))}
+            <button
+              type="button"
+              className="sp-switch-all"
+              onClick={() => update(Object.fromEntries(foldable.map((group) => [group.name, !allOpen])))}
+            >
+              {text(allOpen ? "collapseAll" : "expandAll")}
+            </button>
+          </div>
         </div>
       )}
       <div id="services" className="sp-sections">

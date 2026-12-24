@@ -98,7 +98,7 @@ Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `imag
 docker compose pull && docker compose up -d
 ```
 
-`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.0`.
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.1`.
 
 ### Konfiguracja
 
