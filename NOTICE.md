@@ -21,6 +21,7 @@ The name and logo of Homepage belong to their owners. SPDpage uses its own logo;
 | 2026-12-24 | 1.0.0: search engine icon in the top field, alignment of the header row, charts that stay open.                                                                                                                                               |
 | 2026-12-24 | 1.0.1: sections switched with small sliders, under one button on phones.                                                                                                                                                                      |
 | 2026-12-24 | 1.0.2: HBM widget, notes, side and order of each header widget.                                                                                                                                                                               |
+| 2026-12-24 | 1.0.3: `SPDPAGE_*` names for the environment variables.                                                                                                                                                                                       |
 
 ## Bundled third-party parts
 
