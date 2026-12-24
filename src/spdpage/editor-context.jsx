@@ -168,6 +168,20 @@ export function EditorProvider({ children }) {
     [data, load, run],
   );
 
+  // A header widget dropped beside another one, or into an empty place.
+  const moveHeader = useCallback(
+    async (index, { side, beside, after }) => {
+      const current = data ?? (await load());
+      if (!current) return;
+      const order = current.widgets.map((item) => item.path[0]).filter((other) => other !== index);
+      const place = beside === null ? order.length : order.indexOf(beside) + (after ? 1 : 0);
+      order.splice(place, 0, index);
+      const rows = order.map((other) => (other === index ? { index: other, side } : { index: other }));
+      await run({ action: "arrange", kind: "widgets", rows });
+    },
+    [data, load, run],
+  );
+
   // For the settings panel, where the configuration may not be loaded yet.
   const setLanguage = useCallback(
     async (language) => {
@@ -226,6 +240,16 @@ export function EditorProvider({ children }) {
     [data, go, load],
   );
 
+  const openHeader = useCallback(
+    async (index) => {
+      const current = data ?? (await load());
+      const entry = current?.widgets.find((item) => item.path[0] === index);
+      setOpen(true);
+      go(entry ? { page: "header", entry } : { page: "widgets" });
+    },
+    [data, go, load],
+  );
+
   const value = useMemo(
     () =>
       available
@@ -249,6 +273,8 @@ export function EditorProvider({ children }) {
             send,
             openService,
             openHost,
+            moveHeader,
+            openHeader,
             close: () => setOpen(false),
           }
         : inactive,
@@ -273,6 +299,8 @@ export function EditorProvider({ children }) {
       send,
       openService,
       openHost,
+      moveHeader,
+      openHeader,
     ],
   );
 

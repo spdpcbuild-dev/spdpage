@@ -245,6 +245,50 @@ html.spdpage #information-widgets {
   -webkit-backdrop-filter: blur(var(--sp-blur, 16px));
   backdrop-filter: blur(var(--sp-blur, 16px));
 }
+.sp-row-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  width: 100%;
+}
+.sp-empty-row:not(:has([data-editing="true"])) {
+  display: none;
+}
+.sp-header-widget {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.sp-header-widget[data-type="search"] {
+  flex: 0 1 400px;
+}
+html[data-sp-search="full"].spdpage .sp-header-widget[data-type="search"] {
+  flex: 1 1 320px;
+}
+html[data-sp-search="off"].spdpage .sp-header-widget[data-type="search"] {
+  display: none;
+}
+.sp-header-widget > .information-widget-search {
+  width: 100%;
+}
+.sp-row-places[data-editing="true"] .sp-side {
+  min-width: 90px;
+  min-height: 48px;
+}
+.sp-row-places[data-editing="true"] .sp-header-widget,
+.sp-row-places[data-editing="true"] .sp-side > .sp-hint {
+  outline: 1px dashed rgb(var(--sp-accent));
+  outline-offset: 3px;
+  border-radius: 8px;
+  cursor: grab;
+}
+.sp-row-places[data-editing="true"] .sp-side > .sp-hint {
+  padding: 8px 12px;
+  cursor: default;
+}
+.sp-row-places[data-editing="true"] .sp-side {
+  gap: 8px 14px;
+}
 /* The three places in that row */
 .sp-side {
   display: flex;
@@ -1985,4 +2029,16 @@ html.spdpage .sp-footer {
 
 .sp-spaced {
   margin-bottom: 18px;
+}
+
+.sp-chart-box .sp-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 2px 0 10px;
+}
+.sp-chart-box select {
+  width: auto;
+  min-width: 190px;
 }

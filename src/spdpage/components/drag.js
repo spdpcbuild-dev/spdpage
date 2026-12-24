@@ -29,11 +29,22 @@ function sectionTarget(x, y, source) {
   return { section, after: alone ? y > box.top + box.height / 2 : x > box.left + box.width / 2, alone };
 }
 
-// Dragging tiles and sections with a mouse or a finger while the page is being edited.
-export default function useDrag(area, { active, onTile, onSection }) {
-  const actions = useRef({ onTile, onSection });
+const tilesAndSections = {
+  pick(target) {
+    const heading = target.closest(".sp-section > h2");
+    const tile = tileOf(target);
+    if (tile) return tile.closest("[data-list]") && { kind: "tile", source: tile };
+    return heading && { kind: "section", source: sectionOf(heading) };
+  },
+  find: (kind, x, y, source) => (kind === "tile" ? tileTarget(x, y, source) : sectionTarget(x, y, source)),
+};
+
+// Dragging with a mouse or a finger while the page is being edited. `finder` tells what can be dragged and where to;
+// without it these are the tiles and the sections.
+export default function useDrag(area, { active, finder = tilesAndSections, onDrop, onTile, onSection }) {
+  const actions = useRef({ onDrop, onTile, onSection });
   useEffect(() => {
-    actions.current = { onTile, onSection };
+    actions.current = { onDrop, onTile, onSection };
   });
 
   useEffect(() => {
@@ -76,9 +87,9 @@ export default function useDrag(area, { active, onTile, onSection }) {
       Object.assign(drag, { x, y });
       drag.ghost.style.transform = `translate(${x - drag.shiftX}px, ${y - drag.shiftY}px)`;
       clearMarks();
-      const target = drag.kind === "tile" ? tileTarget(x, y, drag.source) : sectionTarget(x, y, drag.source);
+      const target = finder.find(drag.kind, x, y, drag.source);
       drag.target = target;
-      const marked = target?.tile ?? target?.section;
+      const marked = target?.mark ?? target?.tile ?? target?.section;
       if (marked)
         marked.dataset.drop =
           target.after === undefined
@@ -98,12 +109,10 @@ export default function useDrag(area, { active, onTile, onSection }) {
 
     const down = (event) => {
       if (event.button !== 0 || drag || !event.isPrimary) return;
-      const heading = event.target.closest(".sp-section > h2");
-      const tile = tileOf(event.target);
-      const source = tile ?? (heading && sectionOf(heading));
-      if (!source || (tile && !tile.closest("[data-list]"))) return;
+      const picked = finder.pick(event.target);
+      if (!picked?.source) return;
       const touch = event.pointerType !== "mouse";
-      drag = { kind: tile ? "tile" : "section", source, x: event.clientX, y: event.clientY, touch, on: false };
+      drag = { ...picked, x: event.clientX, y: event.clientY, touch, on: false };
       if (touch) timer = setTimeout(() => drag && begin(), HOLD);
     };
 
@@ -131,6 +140,10 @@ export default function useDrag(area, { active, onTile, onSection }) {
       window.addEventListener("click", swallow, { capture: true, once: true });
       setTimeout(() => window.removeEventListener("click", swallow, { capture: true }), 50);
       if (!target) return;
+      if (actions.current.onDrop) {
+        actions.current.onDrop(source, target);
+        return;
+      }
       if (kind === "section") {
         actions.current.onSection(source.dataset.group, target.section.dataset.group, target.after);
         return;
@@ -170,5 +183,5 @@ export default function useDrag(area, { active, onTile, onSection }) {
       root.removeEventListener("contextmenu", noMenu);
       root.removeEventListener("dragstart", noNative);
     };
-  }, [active, area]);
+  }, [active, area, finder]);
 }

@@ -129,6 +129,7 @@ async function getJson(url, options = {}) {
     const [status, , data] = await Promise.race([httpProxy(url, { method: "GET", ...options }), timeout]);
     // httpProxy turns a failed connection into its own answer with status 500.
     if (data?.error?.rawError) throw new Error(data.error.message);
+    if (status === 204) return null;
     if (status !== 200) {
       const error = new Error(`HTTP ${status}`);
       error.status = status;
@@ -188,7 +189,7 @@ function glancesUptime(value) {
 
 const sensorNames = ["cpu_thermal", "Core", "Tctl", "Temperature", "Package", "k10temp"];
 
-async function readGlances(host) {
+export async function readGlances(host, brief = false) {
   const version = Number.parseInt(host.version, 10) || 4;
   const headers = { "Accept-Encoding": "application/json" };
   if (host.username && host.password) {
@@ -202,11 +203,11 @@ async function readGlances(host) {
   const optional = (name) => get(name).catch(() => null);
   const [cpu, load, memory, fs, sensors, uptime] = await Promise.all([
     get("cpu"),
-    optional("load"),
+    brief ? null : optional("load"),
     get("mem"),
-    optional("fs"),
+    brief ? null : optional("fs"),
     optional("sensors"),
-    optional("uptime"),
+    brief ? null : optional("uptime"),
   ]);
   const names = [host.sensor, ...sensorNames].filter(Boolean);
   const temperatures = list(sensors)
@@ -234,7 +235,7 @@ async function readGlances(host) {
 }
 
 // Signs in once and finds the machine. Used for the readings and for the health of the drives.
-async function beszelSystem(host) {
+export async function beszelSystem(host) {
   const base = String(host.url).replace(/\/+$/, "");
   const tokenKey = `spdpage-beszel|${base}|${host.username}`;
   const login = async () => {
@@ -267,7 +268,13 @@ async function beszelSystem(host) {
   const system =
     items.find((item) => item.id === host.system) ?? items.find((item) => item.name?.toLowerCase() === wanted);
   if (!system) throw new Error("system not found");
-  return { get, system };
+  const authorize = (path, body) =>
+    getJson(`${base}${path}`, {
+      method: "POST",
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json", Authorization: token },
+    });
+  return { base, get, system, authorize };
 }
 
 async function readBeszel(host) {

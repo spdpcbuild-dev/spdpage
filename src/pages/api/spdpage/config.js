@@ -2,6 +2,7 @@ import { apply, overview } from "spdpage/server/config-edit";
 import { undo } from "spdpage/server/config-files";
 import { requireEdit } from "spdpage/server/edit-access";
 import { forgetHosts, importHosts } from "spdpage/server/hosts";
+import { forgetLive } from "spdpage/server/live";
 import { withAuth } from "utils/auth";
 import createLogger from "utils/logger";
 
@@ -13,6 +14,7 @@ async function handler(req, res) {
     if (req.method === "GET") return res.json(overview());
     if (req.method === "POST") {
       forgetHosts();
+      forgetLive();
       if (req.body?.action === "importHosts") {
         await importHosts();
         return res.json(overview());
@@ -21,6 +23,7 @@ async function handler(req, res) {
     }
     if (req.method === "DELETE") {
       forgetHosts();
+      forgetLive();
       undo();
       return res.json(overview());
     }

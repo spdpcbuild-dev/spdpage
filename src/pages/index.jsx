@@ -16,6 +16,7 @@ import { BiError } from "react-icons/bi";
 import Backdrop from "spdpage/components/backdrop";
 import Bar from "spdpage/components/bar";
 import { AppVersion, EditButton, SettingsButton } from "spdpage/components/footer";
+import HeaderRow from "spdpage/components/header-row";
 import { useHosts } from "spdpage/components/hosts";
 import { useSearchKeys } from "spdpage/components/search-parts";
 import Sections from "spdpage/components/sections";
@@ -27,7 +28,7 @@ import { SettingsContext } from "utils/contexts/settings";
 import { TabContext } from "utils/contexts/tab";
 import { ThemeContext } from "utils/contexts/theme";
 
-import { rightByDefault, sideOf, sides } from "spdpage/header-sides";
+import { rightByDefault } from "spdpage/header-sides";
 import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
 import { getDashboardData } from "utils/config/dashboard";
@@ -442,68 +443,49 @@ function Home({ initialSettings }) {
           id="information-widgets"
           className={classNames(
             "flex flex-row flex-wrap justify-between z-20",
-            spdpage.active && !widgets?.length && "hidden",
+            spdpage.active && !widgets?.length && "sp-empty-row",
             headerStyles[headerStyle],
             settings.cardBlur !== undefined &&
               headerStyle === "boxed" &&
               `backdrop-blur${settings.cardBlur.length ? "-" : ""}${settings.cardBlur}`,
           )}
         >
-          <div id="widgets-wrap" className={classNames("flex flex-row w-full flex-wrap justify-between gap-x-2")}>
-            {spdpage.active &&
-              sides.map((side) => {
-                const own = widgets?.filter(
-                  ({ type, options }) => sideOf(type, options?.side, spdpage.appearance.headerRow) === side,
-                );
-                if (!own?.length) return null;
-                return (
-                  <div key={side} className="sp-side" data-side={side}>
-                    {own.map((widget) => (
-                      <Widget
-                        key={`${widget.type}-${widget.options?.index}`}
-                        widget={widget}
-                        style={{
-                          header: headerStyle,
-                          isRightAligned: rightByDefault.includes(widget.type),
-                          cardBlur: settings.cardBlur,
-                        }}
-                      />
-                    ))}
-                  </div>
-                );
-              })}
-            {!spdpage.active && widgets && (
-              <>
-                {widgets
-                  .filter((widget) => !rightByDefault.includes(widget.type))
-                  .map((widget, i) => (
-                    <Widget
-                      key={i}
-                      widget={widget}
-                      style={{ header: headerStyle, isRightAligned: false, cardBlur: settings.cardBlur }}
-                    />
-                  ))}
-
-                <div
-                  id="information-widgets-right"
-                  className={classNames(
-                    "m-auto flex flex-wrap grow sm:basis-auto justify-between md:justify-end",
-                    "m-auto flex flex-wrap grow sm:basis-auto justify-between md:justify-end gap-x-2",
-                  )}
-                >
+          {spdpage.active && <HeaderRow widgets={widgets} headerStyle={headerStyle} cardBlur={settings.cardBlur} />}
+          {!spdpage.active && (
+            <div id="widgets-wrap" className={classNames("flex flex-row w-full flex-wrap justify-between gap-x-2")}>
+              {widgets && (
+                <>
                   {widgets
-                    .filter((widget) => rightByDefault.includes(widget.type))
+                    .filter((widget) => !rightByDefault.includes(widget.type))
                     .map((widget, i) => (
                       <Widget
                         key={i}
                         widget={widget}
-                        style={{ header: headerStyle, isRightAligned: true, cardBlur: settings.cardBlur }}
+                        style={{ header: headerStyle, isRightAligned: false, cardBlur: settings.cardBlur }}
                       />
                     ))}
-                </div>
-              </>
-            )}
-          </div>
+
+                  <div
+                    id="information-widgets-right"
+                    className={classNames(
+                      "m-auto flex flex-wrap grow sm:basis-auto justify-between md:justify-end",
+                      "m-auto flex flex-wrap grow sm:basis-auto justify-between md:justify-end gap-x-2",
+                    )}
+                  >
+                    {widgets
+                      .filter((widget) => rightByDefault.includes(widget.type))
+                      .map((widget, i) => (
+                        <Widget
+                          key={i}
+                          widget={widget}
+                          style={{ header: headerStyle, isRightAligned: true, cardBlur: settings.cardBlur }}
+                        />
+                      ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         {servicesAndBookmarksGroups}
