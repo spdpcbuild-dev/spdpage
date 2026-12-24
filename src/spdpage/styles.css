@@ -2244,6 +2244,9 @@ html.spdpage .sp-footer {
   height: 28px;
   color: #2fb67c;
 }
+.sp-update[data-failed="true"] > svg {
+  color: rgb(var(--sp-muted));
+}
 .sp-update[data-newer="true"] > svg {
   color: rgb(var(--sp-accent));
 }

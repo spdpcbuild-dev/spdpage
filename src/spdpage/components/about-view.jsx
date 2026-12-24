@@ -1,7 +1,7 @@
 import { compareVersions, validate } from "compare-versions";
 import { useState } from "react";
 import { FaCoffee, FaGithub } from "react-icons/fa";
-import { MdCheckCircle, MdContentCopy, MdRefresh, MdUpgrade } from "react-icons/md";
+import { MdCheckCircle, MdContentCopy, MdErrorOutline, MdRefresh, MdUpgrade } from "react-icons/md";
 import useSWR from "swr";
 
 import { request, useAppearance } from "../context";
@@ -22,16 +22,17 @@ function Updates() {
   const latest = Array.isArray(data) ? data.find((release) => !release.prerelease && !release.draft) : null;
   const known = validate(latest?.tag_name ?? "");
   const newer = known && compareVersions(latest.tag_name, version) > 0;
-  const Icon = newer ? MdUpgrade : MdCheckCircle;
+  const failed = Boolean(error) || (data && !known);
+  const Icon = newer ? MdUpgrade : failed ? MdErrorOutline : MdCheckCircle;
   return (
-    <div className="sp-card sp-update" data-newer={newer}>
+    <div className="sp-card sp-update" data-newer={newer} data-failed={failed}>
       <Icon aria-hidden="true" />
       <div>
         <b>
           {isValidating && !data && text("checking")}
           {data && newer && `${text("update")} ${latest.tag_name}`}
           {data && known && !newer && text("upToDate")}
-          {((data && !known) || error) && text("checkFailed")}
+          {failed && text("checkFailed")}
         </b>
         <small>
           {newer ? text("updateHow") : `SPDpage ${version}`}
