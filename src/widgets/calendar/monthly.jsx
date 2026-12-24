@@ -75,7 +75,7 @@ const dayInWeekId = {
   sunday: 7,
 };
 
-export default function Monthly({ service, colorVariants, events, showDate, setShowDate, currentDate }) {
+export default function Monthly({ service, colorVariants, events, showDate, setShowDate, currentDate, hideEvents }) {
   const { widget } = service;
   const { i18n } = useTranslation();
 
@@ -130,7 +130,7 @@ export default function Monthly({ service, colorVariants, events, showDate, setS
         </span>
         <span>
           <button type="button" onClick={() => setShowDate(currentDate.startOf("day"))}>
-            {showDate.setLocale(i18n.language).toFormat("MMMM y")}
+            {showDate.setLocale(i18n.language).toFormat("LLLL y")}
           </button>
         </span>
         <span>
@@ -176,8 +176,8 @@ export default function Monthly({ service, colorVariants, events, showDate, setS
         </div>
 
         <div className="flex flex-col">
-          {eventsArray
-            ?.filter((event) => compareDateTimezone(showDate, event))
+          {(hideEvents ? [] : eventsArray)
+            .filter((event) => compareDateTimezone(showDate, event))
             .slice(0, widget?.maxEvents ?? 10)
             .map((event) => (
               <Event

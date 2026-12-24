@@ -763,6 +763,92 @@ html:not(.spdpage) {
   }
 }
 
+/* Calendar: the month on the left, what is coming up on the right */
+html.spdpage .service:has(.sp-calendar) {
+  container-type: inline-size;
+}
+@media (min-width: 760px) {
+  html.spdpage .sp-tiles > li:has(.sp-calendar) {
+    flex-basis: min(100%, 640px);
+    grid-column: 1 / -1;
+  }
+}
+html.spdpage .sp-section:has(.sp-calendar) {
+  flex-basis: 100%;
+}
+.sp-calendar {
+  display: grid;
+  gap: 16px;
+}
+.sp-calendar > * {
+  min-width: 0;
+}
+@container (min-width: 600px) {
+  .sp-calendar {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 28px;
+  }
+}
+.sp-upcoming {
+  padding: 0 8px 8px;
+}
+.sp-upcoming h3 {
+  margin: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.sp-upcoming ul {
+  margin-bottom: 14px;
+}
+.sp-upcoming p {
+  margin-bottom: 14px;
+  color: rgb(var(--sp-muted));
+  font-size: 14px;
+}
+.sp-upcoming li > * {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.sp-upcoming li:nth-child(odd) > * {
+  background: rgb(var(--sp-tile));
+}
+.sp-upcoming a:hover {
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-upcoming time {
+  flex: 0 0 84px;
+  color: rgb(var(--sp-muted));
+}
+.sp-upcoming i {
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.sp-upcoming span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-upcoming small {
+  color: rgb(var(--sp-muted));
+  font-size: 13px;
+}
+.sp-upcoming span small {
+  margin-left: 8px;
+}
+.sp-upcoming svg {
+  flex: none;
+  align-self: center;
+  width: 16px;
+  height: 16px;
+}
+
 /* Hosts and disks */
 .sp-hosts {
   display: grid;

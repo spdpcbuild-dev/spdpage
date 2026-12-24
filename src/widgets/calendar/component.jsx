@@ -3,6 +3,8 @@ import { DateTime } from "luxon";
 import { useTranslation } from "next-i18next/pages";
 import dynamic from "next/dynamic";
 import { useContext, useEffect, useMemo, useState } from "react";
+import Upcoming from "spdpage/components/upcoming";
+import { useAppearance } from "spdpage/context";
 import { SettingsContext } from "utils/contexts/settings";
 
 import Agenda from "./agenda";
@@ -43,6 +45,9 @@ export default function Component({ service }) {
   const currentDate = widget?.timezone ? nowDate.setZone(widget?.timezone).startOf("day") : nowDate;
   const [showDate, setShowDate] = useState(null);
   const { settings } = useContext(SettingsContext);
+  // With events to show, the month stands on the left and the list on the right.
+  const { active } = useAppearance();
+  const split = Boolean(active && widget?.integrations?.length);
 
   useEffect(() => {
     // seeded after mount, not during render: "today" is client-only and would break hydration
@@ -107,16 +112,28 @@ export default function Component({ service }) {
           })}
         </div>
         {(!widget?.view || widget?.view === "monthly") && (
-          <Monthly
-            key={`monthly-${showDate?.toFormat("yyyy-MM-dd")}`}
-            service={service}
-            colorVariants={colorVariants}
-            events={events}
-            showDate={showDate}
-            setShowDate={setShowDate}
-            currentDate={currentDate}
-            className="flex"
-          />
+          <div className={split ? "sp-calendar" : undefined}>
+            <Monthly
+              key={`monthly-${showDate?.toFormat("yyyy-MM-dd")}`}
+              service={service}
+              colorVariants={colorVariants}
+              events={events}
+              showDate={showDate}
+              setShowDate={setShowDate}
+              currentDate={currentDate}
+              hideEvents={split}
+              className="flex"
+            />
+            {split && (
+              <Upcoming
+                events={events}
+                showDate={showDate}
+                currentDate={currentDate}
+                widget={widget}
+                colorVariants={colorVariants}
+              />
+            )}
+          </div>
         )}
         {widget?.view === "agenda" && (
           <Agenda
