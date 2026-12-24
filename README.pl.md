@@ -50,9 +50,9 @@ services:
     container_name: spdpage
     restart: unless-stopped
     ports:
-      - 3000:3000
+      - 2233:3000
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:3000 # adres, który wpisujesz w przeglądarce
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:2233 # adres, który wpisujesz w przeglądarce
     volumes:
       - ./config:/app/config
       # - ./icons:/app/public/icons # własne ikony
@@ -60,7 +60,9 @@ services:
       # - /var/run/docker.sock:/var/run/docker.sock:ro # stan kontenerów, zobacz docs/configs/docker.md
 ```
 
-`HOMEPAGE_ALLOWED_HOSTS` musi zawierać każdy adres, pod którym otwierasz stronę, razem z portem, po przecinku: `192.168.1.10:3000,home.example.com`. Inaczej strona odpowie „Host validation failed”.
+Strona działa na porcie **2233**. Żeby użyć innego, zmień w `ports` liczbę przed dwukropkiem; 3000 za nim zostaje.
+
+`HOMEPAGE_ALLOWED_HOSTS` musi zawierać każdy adres, pod którym otwierasz stronę, razem z portem, po przecinku: `192.168.1.10:2233,home.example.com`. Inaczej strona odpowie „Host validation failed”.
 
 **2.** Uruchom:
 
@@ -70,21 +72,21 @@ docker compose up -d
 
 W Portainerze: **Stacks > Add stack**, wklej plik, zamiast `./config` i `./icons` podaj pełne ścieżki i kliknij **Deploy the stack**.
 
-**3.** Otwórz `http://192.168.1.10:3000`. Na dole strony ołówek otwiera edytor, a koło zębate wygląd i język. Przy pierwszej zmianie **ustawiasz hasło edycji: zrób to od razu**, bo do tego czasu może je ustawić każdy, kto otworzy stronę.
+**3.** Otwórz `http://192.168.1.10:2233`. Na dole strony ołówek otwiera edytor, a koło zębate wygląd i język. Przy pierwszej zmianie **ustawiasz hasło edycji: zrób to od razu**, bo do tego czasu może je ustawić każdy, kto otworzy stronę.
 
 Bez Compose:
 
 ```bash
 docker pull ghcr.io/spdpcbuild-dev/spdpage:latest
-docker run -d --name spdpage --restart unless-stopped -p 3000:3000 \
-  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.10:3000 \
+docker run -d --name spdpage --restart unless-stopped -p 2233:3000 \
+  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.10:2233 \
   -v /sciezka/do/config:/app/config \
   ghcr.io/spdpcbuild-dev/spdpage:latest
 ```
 
 ### Przejście z Homepage
 
-Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `image` na `ghcr.io/spdpcbuild-dev/spdpage:latest`. Żeby wrócić, zmień ją z powrotem.
+Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `image` na `ghcr.io/spdpcbuild-dev/spdpage:latest`. Dotychczasowy port zostaje. Żeby wrócić, zmień ją z powrotem.
 
 ### Aktualizacja
 

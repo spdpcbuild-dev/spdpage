@@ -50,9 +50,9 @@ services:
     container_name: spdpage
     restart: unless-stopped
     ports:
-      - 3000:3000
+      - 2233:3000
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:3000 # the address you type in the browser
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:2233 # the address you type in the browser
     volumes:
       - ./config:/app/config
       # - ./icons:/app/public/icons # your own icons
@@ -60,7 +60,9 @@ services:
       # - /var/run/docker.sock:/var/run/docker.sock:ro # status of containers, see docs/configs/docker.md
 ```
 
-`HOMEPAGE_ALLOWED_HOSTS` must hold every address you open the page with, with the port, separated by commas: `192.168.1.10:3000,home.example.com`. Otherwise the page answers "Host validation failed".
+The page opens on port **2233**. To use another one, change the number before the colon in `ports`; the 3000 after it stays.
+
+`HOMEPAGE_ALLOWED_HOSTS` must hold every address you open the page with, with the port, separated by commas: `192.168.1.10:2233,home.example.com`. Otherwise the page answers "Host validation failed".
 
 **2.** Start it:
 
@@ -70,21 +72,21 @@ docker compose up -d
 
 In Portainer: **Stacks > Add stack**, paste the file, use full paths instead of `./config` and `./icons`, then **Deploy the stack**.
 
-**3.** Open `http://192.168.1.10:3000`. At the bottom of the page, the pencil opens the editor and the gear opens the look and the language. The first change asks you to **choose an edit password: do it straight away**, because until then anyone who can open the page can set it.
+**3.** Open `http://192.168.1.10:2233`. At the bottom of the page, the pencil opens the editor and the gear opens the look and the language. The first change asks you to **choose an edit password: do it straight away**, because until then anyone who can open the page can set it.
 
 Without Compose:
 
 ```bash
 docker pull ghcr.io/spdpcbuild-dev/spdpage:latest
-docker run -d --name spdpage --restart unless-stopped -p 3000:3000 \
-  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.10:3000 \
+docker run -d --name spdpage --restart unless-stopped -p 2233:3000 \
+  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.10:2233 \
   -v /path/to/config:/app/config \
   ghcr.io/spdpcbuild-dev/spdpage:latest
 ```
 
 ### Moving from Homepage
 
-Copy your `config` folder, then change only the `image` line of your compose file to `ghcr.io/spdpcbuild-dev/spdpage:latest`. To go back, change the line again.
+Copy your `config` folder, then change only the `image` line of your compose file to `ghcr.io/spdpcbuild-dev/spdpage:latest`. Your port stays as it is. To go back, change the line again.
 
 ### Update
 
