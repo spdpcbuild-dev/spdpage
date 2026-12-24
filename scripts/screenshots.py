@@ -272,6 +272,15 @@ def editor(label=None):
         page.wait_for_timeout(500)
 
 
+def gear(label):
+    page.goto(page_url)
+    page.wait_for_selector(".sp-footer-button")
+    page.wait_for_load_state("networkidle")
+    appearance_panel()
+    page.locator(".sp-settings nav button", has_text=label).click()
+    page.wait_for_timeout(700)
+
+
 def open_entry(name):
     page.locator(".sp-list-main", has_text=name).first.click()
     page.wait_for_timeout(500)
@@ -438,11 +447,11 @@ try:
         page.locator(".sp-help input").press("Enter")
         page.wait_for_timeout(700)
         save("mobile-weather")
-        editor("Page settings")
+        gear("Page settings")
         save("mobile-page-settings")
-        editor("Configuration files")
+        gear("Configuration files")
         save("mobile-files")
-        editor("Backup")
+        gear("Backup")
         save("mobile-backup")
         browser.close()
         print("errors", errors, "unanswered", unknown)

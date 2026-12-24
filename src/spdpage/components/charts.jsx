@@ -64,13 +64,12 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
   const from = now - span;
   const inner = Math.max(1, width - edges.left - edges.right);
   const x = (time) => edges.left + ((time - from) / span) * inner;
-  const y = (value) => edges.top + (1 - (value - low) / (high - low)) * (HEIGHT - edges.top - edges.bottom);
+  const bottom = live ? 8 : edges.bottom;
+  const y = (value) => edges.top + (1 - (value - low) / (high - low)) * (HEIGHT - edges.top - bottom);
   const lines = runs(points, gap);
   const path = (run) => run.map(([time, value], index) => `${index ? "L" : "M"}${x(time)},${y(value)}`).join("");
-  // Up to five marks, at full minutes or at a round part of one when only a minute or two are shown.
-  const beat = [15_000, 30_000, 60_000, 120_000].find((time) => span / time <= 5) ?? 300_000;
-  const marks = [0, 1, 2, 3, 4].map((index) => {
-    if (live) return (Math.ceil(from / beat) + index) * beat;
+  // Every six hours. A live chart ends now and is short, so it needs no times under it; the pointer shows them.
+  const marks = (live ? [] : [0, 1, 2, 3, 4]).map((index) => {
     const first = new Date(from);
     first.setMinutes(0, 0, 0);
     first.setHours(Math.ceil((first.getHours() + 1) / 6) * 6);
@@ -118,7 +117,7 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
               .filter((time) => x(time) > edges.left + 14 && x(time) < width - 18)
               .map((time) => (
                 <text key={time} x={x(time)} y={HEIGHT - 5} textAnchor="middle">
-                  {clock(time, live && beat < 60_000)}
+                  {clock(time)}
                 </text>
               ))}
             {limit > low && limit < high && (
@@ -141,7 +140,7 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
             ))}
             {at && (
               <>
-                <line className="sp-cross" x1={x(at[0])} x2={x(at[0])} y1={edges.top} y2={HEIGHT - edges.bottom} />
+                <line className="sp-cross" x1={x(at[0])} x2={x(at[0])} y1={edges.top} y2={HEIGHT - bottom} />
                 <circle className="sp-dot" cx={x(at[0])} cy={y(at[1])} r="4.5" />
               </>
             )}

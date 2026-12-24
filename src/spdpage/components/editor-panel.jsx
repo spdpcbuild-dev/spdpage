@@ -16,7 +16,7 @@ import {
 
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
-import { generalFields, headerForms, optionName, say } from "../forms";
+import { headerForms, optionName, say } from "../forms";
 import { applications } from "../glyphs";
 import { sideOf, sides } from "../header-sides";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
@@ -28,9 +28,7 @@ import widgetOptions from "../widget-options.json";
 
 import Access from "./access";
 import AlertsView from "./alerts-view";
-import BackupView from "./backup-view";
 import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
-import FilesView from "./files-view";
 import useMovePanel from "./move-panel";
 import { NoteForm, NoteList } from "./notes";
 
@@ -202,9 +200,6 @@ function Home() {
     ["widgets", "headerWidgets"],
     ["notes", "notes"],
     ["alerts", "alerts"],
-    ["general", "general"],
-    ["files", "files"],
-    ["backup", "backup"],
   ];
   return (
     <>
@@ -799,6 +794,7 @@ function Bookmarks() {
           </button>
         </nav>
       )}
+      <h3 className="sp-divided">{text("yourGroups")}</h3>
       <Groups kind="bookmarks" page="bookmark" />
       <AddGroup kind="bookmarks" label="addGroup" />
     </>
@@ -1101,7 +1097,7 @@ function HostForm() {
   );
 }
 
-function FormFields({ fields, values, onChange }) {
+export function FormFields({ fields, values, onChange }) {
   const text = useText();
   return fields.map(({ name, label, options, kind, secret, example }) => {
     const shared = {
@@ -1180,29 +1176,6 @@ function TownSearch({ onChoose }) {
         , GeoNames
       </small>
     </div>
-  );
-}
-
-function GeneralForm() {
-  const text = useText();
-  const { data, run, go, busy } = useEditor();
-  const [values, setValues] = useState(data.general);
-  return (
-    <form
-      onSubmit={async (event) => {
-        event.preventDefault();
-        const all = Object.fromEntries(generalFields.map(({ name }) => [name, values[name] ?? ""]));
-        if (await run({ action: "general", values: all })) go({ page: "home" });
-      }}
-    >
-      <p className="sp-hint">{text("generalHelp")}</p>
-      <FormFields
-        fields={generalFields.filter(({ elsewhere }) => !elsewhere)}
-        values={values}
-        onChange={(name, value) => setValues((current) => ({ ...current, [name]: value }))}
-      />
-      <SaveRow busy={busy} />
-    </form>
   );
 }
 
@@ -1502,9 +1475,6 @@ const pages = {
   notes: ["notes", NoteList],
   note: ["addNote", NoteForm, "notes"],
   alerts: ["alerts", AlertsView],
-  general: ["general", GeneralForm],
-  files: ["files", FilesView],
-  backup: ["backup", BackupView],
 };
 
 export default function EditorPanel() {

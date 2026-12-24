@@ -160,6 +160,7 @@ export const text = {
   styleSave: "Enregistrer l’apparence actuelle comme style",
   styleName: "Nom du style",
   styleRemove: "Supprimer le style",
+  yourGroups: "Vos groupes de favoris",
   linksView: "Aspect des boutons de liens",
   linksAlign: "Alignement des boutons",
   links_small: "Petites tuiles",
@@ -366,8 +367,7 @@ export const text = {
   status_dot: "Point",
   status_time: "Temps de réponse",
   general: "Réglages de la page",
-  generalHelp:
-    "Enregistrés dans settings.yaml. Le thème et le fond d’écran se trouvent sous l’engrenage, en bas de la page.",
+  generalHelp: "Enregistré dans settings.yaml.",
   headerHelp: "La ligne sous le titre : météo, horloge, recherche, etc.",
   asDefault: "Par défaut",
   keyHelp: "Où trouver la clé ou les identifiants",

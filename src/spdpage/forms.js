@@ -139,7 +139,7 @@ const languages = (
 export const generalFields = [
   { name: "title", label: ["Name of the page", "Nazwa strony"] },
   { name: "description", label: ["Description for search engines and links", "Opis dla wyszukiwarek i linków"] },
-  { name: "language", options: languages, label: ["Language", "Język"] },
+  { name: "language", elsewhere: true, options: languages, label: ["Language", "Język"] },
   {
     name: "target",
     options: ["_blank", "_self"],

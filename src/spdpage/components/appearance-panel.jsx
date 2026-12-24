@@ -2,14 +2,17 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   MdArrowBack,
+  MdBackup,
   MdBookmarkAdd,
   MdChevronRight,
   MdClose,
   MdDashboard,
   MdDelete,
+  MdDescription,
   MdInfoOutline,
   MdLanguage,
   MdPalette,
+  MdTune,
   MdUpload,
 } from "react-icons/md";
 
@@ -21,7 +24,10 @@ import useText from "../text";
 
 import AboutView from "./about-view";
 import Access, { PasswordChange } from "./access";
+import BackupView from "./backup-view";
 import { Field } from "./fields";
+import FilesView from "./files-view";
+import GeneralForm from "./general-form";
 
 const WIDE = "(min-width: 761px)";
 const isWide = () => window.matchMedia(WIDE).matches;
@@ -243,16 +249,23 @@ function Language({ access }) {
   );
 }
 
+// These three edit the configuration, so they wait for the password and for the files to be read.
+const configPages = { general: GeneralForm, files: FilesView, backup: BackupView };
 const pages = [
   ["look", MdPalette],
   ["layout", MdDashboard],
   ["access", MdLanguage],
+  ["general", MdTune],
+  ["files", MdDescription],
+  ["backup", MdBackup],
   ["about", MdInfoOutline],
 ];
 
+const titleOf = (id) => (configPages[id] ? id : `page_${id}`);
+
 export default function AppearancePanel({ first = null, onClose }) {
   const text = useText();
-  const { start } = useEditor();
+  const { start, load, data, error, go } = useEditor();
   const {
     appearance,
     themes,
@@ -276,6 +289,11 @@ export default function AppearancePanel({ first = null, onClose }) {
   const [chosen, setPage] = useState(first);
   // A phone starts with the list of pages, a wide screen with the first page beside it.
   const page = chosen ?? (wide ? "look" : null);
+  const ConfigPage = configPages[page];
+  const reads = Boolean(ConfigPage) && access === "open";
+  useEffect(() => {
+    if (reads) load();
+  }, [reads, load]);
   const classic = appearance.theme === "classic";
 
   useEffect(() => {
@@ -526,7 +544,7 @@ export default function AppearancePanel({ first = null, onClose }) {
             <MdArrowBack />
           </button>
         )}
-        <h2>{text(!wide && page ? `page_${page}` : "settings")}</h2>
+        <h2>{text(!wide && page ? titleOf(page) : "settings")}</h2>
         <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={onClose}>
           <MdClose />
         </button>
@@ -539,10 +557,13 @@ export default function AppearancePanel({ first = null, onClose }) {
                 key={id}
                 type="button"
                 aria-current={page === id ? "page" : undefined}
-                onClick={() => setPage(id)}
+                onClick={() => {
+                  go({ page: "home" }); // takes away an error of the page before
+                  setPage(id);
+                }}
               >
                 <Icon aria-hidden="true" />
-                {text(`page_${id}`)}
+                {text(titleOf(id))}
                 {!wide && <MdChevronRight aria-hidden="true" />}
               </button>
             ))}
@@ -551,7 +572,13 @@ export default function AppearancePanel({ first = null, onClose }) {
         {(page || access === "setup" || access === "locked") && (
           <div className="sp-settings-page">
             {(access === "setup" || access === "locked") && <Access />}
-            {wide && <h3>{text(`page_${page}`)}</h3>}
+            {wide && <h3>{text(titleOf(page))}</h3>}
+            {ConfigPage && error && (
+              <p role="alert" className="sp-alert">
+                {text(error.key)} {error.code === "yaml" && error.detail}
+              </p>
+            )}
+            {ConfigPage && access === "open" && data && <ConfigPage key={page} />}
             {page && content[page]}
           </div>
         )}

@@ -1961,7 +1961,7 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   cursor: pointer;
   list-style: none;
 }
-.sp-group > summary span {
+.sp-group > summary > span:not(.sp-drawn) {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -2021,6 +2021,12 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
 .sp-icon-button svg {
   width: 20px;
   height: 20px;
+}
+/* A line sets the bookmarks themselves apart from the settings above them. */
+.sp-editor h3.sp-divided {
+  margin: 22px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(var(--sp-line));
 }
 .sp-links {
   display: grid;
@@ -2418,6 +2424,9 @@ html.spdpage .sp-footer {
 .sp-settings-page {
   min-width: 0;
 }
+.sp-settings-page > :not(h3) ~ h3 {
+  margin-top: 30px;
+}
 .sp-settings-page > h3 {
   margin: 4px 0 12px;
   font-size: 20px;
@@ -2541,7 +2550,8 @@ html.spdpage .sp-footer {
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
-.sp-settings .sp-control select {
+.sp-settings .sp-control select,
+.sp-settings .sp-field select {
   width: 100%;
 }
 .sp-settings .sp-control output {
