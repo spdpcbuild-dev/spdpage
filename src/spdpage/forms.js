@@ -75,6 +75,10 @@ export const headerForms = {
   },
   greeting: {
     title: ["Greeting", "Powitanie"],
+    help: [
+      "The text stands in smaller letters next to the name of the page. The same text as the name is not shown twice.",
+      "Tekst pojawia się mniejszą czcionką obok nazwy strony. Taki sam jak nazwa nie jest powtarzany.",
+    ],
     fields: [{ name: "text", label: ["Text", "Tekst"] }, size],
     start: { text: "SPDpage", text_size: "xl" },
   },

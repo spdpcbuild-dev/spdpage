@@ -574,6 +574,13 @@ html:not(.spdpage) {
   color: rgb(var(--sp-muted));
   font-size: 14px;
 }
+.sp-title {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-width: 0;
+}
 .sp-greeting {
   color: rgb(var(--sp-muted));
   font-size: 15px;
@@ -790,8 +797,12 @@ html:not(.spdpage) {
   .sp-bar {
     flex-wrap: wrap;
   }
-  .sp-bar h1 {
+  .sp-title {
     flex: 1;
+    flex-direction: column;
+  }
+  .sp-title h1 {
+    max-width: 100%;
   }
   .sp-spacer {
     display: none;

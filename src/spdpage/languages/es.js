@@ -318,4 +318,6 @@ export const forms = {
   custom: "propio",
   "In NetMap open Profile > API keys, create a key and copy it at once: it is shown only then. A user with the Viewer role is enough.":
     "En NetMap abre Profile > API keys, crea una clave y cópiala enseguida: solo se muestra entonces. Basta un usuario con el rol Viewer.",
+  "The text stands in smaller letters next to the name of the page. The same text as the name is not shown twice.":
+    "El texto aparece en letra más pequeña junto al nombre de la página. Si es igual que el nombre, no se repite.",
 };

@@ -21,14 +21,16 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
   return (
     <header className="sp-top">
       <div className="sp-bar">
-        <h1>{title}</h1>
-        {greetings
-          .filter((greeting) => greeting && plain(greeting) !== plain(title))
-          .map((greeting) => (
-            <p key={greeting} className="sp-greeting">
-              {greeting}
-            </p>
-          ))}
+        <div className="sp-title">
+          <h1>{title}</h1>
+          {greetings
+            .filter((greeting) => greeting && plain(greeting) !== plain(title))
+            .map((greeting) => (
+              <p key={greeting} className="sp-greeting">
+                {greeting}
+              </p>
+            ))}
+        </div>
         <span className="sp-spacer" />
         {onSearch && ["short", "full"].includes(search) && (
           <button type="button" className="sp-search" data-size={search} onClick={onSearch}>
