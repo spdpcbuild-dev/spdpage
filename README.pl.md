@@ -205,14 +205,24 @@ pnpm dev
 
 Otwórz http://localhost:3000.
 
-## Budowanie obrazu Dockera
+## Własny obraz z gałęzi `latest`
+
+Gałąź `latest` zawiera zawsze najnowszą wydaną wersję, a na `dev` toczą się prace. Żeby zbudować obraz samemu zamiast go pobierać:
 
 ```bash
-docker build -t spdpage:dev .
-docker run --name spdpage -p 3000:3000 \
-  -e HOMEPAGE_ALLOWED_HOSTS=localhost:3000 \
-  -v /sciezka/do/config:/app/config spdpage:dev
+git clone --depth 1 -b latest https://github.com/spdpcbuild-dev/spdpage.git
+cd spdpage
+docker build -t spdpage:local .
 ```
+
+Potem wpisz `image: spdpage:local` w pliku `compose.yaml` z części [Instalacja](#instalacja) i wykonaj `docker compose up -d`. Aktualizacja:
+
+```bash
+git pull
+docker build -t spdpage:local .
+```
+
+i jeszcze raz `docker compose up -d` w folderze z plikiem `compose.yaml`.
 
 Nie wystawiaj strony do internetu bez reverse proxy z logowaniem albo VPN-u.
 

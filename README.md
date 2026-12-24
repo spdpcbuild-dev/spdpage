@@ -205,14 +205,24 @@ pnpm dev
 
 Open http://localhost:3000.
 
-## Build the Docker image
+## Build it yourself from the `latest` branch
+
+The `latest` branch always holds the newest released version; `dev` is where work goes on. To build the image yourself instead of downloading it:
 
 ```bash
-docker build -t spdpage:dev .
-docker run --name spdpage -p 3000:3000 \
-  -e HOMEPAGE_ALLOWED_HOSTS=localhost:3000 \
-  -v /path/to/config:/app/config spdpage:dev
+git clone --depth 1 -b latest https://github.com/spdpcbuild-dev/spdpage.git
+cd spdpage
+docker build -t spdpage:local .
 ```
+
+Then put `image: spdpage:local` in the `compose.yaml` from [Install](#install) and run `docker compose up -d`. To update:
+
+```bash
+git pull
+docker build -t spdpage:local .
+```
+
+and run `docker compose up -d` again in the folder with `compose.yaml`.
 
 Do not expose the dashboard to the internet without a reverse proxy with authentication, or a VPN.
 
