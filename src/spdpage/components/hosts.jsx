@@ -258,12 +258,14 @@ export default function Hosts({ hosts }) {
                       <li key={`${disk.path}-${disk.name}`} title={disk.path}>
                         <div>
                           <b>{disk.name}</b>
-                          <span>
-                            {disk.total
-                              ? `${size(free ? disk.total - disk.used : disk.used, language)} ${text(free ? "freeOf" : "usedOf")} ${size(disk.total, language)}`
-                              : text("noData")}
-                          </span>
-                          <em>{round(percent)}</em>
+                          <p>
+                            <span>
+                              {disk.total
+                                ? `${size(free ? disk.total - disk.used : disk.used, language)} ${text(free ? "freeOf" : "usedOf")} ${size(disk.total, language)}`
+                                : text("noData")}
+                            </span>
+                            <em>{round(percent)}</em>
+                          </p>
                         </div>
                         <Bar percent={percent} hot={percent >= host.warnDisk} />
                       </li>

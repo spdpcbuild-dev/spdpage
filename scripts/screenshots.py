@@ -409,7 +409,7 @@ try:
             save(f"language-{code}")
         page.locator(".sp-panel select").first.select_option("en")
         page.wait_for_timeout(2000)
-        for index, name in ((0, "theme"), (1, "layout"), (3, "about")):
+        for index, name in ((0, "theme"), (1, "layout"), (6, "about")):
             page.locator(".sp-panel-head button").first.click()
             page.locator(".sp-settings nav button").nth(index).click()
             page.wait_for_timeout(300)

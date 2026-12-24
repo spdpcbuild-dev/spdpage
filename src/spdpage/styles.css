@@ -488,6 +488,12 @@ html[data-sp-search="large"].spdpage .sp-header-widget[data-type="search"] {
 html[data-sp-search="icon"].spdpage .sp-header-widget[data-type="search"] {
   flex: none;
 }
+/* A place with nothing but the hidden field takes no room */
+html[data-sp-search="off"].spdpage
+  .sp-row-places:not([data-editing="true"])
+  > .sp-side:has([data-type="search"]):not(:has(> .sp-header-widget:not([data-type="search"]))) {
+  display: none;
+}
 .sp-header-widget > .information-widget-search {
   width: 100%;
 }
@@ -786,8 +792,13 @@ html[data-sp-search="fill"].spdpage .information-widget-search {
   line-height: 18px;
   white-space: nowrap;
 }
-.sp-search .sp-keys {
-  margin-left: auto;
+/* Whatever stands behind the word, the shortcut and the engine keep to the right edge */
+.sp-search > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
 }
 .sp-search .sp-provider {
   width: 16px;
@@ -823,12 +834,12 @@ html:has(.sp-search) .information-widget-search .sp-keys {
   .sp-keys {
     display: none;
   }
-  .sp-search .sp-provider,
-  :is(.sp-search[data-size="large"], .sp-search[data-size="fill"]) .sp-provider {
-    margin-left: auto;
-  }
   html.spdpage .information-widget-search input {
     padding-right: 52px;
+  }
+  /* A finger that scrolled past a day leaves no mark on it */
+  html.spdpage .service-card .calendar-day-hover:hover {
+    background-color: revert-layer;
   }
 }
 
@@ -1332,15 +1343,23 @@ html:not(.spdpage) {
   .sp-search[data-size="short"] .sp-keys {
     display: none;
   }
-  .sp-search .sp-provider {
-    margin-left: auto;
+  /* In one line the places stand at both ends; what falls into a line of its own begins at the left */
+  html[data-sp-search="fill"].spdpage .sp-header-widget[data-type="search"] {
+    margin-inline: 0;
   }
-  :is(.sp-search[data-size="large"], .sp-search[data-size="fill"]) .sp-provider {
-    margin-left: 0;
+  .sp-row-places:not([data-editing="true"]) {
+    justify-content: space-between;
+  }
+  .sp-row-places:not([data-editing="true"]) > .sp-side {
+    flex-grow: 0;
+  }
+  .sp-row-places:not([data-editing="true"]) > .sp-side[data-side="right"] {
+    justify-content: flex-start;
   }
   :is(.sp-search[data-size="large"], .sp-search[data-size="fill"]) {
     order: 9;
     flex-basis: 100%;
+    margin: 0;
     max-width: none;
   }
   .sp-bar h1 {
@@ -1482,12 +1501,14 @@ html.spdpage .sp-section:has(.sp-calendar) {
   background: rgb(var(--sp-tile-hover));
 }
 .sp-upcoming time {
-  flex: 0 0 84px;
+  flex: 0 0 96px;
+  white-space: nowrap;
   color: rgb(var(--sp-muted));
 }
 .sp-upcoming i {
   flex: none;
-  align-self: center;
+  align-self: flex-start;
+  margin-top: calc(0.5lh - 4px); /* beside the first line of a long title */
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1506,7 +1527,8 @@ html.spdpage .sp-section:has(.sp-calendar) {
 }
 .sp-upcoming svg {
   flex: none;
-  align-self: center;
+  align-self: flex-start;
+  margin-top: calc(0.5lh - 8px);
   width: 16px;
   height: 16px;
 }
@@ -1746,13 +1768,18 @@ html.spdpage .sp-section:has(.sp-calendar) {
   font-size: 15px;
   overflow-wrap: anywhere;
 }
-.sp-disks div > span {
+.sp-disks p {
+  display: flex; /* the reading and its percent stay on one line */
+  gap: 10px;
+  align-items: baseline;
+  margin-left: auto;
+}
+.sp-disks p > span {
   white-space: nowrap;
   color: rgb(var(--sp-muted));
 }
 .sp-disks em {
   min-width: 38px;
-  margin-left: auto;
   font-style: normal;
   font-weight: 700;
   text-align: right;
@@ -2097,6 +2124,15 @@ html.spdpage .service-card details > summary[class*="rose"] {
 .sp-footer-button svg {
   width: 24px;
   height: 24px;
+}
+/* The refresh mark takes as much room as the buttons beside it */
+.sp-footer #revalidate {
+  margin-right: 0;
+}
+.sp-footer #revalidate svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
 }
 .sp-version {
   display: flex;
