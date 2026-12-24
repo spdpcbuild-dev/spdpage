@@ -20,6 +20,7 @@ The name and logo of Homepage belong to their owners. SPDpage uses its own logo;
 | 2026-12-24 | 0.9.9: NetMap widget, notifications, 24-hour charts, drive health, automatic backup, dragging, movable editor, header links, Ctrl+K, guides for added integrations, image for arm64, daily check for Homepage releases.                       |
 | 2026-12-24 | 1.0.0: search engine icon in the top field, alignment of the header row, charts that stay open.                                                                                                                                               |
 | 2026-12-24 | 1.0.1: sections switched with small sliders, under one button on phones.                                                                                                                                                                      |
+| 2026-12-24 | 1.0.2: HBM widget.                                                                                                                                                                                                                            |
 
 ## Bundled third-party parts
 

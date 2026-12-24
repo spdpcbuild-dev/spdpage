@@ -6,6 +6,7 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 
 | Integration                                 | Where it shows          | What it gives                                               | Needs                       |
 | ------------------------------------------- | ----------------------- | ----------------------------------------------------------- | --------------------------- |
+| [HBM](#hbm)                                 | service tile            | backups: successful, with warnings, failed; alarms          | API key                     |
 | [NetMap](#netmap)                           | tile of a service       | devices in the network: all, online, offline; response time | API key                     |
 | [Beszel hosts](#beszel-hosts)               | hosts panel             | processor, memory, temperature, uptime, every disk          | login and password          |
 | [Glances hosts](#glances-hosts)             | hosts panel             | the same                                                    | address, and a login if set |
@@ -14,6 +15,30 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 | [Notifications](#notifications)             | ntfy, Discord, Telegram | messages about hosts, temperatures, disks and drives        | a topic, webhook or bot     |
 
 ## Service widgets
+
+### HBM
+
+[HBM](https://github.com/spdpcbuild-dev/hbm) (HomeLab Backup Manager) runs and watches Borg backups of several machines.
+
+**1. Create the key.** In HBM open **Settings > Homepage**, generate a key and copy it at once: it is shown only then. It only allows reading the numbers below, without names of machines or files.
+
+**2. Add the widget.** In SPDpage open **Edit**, pick or add the shortcut to HBM, choose **HBM** under **Widget**, enter the address and the key, save.
+
+```yaml
+- Backup:
+    - HBM:
+        icon: https://hbm.example.com/icons/hbm.png
+        href: https://hbm.example.com
+        widget:
+          type: hbm
+          url: https://hbm.example.com
+          key: your_api_key
+          fields: ["passed", "warning", "failed", "alarms"] # optional
+```
+
+Shown by default: `passed`, `warning` and `failed` backups over the number of days set for the HBM dashboard, and `alarms`. Also available: `hosts`, `queued` and `schedules`.
+
+**When it does not work:** `url` is the address of HBM itself, without `/api`. Error 401 means a wrong or revoked key: generate a new one.
 
 ### NetMap
 

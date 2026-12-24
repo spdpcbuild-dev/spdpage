@@ -6,6 +6,7 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 
 | Integracja                                        | Gdzie widać             | Co daje                                                        | Czego wymaga                        |
 | ------------------------------------------------- | ----------------------- | -------------------------------------------------------------- | ----------------------------------- |
+| [HBM](#hbm)                                       | kafel usługi            | kopie: udane, z ostrzeżeniem, nieudane; alarmy                 | klucz API                           |
 | [NetMap](#netmap)                                 | kafel usługi            | urządzenia w sieci: wszystkie, aktywne, nieaktywne; opóźnienie | klucz API                           |
 | [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk          | login i hasło                       |
 | [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                        | adres i login, jeśli jest ustawiony |
@@ -14,6 +15,30 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 | [Powiadomienia](#powiadomienia)                   | ntfy, Discord, Telegram | wiadomości o hostach, temperaturach i dyskach                  | temat, webhook lub bot              |
 
 ## Widżety usług
+
+### HBM
+
+[HBM](https://github.com/spdpcbuild-dev/hbm) (HomeLab Backup Manager) wykonuje i pilnuje kopii Borg z wielu maszyn.
+
+**1. Utwórz klucz.** W HBM otwórz **Ustawienia > Homepage**, wygeneruj klucz i od razu go skopiuj: widać go tylko wtedy. Pozwala jedynie odczytać poniższe liczby, bez nazw maszyn i plików.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót do HBM, w polu **Widget** wybierz **HBM**, wpisz adres i klucz, zapisz.
+
+```yaml
+- Kopie:
+    - HBM:
+        icon: https://hbm.example.com/icons/hbm.png
+        href: https://hbm.example.com
+        widget:
+          type: hbm
+          url: https://hbm.example.com
+          key: twoj_klucz_api
+          fields: ["passed", "warning", "failed", "alarms"] # opcjonalnie
+```
+
+Domyślnie widać kopie udane (`passed`), z ostrzeżeniem (`warning`) i nieudane (`failed`) z liczby dni ustawionej na pulpicie HBM oraz alarmy (`alarms`). Dostępne są też `hosts`, `queued` i `schedules`.
+
+**Gdy nie działa:** `url` to adres samego HBM, bez `/api`. Błąd 401 oznacza zły albo unieważniony klucz: wygeneruj nowy.
 
 ### NetMap
 

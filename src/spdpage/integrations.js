@@ -1,6 +1,12 @@
 // Service widgets that Homepage does not have. Each one also needs a chapter in docs/integrations.md and
 // docs/integrations.pl.md. Texts are [English, Polish]; the other languages are in languages/*.js.
 export const integrations = {
+  hbm: {
+    help: [
+      "In HBM open Settings > Homepage, generate a key and copy it at once: it is shown only then. The key only reads totals. Put the address of HBM here, without /api.",
+      "W HBM otwórz Ustawienia > Homepage, wygeneruj klucz i od razu go skopiuj: widać go tylko wtedy. Klucz pozwala tylko odczytać liczby. Tutaj wpisz adres samego HBM, bez /api.",
+    ],
+  },
   netmap: {
     help: [
       "In NetMap open Profile > API keys, create a key and copy it at once: it is shown only then. A user with the Viewer role is enough.",

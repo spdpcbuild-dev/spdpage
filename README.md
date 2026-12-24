@@ -165,6 +165,7 @@ All options: [docs/spdpage.md](docs/spdpage.md) for what SPDpage adds, the [Home
 
 Beyond the widgets of Homepage, SPDpage adds:
 
+- [**HBM**](docs/integrations.md#hbm): successful and failed backups and alarms of HomeLab Backup Manager, on a tile
 - [**NetMap**](docs/integrations.md#netmap): devices in your network, online and offline, on a tile
 - [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
 - [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key

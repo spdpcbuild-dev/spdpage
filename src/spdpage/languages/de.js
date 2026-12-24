@@ -414,6 +414,8 @@ export const forms = {
   yes: "ja",
   no: "nein",
   custom: "eigene",
+  "In HBM open Settings > Homepage, generate a key and copy it at once: it is shown only then. The key only reads totals. Put the address of HBM here, without /api.":
+    "In HBM unter Einstellungen > Homepage einen Schlüssel erzeugen und sofort kopieren: er wird nur einmal gezeigt und erlaubt nur das Lesen der Zahlen. Hier die Adresse von HBM ohne /api eintragen.",
   "In NetMap open Profile > API keys, create a key and copy it at once: it is shown only then. A user with the Viewer role is enough.":
     "In NetMap unter Profile > API keys einen Schlüssel anlegen und sofort kopieren: er wird nur dann angezeigt. Ein Benutzer mit der Rolle Viewer genügt.",
   "The text stands in smaller letters next to the name of the page. The same text as the name is not shown twice.":

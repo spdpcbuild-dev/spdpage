@@ -1448,6 +1448,16 @@
     ],
     "fields": ["dashboards", "datasources", "totalalerts", "alertstriggered"]
   },
+  "hbm": {
+    "title": "HBM (HomeLab Backup Manager)",
+    "page": "hbm",
+    "options": [
+      { "name": "url", "kind": "string", "example": "https://hbm.host.or.ip" },
+      { "name": "key", "kind": "string", "example": "yourapikey", "secret": true }
+    ],
+    "fields": ["passed", "warning", "failed", "alarms", "hosts", "queued", "schedules"],
+    "help": "Generate an API key in HBM under Settings > Homepage."
+  },
   "hdhomerun": {
     "title": "HDHomerun",
     "page": "hdhomerun",

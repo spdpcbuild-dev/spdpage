@@ -49,6 +49,7 @@ import glances from "./glances/widget";
 import gluetun from "./gluetun/widget";
 import gotify from "./gotify/widget";
 import grafana from "./grafana/widget";
+import hbm from "./hbm/widget";
 import hdhomerun from "./hdhomerun/widget";
 import headscale from "./headscale/widget";
 import healthchecks from "./healthchecks/widget";
@@ -214,6 +215,7 @@ const widgets = {
   gluetun,
   gotify,
   grafana,
+  hbm,
   hdhomerun,
   headscale,
   hoarder: karakeep,

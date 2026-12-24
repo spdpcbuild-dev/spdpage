@@ -1308,6 +1308,15 @@
     "feed": {
         "noItems": "Brak elementów"
     },
+    "hbm": {
+        "passed": "Udane",
+        "warning": "Ostrzeżenia",
+        "failed": "Nieudane",
+        "alarms": "Alarmy",
+        "hosts": "Hosty",
+        "queued": "W kolejce",
+        "schedules": "Harmonogramy"
+    },
     "netmap": {
         "total": "Urządzenia",
         "online": "Aktywne",

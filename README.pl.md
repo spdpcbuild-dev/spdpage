@@ -165,6 +165,7 @@ Wszystkie opcje (po angielsku): [docs/spdpage.md](docs/spdpage.md) dla dodatków
 
 Poza widżetami z Homepage SPDpage dodaje:
 
+- [**HBM**](docs/integrations.pl.md#hbm): udane i nieudane kopie oraz alarmy z HomeLab Backup Managera, na kaflu
 - [**NetMap**](docs/integrations.pl.md#netmap): urządzenia w Twojej sieci, aktywne i nieaktywne, na kaflu
 - [**Hosty z Beszela**](docs/integrations.pl.md#hosty-z-beszela) i [**hosty z Glances**](docs/integrations.pl.md#hosty-z-glances): procesor, pamięć, temperatura i każdy dysk nawet 10 maszyn
 - [**Pogoda po miejscowości**](docs/integrations.pl.md#pogoda-po-miejscowości): bez współrzędnych i bez klucza

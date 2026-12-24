@@ -1308,6 +1308,15 @@
     "feed": {
         "noItems": "No items"
     },
+    "hbm": {
+        "passed": "Riuscite",
+        "warning": "Avvisi",
+        "failed": "Non riuscite",
+        "alarms": "Allarmi",
+        "hosts": "Host",
+        "queued": "In coda",
+        "schedules": "Pianificazioni"
+    },
     "netmap": {
         "total": "Dispositivi",
         "online": "In linea",
