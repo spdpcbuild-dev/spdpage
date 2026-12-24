@@ -21,7 +21,7 @@ import widgetOptions from "../widget-options.json";
 
 import Access from "./access";
 import BackupView from "./backup-view";
-import { Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
+import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import FilesView from "./files-view";
 
 const json = (method, body) => ({
@@ -581,9 +581,42 @@ function GroupForm() {
   );
 }
 
+// Kept with the look of the page, but set where the links themselves are.
+function LinksLook() {
+  const text = useText();
+  const { active, appearance, change, save, status } = useAppearance();
+  if (!active) return null;
+  const set = (values) => {
+    change(values);
+    save();
+  };
+  return (
+    <>
+      <Choice
+        label={text("places")}
+        value={appearance.bookmarks}
+        options={["above", "below", "bottom"].map((id) => [id, text(`links_${id}`)])}
+        onChange={(bookmarks) => set({ bookmarks })}
+      />
+      {appearance.bookmarks !== "bottom" && (
+        <Choice
+          label={text("linksView")}
+          value={appearance.linksView}
+          options={["small", "large", "single"].map((id) => [id, text(`links_${id}`)])}
+          onChange={(linksView) => set({ linksView })}
+        />
+      )}
+      <p className="sp-hint" role="status">
+        {status && text(status)}
+      </p>
+    </>
+  );
+}
+
 function Bookmarks() {
   return (
     <>
+      <LinksLook />
       <Groups kind="bookmarks" page="bookmark" />
       <AddGroup kind="bookmarks" label="addGroup" />
     </>

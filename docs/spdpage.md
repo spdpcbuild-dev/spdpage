@@ -6,7 +6,7 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 Open **Appearance** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
-Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. **Where links are shown** puts each group of bookmarks in a menu or at any place between the sections. The two search settings choose an icon, a short or a full field at the top, below, or both.
+Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The two search settings choose an icon, a short or a full field at the top, below, or both.
 
 When you add a shortcut or bookmark, SPDpage looks for its icon by name, by the title of the page, and otherwise takes the picture the page shows in a browser tab. About 4900 application icons are part of the image, so they work without internet.
 
@@ -24,7 +24,7 @@ spdpage:
   dim: 15 # 0-80
   icons: glass # glass, flat, color
   layout: rows # rows, columns
-  bookmarks: menu # menu, sections
+  bookmarks: above # above or below (the hosts, as buttons), bottom (classic)
   hosts: panel # panel, classic (keep the resources and glances widgets in the header)
 ```
 

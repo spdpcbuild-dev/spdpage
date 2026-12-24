@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("components/services/item", () => ({ default: ({ service }) => <li>{service.name}</li> }));
@@ -19,13 +19,13 @@ const groups = [
     services: [],
     groups: [{ name: "Inner", services: [{ name: "AdGuard" }], groups: [] }],
   },
-  { name: "Links", bookmarks: [{ name: "GitHub" }] },
+  { name: "Links", bookmarks: [{ name: "GitHub", href: "https://github.com" }] },
 ];
 
-const show = (settings = {}, bookmarks = "menu", places = {}) =>
+const show = (settings = {}, bookmarks = "above", linksView = "small") =>
   render(
-    <AppearanceContext.Provider value={{ active: true, appearance: { bookmarks, places } }}>
-      <Sections groups={groups} settings={settings} />
+    <AppearanceContext.Provider value={{ active: true, appearance: { bookmarks, linksView } }}>
+      <Sections groups={groups} bookmarks={[groups[2]]} settings={settings} />
     </AppearanceContext.Provider>,
   );
 
@@ -56,21 +56,21 @@ describe("Sections", () => {
     expect(container.querySelectorAll(".sp-section h2")).toHaveLength(1);
   });
 
-  it("can keep bookmarks as sections", () => {
-    show({}, "sections");
+  it("shows classic bookmarks after all services", () => {
+    const { container } = show({}, "bottom");
+    const names = [...container.querySelectorAll("h2 button > span:first-child")].map((item) => item.textContent);
+    expect(names).toEqual(["Media", "Network", "Links"]);
     expect(screen.getByText("GitHub")).toBeTruthy();
   });
 
-  it.each([
-    ["top", ["Links", "Media", "Network"]],
-    ["start", ["Links", "Media", "Network"]],
-    ["after:Media", ["Media", "Links", "Network"]],
-    ["after:Gone", ["Media", "Network", "Links"]],
-    ["menu", ["Media", "Network"]],
-  ])("places links at %s", (place, order) => {
-    const { container } = show({}, "sections", { Links: place });
-    expect([...container.querySelectorAll("h2 button > span:first-child")].map((item) => item.textContent)).toEqual(
-      order,
-    );
+  it("shows links below the hosts as buttons with a list that folds after a click", () => {
+    vi.useFakeTimers();
+    const { container } = show({}, "below", "large");
+    expect(container.querySelectorAll(".sp-section")).toHaveLength(2);
+    fireEvent.click(container.querySelector(".sp-links-below button"));
+    fireEvent.click(screen.getByText("GitHub"));
+    act(() => vi.runAllTimers());
+    expect(screen.queryByText("GitHub")).toBeNull();
+    vi.useRealTimers();
   });
 });

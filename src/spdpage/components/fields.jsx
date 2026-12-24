@@ -45,6 +45,21 @@ export function SecretField({ label, value, onChange }) {
   );
 }
 
+export function Choice({ label, value, options, onChange }) {
+  return (
+    <fieldset>
+      <legend>{label}</legend>
+      <div className="sp-row">
+        {options.map(([id, name]) => (
+          <button key={id} type="button" className="sp-button" aria-pressed={value === id} onClick={() => onChange(id)}>
+            {name}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export function Select({ label, value, options, disabled, onChange }) {
   const id = useId();
   return (

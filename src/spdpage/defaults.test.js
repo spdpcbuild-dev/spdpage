@@ -28,4 +28,10 @@ describe("normalizeAppearance", () => {
     });
     expect(result).toEqual(defaults);
   });
+
+  it("reads where links stood in earlier versions", () => {
+    expect(normalizeAppearance({ bookmarks: "menu", places: { A: "top" } })).toEqual(defaults);
+    expect(normalizeAppearance({ bookmarks: "sections" }).bookmarks).toBe("bottom");
+    expect(normalizeAppearance({ bookmarks: "below" }).bookmarks).toBe("below");
+  });
 });

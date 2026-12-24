@@ -1,33 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MdClose, MdDelete, MdUpload } from "react-icons/md";
-import useSWR from "swr";
 
 import { useAppearance } from "../context";
-import { placeOf } from "../defaults";
 import { useEditor } from "../editor-context";
 import { languageOptions } from "../forms";
 import useText from "../text";
 
 import Access from "./access";
-import { Field, Select } from "./fields";
+import { Choice, Field, Select } from "./fields";
 
 const builtin = ["nebula", "planet", "eclipse", "dawn"];
-
-function Choice({ label, value, options, onChange }) {
-  return (
-    <fieldset>
-      <legend>{label}</legend>
-      <div className="sp-row">
-        {options.map(([id, name]) => (
-          <button key={id} type="button" className="sp-button" aria-pressed={value === id} onClick={() => onChange(id)}>
-            {name}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 function WallpaperLink({ upload }) {
   const text = useText();
@@ -54,39 +37,6 @@ function WallpaperLink({ upload }) {
         {text("wallpaperGet")}
       </button>
     </form>
-  );
-}
-
-function Places({ appearance, change }) {
-  const text = useText();
-  const { data: bookmarks } = useSWR("/api/bookmarks");
-  const { data: services } = useSWR("/api/services");
-  const groups = Array.isArray(bookmarks) ? bookmarks : [];
-  if (!groups.length) return null;
-  const places = [
-    ["menu", text("placeMenu")],
-    ["top", text("placeTop")],
-    ["start", text("placeStart")],
-    ...(Array.isArray(services) ? services : []).map(({ name }) => [`after:${name}`, `${text("placeAfter")}: ${name}`]),
-    ["end", text("placeEnd")],
-  ];
-  return (
-    <fieldset>
-      <legend>{text("places")}</legend>
-      <p className="sp-hint">{text("placesHelp")}</p>
-      {groups.map(({ name }) => {
-        const place = placeOf(appearance, name);
-        return (
-          <Select
-            key={name}
-            label={name}
-            value={places.some(([id]) => id === place) ? place : "end"}
-            options={places}
-            onChange={(next) => change({ places: { ...appearance.places, [name]: next } })}
-          />
-        );
-      })}
-    </fieldset>
   );
 }
 
@@ -291,13 +241,6 @@ export default function AppearancePanel({ onClose }) {
             value={appearance.status}
             options={["hide", "dot", "time"].map((id) => [id, text(`status_${id}`)])}
             onChange={(status) => change({ status })}
-          />
-          <Places appearance={appearance} change={change} />
-          <Choice
-            label={text("linksView")}
-            value={appearance.linksView}
-            options={["small", "large", "single"].map((id) => [id, text(`links_${id}`)])}
-            onChange={(linksView) => change({ linksView })}
           />
           <Choice
             label={text("searchTop")}

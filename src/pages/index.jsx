@@ -311,6 +311,7 @@ function Home({ initialSettings }) {
           <Sections
             key="spdpage-sections"
             groups={[...layoutGroups, ...(serviceGroups ?? []), ...bookmarkGroups]}
+            bookmarks={bookmarks}
             settings={settings}
             hosts={hosts}
           />

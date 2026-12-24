@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
 import { useAppearance } from "../context";
-import { placeOf } from "../defaults";
 import { useEditor } from "../editor-context";
 import useText from "../text";
 
 import Hosts from "./hosts";
+import { LinksMenu, LinksRow } from "./links";
 
 const storageKey = "spdpage-sections";
 
@@ -48,7 +48,7 @@ function Tiles({ group, depth = 0 }) {
   );
 }
 
-export default function Sections({ groups, settings, hosts }) {
+export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const text = useText();
   const { editing } = useEditor();
   const { appearance } = useAppearance();
@@ -78,19 +78,13 @@ export default function Sections({ groups, settings, hosts }) {
     fixed(name) ||
     (changed[name] ?? !(layoutOf(name).initiallyCollapsed ?? settings.groupsInitiallyCollapsed ?? false));
 
-  const services = groups.filter((group) => group.services);
-  const names = services.map((group) => group.name);
-  // A group whose neighbour is gone, or on another tab, moves to the end.
-  const placed = groups
-    .filter((group) => group.bookmarks?.length)
-    .map((group) => {
-      const place = placeOf(appearance, group.name);
-      return { group, place: place.startsWith("after:") && !names.includes(place.slice(6)) ? "end" : place };
-    });
-  const at = (wanted) => placed.filter(({ place }) => place === wanted).map(({ group }) => group);
-  const top = at("top");
-  const main = [...at("start"), ...services.flatMap((group) => [group, ...at(`after:${group.name}`)]), ...at("end")];
-  const foldable = [...top, ...main].filter((group) => !fixed(group.name));
+  const view = appearance.linksView;
+  const below = appearance.bookmarks === "below" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
+  const main = [
+    ...groups.filter((group) => group.services),
+    ...(appearance.bookmarks === "bottom" ? groups.filter((group) => group.bookmarks?.length) : []),
+  ];
+  const foldable = main.filter((group) => !fixed(group.name));
   const allOpen = foldable.every((group) => isOpen(group.name));
 
   const section = (group) => {
@@ -136,8 +130,15 @@ export default function Sections({ groups, settings, hosts }) {
 
   return (
     <div className="sp-content" data-editing={editing}>
-      {top.length > 0 && <div className="sp-sections sp-first">{top.map(section)}</div>}
       <Hosts hosts={hosts} />
+      {below.length > 0 && (
+        <div className="sp-links-below">
+          {view !== "large" && (
+            <LinksMenu groups={below} target={settings.target} className={view === "small" ? "sp-narrow-only" : ""} />
+          )}
+          {view !== "single" && <LinksRow groups={below} target={settings.target} view={view} />}
+        </div>
+      )}
       {foldable.length > 1 && (
         <div className="sp-chips">
           {foldable.map((group) => (
