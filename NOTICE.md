@@ -25,3 +25,5 @@ The name and logo of Homepage belong to their owners. SPDpage uses its own logo;
 - npm packages under their own licences, listed in `pnpm-lock.yaml`
 
 Product logos shown by the dashboard are trademarks of their owners.
+
+The SPD PC icon in `public/spdpage/spdpc.png` is the mark of the author of SPDpage (https://spdpc.pl). It is not covered by the GPL: please replace it in your own fork.

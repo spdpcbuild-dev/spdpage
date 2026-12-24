@@ -1042,6 +1042,11 @@ html.spdpage .service-card details > summary[class*="rose"] {
   width: 18px;
   height: 18px;
 }
+.sp-version img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
 html.spdpage .sp-footer {
   padding: 16px max(16px, 2.2vw);
 }

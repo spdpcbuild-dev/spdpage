@@ -1,6 +1,6 @@
 import { compareVersions, validate } from "compare-versions";
 import { useEffect, useState } from "react";
-import { FaGithub } from "react-icons/fa";
+import { FaCoffee, FaGithub } from "react-icons/fa";
 import { MdSettings } from "react-icons/md";
 import useSWR from "swr";
 
@@ -11,6 +11,8 @@ import useText from "../text";
 import AppearancePanel from "./appearance-panel";
 
 const repository = "https://github.com/spdpcbuild-dev/spdpage";
+const author = "https://spdpc.pl";
+const coffee = "https://buymeacoffee.com/spdpc";
 export const version = process.env.SPDPAGE_VERSION;
 
 export function SettingsButton() {
@@ -53,6 +55,15 @@ export function AppVersion({ disableUpdateCheck = false }) {
   const newer = validate(latest?.tag_name ?? "") && compareVersions(latest.tag_name, version) > 0;
   return (
     <p className="sp-version">
+      <a href={coffee} target="_blank" rel="noreferrer">
+        <FaCoffee aria-hidden="true" />
+        Buy me a coffee
+      </a>
+      <a href={author} target="_blank" rel="noreferrer">
+        Designed by
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/spdpage/spdpc.png" alt="SPD PC" width="24" height="24" />
+      </a>
       <a href={repository} target="_blank" rel="noreferrer">
         <FaGithub aria-hidden="true" />
         SPDpage v{version}

@@ -46,6 +46,10 @@ docker run --name spdpage -p 3000:3000 \
 
 Do not expose the dashboard to the internet without a reverse proxy with authentication, or a VPN.
 
+## Support
+
+SPDpage is built after hours by one person. If it is useful to you, you can [buy me a coffee](https://buymeacoffee.com/spdpc) ☕. To support the project it is based on, see [Homepage](https://github.com/gethomepage/homepage).
+
 ## Licence
 
 [GPL-3.0](LICENSE), the same as Homepage. Parts of SPDpage are written with the help of AI tools.
