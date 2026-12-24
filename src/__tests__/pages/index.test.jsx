@@ -121,6 +121,8 @@ vi.mock("utils/config/config", () => ({
   getSettings,
 }));
 
+vi.mock("spdpage/server/store", () => ({ readAppearance: () => null }));
+
 vi.mock("utils/config/api-response", () => ({
   servicesResponse,
   bookmarksResponse,

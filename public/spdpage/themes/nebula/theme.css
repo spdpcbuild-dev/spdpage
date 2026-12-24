@@ -1,0 +1,16 @@
+/* Copy this folder to config/themes/<your-theme> to make your own. Colours are "red green blue". */
+:root {
+  --sp-ink: 244 242 251;        /* main text */
+  --sp-muted: 195 189 214;      /* secondary text */
+  --sp-accent: 111 227 212;     /* buttons and bars */
+  --sp-on-accent: 8 35 31;      /* text on the accent */
+  --sp-base: 18 10 36;          /* page colour, also used to dim the wallpaper */
+  --sp-solid: 29 21 51;         /* menus and side panel */
+  --sp-panel: 26 18 48 / 0.65;  /* section glass */
+  --sp-tile: 255 255 255 / 0.07;
+  --sp-tile-hover: 255 255 255 / 0.13;
+  --sp-line: 255 255 255 / 0.14;
+  --sp-edge: 255 255 255 / 0.3; /* light top edge of the glass */
+  --sp-icon: 255 255 255;
+  --sp-radius: 18px;
+}

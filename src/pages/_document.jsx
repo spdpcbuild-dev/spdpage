@@ -2,8 +2,18 @@ import { Head, Html, Main, NextScript } from "next/document";
 
 export default function Document({ __NEXT_DATA__ }) {
   const lang = __NEXT_DATA__?.props?.pageProps?._nextI18Next?.initialLocale ?? "en";
+  // Set on the server, so the first paint already has the right look.
+  const { appearance, themes } = __NEXT_DATA__?.props?.pageProps?.spdpage ?? {};
+  const theme = themes?.find((item) => item.id === appearance.theme);
+  const look = theme
+    ? {
+        className: `spdpage ${theme.mode} scheme-${theme.mode}`,
+        "data-sp-icons": appearance.icons,
+        "data-sp-layout": appearance.layout,
+      }
+    : {};
   return (
-    <Html lang={lang}>
+    <Html lang={lang} {...look}>
       <Head>
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="manifest" href="/site.webmanifest?v=4" crossOrigin="use-credentials" />

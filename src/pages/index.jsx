@@ -13,12 +13,17 @@ import { useRouter } from "next/router";
 import Script from "next/script";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { BiError } from "react-icons/bi";
+import Backdrop from "spdpage/components/backdrop";
+import Bar from "spdpage/components/bar";
+import Sections from "spdpage/components/sections";
+import { AppearanceProvider, useAppearance } from "spdpage/context";
 import useSWR, { SWRConfig } from "swr";
 import { ColorContext } from "utils/contexts/color";
 import { SettingsContext } from "utils/contexts/settings";
 import { TabContext } from "utils/contexts/tab";
 import { ThemeContext } from "utils/contexts/theme";
 
+import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
 import { getDashboardData } from "utils/config/dashboard";
 import useWindowFocus from "utils/hooks/window-focus";
@@ -43,7 +48,11 @@ const Version = dynamic(() => import("components/version"), {
 
 const rightAlignedWidgets = ["weatherapi", "openweathermap", "weather", "openmeteo", "search", "datetime"];
 
-export const getServerSideProps = withPageAuth(async () => ({ props: await getDashboardData() }));
+export const getServerSideProps = withPageAuth(async () => {
+  const data = await getDashboardData();
+  // Read on every load, outside the cached dashboard data, so a saved look shows at once on every device.
+  return { props: { ...data, spdpage: readAppearance(data.initialSettings) } };
+});
 
 function Index({ initialSettings, fallback }) {
   const windowFocused = useWindowFocus();
@@ -168,6 +177,7 @@ function Home({ initialSettings }) {
   const { settings, setSettings } = useContext(SettingsContext);
   const { activeTab, setActiveTab } = useContext(TabContext);
   const { asPath } = useRouter();
+  const spdpage = useAppearance();
 
   useEffect(() => {
     setSettings(initialSettings);
@@ -187,14 +197,14 @@ function Home({ initialSettings }) {
       i18n.changeLanguage(language);
     }
 
-    if (settings.theme && theme !== settings.theme) {
+    if (!spdpage.active && settings.theme && theme !== settings.theme) {
       setTheme(settings.theme);
     }
 
     if (settings.color && color !== settings.color) {
       setColor(settings.color);
     }
-  }, [i18n, settings, color, setColor, theme, setTheme]);
+  }, [i18n, settings, color, setColor, theme, setTheme, spdpage.active]);
 
   const [searching, setSearching] = useState(false);
   const [searchString, setSearchString] = useState("");
@@ -290,7 +300,14 @@ function Home({ initialSettings }) {
             </ul>
           </div>
         )}
-        {layoutGroups.length > 0 && (
+        {spdpage.active && (
+          <Sections
+            key="spdpage-sections"
+            groups={[...layoutGroups, ...(serviceGroups ?? []), ...bookmarkGroups]}
+            settings={settings}
+          />
+        )}
+        {!spdpage.active && layoutGroups.length > 0 && (
           <div key="layoutGroups" id="layout-groups" className="flex flex-wrap m-4 sm:m-8 sm:mt-4 items-start mb-2">
             {layoutGroups.map((group) =>
               group.services ? (
@@ -317,7 +334,7 @@ function Home({ initialSettings }) {
             )}
           </div>
         )}
-        {serviceGroups?.length > 0 && (
+        {!spdpage.active && serviceGroups?.length > 0 && (
           <div key="services" id="services" className="flex flex-wrap m-4 sm:m-8 sm:mt-4 items-start mb-2">
             {serviceGroups.map((group) => (
               <ServicesGroup
@@ -331,7 +348,7 @@ function Home({ initialSettings }) {
             ))}
           </div>
         )}
-        {bookmarkGroups?.length > 0 && (
+        {!spdpage.active && bookmarkGroups?.length > 0 && (
           <div key="bookmarks" id="bookmarks" className="flex flex-wrap m-4 sm:m-8 sm:mt-4 items-start mb-2">
             {bookmarkGroups.map((group) => (
               <BookmarksGroup
@@ -348,22 +365,7 @@ function Home({ initialSettings }) {
         )}
       </>
     );
-  }, [
-    tabs,
-    activeTab,
-    services,
-    bookmarks,
-    settings.layout,
-    settings.fiveColumns,
-    settings.maxGroupColumns,
-    settings.maxBookmarkGroupColumns,
-    settings.disableCollapse,
-    settings.useEqualHeights,
-    settings.cardBlur,
-    settings.groupsInitiallyCollapsed,
-    settings.bookmarksStyle,
-    initialSettings.layout,
-  ]);
+  }, [spdpage.active, tabs, activeTab, services, bookmarks, settings, initialSettings.layout]);
 
   return (
     <>
@@ -402,7 +404,7 @@ function Home({ initialSettings }) {
 
       <div
         className={classNames(
-          settings.fullWidth ? "" : "container",
+          settings.fullWidth || spdpage.active ? "" : "container",
           "relative m-auto flex flex-col justify-start z-10 h-full min-h-screen",
         )}
       >
@@ -413,6 +415,14 @@ function Home({ initialSettings }) {
             setSearchString={setSearchString}
             isOpen={searching}
             setSearching={setSearching}
+          />
+        )}
+        {spdpage.available && (
+          <Bar
+            title={initialSettings.title || "SPDpage"}
+            bookmarks={bookmarks}
+            settings={settings}
+            onSearch={quicklaunchDisabled ? undefined : () => setSearching(true)}
           />
         )}
         <div
@@ -464,10 +474,10 @@ function Home({ initialSettings }) {
 
         <div id="footer" className="flex flex-col mt-auto p-8 w-full">
           <div id="style" className="flex w-full justify-end">
-            {!settings?.color && <ColorToggle />}
+            {!spdpage.active && !settings?.color && <ColorToggle />}
             <Revalidate />
             <SignOut />
-            {!settings.theme && <ThemeToggle />}
+            {!spdpage.active && !settings.theme && <ThemeToggle />}
           </div>
 
           <div id="version" className="flex mt-4 w-full justify-end">
@@ -479,7 +489,8 @@ function Home({ initialSettings }) {
   );
 }
 
-export default function Wrapper({ initialSettings, fallback }) {
+function Page({ initialSettings, fallback }) {
+  const spdpage = useAppearance();
   const { theme } = useContext(ThemeContext);
   const { color } = useContext(ColorContext);
   let backgroundImage = "";
@@ -531,7 +542,8 @@ export default function Wrapper({ initialSettings, fallback }) {
 
   return (
     <>
-      {backgroundImage && (
+      {spdpage.active && <Backdrop />}
+      {!spdpage.active && backgroundImage && (
         <div
           id="background"
           aria-hidden="true"
@@ -546,15 +558,24 @@ export default function Wrapper({ initialSettings, fallback }) {
           tabIndex="-1"
           className={classNames(
             "w-full h-full overflow-auto",
-            backgroundBlur &&
+            !spdpage.active &&
+              backgroundBlur &&
               `backdrop-blur${initialSettings.background.blur?.length ? `-${initialSettings.background.blur}` : ""}`,
-            backgroundSaturate && `backdrop-saturate-${initialSettings.background.saturate}`,
-            backgroundBrightness && `backdrop-brightness-${initialSettings.background.brightness}`,
+            !spdpage.active && backgroundSaturate && `backdrop-saturate-${initialSettings.background.saturate}`,
+            !spdpage.active && backgroundBrightness && `backdrop-brightness-${initialSettings.background.brightness}`,
           )}
         >
           <Index initialSettings={initialSettings} fallback={fallback} />
         </div>
       </div>
     </>
+  );
+}
+
+export default function Wrapper({ initialSettings, fallback, spdpage }) {
+  return (
+    <AppearanceProvider initial={spdpage}>
+      <Page initialSettings={initialSettings} fallback={fallback} />
+    </AppearanceProvider>
   );
 }

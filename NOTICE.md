@@ -11,14 +11,16 @@ The name and logo of Homepage belong to their owners. Logo files still present i
 
 ## Changes
 
-| Date | Change |
-| --- | --- |
-| 2026-12-24 | Fork created. Removed the original's GitHub automation, funding and Crowdin settings. New README, notice and contributor files. Corrected the licence label of the Docker image to GPL-3.0. |
+| Date       | Change                                                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-24 | Fork created. Removed the original's GitHub automation, funding and Crowdin settings. New README, notice and contributor files. Corrected the licence label of the Docker image to GPL-3.0.                                                 |
+| 2026-12-24 | Added themes, wallpapers, one-colour icons, the appearance panel, the edit password and a new section layout (`src/spdpage`, `public/spdpage`, `src/pages/api/spdpage`), and connected them in the main page, document and icon components. |
 
 ## Bundled third-party parts
 
 - IBM Plex Mono, SIL Open Font License 1.1 (`src/styles/font/IBMPlexMono-LICENSE.txt`)
 - Manrope, SIL Open Font License 1.1, Copyright 2019-2021 The Manrope Project Authors (https://github.com/sharanda/manrope)
+- Material Design Icons, Apache License 2.0 (`src/spdpage/glyphs-LICENSE.txt`)
 - npm packages under their own licences, listed in `pnpm-lock.yaml`
 
 Product logos shown by the dashboard are trademarks of their owners.

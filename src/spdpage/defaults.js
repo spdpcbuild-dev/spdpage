@@ -1,0 +1,44 @@
+// Shared by the server and the browser.
+export const defaults = {
+  theme: "nebula",
+  wallpaper: "theme",
+  blur: 16,
+  dim: 15,
+  icons: "glass",
+  layout: "rows",
+  bookmarks: "menu",
+};
+
+const choices = {
+  icons: ["glass", "flat", "color"],
+  layout: ["rows", "columns"],
+  bookmarks: ["menu", "sections"],
+};
+
+const wallpaperPattern = /^(theme|config|none|builtin:[a-z0-9-]{1,40}|upload:[a-f0-9]{16}\.(jpg|png|webp))$/;
+export const idPattern = /^[a-z0-9][a-z0-9-]{0,39}$/;
+
+function clamp(value, max, fallback) {
+  const number = Number(value);
+  return value !== null && value !== "" && Number.isFinite(number)
+    ? Math.min(max, Math.max(0, Math.round(number)))
+    : fallback;
+}
+
+// Unknown keys are dropped and bad values fall back, so a hand-edited file can never break the page.
+export function normalizeAppearance(input, base = defaults) {
+  const source = input && typeof input === "object" ? input : {};
+  const result = {
+    ...base,
+    blur: clamp(source.blur ?? base.blur, 40, base.blur),
+    dim: clamp(source.dim ?? base.dim, 80, base.dim),
+  };
+  if (typeof source.theme === "string" && idPattern.test(source.theme)) result.theme = source.theme;
+  if (typeof source.wallpaper === "string" && wallpaperPattern.test(source.wallpaper)) {
+    result.wallpaper = source.wallpaper;
+  }
+  Object.entries(choices).forEach(([key, allowed]) => {
+    if (allowed.includes(source[key])) result[key] = source[key];
+  });
+  return result;
+}

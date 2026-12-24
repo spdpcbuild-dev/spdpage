@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { useContext } from "react";
+import Glyph from "spdpage/components/glyph";
+import { useAppearance } from "spdpage/context";
 import { SettingsContext } from "utils/contexts/settings";
 import { ThemeContext } from "utils/contexts/theme";
 
@@ -8,7 +10,7 @@ const iconSetURLs = {
   si: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/",
 };
 
-export default function ResolvedIcon({ icon, width = 32, height = 32, alt = "logo" }) {
+function OriginalIcon({ icon, width = 32, height = 32, alt = "logo" }) {
   const { settings } = useContext(SettingsContext);
   const { theme } = useContext(ThemeContext);
 
@@ -150,4 +152,11 @@ export default function ResolvedIcon({ icon, width = 32, height = 32, alt = "log
       alt={alt}
     />
   );
+}
+
+export default function ResolvedIcon({ icon, width = 32, height = 32, alt = "logo" }) {
+  const { active, appearance } = useAppearance();
+  const original = <OriginalIcon icon={icon} width={width} height={height} alt={alt} />;
+  if (!active || appearance.icons === "color") return original;
+  return <Glyph icon={icon} width={width} height={height} original={original} />;
 }
