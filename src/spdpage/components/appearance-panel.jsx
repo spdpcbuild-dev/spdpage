@@ -246,11 +246,18 @@ export default function AppearancePanel({ onClose }) {
           <Choice
             label={text("searchTop")}
             value={appearance.searchTop}
-            options={["auto", "off", "icon", "short", "full"].map((id) => [id, text(`search_${id}`)])}
-            onChange={(searchTop) => change({ searchTop })}
+            options={["auto", "icon", "short", "full", "off"].map((id) => [id, text(`place_${id}`)])}
+            onChange={(searchTop) => {
+              const size = appearance.searchBox === "off" ? "short" : appearance.searchBox;
+              change({ searchTop, searchBox: searchTop === "off" ? "off" : size });
+            }}
           />
-          <button type="button" className="sp-button sp-spaced" onClick={() => start({ page: "widgets" })}>
-            {text("headerWidgets")}
+          <button
+            type="button"
+            className="sp-button sp-spaced"
+            onClick={() => start({ page: appearance.searchTop === "auto" ? "widgets" : "search" })}
+          >
+            {text(appearance.searchTop === "auto" ? "headerWidgets" : "searchSettings")}
             <MdChevronRight aria-hidden="true" />
           </button>
           <Choice

@@ -1078,6 +1078,8 @@ function HeaderList() {
   const greetings = active ? all.filter((item) => item.name === "greeting") : [];
   const row = all
     .filter((item) => !covered.includes(item) && !greetings.includes(item))
+    // Search beside the page name has nothing to do with this row.
+    .filter((item) => !active || item.name !== "search" || appearance.searchTop === "auto")
     .map((item) => ({ ...item, title: item.title || item.name }));
   const sideOfItem = (item) => sideOf(item.name, item.side, appearance.headerRow);
 
@@ -1119,7 +1121,7 @@ function HeaderList() {
         <Choice
           label={text("searchBox")}
           value={appearance.searchBox}
-          options={["off", "short", "full"].map((id) => [id, text(`search_${id}`)])}
+          options={["short", "full"].map((id) => [id, text(`search_${id}`)])}
           onChange={(searchBox) => {
             change({ searchBox });
             save();
@@ -1153,12 +1155,13 @@ function HeaderList() {
   );
 }
 
-function HeaderForm() {
+function HeaderForm({ given, fallback = "openmeteo" }) {
   const text = useText();
   const { view, run, go, busy } = useEditor();
-  const { entry } = view;
-  const [name, setName] = useState(entry?.name ?? "openmeteo");
-  const [main, setMain] = useState(entry?.main ?? headerForms.openmeteo.start);
+  const { active, appearance, change: changeLook, save: saveLook } = useAppearance();
+  const entry = given ?? view.entry;
+  const [name, setName] = useState(entry?.name ?? fallback);
+  const [main, setMain] = useState(entry?.main ?? headerForms[fallback].start);
   const [extra, setExtra] = useState(entry?.extra ?? "");
   const form = headerForms[name];
   const isLink = name === "logo";
@@ -1177,7 +1180,13 @@ function HeaderForm() {
         const change = { action: "save", kind: "widgets", path: entry?.path, parent: [], name };
         const icon = isLink ? main.icon || (await icons.find(false)) || "mdi-link-variant" : undefined;
         const values = isLink ? { ...main, icon } : main;
-        if (await run({ ...change, entry: { main: values, extra } })) go({ page: "widgets" });
+        if (!(await run({ ...change, entry: { main: values, extra } }))) return;
+        // Adding a search field to this row takes it away from beside the page name.
+        if (active && name === "search" && !entry && fallback !== "search" && appearance.searchTop !== "auto") {
+          changeLook({ searchTop: "auto", searchBox: "short" });
+          saveLook();
+        }
+        go({ page: fallback === "search" ? "home" : "widgets" });
       }}
     >
       <Select
@@ -1249,6 +1258,12 @@ function HeaderForm() {
   );
 }
 
+// The search engine, also when the field stands beside the page name.
+function SearchForm() {
+  const { data } = useEditor();
+  return <HeaderForm given={data.widgets.find((item) => item.name === "search")} fallback="search" />;
+}
+
 const pages = {
   home: ["edit", Home],
   service: ["addService", () => <EntryForm kind="services" groupLabel="section" fields={["href", "description"]} />],
@@ -1263,6 +1278,7 @@ const pages = {
   host: ["addHost", HostForm, "hosts"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
+  search: ["searchSettings", SearchForm],
   notes: ["notes", NoteList],
   note: ["addNote", NoteForm, "notes"],
   alerts: ["alerts", AlertsView],

@@ -13,9 +13,8 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
   const { active, appearance } = useAppearance();
   const view = appearance?.linksView;
   const groups = appearance?.bookmarks === "above" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
-  // By itself the button only appears where the page has no search field.
-  const fieldBelow = searchWidget && appearance.searchBox !== "off";
-  const search = appearance.searchTop === "auto" ? (fieldBelow ? "off" : "icon") : appearance.searchTop;
+  // Among the header widgets there may be no search field yet; then the icon stands in for it.
+  const search = appearance?.searchTop === "auto" ? (searchWidget ? "off" : "icon") : appearance?.searchTop;
 
   if (!active) return null;
 

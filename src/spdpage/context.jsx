@@ -28,6 +28,9 @@ const json = (method, body) => ({
   body: JSON.stringify(body),
 });
 
+// How the search field looks among the header widgets.
+export const rowSearch = (appearance) => (appearance?.searchTop === "auto" ? appearance.searchBox : "off");
+
 export function wallpaperUrls(choice, theme, configWallpaper) {
   let name = choice;
   if (name === "theme") {
@@ -76,14 +79,15 @@ export function AppearanceProvider({ initial, children }) {
     setSaved(next);
   }, []);
 
+  const searchInRow = rowSearch(appearance);
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("spdpage", active);
     root.dataset.spIcons = appearance?.icons ?? "";
     root.dataset.spLayout = appearance?.layout ?? "";
-    root.dataset.spSearch = appearance?.searchBox ?? "";
+    root.dataset.spSearch = searchInRow ?? "";
     root.dataset.spTiles = appearance?.tiles ?? "";
-  }, [active, appearance?.icons, appearance?.layout, appearance?.searchBox, appearance?.tiles]);
+  }, [active, appearance?.icons, appearance?.layout, searchInRow, appearance?.tiles]);
 
   useEffect(() => {
     if (theme && setMode && mode !== theme.mode) setMode(theme.mode);
