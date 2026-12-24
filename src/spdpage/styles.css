@@ -278,6 +278,9 @@ html.spdpage #tabs {
 .sp-switches > .sp-button {
   display: none;
 }
+.sp-switches > .sp-button[aria-expanded="true"] .sp-count {
+  color: inherit;
+}
 .sp-switches > div {
   display: flex;
   flex-wrap: wrap;
