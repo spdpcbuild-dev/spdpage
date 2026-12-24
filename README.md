@@ -10,7 +10,7 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 
 ## What it adds
 
-- **Themes** switched with one click: Nebula, Orbit, Glass, or the original look. A theme is a folder with colours, wallpaper and icons.
+- **Themes** with a live preview: Nebula, Orbit, Glass, or the original look. A theme is a folder with colours, wallpaper and icons.
 - **Editing in the browser:** shortcuts, options for Homepage's service widgets, sections, bookmarks, hosts and whole files, saved to the same YAML with undo
 - **Hosts panel:** CPU, load, memory, temperature, uptime and every disk's used and total space, for several machines, from the machine itself, Glances or Beszel
 - **Backup** and restore as one ZIP; passwords and keys only encrypted, and only when you ask

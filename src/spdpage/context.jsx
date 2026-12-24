@@ -55,8 +55,9 @@ export function AppearanceProvider({ initial, children }) {
   const [uploads, setUploads] = useState(initial?.uploads ?? []);
   const [access, setAccess] = useState(null);
   const [status, setStatus] = useState(null);
+  const [saved, setSaved] = useState(initial?.appearance);
   const latest = useRef(initial?.appearance);
-  const timer = useRef(null);
+  const stored = useRef(initial?.appearance);
   const themeContext = useContext(ThemeContext);
   const setMode = themeContext?.setTheme;
   const mode = themeContext?.theme;
@@ -64,8 +65,16 @@ export function AppearanceProvider({ initial, children }) {
   const themes = useMemo(() => initial?.themes ?? [], [initial]);
   const theme = themes.find((item) => item.id === appearance?.theme);
   const active = Boolean(theme);
+  const dirty = JSON.stringify(appearance) !== JSON.stringify(saved);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const show = useCallback((next) => {
+    latest.current = next;
+    setAppearance(next);
+  }, []);
+  const keep = useCallback((next) => {
+    stored.current = next;
+    setSaved(next);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -89,29 +98,37 @@ export function AppearanceProvider({ initial, children }) {
 
   const save = useCallback(async () => {
     setStatus("saving");
+    const sent = latest.current;
     try {
-      const result = await request("/api/spdpage/appearance", json("PUT", latest.current));
+      const result = await request("/api/spdpage/appearance", json("PUT", sent));
       if (result.status === 401) {
         setAccess(result.data.access ?? "locked");
-        setStatus(null);
-      } else {
-        setStatus(result.ok ? "saved" : "saveFailed");
-      }
+        setStatus("needPassword");
+      } else if (result.ok) {
+        const next = result.data.appearance;
+        keep(next);
+        // Closing the panel meanwhile put the old look back; a newer choice stays a preview.
+        if (latest.current === sent || !document.querySelector(".sp-panel")) show(next);
+        setStatus("saved");
+      } else setStatus("saveFailed");
     } catch {
       setStatus("offline");
     }
-  }, []);
+  }, [keep, show]);
 
-  // The page changes at once; sliders are saved after they stop moving.
+  // Only a preview: nothing is stored until save.
   const change = useCallback(
     (values) => {
-      latest.current = normalizeAppearance({ ...latest.current, ...values }, latest.current);
-      setAppearance(latest.current);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(save, 500);
+      show(normalizeAppearance({ ...latest.current, ...values }, latest.current));
+      setStatus(null);
     },
-    [save],
+    [show],
   );
+
+  const discard = useCallback(() => {
+    show(stored.current);
+    setStatus(null);
+  }, [show]);
 
   const enterPassword = useCallback(
     async (password, create) => {
@@ -119,7 +136,8 @@ export function AppearanceProvider({ initial, children }) {
         const result = await request("/api/spdpage/session", json("POST", { password, create }));
         if (!result.ok) return result.data.result ?? "offline";
         setAccess("open");
-        await save();
+        if (latest.current !== stored.current) await save();
+        else setStatus(null);
         return "ok";
       } catch {
         return "offline";
@@ -144,6 +162,7 @@ export function AppearanceProvider({ initial, children }) {
         } else if (result.ok) {
           setUploads(result.data.uploads);
           change({ wallpaper: `upload:${result.data.name}` });
+          setStatus(null);
         } else setStatus("uploadFailed");
       } catch {
         setStatus("offline");
@@ -158,12 +177,17 @@ export function AppearanceProvider({ initial, children }) {
         const result = await request(`/api/spdpage/wallpaper/${name}`, { method: "DELETE" });
         if (!result.ok) return;
         setUploads(result.data.uploads);
-        if (latest.current.wallpaper === `upload:${name}`) change({ wallpaper: "theme" });
+        // The server falls back to the theme's wallpaper by itself.
+        const gone = `upload:${name}`;
+        const unchanged = latest.current === stored.current;
+        if (stored.current.wallpaper === gone) keep({ ...stored.current, wallpaper: "theme" });
+        if (unchanged) show(stored.current);
+        else if (latest.current.wallpaper === gone) change({ wallpaper: "theme" });
       } catch {
         setStatus("offline");
       }
     },
-    [change],
+    [change, keep, show],
   );
 
   const value = useMemo(
@@ -179,7 +203,10 @@ export function AppearanceProvider({ initial, children }) {
             configWallpaper: initial.configWallpaper,
             access,
             status,
+            dirty,
             change,
+            save,
+            discard,
             loadAccess,
             enterPassword,
             lock,
@@ -196,7 +223,10 @@ export function AppearanceProvider({ initial, children }) {
       initial,
       access,
       status,
+      dirty,
       change,
+      save,
+      discard,
       loadAccess,
       enterPassword,
       lock,

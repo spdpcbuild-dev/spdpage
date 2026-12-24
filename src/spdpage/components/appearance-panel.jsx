@@ -33,7 +33,10 @@ export default function AppearancePanel({ onClose }) {
     configWallpaper,
     access,
     status,
+    dirty,
     change,
+    save,
+    discard,
     loadAccess,
     lock,
     upload,
@@ -45,6 +48,17 @@ export default function AppearancePanel({ onClose }) {
     loadAccess();
     panel.current?.focus();
   }, [loadAccess]);
+
+  // Leaving without saving puts the previous look back.
+  useEffect(() => discard, [discard]);
+
+  // Saving needs the password first: bring its form into view.
+  useEffect(() => {
+    if (status !== "needPassword") return;
+    const field = panel.current?.querySelector(".sp-access input");
+    field?.scrollIntoView({ block: "center" });
+    field?.focus({ preventScroll: true });
+  }, [status, access]);
 
   const wallpapers = [
     ...builtin.map((name) => [`builtin:${name}`, text(name), `/spdpage/wallpapers/${name}-thumb.webp`]),
@@ -73,9 +87,6 @@ export default function AppearancePanel({ onClose }) {
           <MdClose />
         </button>
       </div>
-      <p className="sp-status" role="status">
-        {status && text(status)}
-      </p>
       {(access === "setup" || access === "locked") && <Access />}
       <Choice
         label={text("theme")}
@@ -202,6 +213,24 @@ export default function AppearancePanel({ onClose }) {
           GPL-3.0
         </a>
       </p>
+      <div className="sp-actions">
+        <p className="sp-status" role="status">
+          {status ? text(status) : dirty && text("unsaved")}
+        </p>
+        <div className="sp-row">
+          <button
+            type="button"
+            className="sp-button sp-primary"
+            disabled={!dirty || status === "saving"}
+            onClick={save}
+          >
+            {text("saveSettings")}
+          </button>
+          <button type="button" className="sp-button" disabled={!dirty || status === "saving"} onClick={discard}>
+            {text("discard")}
+          </button>
+        </div>
+      </div>
     </aside>,
     document.body,
   );

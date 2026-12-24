@@ -1,6 +1,6 @@
 import ResolvedIcon from "components/resolvedicon";
 import { useEffect, useRef, useState } from "react";
-import { MdEdit, MdLink, MdPalette, MdSearch } from "react-icons/md";
+import { MdEdit, MdLink, MdSearch } from "react-icons/md";
 
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
@@ -26,7 +26,7 @@ function Links({ group, target }) {
 
 export default function Bar({ title, bookmarks, settings, onSearch }) {
   const text = useText();
-  const { active, appearance, themes, theme, change } = useAppearance();
+  const { active, appearance } = useAppearance();
   const { editing, open: editorOpen, start, stop } = useEditor();
   const [menu, setMenu] = useState(null);
   const bar = useRef(null);
@@ -50,7 +50,6 @@ export default function Bar({ title, bookmarks, settings, onSearch }) {
 
   if (!active) return null;
 
-  const next = themes[(themes.indexOf(theme) + 1) % themes.length];
   const toggle = (id) => setMenu(menu === id ? null : id);
 
   return (
@@ -102,16 +101,6 @@ export default function Bar({ title, bookmarks, settings, onSearch }) {
           <MdSearch />
         </button>
       )}
-      <button
-        type="button"
-        className="sp-button"
-        title={text("nextTheme")}
-        aria-label={`${text("nextTheme")}: ${next.name}`}
-        onClick={() => change({ theme: next.id, wallpaper: "theme" })}
-      >
-        <MdPalette />
-        <span className="sp-label">{theme.name}</span>
-      </button>
       <button
         type="button"
         className="sp-button"
