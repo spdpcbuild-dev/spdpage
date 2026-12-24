@@ -1050,11 +1050,10 @@ html:not(.spdpage) {
 }
 .sp-wall-buttons {
   display: grid;
-  grid-auto-columns: minmax(176px, 1fr);
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   gap: 8px;
-  width: max-content;
-  margin: 8px 0 14px auto;
+  margin: 8px 0 14px;
 }
 .sp-wall-buttons > .sp-button,
 .sp-settings form .sp-button.sp-wall-fetch {
@@ -1062,8 +1061,8 @@ html:not(.spdpage) {
 }
 .sp-settings form .sp-button.sp-wall-fetch {
   display: flex;
-  min-width: 176px;
-  margin-left: auto;
+  width: calc((100% - 16px) / 3);
+  margin: 0 auto;
 }
 .sp-upload {
   position: relative;
@@ -2206,8 +2205,8 @@ html.spdpage .sp-footer {
 .sp-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
+  justify-content: flex-end;
+  gap: 8px 16px;
   width: 100%;
   min-height: 64px;
   margin-bottom: 6px;
@@ -2279,7 +2278,36 @@ html.spdpage .sp-footer {
   background: rgb(var(--sp-solid));
   color: rgb(var(--sp-ink));
 }
+/* The words above, the choice below on the right. Every choice is as wide as the others, and so are its buttons. */
+.sp-settings .sp-card:not(.sp-card-link, .sp-facts) {
+  flex-wrap: wrap;
+}
+.sp-settings .sp-card:not(.sp-card-link, .sp-facts) > div:first-child {
+  flex: 1 1 100%;
+}
+.sp-settings .sp-card:not([data-wide="true"]) > .sp-control {
+  flex: 0 1 480px;
+}
+.sp-settings .sp-control > .sp-segments {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  width: 100%;
+}
+.sp-settings .sp-control > .sp-segments button {
+  padding: 4px 5px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sp-settings .sp-control select {
+  width: 100%;
+}
+.sp-settings .sp-control output {
+  min-width: 52px;
+  text-align: right;
+}
 .sp-control input[type="range"] {
+  flex: 1;
   width: 200px;
   min-width: 0;
   height: 34px;
@@ -2402,7 +2430,6 @@ html.spdpage .sp-footer {
   .sp-wall-buttons {
     grid-auto-flow: row;
     grid-auto-columns: 1fr;
-    width: 100%;
   }
   .sp-settings form .sp-button.sp-wall-fetch {
     width: 100%;
@@ -2417,6 +2444,10 @@ html.spdpage .sp-footer {
   }
   .sp-settings .sp-segments {
     flex: 1;
+  }
+  .sp-settings .sp-control > .sp-segments:has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
   }
   .sp-settings .sp-segments button {
     flex: 1 1 auto;

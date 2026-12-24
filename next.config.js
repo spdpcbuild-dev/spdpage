@@ -1,7 +1,10 @@
+const { readFileSync } = require("fs");
+
 const { i18n } = require("./next-i18next.config");
 const { version } = require("./package.json");
+
 // The release of Homepage that SPDpage is based on.
-const base = require("fs").readFileSync(`${__dirname}/HOMEPAGE_VERSION`, "utf8").trim().replace(/^v/, "");
+const base = readFileSync(`${__dirname}/HOMEPAGE_VERSION`, "utf8").trim().replace(/^v/, "");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
