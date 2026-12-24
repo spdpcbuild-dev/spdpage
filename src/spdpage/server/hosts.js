@@ -18,6 +18,7 @@ import { httpProxy } from "utils/proxy/http";
 const logger = createLogger("spdpage");
 const GIB = 1024 ** 3;
 const TIMEOUT = 8000;
+export const MAX_HOSTS = 10;
 const FRESH = 3000;
 
 const number = (value) => (value !== null && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null);
@@ -25,7 +26,9 @@ const list = (value) => (value === undefined || value === null || value === fals
 
 function normalizeDisks(disks) {
   return list(disks)
-    .map((disk) => (typeof disk === "string" ? { path: disk } : { path: disk?.path, name: disk?.name }))
+    .map((disk) =>
+      typeof disk === "string" ? { path: disk } : { path: disk?.path, name: disk?.name, group: disk?.group },
+    )
     .filter((disk) => typeof disk.path === "string" && disk.path);
 }
 
@@ -47,6 +50,7 @@ function deriveHosts(widgets) {
         local.disks.push({
           path,
           name: disks.length === 1 && options.label && !options.cpu ? options.label : undefined,
+          group: disks.length > 1 && options.label && !options.cpu && !options.memory ? options.label : undefined,
         }),
       );
     }
@@ -70,12 +74,24 @@ export async function hostConfigs() {
   const raw = readRaw("hosts.yaml");
   if (raw.trim()) {
     const parsed = loadYaml(substituteEnvironmentVars(raw));
-    return list(parsed)
+    const configured = list(parsed)
       .filter((item) => item && typeof item === "object")
       .map((item) => {
         const [name, options] = Object.entries(item)[0] ?? ["", {}];
         return { name, ...options, type: options?.type ?? "local", disks: normalizeDisks(options?.disks) };
       });
+    // Files written before groups were kept: take the labels over from widgets.yaml.
+    if (!raw.includes("group:")) {
+      const labels = new Map(
+        deriveHosts(await widgetsFromConfig())
+          .filter((host) => host.type === "local")
+          .flatMap((host) => host.disks.map((disk) => [disk.path, disk.group])),
+      );
+      configured
+        .filter((host) => host.type === "local")
+        .forEach((host) => host.disks.forEach((disk) => Object.assign(disk, { group: labels.get(disk.path) })));
+    }
+    return configured;
   }
   return deriveHosts(await widgetsFromConfig());
 }
@@ -90,7 +106,7 @@ export async function importHosts() {
   const entries = deriveHosts(widgets).map(({ name, disks, ...options }) => ({
     [name || "Server"]: {
       ...Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined)),
-      ...(disks.length ? { disks: disks.map((disk) => (disk.name ? disk : disk.path)) } : {}),
+      ...(disks.length ? { disks: disks.map((disk) => (disk.name || disk.group ? disk : disk.path)) } : {}),
     },
   }));
   if (entries.length)
@@ -117,11 +133,11 @@ async function getJson(url, options = {}) {
 
 function chooseDisks(available, wanted) {
   if (!wanted.length) return available;
-  return wanted.map(({ path, name }) => {
+  return wanted.map(({ path, name, group }) => {
     const found = available.find((disk) => disk.path === path || disk.name === path);
     return found
-      ? { ...found, name: name ?? found.name }
-      : { path, name: name ?? diskName(path), used: null, total: null };
+      ? { ...found, name: name ?? found.name, group }
+      : { path, name: name ?? diskName(path), group, used: null, total: null };
   });
 }
 
@@ -270,6 +286,7 @@ async function readHost(host, index) {
   const base = {
     id: index,
     name: String(host.name || ""),
+    folded: host.folded === true,
     warnTemperature: number(host.warnTemperature ?? null) ?? 90,
     warnDisk: number(host.warnDisk ?? null) ?? 85,
   };
@@ -293,7 +310,7 @@ export async function readHosts() {
   if (!running) {
     running = (async () => {
       try {
-        const result = await Promise.all((await hostConfigs()).map(readHost));
+        const result = await Promise.all((await hostConfigs()).slice(0, MAX_HOSTS).map(readHost));
         cache.put("spdpage-hosts", result, FRESH);
         return result;
       } finally {

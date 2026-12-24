@@ -1,5 +1,5 @@
 import { accessState, requireEdit } from "spdpage/server/edit-access";
-import { readAppearance, saveAppearance } from "spdpage/server/store";
+import { listUploads, readAppearance, saveAppearance } from "spdpage/server/store";
 import { withAuth } from "utils/auth";
 import { getSettings } from "utils/config/config";
 import createLogger from "utils/logger";
@@ -8,7 +8,7 @@ const logger = createLogger("spdpage");
 
 const save = requireEdit(async (req, res) => {
   try {
-    return res.json({ appearance: saveAppearance(req.body, getSettings()) });
+    return res.json({ appearance: saveAppearance(req.body, getSettings()), uploads: listUploads() });
   } catch (error) {
     logger.error("Could not save the appearance: %s", error.message);
     return res.status(500).json({ error: "Could not write to the config folder" });

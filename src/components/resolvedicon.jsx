@@ -5,6 +5,8 @@ import { useAppearance } from "spdpage/context";
 import { SettingsContext } from "utils/contexts/settings";
 import { ThemeContext } from "utils/contexts/theme";
 
+import { iconUrl, packName, readable } from "spdpage/icon-names";
+
 const iconSetURLs = {
   mdi: "https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/",
   si: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/",
@@ -155,8 +157,15 @@ function OriginalIcon({ icon, width = 32, height = 32, alt = "logo" }) {
 }
 
 export default function ResolvedIcon({ icon, width = 32, height = 32, alt = "logo" }) {
-  const { active, appearance } = useAppearance();
-  const original = <OriginalIcon icon={icon} width={width} height={height} alt={alt} />;
-  if (!active || appearance.icons === "color") return original;
+  const { active, appearance, theme } = useAppearance();
+  const bundled = active ? packName(icon) : null;
+  const original = <OriginalIcon icon={bundled ? iconUrl(bundled) : icon} width={width} height={height} alt={alt} />;
+  if (!active) return original;
+  if (["color", "tile"].includes(appearance.icons)) {
+    const seen = bundled ? readable(bundled, theme.mode) : null;
+    if (seen === bundled || seen === null) return original;
+    if (seen) return <OriginalIcon icon={iconUrl(seen)} width={width} height={height} alt={alt} />;
+    return <span className="sp-edged">{original}</span>;
+  }
   return <Glyph icon={icon} width={width} height={height} original={original} />;
 }

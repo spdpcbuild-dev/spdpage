@@ -1,10 +1,11 @@
-import BookmarksGroup from "components/bookmarks/group";
+import BookmarkList from "components/bookmarks/list";
 import ResolvedIcon from "components/resolvedicon";
 import Item from "components/services/item";
 import { useEffect, useState } from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
 import { useAppearance } from "../context";
+import { placeOf } from "../defaults";
 import { useEditor } from "../editor-context";
 import useText from "../text";
 
@@ -55,7 +56,6 @@ export default function Sections({ groups, settings, hosts }) {
 
   useEffect(() => {
     try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setChanged(JSON.parse(localStorage.getItem(storageKey)) ?? {});
     } catch {
       // private mode or damaged data: use the configured state
@@ -79,18 +79,70 @@ export default function Sections({ groups, settings, hosts }) {
     (changed[name] ?? !(layoutOf(name).initiallyCollapsed ?? settings.groupsInitiallyCollapsed ?? false));
 
   const services = groups.filter((group) => group.services);
-  const bookmarks = appearance.bookmarks === "sections" ? groups.filter((group) => group.bookmarks) : [];
-  const foldable = services.filter((group) => !fixed(group.name));
+  const names = services.map((group) => group.name);
+  // A group whose neighbour is gone, or on another tab, moves to the end.
+  const placed = groups
+    .filter((group) => group.bookmarks?.length)
+    .map((group) => {
+      const place = placeOf(appearance, group.name);
+      return { group, place: place.startsWith("after:") && !names.includes(place.slice(6)) ? "end" : place };
+    });
+  const at = (wanted) => placed.filter(({ place }) => place === wanted).map(({ group }) => group);
+  const top = at("top");
+  const main = [...at("start"), ...services.flatMap((group) => [group, ...at(`after:${group.name}`)]), ...at("end")];
+  const foldable = [...top, ...main].filter((group) => !fixed(group.name));
   const allOpen = foldable.every((group) => isOpen(group.name));
+
+  const section = (group) => {
+    const layout = layoutOf(group.name);
+    const open = isOpen(group.name);
+    const links = !group.services;
+    const count = links ? group.bookmarks.length : countServices(group);
+    return (
+      <section
+        key={`${links}-${group.name}`}
+        className={`sp-section ${links ? "bookmark-group" : "services-group"}`}
+        style={{ "--sp-count": Math.min(count, 12) }}
+        data-open={open}
+        data-small={count < 4}
+      >
+        {layout.header !== false && (
+          <h2>
+            <button
+              type="button"
+              disabled={fixed(group.name)}
+              aria-expanded={open}
+              onClick={() => update({ [group.name]: !open })}
+            >
+              {layout.icon && <ResolvedIcon icon={layout.icon} width={24} height={24} />}
+              <span className={links ? "bookmark-group-name" : "service-group-name"}>{group.name}</span>
+              <span className="sp-count">{count}</span>
+              {!fixed(group.name) && <MdKeyboardArrowDown aria-hidden="true" />}
+            </button>
+          </h2>
+        )}
+        {open && (
+          <div className="sp-section-body">
+            {links ? (
+              <BookmarkList bookmarks={group.bookmarks} layout={layout} bookmarksStyle={settings.bookmarksStyle} />
+            ) : (
+              <Tiles group={group} />
+            )}
+          </div>
+        )}
+      </section>
+    );
+  };
 
   return (
     <div className="sp-content" data-editing={editing}>
+      {top.length > 0 && <div className="sp-sections sp-first">{top.map(section)}</div>}
       <Hosts hosts={hosts} />
       {foldable.length > 1 && (
         <div className="sp-chips">
           {foldable.map((group) => (
             <button
-              key={group.name}
+              key={`${!group.services}-${group.name}`}
               type="button"
               className="sp-button"
               aria-pressed={isOpen(group.name)}
@@ -109,57 +161,8 @@ export default function Sections({ groups, settings, hosts }) {
         </div>
       )}
       <div id="services" className="sp-sections">
-        {services.map((group) => {
-          const layout = layoutOf(group.name);
-          const open = isOpen(group.name);
-          const count = countServices(group);
-          return (
-            <section
-              key={group.name}
-              className="sp-section services-group"
-              style={{ "--sp-count": Math.min(count, 12) }}
-              data-open={open}
-              data-small={count < 4}
-            >
-              {layout.header !== false && (
-                <h2>
-                  <button
-                    type="button"
-                    disabled={fixed(group.name)}
-                    aria-expanded={open}
-                    onClick={() => update({ [group.name]: !open })}
-                  >
-                    {layout.icon && <ResolvedIcon icon={layout.icon} width={24} height={24} />}
-                    <span className="service-group-name">{group.name}</span>
-                    <span className="sp-count">{count}</span>
-                    {!fixed(group.name) && <MdKeyboardArrowDown aria-hidden="true" />}
-                  </button>
-                </h2>
-              )}
-              {open && (
-                <div className="sp-section-body">
-                  <Tiles group={group} />
-                </div>
-              )}
-            </section>
-          );
-        })}
+        {main.map(section)}
       </div>
-      {bookmarks.length > 0 && (
-        <div id="bookmarks" className="sp-bookmarks">
-          {bookmarks.map((group) => (
-            <BookmarksGroup
-              key={group.name}
-              bookmarks={group}
-              layout={layoutOf(group.name)}
-              disableCollapse={settings.disableCollapse}
-              maxGroupColumns={settings.maxBookmarkGroupColumns ?? settings.maxGroupColumns}
-              groupsInitiallyCollapsed={settings.groupsInitiallyCollapsed}
-              bookmarksStyle={settings.bookmarksStyle}
-            />
-          ))}
-        </div>
-      )}
     </div>
   );
 }

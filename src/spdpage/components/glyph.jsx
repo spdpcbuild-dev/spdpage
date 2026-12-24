@@ -1,5 +1,6 @@
 import { useAppearance } from "../context";
 import { applications, glyphs } from "../glyphs";
+import { hasIcon, iconUrl } from "../icon-names";
 
 // "sh-plex.svg", "plex.png", "https://host/icons/hbm-white.png" and "si-plex-#ffffff" all name an application.
 export function applicationName(icon) {
@@ -18,8 +19,13 @@ export default function Glyph({ icon, width, height, original }) {
   const { theme } = useAppearance();
   const name = applicationName(icon);
   const size = { width, height, maxWidth: "100%", maxHeight: "100%" };
-  if (theme?.icons.includes(name)) {
-    const mask = `url("${theme.base}/icons/${name}.svg") no-repeat center / contain`;
+  // A picture from some address is only trusted to be an application's icon when its name is a known one.
+  const free = /^(https?:|\/)/.test(icon) && !applications[name];
+  const shape =
+    (theme?.icons.includes(name) && `${theme.base}/icons/${name}.svg`) ||
+    (!free && hasIcon(name) && iconUrl(name, true));
+  if (shape) {
+    const mask = `url("${shape}") no-repeat center / contain`;
     return <div className="sp-glyph" style={{ ...size, mask, WebkitMask: mask }} />;
   }
   const path = glyphs[applications[name]];

@@ -30,9 +30,10 @@ describe("Glyph", () => {
     for (const name of Object.values(applications)) expect(glyphs[name]).toMatch(/^M/i);
   });
 
-  it("uses the theme's icon first, then the glyph, then the original", () => {
+  it("uses the theme's icon first, then the bundled shape, then the original", () => {
     expect(show("plex.png", ["plex"]).container.querySelector(".sp-glyph")).toBeTruthy();
-    expect(show("plex.png").container.querySelector("svg.sp-glyph-svg")).toBeTruthy();
+    expect(show("plex.png").container.querySelector(".sp-glyph").style.mask).toContain("/plex.mask.webp");
+    expect(show("https://example.com/disk.png").container.querySelector(".sp-mono")).toBeTruthy();
     expect(show("unknown-app.png").container.querySelector(".sp-mono [data-testid=original]")).toBeTruthy();
   });
 });

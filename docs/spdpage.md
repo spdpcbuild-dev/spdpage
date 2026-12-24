@@ -6,6 +6,10 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 Open **Appearance** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
+Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. **Where links are shown** puts each group of bookmarks in a menu or at any place between the sections. The two search settings choose an icon, a short or a full field at the top, below, or both.
+
+When you add a shortcut or bookmark, SPDpage looks for its icon by name, by the title of the page, and otherwise takes the picture the page shows in a browser tab. About 4900 application icons are part of the image, so they work without internet.
+
 Changes are a preview until you press **Save settings**; closing the panel without saving puts the previous look back. Saving applies to every device and needs you to choose an edit password, once, in the same panel. If Homepage's own login is on (`HOMEPAGE_AUTH_ENABLED`), that login is used and no edit password is needed. To reset a forgotten password, delete `config/spdpage/edit-access.json` and choose a new one straight away: until then, anyone who can open the page can set it.
 
 A first look can also be preset in `settings.yaml`. A choice saved in the panel wins over it.
@@ -34,6 +38,10 @@ spdpage:
 ## Hosts
 
 The panel at the top shows CPU, load, free and total memory, temperature, uptime, and used and total space of every disk. Without `hosts.yaml` it uses the `resources` and `glances` entries from `widgets.yaml`.
+
+### Up to 10 hosts
+
+Each host is either always visible or waits under the **Other hosts** button: **Edit > Hosts and disks**, open a host and choose **On the page**. In `hosts.yaml` this is `folded: true`.
 
 ### Add a second host
 

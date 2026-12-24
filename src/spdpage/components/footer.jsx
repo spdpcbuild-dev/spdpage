@@ -1,7 +1,7 @@
 import { compareVersions, validate } from "compare-versions";
 import { useEffect, useState } from "react";
 import { FaCoffee, FaGithub } from "react-icons/fa";
-import { MdSettings } from "react-icons/md";
+import { MdEdit, MdSettings } from "react-icons/md";
 import useSWR from "swr";
 
 import { useAppearance } from "../context";
@@ -9,6 +9,7 @@ import { useEditor } from "../editor-context";
 import useText from "../text";
 
 import AppearancePanel from "./appearance-panel";
+import EditorPanel from "./editor-panel";
 
 const repository = "https://github.com/spdpcbuild-dev/spdpage";
 const author = "https://spdpc.pl";
@@ -44,6 +45,42 @@ export function SettingsButton() {
         <MdSettings />
       </button>
       {open && <AppearancePanel onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+export function EditButton() {
+  const text = useText();
+  const { available } = useAppearance();
+  const { editing, open, start, stop } = useEditor();
+  if (!available) return null;
+  return (
+    <>
+      <button
+        type="button"
+        className="sp-footer-button"
+        aria-label={text(editing ? "editDone" : "edit")}
+        title={text(editing ? "editDone" : "edit")}
+        aria-pressed={editing}
+        onClick={() => {
+          if (editing) stop();
+          else start();
+        }}
+      >
+        <MdEdit />
+      </button>
+      {editing && !open && (
+        <div className="sp-floating">
+          <button type="button" className="sp-button" onClick={() => start()}>
+            <MdEdit />
+            {text("edit")}
+          </button>
+          <button type="button" className="sp-button sp-primary" onClick={stop}>
+            {text("editDone")}
+          </button>
+        </div>
+      )}
+      <EditorPanel />
     </>
   );
 }

@@ -23,6 +23,7 @@ const errors = {
   notBackup: "errNotBackup",
   tooLarge: "errTooLarge",
   short: "short",
+  tooManyHosts: "errTooManyHosts",
 };
 
 const json = (method, body) => ({

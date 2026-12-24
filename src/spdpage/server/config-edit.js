@@ -7,9 +7,10 @@ import options from "spdpage/widget-options.json";
 const plainFields = {
   services: ["icon", "href", "description", "siteMonitor", "ping", "server", "container"],
   bookmarks: ["icon", "abbr", "href", "description"],
-  hosts: ["type", "url", "username", "password", "version", "system", "warnTemperature", "warnDisk"],
+  hosts: ["type", "url", "username", "password", "version", "system", "warnTemperature", "warnDisk", "folded"],
   widgets: [],
 };
+const MAX_HOSTS = 10;
 const layoutFields = ["icon", "tab", "initiallyCollapsed", "header"];
 
 const file = (kind) => `${kind}.yaml`;
@@ -43,10 +44,15 @@ function describe(kind, data) {
   if (kind === "hosts") {
     const { disks, ...others } = source;
     const { main, rest } = pick(others, plainFields.hosts);
-    // One disk per line: "/mnt/data = Films"
-    const lines = [disks ?? []]
-      .flat()
-      .map((disk) => (isObject(disk) ? `${disk.path} = ${disk.name ?? ""}` : text(disk)));
+    // One disk per line: "/mnt/data = Films"; "[Archive]" starts a group.
+    let current = "";
+    const lines = [disks ?? []].flat().flatMap((disk) => {
+      const group = isObject(disk) ? text(disk.group) : "";
+      const line = isObject(disk) ? `${disk.path} = ${disk.name ?? ""}` : text(disk);
+      if (group === current) return [line];
+      current = group;
+      return [`[${group}]`, line];
+    });
     return { main: { ...main, disks: lines.map((line) => line.replace(/ = $/, "")).join("\n") }, extra: toYaml(rest) };
   }
   if (kind !== "services") {
@@ -188,20 +194,33 @@ function compose(kind, entry, previous) {
       fill(
         entry.main,
         decode(known),
-        kind === "hosts" ? { version: "number", warnTemperature: "number", warnDisk: "number" } : {},
+        kind === "hosts" ? { version: "number", warnTemperature: "number", warnDisk: "number", folded: "boolean" } : {},
       ),
     ),
     ...parseExtra(entry.extra),
   };
   if (kind === "hosts") {
     delete data.disks;
+    let group = "";
     const disks = String(entry.main?.disks ?? "")
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean)
-      .map((line) => {
+      .flatMap((line) => {
+        const heading = line.match(/^\[(.*)\]$/);
+        if (heading) {
+          group = heading[1].trim();
+          return [];
+        }
         const [path, ...name] = line.split(/\s=\s/);
-        return name.length ? { path: path.trim(), name: name.join(" = ").trim() } : path;
+        if (!name.length && !group) return [path];
+        return [
+          {
+            path: path.trim(),
+            ...(name.length ? { name: name.join(" = ").trim() } : {}),
+            ...(group ? { group } : {}),
+          },
+        ];
       });
     if (disks.length) data.disks = encode(disks);
   }
@@ -258,6 +277,7 @@ const actions = {
     const target = childrenOf(root, parent);
     if (!isObject(entry)) throw new EditError("shape");
     if (!path) {
+      if (kind === "hosts" && root.items.length >= MAX_HOSTS) throw new EditError("tooManyHosts");
       const data = compose(kind, entry);
       target.add(newMap(document, title, kind === "bookmarks" ? [data] : data));
       return;

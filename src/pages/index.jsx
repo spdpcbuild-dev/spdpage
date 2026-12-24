@@ -15,7 +15,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { BiError } from "react-icons/bi";
 import Backdrop from "spdpage/components/backdrop";
 import Bar from "spdpage/components/bar";
-import { AppVersion, SettingsButton } from "spdpage/components/footer";
+import { AppVersion, EditButton, SettingsButton } from "spdpage/components/footer";
 import { useHosts } from "spdpage/components/hosts";
 import Sections from "spdpage/components/sections";
 import { AppearanceProvider, useAppearance } from "spdpage/context";
@@ -429,6 +429,7 @@ function Home({ initialSettings }) {
             bookmarks={bookmarks}
             settings={settings}
             onSearch={quicklaunchDisabled ? undefined : () => setSearching(true)}
+            hasSearch={Boolean(widgets?.some((widget) => widget.type === "search"))}
           />
         )}
         <div
@@ -481,6 +482,7 @@ function Home({ initialSettings }) {
 
         <div id="footer" className="sp-footer flex flex-col mt-auto p-8 w-full">
           <div id="style" className="flex w-full justify-end">
+            <EditButton />
             <SettingsButton />
             {!spdpage.active && !settings?.color && <ColorToggle />}
             <Revalidate />

@@ -24,6 +24,8 @@ The name and logo of Homepage belong to their owners. SPDpage uses its own logo;
 - Material Design Icons, Apache License 2.0 (`src/spdpage/glyphs-LICENSE.txt`)
 - npm packages under their own licences, listed in `pnpm-lock.yaml`
 
+Bundled application icons: [dashboard-icons](https://github.com/homarr-labs/dashboard-icons) by Homarr Labs, Apache-2.0 (`LICENSE-Apache-2.0.txt` in `public/spdpage/icons`), resized to 128 px, with a one-colour version of each made by `scripts/icon-pack.py`.
+
 Product logos shown by the dashboard are trademarks of their owners.
 
 The SPD PC icon in `public/spdpage/spdpc.png` is the mark of the author of SPDpage (https://spdpc.pl). It is not covered by the GPL: please replace it in your own fork.

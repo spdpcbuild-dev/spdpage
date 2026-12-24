@@ -162,10 +162,17 @@ describe("changing the configuration", () => {
       kind: "hosts",
       parent: [],
       name: "PI",
-      entry: { main: { type: "glances", url: "http://pi:61208", version: "4", disks: "/mnt/usb\n/ = System" } },
+      entry: {
+        main: {
+          type: "glances",
+          url: "http://pi:61208",
+          version: "4",
+          disks: "/mnt/usb\n/ = System\n[Archive]\n/mnt/a\n/mnt/b = Films",
+        },
+      },
     });
     expect(get("hosts.yaml")).toBe(
-      "- PI:\n    type: glances\n    url: http://pi:61208\n    version: 4\n    disks:\n      - /mnt/usb\n      - path: /\n        name: System\n",
+      "- PI:\n    type: glances\n    url: http://pi:61208\n    version: 4\n    disks:\n      - /mnt/usb\n      - path: /\n        name: System\n      - path: /mnt/a\n        group: Archive\n      - path: /mnt/b\n        name: Films\n        group: Archive\n",
     );
   });
 
@@ -285,9 +292,12 @@ describe("hosts", () => {
     ]);
     expect(list[0].disks).toEqual([
       { path: "/mnt/docker", name: "Docker disk" },
-      { path: "/mnt/a", name: undefined },
-      { path: "/mnt/b", name: undefined },
+      { path: "/mnt/a", name: undefined, group: "Disks" },
+      { path: "/mnt/b", name: undefined, group: "Disks" },
     ]);
+    put("hosts.yaml", "- NAS1:\n    disks:\n      - /mnt/a\n      - /mnt/other\n");
+    expect((await hosts.hostConfigs())[0].disks.map((disk) => disk.group)).toEqual(["Disks", undefined]);
+    put("hosts.yaml", "");
     put("widgets.yaml", "- glances:\n    label: PI\n    url: http://pi:61208\n    password: {{HOMEPAGE_VAR_PI}}\n");
     await hosts.importHosts();
     expect(get("hosts.yaml")).toContain("password: {{HOMEPAGE_VAR_PI}}\n    version: 3");

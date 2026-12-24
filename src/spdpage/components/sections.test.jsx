@@ -4,7 +4,9 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("components/services/item", () => ({ default: ({ service }) => <li>{service.name}</li> }));
-vi.mock("components/bookmarks/group", () => ({ default: ({ bookmarks }) => <div>{bookmarks.name}</div> }));
+vi.mock("components/bookmarks/list", () => ({
+  default: ({ bookmarks }) => bookmarks.map((item) => <div key={item.name}>{item.name}</div>),
+}));
 vi.mock("components/resolvedicon", () => ({ default: () => <i /> }));
 
 import { AppearanceContext } from "../context";
@@ -20,9 +22,9 @@ const groups = [
   { name: "Links", bookmarks: [{ name: "GitHub" }] },
 ];
 
-const show = (settings = {}, bookmarks = "menu") =>
+const show = (settings = {}, bookmarks = "menu", places = {}) =>
   render(
-    <AppearanceContext.Provider value={{ active: true, appearance: { bookmarks } }}>
+    <AppearanceContext.Provider value={{ active: true, appearance: { bookmarks, places } }}>
       <Sections groups={groups} settings={settings} />
     </AppearanceContext.Provider>,
   );
@@ -56,6 +58,19 @@ describe("Sections", () => {
 
   it("can keep bookmarks as sections", () => {
     show({}, "sections");
-    expect(screen.getByText("Links")).toBeTruthy();
+    expect(screen.getByText("GitHub")).toBeTruthy();
+  });
+
+  it.each([
+    ["top", ["Links", "Media", "Network"]],
+    ["start", ["Links", "Media", "Network"]],
+    ["after:Media", ["Media", "Links", "Network"]],
+    ["after:Gone", ["Media", "Network", "Links"]],
+    ["menu", ["Media", "Network"]],
+  ])("places links at %s", (place, order) => {
+    const { container } = show({}, "sections", { Links: place });
+    expect([...container.querySelectorAll("h2 button > span:first-child")].map((item) => item.textContent)).toEqual(
+      order,
+    );
   });
 });

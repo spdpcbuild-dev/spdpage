@@ -1,12 +1,10 @@
 import ResolvedIcon from "components/resolvedicon";
 import { useEffect, useRef, useState } from "react";
-import { MdEdit, MdLink, MdSearch } from "react-icons/md";
+import { MdLink, MdSearch } from "react-icons/md";
 
 import { useAppearance } from "../context";
-import { useEditor } from "../editor-context";
+import { placeOf } from "../defaults";
 import useText from "../text";
-
-import EditorPanel from "./editor-panel";
 
 function Links({ group, target }) {
   return group.bookmarks.map((bookmark) => (
@@ -24,13 +22,16 @@ function Links({ group, target }) {
   ));
 }
 
-export default function Bar({ title, bookmarks, settings, onSearch }) {
+export default function Bar({ title, bookmarks, settings, onSearch, hasSearch }) {
   const text = useText();
   const { active, appearance } = useAppearance();
-  const { editing, open: editorOpen, start, stop } = useEditor();
   const [menu, setMenu] = useState(null);
+  const [flip, setFlip] = useState(false);
   const bar = useRef(null);
-  const groups = appearance.bookmarks === "menu" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
+  const groups = bookmarks.filter((group) => group.bookmarks?.length && placeOf(appearance, group.name) === "menu");
+  // By itself the button only appears where the page has no search field.
+  const fieldBelow = hasSearch && appearance.searchBox !== "off";
+  const search = appearance.searchTop === "auto" ? (fieldBelow ? "off" : "icon") : appearance.searchTop;
 
   useEffect(() => {
     if (menu === null) return undefined;
@@ -50,71 +51,86 @@ export default function Bar({ title, bookmarks, settings, onSearch }) {
 
   if (!active) return null;
 
-  const toggle = (id) => setMenu(menu === id ? null : id);
+  // Near the right edge a menu opens towards the left.
+  const toggle = (id, event) => {
+    setFlip(event.currentTarget.getBoundingClientRect().left + 296 > window.innerWidth);
+    setMenu(menu === id ? null : id);
+  };
+  const view = appearance.linksView;
 
   return (
-    <header className="sp-bar" ref={bar}>
-      <h1>{title}</h1>
-      {groups.map((group) => (
-        <div className="sp-menu sp-wide-only" key={group.name}>
-          <button
-            type="button"
-            className="sp-button"
-            aria-expanded={menu === group.name}
-            onClick={() => toggle(group.name)}
-          >
-            {group.name}
+    <header className="sp-top" ref={bar}>
+      <div className="sp-bar">
+        <h1>{title}</h1>
+        <span className="sp-spacer" />
+        {onSearch && ["short", "full"].includes(search) && (
+          <button type="button" className="sp-search" data-size={search} onClick={onSearch}>
+            <MdSearch aria-hidden="true" />
+            {text("searchHint")}
           </button>
-          {menu === group.name && (
-            <nav className="sp-pop" aria-label={group.name}>
-              <Links group={group} target={settings.target} />
-            </nav>
-          )}
-        </div>
-      ))}
-      <span className="sp-spacer" />
-      {groups.length > 0 && (
-        <div className="sp-menu sp-narrow-only">
-          <button
-            type="button"
-            className="sp-button sp-square"
-            aria-label={text("links")}
-            aria-expanded={menu === "*"}
-            onClick={() => toggle("*")}
-          >
-            <MdLink />
+        )}
+        {onSearch && search === "icon" && (
+          <button type="button" className="sp-button sp-square" aria-label={text("search")} onClick={onSearch}>
+            <MdSearch />
           </button>
-          {menu === "*" && (
-            <nav className="sp-pop" aria-label={text("links")}>
-              {groups.map((group) => (
-                <div key={group.name}>
-                  <h2>{group.name}</h2>
+        )}
+        {groups.length > 0 && view !== "large" && (
+          <div className={`sp-menu ${view === "small" ? "sp-narrow-only" : ""}`}>
+            <button
+              type="button"
+              className="sp-button"
+              aria-label={text("links")}
+              aria-expanded={menu === "*"}
+              onClick={(event) => toggle("*", event)}
+            >
+              <MdLink />
+              <span className="sp-label">{text("links")}</span>
+            </button>
+            {menu === "*" && (
+              <nav className="sp-pop sp-pop-all" aria-label={text("links")}>
+                {groups.map((group) => (
+                  <div key={group.name}>
+                    <h2>{group.name}</h2>
+                    <Links group={group} target={settings.target} />
+                  </div>
+                ))}
+              </nav>
+            )}
+          </div>
+        )}
+      </div>
+      {groups.length > 0 && view !== "single" && (
+        <div className={`sp-links-row ${view === "small" ? "sp-wide-only" : ""}`} data-view={view}>
+          {groups.map((group) => (
+            <div className="sp-menu" key={group.name}>
+              <button
+                type="button"
+                className="sp-button"
+                aria-expanded={menu === group.name}
+                onClick={(event) => toggle(group.name, event)}
+              >
+                <span>{group.name}</span>
+                {view === "large" && (
+                  <span className="sp-previews" aria-hidden="true">
+                    {group.bookmarks
+                      .filter((bookmark) => bookmark.icon)
+                      .slice(0, 4)
+                      .map((bookmark) => (
+                        <ResolvedIcon key={bookmark.name} icon={bookmark.icon} width={22} height={22} />
+                      ))}
+                    <small>{group.bookmarks.length}</small>
+                  </span>
+                )}
+              </button>
+              {menu === group.name && (
+                <nav className="sp-pop" data-flip={flip} aria-label={group.name}>
                   <Links group={group} target={settings.target} />
-                </div>
-              ))}
-            </nav>
-          )}
+                </nav>
+              )}
+            </div>
+          ))}
         </div>
       )}
-      {onSearch && (
-        <button type="button" className="sp-button sp-square" aria-label={text("search")} onClick={onSearch}>
-          <MdSearch />
-        </button>
-      )}
-      <button
-        type="button"
-        className="sp-button"
-        aria-label={text(editing ? "editDone" : "edit")}
-        aria-pressed={editing}
-        onClick={() => {
-          if (editing && editorOpen) stop();
-          else start();
-        }}
-      >
-        <MdEdit />
-        <span className="sp-label">{text("edit")}</span>
-      </button>
-      <EditorPanel />
     </header>
   );
 }

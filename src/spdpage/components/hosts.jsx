@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { FaMemory, FaRegClock, FaThermometerHalf } from "react-icons/fa";
 import { FiCpu } from "react-icons/fi";
-import { MdDns } from "react-icons/md";
+import { MdDns, MdKeyboardArrowDown } from "react-icons/md";
 import useSWR from "swr";
 
 import { useEditor } from "../editor-context";
@@ -22,6 +23,17 @@ export function duration(seconds, text) {
   const hours = Math.floor((seconds % 86400) / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   return days > 0 ? `${days} ${text("days")} ${hours} h` : `${hours} h ${minutes} min`;
+}
+
+// Neighbouring disks with the same label stand under one heading, in the configured order.
+export function diskGroups(disks = []) {
+  const groups = [];
+  disks.forEach((disk) => {
+    const name = disk.group ?? "";
+    if (groups.at(-1)?.name === name) groups.at(-1).disks.push(disk);
+    else groups.push({ name, disks: [disk] });
+  });
+  return groups;
 }
 
 function Bar({ percent, hot }) {
@@ -55,11 +67,14 @@ export default function Hosts({ hosts }) {
   const text = useText();
   const { editing, openHost } = useEditor();
   const language = text.language;
+  const [unfolded, setUnfolded] = useState(false);
   if (!hosts?.length) return null;
 
-  return (
+  const folded = hosts.filter((host) => host.folded);
+  const troubled = folded.filter((host) => !host.online).length;
+  const panel = (list) => (
     <section className="sp-hosts" aria-label={text("hostsTitle")}>
-      {hosts.map((host) => {
+      {list.map((host) => {
         const memoryFree = host.memoryTotal ? host.memoryTotal - host.memoryUsed : null;
         const round = (value) => (value === null || value === undefined ? "–" : `${Math.round(value)}%`);
         return (
@@ -111,30 +126,52 @@ export default function Hosts({ hosts }) {
                 <Reading icon={FaRegClock} label={text("uptime")} value={duration(host.uptime, text)} />
               </div>
             )}
-            {host.disks?.length > 0 && (
-              <ul className="sp-disks">
-                {host.disks.map((disk) => {
-                  const percent = share(disk.used, disk.total);
-                  return (
-                    <li key={`${disk.path}-${disk.name}`} title={disk.path}>
-                      <div>
-                        <b>{disk.name}</b>
-                        <span>
-                          {disk.total
-                            ? `${size(disk.used, language)} ${text("of")} ${size(disk.total, language)}`
-                            : text("noData")}
-                        </span>
-                        <em>{round(percent)}</em>
-                      </div>
-                      <Bar percent={percent} hot={percent >= host.warnDisk} />
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            {diskGroups(host.disks).map(({ name, disks }) => (
+              <div key={`${name}-${disks[0].path}`} className="sp-disk-group">
+                {name && <h3>{name}</h3>}
+                <ul className="sp-disks">
+                  {disks.map((disk) => {
+                    const percent = share(disk.used, disk.total);
+                    return (
+                      <li key={`${disk.path}-${disk.name}`} title={disk.path}>
+                        <div>
+                          <b>{disk.name}</b>
+                          <span>
+                            {disk.total
+                              ? `${size(disk.used, language)} ${text("of")} ${size(disk.total, language)}`
+                              : text("noData")}
+                          </span>
+                          <em>{round(percent)}</em>
+                        </div>
+                        <Bar percent={percent} hot={percent >= host.warnDisk} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </article>
         );
       })}
     </section>
+  );
+
+  return (
+    <>
+      {folded.length < hosts.length && panel(hosts.filter((host) => !host.folded))}
+      {folded.length > 0 && (
+        <button
+          type="button"
+          className="sp-button sp-more-hosts"
+          aria-expanded={unfolded}
+          onClick={() => setUnfolded(!unfolded)}
+        >
+          <MdDns aria-hidden="true" />
+          {text("otherHosts")} ({folded.length}){troubled > 0 && ` · ${text("offlineHost")}: ${troubled}`}
+          <MdKeyboardArrowDown aria-hidden="true" />
+        </button>
+      )}
+      {unfolded && folded.length > 0 && panel(folded)}
+    </>
   );
 }

@@ -81,7 +81,9 @@ export function AppearanceProvider({ initial, children }) {
     root.classList.toggle("spdpage", active);
     root.dataset.spIcons = appearance?.icons ?? "";
     root.dataset.spLayout = appearance?.layout ?? "";
-  }, [active, appearance?.icons, appearance?.layout]);
+    root.dataset.spSearch = appearance?.searchBox ?? "";
+    root.dataset.spTiles = appearance?.tiles ?? "";
+  }, [active, appearance?.icons, appearance?.layout, appearance?.searchBox, appearance?.tiles]);
 
   useEffect(() => {
     if (theme && setMode && mode !== theme.mode) setMode(theme.mode);
@@ -107,6 +109,7 @@ export function AppearanceProvider({ initial, children }) {
       } else if (result.ok) {
         const next = result.data.appearance;
         keep(next);
+        setUploads(result.data.uploads);
         // Closing the panel meanwhile put the old look back; a newer choice stays a preview.
         if (latest.current === sent || !document.querySelector(".sp-panel")) show(next);
         setStatus("saved");
@@ -152,10 +155,11 @@ export function AppearanceProvider({ initial, children }) {
   }, [loadAccess]);
 
   const upload = useCallback(
-    async (file) => {
+    async (source) => {
       setStatus("uploading");
       try {
-        const result = await request("/api/spdpage/wallpaper", { method: "POST", body: file });
+        const options = typeof source === "string" ? json("POST", { url: source }) : { method: "POST", body: source };
+        const result = await request("/api/spdpage/wallpaper", options);
         if (result.status === 401) {
           setAccess(result.data.access ?? "locked");
           setStatus(null);

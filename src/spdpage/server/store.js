@@ -133,5 +133,17 @@ export function saveAppearance(input, settings) {
   const next = normalizeAppearance(input, current);
   if (next.theme !== "classic" && !themes.some((theme) => theme.id === next.theme)) next.theme = current.theme;
   writeAtomic(APPEARANCE_FILE, `${JSON.stringify(next, null, 2)}\n`);
+  // A new wallpaper of one's own replaces the earlier ones, so they do not pile up on the disk.
+  if (next.wallpaper.startsWith("upload:")) {
+    listUploads()
+      .filter((name) => name !== next.wallpaper.slice(7))
+      .forEach((name) => {
+        try {
+          unlinkSync(join(WALLPAPER_DIR, name));
+        } catch (error) {
+          logger.error("Could not remove an old wallpaper: %s", error.message);
+        }
+      });
+  }
   return next;
 }

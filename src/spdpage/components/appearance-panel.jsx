@@ -1,11 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MdClose, MdDelete, MdUpload } from "react-icons/md";
+import useSWR from "swr";
 
 import { useAppearance } from "../context";
+import { placeOf } from "../defaults";
 import useText from "../text";
 
 import Access from "./access";
+import { Field, Select } from "./fields";
 
 const builtin = ["nebula", "planet", "eclipse", "dawn"];
 
@@ -20,6 +23,67 @@ function Choice({ label, value, options, onChange }) {
           </button>
         ))}
       </div>
+    </fieldset>
+  );
+}
+
+function WallpaperLink({ upload }) {
+  const text = useText();
+  const [url, setUrl] = useState("");
+  return (
+    <form
+      className="sp-link-form"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        await upload(url.trim());
+        setUrl("");
+      }}
+    >
+      <Field
+        label={text("wallpaperLink")}
+        help={text("wallpaperHelp")}
+        value={url}
+        type="url"
+        required
+        placeholder="https://"
+        onChange={setUrl}
+      />
+      <button type="submit" className="sp-button">
+        {text("wallpaperGet")}
+      </button>
+    </form>
+  );
+}
+
+function Places({ appearance, change }) {
+  const text = useText();
+  const { data: bookmarks } = useSWR("/api/bookmarks");
+  const { data: services } = useSWR("/api/services");
+  const groups = Array.isArray(bookmarks) ? bookmarks : [];
+  if (!groups.length) return null;
+  const places = [
+    ["menu", text("placeMenu")],
+    ["top", text("placeTop")],
+    ["start", text("placeStart")],
+    ...(Array.isArray(services) ? services : []).map(({ name }) => [`after:${name}`, `${text("placeAfter")}: ${name}`]),
+    ["end", text("placeEnd")],
+  ];
+  return (
+    <fieldset>
+      <legend>{text("places")}</legend>
+      <p className="sp-hint">{text("placesHelp")}</p>
+      {groups.map(({ name }) => {
+        const place = placeOf(appearance, name);
+        return (
+          <Select
+            key={name}
+            label={name}
+            value={places.some(([id]) => id === place) ? place : "end"}
+            options={places}
+            onChange={(next) => change({ places: { ...appearance.places, [name]: next } })}
+          />
+        );
+      })}
     </fieldset>
   );
 }
@@ -48,6 +112,13 @@ export default function AppearancePanel({ onClose }) {
     loadAccess();
     panel.current?.focus();
   }, [loadAccess]);
+
+  // Escape also works after a pressed button was switched off and the focus went back to the page.
+  useEffect(() => {
+    const escape = (event) => event.key === "Escape" && onClose();
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [onClose]);
 
   // Leaving without saving puts the previous look back.
   useEffect(() => discard, [discard]);
@@ -92,7 +163,7 @@ export default function AppearancePanel({ onClose }) {
         label={text("theme")}
         value={appearance.theme}
         options={[...themes.map((item) => [item.id, item.name]), ["classic", text("classic")]]}
-        onChange={(id) => change({ theme: id, wallpaper: "theme" })}
+        onChange={(id) => change({ theme: id })}
       />
       {appearance.theme !== "classic" && (
         <>
@@ -138,12 +209,21 @@ export default function AppearancePanel({ onClose }) {
               <button
                 type="button"
                 className="sp-button"
+                aria-pressed={appearance.wallpaper === "theme"}
+                onClick={() => change({ wallpaper: "theme" })}
+              >
+                {text("wallpaperTheme")}
+              </button>
+              <button
+                type="button"
+                className="sp-button"
                 aria-pressed={appearance.wallpaper === "none"}
                 onClick={() => change({ wallpaper: "none" })}
               >
                 {text("none")}
               </button>
             </div>
+            {access === "open" && <WallpaperLink upload={upload} />}
           </fieldset>
           <label className="sp-slider">
             {text("blur")}
@@ -168,7 +248,7 @@ export default function AppearancePanel({ onClose }) {
           <Choice
             label={text("icons")}
             value={appearance.icons}
-            options={["glass", "flat", "color"].map((id) => [id, text(id)])}
+            options={["color", "tile", "glass", "flat", "tint"].map((id) => [id, text(id)])}
             onChange={(icons) => change({ icons })}
           />
           <Choice
@@ -178,10 +258,29 @@ export default function AppearancePanel({ onClose }) {
             onChange={(layout) => change({ layout })}
           />
           <Choice
-            label={text("bookmarks")}
-            value={appearance.bookmarks}
-            options={["menu", "sections"].map((id) => [id, text(id)])}
-            onChange={(bookmarks) => change({ bookmarks })}
+            label={text("tiles")}
+            value={appearance.tiles}
+            options={["fill", "even"].map((id) => [id, text(`tiles_${id}`)])}
+            onChange={(tiles) => change({ tiles })}
+          />
+          <Places appearance={appearance} change={change} />
+          <Choice
+            label={text("linksView")}
+            value={appearance.linksView}
+            options={["small", "large", "single"].map((id) => [id, text(`links_${id}`)])}
+            onChange={(linksView) => change({ linksView })}
+          />
+          <Choice
+            label={text("searchTop")}
+            value={appearance.searchTop}
+            options={["auto", "off", "icon", "short", "full"].map((id) => [id, text(`search_${id}`)])}
+            onChange={(searchTop) => change({ searchTop })}
+          />
+          <Choice
+            label={text("searchBox")}
+            value={appearance.searchBox}
+            options={["off", "short", "full"].map((id) => [id, text(`search_${id}`)])}
+            onChange={(searchBox) => change({ searchBox })}
           />
           <Choice
             label={text("hosts")}

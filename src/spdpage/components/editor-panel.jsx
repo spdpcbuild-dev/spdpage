@@ -1,4 +1,3 @@
-import ResolvedIcon from "components/resolvedicon";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -12,9 +11,10 @@ import {
   MdUndo,
 } from "react-icons/md";
 
-import { useAppearance } from "../context";
+import { request, useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import { applications } from "../glyphs";
+import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
@@ -22,6 +22,12 @@ import Access from "./access";
 import BackupView from "./backup-view";
 import { Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import FilesView from "./files-view";
+
+const json = (method, body) => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
 
 function RowButtons({ kind, item, index, count }) {
   const text = useText();
@@ -221,36 +227,103 @@ function groupChoices(items, prefix = "") {
 
 const toPath = (value) => value.split(".").filter(Boolean).map(Number);
 
-function IconField({ value, onChange }) {
+const popular = Object.keys(applications).filter(hasIcon);
+const shownIcons = 48;
+
+function IconChoice({ icon, value, onChange }) {
+  const name = packName(icon);
+  return (
+    <button
+      type="button"
+      title={name ?? icon}
+      aria-label={name ?? icon}
+      aria-pressed={value === icon || (name !== null && packName(value) === name)}
+      onClick={() => onChange(icon)}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={name ? iconUrl(name) : icon} alt="" width="28" height="28" loading="lazy" />
+    </button>
+  );
+}
+
+function IconField({ value, onChange, found, searching, onFind }) {
   const text = useText();
-  const names = Object.keys(applications);
-  // Several applications share a drawing; without a search each drawing shows once.
-  const distinct = names.filter((name, index) => {
-    const glyph = applications[name];
-    return names.findIndex((other) => applications[other] === glyph) === index;
-  });
-  const query = value.toLowerCase().replace(/\.\w+$/, "");
-  const found = names.filter((name) => name.includes(query));
-  const shown = !query || !found.length || names.includes(query) ? distinct : found;
+  const query = value.startsWith("/")
+    ? ""
+    : value
+        .toLowerCase()
+        .replace(/\.\w+$/, "")
+        .trim();
+  const matches =
+    query && !hasIcon(query)
+      ? iconNames
+          .filter((name) => name.includes(query))
+          .sort((left, right) => left.indexOf(query) - right.indexOf(query) || left.length - right.length)
+      : popular;
   return (
     <>
       <Field label={text("icon")} help={text("iconHelp")} value={value} onChange={onChange} />
+      {onFind && (
+        <button type="button" className="sp-button" disabled={searching} onClick={onFind}>
+          {text(searching ? "findingIcon" : "findIcon")}
+        </button>
+      )}
+      {found?.length > 0 && (
+        <>
+          <p className="sp-hint">{text("foundIcons")}</p>
+          <div className="sp-icons">
+            {found.map((icon) => (
+              <IconChoice key={icon} icon={icon} value={value} onChange={onChange} />
+            ))}
+          </div>
+        </>
+      )}
+      {found?.length === 0 && <p className="sp-hint">{text("noIconFound")}</p>}
       <div className="sp-icons">
-        {shown.map((name) => (
-          <button
-            key={name}
-            type="button"
-            title={name}
-            aria-label={name}
-            aria-pressed={query === name}
-            onClick={() => onChange(`${name}.png`)}
-          >
-            <ResolvedIcon icon={`${name}.png`} width={26} height={26} />
-          </button>
+        {matches.slice(0, shownIcons).map((name) => (
+          <IconChoice key={name} icon={`${name}.png`} value={value} onChange={onChange} />
         ))}
       </div>
     </>
   );
+}
+
+// Looks for a fitting icon when the name or address is filled in. A choice of one's own is never replaced.
+function useIconFinder({ name, href, icon, setIcon }) {
+  const [found, setFound] = useState(null);
+  const [searching, setSearching] = useState(false);
+  const automatic = useRef(!icon);
+  const last = useRef(`${name}|${href}`);
+  const running = useRef(null);
+
+  const find = (forced) => {
+    const key = `${name}|${href}`;
+    if (!forced && (key === last.current || !automatic.current)) return running.current;
+    if (!name.trim() && !href.trim()) return null;
+    last.current = key;
+    setSearching(true);
+    const search = request("/api/spdpage/find-icon", json("POST", { name, href }))
+      .then(({ ok, data }) => (ok ? data.icons : []))
+      .catch(() => [])
+      .then((icons) => {
+        if (running.current !== search) return null; // a newer search is on its way
+        setFound(icons);
+        setSearching(false);
+        if ((forced || automatic.current) && icons[0]) {
+          setIcon(icons[0]);
+          return icons[0];
+        }
+        return null;
+      });
+    running.current = search;
+    return search;
+  };
+
+  const choose = (value) => {
+    automatic.current = value === "";
+    setIcon(value);
+  };
+  return { found, searching, find, choose, running };
 }
 
 function WidgetFields({ widget, onChange }) {
@@ -351,27 +424,41 @@ function EntryForm({ kind, groupLabel, fields }) {
   const [extra, setExtra] = useState(entry?.extra ?? "");
   const [widget, setWidget] = useState(entry?.widget ?? emptyWidget);
   const [parent, setParent] = useState((entry ? entry.path.slice(0, -1) : view.parent).join("."));
-  const set = (key) => (value) => setMain({ ...main, [key]: value });
+  const set = (key) => (value) => setMain((current) => ({ ...current, [key]: value }));
+  const icons = useIconFinder({ name, href: main.href ?? "", icon: main.icon, setIcon: set("icon") });
   const types = Object.entries(widgetOptions).map(([type, { title }]) => [type, title]);
   if (widget.type && !widgetOptions[widget.type]) types.push([widget.type, widget.type]);
   types.sort((a, b) => a[1].localeCompare(b[1]));
 
   const save = async (event) => {
     event.preventDefault();
+    // Saving straight after typing the address still gets the icon.
+    const icon = main.icon || (await icons.find(false)) || "";
     const change = {
       action: "save",
       kind,
       path: entry?.path,
       parent: toPath(parent),
       name,
-      entry: { main, extra, ...(kind === "services" ? { widget: widget.type ? widget : null } : {}) },
+      entry: {
+        main: { ...main, icon },
+        extra,
+        ...(kind === "services" ? { widget: widget.type ? widget : null } : {}),
+      },
     };
     if (await run(change)) go({ page: kind === "bookmarks" ? "bookmarks" : "home" });
   };
 
   return (
     <form onSubmit={save}>
-      <Field label={text("name")} value={name} required maxLength={120} onChange={setName} />
+      <Field
+        label={text("name")}
+        value={name}
+        required
+        maxLength={120}
+        onChange={setName}
+        onBlur={() => icons.find(false)}
+      />
       {fields.map((key) => (
         <Field
           key={key}
@@ -380,10 +467,17 @@ function EntryForm({ kind, groupLabel, fields }) {
           placeholder={["href", "siteMonitor"].includes(key) ? "http://192.168.1.10:8080" : undefined}
           inputMode={["href", "siteMonitor"].includes(key) ? "url" : undefined}
           onChange={set(key)}
+          onBlur={key === "href" ? () => icons.find(false) : undefined}
         />
       ))}
       <Select label={text(groupLabel)} value={parent} options={groupChoices(data[kind])} onChange={setParent} />
-      <IconField value={main.icon ?? ""} onChange={set("icon")} />
+      <IconField
+        value={main.icon ?? ""}
+        onChange={icons.choose}
+        found={icons.found}
+        searching={icons.searching}
+        onFind={() => icons.find(true)}
+      />
       {kind === "services" && (
         <>
           <Select
@@ -473,6 +567,8 @@ function Bookmarks() {
   );
 }
 
+const maxHosts = 10;
+
 function HostList() {
   const text = useText();
   const { data, run, go, busy } = useEditor();
@@ -497,10 +593,14 @@ function HostList() {
   return (
     <>
       <Entries kind="hosts" items={data.hosts} page="host" />
-      <button type="button" className="sp-button" onClick={() => go({ page: "host" })}>
-        <MdAdd />
-        {text("addHost")}
-      </button>
+      {data.hosts.length < maxHosts ? (
+        <button type="button" className="sp-button" onClick={() => go({ page: "host" })}>
+          <MdAdd />
+          {text("addHost")}
+        </button>
+      ) : (
+        <p className="sp-hint">{text("errTooManyHosts")}</p>
+      )}
     </>
   );
 }
@@ -523,6 +623,15 @@ function HostForm() {
       }}
     >
       <Field label={text("name")} value={name} required maxLength={120} onChange={setName} />
+      <Select
+        label={text("hostShow")}
+        value={main.folded === "true" ? "true" : ""}
+        options={[
+          ["", text("hostShown")],
+          ["true", text("hostFolded")],
+        ]}
+        onChange={set("folded")}
+      />
       <Select
         label={text("hostType")}
         value={main.type}
@@ -695,6 +804,14 @@ export default function EditorPanel() {
     if (open) panel.current?.focus();
     panel.current?.scrollTo?.(0, 0);
   }, [open, view]);
+
+  // Escape also works after a pressed button was switched off and the focus went back to the page.
+  useEffect(() => {
+    if (!open) return undefined;
+    const escape = (event) => event.key === "Escape" && close();
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open, close]);
 
   // After the password is accepted the list has to be fetched.
   useEffect(() => {
