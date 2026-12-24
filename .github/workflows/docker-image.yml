@@ -101,8 +101,8 @@ jobs:
           done
           docker logs page
           docker exec page uname -m
-          curl -fsS http://localhost:3000/ | grep -o '<title>[^<]*'
+          curl -fsS http://localhost:3000/ | grep -o '<title[^>]*>[^<]*'
           curl -fsS http://localhost:3000/api/services | head -c 200
-          curl -fsS http://localhost:3000/api/spdpage/icon/plex.webp | file - | grep -i webp
+          curl -fsS -o /dev/null -w '%{content_type} %{size_download}\n' http://localhost:3000/api/spdpage/icon/plex.webp | grep webp
           curl -fsS http://localhost:3000/api/spdpage/hosts | tee hosts.json
           grep -q '"online":true' hosts.json
