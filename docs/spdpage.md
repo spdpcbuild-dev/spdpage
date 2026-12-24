@@ -6,7 +6,7 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 Open **Appearance** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
-Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The two search settings choose an icon, a short or a full field at the top, below, or both. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the search engine chosen in **Edit > Header widgets > Web search**. **Row with clock and weather** places everything in that row left, in the middle, right or on both sides. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
+Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. **Search next to the page name** adds an icon, a short or a full field there. The search in the row below, its size and place are set in **Edit > Header widgets**. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the search engine chosen in **Edit > Header widgets > Web search**. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
 
 When you add a shortcut or bookmark, SPDpage looks for its icon by name, by the title of the page, and otherwise takes the picture the page shows in a browser tab. About 4900 application icons are part of the image, so they work without internet.
 
@@ -43,6 +43,7 @@ A `greeting` widget is not repeated in the header row: the name of the page stan
 - **Undo last change** steps back through the last 50 saves. Earlier versions, keys included, are kept in `config/spdpage/history/`, readable only by the container's user.
 - **Page settings** covers the options of `settings.yaml`: name, language, how links open, folding sections and more.
 - **Header widgets** has a form for each kind, such as weather, clock and search. For weather, type the town and pick it from the list; the names come from Open-Meteo, so SPDpage needs internet for that search. Weather from Open-Meteo needs no key. Where a key is needed, the form links to the page that gives it.
+- Each header widget stands on the left, in the middle or on the right of its row, in the order you choose. In `widgets.yaml` this is `side: left`, `center` or `right`.
 - A **Link** in the header (Homepage's `logo` widget) has a name, an address and an icon chosen like that of a shortcut. For a website its own picture is taken.
 - Many service widgets show where their API key comes from.
 - Services found through Docker labels or Kubernetes are not in the files, so they are edited where they are defined.
@@ -105,6 +106,10 @@ Press the name of a host to see its processor, memory and temperature over the l
 
 Both are described in [Added integrations](integrations.md): [drive health (SMART)](integrations.md#drive-health-smart) and [notifications](integrations.md#notifications) through ntfy, Discord and Telegram.
 
+## Notes
+
+**Edit > Notes** adds notes to the page. They form a section of their own, with a switch like the others; drag it or choose its place in the same form. A line that starts with `- [ ]` gets a box to tick right on the page, and addresses become links. Everyone who can open the page can read them; changing and ticking needs the edit password. They are kept in `config/spdpage/notes.json` and are part of the backup.
+
 ## Backup
 
 **Edit > Backup** makes one ZIP with the YAML files, `custom.css`, `custom.js`, themes, wallpapers, and your own files from `/app/public/icons` and `/app/public/images`. Passwords and API keys are left out unless you tick them; then they are encrypted (AES-256-GCM) with the password you choose. Restoring shows what will change first and can be undone. A key missing from the backup is kept from the current setup where the same entry exists.
@@ -123,4 +128,4 @@ The theme appears in the panel after a page reload.
 
 ## Files SPDpage writes
 
-Everything is kept in `config/spdpage/`: `appearance.json`, `edit-access.json` (a password hash), `alerts.json`, `metrics.json` (the charts), `icons/` (pictures of linked pages), `wallpapers/`, `backups/` and `history/`. The editor also writes the YAML files, `custom.css` and `custom.js`.
+Everything is kept in `config/spdpage/`: `appearance.json`, `edit-access.json` (a password hash), `alerts.json`, `notes.json`, `metrics.json` (the charts), `icons/` (pictures of linked pages), `wallpapers/`, `backups/` and `history/`. The editor also writes the YAML files, `custom.css` and `custom.js`.

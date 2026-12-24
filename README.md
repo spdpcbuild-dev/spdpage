@@ -32,6 +32,7 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 - **Drive health (SMART)** with signs of a coming failure, from Beszel or Scrutiny
 - **Notifications** through ntfy, Discord or Telegram when a host stops answering, gets hot, runs out of space or a drive starts to fail
 - **Dragging** tiles and sections with a mouse or a finger
+- **Notes** on the page, with boxes to tick
 - **Forms instead of YAML** for weather (search for your town), clock, search and the page settings, with links to the pages that give API keys
 - **Six languages:** English, Polish, German, Spanish, French and Italian, chosen in the settings
 - **About 4900 application icons** in the image, picked automatically for a new shortcut
@@ -98,7 +99,7 @@ Copy your `config` folder, then change only the `image` line of your compose fil
 docker compose pull && docker compose up -d
 ```
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.1`.
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.2`.
 
 ### Configuration
 

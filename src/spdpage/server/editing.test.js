@@ -403,3 +403,34 @@ describe("hosts", () => {
     expect(await hosts.hostConfigs()).toEqual([{ name: "Box", type: "local", disks: [{ path: "/", name: "System" }] }]);
   });
 });
+
+describe("header widgets", () => {
+  it("get a place and an order, and keep the place when edited", () => {
+    put(
+      "widgets.yaml",
+      "- search:\n    provider: google\n- logo: # mine\n    href: http://a\n- datetime:\n    text_size: xl\n",
+    );
+    const arrange = (rows) => change({ action: "arrange", kind: "widgets", rows });
+    arrange([{ index: 2, side: "left" }, { index: 0 }, { index: 1, side: "center" }]);
+    const widgets = () => edit.overview().widgets.map(({ name, side }) => [name, side]);
+    expect(widgets()).toEqual([
+      ["datetime", "left"],
+      ["search", undefined],
+      ["logo", "center"],
+    ]);
+    expect(get("widgets.yaml")).toContain("# mine");
+    const logo = edit.overview().widgets[2];
+    expect(logo.extra).toBe("");
+    change({
+      action: "save",
+      kind: "widgets",
+      path: [2],
+      parent: [],
+      name: "logo",
+      entry: { main: { ...logo.main, label: "A" }, extra: "" },
+    });
+    expect(widgets()[2]).toEqual(["logo", "center"]);
+    expect(reason(() => arrange([{ index: 0 }, { index: 0 }, { index: 1 }]))).toBe("changed");
+    expect(reason(() => arrange([{ index: 0, side: "up" }, { index: 1 }, { index: 2 }]))).toBe("shape");
+  });
+});

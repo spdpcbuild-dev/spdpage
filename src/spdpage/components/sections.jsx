@@ -11,6 +11,7 @@ import useText from "../text";
 import useDrag from "./drag";
 import Hosts from "./hosts";
 import { LinksMenu, LinksRow } from "./links";
+import { NOTES, Notes, useChange, useNotes } from "./notes";
 
 const storageKey = "spdpage-sections";
 
@@ -55,6 +56,8 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const { appearance } = useAppearance();
   const [changed, setChanged] = useState({});
   const [menu, setMenu] = useState(false);
+  const notes = useNotes();
+  const changeNotes = useChange();
 
   useEffect(() => {
     try {
@@ -81,21 +84,43 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
     (changed[name] ?? !(layoutOf(name).initiallyCollapsed ?? settings.groupsInitiallyCollapsed ?? false));
 
   const area = useRef(null);
-  useDrag(area, { active: editing && !busy, onTile: moveService, onSection: moveSection });
   const view = appearance.linksView;
   const below = appearance.bookmarks === "below" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
   const main = [
     ...groups.filter((group) => group.services),
     ...(appearance.bookmarks === "bottom" ? groups.filter((group) => group.bookmarks?.length) : []),
   ];
+  if (notes?.notes.length) {
+    const place = main.findIndex((group) => group.name === notes.before);
+    main.splice(place < 0 ? main.length : place, 0, { name: NOTES, notes: notes.notes });
+  }
+  const titleOf = (group) => (group.notes ? text("notes") : group.name);
+
+  // Notes keep their own place: the section they stand before.
+  const dropSection = async (from, to, after) => {
+    const names = main.map((group) => group.name).filter((name) => name !== from);
+    names.splice(names.indexOf(to) + (after ? 1 : 0), 0, from);
+    const next = names[names.indexOf(NOTES) + 1] ?? null;
+    if (names.includes(NOTES) && next !== (notes.before ?? null)) await changeNotes({ action: "place", before: next });
+    if (from === NOTES) return;
+    const others = names.filter((name) => name !== NOTES);
+    const place = others.indexOf(from);
+    if (place > 0) await moveSection(from, others[place - 1], true);
+    else if (others.length > 1) await moveSection(from, others[1], false);
+  };
+  useDrag(area, {
+    active: editing && !busy,
+    onTile: (from, to) => to.group !== NOTES && moveService(from, to),
+    onSection: dropSection,
+  });
   const foldable = main.filter((group) => !fixed(group.name));
   const allOpen = foldable.every((group) => isOpen(group.name));
 
   const section = (group) => {
     const layout = layoutOf(group.name);
     const open = isOpen(group.name);
-    const links = !group.services;
-    const count = links ? group.bookmarks.length : countServices(group);
+    const links = Boolean(group.bookmarks);
+    const count = (group.notes ?? group.bookmarks)?.length ?? countServices(group);
     return (
       <section
         key={`${links}-${group.name}`}
@@ -114,7 +139,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
               onClick={() => update({ [group.name]: !open })}
             >
               {layout.icon && <ResolvedIcon icon={layout.icon} width={24} height={24} />}
-              <span className={links ? "bookmark-group-name" : "service-group-name"}>{group.name}</span>
+              <span className={links ? "bookmark-group-name" : "service-group-name"}>{titleOf(group)}</span>
               <span className="sp-count">{count}</span>
               {!fixed(group.name) && <MdKeyboardArrowDown aria-hidden="true" />}
             </button>
@@ -122,10 +147,11 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
         )}
         {open && (
           <div className="sp-section-body">
+            {group.notes && <Notes notes={group.notes} />}
             {links ? (
               <BookmarkList bookmarks={group.bookmarks} layout={layout} bookmarksStyle={settings.bookmarksStyle} />
             ) : (
-              <Tiles group={group} />
+              group.services && <Tiles group={group} />
             )}
           </div>
         )}
@@ -162,19 +188,21 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
             <MdKeyboardArrowDown aria-hidden="true" />
           </button>
           <div data-open={menu}>
-            {foldable.map((group) => (
-              <button
-                key={`${!group.services}-${group.name}`}
-                type="button"
-                role="switch"
-                className="sp-switch"
-                aria-checked={isOpen(group.name)}
-                onClick={() => update({ [group.name]: !isOpen(group.name) })}
-              >
-                <i aria-hidden="true" />
-                <span>{group.name}</span>
-              </button>
-            ))}
+            <div>
+              {foldable.map((group) => (
+                <button
+                  key={`${!group.services}-${group.name}`}
+                  type="button"
+                  role="switch"
+                  className="sp-switch"
+                  aria-checked={isOpen(group.name)}
+                  onClick={() => update({ [group.name]: !isOpen(group.name) })}
+                >
+                  <i aria-hidden="true" />
+                  <span>{titleOf(group)}</span>
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               className="sp-switch-all"

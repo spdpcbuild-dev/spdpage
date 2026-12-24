@@ -32,6 +32,7 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 - **Stan dysków (SMART)** z objawami zbliżającej się awarii, z Beszela albo Scrutiny
 - **Powiadomienia** przez ntfy, Discorda lub Telegrama, gdy host nie odpowiada, jest gorący, kończy się miejsce albo psuje się dysk
 - **Przeciąganie** kafli i sekcji myszą lub palcem
+- **Notatki** na stronie, z polami do odhaczania
 - **Formularze zamiast YAML-a** dla pogody (wyszukiwanie miejscowości), zegara, wyszukiwarki i ustawień strony, z linkami do stron, które wydają klucze API
 - **Sześć języków:** polski, angielski, niemiecki, hiszpański, francuski i włoski, do wyboru w ustawieniach
 - **Około 4900 ikon aplikacji** w obrazie, dobieranych automatycznie do nowego skrótu
@@ -98,7 +99,7 @@ Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `imag
 docker compose pull && docker compose up -d
 ```
 
-`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.1`.
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.2`.
 
 ### Konfiguracja
 

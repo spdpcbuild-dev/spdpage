@@ -27,6 +27,7 @@ import { SettingsContext } from "utils/contexts/settings";
 import { TabContext } from "utils/contexts/tab";
 import { ThemeContext } from "utils/contexts/theme";
 
+import { rightByDefault, sideOf, sides } from "spdpage/header-sides";
 import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
 import { getDashboardData } from "utils/config/dashboard";
@@ -45,8 +46,6 @@ const ColorToggle = dynamic(() => import("components/toggles/color"), {
 const SignOut = dynamic(() => import("components/toggles/signout"), {
   ssr: false,
 });
-
-const rightAlignedWidgets = ["weatherapi", "openweathermap", "weather", "openmeteo", "search", "datetime"];
 
 export const getServerSideProps = withPageAuth(async () => {
   const data = await getDashboardData();
@@ -451,10 +450,32 @@ function Home({ initialSettings }) {
           )}
         >
           <div id="widgets-wrap" className={classNames("flex flex-row w-full flex-wrap justify-between gap-x-2")}>
-            {widgets && (
+            {spdpage.active &&
+              sides.map((side) => {
+                const own = widgets?.filter(
+                  ({ type, options }) => sideOf(type, options?.side, spdpage.appearance.headerRow) === side,
+                );
+                if (!own?.length) return null;
+                return (
+                  <div key={side} className="sp-side" data-side={side}>
+                    {own.map((widget) => (
+                      <Widget
+                        key={`${widget.type}-${widget.options?.index}`}
+                        widget={widget}
+                        style={{
+                          header: headerStyle,
+                          isRightAligned: rightByDefault.includes(widget.type),
+                          cardBlur: settings.cardBlur,
+                        }}
+                      />
+                    ))}
+                  </div>
+                );
+              })}
+            {!spdpage.active && widgets && (
               <>
                 {widgets
-                  .filter((widget) => !rightAlignedWidgets.includes(widget.type))
+                  .filter((widget) => !rightByDefault.includes(widget.type))
                   .map((widget, i) => (
                     <Widget
                       key={i}
@@ -471,7 +492,7 @@ function Home({ initialSettings }) {
                   )}
                 >
                   {widgets
-                    .filter((widget) => rightAlignedWidgets.includes(widget.type))
+                    .filter((widget) => rightByDefault.includes(widget.type))
                     .map((widget, i) => (
                       <Widget
                         key={i}

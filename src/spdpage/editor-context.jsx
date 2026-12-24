@@ -29,6 +29,7 @@ const errors = {
   tooLarge: "errTooLarge",
   short: "short",
   tooManyHosts: "errTooManyHosts",
+  tooManyNotes: "errTooManyNotes",
 };
 
 const json = (method, body) => ({

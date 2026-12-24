@@ -4,6 +4,7 @@ import {
   MdAdd,
   MdArrowBack,
   MdArrowDownward,
+  MdArrowForward,
   MdArrowUpward,
   MdChevronRight,
   MdClose,
@@ -16,6 +17,7 @@ import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { generalFields, headerForms, optionName, say } from "../forms";
 import { applications } from "../glyphs";
+import { sideOf, sides } from "../header-sides";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
 import { guideFor, integrations } from "../integrations";
 import useText from "../text";
@@ -27,6 +29,7 @@ import BackupView from "./backup-view";
 import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import FilesView from "./files-view";
 import useMovePanel from "./move-panel";
+import { NoteForm, NoteList } from "./notes";
 
 const json = (method, body) => ({
   method,
@@ -187,6 +190,7 @@ function Home() {
     ["bookmarks", "bookmarks"],
     ["hosts", "hostsTitle"],
     ["widgets", "headerWidgets"],
+    ["notes", "notes"],
     ["alerts", "alerts"],
     ["general", "general"],
     ["files", "files"],
@@ -1012,10 +1016,55 @@ function linkName({ label, href } = {}) {
   }
 }
 
+// One place of the row under the page name: its widgets in order, with buttons to change the order and the place.
+function SideList({ side, items, onMove, onSide }) {
+  const text = useText();
+  const { go, busy } = useEditor();
+  const place = sides.indexOf(side);
+  return (
+    <section>
+      <h3>{text(`side_${side}`)}</h3>
+      {items.length === 0 && <p className="sp-hint">{text("empty")}</p>}
+      <ul className="sp-list">
+        {items.map((item, index) => {
+          const buttons = [
+            ["sideBefore", MdArrowBack, place > 0, () => onSide(item, sides[place - 1])],
+            ["sideAfter", MdArrowForward, place < sides.length - 1, () => onSide(item, sides[place + 1])],
+            ["moveUp", MdArrowUpward, index > 0, () => onMove(item, items[index - 1])],
+            ["moveDown", MdArrowDownward, index < items.length - 1, () => onMove(items[index + 1], item)],
+          ];
+          return (
+            <li key={item.path[0]}>
+              <div className="sp-list-row">
+                <button type="button" className="sp-list-main" onClick={() => go({ page: "header", entry: item })}>
+                  {item.title}
+                </button>
+                {buttons.map(([label, Icon, possible, action]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    className="sp-icon-button"
+                    title={text(label)}
+                    aria-label={`${text(label)}: ${item.title}`}
+                    disabled={busy || !possible}
+                    onClick={action}
+                  >
+                    <Icon />
+                  </button>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function HeaderList() {
   const text = useText();
-  const { data, go } = useEditor();
-  const { active, appearance } = useAppearance();
+  const { data, go, run } = useEditor();
+  const { active, appearance, change, save } = useAppearance();
   const all = data.widgets.map((item) => ({
     ...item,
     // A link goes by its own name, or its address when it has none.
@@ -1026,10 +1075,63 @@ function HeaderList() {
     active && appearance.hosts === "panel" && data.hosts.length > 0
       ? all.filter((item) => ["resources", "glances"].includes(item.name))
       : [];
+  const greetings = active ? all.filter((item) => item.name === "greeting") : [];
+  const row = all
+    .filter((item) => !covered.includes(item) && !greetings.includes(item))
+    .map((item) => ({ ...item, title: item.title || item.name }));
+  const sideOfItem = (item) => sideOf(item.name, item.side, appearance.headerRow);
+
+  const arrange = (order, changed, side) =>
+    run({
+      action: "arrange",
+      kind: "widgets",
+      rows: order.map((index) => (index === changed ? { index, side } : { index })),
+    });
+  const order = all.map((item) => item.path[0]);
+  const setSide = (item, side) => {
+    // To the end of its new place
+    const [index] = item.path;
+    arrange([...order.filter((other) => other !== index), index], index, side);
+  };
+  const moveBefore = (item, other) => {
+    const rest = order.filter((index) => index !== item.path[0]);
+    rest.splice(rest.indexOf(other.path[0]), 0, item.path[0]);
+    arrange(rest);
+  };
+
   return (
     <>
-      <p className="sp-hint">{text("headerHelp")}</p>
-      <Entries kind="widgets" items={all.filter((item) => !covered.includes(item))} page="header" />
+      <p className="sp-hint">{text(active ? "sidesHelp" : "headerHelp")}</p>
+      {active ? (
+        sides.map((side) => (
+          <SideList
+            key={side}
+            side={side}
+            items={row.filter((item) => sideOfItem(item) === side)}
+            onMove={moveBefore}
+            onSide={setSide}
+          />
+        ))
+      ) : (
+        <Entries kind="widgets" items={row} page="header" />
+      )}
+      {active && row.some((item) => item.name === "search") && (
+        <Choice
+          label={text("searchBox")}
+          value={appearance.searchBox}
+          options={["off", "short", "full"].map((id) => [id, text(`search_${id}`)])}
+          onChange={(searchBox) => {
+            change({ searchBox });
+            save();
+          }}
+        />
+      )}
+      {greetings.length > 0 && (
+        <section>
+          <h3>{text("besideName")}</h3>
+          <Entries kind="widgets" items={greetings} page="header" />
+        </section>
+      )}
       <button type="button" className="sp-button" onClick={() => go({ page: "header" })}>
         <MdAdd />
         {text("addWidget")}
@@ -1161,6 +1263,8 @@ const pages = {
   host: ["addHost", HostForm, "hosts"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
+  notes: ["notes", NoteList],
+  note: ["addNote", NoteForm, "notes"],
   alerts: ["alerts", AlertsView],
   general: ["general", GeneralForm],
   files: ["files", FilesView],

@@ -1,6 +1,7 @@
 import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
 import { generalFields, getValue, headerForms } from "spdpage/forms";
+import { sides } from "spdpage/header-sides";
 import { close, historyEntries, open, revision, structured, writeFiles } from "spdpage/server/config-files";
 import { EditError, parse, print, protect, unprotect } from "spdpage/server/yaml-text";
 import options from "spdpage/widget-options.json";
@@ -88,7 +89,9 @@ function describe(kind, data, title) {
   const source = isObject(data) ? decode(data) : {};
   if (kind === "widgets") {
     const { main, rest } = split(source, headerForms[title]?.fields ?? []);
-    return { main, extra: toYaml(rest) };
+    const side = sides.includes(rest.side) ? rest.side : undefined;
+    if (side) delete rest.side; // chosen in the list of header widgets
+    return { main, side, extra: toYaml(rest) };
   }
   if (kind === "hosts") {
     const { disks, ...others } = source;
@@ -258,7 +261,8 @@ function compose(kind, entry, previous, title) {
     Object.entries(encode(fill(allowed, before, kindsOf(fields)))).forEach(([name, value]) =>
       setValue(data, name, value),
     );
-    return deepMerge(data, parseExtra(entry.extra));
+    const extra = parseExtra(entry.extra);
+    return deepMerge(data, sides.includes(known.side) && !("side" in extra) ? { ...extra, side: known.side } : extra);
   }
   const data = {
     ...encode(
@@ -395,6 +399,23 @@ const actions = {
     from.sequence.items.splice(from.index, 1);
     const shift = from.sequence === target && from.index < index ? 1 : 0;
     target.items.splice(Math.min(index - shift, target.items.length), 0, from.map);
+  },
+  // The header widgets in their new order, each with its place in the row.
+  arrange(document, { kind, rows }) {
+    const root = listOf(document);
+    const known = new Set(root.items.keys());
+    if (kind !== "widgets" || !Array.isArray(rows) || rows.length !== root.items.length) throw new EditError("changed");
+    const items = rows.map(({ index, side }) => {
+      if (!known.delete(index)) throw new EditError("changed");
+      const map = root.items[index];
+      if (side === undefined) return map;
+      if (!sides.includes(side) || !isMap(map)) throw new EditError("shape");
+      const pair = map.items[0];
+      if (!isMap(pair.value)) pair.value = new YAMLMap();
+      if (pair.value.get("side") !== side) pair.value.set("side", side);
+      return map;
+    });
+    root.items.splice(0, root.items.length, ...items);
   },
   addGroup(document, { name }) {
     const root = listOf(document);

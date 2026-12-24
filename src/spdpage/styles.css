@@ -245,24 +245,36 @@ html.spdpage #information-widgets {
   -webkit-backdrop-filter: blur(var(--sp-blur, 16px));
   backdrop-filter: blur(var(--sp-blur, 16px));
 }
-/* Everything in the row on one side or in the middle. A full search field still takes the room that is left. */
-html:is([data-sp-row="left"], [data-sp-row="center"], [data-sp-row="right"]).spdpage #information-widgets-right {
-  flex: 0 1 auto;
-  margin: 0;
-  justify-content: inherit;
+/* The three places in that row */
+.sp-side {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  min-width: 0;
 }
-html[data-sp-search="full"]:is([data-sp-row="left"], [data-sp-row="center"], [data-sp-row="right"]).spdpage
-  #information-widgets-right:has(.information-widget-search) {
-  flex-grow: 1;
-}
-html[data-sp-row="left"].spdpage #widgets-wrap {
-  justify-content: flex-start;
-}
-html[data-sp-row="center"].spdpage #widgets-wrap {
+.sp-side[data-side="center"] {
   justify-content: center;
 }
-html[data-sp-row="right"].spdpage #widgets-wrap {
+.sp-side[data-side="right"] {
   justify-content: flex-end;
+}
+@media (min-width: 900px) {
+  /* Equal outer places keep the middle one in the middle */
+  #widgets-wrap:has(> [data-side="center"]) > .sp-side:not([data-side="center"]) {
+    flex-basis: 0;
+  }
+  #widgets-wrap > [data-side="center"] {
+    flex-grow: 0;
+  }
+}
+/* A full search field takes the room that is left */
+html[data-sp-search="full"].spdpage #widgets-wrap:has(.information-widget-search) > .sp-side {
+  flex: 0 1 auto;
+}
+html[data-sp-search="full"].spdpage #widgets-wrap > .sp-side:has(.information-widget-search) {
+  flex: 1 1 340px;
 }
 html.spdpage #tabs {
   margin: 12px max(16px, 2.2vw) 0;
@@ -283,8 +295,14 @@ html.spdpage #tabs {
 }
 .sp-switches > div {
   display: flex;
+  gap: 22px;
+}
+.sp-switches > div > div {
+  display: flex;
+  flex: 1;
   flex-wrap: wrap;
   gap: 0 22px;
+  min-width: 0;
 }
 .sp-switch,
 .sp-switch-all {
@@ -330,7 +348,9 @@ html.spdpage #tabs {
   transform: translateX(14px);
 }
 .sp-switch-all {
+  flex: none;
   color: rgb(var(--sp-muted));
+  font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1027,9 +1047,7 @@ html:not(.spdpage) {
     display: none;
   }
   .sp-switches > div[data-open="true"] {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 14px;
+    display: block;
     margin-top: 8px;
     padding: 6px 14px;
     border: 1px solid rgb(var(--sp-line));
@@ -1042,8 +1060,13 @@ html:not(.spdpage) {
   .sp-switch-all {
     min-height: 44px;
   }
+  .sp-switches > div > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
   .sp-switch-all {
-    grid-column: 1 / -1;
+    margin-left: auto;
   }
   .sp-section-body {
     padding: 0 10px 10px;
@@ -1896,4 +1919,70 @@ html.spdpage .sp-footer {
 }
 .sp-disk-group + .sp-host-reason {
   margin-top: 14px;
+}
+
+/* Notes */
+.sp-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+}
+.sp-notes article {
+  min-width: 0;
+  padding: 10px 14px 14px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: var(--sp-radius);
+  background: rgb(var(--sp-tile));
+}
+.sp-notes h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.sp-notes h3 .sp-icon-button {
+  flex: none;
+  margin: -4px -10px -4px 0;
+}
+.sp-notes p,
+.sp-tick span {
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sp-notes a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sp-tick {
+  display: flex;
+  gap: 4px;
+}
+.sp-tick button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  margin-left: -11px;
+}
+.sp-tick svg {
+  width: 22px;
+  height: 22px;
+}
+.sp-tick span {
+  min-width: 0;
+  padding-top: 9px;
+}
+.sp-tick[data-done="true"] span {
+  color: rgb(var(--sp-muted));
+  text-decoration: line-through;
+}
+
+.sp-spaced {
+  margin-bottom: 18px;
 }

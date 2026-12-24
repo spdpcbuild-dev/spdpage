@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { MdClose, MdDelete, MdUpload } from "react-icons/md";
+import { MdChevronRight, MdClose, MdDelete, MdUpload } from "react-icons/md";
 
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
@@ -62,6 +62,7 @@ function Language({ access }) {
 
 export default function AppearancePanel({ onClose }) {
   const text = useText();
+  const { start } = useEditor();
   const {
     appearance,
     themes,
@@ -248,18 +249,10 @@ export default function AppearancePanel({ onClose }) {
             options={["auto", "off", "icon", "short", "full"].map((id) => [id, text(`search_${id}`)])}
             onChange={(searchTop) => change({ searchTop })}
           />
-          <Choice
-            label={text("searchBox")}
-            value={appearance.searchBox}
-            options={["off", "short", "full"].map((id) => [id, text(`search_${id}`)])}
-            onChange={(searchBox) => change({ searchBox })}
-          />
-          <Choice
-            label={text("headerRow")}
-            value={appearance.headerRow}
-            options={["split", "left", "center", "right"].map((id) => [id, text(`row_${id}`)])}
-            onChange={(headerRow) => change({ headerRow })}
-          />
+          <button type="button" className="sp-button sp-spaced" onClick={() => start({ page: "widgets" })}>
+            {text("headerWidgets")}
+            <MdChevronRight aria-hidden="true" />
+          </button>
           <Choice
             label={text("hosts")}
             value={appearance.hosts}
