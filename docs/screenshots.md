@@ -108,10 +108,10 @@ Taken from a demo of version 1.0.0. All machines, services, titles and numbers a
 
 <table>
   <tr>
-    <td width="25%"><img src="screenshots/mobile-settings-theme.webp" alt="Language, theme, wallpaper"><br>Language, theme, wallpaper</td>
-    <td width="25%"><img src="screenshots/mobile-settings-icons.webp" alt="Icons, layout, status marks"><br>Icons, layout, status marks</td>
+    <td width="25%"><img src="screenshots/mobile-settings-theme.webp" alt="Theme and wallpaper"><br>Theme and wallpaper</td>
+    <td width="25%"><img src="screenshots/mobile-settings-layout.webp" alt="Page layout"><br>Page layout</td>
     <td width="25%"><img src="screenshots/mobile-bookmarks.webp" alt="Bookmarks and where they are shown"><br>Bookmarks and where they are shown</td>
-    <td width="25%"><img src="screenshots/mobile-settings-search.webp" alt="Search and hosts"><br>Search and hosts</td>
+    <td width="25%"><img src="screenshots/mobile-settings-about.webp" alt="About SPDpage"><br>About SPDpage</td>
   </tr>
 </table>
 

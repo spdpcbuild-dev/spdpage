@@ -28,7 +28,7 @@ beforeEach(async () => {
         const { subscriptions } = JSON.parse(body);
         asked.push([req.headers.authorization, decodeURIComponent(subscriptions[0])]);
         res.writeHead(204).end();
-        const message = `event:${subscriptions[0]}\ndata:${JSON.stringify({ stats: { cpu: 40, mem: [200, 50] }, info: { dt: 61 } })}\n\n`;
+        const message = `event:${subscriptions[0]}\ndata:${JSON.stringify({ stats: { cpu: 40, mem: [200, 50], la: [1.5, 1, 1] }, info: { dt: 61 } })}\n\n`;
         // Cut in the middle, as a network may do.
         streams[0].write(message.slice(0, 60));
         setTimeout(() => streams[0].write(message.slice(60)), 20);
@@ -60,7 +60,9 @@ describe("live readings", () => {
   it("listens to Beszel and hands out averages of the chosen step", async () => {
     expect(await live.livePoints("NAS", 1)).toMatchObject({ step: 1000, problem: null, points: [] });
     await vi.waitFor(async () => expect((await live.livePoints("NAS", 1)).points).toHaveLength(1), 4000);
-    expect((await live.livePoints("NAS", 1)).points[0].slice(1)).toEqual([40, 25, 61]);
+    expect((await live.livePoints("NAS", 1)).points[0].slice(1)).toEqual([40, 25, 61, 1.5]);
+    const [host] = await live.withLive([{ name: "NAS", online: true, cpu: 1, memoryTotal: 200, memoryUsed: 1 }], 1);
+    expect(host).toMatchObject({ cpu: 40, memoryUsed: 50, temperature: 61, load: 1.5 });
     expect(asked).toEqual([["tok", 'rt_metrics?options={"query":{"system":"s1"}}']]);
     expect(streams).toHaveLength(1);
     expect(await live.livePoints("Nobody", 1)).toBeNull();

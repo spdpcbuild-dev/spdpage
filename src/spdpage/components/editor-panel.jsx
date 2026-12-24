@@ -650,6 +650,7 @@ const maxHosts = 10;
 function HostList() {
   const text = useText();
   const { data, run, go, busy } = useEditor();
+  const { active, appearance, change, save } = useAppearance();
   if (!data.hosts.length) {
     return (
       <>
@@ -678,6 +679,32 @@ function HostList() {
         </button>
       ) : (
         <p className="sp-hint">{text("errTooManyHosts")}</p>
+      )}
+      {active && appearance.hosts === "panel" && (
+        <>
+          <Select
+            label={text("hostsEvery")}
+            value={String(appearance.hostsEvery)}
+            options={[
+              ["0", text("everyUsual")],
+              ...Array.from({ length: 10 }, (_, index) => [String(index + 1), `${text("everyWord")} ${index + 1} s`]),
+            ]}
+            onChange={(value) => {
+              change({ hostsEvery: Number(value) });
+              save();
+            }}
+          />
+          <p className="sp-hint">{text("hostsEveryHint")}</p>
+          <Choice
+            label={text("diskSpace")}
+            value={appearance.diskSpace}
+            options={["used", "free"].map((id) => [id, text(`space_${id}`)])}
+            onChange={(diskSpace) => {
+              change({ diskSpace });
+              save();
+            }}
+          />
+        </>
       )}
     </>
   );

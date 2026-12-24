@@ -28,7 +28,7 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 - **Themes** with a live preview: Nebula, Orbit, Glass, or the original look. A theme is a folder with colours, wallpaper and icons.
 - **Editing in the browser:** shortcuts, options for Homepage's service widgets, sections, bookmarks, hosts and whole files, saved to the same YAML with undo
 - **Hosts panel:** up to 10 machines with CPU, memory, temperature, uptime and their disks, read locally, from [Beszel](https://beszel.dev/) or from [Glances](https://github.com/nicolargo/glances). See [Monitoring several machines](#monitoring-several-machines)
-- **Charts of the last 24 hours** for each host: processor, memory and temperature
+- **Charts** of the last 24 hours or live for each host: processor, memory and temperature
 - **Drive health (SMART)** with signs of a coming failure, from Beszel or Scrutiny
 - **Notifications** through ntfy, Discord or Telegram when a host stops answering, gets hot, runs out of space or a drive starts to fail
 - **Dragging** tiles and sections with a mouse or a finger
@@ -67,7 +67,7 @@ services:
 
 The page opens on port **2233**. To use another one, change the number before the colon in `ports`; the 3000 after it stays.
 
-`SPDPAGE_ALLOWED_HOSTS` must hold every address you open the page with, with the port, separated by commas: `192.168.1.10:2233,home.example.com`. Otherwise the page answers "Host validation failed". Every variable of Homepage works with both beginnings, `SPDPAGE_` and `HOMEPAGE_`, so an older compose file needs no change. Up to version 1.0.2 only `HOMEPAGE_` works.
+`SPDPAGE_ALLOWED_HOSTS` must hold every address you open the page with, with the port, separated by commas: `192.168.1.10:2233,home.example.com`. Otherwise the page answers "Host validation failed". Every variable of Homepage works with both beginnings, `SPDPAGE_` and `HOMEPAGE_`, so an older compose file needs no change. Up to version 0.9.9 only `HOMEPAGE_` works.
 
 **2.** Start it:
 
@@ -99,7 +99,7 @@ Copy your `config` folder, then change only the `image` line of your compose fil
 docker compose pull && docker compose up -d
 ```
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.3`.
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.2`.
 
 ### Configuration
 

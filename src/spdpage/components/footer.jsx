@@ -34,8 +34,8 @@ export function SettingsButton() {
       <button
         type="button"
         className="sp-footer-button"
-        aria-label={text("appearance")}
-        title={text("appearance")}
+        aria-label={text("settings")}
+        title={text("settings")}
         aria-expanded={open}
         onClick={() => {
           close();
@@ -99,14 +99,14 @@ export function AppVersion({ disableUpdateCheck = false }) {
       <a href={author} target="_blank" rel="noreferrer">
         Designed by
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/spdpage/spdpc.png" alt="SPD PC" width="24" height="24" />
+        <img src="/spdpage/spdpc.png" alt="SPD PC" width="16" height="16" />
       </a>
       <a href={repository} target="_blank" rel="noreferrer">
         <FaGithub aria-hidden="true" />
         SPDpage v{version}
       </a>
       {newer && (
-        <a href={latest.html_url} target="_blank" rel="noreferrer">
+        <a className="sp-newer" href={latest.html_url} target="_blank" rel="noreferrer">
           {text("update")} {latest.tag_name}
         </a>
       )}

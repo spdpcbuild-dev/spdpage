@@ -388,14 +388,15 @@ try:
         show(theme="nebula", **phone)
         appearance_panel()
         for code in ("de", "fr", "pl"):
+            page.locator(".sp-settings nav button").nth(2).click() if page.locator(".sp-settings nav").count() else None
             page.locator(".sp-panel select").first.select_option(code)
             page.wait_for_timeout(2000)
             save(f"language-{code}")
         page.locator(".sp-panel select").first.select_option("en")
         page.wait_for_timeout(2000)
-        save("mobile-settings-theme")
-        for index, name in ((3, "icons"), (7, "search")):
-            page.locator(".sp-panel fieldset").nth(index).evaluate("(item) => item.scrollIntoView({ block: 'start' })")
+        for index, name in ((0, "theme"), (1, "layout"), (3, "about")):
+            page.locator(".sp-panel-head button").first.click()
+            page.locator(".sp-settings nav button").nth(index).click()
             page.wait_for_timeout(300)
             save(f"mobile-settings-{name}")
         strip("languages", ["language-de", "language-fr", "language-pl"])

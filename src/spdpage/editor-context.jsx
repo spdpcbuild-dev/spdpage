@@ -92,11 +92,10 @@ export function EditorProvider({ children }) {
       // the page then reloads itself when it next notices the change
     }
     await router.replace(router.asPath, undefined, { scroll: false });
-    await Promise.all(
-      ["/api/services", "/api/bookmarks", "/api/widgets", "/api/validate", "/api/spdpage/hosts"].map((key) =>
-        mutate(key),
-      ),
-    );
+    await Promise.all([
+      ...["/api/services", "/api/bookmarks", "/api/widgets", "/api/validate"].map((key) => mutate(key)),
+      mutate((key) => typeof key === "string" && key.startsWith("/api/spdpage/hosts")),
+    ]);
   }, [mutate, router]);
 
   const send = useCallback(

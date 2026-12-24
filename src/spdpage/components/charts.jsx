@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 
+import { useAppearance } from "../context";
 import useText from "../text";
-
-import { Select } from "./fields";
 
 const HEIGHT = 128;
 const edges = { top: 10, right: 6, bottom: 22, left: 34 };
@@ -83,8 +82,9 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
         <b>{label}</b>
         {values.length > 0 && (
           <span>
-            {text("chartLow")} {show(Math.min(...values))} · {text("chartAverage")} {show(average)} ·{" "}
-            {text("chartHigh")} {show(Math.max(...values))}
+            {text("chartLow")} {Math.round(Math.min(...values))} · {text("chartAverage")} {Math.round(average)} ·{" "}
+            {text("chartHigh")} {Math.round(Math.max(...values))}
+            {unit}
           </span>
         )}
       </figcaption>
@@ -207,21 +207,21 @@ function Live({ host, every }) {
 
 const CHOICE = "spdpage-chart-view";
 
-// Kept in this browser: 0 for the last day, otherwise the seconds between two readings.
+// Kept in this browser. How often a live chart is drawn is set for all hosts together, in Hosts and disks.
 function readChoice() {
   try {
-    const every = Number(localStorage.getItem(CHOICE));
-    return every >= 1 && every <= 10 ? every : 0;
+    return localStorage.getItem(CHOICE) === "live" ? "live" : "day";
   } catch {
-    return 0;
+    return "day";
   }
 }
 
 export default function Charts({ host }) {
   const text = useText();
-  const [every, setEvery] = useState(readChoice);
+  const { appearance } = useAppearance();
+  const [view, setView] = useState(readChoice);
   const choose = (value) => {
-    setEvery(Number(value));
+    setView(value);
     try {
       localStorage.setItem(CHOICE, value);
     } catch {
@@ -230,16 +230,14 @@ export default function Charts({ host }) {
   };
   return (
     <div className="sp-chart-box">
-      <Select
-        label={text("chartView")}
-        value={String(every)}
-        options={[
-          ["0", text("lastDay")],
-          ...Array.from({ length: 10 }, (_, index) => [String(index + 1), `${text("chartLive")} ${index + 1} s`]),
-        ]}
-        onChange={choose}
-      />
-      {every ? <Live host={host} every={every} /> : <Day host={host} />}
+      <div className="sp-segments" role="group" aria-label={text("chartView")}>
+        {["day", "live"].map((id) => (
+          <button key={id} type="button" aria-pressed={view === id} onClick={() => choose(id)}>
+            {text(id === "day" ? "lastDay" : "chartLive")}
+          </button>
+        ))}
+      </div>
+      {view === "live" ? <Live host={host} every={appearance?.hostsEvery || 2} /> : <Day host={host} />}
     </div>
   );
 }

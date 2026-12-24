@@ -8,6 +8,8 @@ export const defaults = {
   layout: "rows",
   bookmarks: "above",
   hosts: "panel",
+  diskSpace: "used",
+  hostsEvery: 0, // seconds between readings of the hosts; 0 is the usual, sparing way
   searchTop: "auto",
   searchBox: "full",
   headerRow: "split",
@@ -21,6 +23,7 @@ const choices = {
   layout: ["rows", "columns"],
   bookmarks: ["above", "below", "bottom"],
   hosts: ["panel", "classic"],
+  diskSpace: ["used", "free"],
   status: ["hide", "dot", "time"],
   tiles: ["fill", "even"],
   linksView: ["small", "large", "single"],
@@ -49,6 +52,7 @@ export function normalizeAppearance(input, base = defaults) {
     ...base,
     blur: clamp(source.blur ?? base.blur, 40, base.blur),
     dim: clamp(source.dim ?? base.dim, 80, base.dim),
+    hostsEvery: clamp(source.hostsEvery ?? base.hostsEvery, 10, base.hostsEvery),
   };
   if (typeof source.theme === "string" && idPattern.test(source.theme)) result.theme = source.theme;
   if (typeof source.wallpaper === "string" && wallpaperPattern.test(source.wallpaper)) {

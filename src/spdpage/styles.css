@@ -1279,15 +1279,21 @@ html.spdpage .sp-section:has(.sp-calendar) {
   min-width: 0;
   margin: 0;
 }
+/* Always one line, so that charts side by side stay level */
 .sp-chart figcaption {
   display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0 10px;
+  gap: 8px;
+  margin-bottom: 4px;
   font-size: 14px;
 }
 .sp-chart figcaption span {
+  overflow: hidden;
   color: rgb(var(--sp-muted));
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .sp-chart > div {
@@ -1770,26 +1776,27 @@ html.spdpage .service-card details > summary[class*="rose"] {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0 16px;
-  font-size: 14px;
+  gap: 0 14px;
+  color: rgb(var(--sp-muted));
+  font-size: 12px;
 }
 .sp-version a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  gap: 6px;
+  min-height: 32px;
 }
 .sp-version a:hover {
   text-decoration: underline;
 }
 .sp-version svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
 }
 .sp-version img {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
 }
 html.spdpage .sp-footer {
   padding: 16px max(16px, 2.2vw);
@@ -2031,14 +2038,278 @@ html.spdpage .sp-footer {
   margin-bottom: 18px;
 }
 
-.sp-chart-box .sp-field {
+.sp-chart-box .sp-segments {
+  width: fit-content;
+  margin: 2px 0 10px;
+}
+
+.sp-version .sp-newer {
+  min-height: 24px;
+  align-self: center;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: rgb(var(--sp-accent));
+  color: rgb(var(--sp-solid));
+  font-weight: 600;
+}
+
+/* Settings: pages on the left, one card for each setting */
+.sp-settings {
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100vw);
+  padding-bottom: 0;
+}
+.sp-settings .sp-panel-head {
+  gap: 10px;
+}
+.sp-settings .sp-panel-head h2 {
+  flex: 1;
+}
+.sp-settings-body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 12px;
+  padding: 12px 0 24px;
+}
+.sp-settings nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  text-align: left;
+}
+.sp-settings nav button:hover {
+  background: rgb(var(--sp-tile));
+}
+.sp-settings nav button[aria-current="page"] {
+  background: rgb(var(--sp-tile-hover));
+  box-shadow: inset 3px 0 0 rgb(var(--sp-accent));
+  font-weight: 600;
+}
+.sp-settings nav svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.sp-settings nav svg:nth-of-type(2) {
+  margin-left: auto;
+}
+.sp-settings-page {
+  min-width: 0;
+}
+.sp-settings-page > h3 {
+  margin: 4px 0 12px;
+  font-size: 20px;
+}
+.sp-card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
-  margin: 2px 0 10px;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: 100%;
+  min-height: 64px;
+  margin-bottom: 6px;
+  padding: 10px 16px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background: rgb(var(--sp-tile));
+  text-align: left;
 }
-.sp-chart-box select {
-  width: auto;
-  min-width: 190px;
+.sp-card > div:first-child,
+.sp-card > span:first-child {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.sp-card b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sp-card small {
+  display: block;
+  color: rgb(var(--sp-muted));
+  font-size: 13px;
+  line-height: 1.35;
+}
+.sp-card-link:hover {
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-card-link > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.sp-control {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.sp-card[data-wide="true"] {
+  display: block;
+}
+.sp-card[data-wide="true"] .sp-control {
+  display: block;
+  margin-top: 10px;
+}
+.sp-settings .sp-walls {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+.sp-settings .sp-walls span {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.sp-settings select {
+  width: 270px;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 34px 0 12px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 7px;
+  background-color: rgb(var(--sp-tile));
+  color: rgb(var(--sp-ink));
+  font-size: 15px;
+}
+.sp-settings select option {
+  background: rgb(var(--sp-solid));
+  color: rgb(var(--sp-ink));
+}
+.sp-control input[type="range"] {
+  width: 200px;
+  min-width: 0;
+  height: 34px;
+  accent-color: rgb(var(--sp-accent));
+}
+.sp-control output {
+  width: 46px;
+  color: rgb(var(--sp-muted));
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.sp-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 9px;
+}
+.sp-segments button {
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.sp-segments button:hover {
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-segments button[aria-pressed="true"] {
+  background: rgb(var(--sp-accent));
+  color: rgb(var(--sp-solid));
+  font-weight: 600;
+}
+.sp-settings .sp-actions {
+  bottom: 0;
+  margin: auto -18px 0;
+}
+.sp-settings .sp-actions[hidden] {
+  display: none;
+}
+.sp-settings .sp-actions .sp-row {
+  justify-content: flex-end;
+}
+.sp-brand {
+  justify-content: flex-start;
+}
+.sp-brand > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.sp-brand b {
+  font-size: 19px;
+}
+.sp-update > svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: #2fb67c;
+}
+.sp-update[data-newer="true"] > svg {
+  color: rgb(var(--sp-accent));
+}
+.sp-update > div:nth-child(2) {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.sp-facts {
+  display: block;
+}
+.sp-card.sp-facts > h4 {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sp-facts dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.sp-facts dt {
+  color: rgb(var(--sp-muted));
+}
+.sp-facts dd {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@media (min-width: 761px) {
+  .sp-settings-body {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .sp-settings nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+}
+@media (max-width: 760px) {
+  .sp-settings nav button {
+    min-height: 56px;
+    margin-bottom: 6px;
+    border: 1px solid rgb(var(--sp-line));
+    background: rgb(var(--sp-tile));
+    font-size: 16px;
+  }
+  .sp-settings .sp-settings-body:has(nav) .sp-settings-page {
+    order: -1;
+  }
+  .sp-settings .sp-control {
+    flex: 1 1 100%;
+  }
+  .sp-settings .sp-control select,
+  .sp-settings .sp-control input[type="range"] {
+    flex: 1;
+    width: 100%;
+  }
+  .sp-settings .sp-segments {
+    flex: 1;
+  }
+  .sp-settings .sp-segments button {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
 }

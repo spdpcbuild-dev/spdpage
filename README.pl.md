@@ -28,7 +28,7 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 - **Motywy** z podglądem na żywo: Nebula, Orbit, Glass albo oryginalny wygląd. Motyw to folder z kolorami, tapetą i ikonami.
 - **Edycja w przeglądarce:** skróty, opcje widżetów usług z Homepage, sekcje, zakładki, hosty i całe pliki. Zapis trafia do tych samych plików YAML i można go cofnąć.
 - **Panel hostów:** do 10 maszyn z procesorem, pamięcią, temperaturą, czasem pracy i dyskami, odczytywanych lokalnie, z [Beszela](https://beszel.dev/) albo z [Glances](https://github.com/nicolargo/glances). Zobacz [Monitoring wielu maszyn](#monitoring-wielu-maszyn).
-- **Wykresy z ostatnich 24 godzin** dla każdego hosta: procesor, pamięć i temperatura
+- **Wykresy** z ostatnich 24 godzin albo na żywo dla każdego hosta: procesor, pamięć i temperatura
 - **Stan dysków (SMART)** z objawami zbliżającej się awarii, z Beszela albo Scrutiny
 - **Powiadomienia** przez ntfy, Discorda lub Telegrama, gdy host nie odpowiada, jest gorący, kończy się miejsce albo psuje się dysk
 - **Przeciąganie** kafli i sekcji myszą lub palcem
@@ -67,7 +67,7 @@ services:
 
 Strona działa na porcie **2233**. Żeby użyć innego, zmień w `ports` liczbę przed dwukropkiem; 3000 za nim zostaje.
 
-`SPDPAGE_ALLOWED_HOSTS` musi zawierać każdy adres, pod którym otwierasz stronę, razem z portem, po przecinku: `192.168.1.10:2233,home.example.com`. Inaczej strona odpowie „Host validation failed”. Każda zmienna z Homepage działa z oboma początkami, `SPDPAGE_` i `HOMEPAGE_`, więc starszego pliku compose nie trzeba zmieniać. Do wersji 1.0.2 działa tylko `HOMEPAGE_`.
+`SPDPAGE_ALLOWED_HOSTS` musi zawierać każdy adres, pod którym otwierasz stronę, razem z portem, po przecinku: `192.168.1.10:2233,home.example.com`. Inaczej strona odpowie „Host validation failed”. Każda zmienna z Homepage działa z oboma początkami, `SPDPAGE_` i `HOMEPAGE_`, więc starszego pliku compose nie trzeba zmieniać. Do wersji 0.9.9 działa tylko `HOMEPAGE_`.
 
 **2.** Uruchom:
 
@@ -99,7 +99,7 @@ Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `imag
 docker compose pull && docker compose up -d
 ```
 
-`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.3`.
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.2`.
 
 ### Konfiguracja
 

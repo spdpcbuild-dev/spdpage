@@ -4,7 +4,7 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 ## Appearance
 
-Open **Appearance** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
+Open **Settings** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
 Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. **Search** has one place: beside the page name (an icon, a short or a full field) or among the header widgets, where its size and order are set in **Edit > Header widgets**. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the search engine chosen in **Edit > Header widgets > Web search**. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
 
@@ -98,7 +98,11 @@ The same in `hosts.yaml`:
     warnDisk: 90 # default 85
 ```
 
+**Edit > Hosts and disks > Space on the disks** chooses used or free space of the total; the percentage is always the used part.
+
 ### Charts
+
+Above the charts choose the last 24 hours or a live view of the last five minutes, drawn as often as you choose in **Edit > Hosts and disks > Refresh the readings** (1 to 10 seconds, for all readings of all hosts). Live readings come from this machine, from Glances, or from Beszel, whose hub and agent need version 0.13 or newer. They are collected only while someone looks at them.
 
 Press the name of a host to see its processor, memory and temperature over the last 24 hours. SPDpage collects the readings itself, every minute, and keeps averages of five minutes, so the charts fill up after the first start. Open charts stay open in that browser until you close them.
 
@@ -125,6 +129,10 @@ Create `config/themes/my-theme/` with:
 - `icons/` (optional): one-colour SVG files named after the application, such as `plex.svg`.
 
 The theme appears in the panel after a page reload.
+
+## About SPDpage
+
+**Settings > About SPDpage** shows the version, the machine, the system and the container, and checks for a newer release. **Copy the information** prepares it for a bug report. Details of the machine are shown only after the edit password.
 
 ## Files SPDpage writes
 

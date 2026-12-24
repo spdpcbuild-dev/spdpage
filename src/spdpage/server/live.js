@@ -25,17 +25,23 @@ function fromBeszel({ stats, info } = {}) {
     number(stats?.cpu ?? info?.cpu),
     share(number(used ?? stats?.mu), number(total ?? stats?.m)),
     number(info?.dt),
+    number(stats?.la?.[0] ?? info?.la?.[0]),
   ];
 }
 
 const askers = {
   async local() {
     const [load, memory, heat] = await Promise.all([si.currentLoad(), si.mem(), si.cpuTemperature().catch(() => ({}))]);
-    return [number(load.currentLoad), share(memory.total - memory.available, memory.total), number(heat.main)];
+    return [
+      number(load.currentLoad),
+      share(memory.total - memory.available, memory.total),
+      number(heat.main),
+      number(load.avgLoad),
+    ];
   },
   async glances(host) {
     const reading = await readGlances({ ...host, disks: [] }, true);
-    return [reading.cpu, share(reading.memoryUsed, reading.memoryTotal), reading.temperature];
+    return [reading.cpu, share(reading.memoryUsed, reading.memoryTotal), reading.temperature, null];
   },
 };
 
@@ -177,10 +183,30 @@ export async function livePoints(name, seconds) {
   const silent = !session.points.length && Date.now() - session.started > 15_000;
   return {
     step,
+    last: session.points.at(-1),
     window: WINDOW,
     problem: session.problem ?? (silent ? "silent" : null),
     points: average(session.points, step),
   };
+}
+
+// The usual readings with what changes quickly taken from the live ones.
+export async function withLive(hosts, seconds) {
+  return Promise.all(
+    hosts.map(async (host) => {
+      if (!host.online) return host;
+      const live = await livePoints(host.name, seconds).catch(() => null);
+      if (!live?.last || Date.now() - live.last[0] > 15_000) return host;
+      const [, cpu, memory, temperature, load] = live.points.at(-1) ?? live.last;
+      return {
+        ...host,
+        cpu: cpu ?? host.cpu,
+        memoryUsed: memory === null || !host.memoryTotal ? host.memoryUsed : (memory / 100) * host.memoryTotal,
+        temperature: temperature ?? host.temperature,
+        load: load ?? host.load,
+      };
+    }),
+  );
 }
 
 // After a change of the hosts the old connections are of no use.

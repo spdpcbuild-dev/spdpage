@@ -12,6 +12,7 @@ import {
 } from "react-icons/md";
 import useSWR from "swr";
 
+import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import useText from "../text";
 
@@ -112,8 +113,12 @@ function Drives({ smart }) {
   );
 }
 
-export function useHosts(active) {
-  const { data } = useSWR(active ? "/api/spdpage/hosts" : null, { refreshInterval: 5000, keepPreviousData: true });
+export function useHosts(active, every) {
+  const { data } = useSWR(active ? `/api/spdpage/hosts${every ? `?every=${every}` : ""}` : null, {
+    refreshInterval: every ? every * 1000 : 5000,
+    dedupingInterval: every ? 500 : 2000,
+    keepPreviousData: true,
+  });
   // keepPreviousData would leave the panel next to the classic readings after switching to them.
   return active ? data?.hosts : undefined;
 }
@@ -132,6 +137,7 @@ function readCharted() {
 export default function Hosts({ hosts }) {
   const text = useText();
   const { editing, openHost } = useEditor();
+  const free = useAppearance().appearance?.diskSpace === "free";
   const language = text.language;
   const [unfolded, setUnfolded] = useState(false);
   const [charted, setCharted] = useState(readCharted);
@@ -235,7 +241,7 @@ export default function Hosts({ hosts }) {
                           <b>{disk.name}</b>
                           <span>
                             {disk.total
-                              ? `${size(disk.used, language)} ${text("of")} ${size(disk.total, language)}`
+                              ? `${size(free ? disk.total - disk.used : disk.used, language)} ${text(free ? "freeOf" : "usedOf")} ${size(disk.total, language)}`
                               : text("noData")}
                           </span>
                           <em>{round(percent)}</em>
