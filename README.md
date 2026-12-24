@@ -8,6 +8,19 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 
 > **Status: early development.** Keep your Homepage container until 1.0.
 
+![SPDpage with the Nebula theme](docs/screenshots/desktop-nebula.webp)
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/mobile-orbit.webp" alt="Orbit"><br>Orbit</td>
+    <td width="25%"><img src="docs/screenshots/mobile-services.webp" alt="Services"><br>Services</td>
+    <td width="25%"><img src="docs/screenshots/mobile-settings-theme.webp" alt="Settings"><br>Settings</td>
+    <td width="25%"><img src="docs/screenshots/mobile-editor-shortcut.webp" alt="Editing a shortcut"><br>Editing a shortcut</td>
+  </tr>
+</table>
+
+[All screenshots](docs/screenshots.md): every theme, icon style, setting and form, on a desktop and a phone.
+
 ## What it adds
 
 - **Themes** with a live preview: Nebula, Orbit, Glass, or the original look. A theme is a folder with colours, wallpaper and icons.
