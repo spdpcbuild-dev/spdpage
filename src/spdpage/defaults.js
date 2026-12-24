@@ -57,6 +57,12 @@ export function normalizeAppearance(input, base = defaults) {
   Object.entries(choices).forEach(([key, allowed]) => {
     if (allowed.includes(source[key])) result[key] = source[key];
   });
+  // Search has one place: beside the page name (icon, short, full), among the header widgets (auto) or none (off).
+  // Before 1.0.3 two settings could contradict each other.
+  if (result.searchTop === "off" && result.searchBox !== "off") result.searchTop = "auto";
+  else if (result.searchTop === "auto" && result.searchBox === "off") {
+    Object.assign(result, { searchTop: "icon", searchBox: "short" });
+  }
   if (Object.hasOwn(formerBookmarks, source.bookmarks)) result.bookmarks = formerBookmarks[source.bookmarks];
   return result;
 }

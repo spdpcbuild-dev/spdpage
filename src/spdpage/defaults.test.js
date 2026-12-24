@@ -29,6 +29,17 @@ describe("normalizeAppearance", () => {
     expect(result).toEqual(defaults);
   });
 
+  it("gives search one place, also when an earlier version left two", () => {
+    const search = (values) => {
+      const { searchTop, searchBox } = normalizeAppearance(values);
+      return [searchTop, searchBox];
+    };
+    expect(search({ searchTop: "off", searchBox: "short" })).toEqual(["auto", "short"]);
+    expect(search({ searchTop: "auto", searchBox: "off" })).toEqual(["icon", "short"]);
+    expect(search({ searchTop: "off", searchBox: "off" })).toEqual(["off", "off"]);
+    expect(search({ searchTop: "full", searchBox: "short" })).toEqual(["full", "short"]);
+  });
+
   it("reads where links stood in earlier versions", () => {
     expect(normalizeAppearance({ bookmarks: "menu", places: { A: "top" } })).toEqual(defaults);
     expect(normalizeAppearance({ bookmarks: "sections" }).bookmarks).toBe("bottom");
