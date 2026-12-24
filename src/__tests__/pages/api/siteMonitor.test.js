@@ -101,3 +101,33 @@ describe("pages/api/siteMonitor", () => {
     expect(res.body.error).toContain("Error attempting http monitor");
   });
 });
+
+describe("a tile checked at its link", () => {
+  const ask = async (item, query = { link: "1" }) => {
+    getServiceItem.mockResolvedValueOnce(item);
+    const res = createMockRes();
+    await handler({ query: { groupName: "g", serviceName: "s", ...query } }, res);
+    return res;
+  };
+  beforeEach(() => {
+    vi.resetAllMocks();
+    perf.now.mockReturnValue(1);
+  });
+
+  it("uses the link only when asked and only when there is no other address", async () => {
+    httpProxy.mockResolvedValue([200]);
+    expect((await ask({ href: "http://a" }, {})).statusCode).toBe(400);
+    expect((await ask({ href: "javascript:1" })).statusCode).toBe(400);
+    expect((await ask({ href: "http://a" })).body.status).toBe(200);
+    expect(httpProxy.mock.lastCall[0]).toBe("http://a");
+    await ask({ href: "http://a", siteMonitor: "http://b" });
+    expect(httpProxy.mock.lastCall[0]).toBe("http://b");
+  });
+
+  it("does not call an unknown name a failure", async () => {
+    httpProxy.mockResolvedValue([500, "", { error: { rawError: { code: "ENOTFOUND" } } }]);
+    expect((await ask({ href: "http://a.lan" })).body).toEqual({ unknown: true });
+    httpProxy.mockResolvedValue([500, "", { error: { rawError: { code: "ECONNREFUSED" } } }]);
+    expect((await ask({ href: "http://a.lan" })).body.status).toBe(500);
+  });
+});

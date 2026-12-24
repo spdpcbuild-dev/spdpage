@@ -166,7 +166,7 @@ export default function Hosts({ hosts }) {
                 type="button"
                 className="sp-host-name"
                 aria-expanded={Boolean(charted[host.name])}
-                title={text("lastDay")}
+                title={text("chartView")}
                 onClick={() => toggleCharts(host.name)}
               >
                 <MdDns aria-hidden="true" />

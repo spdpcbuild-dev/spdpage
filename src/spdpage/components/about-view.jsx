@@ -1,7 +1,6 @@
 import { compareVersions, validate } from "compare-versions";
 import { useState } from "react";
-import { FaCoffee, FaGithub } from "react-icons/fa";
-import { MdCheckCircle, MdContentCopy, MdErrorOutline, MdRefresh, MdUpgrade } from "react-icons/md";
+import { MdCheckCircle, MdErrorOutline, MdRefresh, MdUpgrade } from "react-icons/md";
 import useSWR from "swr";
 
 import { request, useAppearance } from "../context";
@@ -166,23 +165,20 @@ export default function AboutView() {
         </section>
       ))}
       {access !== "open" && <p className="sp-hint">{text("aboutLocked")}</p>}
-      <div className="sp-row">
-        <button type="button" className="sp-button" onClick={copy}>
-          <MdContentCopy aria-hidden="true" />
+      <div className="sp-about-links">
+        <button type="button" onClick={copy}>
           {text(copied ? "copied" : "copyFacts")}
         </button>
-        <a className="sp-button" href={repository} target="_blank" rel="noreferrer">
-          <FaGithub aria-hidden="true" />
+        <a href={repository} target="_blank" rel="noreferrer">
           GitHub
         </a>
-        <a className="sp-button" href="https://github.com/gethomepage/homepage" target="_blank" rel="noreferrer">
+        <a href="https://github.com/gethomepage/homepage" target="_blank" rel="noreferrer">
           Homepage
         </a>
-        <a className="sp-button" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noreferrer">
+        <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noreferrer">
           GPL-3.0
         </a>
-        <a className="sp-button" href="https://buymeacoffee.com/spdpc" target="_blank" rel="noreferrer">
-          <FaCoffee aria-hidden="true" />
+        <a href="https://buymeacoffee.com/spdpc" target="_blank" rel="noreferrer">
           Buy me a coffee
         </a>
       </div>

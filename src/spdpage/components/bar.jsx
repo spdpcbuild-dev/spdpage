@@ -13,8 +13,9 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
   const { active, appearance } = useAppearance();
   const view = appearance?.linksView;
   const groups = appearance?.bookmarks === "above" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
-  // Among the header widgets there may be no search field yet; then the icon stands in for it.
-  const search = appearance?.searchTop === "auto" ? (searchWidget ? "off" : "icon") : appearance?.searchTop;
+  // Among the header widgets there may be no search field yet; then this one stands in for it.
+  const here = appearance?.searchPlace === "name" || (appearance?.searchPlace === "row" && !searchWidget);
+  const search = here ? appearance.searchSize : "off";
 
   if (!active) return null;
 
@@ -32,7 +33,7 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
             ))}
         </div>
         <span className="sp-spacer" />
-        {onSearch && ["short", "full"].includes(search) && (
+        {onSearch && ["short", "large", "fill"].includes(search) && (
           <button
             type="button"
             className="sp-search"

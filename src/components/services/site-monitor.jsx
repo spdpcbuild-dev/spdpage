@@ -1,10 +1,11 @@
 import { useTranslation } from "next-i18next/pages";
 import useSWR from "swr";
 
-export default function SiteMonitor({ groupName, serviceName, style }) {
+export default function SiteMonitor({ groupName, serviceName, style, byLink = false }) {
   const { t } = useTranslation();
-  const { data, error } = useSWR(`/api/siteMonitor?${new URLSearchParams({ groupName, serviceName }).toString()}`, {
-    refreshInterval: 30000,
+  const query = new URLSearchParams({ groupName, serviceName, ...(byLink && { link: "1" }) });
+  const { data, error } = useSWR(`/api/siteMonitor?${query.toString()}`, {
+    refreshInterval: byLink ? 60000 : 30000,
   });
 
   let colorClass = "text-black/20 dark:text-white/40 opacity-20";
@@ -16,7 +17,7 @@ export default function SiteMonitor({ groupName, serviceName, style }) {
     colorClass = "text-rose-500";
     statusText = t("siteMonitor.error");
     statusTitle += ` ${t("siteMonitor.error")}`;
-  } else if (!data) {
+  } else if (!data || data.unknown) {
     statusText = t("siteMonitor.response");
     statusTitle += ` ${t("siteMonitor.not_available")}`;
   } else if (data.status > 403) {

@@ -9,13 +9,15 @@ export const defaults = {
   bookmarks: "above",
   hosts: "panel",
   diskSpace: "used",
+  hostCharts: "day",
   hostsEvery: 0, // seconds between readings of the hosts; 0 is the usual, sparing way
-  searchTop: "auto",
-  searchBox: "full",
+  searchPlace: "row",
+  searchSize: "fill",
   headerRow: "split",
   status: "dot",
   tiles: "fill",
   linksView: "small",
+  linksAlign: "left",
 };
 
 const choices = {
@@ -23,12 +25,14 @@ const choices = {
   layout: ["rows", "columns"],
   bookmarks: ["above", "below", "bottom"],
   hosts: ["panel", "classic"],
+  hostCharts: ["day", "live"],
   diskSpace: ["used", "free"],
   status: ["hide", "dot", "time"],
   tiles: ["fill", "even"],
   linksView: ["small", "large", "single"],
-  searchTop: ["auto", "off", "icon", "short", "full"],
-  searchBox: ["full", "short", "off"],
+  linksAlign: ["left", "center", "right"],
+  searchPlace: ["row", "name", "off"], // among the header widgets, beside the page name, or nowhere
+  searchSize: ["icon", "short", "large", "fill"],
   headerRow: ["split", "left", "center", "right"],
 };
 
@@ -37,6 +41,17 @@ export const idPattern = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
 // Values written by versions before 0.9.8.
 const formerBookmarks = { menu: "above", sections: "bottom" };
+
+// Up to 1.0.2 place and size of the search field were mixed in two settings, which could contradict each other.
+function formerSearch({ searchTop, searchBox, searchPlace }) {
+  if (searchPlace || !(searchTop || searchBox)) return {};
+  if (["icon", "short", "full"].includes(searchTop)) {
+    return { searchPlace: "name", searchSize: searchTop === "full" ? "large" : searchTop };
+  }
+  const size = searchBox === "short" ? "short" : "fill";
+  if (searchBox !== "off") return { searchPlace: "row", searchSize: size };
+  return searchTop === "off" ? { searchPlace: "off" } : { searchPlace: "name", searchSize: "icon" };
+}
 
 function clamp(value, max, fallback) {
   const number = Number(value);
@@ -47,7 +62,8 @@ function clamp(value, max, fallback) {
 
 // Unknown keys are dropped and bad values fall back, so a hand-edited file can never break the page.
 export function normalizeAppearance(input, base = defaults) {
-  const source = input && typeof input === "object" ? input : {};
+  const given = input && typeof input === "object" ? input : {};
+  const source = { ...given, ...formerSearch(given) };
   const result = {
     ...base,
     blur: clamp(source.blur ?? base.blur, 40, base.blur),
@@ -61,12 +77,6 @@ export function normalizeAppearance(input, base = defaults) {
   Object.entries(choices).forEach(([key, allowed]) => {
     if (allowed.includes(source[key])) result[key] = source[key];
   });
-  // Search has one place: beside the page name (icon, short, full), among the header widgets (auto) or none (off).
-  // Before 1.0.3 two settings could contradict each other.
-  if (result.searchTop === "off" && result.searchBox !== "off") result.searchTop = "auto";
-  else if (result.searchTop === "auto" && result.searchBox === "off") {
-    Object.assign(result, { searchTop: "icon", searchBox: "short" });
-  }
   if (Object.hasOwn(formerBookmarks, source.bookmarks)) result.bookmarks = formerBookmarks[source.bookmarks];
   return result;
 }

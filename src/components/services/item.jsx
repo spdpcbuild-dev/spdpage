@@ -22,6 +22,11 @@ export default function Item({ service, groupName, useEqualHeights }) {
   const { active, appearance } = useAppearance();
   const statusStyle = active && appearance.status === "dot" ? "dot" : ownStyle;
   const showMonitors = !active || appearance.status !== "hide";
+  // Without a check of its own, a tile is checked at its link.
+  const byLink =
+    active &&
+    !(service.ping || service.siteMonitor || service.container || service.app || service.proxmoxNode) &&
+    /^https?:\/\//i.test(service.href ?? "");
   const cardStyle =
     settings.cardStyle === "hairline"
       ? "shadow-xs inset-ring inset-ring-black/5 dark:inset-ring-white/5 hover:inset-ring-black/10 dark:hover:inset-ring-white/10"
@@ -105,9 +110,9 @@ export default function Item({ service, groupName, useEqualHeights }) {
               </div>
             )}
 
-            {showMonitors && service.siteMonitor && (
+            {showMonitors && (service.siteMonitor || byLink) && (
               <div className="shrink-0 flex items-center justify-center service-tag service-site-monitor">
-                <SiteMonitor groupName={groupName} serviceName={service.name} style={statusStyle} />
+                <SiteMonitor groupName={groupName} serviceName={service.name} style={statusStyle} byLink={byLink} />
                 <span className="sr-only">Site monitor status</span>
               </div>
             )}

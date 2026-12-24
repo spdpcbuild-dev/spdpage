@@ -6,13 +6,13 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 Open **Settings** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
-Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. **Search** has one place: beside the page name (an icon, a short or a full field) or among the header widgets, where its size and order are set in **Edit > Header widgets**. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the search engine chosen in **Edit > Header widgets > Web search**. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
+Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The buttons are all as wide as the widest one, and **Alignment of the buttons** puts them on the left, in the middle or on the right. **Search** has one place: among the header widgets or beside the page name, and in either place one of four sizes: an icon, a small field, a large field, or all the width that is left. Both are chosen in the gear > **Page layout**. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the search engine chosen in **Edit > Header widgets > Web search**. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
 
 When you add a shortcut or bookmark, SPDpage looks for its icon by name, by the title of the page, and otherwise takes the picture the page shows in a browser tab. About 4900 application icons are part of the image, so they work without internet.
 
 Changes are a preview until you press **Save settings**; closing the panel without saving puts the previous look back. Saving applies to every device and needs you to choose an edit password, once, in the same panel. If Homepage's own login is on (`HOMEPAGE_AUTH_ENABLED`), that login is used and no edit password is needed. To reset a forgotten password, delete `config/spdpage/edit-access.json` and choose a new one straight away: until then, anyone who can open the page can set it.
 
-**Status marks on tiles** shows the result of a tile's status check (`ping`, `siteMonitor`, Docker) as a dot, as the response time, or not at all.
+**Status marks on tiles** shows whether an application answers: a green or red dot, the response time, or nothing. A tile without a check of its own (`ping`, `siteMonitor`, Docker) is checked at its link, once a minute while the page is open. Grey means that the container cannot find the address by its name; give it a DNS server that knows your local names (`dns:` in the compose file).
 
 A first look can also be preset in `settings.yaml`. A choice saved in the panel wins over it.
 
@@ -102,9 +102,9 @@ The same in `hosts.yaml`:
 
 ### Charts
 
-Above the charts choose the last 24 hours or a live view of the last five minutes, drawn as often as you choose in **Edit > Hosts and disks > Refresh the readings** (1 to 10 seconds, for all readings of all hosts). Live readings come from this machine, from Glances, or from Beszel, whose hub and agent need version 0.13 or newer. They are collected only while someone looks at them.
-
 Press the name of a host to see its processor, memory and temperature over the last 24 hours. SPDpage collects the readings itself, every minute, and keeps averages of five minutes, so the charts fill up after the first start. Open charts stay open in that browser until you close them.
+
+**Edit > Hosts and disks > Charts** chooses, for all hosts, the last 24 hours or a live view of the last five minutes. A live chart is drawn as often as you choose in **Refresh the readings** (every 2 seconds when it is left at the usual). Live readings come from this machine, from Glances, or from Beszel, whose hub and agent need version 0.13 or newer. They are collected only while someone looks at them. Beszel sends them only to ordinary accounts the system is shared with, not to a superuser account that has no ordinary one beside it.
 
 ### Drive health and notifications
 

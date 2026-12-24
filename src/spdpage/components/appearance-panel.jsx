@@ -320,24 +320,29 @@ export default function AppearancePanel({ onClose }) {
         />
       </Card>
       <Card label={text("searchTop")} hint={text("searchHintPlace")}>
-        <Pick
-          label={text("searchTop")}
-          value={appearance.searchTop}
-          options={["auto", "icon", "short", "full", "off"].map((id) => [id, text(`place_${id}`)])}
-          onChange={(searchTop) => {
-            const size = appearance.searchBox === "off" ? "short" : appearance.searchBox;
-            change({ searchTop, searchBox: searchTop === "off" ? "off" : size });
-          }}
+        <Segments
+          value={appearance.searchPlace}
+          options={["row", "name", "off"].map((id) => [id, text(`place_${id}`)])}
+          onChange={(searchPlace) => change({ searchPlace })}
         />
       </Card>
+      {appearance.searchPlace !== "off" && (
+        <Card label={text("searchSize")} hint={text("searchSizeHint")}>
+          <Segments
+            value={appearance.searchSize}
+            options={["icon", "short", "large", "fill"].map((id) => [id, text(`search_${id}`)])}
+            onChange={(searchSize) => change({ searchSize })}
+          />
+        </Card>
+      )}
       <button
         type="button"
         className="sp-card sp-card-link"
-        onClick={() => start({ page: appearance.searchTop === "auto" ? "widgets" : "search" })}
+        onClick={() => start({ page: appearance.searchPlace === "row" ? "widgets" : "search" })}
       >
         <span>
-          <b>{text(appearance.searchTop === "auto" ? "headerWidgets" : "searchSettings")}</b>
-          <small>{text(appearance.searchTop === "auto" ? "headerWidgetsHint" : "searchSettingsHint")}</small>
+          <b>{text(appearance.searchPlace === "row" ? "headerWidgets" : "searchSettings")}</b>
+          <small>{text(appearance.searchPlace === "row" ? "headerWidgetsHint" : "searchSettingsHint")}</small>
         </span>
         <MdChevronRight aria-hidden="true" />
       </button>

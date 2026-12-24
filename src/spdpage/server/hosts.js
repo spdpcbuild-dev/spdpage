@@ -268,13 +268,29 @@ export async function beszelSystem(host) {
   const system =
     items.find((item) => item.id === host.system) ?? items.find((item) => item.name?.toLowerCase() === wanted);
   if (!system) throw new Error("system not found");
-  const authorize = (path, body) =>
-    getJson(`${base}${path}`, {
-      method: "POST",
-      body: JSON.stringify(body),
-      headers: { "Content-Type": "application/json", Authorization: token },
-    });
-  return { base, get, system, authorize };
+  // Live readings go only to the ordinary accounts a system is shared with, never to a superuser.
+  // Beszel creates both with the same e-mail and password, so the same login usually opens either.
+  const subscribe = async (clientId, subscriptions) => {
+    let member = null;
+    try {
+      const body = JSON.stringify({ identity: host.username, password: host.password });
+      const options = { method: "POST", body, headers: { "Content-Type": "application/json" } };
+      member = (await getJson(`${base}/api/collections/users/auth-with-password`, options)).token;
+    } catch (error) {
+      if (![400, 403, 404].includes(error.status)) throw error;
+    }
+    try {
+      await getJson(`${base}/api/realtime`, {
+        method: "POST",
+        body: JSON.stringify({ clientId, subscriptions }),
+        headers: { "Content-Type": "application/json", Authorization: member ?? token },
+      });
+    } catch (error) {
+      throw [400, 401, 403, 404].includes(error.status) ? new Error("no access") : error;
+    }
+    return Boolean(member);
+  };
+  return { base, get, system, subscribe };
 }
 
 async function readBeszel(host) {

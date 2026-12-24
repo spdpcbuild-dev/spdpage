@@ -1,5 +1,6 @@
 import Widget from "components/widgets/widget";
 import { useRef } from "react";
+import { MdSearch } from "react-icons/md";
 
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
@@ -29,7 +30,7 @@ const finder = {
 };
 
 // The widgets of the row under the page name, in their three places.
-export default function HeaderRow({ widgets, headerStyle, cardBlur }) {
+export default function HeaderRow({ widgets, headerStyle, cardBlur, onSearch }) {
   const text = useText();
   const { appearance } = useAppearance();
   const { editing, busy, moveHeader, openHeader } = useEditor();
@@ -72,10 +73,16 @@ export default function HeaderRow({ widgets, headerStyle, cardBlur }) {
                 data-widget={widget.options?.index}
                 data-type={widget.type}
               >
-                <Widget
-                  widget={widget}
-                  style={{ header: headerStyle, isRightAligned: rightByDefault.includes(widget.type), cardBlur }}
-                />
+                {widget.type === "search" && appearance.searchSize === "icon" && onSearch ? (
+                  <button type="button" className="sp-button sp-square" aria-label={text("search")} onClick={onSearch}>
+                    <MdSearch />
+                  </button>
+                ) : (
+                  <Widget
+                    widget={widget}
+                    style={{ header: headerStyle, isRightAligned: rightByDefault.includes(widget.type), cardBlur }}
+                  />
+                )}
               </div>
             ))}
             {!own.length && <p className="sp-hint">{text(`side_${side}`)}</p>}

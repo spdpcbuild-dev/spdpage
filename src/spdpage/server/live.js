@@ -62,7 +62,7 @@ export function eventReader(onEvent) {
 }
 
 async function listen(host, session, add) {
-  const { base, system, authorize } = await beszelSystem(host);
+  const { base, system, subscribe } = await beszelSystem(host);
   if (session.closed) return;
   const url = new URL(`${base}/api/realtime`);
   const secure = url.protocol === "https:";
@@ -81,9 +81,12 @@ async function listen(host, session, add) {
         eventReader((name, data) => {
           if (name === "PB_CONNECT") {
             const topic = `rt_metrics?options=${encodeURIComponent(JSON.stringify({ query: { system: system.id } }))}`;
-            authorize("/api/realtime", { clientId: JSON.parse(data).clientId, subscriptions: [topic] }).catch((error) =>
-              connection.destroy(error),
-            );
+            subscribe(JSON.parse(data).clientId, [topic])
+              .then((member) => (session.member = member))
+              .catch((error) => {
+                reject(error); // before the closing itself is reported as the reason
+                connection.destroy();
+              });
           } else if (name.startsWith("rt_metrics")) add(fromBeszel(JSON.parse(data)));
         }),
       );
@@ -107,7 +110,7 @@ function start(host, session) {
   const failed = (error) => {
     if (session.closed) return;
     if (!session.problem) logger.error("Live readings of %s: %s", host.name, error?.message ?? error);
-    session.problem = "failed";
+    session.problem = error?.message === "no access" ? "access" : "failed";
   };
   const wait = (time) => new Promise((resolve) => (session.timer = setTimeout(resolve, time)));
   (async () => {
@@ -185,7 +188,7 @@ export async function livePoints(name, seconds) {
     step,
     last: session.points.at(-1),
     window: WINDOW,
-    problem: session.problem ?? (silent ? "silent" : null),
+    problem: session.problem ?? (silent ? (session.member === false ? "access" : "silent") : null),
     points: average(session.points, step),
   };
 }

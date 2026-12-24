@@ -29,7 +29,7 @@ const json = (method, body) => ({
 });
 
 // How the search field looks among the header widgets.
-export const rowSearch = (appearance) => (appearance?.searchTop === "auto" ? appearance.searchBox : "off");
+export const rowSearch = (appearance) => (appearance?.searchPlace === "row" ? appearance.searchSize : "off");
 
 export function wallpaperUrls(choice, theme, configWallpaper) {
   let name = choice;

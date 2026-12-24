@@ -2,6 +2,7 @@ import ResolvedIcon from "components/resolvedicon";
 import { useEffect, useRef, useState } from "react";
 import { MdLink } from "react-icons/md";
 
+import { useAppearance } from "../context";
 import useText from "../text";
 
 function Links({ group, target, icons }) {
@@ -59,15 +60,15 @@ export function LinksMenu({ groups, target, icons, className = "" }) {
       <button
         type="button"
         className="sp-button"
-        aria-label={text("links")}
+        aria-label={text("links_single")}
         aria-expanded={menu !== null}
         onClick={() => setMenu(menu === null ? "*" : null)}
       >
         <MdLink />
-        <span className="sp-label">{text("links")}</span>
+        <span className="sp-label">{text("links_single")}</span>
       </button>
       {menu !== null && (
-        <nav className="sp-pop sp-pop-all" aria-label={text("links")} onClick={followed}>
+        <nav className="sp-pop sp-pop-all" aria-label={text("links_single")} onClick={followed}>
           {groups.map((group) => (
             <div key={group.name} data-icons={icons}>
               <h2>{group.name}</h2>
@@ -84,13 +85,19 @@ export function LinksMenu({ groups, target, icons, className = "" }) {
 export function LinksRow({ groups, target, icons, view }) {
   const { menu, setMenu, area, followed } = useMenu();
   const [flip, setFlip] = useState(false);
+  const align = useAppearance().appearance?.linksAlign;
   // Near the right edge a list opens towards the left.
   const toggle = (name, event) => {
     setFlip(event.currentTarget.getBoundingClientRect().left + 296 > window.innerWidth);
     setMenu(menu === name ? null : name);
   };
   return (
-    <div className={`sp-links-row ${view === "small" ? "sp-wide-only" : ""}`} data-view={view} ref={area}>
+    <div
+      className={`sp-links-row ${view === "small" ? "sp-wide-only" : ""}`}
+      data-view={view}
+      data-align={align}
+      ref={area}
+    >
       {groups.map((group) => (
         <div className="sp-menu" key={group.name}>
           <button
@@ -99,7 +106,13 @@ export function LinksRow({ groups, target, icons, view }) {
             aria-expanded={menu === group.name}
             onClick={(event) => toggle(group.name, event)}
           >
-            <span>{group.name}</span>
+            {/* The names of all groups lie unseen under each one, so that every button is as wide as the widest. */}
+            <span className="sp-same">
+              <span>{group.name}</span>
+              {groups.map(({ name }) => (
+                <i key={name} data-name={name} aria-hidden="true" />
+              ))}
+            </span>
             {view === "large" && (
               <span className="sp-previews" aria-hidden="true">
                 {group.bookmarks

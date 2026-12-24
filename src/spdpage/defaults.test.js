@@ -29,15 +29,17 @@ describe("normalizeAppearance", () => {
     expect(result).toEqual(defaults);
   });
 
-  it("gives search one place, also when an earlier version left two", () => {
+  it("reads place and size of the search from the two settings of earlier versions", () => {
     const search = (values) => {
-      const { searchTop, searchBox } = normalizeAppearance(values);
-      return [searchTop, searchBox];
+      const { searchPlace, searchSize } = normalizeAppearance(values);
+      return [searchPlace, searchSize];
     };
-    expect(search({ searchTop: "off", searchBox: "short" })).toEqual(["auto", "short"]);
-    expect(search({ searchTop: "auto", searchBox: "off" })).toEqual(["icon", "short"]);
-    expect(search({ searchTop: "off", searchBox: "off" })).toEqual(["off", "off"]);
-    expect(search({ searchTop: "full", searchBox: "short" })).toEqual(["full", "short"]);
+    expect(search({ searchTop: "off", searchBox: "short" })).toEqual(["row", "short"]);
+    expect(search({ searchTop: "auto", searchBox: "full" })).toEqual(["row", "fill"]);
+    expect(search({ searchTop: "auto", searchBox: "off" })).toEqual(["name", "icon"]);
+    expect(search({ searchTop: "off", searchBox: "off" })[0]).toBe("off");
+    expect(search({ searchTop: "full", searchBox: "short" })).toEqual(["name", "large"]);
+    expect(search({ searchPlace: "row", searchSize: "icon", searchTop: "full" })).toEqual(["row", "icon"]);
   });
 
   it("reads where links stood in earlier versions", () => {

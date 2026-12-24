@@ -191,7 +191,10 @@ function Live({ host, every }) {
     revalidateOnFocus: false,
   });
   const points = data?.points ?? [];
-  if (error || data?.error || data?.problem) return <p className="sp-hint">{text("liveFailed")}</p>;
+  if (error || data?.error || data?.problem) {
+    const reasons = { access: "liveAccess", silent: "liveSilent" };
+    return <p className="sp-hint">{text(reasons[data?.problem] ?? "liveFailed")}</p>;
+  }
   if (!points.length) return <p className="sp-hint">{text("liveSoon")}</p>;
   return (
     <Row
@@ -205,39 +208,16 @@ function Live({ host, every }) {
   );
 }
 
-const CHOICE = "spdpage-chart-view";
-
-// Kept in this browser. How often a live chart is drawn is set for all hosts together, in Hosts and disks.
-function readChoice() {
-  try {
-    return localStorage.getItem(CHOICE) === "live" ? "live" : "day";
-  } catch {
-    return "day";
-  }
-}
-
+// Which chart is shown is set for all hosts together, in Hosts and disks.
 export default function Charts({ host }) {
-  const text = useText();
   const { appearance } = useAppearance();
-  const [view, setView] = useState(readChoice);
-  const choose = (value) => {
-    setView(value);
-    try {
-      localStorage.setItem(CHOICE, value);
-    } catch {
-      // no storage: the choice lasts until the page is closed
-    }
-  };
   return (
     <div className="sp-chart-box">
-      <div className="sp-segments" role="group" aria-label={text("chartView")}>
-        {["day", "live"].map((id) => (
-          <button key={id} type="button" aria-pressed={view === id} onClick={() => choose(id)}>
-            {text(id === "day" ? "lastDay" : "chartLive")}
-          </button>
-        ))}
-      </div>
-      {view === "live" ? <Live host={host} every={appearance?.hostsEvery || 2} /> : <Day host={host} />}
+      {appearance?.hostCharts === "live" ? (
+        <Live host={host} every={appearance.hostsEvery || 2} />
+      ) : (
+        <Day host={host} />
+      )}
     </div>
   );
 }

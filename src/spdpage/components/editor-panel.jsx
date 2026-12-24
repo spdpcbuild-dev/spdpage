@@ -627,6 +627,14 @@ function LinksLook() {
           onChange={(linksView) => set({ linksView })}
         />
       )}
+      {appearance.bookmarks !== "bottom" && appearance.linksView !== "single" && (
+        <Choice
+          label={text("linksAlign")}
+          value={appearance.linksAlign}
+          options={["left", "center", "right"].map((id) => [id, text(`side_${id}`)])}
+          onChange={(linksAlign) => set({ linksAlign })}
+        />
+      )}
       {names}
       <p className="sp-hint" role="status">
         {status && text(status)}
@@ -682,6 +690,18 @@ function HostList() {
       )}
       {active && appearance.hosts === "panel" && (
         <>
+          <Choice
+            label={text("chartView")}
+            value={appearance.hostCharts}
+            options={[
+              ["day", text("lastDay")],
+              ["live", text("chartLive")],
+            ]}
+            onChange={(hostCharts) => {
+              change({ hostCharts });
+              save();
+            }}
+          />
           <Select
             label={text("hostsEvery")}
             value={String(appearance.hostsEvery)}
@@ -1106,7 +1126,7 @@ function HeaderList() {
   const row = all
     .filter((item) => !covered.includes(item) && !greetings.includes(item))
     // Search beside the page name has nothing to do with this row.
-    .filter((item) => !active || item.name !== "search" || appearance.searchTop === "auto")
+    .filter((item) => !active || item.name !== "search" || appearance.searchPlace === "row")
     .map((item) => ({ ...item, title: item.title || item.name }));
   const sideOfItem = (item) => sideOf(item.name, item.side, appearance.headerRow);
 
@@ -1143,17 +1163,6 @@ function HeaderList() {
         ))
       ) : (
         <Entries kind="widgets" items={row} page="header" />
-      )}
-      {active && row.some((item) => item.name === "search") && (
-        <Choice
-          label={text("searchBox")}
-          value={appearance.searchBox}
-          options={["short", "full"].map((id) => [id, text(`search_${id}`)])}
-          onChange={(searchBox) => {
-            change({ searchBox });
-            save();
-          }}
-        />
       )}
       {greetings.length > 0 && (
         <section>
@@ -1209,8 +1218,8 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
         const values = isLink ? { ...main, icon } : main;
         if (!(await run({ ...change, entry: { main: values, extra } }))) return;
         // Adding a search field to this row takes it away from beside the page name.
-        if (active && name === "search" && !entry && fallback !== "search" && appearance.searchTop !== "auto") {
-          changeLook({ searchTop: "auto", searchBox: "short" });
+        if (active && name === "search" && !entry && fallback !== "search" && appearance.searchPlace !== "row") {
+          changeLook({ searchPlace: "row" });
           saveLook();
         }
         go({ page: fallback === "search" ? "home" : "widgets" });

@@ -10,7 +10,7 @@ export default function Document({ __NEXT_DATA__ }) {
         className: `spdpage ${theme.mode} scheme-${theme.mode}`,
         "data-sp-icons": appearance.icons,
         "data-sp-layout": appearance.layout,
-        "data-sp-search": appearance.searchTop === "auto" ? appearance.searchBox : "off",
+        "data-sp-search": appearance.searchPlace === "row" ? appearance.searchSize : "off",
         "data-sp-tiles": appearance.tiles,
       }
     : {};
