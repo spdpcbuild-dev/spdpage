@@ -15,8 +15,11 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { BiError } from "react-icons/bi";
 import Backdrop from "spdpage/components/backdrop";
 import Bar from "spdpage/components/bar";
+import { AppVersion, SettingsButton } from "spdpage/components/footer";
+import { useHosts } from "spdpage/components/hosts";
 import Sections from "spdpage/components/sections";
 import { AppearanceProvider, useAppearance } from "spdpage/context";
+import { EditorProvider } from "spdpage/editor-context";
 import useSWR, { SWRConfig } from "swr";
 import { ColorContext } from "utils/contexts/color";
 import { SettingsContext } from "utils/contexts/settings";
@@ -39,10 +42,6 @@ const ColorToggle = dynamic(() => import("components/toggles/color"), {
 });
 
 const SignOut = dynamic(() => import("components/toggles/signout"), {
-  ssr: false,
-});
-
-const Version = dynamic(() => import("components/version"), {
   ssr: false,
 });
 
@@ -178,6 +177,8 @@ function Home({ initialSettings }) {
   const { activeTab, setActiveTab } = useContext(TabContext);
   const { asPath } = useRouter();
   const spdpage = useAppearance();
+  const showHosts = spdpage.active && spdpage.appearance.hosts === "panel";
+  const hosts = useHosts(showHosts);
 
   useEffect(() => {
     setSettings(initialSettings);
@@ -185,7 +186,11 @@ function Home({ initialSettings }) {
 
   const { data: services } = useSWR("/api/services");
   const { data: bookmarks } = useSWR("/api/bookmarks");
-  const { data: widgets } = useSWR("/api/widgets");
+  const { data: allWidgets } = useSWR("/api/widgets");
+  // The host panel shows what these two show.
+  const widgets = showHosts
+    ? allWidgets?.filter((widget) => !["resources", "glances"].includes(widget.type))
+    : allWidgets;
 
   const servicesAndBookmarks = [...bookmarks.map((bg) => bg.bookmarks).flat(), ...getAllServices(services)].filter(
     (i) => i?.href,
@@ -305,6 +310,7 @@ function Home({ initialSettings }) {
             key="spdpage-sections"
             groups={[...layoutGroups, ...(serviceGroups ?? []), ...bookmarkGroups]}
             settings={settings}
+            hosts={hosts}
           />
         )}
         {!spdpage.active && layoutGroups.length > 0 && (
@@ -365,17 +371,17 @@ function Home({ initialSettings }) {
         )}
       </>
     );
-  }, [spdpage.active, tabs, activeTab, services, bookmarks, settings, initialSettings.layout]);
+  }, [hosts, spdpage.active, tabs, activeTab, services, bookmarks, settings, initialSettings.layout]);
 
   return (
     <>
       <Head>
-        <title>{initialSettings.title || "Homepage"}</title>
+        <title>{initialSettings.title || "SPDpage"}</title>
         <meta
           name="description"
           content={
             initialSettings.description ||
-            "A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations."
+            "A self-hosted start page for your homelab, with themes, editing in the browser and multi-host monitoring."
           }
         />
         {settings.disableIndexing && <meta name="robots" content="noindex, nofollow" />}
@@ -388,11 +394,11 @@ function Home({ initialSettings }) {
           </>
         ) : (
           <>
-            <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
-            <link rel="shortcut icon" href="/homepage.ico" />
-            <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4" />
-            <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4" />
-            <link rel="mask-icon" href="/safari-pinned-tab.svg?v=4" color="#1e9cd7" />
+            <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
+            <link rel="shortcut icon" href="/homepage.ico?v=5" />
+            <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5" />
+            <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=5" />
+            <link rel="mask-icon" href="/safari-pinned-tab.svg?v=5" color="#1c6f78" />
           </>
         )}
         <meta name="msapplication-TileColor" content={themes[settings.color || "slate"][settings.theme || "dark"]} />
@@ -429,6 +435,7 @@ function Home({ initialSettings }) {
           id="information-widgets"
           className={classNames(
             "flex flex-row flex-wrap justify-between z-20",
+            showHosts && !widgets?.length && "hidden",
             headerStyles[headerStyle],
             settings.cardBlur !== undefined &&
               headerStyle === "boxed" &&
@@ -472,8 +479,9 @@ function Home({ initialSettings }) {
 
         {servicesAndBookmarksGroups}
 
-        <div id="footer" className="flex flex-col mt-auto p-8 w-full">
+        <div id="footer" className="sp-footer flex flex-col mt-auto p-8 w-full">
           <div id="style" className="flex w-full justify-end">
+            <SettingsButton />
             {!spdpage.active && !settings?.color && <ColorToggle />}
             <Revalidate />
             <SignOut />
@@ -481,7 +489,7 @@ function Home({ initialSettings }) {
           </div>
 
           <div id="version" className="flex mt-4 w-full justify-end">
-            {!settings.hideVersion && <Version disableUpdateCheck={settings.disableUpdateCheck} />}
+            {!settings.hideVersion && <AppVersion disableUpdateCheck={settings.disableUpdateCheck} />}
           </div>
         </div>
       </div>
@@ -575,7 +583,9 @@ function Page({ initialSettings, fallback }) {
 export default function Wrapper({ initialSettings, fallback, spdpage }) {
   return (
     <AppearanceProvider initial={spdpage}>
-      <Page initialSettings={initialSettings} fallback={fallback} />
+      <EditorProvider>
+        <Page initialSettings={initialSettings} fallback={fallback} />
+      </EditorProvider>
     </AppearanceProvider>
   );
 }

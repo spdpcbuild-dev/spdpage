@@ -1,0 +1,4225 @@
+{
+  "adguard": {
+    "title": "Adguard Home",
+    "page": "adguard-home",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://adguard.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "admin"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["queries", "blocked", "filtered", "latency"]
+  },
+  "apcups": {
+    "title": "APC UPS Monitoring",
+    "page": "apcups",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "tcp://your.acpupsd.host:3551"
+      }
+    ],
+    "fields": []
+  },
+  "arcane": {
+    "title": "Arcane",
+    "page": "arcane",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://localhost:3552"
+      },
+      {
+        "name": "env",
+        "kind": "number",
+        "example": "0",
+        "optional": true,
+        "note": "required, 0 is Arcane default local environment"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "your-api-key",
+        "secret": true
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, defaults to 1. Use 2 for Arcane v3.0.0 or later"
+      }
+    ],
+    "fields": []
+  },
+  "argocd": {
+    "title": "ArgoCD",
+    "page": "argocd",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://argocd.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "argocdapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["apps", "synced", "outOfSync", "healthy", "progressing", "degraded", "suspended", "missing"]
+  },
+  "atsumeru": {
+    "title": "Atsumeru",
+    "page": "atsumeru",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://atsumeru.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["series", "archives", "chapters", "categories"]
+  },
+  "audiobookshelf": {
+    "title": "Audiobookshelf",
+    "page": "audiobookshelf",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://audiobookshelf.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "audiobookshelflapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["podcasts", "podcastsDuration", "books", "booksDuration"]
+  },
+  "authentik": {
+    "title": "Authentik",
+    "page": "authentik",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://authentik.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "api_token",
+        "secret": true
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      }
+    ],
+    "fields": ["users", "loginsLast24H", "failedLoginsLast24H", "authorizationsLast24H"]
+  },
+  "autobrr": {
+    "title": "Autobrr",
+    "page": "autobrr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://autobrr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["approvedPushes", "rejectedPushes", "filters", "indexers"]
+  },
+  "azuredevops": {
+    "title": "Azure DevOps",
+    "page": "azuredevops",
+    "options": [
+      {
+        "name": "organization",
+        "kind": "string",
+        "example": "myOrganization"
+      },
+      {
+        "name": "project",
+        "kind": "string",
+        "example": "myProject"
+      },
+      {
+        "name": "definitionId",
+        "kind": "string",
+        "example": "pipelineDefinitionId",
+        "note": "required for pipelines"
+      },
+      {
+        "name": "branchName",
+        "kind": "string",
+        "example": "branchName",
+        "optional": true,
+        "note": "optional for pipelines, leave empty for all"
+      },
+      {
+        "name": "userEmail",
+        "kind": "string",
+        "example": "email",
+        "note": "required for pull requests"
+      },
+      {
+        "name": "repositoryId",
+        "kind": "string",
+        "example": "prRepositoryId",
+        "note": "required for pull requests"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "personalaccesstoken",
+        "secret": true
+      }
+    ],
+    "fields": ["result", "status", "totalPrs", "myPrs", "approved"]
+  },
+  "backrest": {
+    "title": "Backrest",
+    "page": "backrest",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://backrest.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "admin",
+        "optional": true,
+        "note": "optional if auth is enabled in Backrest"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "admin",
+        "optional": true,
+        "secret": true,
+        "note": "optional if auth is enabled in Backrest"
+      }
+    ],
+    "fields": [
+      "num_success_latest",
+      "num_failure_latest",
+      "num_success_30",
+      "num_plans",
+      "num_failure_30",
+      "bytes_added_30"
+    ]
+  },
+  "bazarr": {
+    "title": "Bazarr",
+    "page": "bazarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://bazarr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["missingEpisodes", "missingMovies"]
+  },
+  "beszel": {
+    "title": "Beszel",
+    "page": "beszel",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://beszel.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "note": "email"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "systemId",
+        "kind": "string",
+        "example": "systemId",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      }
+    ],
+    "fields": [
+      "systems",
+      "up",
+      "name",
+      "status",
+      "updated",
+      "cpu",
+      "memory",
+      "disk",
+      "network",
+      "temp",
+      "load",
+      "gpu",
+      "uptime",
+      "services",
+      "updates",
+      "battery",
+      "agent"
+    ]
+  },
+  "booklore": {
+    "title": "Booklore",
+    "page": "booklore",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://booklore.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": []
+  },
+  "bookorbit": {
+    "title": "BookOrbit",
+    "page": "bookorbit",
+    "options": [
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, defaults to 1"
+      },
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://bookorbit.host.or.ip:3000"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "optional, if not using an API key"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "optional, if not using an API key"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "bookorbitapikey",
+        "optional": true,
+        "secret": true,
+        "note": "optional, takes precedence over username/password"
+      }
+    ],
+    "fields": ["books", "authors", "series", "storage", "reading", "finished"]
+  },
+  "caddy": {
+    "title": "Caddy",
+    "page": "caddy",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://caddy.host.or.ip:adminport",
+        "optional": true,
+        "note": "default admin port is 2019"
+      }
+    ],
+    "fields": ["upstreams", "requests", "requests_failed"]
+  },
+  "calendar": {
+    "title": "Calendar",
+    "page": "calendar",
+    "options": [
+      {
+        "name": "firstDayInWeek",
+        "kind": "string",
+        "example": "sunday",
+        "optional": true,
+        "note": "optional - defaults to monday"
+      },
+      {
+        "name": "view",
+        "kind": "string",
+        "example": "monthly",
+        "optional": true,
+        "note": "optional - possible values monthly, agenda"
+      },
+      {
+        "name": "maxEvents",
+        "kind": "number",
+        "example": "10",
+        "optional": true,
+        "note": "optional - defaults to 10"
+      },
+      {
+        "name": "showTime",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional - show time for event happening today - defaults to false"
+      },
+      {
+        "name": "timezone",
+        "kind": "string",
+        "example": "America/Los_Angeles",
+        "optional": true,
+        "note": "optional - display iCal events in this timezone. Events without a timezone use it as their source timezone"
+      },
+      {
+        "name": "integrations",
+        "kind": "yaml"
+      }
+    ],
+    "fields": []
+  },
+  "calibreweb": {
+    "title": "Calibre-web",
+    "page": "calibre-web",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://your.calibreweb.host:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["books", "authors", "categories", "series"]
+  },
+  "changedetectionio": {
+    "title": "Changedetection.io",
+    "page": "changedetectionio",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://changedetection.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["diffsDetected", "totalObserved"]
+  },
+  "channelsdvrserver": {
+    "title": "Channels DVR Server",
+    "page": "channelsdvrserver",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://server.host.or.ip:port"
+      }
+    ],
+    "fields": []
+  },
+  "checkmk": {
+    "title": "Checkmk",
+    "page": "checkmk",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://checkmk.host.or.ip:port"
+      },
+      {
+        "name": "site",
+        "kind": "string",
+        "example": "your-site-name-cla-by-default"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": []
+  },
+  "cloudflared": {
+    "title": "Cloudflare Tunnels",
+    "page": "cloudflared",
+    "options": [
+      {
+        "name": "accountid",
+        "kind": "string",
+        "example": "accountid",
+        "note": "from zero trust dashboard url e.g. https://one.dash.cloudflare.com/<accountid>/home/quick-start"
+      },
+      {
+        "name": "tunnelid",
+        "kind": "string",
+        "example": "tunnelid",
+        "note": "found in tunnels dashboard under the tunnel name"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "cloudflareapitoken",
+        "secret": true,
+        "note": "api token with `Account.Cloudflare Tunnel:Read` https://dash.cloudflare.com/profile/api-tokens"
+      }
+    ],
+    "fields": ["status", "origin_ip"]
+  },
+  "coinmarketcap": {
+    "title": "Coin Market Cap",
+    "page": "coin-market-cap",
+    "options": [
+      {
+        "name": "currency",
+        "kind": "string",
+        "example": "GBP",
+        "optional": true,
+        "note": "Optional"
+      },
+      {
+        "name": "symbols",
+        "kind": "yaml"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "defaultinterval",
+        "kind": "string",
+        "example": "7d",
+        "optional": true,
+        "note": "Optional"
+      }
+    ],
+    "fields": []
+  },
+  "crowdsec": {
+    "title": "Crowdsec",
+    "page": "crowdsec",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://crowdsechostorip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "localhost",
+        "note": "machine_id in crowdsec"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["alerts", "bans"]
+  },
+  "customapi": {
+    "title": "Custom API",
+    "page": "customapi",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://custom.api.host.or.ip:port/path/to/exact/api/endpoint"
+      },
+      {
+        "name": "refreshInterval",
+        "kind": "number",
+        "example": "10000",
+        "optional": true,
+        "note": "optional - in milliseconds, defaults to 10s"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "auth - optional"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "auth - optional"
+      },
+      {
+        "name": "method",
+        "kind": "string",
+        "example": "GET",
+        "optional": true,
+        "note": "optional, e.g. POST"
+      },
+      {
+        "name": "headers",
+        "kind": "string",
+        "optional": true,
+        "note": "optional, must be object, see below"
+      },
+      {
+        "name": "requestBody",
+        "kind": "string",
+        "optional": true,
+        "note": "optional, can be string or object, see below"
+      },
+      {
+        "name": "display",
+        "kind": "string",
+        "optional": true,
+        "note": "optional, default to block, see below"
+      },
+      {
+        "name": "mappings",
+        "kind": "yaml"
+      }
+    ],
+    "fields": []
+  },
+  "deluge": {
+    "title": "Deluge",
+    "page": "deluge",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://deluge.host.or.ip"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "note": "webui password"
+      },
+      {
+        "name": "enableLeechProgress",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      }
+    ],
+    "fields": ["leech", "download", "seed", "upload"]
+  },
+  "develancacheui": {
+    "title": "DeveLanCacheUI",
+    "page": "develancacheui",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://your.develancacheui_backend.host:port"
+      }
+    ],
+    "fields": []
+  },
+  "diskstation": {
+    "title": "Synology Disk Station",
+    "page": "diskstation",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://diskstation.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "volume",
+        "kind": "string",
+        "example": "volume_N",
+        "optional": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["uptime", "volumeAvailable", "resources.cpu", "resources.mem"]
+  },
+  "dispatcharr": {
+    "title": "Dispatcharr",
+    "page": "dispatcharr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://dispatcharr.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "enableActiveStreams",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      }
+    ],
+    "fields": ["channels", "streams"]
+  },
+  "dockhand": {
+    "title": "Dockhand",
+    "page": "dockhand",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://localhost:3001"
+      },
+      {
+        "name": "environment",
+        "kind": "string",
+        "example": "local",
+        "optional": true,
+        "note": "optional: name or id; aggregates all when omitted"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "your-user",
+        "note": "required for local auth"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "your-pass",
+        "secret": true,
+        "note": "required for local auth"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "dockhandapikey",
+        "optional": true,
+        "secret": true,
+        "note": "optional, if using API key auth instead of username/password"
+      }
+    ],
+    "fields": []
+  },
+  "downloadstation": {
+    "title": "Synology Download Station",
+    "page": "downloadstation",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://downloadstation.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["leech", "download", "seed", "upload"]
+  },
+  "duplicati": {
+    "title": "Duplicati",
+    "page": "duplicati",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://duplicati.host.or.ip:8200"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "your_duplicati_ui_password",
+        "secret": true
+      }
+    ],
+    "fields": ["jobs", "stored", "lastBackup", "nextRun", "running", "warnings", "errors"]
+  },
+  "emby": {
+    "title": "Emby",
+    "page": "emby",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://emby.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "enableBlocks",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "enableNowPlaying",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to true"
+      },
+      {
+        "name": "enableUser",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "enableMediaControl",
+        "kind": "boolean",
+        "example": "false",
+        "optional": true,
+        "note": "optional, defaults to true"
+      },
+      {
+        "name": "showEpisodeNumber",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "expandOneStreamToTwoRows",
+        "kind": "boolean",
+        "example": "false",
+        "optional": true,
+        "note": "optional, defaults to true"
+      }
+    ],
+    "fields": ["movies", "series", "episodes", "songs"]
+  },
+  "esphome": {
+    "title": "ESPHome",
+    "page": "esphome",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://esphome.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "myesphomeuser",
+        "note": "only if auth enabled"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "myesphomepass",
+        "secret": true,
+        "note": "only if auth enabled"
+      }
+    ],
+    "fields": ["total", "online", "offline", "offline_alt", "unknown"]
+  },
+  "evcc": {
+    "title": "EVCC",
+    "page": "evcc",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://evcc.host.or.ip:port"
+      }
+    ],
+    "fields": []
+  },
+  "feed": {
+    "title": "Feed",
+    "page": "feed",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://feeds.bbci.co.uk/news/rss.xml"
+      },
+      {
+        "name": "maxItems",
+        "kind": "number",
+        "example": "5",
+        "optional": true,
+        "note": "optional - defaults to 5"
+      },
+      {
+        "name": "layout",
+        "kind": "string",
+        "example": "list",
+        "optional": true,
+        "note": "optional - possible values list, grid - defaults to list"
+      },
+      {
+        "name": "images",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional - set to false to hide images - defaults to true"
+      }
+    ],
+    "fields": []
+  },
+  "filebrowser": {
+    "title": "Filebrowser",
+    "page": "filebrowser",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://filebrowserhostorip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "authHeader",
+        "kind": "string",
+        "example": "X-My-Header",
+        "note": "If using Proxy header authentication"
+      }
+    ],
+    "fields": ["available", "used", "total"]
+  },
+  "fileflows": {
+    "title": "Fileflows",
+    "page": "fileflows",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://your.fileflows.host:port"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, defaults to 1"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "yourfenrustoken",
+        "secret": true,
+        "note": "required for version 2"
+      }
+    ],
+    "fields": ["queue", "processing", "processed", "time"]
+  },
+  "firefly": {
+    "title": "Firefly III",
+    "page": "firefly",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://firefly.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "personalaccesstoken.personalaccesstoken.personalaccesstoken",
+        "secret": true
+      }
+    ],
+    "fields": ["networth", "budget"]
+  },
+  "flood": {
+    "title": "Flood",
+    "page": "flood",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://flood.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "note": "if set"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "note": "if set"
+      }
+    ],
+    "fields": ["leech", "download", "seed", "upload"]
+  },
+  "freshrss": {
+    "title": "FreshRSS",
+    "page": "freshrss",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://freshrss.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["subscriptions", "unread"]
+  },
+  "frigate": {
+    "title": "Frigate",
+    "page": "frigate",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://frigate.host.or.ip:port"
+      },
+      {
+        "name": "enableRecentEvents",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "Optional, defaults to false"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["cameras", "uptime", "version"]
+  },
+  "fritzbox": {
+    "title": "FRITZ!Box",
+    "page": "fritzbox",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://192.168.178.1"
+      }
+    ],
+    "fields": [
+      "connectionStatus",
+      "uptime",
+      "maxDown",
+      "maxUp",
+      "down",
+      "up",
+      "received",
+      "sent",
+      "externalIPAddress",
+      "externalIPv6Address",
+      "externalIPv6Prefix"
+    ]
+  },
+  "gamedig": {
+    "title": "GameDig",
+    "page": "gamedig",
+    "options": [
+      {
+        "name": "serverType",
+        "kind": "string",
+        "example": "csgo",
+        "note": "see https://github.com/gamedig/node-gamedig#games-list"
+      },
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "udp://server.host.or.ip:port"
+      },
+      {
+        "name": "gameToken",
+        "kind": "string",
+        "optional": true,
+        "secret": true,
+        "note": "optional, a token used by gamedig with certain games"
+      }
+    ],
+    "fields": ["status", "name", "map", "currentPlayers", "players", "maxPlayers", "bots", "ping"]
+  },
+  "gatus": {
+    "title": "Gatus",
+    "page": "gatus",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://gatus.host.or.ip:port"
+      }
+    ],
+    "fields": ["up", "down", "uptime"]
+  },
+  "ghostfolio": {
+    "title": "Ghostfolio",
+    "page": "ghostfolio",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://ghostfoliohost:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "ghostfoliobearertoken",
+        "secret": true
+      }
+    ],
+    "fields": ["gross_percent_today", "gross_percent_1y", "gross_percent_max", "net_worth"]
+  },
+  "gitea": {
+    "title": "Gitea",
+    "page": "gitea",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://gitea.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "giteaapitoken",
+        "secret": true
+      }
+    ],
+    "fields": ["repositories", "notifications", "issues", "pulls"]
+  },
+  "gitlab": {
+    "title": "Gitlab",
+    "page": "gitlab",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://gitlab.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "personal-access-token",
+        "secret": true
+      },
+      {
+        "name": "user_id",
+        "kind": "number",
+        "example": "123456"
+      }
+    ],
+    "fields": ["events", "issues", "merges", "projects"]
+  },
+  "glances": {
+    "title": "Glances",
+    "page": "glances",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://glances.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "user",
+        "optional": true,
+        "note": "optional if auth enabled in Glances"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "pass",
+        "optional": true,
+        "secret": true,
+        "note": "optional if auth enabled in Glances"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "5",
+        "optional": true,
+        "note": "or 4 for v4, defaults to 3"
+      },
+      {
+        "name": "metric",
+        "kind": "string",
+        "example": "cpu"
+      },
+      {
+        "name": "diskUnits",
+        "kind": "string",
+        "example": "bytes",
+        "optional": true,
+        "note": "optional, bytes (default) or bbytes. Only applies to disk"
+      },
+      {
+        "name": "refreshInterval",
+        "kind": "number",
+        "example": "5000",
+        "optional": true,
+        "note": "optional - in milliseconds, defaults to 1000 or more, depending on the metric"
+      },
+      {
+        "name": "pointsLimit",
+        "kind": "number",
+        "example": "15",
+        "optional": true,
+        "note": "optional, defaults to 15"
+      },
+      {
+        "name": "chartMin",
+        "kind": "number",
+        "example": "0",
+        "optional": true,
+        "note": "optional, see Chart range below"
+      },
+      {
+        "name": "chartMax",
+        "kind": "number",
+        "example": "100",
+        "optional": true,
+        "note": "optional, see Chart range below"
+      }
+    ],
+    "fields": []
+  },
+  "gluetun": {
+    "title": "Gluetun",
+    "page": "gluetun",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://gluetun.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "gluetunkey",
+        "secret": true,
+        "note": "Not required if /v1/publicip/ip endpoint is configured with `auth = none`"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      }
+    ],
+    "fields": ["public_ip", "region", "country", "port_forwarded"]
+  },
+  "gotify": {
+    "title": "Gotify",
+    "page": "gotify",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://gotify.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "clientoken",
+        "secret": true
+      }
+    ],
+    "fields": ["apps", "clients", "messages"]
+  },
+  "grafana": {
+    "title": "Grafana",
+    "page": "grafana",
+    "options": [
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      },
+      {
+        "name": "alerts",
+        "kind": "string",
+        "example": "alertmanager",
+        "optional": true,
+        "note": "optional, default is grafana"
+      },
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://grafana.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["dashboards", "datasources", "totalalerts", "alertstriggered"]
+  },
+  "hdhomerun": {
+    "title": "HDHomerun",
+    "page": "hdhomerun",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://hdhomerun.host.or.ip"
+      },
+      {
+        "name": "tuner",
+        "kind": "number",
+        "example": "0",
+        "optional": true,
+        "note": "optional - defaults to 0, used for tuner-specific fields"
+      }
+    ],
+    "fields": [
+      "channels",
+      "hd",
+      "tunerCount",
+      "channelNumber",
+      "channelNetwork",
+      "signalStrength",
+      "signalQuality",
+      "symbolQuality",
+      "networkRate",
+      "clientIP"
+    ]
+  },
+  "headscale": {
+    "title": "Headscale",
+    "page": "headscale",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://headscale.host.or.ip:port"
+      },
+      {
+        "name": "nodeId",
+        "kind": "string",
+        "example": "nodeid"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "headscaleapiaccesstoken",
+        "secret": true
+      }
+    ],
+    "fields": ["name", "address", "last_seen", "status"]
+  },
+  "healthchecks": {
+    "title": "Health checks",
+    "page": "healthchecks",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://healthchecks.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "<YOUR_API_KEY>",
+        "secret": true
+      },
+      {
+        "name": "uuid",
+        "kind": "string",
+        "example": "<CHECK_UUID>",
+        "optional": true,
+        "note": "optional, if not included total statistics for all checks is shown"
+      }
+    ],
+    "fields": ["status", "last_ping"]
+  },
+  "homeassistant": {
+    "title": "Home Assistant",
+    "page": "homeassistant",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://homeassistant.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "access_token",
+        "secret": true
+      },
+      {
+        "name": "custom",
+        "kind": "yaml"
+      }
+    ],
+    "fields": ["people_home", "lights_on", "switches_on"]
+  },
+  "homebox": {
+    "title": "Homebox",
+    "page": "homebox",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://homebox.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["items", "totalWithWarranty", "locations", "labels", "users", "totalValue"]
+  },
+  "homebridge": {
+    "title": "Homebridge",
+    "page": "homebridge",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://homebridge.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["updates", "child_bridges"]
+  },
+  "iframe": {
+    "title": "iFrame",
+    "page": "iframe",
+    "options": [
+      {
+        "name": "name",
+        "kind": "string",
+        "example": "myIframe"
+      },
+      {
+        "name": "src",
+        "kind": "string",
+        "example": "http://example.com"
+      }
+    ],
+    "fields": []
+  },
+  "immich": {
+    "title": "Immich",
+    "page": "immich",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://immich.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "adminapikeyadminapikeyadminapikey",
+        "secret": true
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      }
+    ],
+    "fields": ["users", "photos", "videos", "storage"]
+  },
+  "jackett": {
+    "title": "Jackett",
+    "page": "jackett",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://jackett.host.or.ip"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "jackettadminpassword",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["configured", "errored"]
+  },
+  "jdownloader": {
+    "title": "JDownloader",
+    "page": "jdownloader",
+    "options": [
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "JDownloader Username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "JDownloader Password",
+        "secret": true
+      },
+      {
+        "name": "client",
+        "kind": "string",
+        "example": "Name of JDownloader Instance"
+      }
+    ],
+    "fields": ["downloadCount", "downloadTotalBytes", "downloadBytesRemaining", "downloadSpeed"]
+  },
+  "jellyfin": {
+    "title": "Jellyfin",
+    "page": "jellyfin",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://jellyfin.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      },
+      {
+        "name": "enableBlocks",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "enableNowPlaying",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to true"
+      },
+      {
+        "name": "enableUser",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "enableMediaControl",
+        "kind": "boolean",
+        "example": "false",
+        "optional": true,
+        "note": "optional, defaults to true"
+      },
+      {
+        "name": "showEpisodeNumber",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "expandOneStreamToTwoRows",
+        "kind": "boolean",
+        "example": "false",
+        "optional": true,
+        "note": "optional, defaults to true"
+      }
+    ],
+    "fields": ["movies", "series", "episodes", "songs", "albums"]
+  },
+  "jellystat": {
+    "title": "Jellystat",
+    "page": "jellystat",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://jellystat.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "days",
+        "kind": "number",
+        "example": "30",
+        "optional": true,
+        "note": "optional, defaults to 30"
+      }
+    ],
+    "fields": ["songs", "movies", "episodes", "other"]
+  },
+  "karakeep": {
+    "title": "Karakeep",
+    "page": "karakeep",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http[s]://karakeep.host.or.ip[:port]"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "karakeep_api_key",
+        "secret": true
+      }
+    ],
+    "fields": ["bookmarks", "favorites", "archived", "highlights", "lists", "tags"]
+  },
+  "kavita": {
+    "title": "Kavita",
+    "page": "kavita",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://kavita.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "kavitaapikey",
+        "optional": true,
+        "secret": true,
+        "note": "Optional, e.g. if not using username and password"
+      }
+    ],
+    "fields": ["seriesCount", "totalFiles"]
+  },
+  "komga": {
+    "title": "Komga",
+    "page": "komga",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://komga.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "komgaapikey",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["libraries", "series", "books"]
+  },
+  "komodo": {
+    "title": "Komodo",
+    "page": "komodo",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://komodo.hostname.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "K-xxxxxx...",
+        "secret": true
+      },
+      {
+        "name": "secret",
+        "kind": "string",
+        "example": "S-xxxxxx...",
+        "secret": true
+      },
+      {
+        "name": "showSummary",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, default: false. Takes precedence over showStacks"
+      },
+      {
+        "name": "showStacks",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, default: false"
+      }
+    ],
+    "fields": ["total", "running", "stopped", "unhealthy", "unknown"]
+  },
+  "kopia": {
+    "title": "Kopia",
+    "page": "kopia",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://kopia.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "snapshotHost",
+        "kind": "string",
+        "example": "hostname",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "snapshotPath",
+        "kind": "string",
+        "example": "path",
+        "optional": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["status", "size", "lastrun", "nextrun"]
+  },
+  "lidarr": {
+    "title": "Lidarr",
+    "page": "lidarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://lidarr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["wanted", "queued", "artists"]
+  },
+  "linkwarden": {
+    "title": "Linkwarden",
+    "page": "linkwarden",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://linkwarden.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "myApiKeyHere",
+        "secret": true,
+        "note": "On your Linkwarden install, go to Settings > Access Tokens. Generate a token."
+      }
+    ],
+    "fields": ["links", "collections", "tags"]
+  },
+  "lubelogger": {
+    "title": "LubeLogger",
+    "page": "lubelogger",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://lubelogger.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "lubeloggerusername"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "lubeloggerpassword",
+        "secret": true
+      },
+      {
+        "name": "vehicleID",
+        "kind": "number",
+        "example": "1",
+        "optional": true,
+        "note": "optional, changes to single-vehicle version"
+      }
+    ],
+    "fields": ["vehicles", "serviceRecords", "reminders"]
+  },
+  "mailcow": {
+    "title": "Mailcow",
+    "page": "mailcow",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://mailcow.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "mailcowapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["domains", "mailboxes", "mails", "storage"]
+  },
+  "maintainerr": {
+    "title": "Maintainerr",
+    "page": "maintainerr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://maintainerr.host.or.ip:port"
+      }
+    ],
+    "fields": [
+      "itemsHandled",
+      "episodesHandled",
+      "moviesHandled",
+      "showsHandled",
+      "seasonsHandled",
+      "reclaimable",
+      "movieReclaimable",
+      "showReclaimable",
+      "totalCapacity"
+    ]
+  },
+  "mastodon": {
+    "title": "Mastodon",
+    "page": "mastodon",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://mastodon.host.name"
+      }
+    ],
+    "fields": ["user_count", "status_count", "domain_count"]
+  },
+  "mealie": {
+    "title": "Mealie",
+    "page": "mealie",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://mealie-frontend.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "mealieapitoken",
+        "secret": true
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "only required if version > 1, defaults to 1"
+      }
+    ],
+    "fields": ["recipes", "users", "categories", "tags"]
+  },
+  "medusa": {
+    "title": "Medusa",
+    "page": "medusa",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://medusa.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "medusaapikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["wanted", "queued", "series"]
+  },
+  "mikrotik": {
+    "title": "Mikrotik",
+    "page": "mikrotik",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://mikrotik.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["uptime", "cpuLoad", "memoryUsed", "numberOfLeases"]
+  },
+  "minecraft": {
+    "title": "Minecraft",
+    "page": "minecraft",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "udp://minecraftserveripordomain:port"
+      }
+    ],
+    "fields": ["players", "version", "status", "latency"]
+  },
+  "miniflux": {
+    "title": "Miniflux",
+    "page": "miniflux",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://miniflux.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "minifluxapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["unread", "read"]
+  },
+  "mjpeg": {
+    "title": "MJPEG",
+    "page": "mjpeg",
+    "options": [
+      {
+        "name": "stream",
+        "kind": "string",
+        "example": "http://mjpeg.host.or.ip/webcam/stream"
+      }
+    ],
+    "fields": []
+  },
+  "moonraker": {
+    "title": "Moonraker (Klipper)",
+    "page": "moonraker",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://moonraker.host.or.ip:port"
+      }
+    ],
+    "fields": ["printer_state", "print_status", "print_progress", "layers"]
+  },
+  "mylar": {
+    "title": "Mylar3",
+    "page": "mylar",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://mylar3.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "yourmylar3apikey",
+        "secret": true
+      }
+    ],
+    "fields": ["series", "issues", "wanted"]
+  },
+  "myspeed": {
+    "title": "MySpeed",
+    "page": "myspeed",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://myspeed.host.or.ip:port"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "note": "only required if password is set"
+      }
+    ],
+    "fields": ["ping", "download", "upload"]
+  },
+  "navidrome": {
+    "title": "Navidrome",
+    "page": "navidrome",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://navidrome.host.or.ip:port"
+      },
+      {
+        "name": "user",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "token",
+        "kind": "string",
+        "example": "token",
+        "secret": true,
+        "note": "md5(password + salt)"
+      },
+      {
+        "name": "salt",
+        "kind": "string",
+        "example": "randomsalt"
+      }
+    ],
+    "fields": []
+  },
+  "netalertx": {
+    "title": "NetAlertX",
+    "page": "netalertx",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://ip:port",
+        "note": "use backend port for widget version 2+"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "yournetalertxapitoken",
+        "secret": true
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      }
+    ],
+    "fields": ["total", "connected", "new_devices", "down_alerts"]
+  },
+  "netbird": {
+    "title": "NetBird",
+    "page": "netbird",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://netbird.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "netbirdpersonalaccesstoken",
+        "secret": true
+      }
+    ],
+    "fields": ["online", "users", "login_expired"]
+  },
+  "netdata": {
+    "title": "Netdata",
+    "page": "netdata",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://netdata.host.or.ip"
+      }
+    ],
+    "fields": ["warnings", "criticals"]
+  },
+  "nextcloud": {
+    "title": "Nextcloud",
+    "page": "nextcloud",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://nextcloud.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "token",
+        "secret": true
+      }
+    ],
+    "fields": ["cpuload", "memoryusage", "freespace", "activeusers", "numfiles", "numshares"]
+  },
+  "nextdns": {
+    "title": "NextDNS",
+    "page": "nextdns",
+    "options": [
+      {
+        "name": "profile",
+        "kind": "string",
+        "example": "profileid"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "yourapikeyhere",
+        "secret": true
+      }
+    ],
+    "fields": []
+  },
+  "npm": {
+    "title": "Nginx Proxy Manager",
+    "page": "nginx-proxy-manager",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://npm.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "view_only_username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "view_only_password",
+        "secret": true
+      }
+    ],
+    "fields": ["enabled", "disabled", "total"]
+  },
+  "ntfy": {
+    "title": "ntfy",
+    "page": "ntfy",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://ntfy.host.or.ip:port",
+        "note": "required"
+      },
+      {
+        "name": "topic",
+        "kind": "string",
+        "example": "mytopic",
+        "note": "required"
+      }
+    ],
+    "fields": ["title", "message", "priority", "lastReceived", "tags"]
+  },
+  "nzbget": {
+    "title": "NZBget",
+    "page": "nzbget",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://nzbget.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "controlusername"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "controlpassword",
+        "secret": true
+      }
+    ],
+    "fields": ["rate", "remaining", "downloaded"]
+  },
+  "octoprint": {
+    "title": "OctoPrint",
+    "page": "octoprint",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://octoprint.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "youroctoprintapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["printer_state", "temp_tool", "temp_bed", "job_completion"]
+  },
+  "omada": {
+    "title": "Omada",
+    "page": "omada",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://omada.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "site",
+        "kind": "string",
+        "example": "sitename"
+      }
+    ],
+    "fields": ["connectedAp", "activeUser", "alerts", "connectedGateways", "connectedSwitches"]
+  },
+  "ombi": {
+    "title": "Ombi",
+    "page": "ombi",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://ombi.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["pending", "approved", "available"]
+  },
+  "opendtu": {
+    "title": "OpenDTU",
+    "page": "opendtu",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://opendtu.host.or.ip"
+      }
+    ],
+    "fields": ["yieldDay", "relativePower", "absolutePower", "limit"]
+  },
+  "openmediavault": {
+    "title": "OpenMediaVault",
+    "page": "openmediavault",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://omv.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "admin"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "pass",
+        "secret": true
+      },
+      {
+        "name": "method",
+        "kind": "string",
+        "example": "services.getStatus",
+        "note": "required"
+      }
+    ],
+    "fields": ["running", "stopped", "total", "passed", "failed", "downloading"]
+  },
+  "openwrt": {
+    "title": "OpenWRT",
+    "page": "openwrt",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "homepage"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "pass",
+        "secret": true
+      },
+      {
+        "name": "interfaceName",
+        "kind": "string",
+        "example": "eth0",
+        "optional": true,
+        "note": "optional"
+      }
+    ],
+    "fields": []
+  },
+  "opnsense": {
+    "title": "OPNSense",
+    "page": "opnsense",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://opnsense.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "key"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "secret",
+        "secret": true
+      },
+      {
+        "name": "wan",
+        "kind": "string",
+        "example": "opt1",
+        "optional": true,
+        "note": "optional, defaults to wan"
+      }
+    ],
+    "fields": ["cpu", "memory", "wanUpload", "wanDownload"]
+  },
+  "pangolin": {
+    "title": "Pangolin",
+    "page": "pangolin",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://api.pangolin.net"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "your-api-key",
+        "secret": true
+      },
+      {
+        "name": "org",
+        "kind": "string",
+        "example": "your-org-id"
+      }
+    ],
+    "fields": ["sites", "resources", "targets", "traffic", "in", "out"]
+  },
+  "paperlessngx": {
+    "title": "Paperless-ngx",
+    "page": "paperlessngx",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://paperlessngx.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      }
+    ],
+    "fields": ["total", "inbox"]
+  },
+  "peanut": {
+    "title": "PeaNUT",
+    "page": "peanut",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://peanut.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "nameofyourups",
+        "secret": true
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "note": "only needed if set"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "note": "only needed if set"
+      }
+    ],
+    "fields": ["battery_charge", "ups_load", "ups_status"]
+  },
+  "pfsense": {
+    "title": "pfSense",
+    "page": "pfsense",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://pfsense.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "user",
+        "optional": true,
+        "note": "optional, or API key"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "pass",
+        "optional": true,
+        "secret": true,
+        "note": "optional, or API key"
+      },
+      {
+        "name": "headers",
+        "kind": "yaml"
+      },
+      {
+        "name": "wan",
+        "kind": "string",
+        "example": "igb0"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, defaults to 1 for api v1"
+      }
+    ],
+    "fields": ["load", "memory", "temp", "wanStatus", "wanIP", "disk"]
+  },
+  "photoprism": {
+    "title": "PhotoPrism",
+    "page": "photoprism",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://photoprism.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "admin",
+        "note": "required only if using username/password"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "note": "required only if using username/password"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "secret": true,
+        "note": "required only if using app passwords"
+      }
+    ],
+    "fields": ["albums", "photos", "videos", "people"]
+  },
+  "pihole": {
+    "title": "PiHole",
+    "page": "pihole",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://pi.hole.or.ip"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "6",
+        "optional": true,
+        "note": "required if running v6 or higher, defaults to 5"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "yourpiholeapikey",
+        "optional": true,
+        "secret": true,
+        "note": "optional, in v6 can be your password or app password"
+      }
+    ],
+    "fields": ["queries", "blocked", "blocked_percent", "gravity"]
+  },
+  "plantit": {
+    "title": "Plant-it",
+    "page": "plantit",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://plant-it.host.or.ip:port",
+        "note": "api port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "plantit-api-key",
+        "secret": true
+      }
+    ],
+    "fields": ["events", "plants", "photos", "species"]
+  },
+  "plex": {
+    "title": "Plex",
+    "page": "plex",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://plex.host.or.ip:32400"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "mytokenhere",
+        "secret": true,
+        "note": "see https://www.plexopedia.com/plex-media-server/general/plex-token/"
+      }
+    ],
+    "fields": ["streams", "albums", "movies", "tv"]
+  },
+  "portainer": {
+    "title": "Portainer",
+    "page": "portainer",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://portainer.host.or.ip:9443"
+      },
+      {
+        "name": "env",
+        "kind": "number",
+        "example": "1"
+      },
+      {
+        "name": "kubernetes",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "ptr_accesskeyaccesskeyaccesskeyaccesskey",
+        "secret": true
+      }
+    ],
+    "fields": []
+  },
+  "prometheus": {
+    "title": "Prometheus",
+    "page": "prometheus",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://prometheushost:port"
+      }
+    ],
+    "fields": ["targets_up", "targets_down", "targets_total"]
+  },
+  "prometheusmetric": {
+    "title": "Prometheus Metric",
+    "page": "prometheusmetric",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://prometheus.host.or.ip"
+      },
+      {
+        "name": "refreshInterval",
+        "kind": "number",
+        "example": "10000",
+        "optional": true,
+        "note": "optional - in milliseconds, defaults to 10s"
+      },
+      {
+        "name": "metrics",
+        "kind": "yaml"
+      }
+    ],
+    "fields": []
+  },
+  "prowlarr": {
+    "title": "Prowlarr",
+    "page": "prowlarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://prowlarr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["numberOfGrabs", "numberOfQueries", "numberOfFailGrabs", "numberOfFailQueries"]
+  },
+  "proxmox": {
+    "title": "Proxmox",
+    "page": "proxmox",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://proxmox.host.or.ip:8006"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "api_token_id"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "api_token_secret",
+        "secret": true
+      },
+      {
+        "name": "node",
+        "kind": "string",
+        "example": "pve-1",
+        "optional": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["vms", "lxc", "resources.cpu", "resources.mem"]
+  },
+  "proxmoxbackupserver": {
+    "title": "Proxmox Backup Server",
+    "page": "proxmoxbackupserver",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://proxmoxbackupserver.host:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "api_token_id"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "api_token_secret",
+        "secret": true
+      },
+      {
+        "name": "datastore",
+        "kind": "string",
+        "example": "datastore_name",
+        "optional": true,
+        "note": "optional; if omitted, will display a combination of all datastores used / total"
+      }
+    ],
+    "fields": ["datastore_usage", "failed_tasks_24h", "cpu_usage", "memory_usage"]
+  },
+  "pterodactyl": {
+    "title": "Pterodactyl",
+    "page": "pterodactyl",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://pterodactylhost:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "pterodactylapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["nodes", "servers"]
+  },
+  "pulse": {
+    "title": "Pulse",
+    "page": "pulse",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://pulse.host.or.ip:7655"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "your-api-token",
+        "secret": true,
+        "note": "`monitoring:read` scope is required"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "required for Pulse v6, defaults to 1"
+      }
+    ],
+    "fields": ["nodes", "vms", "lxcs"]
+  },
+  "pyload": {
+    "title": "Pyload",
+    "page": "pyload",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://pyload.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "note": "only needed if set"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "pyloadapikey",
+        "secret": true,
+        "note": "only needed if set, takes precedence over username/password"
+      }
+    ],
+    "fields": ["speed", "active", "queue", "total"]
+  },
+  "qbittorrent": {
+    "title": "qBittorrent",
+    "page": "qbittorrent",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://qbittorrent.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "qbt_apikey",
+        "secret": true,
+        "note": "required if using API key instead of username/password"
+      },
+      {
+        "name": "enableLeechProgress",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "enableLeechSize",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      }
+    ],
+    "fields": ["leech", "download", "seed", "upload", "complete"]
+  },
+  "qnap": {
+    "title": "QNAP",
+    "page": "qnap",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://qnap.host.or.ip:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "user"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "pass",
+        "secret": true
+      }
+    ],
+    "fields": ["cpuUsage", "memUsage", "systemTempC", "poolUsage", "volumeUsage"]
+  },
+  "qui": {
+    "title": "qui",
+    "page": "qui",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://qui.host.or.ip:7476"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "quiapikeyquiapikeyquiapikey",
+        "secret": true
+      },
+      {
+        "name": "instance",
+        "kind": "number",
+        "example": "1",
+        "optional": true,
+        "note": "optional; omit for aggregated stats across all instances"
+      }
+    ],
+    "fields": ["leech", "download", "seed", "upload", "total", "errored", "ratio", "freeSpace"]
+  },
+  "radarr": {
+    "title": "Radarr",
+    "page": "radarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://radarr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "enableQueue",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      }
+    ],
+    "fields": ["wanted", "missing", "queued", "movies"]
+  },
+  "readarr": {
+    "title": "Readarr",
+    "page": "readarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://readarr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["wanted", "queued", "books"]
+  },
+  "romm": {
+    "title": "Romm",
+    "page": "romm",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://romm.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "rmm_yourtoken",
+        "secret": true,
+        "note": "or username / password (v5.5.0+)"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "note": "required if no token (v5.5.0+)"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "note": "required if no token (v5.5.0+)"
+      }
+    ],
+    "fields": ["platforms", "totalRoms", "saves", "states", "screenshots", "totalfilesize"]
+  },
+  "rutorrent": {
+    "title": "ruTorrent",
+    "page": "rutorrent",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://rutorrent.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "optional, false if not used"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "optional, false if not used"
+      }
+    ],
+    "fields": ["active", "upload", "download"]
+  },
+  "sabnzbd": {
+    "title": "SABnzbd",
+    "page": "sabnzbd",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://sabnzbd.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["rate", "queue", "timeleft"]
+  },
+  "scrutiny": {
+    "title": "Scrutiny",
+    "page": "scrutiny",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://scrutiny.host.or.ip"
+      }
+    ],
+    "fields": ["passed", "failed", "unknown"]
+  },
+  "seerr": {
+    "title": "Seerr Widget",
+    "page": "seerr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://seerr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["pending", "approved", "available", "completed", "processing", "issues"]
+  },
+  "slskd": {
+    "title": "Slskd",
+    "page": "slskd",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http[s]://slskd.host.or.ip[:5030]"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "generatedapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["slskStatus", "updateStatus", "downloads", "uploads", "sharedFiles"]
+  },
+  "sonarr": {
+    "title": "Sonarr",
+    "page": "sonarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://sonarr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "enableQueue",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      }
+    ],
+    "fields": ["wanted", "queued", "series"]
+  },
+  "sparkyfitness": {
+    "title": "SparkyFitness",
+    "page": "sparkyfitness",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://sparkyfitness.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["eaten", "burned", "remaining", "steps"]
+  },
+  "speedtest": {
+    "title": "Speedtest Tracker",
+    "page": "speedtest-tracker",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://speedtest.host.or.ip"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "1",
+        "optional": true,
+        "note": "optional, default is 1"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "speedtestapikey",
+        "secret": true,
+        "note": "required for version 2"
+      },
+      {
+        "name": "bitratePrecision",
+        "kind": "number",
+        "example": "3",
+        "optional": true,
+        "note": "optional, default is 0"
+      }
+    ],
+    "fields": ["download", "upload", "ping"]
+  },
+  "spoolman": {
+    "title": "Spoolman",
+    "page": "spoolman",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://spoolman.host.or.ip"
+      },
+      {
+        "name": "spoolIds",
+        "kind": "yaml",
+        "optional": true,
+        "note": "optional"
+      }
+    ],
+    "fields": []
+  },
+  "sportarr": {
+    "title": "Sportarr",
+    "page": "sportarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://sportarr.host.or.ip:1867"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "sportarrapikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["wanted", "queued", "leagues"]
+  },
+  "stash": {
+    "title": "Stash",
+    "page": "stash",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://stash.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "stashapikey",
+        "secret": true
+      }
+    ],
+    "fields": [
+      "scenes",
+      "scenesPlayed",
+      "playCount",
+      "playDuration",
+      "sceneSize",
+      "sceneDuration",
+      "images",
+      "imageSize",
+      "galleries",
+      "performers",
+      "studios",
+      "movies",
+      "tags",
+      "oCount"
+    ]
+  },
+  "stocks": {
+    "title": "Stocks",
+    "page": "stocks",
+    "options": [
+      {
+        "name": "provider",
+        "kind": "string",
+        "example": "finnhub"
+      },
+      {
+        "name": "showUSMarketStatus",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to true"
+      },
+      {
+        "name": "watchlist",
+        "kind": "yaml"
+      }
+    ],
+    "fields": []
+  },
+  "strelaysrv": {
+    "title": "Syncthing Relay Server",
+    "page": "syncthing-relay-server",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://syncthing.host.or.ip:22070"
+      }
+    ],
+    "fields": ["numActiveSessions", "numConnections", "bytesProxied"]
+  },
+  "suwayomi": {
+    "title": "Suwayomi",
+    "page": "suwayomi",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://suwayomi.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      },
+      {
+        "name": "category",
+        "kind": "number",
+        "example": "0",
+        "optional": true,
+        "note": "optional, defaults to all categories"
+      }
+    ],
+    "fields": []
+  },
+  "swagdashboard": {
+    "title": "SWAG Dashboard",
+    "page": "swagdashboard",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://swagdashboard.host.or.ip:adminport",
+        "optional": true,
+        "note": "default port is 81"
+      }
+    ],
+    "fields": ["proxied", "auth", "outdated", "banned"]
+  },
+  "syncthing": {
+    "title": "Syncthing",
+    "page": "syncthing",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://syncthing.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "syncthingapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["connected", "synced", "errors", "storage"]
+  },
+  "tailscale": {
+    "title": "Tailscale",
+    "page": "tailscale",
+    "options": [
+      {
+        "name": "deviceid",
+        "kind": "string",
+        "example": "deviceid"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "tailscalekey",
+        "secret": true
+      }
+    ],
+    "fields": [
+      "address",
+      "last_seen",
+      "expires",
+      "user",
+      "hostname",
+      "name",
+      "client_version",
+      "os",
+      "created",
+      "authorized",
+      "is_external",
+      "update_available",
+      "tags"
+    ]
+  },
+  "tandoor": {
+    "title": "Tandoor",
+    "page": "tandoor",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://tandoor-frontend.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "tandoor-api-token",
+        "secret": true
+      }
+    ],
+    "fields": ["users", "recipes", "keywords"]
+  },
+  "tautulli": {
+    "title": "Tautulli (Plex)",
+    "page": "plex-tautulli",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://tautulli.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "enableUser",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "showEpisodeNumber",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "expandOneStreamToTwoRows",
+        "kind": "boolean",
+        "example": "false",
+        "optional": true,
+        "note": "optional, defaults to true"
+      }
+    ],
+    "fields": []
+  },
+  "tdarr": {
+    "title": "Tdarr",
+    "page": "tdarr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://tdarr.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "tdarrapikey",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["queue", "processed", "errored", "saved"]
+  },
+  "technitium": {
+    "title": "Technitium DNS Server",
+    "page": "technitium",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "<url to dns server>"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "biglongapitoken",
+        "secret": true
+      },
+      {
+        "name": "node",
+        "kind": "string",
+        "example": "<node dns name or cluster>",
+        "optional": true,
+        "note": "optional, defaults to current node"
+      },
+      {
+        "name": "range",
+        "kind": "string",
+        "example": "LastDay",
+        "optional": true,
+        "note": "optional, defaults to LastHour"
+      }
+    ],
+    "fields": [
+      "totalQueries",
+      "totalNoError",
+      "totalServerFailure",
+      "totalNxDomain",
+      "totalRefused",
+      "totalAuthoritative",
+      "totalRecursive",
+      "totalCached",
+      "totalBlocked",
+      "totalDropped",
+      "totalClients"
+    ]
+  },
+  "tracearr": {
+    "title": "Tracearr",
+    "page": "tracearr",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://tracearr.host.or.ip:3000"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "view",
+        "kind": "string",
+        "example": "both",
+        "optional": true,
+        "note": "optional, \"summary\", \"details\", or \"both\", defaults to \"details\""
+      },
+      {
+        "name": "enableUser",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "showEpisodeNumber",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "expandOneStreamToTwoRows",
+        "kind": "boolean",
+        "example": "false",
+        "optional": true,
+        "note": "optional, defaults to true"
+      }
+    ],
+    "fields": ["streams", "transcodes", "directplay", "bitrate"]
+  },
+  "traefik": {
+    "title": "Traefik",
+    "page": "traefik",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://traefik.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["routers", "services", "middleware"]
+  },
+  "transmission": {
+    "title": "Transmission",
+    "page": "transmission",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://transmission.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true
+      },
+      {
+        "name": "rpcUrl",
+        "kind": "string",
+        "example": "/transmission/",
+        "optional": true,
+        "note": "Optional. Matches the value of \"rpc-url\" in your Transmission's settings.json file"
+      }
+    ],
+    "fields": ["leech", "download", "seed", "upload"]
+  },
+  "trilium": {
+    "title": "Trilium",
+    "page": "trilium",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://trilium.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "etapi_token",
+        "secret": true
+      }
+    ],
+    "fields": ["version", "notesCount", "dbSize"]
+  },
+  "truenas": {
+    "title": "TrueNas",
+    "page": "truenas",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://truenas.host.or.ip"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, defaults to 1"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "user",
+        "note": "not required if using api key"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "pass",
+        "secret": true,
+        "note": "not required if using api key"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "yourtruenasapikey",
+        "secret": true,
+        "note": "not required if using username / password"
+      },
+      {
+        "name": "enablePools",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "nasType",
+        "kind": "string",
+        "example": "scale",
+        "optional": true,
+        "note": "defaults to scale, must be set to 'core' if using enablePools with TrueNAS Core"
+      }
+    ],
+    "fields": ["load", "uptime", "alerts"]
+  },
+  "tubearchivist": {
+    "title": "Tube Archivist",
+    "page": "tubearchivist",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://tubearchivist.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "tubearchivistapikey",
+        "secret": true
+      }
+    ],
+    "fields": ["downloads", "videos", "channels", "playlists"]
+  },
+  "unifi": {
+    "title": "Unifi Controller",
+    "page": "unifi-controller",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://unifi.host.or.ip:port"
+      },
+      {
+        "name": "site",
+        "kind": "string",
+        "example": "Site Name",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "user"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "pass",
+        "secret": true
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "unifiapikey",
+        "secret": true,
+        "note": "required if using API key instead of username/password"
+      }
+    ],
+    "fields": ["uptime", "wan", "lan", "lan_users", "lan_devices", "wlan", "wlan_users", "wlan_devices"]
+  },
+  "unifi_drive": {
+    "title": "UniFi Drive",
+    "page": "unifi-drive",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://unifi.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "your_username"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "your_password",
+        "secret": true
+      }
+    ],
+    "fields": ["total", "used", "available", "status"]
+  },
+  "unmanic": {
+    "title": "Unmanic",
+    "page": "unmanic",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://unmanic.host.or.ip:port"
+      }
+    ],
+    "fields": ["active_workers", "total_workers", "records_total"]
+  },
+  "unraid": {
+    "title": "Unraid",
+    "page": "unraid",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://unraid.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "api-key",
+        "secret": true
+      },
+      {
+        "name": "pool1",
+        "kind": "string",
+        "example": "pool1name",
+        "note": "required only if using pool1 fields"
+      },
+      {
+        "name": "pool2",
+        "kind": "string",
+        "example": "pool2name",
+        "note": "required only if using pool2 fields"
+      },
+      {
+        "name": "pool3",
+        "kind": "string",
+        "example": "pool3name",
+        "note": "required only if using pool3 fields"
+      },
+      {
+        "name": "pool4",
+        "kind": "string",
+        "example": "pool4name",
+        "note": "required only if using pool4 fields"
+      }
+    ],
+    "fields": [
+      "cpu",
+      "memoryPercent",
+      "memoryAvailable",
+      "memoryUsed",
+      "notifications",
+      "arrayFree",
+      "arrayUsedSpace",
+      "arrayUsedPercent",
+      "status",
+      "pool1UsedSpace",
+      "pool1FreeSpace",
+      "pool1UsedPercent",
+      "pool2UsedSpace",
+      "pool2FreeSpace",
+      "pool2UsedPercent",
+      "pool3UsedSpace",
+      "pool3FreeSpace",
+      "pool3UsedPercent",
+      "pool4UsedSpace",
+      "pool4FreeSpace",
+      "pool4UsedPercent"
+    ]
+  },
+  "uptimekuma": {
+    "title": "Uptime Kuma",
+    "page": "uptime-kuma",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://uptimekuma.host.or.ip:port"
+      },
+      {
+        "name": "slug",
+        "kind": "string",
+        "example": "statuspageslug"
+      }
+    ],
+    "fields": ["up", "down", "uptime", "incident"]
+  },
+  "uptimerobot": {
+    "title": "UptimeRobot",
+    "page": "uptimerobot",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://api.uptimerobot.com"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "uptimerobotapitoken",
+        "secret": true
+      }
+    ],
+    "fields": ["status", "uptime", "lastDown", "downDuration", "sitesUp", "sitesDown"]
+  },
+  "urbackup": {
+    "title": "UrBackup",
+    "page": "urbackup",
+    "options": [
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "urbackupUsername"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "urbackupPassword",
+        "secret": true
+      },
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://urbackupUrl:55414"
+      },
+      {
+        "name": "maxDays",
+        "kind": "number",
+        "example": "5",
+        "optional": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["ok", "errored", "noRecent", "totalUsed"]
+  },
+  "vikunja": {
+    "title": "Vikunja",
+    "page": "vikunja",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http[s]://vikunja.host.or.ip[:port]"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "vikunjaapikey",
+        "secret": true
+      },
+      {
+        "name": "enableTaskList",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true,
+        "note": "optional, defaults to false"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, defaults to 1"
+      }
+    ],
+    "fields": ["projects", "tasks7d", "tasksOverdue", "tasksInProgress"]
+  },
+  "wallos": {
+    "title": "Wallos",
+    "page": "wallos",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://wallos.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      }
+    ],
+    "fields": [
+      "activeSubscriptions",
+      "nextRenewingSubscription",
+      "previousMonthlyCost",
+      "thisMonthlyCost",
+      "nextMonthlyCost"
+    ]
+  },
+  "watchtower": {
+    "title": "Watchtower",
+    "page": "watchtower",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://your-ip-address:8080"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "demotoken",
+        "secret": true
+      }
+    ],
+    "fields": ["containers_scanned", "containers_updated", "containers_failed"]
+  },
+  "wgeasy": {
+    "title": "Wg-Easy",
+    "page": "wgeasy",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://wg.easy.or.ip"
+      },
+      {
+        "name": "version",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional, default is 1"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "yourwgusername",
+        "note": "required for v15 and above"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "yourwgeasypassword",
+        "secret": true
+      },
+      {
+        "name": "threshold",
+        "kind": "number",
+        "example": "2",
+        "optional": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["connected", "enabled", "disabled", "total"]
+  },
+  "whatsupdocker": {
+    "title": "What's Up Docker",
+    "page": "whatsupdocker",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://whatsupdocker:port"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "bearer-token",
+        "optional": true,
+        "secret": true,
+        "note": "optional, takes precedence over username/password"
+      }
+    ],
+    "fields": ["monitoring", "updates"]
+  },
+  "xteve": {
+    "title": "Xteve",
+    "page": "xteve",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://xteve.host.or.ip"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "username",
+        "optional": true,
+        "note": "optional"
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true,
+        "note": "optional"
+      }
+    ],
+    "fields": ["streams_all", "streams_active", "streams_xepg"]
+  },
+  "yourspotify": {
+    "title": "Your Spotify",
+    "page": "yourspotify",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://your-spotify-server.host.or.ip",
+        "note": "if using lsio image, add /api/"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "apikeyapikeyapikeyapikeyapikey",
+        "secret": true
+      },
+      {
+        "name": "interval",
+        "kind": "string",
+        "example": "month",
+        "optional": true,
+        "note": "optional, defaults to week"
+      }
+    ],
+    "fields": ["songs", "time", "artists"]
+  },
+  "zabbix": {
+    "title": "Zabbix",
+    "page": "zabbix",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://zabbix.host.or.ip/zabbix"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "your-api-key",
+        "secret": true
+      }
+    ],
+    "fields": ["unclassified", "information", "warning", "average", "high", "disaster"]
+  }
+}

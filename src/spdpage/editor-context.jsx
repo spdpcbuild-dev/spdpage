@@ -1,0 +1,215 @@
+import { useRouter } from "next/router";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { useSWRConfig } from "swr";
+
+import { request, useAppearance } from "./context";
+
+const inactive = { editing: false };
+
+export const EditorContext = createContext(inactive);
+
+export const useEditor = () => useContext(EditorContext);
+
+const errors = {
+  changed: "errChanged",
+  yaml: "errYaml",
+  name: "errName",
+  exists: "errExists",
+  write: "errWrite",
+  nothing: "errNothing",
+  shape: "errShape",
+  secret: "errSecret",
+  backupPassword: "errBackupPassword",
+  notBackup: "errNotBackup",
+  tooLarge: "errTooLarge",
+  short: "short",
+};
+
+const json = (method, body) => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+function findEntry(items, group, name) {
+  for (const item of items) {
+    if (item.group && item.name === group) {
+      const found = item.items.find((child) => !child.group && child.name === name);
+      if (found) return found;
+    }
+    if (item.group) {
+      const inner = findEntry(item.items, group, name);
+      if (inner) return inner;
+    }
+  }
+  return null;
+}
+
+export function EditorProvider({ children }) {
+  const { access, loadAccess, available } = useAppearance();
+  const router = useRouter();
+  const { mutate } = useSWRConfig();
+  const [editing, setEditing] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [view, setView] = useState({ page: "home" });
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    const result = await request("/api/spdpage/config").catch(() => null);
+    if (result?.ok) {
+      setData(result.data);
+      return result.data;
+    }
+    if (result?.status === 401) await loadAccess();
+    else setError({ key: "offline" });
+    return null;
+  }, [loadAccess]);
+
+  // Show the new configuration without reloading the page.
+  const refreshPage = useCallback(async () => {
+    try {
+      const { data: current } = await request("/api/hash");
+      if (current.hash) localStorage.setItem("hash", current.hash);
+    } catch {
+      // the page then reloads itself when it next notices the change
+    }
+    await router.replace(router.asPath, undefined, { scroll: false });
+    await Promise.all(
+      ["/api/services", "/api/bookmarks", "/api/widgets", "/api/validate", "/api/spdpage/hosts"].map((key) =>
+        mutate(key),
+      ),
+    );
+  }, [mutate, router]);
+
+  const send = useCallback(
+    async (url, options, quiet) => {
+      setBusy(true);
+      setError(null);
+      try {
+        const result = await request(url, options);
+        if (result.ok) {
+          if (!quiet) await refreshPage();
+          return result.data;
+        }
+        if (result.status === 401) await loadAccess();
+        else {
+          setError({
+            key: errors[result.data.error] ?? "errWrite",
+            detail: result.data.detail,
+            code: result.data.error,
+          });
+          if (result.data.error === "changed") await load();
+        }
+      } catch {
+        setError({ key: "offline" });
+      } finally {
+        setBusy(false);
+      }
+      return null;
+    },
+    [load, loadAccess, refreshPage],
+  );
+
+  const run = useCallback(
+    async (change) => {
+      const result = await send("/api/spdpage/config", json("POST", { ...change, revision: data?.revision }));
+      if (result) setData(result);
+      return Boolean(result);
+    },
+    [data, send],
+  );
+
+  const undo = useCallback(async () => {
+    const result = await send("/api/spdpage/config", { method: "DELETE" });
+    if (result) setData(result);
+  }, [send]);
+
+  const go = useCallback((next) => {
+    setError(null);
+    setView(next);
+  }, []);
+
+  const start = useCallback(
+    async (next = { page: "home" }) => {
+      setEditing(true);
+      setOpen(true);
+      go(next);
+      await loadAccess();
+      await load();
+    },
+    [go, load, loadAccess],
+  );
+
+  const stop = useCallback(() => {
+    setEditing(false);
+    setOpen(false);
+  }, []);
+
+  const openService = useCallback(
+    async (group, name) => {
+      const current = data ?? (await load());
+      const entry = findEntry(current?.services ?? [], group, name);
+      setOpen(true);
+      go(entry ? { page: "service", entry } : { page: "home" });
+    },
+    [data, go, load],
+  );
+
+  const openHost = useCallback(
+    async (name) => {
+      const current = data ?? (await load());
+      const entry = current?.hosts.find((host) => host.name === name);
+      setOpen(true);
+      go(entry ? { page: "host", entry } : { page: "hosts" });
+    },
+    [data, go, load],
+  );
+
+  const value = useMemo(
+    () =>
+      available
+        ? {
+            editing,
+            open,
+            view,
+            data,
+            error,
+            busy,
+            access,
+            go,
+            start,
+            stop,
+            load,
+            run,
+            undo,
+            send,
+            openService,
+            openHost,
+            close: () => setOpen(false),
+          }
+        : inactive,
+    [
+      available,
+      editing,
+      open,
+      view,
+      data,
+      error,
+      busy,
+      access,
+      go,
+      start,
+      stop,
+      load,
+      run,
+      undo,
+      send,
+      openService,
+      openHost,
+    ],
+  );
+
+  return <EditorContext.Provider value={value}>{children}</EditorContext.Provider>;
+}

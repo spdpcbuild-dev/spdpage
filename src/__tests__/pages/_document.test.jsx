@@ -19,7 +19,7 @@ describe("pages/_document", () => {
     const html = renderToStaticMarkup(<Document />);
 
     expect(html).toContain('meta name="mobile-web-app-capable" content="yes"');
-    expect(html).toContain('link rel="manifest" href="/site.webmanifest?v=4"');
+    expect(html).toContain('link rel="manifest" href="/site.webmanifest?v=5"');
     expect(html).toContain('link rel="preload" href="/api/config/custom.css" as="style"');
     expect(html).toContain('link rel="stylesheet" href="/api/config/custom.css"');
     expect(html).toContain('data-testid="main"');

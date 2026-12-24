@@ -1,11 +1,12 @@
 import ResolvedIcon from "components/resolvedicon";
 import { useEffect, useRef, useState } from "react";
-import { MdClose, MdLink, MdOutlineWallpaper, MdPalette, MdSearch } from "react-icons/md";
+import { MdEdit, MdLink, MdPalette, MdSearch } from "react-icons/md";
 
 import { useAppearance } from "../context";
+import { useEditor } from "../editor-context";
 import useText from "../text";
 
-import AppearancePanel from "./appearance-panel";
+import EditorPanel from "./editor-panel";
 
 function Links({ group, target }) {
   return group.bookmarks.map((bookmark) => (
@@ -26,8 +27,8 @@ function Links({ group, target }) {
 export default function Bar({ title, bookmarks, settings, onSearch }) {
   const text = useText();
   const { active, appearance, themes, theme, change } = useAppearance();
+  const { editing, open: editorOpen, start, stop } = useEditor();
   const [menu, setMenu] = useState(null);
-  const [panel, setPanel] = useState(false);
   const bar = useRef(null);
   const groups = appearance.bookmarks === "menu" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
 
@@ -47,22 +48,7 @@ export default function Bar({ title, bookmarks, settings, onSearch }) {
     };
   }, [menu]);
 
-  // The classic look keeps Homepage's own page and only adds the way back.
-  if (!active) {
-    return (
-      <>
-        <button
-          type="button"
-          className="sp-classic-button"
-          aria-label={text("appearance")}
-          onClick={() => setPanel(true)}
-        >
-          <MdOutlineWallpaper />
-        </button>
-        {panel && <AppearancePanel onClose={() => setPanel(false)} />}
-      </>
-    );
-  }
+  if (!active) return null;
 
   const next = themes[(themes.indexOf(theme) + 1) % themes.length];
   const toggle = (id) => setMenu(menu === id ? null : id);
@@ -129,14 +115,17 @@ export default function Bar({ title, bookmarks, settings, onSearch }) {
       <button
         type="button"
         className="sp-button"
-        aria-label={text("appearance")}
-        aria-expanded={panel}
-        onClick={() => setPanel(!panel)}
+        aria-label={text(editing ? "editDone" : "edit")}
+        aria-pressed={editing}
+        onClick={() => {
+          if (editing && editorOpen) stop();
+          else start();
+        }}
       >
-        {panel ? <MdClose /> : <MdOutlineWallpaper />}
-        <span className="sp-label">{text("appearance")}</span>
+        <MdEdit />
+        <span className="sp-label">{text("edit")}</span>
       </button>
-      {panel && <AppearancePanel onClose={() => setPanel(false)} />}
+      <EditorPanel />
     </header>
   );
 }

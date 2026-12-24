@@ -5,7 +5,10 @@ import { useEffect, useState } from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
 import { useAppearance } from "../context";
+import { useEditor } from "../editor-context";
 import useText from "../text";
+
+import Hosts from "./hosts";
 
 const storageKey = "spdpage-sections";
 
@@ -14,11 +17,20 @@ function countServices(group) {
 }
 
 function Tiles({ group, depth = 0 }) {
+  const { editing, openService } = useEditor();
+  // While editing, a tap opens the form in place of the link.
+  const intercept = (event) => {
+    const name = event.target.closest(".service")?.dataset.name;
+    if (!editing || !name) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openService(group.name, name);
+  };
   return (
     <>
       {depth > 0 && <h3 className="sp-subgroup">{group.name}</h3>}
       {group.services.length > 0 && (
-        <ul className="sp-tiles services-list">
+        <ul className="sp-tiles services-list" onClickCapture={intercept}>
           {group.services.map((service) => (
             <Item
               key={[service.container, service.app, service.name].filter(Boolean).join("-")}
@@ -35,8 +47,9 @@ function Tiles({ group, depth = 0 }) {
   );
 }
 
-export default function Sections({ groups, settings }) {
+export default function Sections({ groups, settings, hosts }) {
   const text = useText();
+  const { editing } = useEditor();
   const { appearance } = useAppearance();
   const [changed, setChanged] = useState({});
 
@@ -71,7 +84,8 @@ export default function Sections({ groups, settings }) {
   const allOpen = foldable.every((group) => isOpen(group.name));
 
   return (
-    <div className="sp-content">
+    <div className="sp-content" data-editing={editing}>
+      <Hosts hosts={hosts} />
       {foldable.length > 1 && (
         <div className="sp-chips">
           {foldable.map((group) => (

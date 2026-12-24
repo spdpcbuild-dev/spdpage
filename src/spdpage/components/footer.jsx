@@ -1,0 +1,67 @@
+import { compareVersions, validate } from "compare-versions";
+import { useEffect, useState } from "react";
+import { FaGithub } from "react-icons/fa";
+import { MdSettings } from "react-icons/md";
+import useSWR from "swr";
+
+import { useAppearance } from "../context";
+import { useEditor } from "../editor-context";
+import useText from "../text";
+
+import AppearancePanel from "./appearance-panel";
+
+const repository = "https://github.com/spdpcbuild-dev/spdpage";
+export const version = process.env.SPDPAGE_VERSION;
+
+export function SettingsButton() {
+  const text = useText();
+  const { available } = useAppearance();
+  const { close, open: editorOpen } = useEditor();
+  const [open, setOpen] = useState(false);
+
+  // One side panel at a time.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (editorOpen) setOpen(false);
+  }, [editorOpen]);
+
+  if (!available) return null;
+  return (
+    <>
+      <button
+        type="button"
+        className="sp-footer-button"
+        aria-label={text("appearance")}
+        title={text("appearance")}
+        aria-expanded={open}
+        onClick={() => {
+          close();
+          setOpen(!open);
+        }}
+      >
+        <MdSettings />
+      </button>
+      {open && <AppearancePanel onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+export function AppVersion({ disableUpdateCheck = false }) {
+  const text = useText();
+  const { data } = useSWR(disableUpdateCheck ? null : "/api/releases", { revalidateOnFocus: false });
+  const latest = Array.isArray(data) ? data.find((release) => !release.prerelease && !release.draft) : null;
+  const newer = validate(latest?.tag_name ?? "") && compareVersions(latest.tag_name, version) > 0;
+  return (
+    <p className="sp-version">
+      <a href={repository} target="_blank" rel="noreferrer">
+        <FaGithub aria-hidden="true" />
+        SPDpage v{version}
+      </a>
+      {newer && (
+        <a href={latest.html_url} target="_blank" rel="noreferrer">
+          {text("update")} {latest.tag_name}
+        </a>
+      )}
+    </p>
+  );
+}

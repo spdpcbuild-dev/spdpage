@@ -1,0 +1,297 @@
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "fs";
+import { tmpdir } from "os";
+import { join } from "path";
+
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+let folder;
+let edit;
+let files;
+let backup;
+let hosts;
+
+const services = `# my services
+- Media: # group note
+    - Plex:
+        icon: plex.png
+        href: http://plex.local # keep me
+        widget:
+          type: plex
+          url: http://10.0.0.2:32400
+          key: PLEXKEY-1
+    - Inner:
+        - Gitea:
+            href: http://git.local
+            widget:
+              type: customapi
+              url: http://user:URLPASS@git.local/api
+              headers:
+                Authorization: Bearer HEADERKEY
+                Accept: application/json
+              mappings:
+                - field: a
+                  label: A
+- Network:
+    - AdGuard:
+        href: http://dns.local
+        widget:
+          type: adguard
+          url: http://dns.local
+          username: admin
+          password: {{HOMEPAGE_VAR_DNS}}
+`;
+const put = (name, text) => writeFileSync(join(folder, name), text);
+const get = (name) => readFileSync(join(folder, name), "utf8");
+const change = (values) => edit.apply({ revision: files.revision(), ...values });
+const reason = (work) => {
+  try {
+    work();
+    return null;
+  } catch (error) {
+    return error.code;
+  }
+};
+
+beforeEach(async () => {
+  folder = mkdtempSync(join(tmpdir(), "spdpage-"));
+  vi.resetModules();
+  vi.stubEnv("HOMEPAGE_CONFIG_DIR", folder);
+  vi.doMock("utils/logger", () => ({ default: () => ({ error: vi.fn(), info: vi.fn(), debug: vi.fn() }) }));
+  vi.doMock("utils/config/dashboard", () => ({ invalidateDashboardData: vi.fn() }));
+  put("services.yaml", services);
+  put("bookmarks.yaml", "- Links:\n    - GitHub:\n        - abbr: GH\n          href: https://github.com/\n");
+  put("settings.yaml", "title: Home\nlayout:\n  Network:\n    style: row\n    columns: 4\n  Media:\n    style: row\n");
+  put(
+    "widgets.yaml",
+    "- resources:\n    cpu: true\n    label: NAS\n    disk: /\n- openweathermap:\n    apiKey: WEATHERKEY\n",
+  );
+  edit = await import("./config-edit");
+  files = await import("./config-files");
+  backup = await import("./backup");
+  hosts = await import("./hosts");
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  rmSync(folder, { recursive: true, force: true });
+});
+
+describe("reading the configuration", () => {
+  it("lists groups, nested groups and widgets without any secret", () => {
+    const data = edit.overview();
+    const sent = JSON.stringify(data);
+    for (const secret of ["PLEXKEY", "URLPASS", "HEADERKEY", "WEATHERKEY"]) expect(sent).not.toContain(secret);
+    expect(data.services[0]).toMatchObject({ name: "Media", group: true, path: [0] });
+    expect(data.services[0].items[1]).toMatchObject({ name: "Inner", group: true, path: [0, 1] });
+    expect(data.services[1].items[0].widget.values.password).toBe("{{HOMEPAGE_VAR_DNS}}");
+    expect(data.services[0].items[1].items[0].widget.extra).toContain("application/json");
+    expect(data.order).toEqual(["Network", "Media"]);
+  });
+
+  it("hides secrets in a file that cannot be parsed", () => {
+    put("services.yaml", "- A:\n  - B: [\n     key: BROKENKEY\n     password: 'x y'\n");
+    expect(files.open("services.yaml").text).not.toMatch(/BROKENKEY|x y/);
+    expect(edit.overview().broken["services.yaml"]).toBeTruthy();
+  });
+});
+
+describe("changing the configuration", () => {
+  it("edits one field and keeps comments, secrets and variables", () => {
+    const plex = edit.overview().services[0].items[0];
+    change({
+      action: "save",
+      kind: "services",
+      path: plex.path,
+      parent: [0],
+      name: "Plex",
+      entry: { ...plex, main: { ...plex.main, description: "Films" } },
+    });
+    const text = get("services.yaml");
+    expect(text).toContain("# my services");
+    expect(text).toContain("http://plex.local # keep me");
+    expect(text).toContain("description: Films");
+    expect(text).toContain("key: PLEXKEY-1");
+    expect(text).toContain("password: {{HOMEPAGE_VAR_DNS}}");
+    expect(text).toContain("Authorization: Bearer HEADERKEY");
+    expect(text).not.toContain("__SPDPAGE");
+  });
+
+  it("adds a service with typed widget options and moves it to another group", () => {
+    change({
+      action: "save",
+      kind: "services",
+      parent: [1],
+      name: "Radarr: 4K",
+      entry: {
+        main: { href: "http://r.local" },
+        widget: { type: "radarr", values: { url: "http://r", key: "12345", enableQueue: "true" }, fields: ["wanted"] },
+      },
+    });
+    let added = edit.overview().services[1].items[1];
+    expect(added.name).toBe("Radarr: 4K");
+    expect(get("services.yaml")).toMatch(/key: "12345"\n\s+enableQueue: true/);
+    change({ action: "save", kind: "services", path: added.path, parent: [0, 1], name: added.name, entry: added });
+    added = edit.overview().services[0].items[1].items[1];
+    expect(added.name).toBe("Radarr: 4K");
+    expect(get("services.yaml")).toContain('key: "12345"');
+  });
+
+  it("renames a group in the layout too, reorders and deletes", () => {
+    change({ action: "rename", kind: "services", path: [0], name: "Films" });
+    expect(get("settings.yaml")).toMatch(/ {2}Films:\n {4}style: row/);
+    change({ action: "order", names: ["Films", "Links", "Network"] });
+    expect(edit.overview().order).toEqual(["Films", "Links", "Network"]);
+    expect(get("settings.yaml")).toContain("columns: 4");
+    change({ action: "layout", name: "Films", values: { initiallyCollapsed: true, icon: "plex.png" } });
+    expect(edit.overview().layout.Films).toEqual({ initiallyCollapsed: true, icon: "plex.png" });
+    change({ action: "delete", kind: "services", path: [0, 0] });
+    expect(get("services.yaml")).not.toContain("PLEXKEY");
+  });
+
+  it("adds a bookmark and an entry to an empty file", () => {
+    change({
+      action: "save",
+      kind: "bookmarks",
+      parent: [0],
+      name: "YouTube",
+      entry: { main: { abbr: "YT", href: "https://youtube.com" } },
+    });
+    expect(get("bookmarks.yaml")).toMatch(/- YouTube:\n\s+- abbr: YT/);
+    change({
+      action: "save",
+      kind: "hosts",
+      parent: [],
+      name: "PI",
+      entry: { main: { type: "glances", url: "http://pi:61208", version: "4", disks: "/mnt/usb\n/ = System" } },
+    });
+    expect(get("hosts.yaml")).toBe(
+      "- PI:\n    type: glances\n    url: http://pi:61208\n    version: 4\n    disks:\n      - /mnt/usb\n      - path: /\n        name: System\n",
+    );
+  });
+
+  it("keeps a file's permissions and closes new files to other users", () => {
+    const mode = (name) => statSync(join(folder, name)).mode & 0o777;
+    chmodSync(join(folder, "services.yaml"), 0o640);
+    change({ action: "delete", kind: "services", path: [0] });
+    expect(mode("services.yaml")).toBe(0o640);
+    change({ action: "save", kind: "hosts", parent: [], name: "A", entry: { main: { type: "local" } } });
+    expect(mode("hosts.yaml")).toBe(0o660);
+  });
+
+  it("refuses stale, invalid and unknown changes and leaves the files alone", () => {
+    expect(reason(() => edit.apply({ revision: "old", action: "delete", kind: "services", path: [0] }))).toBe(
+      "changed",
+    );
+    expect(reason(() => change({ action: "delete", kind: "services", path: [9] }))).toBe("changed");
+    expect(reason(() => change({ action: "delete", kind: "../secret", path: [0] }))).toBe("shape");
+    expect(reason(() => change({ action: "addGroup", kind: "services", name: "Media" }))).toBe("exists");
+    expect(
+      reason(() => change({ action: "save", kind: "services", parent: [0], name: "X", entry: { extra: "a: [" } })),
+    ).toBe("yaml");
+    expect(get("services.yaml")).toBe(services);
+  });
+
+  it("undoes changes one by one, a new file included", () => {
+    change({ action: "delete", kind: "services", path: [0] });
+    change({ action: "save", kind: "hosts", parent: [], name: "A", entry: { main: { type: "local" } } });
+    files.undo();
+    expect(edit.overview().hosts).toEqual([]);
+    files.undo();
+    expect(get("services.yaml")).toBe(services);
+    expect(reason(() => files.undo())).toBe("nothing");
+  });
+
+  it("gives back untouched text when a whole file is edited", () => {
+    const { text, secrets } = files.open("services.yaml");
+    expect(files.close("services.yaml", text, secrets)).toBe(services);
+    expect(reason(() => files.close("services.yaml", "a: __SPDPAGE_SECRET_99__", secrets))).toBe("secret");
+  });
+});
+
+describe("backup", () => {
+  it("contains no secret and keeps the ones in use when restored here", async () => {
+    const zip = await backup.createBackup(null);
+    for (const secret of ["PLEXKEY", "URLPASS", "HEADERKEY", "WEATHERKEY"]) {
+      const { unzipSync, strFromU8 } = await import("fflate");
+      expect(
+        Object.values(unzipSync(zip))
+          .map((data) => strFromU8(data))
+          .join(),
+      ).not.toContain(secret);
+    }
+    change({ action: "delete", kind: "services", path: [1] });
+    const preview = await backup.restoreBackup(zip, { write: false });
+    expect(preview.files.find((item) => item.name === "services.yaml").state).toBe("changed");
+    expect(get("services.yaml")).not.toContain("AdGuard");
+    expect((await backup.restoreBackup(zip, { write: true })).missing).toBe(0);
+    expect(get("services.yaml")).toBe(services);
+  });
+
+  it("moves everything to an empty folder with the backup password", async () => {
+    mkdirSync(join(folder, "themes", "mine"), { recursive: true });
+    put("themes/mine/theme.css", ":root{}");
+    const zip = await backup.createBackup("backup password");
+    for (const name of ["services.yaml", "settings.yaml", "bookmarks.yaml", "widgets.yaml"]) rmSync(join(folder, name));
+    rmSync(join(folder, "themes"), { recursive: true });
+    expect((await backup.restoreBackup(zip, { write: false })).missing).toBe(4);
+    await expect(backup.restoreBackup(zip, { password: "wrong one", write: true })).rejects.toMatchObject({
+      code: "backupPassword",
+    });
+    await backup.restoreBackup(zip, { password: "backup password", write: true });
+    expect(get("services.yaml")).toBe(services);
+    expect(get("widgets.yaml")).toContain("WEATHERKEY");
+    expect(get("themes/mine/theme.css")).toBe(":root{}");
+  });
+
+  it("ignores foreign paths and refuses other files", async () => {
+    const { strToU8, zipSync } = await import("fflate");
+    const evil = Buffer.from(
+      zipSync({
+        "manifest.json": strToU8('{"app":"SPDpage","format":1}'),
+        "../evil.txt": strToU8("x"),
+        "spdpage/edit-access.json": strToU8("{}"),
+        "themes/a/../../b.css": strToU8("x"),
+      }),
+    );
+    expect((await backup.restoreBackup(evil, { write: true })).files).toEqual([]);
+    await expect(backup.restoreBackup(Buffer.from("no zip"), {})).rejects.toMatchObject({ code: "notBackup" });
+  });
+});
+
+describe("hosts", () => {
+  it("reads them from widgets.yaml until hosts.yaml exists", async () => {
+    put(
+      "widgets.yaml",
+      `- resources:
+    label: NAS1
+    cpu: true
+    memory: true
+- resources:
+    label: Docker disk
+    disk: /mnt/docker
+- resources:
+    label: Disks
+    disk: [/mnt/a, /mnt/b]
+- glances:
+    label: PI
+    url: http://pi:61208
+    disk: /
+`,
+    );
+    const list = await hosts.hostConfigs();
+    expect(list.map((host) => [host.name, host.type])).toEqual([
+      ["NAS1", "local"],
+      ["PI", "glances"],
+    ]);
+    expect(list[0].disks).toEqual([
+      { path: "/mnt/docker", name: "Docker disk" },
+      { path: "/mnt/a", name: undefined },
+      { path: "/mnt/b", name: undefined },
+    ]);
+    put("widgets.yaml", "- glances:\n    label: PI\n    url: http://pi:61208\n    password: {{HOMEPAGE_VAR_PI}}\n");
+    await hosts.importHosts();
+    expect(get("hosts.yaml")).toContain("password: {{HOMEPAGE_VAR_PI}}\n    version: 3");
+    put("hosts.yaml", "- Box:\n    disks:\n      - path: /\n        name: System\n");
+    expect(await hosts.hostConfigs()).toEqual([{ name: "Box", type: "local", disks: [{ path: "/", name: "System" }] }]);
+  });
+});

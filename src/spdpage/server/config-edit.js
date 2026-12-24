@@ -1,0 +1,367 @@
+import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
+
+import { close, historyEntries, open, revision, structured, writeFiles } from "spdpage/server/config-files";
+import { EditError, parse, print, protect, unprotect } from "spdpage/server/yaml-text";
+import options from "spdpage/widget-options.json";
+
+const plainFields = {
+  services: ["icon", "href", "description", "siteMonitor", "ping", "server", "container"],
+  bookmarks: ["icon", "abbr", "href", "description"],
+  hosts: ["type", "url", "username", "password", "version", "system", "warnTemperature", "warnDisk"],
+  widgets: [],
+};
+const layoutFields = ["icon", "tab", "initiallyCollapsed", "header"];
+
+const file = (kind) => `${kind}.yaml`;
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const scalar = (value) => value === null || typeof value !== "object";
+const nameOf = (map) => String(map.items[0]?.key?.value ?? map.items[0]?.key ?? "");
+
+function decode(value) {
+  if (typeof value === "string") return unprotect(value);
+  if (Array.isArray(value)) return value.map(decode);
+  if (isObject(value)) return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, decode(item)]));
+  return value;
+}
+const encode = (value) => JSON.parse(protect(JSON.stringify(value)));
+
+const text = (value) => (value === undefined || value === null ? "" : String(value));
+const toYaml = (value) => (Object.keys(value).length ? stringify(value, { lineWidth: 0 }) : "");
+
+function pick(data, names) {
+  const main = {};
+  const rest = {};
+  Object.entries(data).forEach(([key, value]) => {
+    if (names.includes(key) && scalar(value)) main[key] = text(value);
+    else rest[key] = value;
+  });
+  return { main, rest };
+}
+
+function describe(kind, data) {
+  const source = isObject(data) ? decode(data) : {};
+  if (kind === "hosts") {
+    const { disks, ...others } = source;
+    const { main, rest } = pick(others, plainFields.hosts);
+    // One disk per line: "/mnt/data = Films"
+    const lines = [disks ?? []]
+      .flat()
+      .map((disk) => (isObject(disk) ? `${disk.path} = ${disk.name ?? ""}` : text(disk)));
+    return { main: { ...main, disks: lines.map((line) => line.replace(/ = $/, "")).join("\n") }, extra: toYaml(rest) };
+  }
+  if (kind !== "services") {
+    const { main, rest } = pick(source, plainFields[kind]);
+    return { main, extra: toYaml(rest) };
+  }
+  const { widget, ...others } = source;
+  const { main, rest } = pick(others, plainFields.services);
+  if (!isObject(widget)) return { main, extra: toYaml(rest), widget: null };
+  const { type, fields, ...settings } = widget;
+  const values = pick(settings, Object.keys(settings));
+  const simpleFields = Array.isArray(fields) && fields.every((item) => typeof item === "string");
+  return {
+    main,
+    extra: toYaml(rest),
+    widget: {
+      type: text(type),
+      values: values.main,
+      fields: simpleFields ? fields : null,
+      extra: toYaml(fields !== undefined && !simpleFields ? { fields, ...values.rest } : values.rest),
+    },
+  };
+}
+
+function listOf(document) {
+  if (document.contents === null) document.contents = new YAMLSeq();
+  if (!isSeq(document.contents)) throw new EditError("shape");
+  return document.contents;
+}
+
+function entries(kind, sequence, path = []) {
+  return sequence.items.flatMap((map, index) => {
+    if (!isMap(map) || !map.items.length) return [];
+    const name = unprotect(nameOf(map));
+    const value = map.items[0].value;
+    const here = [...path, index];
+    if (kind === "services" && isSeq(value))
+      return [{ name, path: here, group: true, items: entries(kind, value, here) }];
+    if (kind === "bookmarks" && path.length === 0) {
+      return [{ name, path: here, group: true, items: isSeq(value) ? entries(kind, value, here) : [] }];
+    }
+    const data = kind === "bookmarks" && isSeq(value) ? value.items[0]?.toJSON?.() : value?.toJSON?.();
+    return [{ name, path: here, ...describe(kind, data) }];
+  });
+}
+
+function layoutMap(document, create) {
+  let layout = document.get("layout", true);
+  if (isSeq(layout)) {
+    // The older list form means the same; turn it into a map so it can be edited.
+    const map = new YAMLMap();
+    layout.items.forEach((item) => isMap(item) && item.items.forEach((pair) => map.items.push(pair)));
+    document.set("layout", map);
+    layout = map;
+  }
+  if (!isMap(layout) && create) {
+    if (document.contents === null || !isMap(document.contents)) document.contents = new YAMLMap();
+    layout = new YAMLMap();
+    document.set("layout", layout);
+  }
+  return isMap(layout) ? layout : null;
+}
+
+export function overview() {
+  const result = { revision: revision(), canUndo: historyEntries().length > 0, broken: {} };
+  ["services", "bookmarks", "widgets", "hosts"].forEach((kind) => {
+    try {
+      result[kind] = entries(kind, listOf(parse(open(file(kind)).text)));
+    } catch (error) {
+      result[kind] = [];
+      result.broken[file(kind)] = error.message;
+    }
+  });
+  result.layout = {};
+  result.order = [];
+  try {
+    const layout = layoutMap(parse(open("settings.yaml").text), false);
+    layout?.items.forEach((pair) => {
+      const name = unprotect(String(pair.key?.value ?? pair.key));
+      const values = pair.value?.toJSON?.() ?? {};
+      result.order.push(name);
+      result.layout[name] = Object.fromEntries(
+        layoutFields
+          .filter((key) => isObject(values) && scalar(values[key]) && key in values)
+          .map((key) => [key, values[key]]),
+      );
+    });
+  } catch (error) {
+    result.broken["settings.yaml"] = error.message;
+  }
+  return result;
+}
+
+// Change an existing map in place, so comments and the order of keys stay.
+function merge(document, map, data) {
+  map.items
+    .map((pair) => String(pair.key?.value ?? pair.key))
+    .filter((key) => !(key in data))
+    .forEach((key) => map.delete(key));
+  Object.entries(data).forEach(([key, value]) => {
+    const current = map.get(key, true);
+    if (isMap(current) && isObject(value)) merge(document, current, value);
+    else if (JSON.stringify(current?.toJSON?.() ?? null) !== JSON.stringify(value) || !map.has(key)) {
+      map.set(key, document.createNode(value));
+    }
+  });
+}
+
+function parseExtra(value) {
+  if (!value?.trim()) return {};
+  const document = parseDocument(protect(value));
+  if (document.errors.length) throw new EditError("yaml", document.errors[0].message.split("\n")[0]);
+  const data = document.toJS();
+  if (!isObject(data)) throw new EditError("yaml");
+  return data;
+}
+
+// Form fields are text. Keep the type a value already had, or the one the documentation shows for it.
+function typed(value, previous, kind) {
+  if (previous !== undefined && scalar(previous) && text(previous) === value) return previous;
+  const wanted = previous !== undefined && previous !== null ? typeof previous : kind;
+  if (wanted === "number" && value.trim() !== "" && Number.isFinite(Number(value))) return Number(value);
+  if ((wanted === "boolean" || !wanted) && /^(true|false)$/.test(value)) return value === "true";
+  return value;
+}
+
+function fill(values, previous, kinds = {}) {
+  return Object.fromEntries(
+    Object.entries(values ?? {})
+      .filter(([, value]) => typeof value === "string" && value !== "")
+      .map(([key, value]) => [key, typed(value, previous?.[key], kinds[key] ?? "string")]),
+  );
+}
+
+function compose(kind, entry, previous) {
+  const known = isObject(previous) ? previous : {};
+  const data = {
+    ...encode(
+      fill(
+        entry.main,
+        decode(known),
+        kind === "hosts" ? { version: "number", warnTemperature: "number", warnDisk: "number" } : {},
+      ),
+    ),
+    ...parseExtra(entry.extra),
+  };
+  if (kind === "hosts") {
+    delete data.disks;
+    const disks = String(entry.main?.disks ?? "")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const [path, ...name] = line.split(/\s=\s/);
+        return name.length ? { path: path.trim(), name: name.join(" = ").trim() } : path;
+      });
+    if (disks.length) data.disks = encode(disks);
+  }
+  if (kind === "services" && entry.widget?.type) {
+    const { type, values, fields, extra } = entry.widget;
+    const kinds = Object.fromEntries((options[type]?.options ?? []).map((option) => [option.name, option.kind]));
+    data.widget = {
+      type,
+      ...encode(fill(values, decode(isObject(known.widget) ? known.widget : {}), kinds)),
+      ...(Array.isArray(fields) && fields.length ? { fields: fields.map(String) } : {}),
+      ...parseExtra(extra),
+    };
+  }
+  return data;
+}
+
+function at(root, path) {
+  let sequence = root;
+  path.slice(0, -1).forEach((index) => {
+    const next = sequence.items[index]?.items?.[0]?.value;
+    if (!isSeq(next)) throw new EditError("changed");
+    sequence = next;
+  });
+  const index = path.at(-1);
+  if (!isMap(sequence.items[index])) throw new EditError("changed");
+  return { sequence, index, map: sequence.items[index] };
+}
+
+function childrenOf(root, path) {
+  if (!path?.length) return root;
+  const pair = at(root, path).map.items[0];
+  if (pair.value === null || pair.value?.value === null) pair.value = new YAMLSeq();
+  if (!isSeq(pair.value)) throw new EditError("changed");
+  return pair.value;
+}
+
+function cleanName(value) {
+  const name = typeof value === "string" ? value.trim() : "";
+  if (!name || name.length > 120 || /[\r\n]/.test(name)) throw new EditError("name");
+  return protect(name);
+}
+
+function validPath(path) {
+  return Array.isArray(path) && path.length > 0 && path.every((item) => Number.isInteger(item) && item >= 0);
+}
+
+const newMap = (document, name, value) => document.createNode({ [name]: value });
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+const actions = {
+  save(document, { kind, path, parent, name, entry }) {
+    const root = listOf(document);
+    const title = cleanName(name);
+    const target = childrenOf(root, parent);
+    if (!isObject(entry)) throw new EditError("shape");
+    if (!path) {
+      const data = compose(kind, entry);
+      target.add(newMap(document, title, kind === "bookmarks" ? [data] : data));
+      return;
+    }
+    if (!validPath(path)) throw new EditError("shape");
+    const { sequence, index, map } = at(root, path);
+    const pair = map.items[0];
+    let node = kind === "bookmarks" && isSeq(pair.value) ? pair.value.items[0] : pair.value;
+    const data = compose(kind, entry, node?.toJSON?.());
+    if (isMap(node)) merge(document, node, data);
+    else {
+      node = document.createNode(kind === "bookmarks" ? [data] : data);
+      pair.value = node;
+    }
+    if (nameOf(map) !== title) pair.key = document.createNode(title);
+    if (!same(path.slice(0, -1), parent ?? [])) {
+      sequence.items.splice(index, 1);
+      target.items.push(map);
+    }
+  },
+  delete(document, { path }) {
+    if (!validPath(path)) throw new EditError("shape");
+    const { sequence, index } = at(listOf(document), path);
+    sequence.items.splice(index, 1);
+  },
+  move(document, { path, by }) {
+    if (!validPath(path) || ![1, -1].includes(by)) throw new EditError("shape");
+    const { sequence, index } = at(listOf(document), path);
+    const next = index + by;
+    if (next < 0 || next >= sequence.items.length) return;
+    const [item] = sequence.items.splice(index, 1);
+    sequence.items.splice(next, 0, item);
+  },
+  addGroup(document, { name }) {
+    const root = listOf(document);
+    const title = cleanName(name);
+    if (root.items.some((map) => isMap(map) && nameOf(map) === title)) throw new EditError("exists");
+    root.add(newMap(document, title, []));
+  },
+  rename(document, { path, name }) {
+    if (!validPath(path)) throw new EditError("shape");
+    at(listOf(document), path).map.items[0].key = document.createNode(cleanName(name));
+  },
+};
+
+function editSettings(document, change) {
+  if (change.action === "rename") {
+    const layout = layoutMap(document, false);
+    const pair = layout?.items.find((item) => unprotect(String(item.key?.value ?? item.key)) === change.oldName);
+    if (pair) pair.key = document.createNode(cleanName(change.name));
+  }
+  if (change.action === "layout") {
+    const layout = layoutMap(document, true);
+    const title = cleanName(change.name);
+    let current = layout.get(title, true);
+    if (!isMap(current)) {
+      current = new YAMLMap();
+      layout.set(title, current);
+    }
+    layoutFields.forEach((key) => {
+      const value = change.values?.[key];
+      if (value === undefined) return;
+      if (value === "" || value === null) current.delete(key);
+      else if (["initiallyCollapsed", "header"].includes(key)) current.set(key, value === true);
+      else current.set(key, protect(String(value)));
+    });
+  }
+  if (change.action === "order") {
+    if (!Array.isArray(change.names) || !change.names.every((name) => typeof name === "string"))
+      throw new EditError("shape");
+    const layout = layoutMap(document, true);
+    const before = new Map(layout.items.map((pair) => [unprotect(String(pair.key?.value ?? pair.key)), pair]));
+    const wanted = [...new Set(change.names)];
+    layout.items = [];
+    wanted.forEach((name) => {
+      if (before.has(name)) layout.items.push(before.get(name));
+      else layout.set(cleanName(name), new YAMLMap());
+      before.delete(name);
+    });
+    layout.items.push(...before.values());
+  }
+}
+
+export function apply(change) {
+  if (!isObject(change) || change.revision !== revision(structured)) throw new EditError("changed");
+  const changes = {};
+  const edit = (name, work) => {
+    const { text: source, secrets } = open(name);
+    const document = parse(source);
+    const before = print(document);
+    work(document);
+    const after = print(document);
+    if (after !== before) changes[name] = close(name, after, secrets);
+  };
+  if (actions[change.action]) {
+    if (!Object.keys(plainFields).includes(change.kind)) throw new EditError("shape");
+    if (change.action === "rename") {
+      const group = overview()[change.kind].find((item) => same(item.path, change.path));
+      if (group?.group) edit("settings.yaml", (document) => editSettings(document, { ...change, oldName: group.name }));
+    }
+    edit(file(change.kind), (document) => actions[change.action](document, change));
+  } else if (["layout", "order"].includes(change.action)) {
+    edit("settings.yaml", (document) => editSettings(document, change));
+  } else throw new EditError("shape");
+  writeFiles(changes);
+  return overview();
+}

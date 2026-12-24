@@ -32,7 +32,7 @@ describe("pages/browserconfig.xml", () => {
 
     const xml = res.write.mock.calls[0][0];
     expect(xml).toContain('<?xml version="1.0" encoding="utf-8"?>');
-    expect(xml).toContain('<square150x150logo src="/mstile-150x150.png?v=2"/>');
+    expect(xml).toContain('<square150x150logo src="/mstile-150x150.png?v=5"/>');
     expect(xml).toContain(`<TileColor>${themes.slate.dark}</TileColor>`);
   });
 

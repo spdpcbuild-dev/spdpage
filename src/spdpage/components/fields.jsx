@@ -1,0 +1,108 @@
+import { useId, useState } from "react";
+
+import useText from "../text";
+
+export const isMarked = (value) => /^__SPDPAGE_SECRET_\d+__$/.test(value ?? "");
+
+export function Field({ label, help, value, onChange, ...rest }) {
+  const id = useId();
+  return (
+    <div className="sp-field">
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        value={value}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck="false"
+        aria-describedby={help ? `${id}-help` : undefined}
+        onChange={(event) => onChange(event.target.value)}
+        {...rest}
+      />
+      {help && (
+        <p className="sp-hint" id={`${id}-help`}>
+          {help}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// A saved secret is only a marker here. Leaving the field empty keeps it.
+export function SecretField({ label, value, onChange }) {
+  const text = useText();
+  const [saved] = useState(isMarked(value) ? value : null);
+  const typed = isMarked(value) ? "" : value;
+  return (
+    <Field
+      label={label}
+      type="password"
+      autoComplete="new-password"
+      value={typed}
+      placeholder={saved && !typed ? text("secretSaved") : undefined}
+      onChange={(next) => onChange(next === "" && saved ? saved : next)}
+    />
+  );
+}
+
+export function Select({ label, value, options, onChange }) {
+  const id = useId();
+  return (
+    <div className="sp-field">
+      <label htmlFor={id}>{label}</label>
+      <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map(([key, name]) => (
+          <option key={key} value={key}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+export function TextArea({ label, help, value, onChange, rows = 4 }) {
+  const id = useId();
+  return (
+    <div className="sp-field">
+      <label htmlFor={id}>{label}</label>
+      <textarea
+        id={id}
+        rows={rows}
+        value={value}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck="false"
+        aria-describedby={help ? `${id}-help` : undefined}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      {help && (
+        <p className="sp-hint" id={`${id}-help`}>
+          {help}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function SaveRow({ busy, onDelete }) {
+  const text = useText();
+  const [asked, setAsked] = useState(false);
+  return (
+    <div className="sp-row sp-save">
+      <button type="submit" className="sp-button sp-primary" disabled={busy}>
+        {text(busy ? "saving" : "save")}
+      </button>
+      {onDelete && (
+        <button
+          type="button"
+          className="sp-button"
+          disabled={busy}
+          onClick={() => (asked ? onDelete() : setAsked(true))}
+        >
+          {text(asked ? "confirmDelete" : "delete")}
+        </button>
+      )}
+    </div>
+  );
+}

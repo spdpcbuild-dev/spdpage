@@ -1,3 +1,5 @@
+<img src="public/spdpage/logo.svg" width="96" alt="">
+
 # SPDpage
 
 A self-hosted start page for your homelab: themes, editing from the browser and multi-host monitoring.
@@ -6,22 +8,22 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 
 > **Status: early development.** Keep your Homepage container until 1.0.
 
-## Works now
+## What it adds
 
-- Themes switched with one click (Nebula, Orbit, Glass, or the classic look); a theme is a folder with colours, wallpaper and icons
-- Wallpaper upload, glass blur, icon style and section layout set in the browser and saved for every device
-- Foldable sections, bookmarks in menus, layouts for phones and desktops
+- **Themes** switched with one click: Nebula, Orbit, Glass, or the original look. A theme is a folder with colours, wallpaper and icons.
+- **Editing in the browser:** shortcuts, options for Homepage's service widgets, sections, bookmarks, hosts and whole files, saved to the same YAML with undo
+- **Hosts panel:** CPU, load, memory, temperature, uptime and every disk's used and total space, for several machines, from the machine itself, Glances or Beszel
+- **Backup** and restore as one ZIP; passwords and keys only encrypted, and only when you ask
+- Wallpaper upload, foldable sections, bookmarks in menus, layouts for phones and desktops
 
 Existing Homepage configuration is used as it is. See [docs/spdpage.md](docs/spdpage.md).
 
 ## Planned for 1.0
 
-- Shortcuts, widgets, sections and hosts edited from the browser, saved to the same YAML files
-- CPU, load, memory, temperature, uptime and used/total space of every disk, for several hosts
-- Configuration backup and restore as one ZIP file
 - NetMap and MikroTik Manager widgets
+- A Docker image for amd64 and arm64
 
-The [Homepage documentation](https://gethomepage.dev/) applies until SPDpage has its own.
+The [Homepage documentation](https://gethomepage.dev/) covers everything SPDpage takes over unchanged.
 
 ## Run from source
 

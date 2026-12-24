@@ -1,9 +1,11 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { MdClose, MdDelete, MdUpload } from "react-icons/md";
 
 import { useAppearance } from "../context";
 import useText from "../text";
+
+import Access from "./access";
 
 const builtin = ["nebula", "planet", "eclipse", "dawn"];
 
@@ -19,49 +21,6 @@ function Choice({ label, value, options, onChange }) {
         ))}
       </div>
     </fieldset>
-  );
-}
-
-function Access() {
-  const text = useText();
-  const { access, enterPassword } = useAppearance();
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const field = useId();
-  const create = access === "setup";
-
-  const submit = async (event) => {
-    event.preventDefault();
-    setBusy(true);
-    const result = await enterPassword(password, create);
-    setBusy(false);
-    setPassword("");
-    setError(result === "ok" ? null : result);
-  };
-
-  return (
-    <form className="sp-access" onSubmit={submit}>
-      <h3>{text(create ? "setupTitle" : "lockedTitle")}</h3>
-      <p>{text(create ? "setupHelp" : "lockedHelp")}</p>
-      <label htmlFor={field}>{text("password")}</label>
-      <div className="sp-row">
-        <input
-          id={field}
-          type="password"
-          autoComplete={create ? "new-password" : "current-password"}
-          minLength={create ? 8 : undefined}
-          maxLength={200}
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
-        <button type="submit" className="sp-button sp-primary" disabled={busy}>
-          {text(create ? "setupButton" : "unlockButton")}
-        </button>
-      </div>
-      {error && <p role="alert">{text(error)}</p>}
-    </form>
   );
 }
 
@@ -213,6 +172,15 @@ export default function AppearancePanel({ onClose }) {
             options={["menu", "sections"].map((id) => [id, text(id)])}
             onChange={(bookmarks) => change({ bookmarks })}
           />
+          <Choice
+            label={text("hosts")}
+            value={appearance.hosts}
+            options={[
+              ["panel", text("panel")],
+              ["classic", text("classic")],
+            ]}
+            onChange={(hosts) => change({ hosts })}
+          />
         </>
       )}
       {access === "open" && (
@@ -220,6 +188,20 @@ export default function AppearancePanel({ onClose }) {
           {text("lockButton")}
         </button>
       )}
+      <p className="sp-about">
+        {text("aboutText")}{" "}
+        <a href="https://github.com/spdpcbuild-dev/spdpage" target="_blank" rel="noreferrer">
+          SPDpage
+        </a>
+        {" · "}
+        <a href="https://github.com/gethomepage/homepage" target="_blank" rel="noreferrer">
+          Homepage
+        </a>
+        {" · "}
+        <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noreferrer">
+          GPL-3.0
+        </a>
+      </p>
     </aside>,
     document.body,
   );

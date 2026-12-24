@@ -1,5 +1,15 @@
 import { randomBytes } from "crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from "fs";
 import { join } from "path";
 
 import { defaults, idPattern, normalizeAppearance } from "spdpage/defaults";
@@ -26,11 +36,14 @@ export function readJson(file) {
 }
 
 // Write next to the target and rename, so a crash cannot leave a half-written file.
-export function writeAtomic(file, content, mode = 0o644) {
+// An existing file keeps its permissions; a new one is closed to other users, because YAML files hold passwords.
+export function writeAtomic(file, content, mode = 0o660) {
   mkdirSync(join(file, ".."), { recursive: true });
+  const permissions = existsSync(file) ? statSync(file).mode & 0o777 : mode;
   const temporary = `${file}.${randomBytes(4).toString("hex")}.tmp`;
   try {
-    writeFileSync(temporary, content, { mode });
+    writeFileSync(temporary, content, { mode: 0o600 });
+    chmodSync(temporary, permissions);
     renameSync(temporary, file);
   } catch (error) {
     if (existsSync(temporary)) unlinkSync(temporary);

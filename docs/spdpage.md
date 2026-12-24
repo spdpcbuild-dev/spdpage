@@ -1,10 +1,10 @@
 # SPDpage
 
-SPDpage reads the same configuration as Homepage 2.11. To switch, change only the `image` line of your compose file. The `/app/config` folder, port 3000 and all `HOMEPAGE_*` variables stay the same. Your YAML files are not modified.
+SPDpage reads the same configuration as Homepage 2.11. To switch, change only the `image` line of your compose file. The `/app/config` folder, port 3000 and all `HOMEPAGE_*` variables stay the same. Your YAML files change only when you edit them in the browser.
 
 ## Appearance
 
-Open **Appearance** in the top bar to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
+Open **Appearance** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
 Changes are saved for every device after you choose an edit password, once, in the same panel. If Homepage's own login is on (`HOMEPAGE_AUTH_ENABLED`), that login is used and no edit password is needed. To reset a forgotten password, delete `config/spdpage/edit-access.json` and choose a new one straight away: until then, anyone who can open the page can set it.
 
@@ -19,7 +19,65 @@ spdpage:
   icons: glass # glass, flat, color
   layout: rows # rows, columns
   bookmarks: menu # menu, sections
+  hosts: panel # panel, classic (keep the resources and glances widgets in the header)
 ```
+
+## Editing in the browser
+
+**Edit** in the top bar opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** edits a whole file.
+
+- Changes go to the same YAML files Homepage uses. Comments stay; spacing may be tidied up.
+- Saved passwords and API keys are never sent to the browser. `{{HOMEPAGE_VAR_...}}` stays as it is.
+- **Undo last change** steps back through the last 50 saves. Earlier versions, keys included, are kept in `config/spdpage/history/`, readable only by the container's user.
+- Services found through Docker labels or Kubernetes are not in the files, so they are edited where they are defined.
+
+## Hosts
+
+The panel at the top shows CPU, load, free and total memory, temperature, uptime, and used and total space of every disk. Without `hosts.yaml` it uses the `resources` and `glances` entries from `widgets.yaml`.
+
+### Add a second host
+
+**With Beszel**, if it already watches the machine, nothing has to be installed:
+
+1. In SPDpage open **Edit > Hosts and disks**. If it offers **Change these hosts**, press that first.
+2. Press **Add host** and choose **Beszel**.
+3. Enter the address of the Beszel hub, your Beszel login and password, and the system's name as Beszel shows it.
+4. Leave **Disks** empty to see all disks Beszel knows, then save. A disk missing here has to be added to the Beszel agent first.
+
+**With Glances**, run it on the second machine:
+
+```bash
+docker run -d --name glances --restart unless-stopped \
+  --network host --pid host \
+  -v /:/rootfs:ro \
+  -e GLANCES_OPT="-w" \
+  nicolargo/glances:latest
+```
+
+Then add a host of type **Glances** with the address `http://IP-OF-THE-MACHINE:61208`. Leave **Disks** empty at first. When the disks show, list only those you want, one per line, with a name if you like, such as `/rootfs/mnt/usb = Backup`. Glances shows system data to anyone who can reach that port, so do not open it to the internet.
+
+The same in `hosts.yaml`:
+
+```yaml
+- NAS:
+    type: local
+    disks:
+      - /
+      - path: /mnt/data
+        name: Films
+- Mini PC:
+    type: beszel # or glances
+    url: http://192.168.1.10:8090
+    username: me@example.com
+    password: "{{HOMEPAGE_VAR_BESZEL}}"
+    system: minipc
+    warnTemperature: 80 # default 90
+    warnDisk: 90 # default 85
+```
+
+## Backup
+
+**Edit > Backup** makes one ZIP with the YAML files, `custom.css`, `custom.js`, themes, wallpapers, and your own files from `/app/public/icons` and `/app/public/images`. Passwords and API keys are left out unless you tick them; then they are encrypted (AES-256-GCM) with the password you choose. Restoring shows what will change first and can be undone. A key missing from the backup is kept from the current setup where the same entry exists.
 
 ## Your own theme
 
@@ -33,4 +91,4 @@ The theme appears in the panel after a page reload.
 
 ## Files SPDpage writes
 
-Everything is kept in `config/spdpage/`: `appearance.json`, `edit-access.json` (a password hash) and `wallpapers/`.
+Everything is kept in `config/spdpage/`: `appearance.json`, `edit-access.json` (a password hash), `wallpapers/` and `history/`. The editor also writes the YAML files, `custom.css` and `custom.js`.

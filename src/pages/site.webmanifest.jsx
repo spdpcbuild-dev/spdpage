@@ -12,16 +12,16 @@ async function getProps({ res }) {
   const pwa = settings.pwa || {};
 
   const manifest = {
-    name: settings.title || "Homepage",
-    short_name: settings.title || "Homepage",
+    name: settings.title || "SPDpage",
+    short_name: settings.title || "SPDpage",
     icons: pwa.icons || [
       {
-        src: "/android-chrome-192x192.png?v=2",
+        src: "/android-chrome-192x192.png?v=5",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        src: "/android-chrome-512x512.png?v=2",
+        src: "/android-chrome-512x512.png?v=5",
         sizes: "512x512",
         type: "image/png",
       },

@@ -1,11 +1,11 @@
 import { SessionProvider } from "next-auth/react";
 import { appWithTranslation } from "next-i18next/pages";
 import Head from "next/head";
+import "spdpage/styles.css";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/plex-mono.css";
 import "styles/theme.css";
-import "spdpage/styles.css";
 import { SWRConfig } from "swr";
 import { ColorProvider } from "utils/contexts/color";
 import { SettingsProvider } from "utils/contexts/settings";

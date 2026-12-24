@@ -549,24 +549,6 @@ html:not(.spdpage) {
   height: 34px;
   accent-color: rgb(var(--sp-accent));
 }
-.sp-classic-button {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgb(var(--sp-solid));
-  color: rgb(var(--sp-ink));
-  cursor: pointer;
-}
-.sp-classic-button svg {
-  width: 22px;
-  height: 22px;
-}
 
 @media (max-width: 900px) {
   .sp-wide-only,
@@ -623,4 +605,443 @@ html:not(.spdpage) {
   .sp-section h2 button > svg {
     transition: none !important;
   }
+}
+
+/* Hosts and disks */
+.sp-hosts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.sp-host {
+  min-width: 0;
+  padding: 14px 18px 16px;
+  border: 1px solid rgb(var(--sp-line));
+  border-top-color: rgb(var(--sp-edge));
+  border-radius: calc(var(--sp-radius) * 1.25);
+  background: rgb(var(--sp-panel));
+  -webkit-backdrop-filter: blur(var(--sp-blur, 16px));
+  backdrop-filter: blur(var(--sp-blur, 16px));
+}
+.sp-host h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.sp-host h2 > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.sp-host h2 > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-host h2 small,
+.sp-host h2 .sp-button {
+  margin-left: auto;
+}
+.sp-host h2 small {
+  color: rgb(var(--sp-muted));
+  font-size: 14px;
+  font-weight: 500;
+}
+.sp-readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin: 10px 0 14px;
+}
+.sp-reading {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+.sp-reading > svg {
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  flex: none;
+}
+.sp-reading > div {
+  flex: 1;
+  min-width: 0;
+}
+.sp-reading span,
+.sp-reading small {
+  display: block;
+  color: rgb(var(--sp-muted));
+  font-size: 13px;
+}
+.sp-reading small {
+  min-height: 19px;
+}
+.sp-reading b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.sp-meter {
+  display: block;
+  height: 6px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--sp-accent));
+  transition: width 0.4s;
+}
+.sp-meter[data-hot] > span {
+  background: rgb(var(--sp-warning, 240 138 75));
+}
+.sp-disks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px 22px;
+  font-size: 14px;
+}
+.sp-disks li {
+  min-width: 0;
+}
+.sp-disks li > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.sp-disks b {
+  margin-right: auto;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sp-disks div > span {
+  color: rgb(var(--sp-muted));
+}
+.sp-disks em {
+  min-width: 38px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Editing */
+body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
+  border: 1px dashed rgb(var(--sp-accent));
+  cursor: pointer;
+}
+.sp-editor h3 {
+  margin: 22px 0 8px;
+}
+.sp-panel-head {
+  gap: 10px;
+}
+.sp-panel-head h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-hint,
+.sp-about {
+  margin: 4px 0 10px;
+  color: rgb(var(--sp-muted));
+  font-size: 14px;
+}
+.sp-about {
+  margin-top: 24px;
+}
+.sp-about a,
+.sp-docs {
+  text-decoration: underline;
+}
+.sp-docs {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+}
+.sp-alert {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid rgb(var(--sp-warning, 240 138 75));
+  border-radius: 10px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sp-field {
+  margin-bottom: 14px;
+}
+.sp-field label,
+.sp-add label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sp-field input,
+.sp-field select,
+.sp-field textarea,
+.sp-add input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 9px;
+  background-color: rgb(var(--sp-tile));
+  color: rgb(var(--sp-ink));
+  font-size: 16px;
+}
+.sp-field select option {
+  background: rgb(var(--sp-solid));
+  color: rgb(var(--sp-ink));
+}
+.sp-field textarea {
+  font:
+    14px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  resize: vertical;
+  white-space: pre;
+  overflow-x: auto;
+}
+.sp-field ::placeholder {
+  color: rgb(var(--sp-muted));
+  opacity: 0.8;
+}
+.sp-add {
+  margin: 14px 0 20px;
+}
+.sp-add input {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 0;
+}
+.sp-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 6px;
+  max-height: 162px;
+  margin-bottom: 14px;
+  overflow: auto;
+}
+.sp-icons button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 9px;
+  background: rgb(var(--sp-tile));
+  cursor: pointer;
+}
+.sp-icons button[aria-pressed="true"] {
+  border: 2px solid rgb(var(--sp-accent));
+}
+.sp-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+.sp-checks label,
+.sp-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sp-panel input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 5px;
+  color: rgb(var(--sp-accent));
+}
+.sp-save {
+  position: sticky;
+  bottom: -40px;
+  margin: 18px -18px -40px;
+  padding: 12px 18px 16px;
+  background: rgb(var(--sp-solid));
+  border-top: 1px solid rgb(var(--sp-line));
+}
+.sp-group {
+  margin-bottom: 8px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 12px;
+  background: rgb(var(--sp-tile));
+}
+.sp-group > summary,
+.sp-list summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.sp-group > summary span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-group > summary::after,
+.sp-list summary::after {
+  content: "›";
+  font-size: 22px;
+  transition: transform 0.15s;
+}
+.sp-group[open] > summary::after,
+.sp-list details[open] > summary::after {
+  transform: rotate(90deg);
+}
+.sp-group > :not(summary) {
+  margin: 0 10px 10px;
+}
+.sp-list summary {
+  padding: 0 4px;
+}
+.sp-list details {
+  padding-left: 10px;
+}
+.sp-list-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sp-list-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 4px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.sp-list-main:hover {
+  text-decoration: underline;
+}
+.sp-icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.sp-icon-button:hover {
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-icon-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.sp-icon-button svg {
+  width: 20px;
+  height: 20px;
+}
+.sp-links {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sp-links button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 12px;
+  background: rgb(var(--sp-tile));
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-links svg {
+  width: 22px;
+  height: 22px;
+}
+.sp-done {
+  width: 100%;
+  margin-top: 18px;
+}
+.sp-plan {
+  margin: 10px 0;
+  font-size: 15px;
+}
+.sp-plan li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgb(var(--sp-line));
+  overflow-wrap: anywhere;
+}
+.sp-plan small {
+  flex: none;
+  color: rgb(var(--sp-muted));
+}
+
+/* Homepage prints widget errors dark on dark; keep them readable in every theme. */
+html.spdpage .service-card details > summary[class*="rose"] {
+  background: rgb(136 19 55 / 0.85);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* Footer */
+.sp-footer #style {
+  align-items: center;
+  gap: 6px;
+}
+.sp-footer-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.sp-footer-button:hover {
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-footer-button svg {
+  width: 24px;
+  height: 24px;
+}
+.sp-version {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 16px;
+  font-size: 14px;
+}
+.sp-version a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.sp-version a:hover {
+  text-decoration: underline;
+}
+.sp-version svg {
+  width: 18px;
+  height: 18px;
+}
+html.spdpage .sp-footer {
+  padding: 16px max(16px, 2.2vw);
 }

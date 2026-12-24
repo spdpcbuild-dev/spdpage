@@ -7,7 +7,7 @@ SPDpage is a modified version of Homepage.
 - Original authors: the Homepage contributors; their commits are kept in this repository's history
 - Licence of the original and of SPDpage as a whole: GNU General Public License v3.0, see [LICENSE](LICENSE)
 
-The name and logo of Homepage belong to their owners. Logo files still present in this repository come from the original and will be replaced before the first release.
+The name and logo of Homepage belong to their owners. SPDpage uses its own logo; the file `public/homepage.ico` keeps the original file name only.
 
 ## Changes
 
@@ -15,6 +15,7 @@ The name and logo of Homepage belong to their owners. Logo files still present i
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-24 | Fork created. Removed the original's GitHub automation, funding and Crowdin settings. New README, notice and contributor files. Corrected the licence label of the Docker image to GPL-3.0.                                                 |
 | 2026-12-24 | Added themes, wallpapers, one-colour icons, the appearance panel, the edit password and a new section layout (`src/spdpage`, `public/spdpage`, `src/pages/api/spdpage`), and connected them in the main page, document and icon components. |
+| 2026-12-24 | Added the editor, hosts panel, ZIP backup, own logo and an image build started by hand or by a version tag. Links to releases point to SPDpage.                                                                                             |
 
 ## Bundled third-party parts
 

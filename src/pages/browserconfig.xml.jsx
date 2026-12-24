@@ -12,7 +12,7 @@ async function getProps({ res }) {
 <browserconfig>
     <msapplication>
         <tile>
-            <square150x150logo src="/mstile-150x150.png?v=2"/>
+            <square150x150logo src="/mstile-150x150.png?v=5"/>
             <TileColor>${themes[color][theme]}</TileColor>
         </tile>
     </msapplication>

@@ -1,0 +1,307 @@
+// CPU, memory, temperature, uptime and disks of several machines in one shape.
+// Hosts come from config/hosts.yaml. Without that file they are read from the resources and glances
+// entries already in widgets.yaml, so an existing Homepage setup shows them at once.
+import { basename } from "path";
+
+import cache from "memory-cache";
+import si from "systeminformation";
+import { stringify } from "yaml";
+
+import { readRaw, writeFiles } from "spdpage/server/config-files";
+import { parse, protect, unprotect } from "spdpage/server/yaml-text";
+import { substituteEnvironmentVars } from "utils/config/config";
+import { widgetsFromConfig } from "utils/config/widget-helpers";
+import { loadYaml } from "utils/config/yaml";
+import createLogger from "utils/logger";
+import { httpProxy } from "utils/proxy/http";
+
+const logger = createLogger("spdpage");
+const GIB = 1024 ** 3;
+const TIMEOUT = 8000;
+const FRESH = 3000;
+
+const number = (value) => (value !== null && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null);
+const list = (value) => (value === undefined || value === null || value === false ? [] : [value].flat());
+
+function normalizeDisks(disks) {
+  return list(disks)
+    .map((disk) => (typeof disk === "string" ? { path: disk } : { path: disk?.path, name: disk?.name }))
+    .filter((disk) => typeof disk.path === "string" && disk.path);
+}
+
+const diskName = (path) => (path === "/" ? "/" : basename(path) || path);
+
+function deriveHosts(widgets) {
+  const hosts = [];
+  let local;
+  widgets.forEach(({ type, options }) => {
+    if (type === "resources") {
+      if (!local) {
+        local = { name: "", type: "local", disks: [] };
+        hosts.push(local);
+      }
+      if (options.cpu || options.memory || !local.name) local.name = options.label ?? local.name;
+      const disks = list(options.disk);
+      // A label over a single disk is its name; over several disks it names the group.
+      disks.forEach((path) =>
+        local.disks.push({
+          path,
+          name: disks.length === 1 && options.label && !options.cpu ? options.label : undefined,
+        }),
+      );
+    }
+    if (type === "glances" && options.url) {
+      hosts.push({
+        name: options.label ?? "Glances",
+        type: "glances",
+        url: options.url,
+        username: options.username,
+        password: options.password,
+        version: options.version ?? 3, // what Homepage's own widget assumes
+        sensor: options.cpuSensorLabel,
+        disks: normalizeDisks(options.disk),
+      });
+    }
+  });
+  return hosts;
+}
+
+export async function hostConfigs() {
+  const raw = readRaw("hosts.yaml");
+  if (raw.trim()) {
+    const parsed = loadYaml(substituteEnvironmentVars(raw));
+    return list(parsed)
+      .filter((item) => item && typeof item === "object")
+      .map((item) => {
+        const [name, options] = Object.entries(item)[0] ?? ["", {}];
+        return { name, ...options, type: options?.type ?? "local", disks: normalizeDisks(options?.disks) };
+      });
+  }
+  return deriveHosts(await widgetsFromConfig());
+}
+
+// The first edit turns the derived hosts into a hosts.yaml. Variables stay variables.
+export async function importHosts() {
+  if (readRaw("hosts.yaml").trim()) return;
+  const widgets = list(parse(protect(readRaw("widgets.yaml"))).toJS()).map((item) => {
+    const [type, options] = Object.entries(item ?? {})[0] ?? [];
+    return { type, options: options ?? {} };
+  });
+  const entries = deriveHosts(widgets).map(({ name, disks, ...options }) => ({
+    [name || "Server"]: {
+      ...Object.fromEntries(Object.entries(options).filter(([, value]) => value !== undefined)),
+      ...(disks.length ? { disks: disks.map((disk) => (disk.name ? disk : disk.path)) } : {}),
+    },
+  }));
+  if (entries.length)
+    writeFiles({ "hosts.yaml": unprotect(stringify(JSON.parse(JSON.stringify(entries)), { lineWidth: 0 })) });
+}
+
+async function getJson(url, options = {}) {
+  let timer;
+  const timeout = new Promise((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error("timeout")), TIMEOUT);
+  });
+  try {
+    const [status, , data] = await Promise.race([httpProxy(url, { method: "GET", ...options }), timeout]);
+    if (status !== 200) {
+      const error = new Error(`HTTP ${status}`);
+      error.status = status;
+      throw error;
+    }
+    return JSON.parse(Buffer.from(data).toString());
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function chooseDisks(available, wanted) {
+  if (!wanted.length) return available;
+  return wanted.map(({ path, name }) => {
+    const found = available.find((disk) => disk.path === path || disk.name === path);
+    return found
+      ? { ...found, name: name ?? found.name }
+      : { path, name: name ?? diskName(path), used: null, total: null };
+  });
+}
+
+async function readLocal(host) {
+  const [load, memory, temperature, sizes] = await Promise.all([
+    si.currentLoad(),
+    si.mem(),
+    si.cpuTemperature().catch(() => ({})),
+    si.fsSize(),
+  ]);
+  const available = sizes.map((disk) => ({
+    path: disk.mount,
+    name: diskName(disk.mount),
+    used: disk.size - (disk.available ?? disk.size - disk.used),
+    total: disk.size,
+  }));
+  return {
+    cpu: load.currentLoad,
+    load: load.avgLoad,
+    memoryUsed: memory.total - memory.available,
+    memoryTotal: memory.total,
+    temperature: number(temperature.main),
+    uptime: si.time().uptime,
+    disks: chooseDisks(available, host.disks.length ? host.disks : [{ path: "/" }]),
+  };
+}
+
+function glancesUptime(value) {
+  if (typeof value === "number") return value;
+  const match = String(value ?? "").match(/^(?:(\d+) days?, )?(\d+):(\d+):(\d+)/);
+  if (!match) return null;
+  const [days, hours, minutes, seconds] = match.slice(1).map((part) => Number(part ?? 0));
+  return days * 86400 + hours * 3600 + minutes * 60 + seconds;
+}
+
+const sensorNames = ["cpu_thermal", "Core", "Tctl", "Temperature", "Package", "k10temp"];
+
+async function readGlances(host) {
+  const version = Number.parseInt(host.version, 10) || 4;
+  const headers = { "Accept-Encoding": "application/json" };
+  if (host.username && host.password) {
+    headers.Authorization = `Basic ${Buffer.from(`${host.username}:${host.password}`).toString("base64")}`;
+  }
+  const base = `${String(host.url).replace(/\/+$/, "")}/api/${version}`;
+  const get = async (name) => {
+    const data = await getJson(`${base}/${name}`, { headers });
+    return data?.data ?? data;
+  };
+  const optional = (name) => get(name).catch(() => null);
+  const [cpu, load, memory, fs, sensors, uptime] = await Promise.all([
+    get("cpu"),
+    optional("load"),
+    get("mem"),
+    optional("fs"),
+    optional("sensors"),
+    optional("uptime"),
+  ]);
+  const names = [host.sensor, ...sensorNames].filter(Boolean);
+  const temperatures = list(sensors)
+    .filter((sensor) => sensor?.type === "temperature_core" && names.some((name) => sensor.label?.startsWith(name)))
+    .map((sensor) => number(sensor.value))
+    .filter((value) => value !== null);
+  const available = list(fs)
+    .filter((disk) => disk?.mnt_point && disk.size > 0)
+    .map((disk) => ({
+      path: disk.mnt_point,
+      name: diskName(disk.mnt_point),
+      used: disk.size - (disk.free ?? disk.size - disk.used),
+      total: disk.size,
+    }));
+  return {
+    cpu: number(cpu?.total),
+    load: number(load?.min1),
+    memoryUsed: number(memory?.total - (memory?.available ?? memory?.free)),
+    memoryTotal: number(memory?.total),
+    temperature: temperatures.length ? Math.max(...temperatures) : null,
+    uptime: glancesUptime(uptime),
+    disks: chooseDisks(available, host.disks),
+  };
+}
+
+async function readBeszel(host) {
+  const base = String(host.url).replace(/\/+$/, "");
+  const tokenKey = `spdpage-beszel|${base}|${host.username}`;
+  const login = async () => {
+    const path = Number(host.version) === 1 ? "admins" : "collections/_superusers";
+    const body = JSON.stringify({ identity: host.username, password: host.password });
+    const options = { method: "POST", body, headers: { "Content-Type": "application/json" } };
+    let answer;
+    try {
+      answer = await getJson(`${base}/api/${path}/auth-with-password`, options);
+    } catch (error) {
+      if (![400, 403, 404].includes(error.status)) throw error;
+      // An ordinary Beszel account sees the systems shared with it, so an administrator is not needed.
+      answer = await getJson(`${base}/api/collections/users/auth-with-password`, options);
+    }
+    cache.put(tokenKey, answer.token, 30 * 60 * 1000);
+    return answer.token;
+  };
+  let token = cache.get(tokenKey) ?? (await login());
+  const get = async (path, retry = true) => {
+    try {
+      return await getJson(`${base}/api/collections/${path}`, { headers: { Authorization: token } });
+    } catch (error) {
+      if (!retry || ![401, 403].includes(error.status)) throw error;
+      token = await login();
+      return get(path, false);
+    }
+  };
+  const { items = [] } = await get("systems/records?perPage=500&skipTotal=1");
+  const wanted = String(host.system ?? host.name).toLowerCase();
+  const system =
+    items.find((item) => item.id === host.system) ?? items.find((item) => item.name?.toLowerCase() === wanted);
+  if (!system) throw new Error("system not found");
+  if (system.status !== "up") return { online: false, disks: chooseDisks([], host.disks) };
+  const filter = encodeURIComponent(`system="${system.id}" && type="1m"`);
+  const stats = (await get(`system_stats/records?perPage=1&skipTotal=1&sort=-created&filter=${filter}`)).items?.[0]
+    ?.stats;
+  const info = system.info ?? {};
+  const [total, used] = stats?.mem ?? [];
+  const available = stats
+    ? [
+        { path: "/", name: "/", used: stats.du * GIB, total: stats.d * GIB },
+        ...Object.entries(stats.efs ?? {}).map(([name, disk]) => ({
+          path: name,
+          name,
+          used: disk.du * GIB,
+          total: disk.d * GIB,
+        })),
+      ]
+    : [];
+  return {
+    cpu: number(stats?.cpu ?? info.cpu),
+    load: number(stats?.la?.[0] ?? info.la?.[0]),
+    memoryUsed: number(used ?? stats?.mu * GIB),
+    memoryTotal: number(total ?? stats?.m * GIB),
+    temperature: number(info.dt),
+    uptime: number(info.u),
+    disks: chooseDisks(available, host.disks),
+  };
+}
+
+const readers = { local: readLocal, glances: readGlances, beszel: readBeszel };
+
+async function readHost(host, index) {
+  const base = {
+    id: index,
+    name: String(host.name || ""),
+    warnTemperature: number(host.warnTemperature ?? null) ?? 90,
+    warnDisk: number(host.warnDisk ?? null) ?? 85,
+  };
+  try {
+    if (!readers[host.type]) throw new Error("unknown type");
+    if (host.type !== "local" && !/^https?:\/\//.test(host.url ?? "")) throw new Error("missing url");
+    return { online: true, ...(await readers[host.type](host)), ...base };
+  } catch (error) {
+    // The reason goes to the log only: it can hold an address.
+    logger.error("Host %s: %s", base.name || index, error.message);
+    return { ...base, online: false, disks: [] };
+  }
+}
+
+let running = null;
+
+// Several open pages share one reading.
+export async function readHosts() {
+  const cached = cache.get("spdpage-hosts");
+  if (cached) return cached;
+  if (!running) {
+    running = (async () => {
+      try {
+        const result = await Promise.all((await hostConfigs()).map(readHost));
+        cache.put("spdpage-hosts", result, FRESH);
+        return result;
+      } finally {
+        running = null;
+      }
+    })();
+  }
+  return running;
+}
+
+export const forgetHosts = () => cache.del("spdpage-hosts");

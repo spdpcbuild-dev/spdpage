@@ -7,12 +7,14 @@ export const defaults = {
   icons: "glass",
   layout: "rows",
   bookmarks: "menu",
+  hosts: "panel",
 };
 
 const choices = {
   icons: ["glass", "flat", "color"],
   layout: ["rows", "columns"],
   bookmarks: ["menu", "sections"],
+  hosts: ["panel", "classic"],
 };
 
 const wallpaperPattern = /^(theme|config|none|builtin:[a-z0-9-]{1,40}|upload:[a-f0-9]{16}\.(jpg|png|webp))$/;

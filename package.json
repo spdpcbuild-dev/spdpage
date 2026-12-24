@@ -1,6 +1,6 @@
 {
   "name": "spdpage",
-  "version": "2.11.0",
+  "version": "0.9.0",
   "private": true,
   "scripts": {
     "preinstall": "npx only-allow pnpm",
@@ -19,6 +19,7 @@
     "classnames": "^2.5.1",
     "compare-versions": "^6.1.1",
     "dockerode": "^5.0.0",
+    "fflate": "^0.8.4",
     "follow-redirects": "^1.16.2",
     "gamedig": "^5.3.3",
     "i18next": "^26.4.2",
@@ -46,7 +47,8 @@
     "urbackup-server-api": "^0.92.2",
     "winston": "^3.19.0",
     "ws": "^8.23.0",
-    "xml-js": "^1.6.11"
+    "xml-js": "^1.6.11",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.11",
