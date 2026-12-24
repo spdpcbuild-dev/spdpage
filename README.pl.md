@@ -37,6 +37,124 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 
 Dotychczasowa konfiguracja Homepage działa bez zmian. Szczegóły: [docs/spdpage.md](docs/spdpage.md) (po angielsku).
 
+## Instalacja
+
+Potrzebny jest Docker na 64-bitowym komputerze lub serwerze (amd64). Obraz dla arm64, np. Raspberry Pi, jest planowany na 1.0.
+
+**1.** Utwórz folder, a w nim plik `compose.yaml`:
+
+```yaml
+services:
+  spdpage:
+    image: ghcr.io/spdpcbuild-dev/spdpage:latest
+    container_name: spdpage
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.10:3000 # adres, który wpisujesz w przeglądarce
+    volumes:
+      - ./config:/app/config
+      # - ./icons:/app/public/icons # własne ikony
+      # - /mnt/data:/mnt/data:ro # dysk do pokazania w panelu hostów
+      # - /var/run/docker.sock:/var/run/docker.sock:ro # stan kontenerów, zobacz docs/configs/docker.md
+```
+
+`HOMEPAGE_ALLOWED_HOSTS` musi zawierać każdy adres, pod którym otwierasz stronę, razem z portem, po przecinku: `192.168.1.10:3000,home.example.com`. Inaczej strona odpowie „Host validation failed”.
+
+**2.** Uruchom:
+
+```bash
+docker compose up -d
+```
+
+W Portainerze: **Stacks > Add stack**, wklej plik, zamiast `./config` i `./icons` podaj pełne ścieżki i kliknij **Deploy the stack**.
+
+**3.** Otwórz `http://192.168.1.10:3000`. Na dole strony ołówek otwiera edytor, a koło zębate wygląd i język. Przy pierwszej zmianie **ustawiasz hasło edycji: zrób to od razu**, bo do tego czasu może je ustawić każdy, kto otworzy stronę.
+
+Bez Compose:
+
+```bash
+docker pull ghcr.io/spdpcbuild-dev/spdpage:latest
+docker run -d --name spdpage --restart unless-stopped -p 3000:3000 \
+  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.10:3000 \
+  -v /sciezka/do/config:/app/config \
+  ghcr.io/spdpcbuild-dev/spdpage:latest
+```
+
+### Przejście z Homepage
+
+Zrób kopię folderu `config`, a potem zmień w pliku compose tylko linię `image` na `ghcr.io/spdpcbuild-dev/spdpage:latest`. Żeby wrócić, zmień ją z powrotem.
+
+### Aktualizacja
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:0.9.8`.
+
+### Konfiguracja
+
+Wszystko da się ustawić w przeglądarce, ale pliki w folderze `config` można też pisać ręcznie. Brakujące SPDpage utworzy sam.
+
+```yaml
+# settings.yaml
+title: Mój homelab
+language: pl
+```
+
+```yaml
+# services.yaml
+- Media:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: http://192.168.1.10:8096
+        description: Filmy i seriale
+        widget:
+          type: jellyfin
+          url: http://192.168.1.10:8096
+          key: TWOJ_KLUCZ_API
+```
+
+```yaml
+# bookmarks.yaml
+- Programowanie:
+    - GitHub:
+        - icon: github.png
+          href: https://github.com/
+```
+
+```yaml
+# widgets.yaml
+- search:
+    provider: duckduckgo
+    target: _blank
+- openmeteo:
+    label: Warszawa
+    latitude: 52.23
+    longitude: 21.01
+    units: metric
+```
+
+```yaml
+# hosts.yaml
+- Serwer:
+    type: local
+    disks:
+      - /
+      - path: /mnt/dane
+        name: Filmy
+- Mini PC:
+    type: beszel
+    url: http://192.168.1.10:8090
+    username: ja@example.com
+    password: TWOJE_HASLO
+    system: minipc
+```
+
+Wszystkie opcje (po angielsku): [docs/spdpage.md](docs/spdpage.md) dla dodatków SPDpage i [dokumentacja Homepage](https://gethomepage.dev/configs/) dla reszty.
+
 ## Monitoring wielu maszyn
 
 Wszystko ustawia się w przeglądarce: **Edytuj > Hosty i dyski > Dodaj host**. SPDpage tylko odczytuje dane i niczego nie instaluje na innych maszynach.
@@ -73,7 +191,7 @@ Jeśli Glances działa w Dockerze, podłącz do niego system plików maszyny (`-
 ## Plany na 1.0
 
 - widżety NetMap i MikroTik Manager
-- obraz Dockera dla amd64 i arm64
+- obraz Dockera dla arm64
 
 Wszystko, co SPDpage przejmuje bez zmian, opisuje [dokumentacja Homepage](https://gethomepage.dev/) (po angielsku).
 

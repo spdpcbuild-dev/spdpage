@@ -1,6 +1,6 @@
 # Screenshots
 
-Taken from a demo of version 0.9.7. All machines, services, titles and numbers are made up. To take them again: `scripts/screenshots.py`.
+Taken from a demo of version 0.9.8. All machines, services, titles and numbers are made up. To take them again: `scripts/screenshots.py`.
 
 ## Themes
 
@@ -54,6 +54,10 @@ Taken from a demo of version 0.9.7. All machines, services, titles and numbers a
 
 <table>
   <tr>
+    <td width="50%"><img src="screenshots/links-below.webp" alt="Links below the hosts"><br>Links below the hosts</td>
+    <td width="50%"><img src="screenshots/links-bottom.webp" alt="Classic links at the bottom"><br>Classic links at the bottom</td>
+  </tr>
+  <tr>
     <td width="50%"><img src="screenshots/links-small.webp" alt="Links as small tiles"><br>Links as small tiles</td>
     <td width="50%"><img src="screenshots/links-large.webp" alt="Links as large tiles"><br>Links as large tiles</td>
   </tr>
@@ -106,7 +110,7 @@ Taken from a demo of version 0.9.7. All machines, services, titles and numbers a
   <tr>
     <td width="25%"><img src="screenshots/mobile-settings-theme.webp" alt="Language, theme, wallpaper"><br>Language, theme, wallpaper</td>
     <td width="25%"><img src="screenshots/mobile-settings-icons.webp" alt="Icons, layout, status marks"><br>Icons, layout, status marks</td>
-    <td width="25%"><img src="screenshots/mobile-settings-links.webp" alt="Where links are shown"><br>Where links are shown</td>
+    <td width="25%"><img src="screenshots/mobile-bookmarks.webp" alt="Bookmarks and where they are shown"><br>Bookmarks and where they are shown</td>
     <td width="25%"><img src="screenshots/mobile-settings-search.webp" alt="Search and hosts"><br>Search and hosts</td>
   </tr>
 </table>
