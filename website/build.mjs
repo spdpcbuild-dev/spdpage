@@ -13,10 +13,11 @@ const out = join(here, "dist");
 const REPO = "https://github.com/spdpcbuild-dev/spdpage";
 const COFFEE = "https://buymeacoffee.com/spdpc";
 const SITE = "https://spdpcbuild-dev.github.io/spdpage/";
+// The first one is what a visitor sees at the start.
 const themes = [
+  ["aurora", "Aurora", "aurora"],
   ["nebula", "Nebula", "nebula"],
   ["orbit", "Orbit", "planet"],
-  ["aurora", "Aurora", "aurora"],
   ["glass", "Glass", "dawn"],
   ["sahara", "Sahara", "sahara"],
 ];
@@ -102,7 +103,7 @@ function page({ language, path, title, about, body, kind = "text" }) {
   const other = language === "pl" ? `${up}${path}` : `${up}pl/${path}`;
   const own = `${SITE}${language === "pl" ? "pl/" : ""}${path}`;
   const html = `<!doctype html>
-<html lang="${language}" data-theme="nebula">
+<html lang="${language}" data-theme="${themes[0][0]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -169,7 +170,7 @@ function home(language, groups) {
 <div class="themes" role="group" aria-labelledby="pick">${themes
     .map(
       ([id, name, wallpaper]) =>
-        `<button type="button" data-theme-id="${id}" aria-pressed="${id === "nebula"}"><img src="${up}img/wallpapers/${wallpaper}-thumb.webp" alt="" width="96" height="60">${name}</button>`,
+        `<button type="button" data-theme-id="${id}" aria-pressed="${id === themes[0][0]}"><img src="${up}img/wallpapers/${wallpaper}-thumb.webp" alt="" width="96" height="60">${name}</button>`,
     )
     .join("")}</div>
 <div class="shots">${themes
@@ -261,7 +262,7 @@ mkdirSync(join(out, "img/shots"), { recursive: true });
 cpSync(join(root, "docs/added-widgets/images"), join(out, "img/widgets"), { recursive: true });
 cpSync(join(root, "public/spdpage/wallpapers"), join(out, "img/wallpapers"), { recursive: true });
 cpSync(join(root, "public/spdpage/logo.svg"), join(out, "img/logo.svg"));
-cpSync(join(root, "docs/screenshots/desktop-nebula.webp"), join(out, "img/card.webp"));
+cpSync(join(root, "docs/screenshots/desktop-aurora.webp"), join(out, "img/card.webp"));
 cpSync(join(root, "src/styles/font/Manrope.woff2"), join(out, "font/Manrope.woff2"));
 for (const name of [
   ...themes.flatMap(([id]) => [`desktop-${id}`, `mobile-${id}`]),
