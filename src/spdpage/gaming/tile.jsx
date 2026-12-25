@@ -1,0 +1,124 @@
+// The common look of the tiles of game networks: the player, numbers, people and recently played games.
+import Block from "components/services/widget/block";
+import Container from "components/services/widget/container";
+import { useTranslation } from "next-i18next/pages";
+import { useState } from "react";
+
+function Picture({ src, round }) {
+  const [broken, setBroken] = useState(null);
+  return src && broken !== src ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      data-round={round}
+      onError={() => setBroken(src)}
+    />
+  ) : (
+    <i aria-hidden="true" data-round={round} />
+  );
+}
+
+function Person({ person, main, texts }) {
+  const { t } = useTranslation();
+  const withPlatform = (words) => [words, person.platform].filter(Boolean).join(" · ");
+  let state = t(`${texts}.offline`);
+  if (person.game) state = withPlatform(t(`${texts}.plays`, { game: person.game.name }));
+  else if (person.online) state = withPlatform(t(`${texts}.online`));
+  else if (person.seen) state = t(`${texts}.seen`, { when: t("common.relativeDate", { value: person.seen }) });
+  return (
+    <li className="gaming-person" data-main={main} data-online={person.online}>
+      <span className="gaming-avatar">
+        <Picture src={person.avatar} round />
+      </span>
+      <span className="gaming-words">
+        <b>{person.name ?? "-"}</b>
+        <small>{state}</small>
+      </span>
+      {person.game?.image && <Picture src={person.game.image} />}
+    </li>
+  );
+}
+
+export function useHours(texts) {
+  const { t } = useTranslation();
+  return (minutes) =>
+    minutes < 60
+      ? t(`${texts}.minutes`, { count: minutes })
+      : t(`${texts}.hours`, { count: t("common.number", { value: Math.round(minutes / 60) }) });
+}
+
+// `texts` is the group of texts, `fields` all numbers in their order, `values` the numbers once they are known.
+export default function GamingTile({ service, data, texts, fields, values, keyPage }) {
+  const { t } = useTranslation();
+  const hours = useHours(texts);
+  const newKey = (
+    <a href={keyPage} target="_blank" rel="noreferrer">
+      {t(`${texts}.newKey`)}
+    </a>
+  );
+  if (data?.problem) {
+    return (
+      <div className="gaming">
+        <p className="gaming-note">
+          {t(`${texts}.problem_${data.problem}`)} {data.problem === "key" && newKey}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="gaming">
+      {data && (
+        <ul>
+          <Person person={data.player} main texts={texts} />
+        </ul>
+      )}
+      <Container service={service}>
+        {fields.map((field) => (
+          <Block key={field} label={`${texts}.${field}`} value={values?.[field]} />
+        ))}
+      </Container>
+      {data?.people && (
+        <>
+          <h4>{t(`${texts}.people`)}</h4>
+          {data.people.list.length > 0 ? (
+            <ul>
+              {data.people.list.map((person) => (
+                <Person key={person.id ?? person.name} person={person} texts={texts} />
+              ))}
+            </ul>
+          ) : (
+            <p>{t(`${texts}.nobody`)}</p>
+          )}
+          {data.people.unknown.length > 0 && (
+            <p className="gaming-note">{t(`${texts}.unknown`, { names: data.people.unknown.join(", ") })}</p>
+          )}
+        </>
+      )}
+      {data?.games.length > 0 && (
+        <>
+          <h4>{t(`${texts}.recent`)}</h4>
+          <ul>
+            {data.games.map((game) => (
+              <li key={`${game.name}-${game.last}`} className="gaming-game">
+                <Picture src={game.image} />
+                <span className="gaming-words">
+                  <b>{game.name}</b>
+                  {game.last && <small>{t("common.relativeDate", { value: game.last })}</small>}
+                </span>
+                {game.minutes > 0 && <small>{hours(game.minutes)}</small>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {data?.keyDays <= 7 && (
+        <p className="gaming-note">
+          {t(`${texts}.keyEnds`, { count: data.keyDays })} {newKey}
+        </p>
+      )}
+    </div>
+  );
+}

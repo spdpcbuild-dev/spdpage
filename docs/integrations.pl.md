@@ -9,6 +9,7 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 | [HBM](#hbm)                                       | kafel usługi            | kopie: udane, z ostrzeżeniem, nieudane; alarmy                 | klucz API                           |
 | [NetMap](#netmap)                                 | kafel usługi            | urządzenia w sieci: wszystkie, aktywne, nieaktywne; opóźnienie | klucz API                           |
 | [PSN](#psn)                                       | kafel usługi            | PlayStation Network: kto w co gra, trofea, ostatnie gry        | klucz z przeglądarki                |
+| [Steam](#steam)                                   | kafel usługi            | kto w co gra, poziom, gry i czas gry                           | darmowy klucz API                   |
 | [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk          | login i hasło                       |
 | [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                        | adres i login, jeśli jest ustawiony |
 | [Stan dysków (SMART)](#stan-dysków-smart)         | panel hostów            | stan każdego dysku i objawy zbliżającej się awarii             | Beszel lub Scrutiny                 |
@@ -111,6 +112,41 @@ PlayStation Network: kto jest online i w co gra, trofea, PlayStation Plus i osta
 **Klucz działa ok. dwa miesiące.** Kafel przypomina tydzień wcześniej i ma link do pobrania nowego. PlayStation nie podaje wieku klucza, więc SPDpage liczy od dnia, w którym zobaczył go pierwszy raz (zapis w `config/spdpage/psn.json`, bez samego klucza).
 
 **Gdy nie działa:** nowy klucz z tego samego konta unieważnia poprzedni, więc jedno konto nie obsłuży Home Assistanta i SPDpage dwoma różnymi kluczami. Kreski zamiast liczb oznaczają, że gracz ich nie udostępnia: na konsoli trzeba pozwolić znajomym je widzieć. Dane są pobierane raz na minutę, niezależnie od liczby przeglądarek; PlayStation pozwala na 300 zapytań w 15 minut.
+
+### Steam
+
+Kto jest online na Steamie i w co gra, poziom, liczba gier, czas gry i ostatnio grane tytuły. Kafel korzysta z oficjalnego [Steam Web API](https://steamcommunity.com/dev) i tylko odczytuje.
+
+**1. Pobierz klucz.** Zaloguj się na <https://steamcommunity.com/dev/apikey>. Jako domenę wpisz cokolwiek, np. `localhost`. Steam daje klucze tylko kontom, które coś kupiły i mają Steam Guard w telefonie. Klucz nie wygasa; nie udostępniaj go nikomu.
+
+**2. Pokaż gry.** W Steamie otwórz **Edytuj profil > Ustawienia prywatności** i ustaw **Mój profil** oraz **Szczegóły gier** na **Publiczne**. Bez tego kafel pokaże kreski. Dla listy znajomych ustaw też **Lista znajomych** na **Publiczne**.
+
+**3. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Steam**, wpisz klucz i adres profilu i zapisz.
+
+```yaml
+- Gry:
+    - Steam:
+        icon: steam.png
+        href: https://store.steampowered.com
+        widget:
+          type: steam
+          key: TWOJ_KLUCZ_STEAM
+          player: https://steamcommunity.com/id/name # albo SteamID
+          friends: all # opcjonalnie: wszyscy znajomi online albo nazwy po przecinku
+          games: 3 # opcjonalnie, od 0 do 10
+          fields: ["level", "games", "played", "lately"] # opcjonalnie, do czterech
+```
+
+| Pole       | Znaczenie                               | Domyślnie |
+| ---------- | --------------------------------------- | --------- |
+| `level`    | poziom Steam                            | tak       |
+| `games`    | liczba posiadanych gier                 | tak       |
+| `played`   | czas gry we wszystkie gry               | tak       |
+| `lately`   | czas gry w ostatnich dwóch tygodniach   | tak       |
+| `progress` | postęp do następnego poziomu            | nie       |
+| `friends`  | ile osób z pola **friends** jest online | nie       |
+
+**Gdy nie działa:** komunikat „Steam nie przyjmuje klucza” oznacza klucz skopiowany niecały albo unieważniony. Gdy nie znaleziono gracza, wpisz cały adres profilu. Dane są pobierane raz na minutę, niezależnie od liczby przeglądarek; Steam pozwala na 100 000 zapytań dziennie.
 
 ## Panel hostów
 

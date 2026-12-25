@@ -170,7 +170,12 @@ function layoutMap(document, create) {
 }
 
 export function overview() {
-  const result = { revision: revision(), canUndo: historyEntries().length > 0, broken: {} };
+  const result = {
+    revision: revision(),
+    canUndo: historyEntries().length > 0,
+    lastChange: historyEntries().at(-1) ?? null,
+    broken: {},
+  };
   ["services", "bookmarks", "widgets", "hosts"].forEach((kind) => {
     try {
       result[kind] = entries(kind, listOf(parse(open(file(kind)).text)));

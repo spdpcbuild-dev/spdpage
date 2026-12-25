@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useEditor } from "../editor-context";
 import useText from "../text";
 
-import { SaveRow, Select, TextArea } from "./fields";
+import { SaveUndo, Select, TextArea } from "./fields";
 
 const files = [
   "services.yaml",
@@ -20,14 +20,18 @@ const files = [
 
 export default function FilesView() {
   const text = useText();
-  const { send, load, busy } = useEditor();
+  const { data, send, load, undo, busy } = useEditor();
   const [name, setName] = useState(files[0]);
   const [file, setFile] = useState(null);
+  const [kept, setKept] = useState(null);
+  const [mine, setMine] = useState(null); // the change made here, as long as it is the last one
 
   useEffect(() => {
     let current = true;
-    send(`/api/spdpage/file?name=${name}`, {}, true).then((data) => {
-      if (current && data) setFile(data);
+    send(`/api/spdpage/file?name=${name}`, {}, true).then((found) => {
+      if (!current || !found) return;
+      setFile(found);
+      setKept(found.text);
     });
     return () => {
       current = false;
@@ -43,8 +47,26 @@ export default function FilesView() {
     });
     if (saved) {
       setFile(saved);
-      await load();
+      setKept(saved.text);
+      const next = await load();
+      setMine(next?.lastChange && next.lastChange !== data?.lastChange ? next.lastChange : "");
     }
+  };
+  const changed = file !== null && file.text !== kept;
+  const form = {
+    changed,
+    saved: mine !== null && !changed,
+    undoable: changed || (Boolean(mine) && data?.lastChange === mine),
+    undo: async () => {
+      if (changed) return setFile({ ...file, text: kept });
+      if (!(await undo())) return undefined;
+      const back = await send(`/api/spdpage/file?name=${name}`, {}, true);
+      if (back) {
+        setFile(back);
+        setKept(back.text);
+      }
+      return setMine(null);
+    },
   };
 
   return (
@@ -55,6 +77,7 @@ export default function FilesView() {
         options={files.map((item) => [item, item])}
         onChange={(next) => {
           setFile(null);
+          setMine(null);
           setName(next);
         }}
       />
@@ -63,7 +86,7 @@ export default function FilesView() {
       {file && (
         <>
           <TextArea label={name} rows={18} value={file.text} onChange={(next) => setFile({ ...file, text: next })} />
-          <SaveRow busy={busy} />
+          <SaveUndo form={form} busy={busy} />
         </>
       )}
     </form>

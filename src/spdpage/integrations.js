@@ -28,6 +28,21 @@ export const integrations = {
       games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
     },
   },
+  steam: {
+    help: [
+      "Open the page below, sign in and create a key; as the domain enter any name, for example localhost. Steam gives keys only to accounts that have bought something and use Steam Guard on a phone. The key has no end date. For numbers and games to be seen, set Game details to Public in the privacy settings of the profile.",
+      "Otwórz stronę poniżej, zaloguj się i utwórz klucz; jako domenę wpisz cokolwiek, np. localhost. Steam daje klucze tylko kontom, które coś kupiły i mają Steam Guard w telefonie. Klucz nie wygasa. Żeby było widać liczby i gry, w ustawieniach prywatności profilu ustaw Szczegóły gier na Publiczne.",
+    ],
+    labels: {
+      key: ["Key", "Klucz"],
+      player: ["Player: SteamID or the address of the profile", "Gracz: SteamID albo adres profilu"],
+      friends: [
+        "Who is playing: names of friends after commas, or all for every friend online",
+        "Kto teraz gra: nazwy znajomych po przecinku albo all, czyli wszyscy online",
+      ],
+      games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
+    },
+  },
 };
 
 export const guideFor = (type, language) =>

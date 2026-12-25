@@ -9,6 +9,7 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 | [HBM](#hbm)                                 | service tile            | backups: successful, with warnings, failed; alarms          | API key                     |
 | [NetMap](#netmap)                           | tile of a service       | devices in the network: all, online, offline; response time | API key                     |
 | [PSN](#psn)                                 | service tile            | PlayStation Network: who plays what, trophies, recent games | key from the browser        |
+| [Steam](#steam)                             | service tile            | who plays what, level, games and time played                | free API key                |
 | [Beszel hosts](#beszel-hosts)               | hosts panel             | processor, memory, temperature, uptime, every disk          | login and password          |
 | [Glances hosts](#glances-hosts)             | hosts panel             | the same                                                    | address, and a login if set |
 | [Drive health (SMART)](#drive-health-smart) | hosts panel             | state of each drive and signs of a coming failure           | Beszel or Scrutiny          |
@@ -111,6 +112,41 @@ PlayStation Network: who is online and what they play, trophies, PlayStation Plu
 **The key lasts about two months.** The tile reminds you a week before and has a link to get a new one. PlayStation does not give the age of a key, so SPDpage counts from the day it first saw it (a note in `config/spdpage/psn.json`, without the key).
 
 **If it does not work:** a new key made with the same account ends the previous one, so the same account cannot serve Home Assistant and SPDpage with two keys. Dashes instead of numbers mean the player keeps them private: on the console set them to be seen by friends. Data is read once a minute, however many browsers show the page; PlayStation allows 300 questions in 15 minutes.
+
+### Steam
+
+Who is online on Steam and what they play, level, number of games, time played and recently played games. The tile uses the official [Steam Web API](https://steamcommunity.com/dev) and only reads.
+
+**1. Get the key.** Sign in at <https://steamcommunity.com/dev/apikey>. As the domain enter any name, for example `localhost`. Steam gives keys only to accounts that have bought something and use Steam Guard on a phone. The key has no end date; keep it to yourself.
+
+**2. Show the games.** In Steam open **Edit profile > Privacy settings** and set **My profile** and **Game details** to **Public**. Without it the tile shows dashes. For the list of friends set **Friends list** to **Public** too.
+
+**3. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Steam**, enter the key and the address of the profile, and save.
+
+```yaml
+- Games:
+    - Steam:
+        icon: steam.png
+        href: https://store.steampowered.com
+        widget:
+          type: steam
+          key: YOUR_STEAM_KEY
+          player: https://steamcommunity.com/id/name # or the SteamID
+          friends: all # optional: all friends online, or names after commas
+          games: 3 # optional, 0 to 10
+          fields: ["level", "games", "played", "lately"] # optional, up to four
+```
+
+| Field      | Meaning                                     | By default |
+| ---------- | ------------------------------------------- | ---------- |
+| `level`    | Steam level                                 | yes        |
+| `games`    | games owned                                 | yes        |
+| `played`   | time played in all games                    | yes        |
+| `lately`   | time played in the last two weeks           | yes        |
+| `progress` | way to the next level                       | no         |
+| `friends`  | how many people from **friends** are online | no         |
+
+**If it does not work:** "Steam does not accept the key" means it was copied incompletely or revoked. For a player who cannot be found enter the whole address of the profile. Data is read once a minute, however many browsers show the page; Steam allows 100,000 questions a day.
 
 ## Hosts panel
 

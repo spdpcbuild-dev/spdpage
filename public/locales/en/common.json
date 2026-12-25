@@ -1354,5 +1354,29 @@
         "problem_down": "PlayStation Network does not answer.",
         "problem_denied": "PlayStation Network refused to show this account.",
         "problem_missing": "There is no such player. Check the name."
+    },
+    "steam": {
+        "level": "Level",
+        "progress": "Next level",
+        "games": "Games",
+        "played": "Played",
+        "lately": "Last 2 weeks",
+        "friends": "Friends online",
+        "online": "Online",
+        "offline": "Offline",
+        "plays": "Plays {{game}}",
+        "seen": "Last seen {{when}}",
+        "people": "Who is playing",
+        "nobody": "Nobody is online",
+        "recent": "Recently played",
+        "unknown": "Not found: {{names}}",
+        "hours": "{{count}} h",
+        "minutes": "{{count}} min",
+        "problem_limit": "Steam asked for a pause because of too many questions. The tile will try again in 5 minutes.",
+        "problem_down": "Steam does not answer.",
+        "problem_denied": "Steam refused to show this account.",
+        "problem_key": "Steam does not accept the key. Check that all of it was copied.",
+        "problem_missing": "There is no such player. Enter the SteamID or the address of the profile.",
+        "newKey": "Open the page with the key"
     }
 }

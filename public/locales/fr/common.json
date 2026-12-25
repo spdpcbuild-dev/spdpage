@@ -1354,5 +1354,29 @@
         "problem_down": "PlayStation Network ne répond pas.",
         "problem_denied": "PlayStation Network refuse d’afficher ce compte.",
         "problem_missing": "Ce joueur n’existe pas. Vérifiez le nom."
+    },
+    "steam": {
+        "level": "Niveau",
+        "progress": "Niveau suivant",
+        "games": "Jeux",
+        "played": "Temps de jeu",
+        "lately": "2 dernières semaines",
+        "friends": "Amis en ligne",
+        "online": "En ligne",
+        "offline": "Hors ligne",
+        "plays": "Joue à {{game}}",
+        "seen": "Vu {{when}}",
+        "people": "Qui joue en ce moment",
+        "nobody": "Personne n’est en ligne",
+        "recent": "Joués récemment",
+        "unknown": "Introuvable : {{names}}",
+        "hours": "{{count}} h",
+        "minutes": "{{count}} min",
+        "problem_limit": "Steam demande une pause à cause de trop de requêtes. Nouvel essai dans 5 minutes.",
+        "problem_down": "Steam ne répond pas.",
+        "problem_denied": "Steam refuse d’afficher ce compte.",
+        "problem_key": "Steam refuse la clé. Vérifiez qu’elle a été copiée en entier.",
+        "problem_missing": "Ce joueur n’existe pas. Saisissez le SteamID ou l’adresse du profil.",
+        "newKey": "Ouvrir la page de la clé"
     }
 }

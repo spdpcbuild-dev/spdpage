@@ -1,8 +1,23 @@
 // A small reader of the PlayStation Network. Sony has no public API for this: the addresses are the ones its own
 // phone app uses, as documented by https://github.com/andshrew/PlayStation-Trophies. Nothing is ever changed there.
-import { createHash } from "crypto";
 import { join } from "path";
 
+import {
+  createNetwork,
+  DAY,
+  gamesWanted,
+  HOUR,
+  inOrder,
+  isAll,
+  listOf,
+  mark,
+  MAX_PEOPLE,
+  MINUTE,
+  orNothing,
+  ReaderError,
+  SECOND,
+  secure,
+} from "spdpage/gaming/reader";
 import { DATA_DIR, readJson, writeAtomic } from "spdpage/server/store";
 
 const OAUTH = "https://ca.account.sony.com/api/authz/v3/oauth";
@@ -19,32 +34,17 @@ const SCOPE = "psn:mobile.v2.core psn:clientapp";
 const CLIENT = "09515159-7237-4370-9b40-3806e67c0891";
 const CLIENT_LOGIN = "Basic MDk1MTUxNTktNzIzNy00MzcwLTliNDAtMzgwNmU2N2MwODkxOnVjUGprYTV0bnRCMktxc1A=";
 
-const SECOND = 1000;
-const MINUTE = 60 * SECOND;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
 const KEY_LIFE = 60 * DAY;
-const MAX_PEOPLE = 12;
 const FILE = join(DATA_DIR, "psn.json");
 
-export class PsnError extends Error {
-  constructor(reason) {
-    super(reason);
-    this.reason = reason; // key, limit, down, denied or missing
-  }
-}
-
 const sessions = new Map(); // key -> { access, accessUntil, refresh, refreshUntil, loggingIn }
-const memory = new Map(); // short memory of answers, so many browsers cost as much as one
-let quietUntil = 0;
+const network = createNetwork();
+const { ask } = network;
 
 export function forget() {
   sessions.clear();
-  memory.clear();
-  quietUntil = 0;
+  network.forget();
 }
-
-const mark = (key) => createHash("sha256").update(key).digest("hex").slice(0, 16);
 
 // PlayStation does not say how old a key is, so the day it was first used is written down (never the key itself).
 function firstUse(key) {
@@ -62,22 +62,6 @@ function firstUse(key) {
   return known[id];
 }
 
-async function ask(url, options = {}) {
-  if (Date.now() < quietUntil) throw new PsnError("limit");
-  let response;
-  try {
-    response = await fetch(url, { ...options, signal: AbortSignal.timeout(12 * SECOND) });
-  } catch {
-    throw new PsnError("down");
-  }
-  if (response.status === 429) {
-    quietUntil = Date.now() + 5 * MINUTE;
-    throw new PsnError("limit");
-  }
-  if (response.status >= 500) throw new PsnError("down");
-  return response;
-}
-
 async function token(fields) {
   const response = await ask(`${OAUTH}/token`, {
     method: "POST",
@@ -85,7 +69,7 @@ async function token(fields) {
     body: new URLSearchParams({ ...fields, token_format: "jwt" }).toString(),
   });
   const data = await response.json().catch(() => null);
-  if (!response.ok || !data?.access_token) throw new PsnError("key");
+  if (!response.ok || !data?.access_token) throw new ReaderError("key");
   const now = Date.now();
   return {
     access: data.access_token,
@@ -108,7 +92,7 @@ async function logIn(key) {
     redirect: "manual",
   });
   const code = new URLSearchParams((response.headers.get("location") ?? "").split("?")[1]).get("code");
-  if (!code) throw new PsnError("key");
+  if (!code) throw new ReaderError("key");
   return token({ code, redirect_uri: REDIRECT, grant_type: "authorization_code" });
 }
 
@@ -147,40 +131,15 @@ async function get(key, url, query = {}) {
       session.accessUntil = 0;
       continue;
     }
-    if (response.status === 401) throw new PsnError("key");
-    if (response.status === 403) throw new PsnError("denied");
-    if (response.status === 404 || response.status === 400) throw new PsnError("missing");
+    if (response.status === 401) throw new ReaderError("key");
+    if (response.status === 403) throw new ReaderError("denied");
+    if (response.status === 404 || response.status === 400) throw new ReaderError("missing");
     const data = await response.json().catch(() => null);
-    if (!response.ok || !data || data.error) throw new PsnError("denied");
+    if (!response.ok || !data || data.error) throw new ReaderError("denied");
     return data;
   }
 }
 
-// Remembers an answer. When PlayStation is away or asks for a pause, the last one is good for another hour.
-async function remember(id, life, work) {
-  const now = Date.now();
-  const known = memory.get(id);
-  if (known?.pending) return known.pending;
-  if (known && now - known.at < life) return known.value;
-  const pending = work().then(
-    (value) => {
-      memory.set(id, { value, at: Date.now() });
-      return value;
-    },
-    (error) => {
-      if (known && ["down", "limit"].includes(error.reason) && now - known.at < HOUR) {
-        memory.set(id, known);
-        return known.value;
-      }
-      memory.delete(id);
-      throw error;
-    },
-  );
-  memory.set(id, { ...known, pending });
-  return pending;
-}
-
-const secure = (url) => (typeof url === "string" && url ? url.replace(/^http:/, "https:") : null);
 const platformName = (value) => (value ? String(value).toUpperCase().replace("PSPC", "PC") : null);
 
 export function minutesOf(duration) {
@@ -209,17 +168,9 @@ function profileOf(data) {
   };
 }
 
-export const listOf = (value) =>
-  (Array.isArray(value) ? value : String(value ?? "").split(","))
-    .map((item) => String(item).trim())
-    .filter(Boolean)
-    .slice(0, MAX_PEOPLE);
-
-const isAll = (names) => names.length === 1 && ["all", "true"].includes(names[0].toLowerCase());
-
 function reader(key) {
   const id = mark(key);
-  const keep = (name, life, work) => remember(`${id}:${name}`, life, work);
+  const keep = (name, life, work) => network.remember(`${id}:${name}`, life, work);
   return {
     me: () => keep("me", DAY, async () => (await get(key, DEVICES, { includeFields: "device" })).accountId),
     account: (name) =>
@@ -262,13 +213,6 @@ function reader(key) {
   };
 }
 
-// A part that the owner of an account keeps private is left out; it does not take the tile down.
-const orNothing = (promise) =>
-  promise.catch((error) => {
-    if (["denied", "missing"].includes(error.reason)) return null;
-    throw error;
-  });
-
 async function peopleFrom(read, names) {
   let accounts;
   const unknown = [];
@@ -292,23 +236,22 @@ async function peopleFrom(read, names) {
       return { name, avatar, ...(states[account] ?? { online: false, platform: null, seen: null, game: null }) };
     }),
   );
-  const rank = (person) => (person.game ? 0 : person.online ? 1 : 2);
   return {
     online: online.length,
-    list: list.filter(({ name }) => name).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)),
+    list: inOrder(list),
     unknown,
   };
 }
 
 export async function readPsn({ key, player, friends, games }) {
-  if (typeof key !== "string" || !key.trim()) throw new PsnError("key");
+  if (typeof key !== "string" || !key.trim()) throw new ReaderError("key");
   const secret = key.trim();
   const read = reader(secret);
   const wanted = String(player ?? "").trim();
   const since = firstUse(secret);
   const account = await (wanted ? read.account(wanted) : read.me());
   const names = listOf(friends);
-  const count = games === undefined || games === "" ? 3 : Math.min(10, Math.max(0, Math.trunc(Number(games)) || 0));
+  const count = gamesWanted(games);
   const [profile, presence, trophies, played, people] = await Promise.all([
     orNothing(read.profile(account)),
     orNothing(read.presence(account)),

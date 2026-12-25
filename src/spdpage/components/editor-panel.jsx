@@ -1209,7 +1209,11 @@ function SideList({ side, items, onMove, onSide }) {
           return (
             <li key={item.path[0]}>
               <div className="sp-list-row">
-                <button type="button" className="sp-list-main" onClick={() => go({ page: "header", entry: item })}>
+                <button
+                  type="button"
+                  className="sp-list-main"
+                  onClick={() => (item.name === "search" ? toSettings("search") : go({ page: "header", entry: item }))}
+                >
                   {item.title}
                 </button>
                 {buttons.map(([label, Icon, possible, action]) => (
@@ -1290,7 +1294,6 @@ function HeaderList() {
       ) : (
         <Entries kind="widgets" items={row} page="header" />
       )}
-      {row.some((item) => item.name === "search") && <ToSettings page="layout" label="searchSize" />}
       {greetings.length > 0 && (
         <section>
           <h3>{text("besideName")}</h3>
@@ -1324,13 +1327,13 @@ const infoPages =
     " ",
   );
 
-function HeaderForm({ given, fallback = "openmeteo" }) {
+function HeaderForm() {
   const text = useText();
   const { view, run, go, busy } = useEditor();
   const { active, appearance, change: changeLook, save: saveLook } = useAppearance();
-  const entry = given ?? view.entry;
-  const [name, setName] = useState(entry?.name ?? fallback);
-  const [main, setMain] = useState(entry?.main ?? headerForms[fallback].start);
+  const { entry } = view;
+  const [name, setName] = useState(entry?.name ?? "openmeteo");
+  const [main, setMain] = useState(entry?.main ?? headerForms.openmeteo.start);
   const [extra, setExtra] = useState(entry?.extra ?? "");
   const form = headerForms[name];
   const isLink = name === "logo";
@@ -1351,11 +1354,11 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
         const values = isLink ? { ...main, icon } : main;
         if (!(await run({ ...change, entry: { main: values, extra } }))) return;
         // Adding a search field to this row takes it away from beside the page name.
-        if (active && name === "search" && !entry && fallback !== "search" && appearance.searchPlace !== "row") {
+        if (active && name === "search" && !entry && appearance.searchPlace !== "row") {
           changeLook({ searchPlace: "row" });
           saveLook();
         }
-        go({ page: fallback === "search" ? "home" : "widgets" });
+        go({ page: "widgets" });
       }}
     >
       <Select
@@ -1437,24 +1440,20 @@ function HeaderForm({ given, fallback = "openmeteo" }) {
 }
 
 // Some things are set in one place only, in the gear panel; this leads there.
+const toSettings = (page) => window.dispatchEvent(new CustomEvent("spdpage-settings", { detail: page }));
+
 function ToSettings({ page, label }) {
   const text = useText();
   const { active } = useAppearance();
   if (!active) return null;
   return (
     <nav className="sp-links">
-      <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("spdpage-settings", { detail: page }))}>
+      <button type="button" onClick={() => toSettings(page)}>
         {text(label)}
         <MdChevronRight aria-hidden="true" />
       </button>
     </nav>
   );
-}
-
-// The search engine, also when the field stands beside the page name.
-function SearchForm() {
-  const { data } = useEditor();
-  return <HeaderForm given={data.widgets.find((item) => item.name === "search")} fallback="search" />;
 }
 
 const pages = {
@@ -1472,7 +1471,6 @@ const pages = {
   menu: ["menuSettings", MenuSettings, "bookmarks"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
-  search: ["searchSettings", SearchForm],
   notes: ["notes", NoteList],
   note: ["addNote", NoteForm, "notes"],
   alerts: ["alerts", AlertsView],

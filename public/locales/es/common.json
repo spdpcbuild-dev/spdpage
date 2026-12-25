@@ -1354,5 +1354,29 @@
         "problem_down": "PlayStation Network no responde.",
         "problem_denied": "PlayStation Network no permite mostrar esta cuenta.",
         "problem_missing": "No existe ese jugador. Comprueba el nombre."
+    },
+    "steam": {
+        "level": "Nivel",
+        "progress": "Siguiente nivel",
+        "games": "Juegos",
+        "played": "Tiempo de juego",
+        "lately": "Últimas 2 semanas",
+        "friends": "Amigos en línea",
+        "online": "En línea",
+        "offline": "Desconectado",
+        "plays": "Juega a {{game}}",
+        "seen": "Última conexión {{when}}",
+        "people": "Quién juega ahora",
+        "nobody": "No hay nadie en línea",
+        "recent": "Jugado recientemente",
+        "unknown": "No encontrado: {{names}}",
+        "hours": "{{count}} h",
+        "minutes": "{{count}} min",
+        "problem_limit": "Steam pidió una pausa por demasiadas consultas. Se intentará de nuevo en 5 minutos.",
+        "problem_down": "Steam no responde.",
+        "problem_denied": "Steam no permite mostrar esta cuenta.",
+        "problem_key": "Steam no acepta la clave. Comprueba que se copió completa.",
+        "problem_missing": "No existe ese jugador. Escribe el SteamID o la dirección del perfil.",
+        "newKey": "Abrir la página de la clave"
     }
 }

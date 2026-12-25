@@ -121,3 +121,27 @@ export function SaveRow({ busy, onDelete }) {
     </div>
   );
 }
+
+// Save shows once something is changed. Undo stands beside it, and stays after saving to bring back what was before.
+export function SaveUndo({ form, busy }) {
+  const text = useText();
+  return (
+    <>
+      {form.saved && <p role="status">{text("saved")}</p>}
+      {(form.changed || form.undoable) && (
+        <div className="sp-row sp-save">
+          {form.changed && (
+            <button type="submit" className="sp-button sp-primary" disabled={busy}>
+              {text(busy ? "saving" : "save")}
+            </button>
+          )}
+          {form.undoable && (
+            <button type="button" className="sp-button" disabled={busy} onClick={form.undo}>
+              {text("discard")}
+            </button>
+          )}
+        </div>
+      )}
+    </>
+  );
+}

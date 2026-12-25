@@ -13,9 +13,11 @@ vi.mock("utils/logger", () => ({ default: () => ({ warn: vi.fn(), error: vi.fn()
 const { getServiceWidget } = vi.hoisted(() => ({ getServiceWidget: vi.fn() }));
 vi.mock("utils/config/service-helpers", () => ({ default: getServiceWidget }));
 
+import { listOf } from "spdpage/gaming/reader";
+
 import { expectWidgetConfigShape } from "test-utils/widget-config";
 
-import { forget, listOf, minutesOf, readPsn } from "./client";
+import { forget, minutesOf, readPsn } from "./client";
 import psnProxyHandler from "./proxy";
 import widget from "./widget";
 

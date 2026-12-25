@@ -3507,6 +3507,38 @@
     ],
     "help": "Find your API key from inside Stash at Settings > Security > API Key. Note that the API key is only required if your Stash instance has login credentials."
   },
+  "steam": {
+    "title": "Steam",
+    "page": "steam",
+    "options": [
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "32 characters",
+        "secret": true
+      },
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "https://steamcommunity.com/id/name"
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "all / Name1, Name2",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": ["level", "progress", "games", "played", "lately", "friends"],
+    "help": "Create a key on the page below; any name will do as the domain.",
+    "link": "https://steamcommunity.com/dev/apikey"
+  },
   "stocks": {
     "title": "Stocks",
     "page": "stocks",

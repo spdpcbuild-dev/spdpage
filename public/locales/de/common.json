@@ -1354,5 +1354,29 @@
         "problem_down": "PlayStation Network antwortet nicht.",
         "problem_denied": "PlayStation Network zeigt dieses Konto nicht an.",
         "problem_missing": "Diesen Spieler gibt es nicht. Bitte den Namen prüfen."
+    },
+    "steam": {
+        "level": "Level",
+        "progress": "Nächstes Level",
+        "games": "Spiele",
+        "played": "Spielzeit",
+        "lately": "Letzte 2 Wochen",
+        "friends": "Freunde online",
+        "online": "Online",
+        "offline": "Offline",
+        "plays": "Spielt {{game}}",
+        "seen": "Zuletzt online {{when}}",
+        "people": "Wer gerade spielt",
+        "nobody": "Niemand ist online",
+        "recent": "Zuletzt gespielt",
+        "unknown": "Nicht gefunden: {{names}}",
+        "hours": "{{count}} Std.",
+        "minutes": "{{count}} Min.",
+        "problem_limit": "Steam bittet wegen zu vieler Anfragen um eine Pause. Neuer Versuch in 5 Minuten.",
+        "problem_down": "Steam antwortet nicht.",
+        "problem_denied": "Steam zeigt dieses Konto nicht an.",
+        "problem_key": "Steam nimmt den Schlüssel nicht an. Bitte prüfen, ob er vollständig kopiert wurde.",
+        "problem_missing": "Diesen Spieler gibt es nicht. SteamID oder Adresse des Profils eingeben.",
+        "newKey": "Seite mit dem Schlüssel öffnen"
     }
 }

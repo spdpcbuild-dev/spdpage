@@ -28,6 +28,7 @@ import BackupView from "./backup-view";
 import { Field } from "./fields";
 import FilesView from "./files-view";
 import GeneralForm from "./general-form";
+import SearchForm from "./search-form";
 
 const WIDE = "(min-width: 761px)";
 const isWide = () => window.matchMedia(WIDE).matches;
@@ -70,10 +71,16 @@ function WallpaperLink({ upload }) {
 const differs = (left, right, name) => JSON.stringify(left[name]) !== JSON.stringify(right[name]);
 
 // "sets" names the settings of a card: once one is changed, the card gets its own buttons to save it or to go back.
-function Card({ label, hint, wide, sets = [], children }) {
+// After saving, the button to go back stays and brings back what was there before. "form" does the same for a card
+// whose setting is kept elsewhere.
+function Card({ label, hint, wide, sets = [], form, children }) {
   const text = useText();
-  const { appearance, saved, status, saveOnly, discardOnly } = useAppearance();
-  const changed = sets.some((name) => differs(appearance, saved, name));
+  const { appearance, saved, previous, status, saveOnly, undoOnly, discardOnly } = useAppearance();
+  const changed = form ? form.changed : sets.some((name) => differs(appearance, saved, name));
+  const undoable = form ? form.undoable : changed || sets.some((name) => name in previous);
+  const saving = status === "saving" || Boolean(form?.busy);
+  const undo = form?.undo ?? (() => (changed ? discardOnly(sets) : undoOnly(sets)));
+  const store = form?.save ?? (() => saveOnly(sets));
   return (
     <div className="sp-card" data-wide={wide} data-changed={changed} role="group" aria-label={label}>
       <div>
@@ -81,24 +88,16 @@ function Card({ label, hint, wide, sets = [], children }) {
           <b>{label}</b>
           {hint && <small>{hint}</small>}
         </div>
-        {changed && (
+        {undoable && (
           <span className="sp-card-save">
-            <button
-              type="button"
-              className="sp-button"
-              disabled={status === "saving"}
-              onClick={() => discardOnly(sets)}
-            >
+            <button type="button" className="sp-button" disabled={saving} onClick={undo}>
               {text("discard")}
             </button>
-            <button
-              type="button"
-              className="sp-button sp-primary"
-              disabled={status === "saving"}
-              onClick={() => saveOnly(sets)}
-            >
-              {text("save")}
-            </button>
+            {changed && (
+              <button type="button" className="sp-button sp-primary" disabled={saving} onClick={store}>
+                {text("save")}
+              </button>
+            )}
           </span>
         )}
       </div>
@@ -229,19 +228,38 @@ function Slider({ label, max, value, unit, onChange }) {
 
 function Language({ access }) {
   const text = useText();
-  const { setLanguage, busy, error } = useEditor();
+  const { data, setLanguage, undo, busy, error } = useEditor();
+  const [picked, setPicked] = useState(null);
+  const [mine, setMine] = useState(null); // the change made here, as long as it is the last one
   const options = languageOptions(text("partly"));
   const current = options.find(([id]) => id === text.language) ?? options.find(([id]) => text.language.startsWith(id));
+  const kept = current?.[0] ?? "en";
+  const changed = picked !== null && picked !== kept;
+  const form = {
+    changed,
+    busy,
+    undoable: changed || (mine !== null && data?.lastChange === mine),
+    save: async () => {
+      const result = await setLanguage(picked);
+      if (!result) return;
+      setPicked(null);
+      setMine(result.lastChange);
+    },
+    undo: async () => {
+      if (changed) return setPicked(null);
+      return (await undo()) && setMine(null);
+    },
+  };
   const label = text.language.startsWith("en") ? text("language") : `${text("language")} / Language`;
   return (
     <>
-      <Card label={label} hint={access !== "open" ? text("languageLocked") : undefined}>
+      <Card label={label} hint={access !== "open" ? text("languageLocked") : undefined} form={form}>
         <Pick
           label={label}
-          value={current?.[0] ?? "en"}
+          value={picked ?? kept}
           options={options}
           disabled={access !== "open" || busy}
-          onChange={setLanguage}
+          onChange={setPicked}
         />
       </Card>
       {error && <p role="alert">{text(error.key)}</p>}
@@ -249,8 +267,9 @@ function Language({ access }) {
   );
 }
 
-// These three edit the configuration, so they wait for the password and for the files to be read.
-const configPages = { general: GeneralForm, files: FilesView, backup: BackupView };
+// These edit the configuration, so they wait for the password and for the files to be read.
+const configPages = { general: GeneralForm, files: FilesView, backup: BackupView, search: SearchForm };
+const parents = { search: "layout" }; // pages opened from another one, not from the list
 const pages = [
   ["look", MdPalette],
   ["layout", MdDashboard],
@@ -261,11 +280,11 @@ const pages = [
   ["about", MdInfoOutline],
 ];
 
-const titleOf = (id) => (configPages[id] ? id : `page_${id}`);
+const titleOf = (id) => (id === "search" ? "searchSettings" : configPages[id] ? id : `page_${id}`);
 
 export default function AppearancePanel({ first = null, onClose }) {
   const text = useText();
-  const { start, load, data, error, go } = useEditor();
+  const { load, data, error, go } = useEditor();
   const {
     appearance,
     themes,
@@ -295,6 +314,10 @@ export default function AppearancePanel({ first = null, onClose }) {
     if (reads) load();
   }, [reads, load]);
   const classic = appearance.theme === "classic";
+  const show = (id) => {
+    go({ page: "home" }); // takes away an error of the page before
+    setPage(id);
+  };
 
   useEffect(() => {
     loadAccess();
@@ -479,14 +502,10 @@ export default function AppearancePanel({ first = null, onClose }) {
           />
         </Card>
       )}
-      <button
-        type="button"
-        className="sp-card sp-card-link"
-        onClick={() => start({ page: appearance.searchPlace === "row" ? "widgets" : "search" })}
-      >
+      <button type="button" className="sp-card sp-card-link" onClick={() => show("search")}>
         <span>
-          <b>{text(appearance.searchPlace === "row" ? "headerWidgets" : "searchSettings")}</b>
-          <small>{text(appearance.searchPlace === "row" ? "headerWidgetsHint" : "searchSettingsHint")}</small>
+          <b>{text("searchSettings")}</b>
+          <small>{text("searchSettingsHint")}</small>
         </span>
         <MdChevronRight aria-hidden="true" />
       </button>
@@ -540,7 +559,12 @@ export default function AppearancePanel({ first = null, onClose }) {
     >
       <div className="sp-panel-head">
         {!wide && page && (
-          <button type="button" className="sp-button sp-square" aria-label={text("back")} onClick={() => setPage(null)}>
+          <button
+            type="button"
+            className="sp-button sp-square"
+            aria-label={text("back")}
+            onClick={() => show(parents[page] ?? null)}
+          >
             <MdArrowBack />
           </button>
         )}
@@ -556,11 +580,8 @@ export default function AppearancePanel({ first = null, onClose }) {
               <button
                 key={id}
                 type="button"
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => {
-                  go({ page: "home" }); // takes away an error of the page before
-                  setPage(id);
-                }}
+                aria-current={(parents[page] ?? page) === id ? "page" : undefined}
+                onClick={() => show(id)}
               >
                 <Icon aria-hidden="true" />
                 {text(titleOf(id))}
@@ -572,7 +593,21 @@ export default function AppearancePanel({ first = null, onClose }) {
         {(page || access === "setup" || access === "locked") && (
           <div className="sp-settings-page">
             {(access === "setup" || access === "locked") && <Access />}
-            {wide && <h3>{text(titleOf(page))}</h3>}
+            {wide && (
+              <h3>
+                {parents[page] && (
+                  <button
+                    type="button"
+                    className="sp-button sp-square"
+                    aria-label={text("back")}
+                    onClick={() => show(parents[page])}
+                  >
+                    <MdArrowBack />
+                  </button>
+                )}
+                {text(titleOf(page))}
+              </h3>
+            )}
             {ConfigPage && error && (
               <p role="alert" className="sp-alert">
                 {text(error.key)} {error.code === "yaml" && error.detail}

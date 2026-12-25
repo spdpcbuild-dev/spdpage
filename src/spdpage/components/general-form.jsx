@@ -1,37 +1,37 @@
-import { useState } from "react";
-
 import { useEditor } from "../editor-context";
 import { generalFields } from "../forms";
 import useText from "../text";
 
 import { FormFields } from "./editor-panel";
-import { SaveRow } from "./fields";
+import { SaveUndo } from "./fields";
+import useSavedForm from "./use-saved-form";
+
+const read = (data) => data.general;
 
 // The options of settings.yaml.
 export default function GeneralForm() {
   const text = useText();
-  const { data, run, busy } = useEditor();
-  const [values, setValues] = useState(data.general);
-  const [done, setDone] = useState(false);
+  const { run, busy } = useEditor();
+  const form = useSavedForm(read, (values) =>
+    run({
+      action: "general",
+      values: Object.fromEntries(generalFields.map(({ name }) => [name, values[name] ?? ""])),
+    }),
+  );
   return (
     <form
-      onSubmit={async (event) => {
+      onSubmit={(event) => {
         event.preventDefault();
-        const all = Object.fromEntries(generalFields.map(({ name }) => [name, values[name] ?? ""]));
-        setDone(await run({ action: "general", values: all }));
+        form.save();
       }}
     >
       <p className="sp-hint">{text("generalHelp")}</p>
       <FormFields
         fields={generalFields.filter(({ elsewhere }) => !elsewhere)}
-        values={values}
-        onChange={(name, value) => {
-          setDone(false);
-          setValues((current) => ({ ...current, [name]: value }));
-        }}
+        values={form.values}
+        onChange={(name, value) => form.change({ [name]: value })}
       />
-      {done && <p role="status">{text("saved")}</p>}
-      <SaveRow busy={busy} />
+      <SaveUndo form={form} busy={busy} />
     </form>
   );
 }

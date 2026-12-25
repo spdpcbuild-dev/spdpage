@@ -1533,52 +1533,58 @@ html.spdpage .sp-section:has(.sp-calendar) {
   height: 16px;
 }
 
-/* PlayStation Network. The colours follow the tile, so it also fits the classic view */
-.psn {
+/* Tiles of game networks. The colours follow the tile, so it also fits the classic view */
+.gaming {
   width: 100%;
   font-size: 14px;
 }
-.psn h4 {
+.gaming h4 {
   margin: 10px 6px 4px;
   font-size: 13px;
   font-weight: 700;
 }
-.psn p {
+.gaming p {
   margin: 4px 6px;
 }
-.psn-note {
+.gaming-note {
   opacity: 0.85;
 }
-.psn-note a {
+.gaming-note a {
   font-weight: 700;
   text-decoration: underline;
 }
-.psn li {
+/* A wide tile puts its lists in columns */
+.gaming ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  column-gap: 14px;
+}
+.gaming li {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 5px 6px;
 }
-.psn li img,
-.psn li i {
+.gaming li img,
+.gaming li i {
   flex: none;
   width: 34px;
   height: 34px;
   border-radius: 7px;
   object-fit: cover;
 }
-.psn li i {
+.gaming li i {
   background: currentColor;
   opacity: 0.15;
 }
-.psn li [data-round] {
+.gaming li [data-round] {
   border-radius: 50%;
 }
-.psn-avatar {
+.gaming-avatar {
   position: relative;
   flex: none;
 }
-.psn-avatar::after {
+.gaming-avatar::after {
   position: absolute;
   right: -1px;
   bottom: -1px;
@@ -1588,34 +1594,34 @@ html.spdpage .sp-section:has(.sp-calendar) {
   background: #94a3b8;
   content: "";
 }
-.psn-person[data-online="true"] .psn-avatar::after {
+.gaming-person[data-online="true"] .gaming-avatar::after {
   background: #22c55e;
 }
-.psn-person[data-main="true"] img {
+.gaming-person[data-main="true"] img {
   width: 44px;
   height: 44px;
 }
-.psn-words {
+.gaming-words {
   flex: 1;
   min-width: 0;
   line-height: 1.3;
 }
-.psn-words > * {
+.gaming-words > * {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.psn-person[data-main="true"] small {
+.gaming-person[data-main="true"] small {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   white-space: normal;
 }
-.psn-words b {
+.gaming-words b {
   font-weight: 600;
 }
-.psn small {
+.gaming small {
   flex: none;
   font-size: 13px;
   opacity: 0.75;
@@ -2018,6 +2024,14 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   max-height: 162px;
   margin-bottom: 14px;
   overflow: auto;
+}
+.sp-settings-page > h3:has(button) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sp-button + .sp-icons {
+  margin-top: 12px;
 }
 .sp-icons button {
   display: grid;

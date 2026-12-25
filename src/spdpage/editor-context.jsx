@@ -128,7 +128,7 @@ export function EditorProvider({ children }) {
     async (change) => {
       const result = await send("/api/spdpage/config", json("POST", { ...change, revision: data?.revision }));
       if (result) setData(result);
-      return Boolean(result);
+      return result;
     },
     [data, send],
   );
@@ -182,10 +182,11 @@ export function EditorProvider({ children }) {
   const setLanguage = useCallback(
     async (language) => {
       const current = await load();
-      if (!current) return;
+      if (!current) return null;
       const change = { action: "general", values: { language }, revision: current.revision };
       const result = await send("/api/spdpage/config", json("POST", change));
       if (result) setData(result);
+      return result;
     },
     [load, send],
   );
@@ -193,6 +194,7 @@ export function EditorProvider({ children }) {
   const undo = useCallback(async () => {
     const result = await send("/api/spdpage/config", { method: "DELETE" });
     if (result) setData(result);
+    return result;
   }, [send]);
 
   const go = useCallback((next) => {

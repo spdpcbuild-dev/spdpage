@@ -61,6 +61,7 @@ export function AppearanceProvider({ initial, children }) {
   const [access, setAccess] = useState(null);
   const [status, setStatus] = useState(null);
   const [saved, setSaved] = useState(initial?.appearance);
+  const [previous, setPrevious] = useState({}); // what the last saving of each setting replaced
   const latest = useRef(initial?.appearance);
   const stored = useRef(initial?.appearance);
   const themeContext = useContext(ThemeContext);
@@ -107,9 +108,10 @@ export function AppearanceProvider({ initial, children }) {
 
   // With names, only those settings are saved and the other changes stay a preview.
   const store = useCallback(
-    async (names) => {
+    async (names, undoing) => {
       setStatus("saving");
       const before = latest.current;
+      const old = stored.current;
       const sent = names ? { ...stored.current, ...only(before, names) } : before;
       try {
         const result = await request("/api/spdpage/appearance", json("PUT", sent));
@@ -120,6 +122,17 @@ export function AppearanceProvider({ initial, children }) {
           const next = result.data.appearance;
           keep(next);
           setUploads(result.data.uploads);
+          setPrevious((known) => {
+            const changed = { ...known };
+            for (const name of names ?? Object.keys(next)) {
+              if (undoing) delete changed[name];
+              else if (JSON.stringify(old[name]) !== JSON.stringify(next[name])) changed[name] = old[name];
+            }
+            // An own wallpaper that was replaced is gone from the server.
+            const wall = String(changed.wallpaper ?? "");
+            if (wall.startsWith("upload:") && !result.data.uploads.includes(wall.slice(7))) delete changed.wallpaper;
+            return changed;
+          });
           // Closing the panel meanwhile put the old look back; a newer choice stays a preview.
           if (latest.current === before && !names) show(next);
           else if (!document.querySelector(".sp-panel")) show(next);
@@ -134,6 +147,16 @@ export function AppearanceProvider({ initial, children }) {
   );
   const save = useCallback(() => store(), [store]);
   const saveOnly = useCallback((names) => store(names), [store]);
+
+  // Brings back and saves what these settings were before their last saving.
+  const undoOnly = useCallback(
+    (names) => {
+      const known = names.filter((name) => name in previous);
+      show({ ...latest.current, ...only(previous, known) });
+      return store(known, true);
+    },
+    [previous, show, store],
+  );
 
   // Only a preview: nothing is stored until save.
   const change = useCallback(
@@ -232,7 +255,9 @@ export function AppearanceProvider({ initial, children }) {
             status,
             dirty,
             saved,
+            previous,
             saveOnly,
+            undoOnly,
             discardOnly,
             change,
             save,
@@ -255,7 +280,9 @@ export function AppearanceProvider({ initial, children }) {
       status,
       dirty,
       saved,
+      previous,
       saveOnly,
+      undoOnly,
       discardOnly,
       change,
       save,

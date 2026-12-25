@@ -23,6 +23,7 @@ export default function AutoBackup({ onSave, onRestore }) {
   const hours = useClock();
   const [data, setData] = useState(null);
   const [settings, setSettings] = useState(null);
+  const [before, setBefore] = useState(null); // the settings replaced by the last saving
   const [message, setMessage] = useState(null);
   const [asked, setAsked] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -44,6 +45,7 @@ export default function AutoBackup({ onSave, onRestore }) {
 
   if (!settings) return null;
 
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const set = (values) => {
     setMessage(null);
     setSettings((current) => ({ ...current, ...values }));
@@ -56,11 +58,19 @@ export default function AutoBackup({ onSave, onRestore }) {
       if (result.ok) {
         take(result);
         setMessage(done);
-      } else setMessage(result.data?.error === "short" ? "short" : "errWrite");
+        setBusy(false);
+        return true;
+      }
+      setMessage(result.data?.error === "short" ? "short" : "errWrite");
     } catch {
       setMessage("offline");
     }
     setBusy(false);
+    return false;
+  };
+  const changed = plain(settings) !== plain(data.settings);
+  const store = async (next, previous) => {
+    if (await call(url, json("PUT", { ...next, zone }), "autoBackupSaved")) setBefore(previous);
   };
   const fetchFile = async (name) => {
     try {
@@ -78,7 +88,6 @@ export default function AutoBackup({ onSave, onRestore }) {
     new Date(Date.UTC(2026, 0, 4 + day)).toLocaleDateString(text.language, { weekday: "long", timeZone: "UTC" }),
   ]);
   const total = data.files.reduce((sum, file) => sum + file.size, 0);
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   return (
     <>
@@ -87,7 +96,8 @@ export default function AutoBackup({ onSave, onRestore }) {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          call(url, json("PUT", { ...settings, zone }), "autoBackupSaved");
+          // A replaced password is not known here, so it cannot be brought back.
+          store(settings, settings.password === data.settings.password ? data.settings : null);
         }}
       >
         <label className="sp-check">
@@ -140,13 +150,21 @@ export default function AutoBackup({ onSave, onRestore }) {
           </>
         )}
         <div className="sp-row">
-          <button
-            type="submit"
-            className="sp-button sp-primary"
-            disabled={busy || plain(settings) === plain(data.settings)}
-          >
-            {text("save")}
-          </button>
+          {changed && (
+            <button type="submit" className="sp-button sp-primary" disabled={busy}>
+              {text("save")}
+            </button>
+          )}
+          {(changed || before) && (
+            <button
+              type="button"
+              className="sp-button"
+              disabled={busy}
+              onClick={() => (changed ? set(data.settings) : store(before, null))}
+            >
+              {text("discard")}
+            </button>
+          )}
           <button
             type="button"
             className="sp-button"

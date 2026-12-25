@@ -51,7 +51,6 @@ export const text = {
   tilesHint: "Ob die Kacheln bis zum Rand reichen",
   statusHint: "Grün: Die Anwendung antwortet, rot: nicht, grau: nicht prüfbar",
   searchHintPlace: "Nur an einer Stelle: neben dem Seitennamen oder in der Zeile darunter",
-  headerWidgetsHint: "Reihenfolge, Seiten und Optionen der Zeile unter dem Seitennamen",
   searchSettingsHint: "Suchmaschine, Vorschläge und wo Ergebnisse öffnen",
   hostsHint: "Übersicht mit Diagrammen oder die Widgets des ursprünglichen Homepage",
   editAccess: "Bearbeiten auf diesem Gerät",
@@ -550,4 +549,10 @@ export const forms = {
   "Who is playing: names after commas, or all for every friend online":
     "Wer gerade spielt: Namen mit Komma getrennt oder all für alle Freunde online",
   "Recently played games: 0 to 10": "Zuletzt gespielte Spiele: 0 bis 10",
+  "Open the page below, sign in and create a key; as the domain enter any name, for example localhost. Steam gives keys only to accounts that have bought something and use Steam Guard on a phone. The key has no end date. For numbers and games to be seen, set Game details to Public in the privacy settings of the profile.":
+    "Die Seite unten öffnen, anmelden und einen Schlüssel erstellen; als Domain genügt ein beliebiger Name, z. B. localhost. Steam gibt Schlüssel nur an Konten, die etwas gekauft haben und Steam Guard auf dem Handy nutzen. Der Schlüssel läuft nicht ab. Damit Zahlen und Spiele sichtbar sind, in den Privatsphäre-Einstellungen des Profils die Spieldetails auf Öffentlich stellen.",
+  "Player: SteamID or the address of the profile": "Spieler: SteamID oder Adresse des Profils",
+  "Who is playing: names of friends after commas, or all for every friend online":
+    "Wer gerade spielt: Namen von Freunden mit Komma getrennt oder all für alle, die online sind",
+  Key: "Schlüssel",
 };

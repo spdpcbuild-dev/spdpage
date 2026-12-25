@@ -1354,5 +1354,29 @@
         "problem_down": "PlayStation Network nie odpowiada.",
         "problem_denied": "PlayStation Network nie pozwala pokazać tego konta.",
         "problem_missing": "Nie ma takiego gracza. Sprawdź nazwę."
+    },
+    "steam": {
+        "level": "Poziom",
+        "progress": "Do następnego",
+        "games": "Gry",
+        "played": "Czas gry",
+        "lately": "Ostatnie 2 tyg.",
+        "friends": "Znajomi online",
+        "online": "Online",
+        "offline": "Offline",
+        "plays": "Gra w {{game}}",
+        "seen": "Ostatnio online {{when}}",
+        "people": "Kto teraz gra",
+        "nobody": "Nikogo nie ma online",
+        "recent": "Ostatnio grane",
+        "unknown": "Nie znaleziono: {{names}}",
+        "hours": "{{count}} godz.",
+        "minutes": "{{count}} min",
+        "problem_limit": "Steam poprosiło o przerwę z powodu zbyt wielu zapytań. Kafel spróbuje znowu za 5 minut.",
+        "problem_down": "Steam nie odpowiada.",
+        "problem_denied": "Steam nie pozwala pokazać tego konta.",
+        "problem_key": "Steam nie przyjmuje klucza. Sprawdź, czy został skopiowany cały.",
+        "problem_missing": "Nie ma takiego gracza. Wpisz SteamID albo adres profilu.",
+        "newKey": "Otwórz stronę z kluczem"
     }
 }
