@@ -326,6 +326,12 @@ export function cleanServiceGroups(groups) {
           mappings,
           display,
 
+          // dozzle
+          list,
+
+          // extended tiles of SPDpage
+          extended,
+
           // deluge, qbittorrent
           enableLeechProgress,
           enableLeechSize,
@@ -522,6 +528,12 @@ export function cleanServiceGroups(groups) {
 
         if (type === "beszel") {
           if (systemId) widget.systemId = systemId;
+        }
+
+        if (String(extended) === "true") widget.extended = true;
+
+        if (type === "dozzle") {
+          if (list) widget.list = list;
         }
 
         if (type === "coinmarketcap") {

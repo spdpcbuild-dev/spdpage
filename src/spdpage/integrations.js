@@ -144,6 +144,38 @@ export const integrations = {
       games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
     },
   },
+  dozzle: {
+    help: [
+      "Enter the address of Dozzle. The user name and password are needed only when Dozzle asks for them. The tile only reads: it does not start, stop or update anything. The number of updates comes from the check that Dozzle does itself.",
+      "Wpisz adres Dozzle. Login i hasło są potrzebne tylko wtedy, gdy Dozzle o nie pyta. Kafel tylko odczytuje: niczego nie uruchamia, nie zatrzymuje ani nie aktualizuje. Liczba aktualizacji pochodzi ze sprawdzania, które robi sam Dozzle.",
+    ],
+    labels: {
+      url: ["Address of Dozzle", "Adres Dozzle"],
+      username: ["User name", "Login"],
+      password: ["Password", "Hasło"],
+      list: ["Lists under the numbers", "Listy pod liczbami"],
+    },
+    choices: {
+      list: {
+        all: [
+          "All: need a look, updates and the busiest",
+          "Wszystkie: wymagające uwagi, aktualizacje i najbardziej zajęte",
+        ],
+        attention: ["Only those that need a look and updates", "Tylko wymagające uwagi i aktualizacje"],
+        none: ["None, only the numbers", "Żadne, same liczby"],
+      },
+    },
+  },
+  rustdesk: {
+    help: [
+      "Works with every self-hosted RustDesk server, also the free one, without an account or a key. Enter the address of the ID server (hbbs) in your network, not localhost, and the numbers of the devices you want to see. Port 21115 must be open for SPDpage. A click on a computer opens RustDesk on the device in front of you.",
+      "Działa z każdym własnym serwerem RustDesk, także darmowym, bez konta i klucza. Wpisz adres serwera ID (hbbs) w Twojej sieci, nie localhost, oraz numery urządzeń, które chcesz widzieć. SPDpage musi mieć dostęp do portu 21115. Kliknięcie komputera otwiera RustDesk na urządzeniu, przy którym siedzisz.",
+    ],
+    labels: {
+      url: ["Address of the ID server", "Adres serwera ID"],
+      devices: ["Devices: name=number after commas", "Urządzenia: nazwa=numer po przecinku"],
+    },
+  },
 };
 
 export const guideFor = (type, language) =>

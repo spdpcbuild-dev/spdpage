@@ -1553,5 +1553,41 @@
         "problem_limit": "GOG poprosił o przerwę. Kafel niedługo spróbuje znowu.",
         "problem_down": "GOG nie odpowiada.",
         "problem_denied": "GOG nie pozwala pokazać tego konta."
+    },
+    "dozzle": {
+        "running": "Działa",
+        "stopped": "Zatrzymane",
+        "unhealthy": "Niesprawne",
+        "updates": "Aktualizacje",
+        "total": "Kontenery",
+        "troubled": "Wymagają uwagi",
+        "well": "Wszystko działa",
+        "busy": "Najbardziej zajęte",
+        "halted": "zatrzymany",
+        "sick": "niezdrowy",
+        "restarting": "restartuje się",
+        "dead": "martwy",
+        "paused": "wstrzymany",
+        "problem_key": "Dozzle wymaga loginu i hasła albo podane są błędne.",
+        "problem_address": "Wpisz adres Dozzle, np. http://192.168.1.10:8080.",
+        "problem_missing": "Pod tym adresem coś odpowiada, ale to nie Dozzle.",
+        "problem_down": "Dozzle nie odpowiada.",
+        "problem_denied": "Dozzle nie podał listy."
+    },
+    "rustdesk": {
+        "online": "Online",
+        "offline": "Offline",
+        "devices": "Urządzenia",
+        "relay": "Przekaźnik",
+        "works": "działa",
+        "silent": "milczy",
+        "list": "Komputery",
+        "isOnline": "online",
+        "isOffline": "offline",
+        "problem_address": "Wpisz adres serwera ID RustDeska.",
+        "problem_missing": "Wpisz przynajmniej jeden numer urządzenia.",
+        "problem_down": "Serwer RustDesk nie odpowiada na porcie 21115.",
+        "problem_denied": "Serwer nie zrozumiał pytania. Wpisz jego adres w sieci, a nie localhost.",
+        "problem_key": "Serwer odmówił."
     }
 }

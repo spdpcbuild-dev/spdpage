@@ -1,5 +1,6 @@
 import ErrorBoundary from "components/errorboundry";
 import { useTranslation } from "next-i18next/pages";
+import Extended, { hasExtended, plainWidget } from "spdpage/extended";
 
 import components from "widgets/components";
 
@@ -8,11 +9,12 @@ export default function Widget({ widget, service }) {
 
   const ServiceWidget = components[widget.type];
 
-  const fullService = { ...service, widget };
+  const fullService = { ...service, widget: plainWidget(widget) };
   if (ServiceWidget) {
     return (
       <ErrorBoundary>
         <ServiceWidget service={fullService} />
+        {widget.extended && hasExtended(widget.type) && <Extended widget={widget} />}
       </ErrorBoundary>
     );
   }

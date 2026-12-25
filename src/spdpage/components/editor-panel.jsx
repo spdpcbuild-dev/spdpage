@@ -449,6 +449,20 @@ function WidgetFields({ widget, onChange }) {
             <SecretField key={option.name} label={label} value={value} onChange={(next) => set(option.name, next)} />
           );
         }
+        if (option.name === "extended") {
+          return (
+            <Select
+              key={option.name}
+              label={text("tileLook")}
+              value={value === "true" ? "true" : ""}
+              options={[
+                ["", text("look_plain")],
+                ["true", text("look_more")],
+              ]}
+              onChange={(next) => set(option.name, next)}
+            />
+          );
+        }
         if (option.kind === "boolean") {
           return (
             <Select
@@ -470,7 +484,10 @@ function WidgetFields({ widget, onChange }) {
               key={option.name}
               label={label}
               value={value || option.choices[0][0]}
-              options={option.choices}
+              options={option.choices.map(([id, name]) => [
+                id,
+                added?.choices?.[option.name]?.[id] ? say(added.choices[option.name][id], text.language) : name,
+              ])}
               onChange={(next) => set(option.name, next)}
             />
           );
@@ -1567,6 +1584,7 @@ export default function EditorPanel() {
   return createPortal(
     <aside
       className="sp-panel sp-editor"
+      data-page={view.page}
       {...place.look}
       role="dialog"
       aria-label={text("edit")}

@@ -4,24 +4,26 @@
 
 Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage opisuje jego [dokumentacja](https://gethomepage.dev/widgets/) (po angielsku).
 
-| Integracja                                        | Gdzie widać             | Co daje                                                        | Czego wymaga                        |
-| ------------------------------------------------- | ----------------------- | -------------------------------------------------------------- | ----------------------------------- |
-| [HBM](#hbm)                                       | kafel usługi            | kopie: udane, z ostrzeżeniem, nieudane; alarmy                 | klucz API                           |
-| [NetMap](#netmap)                                 | kafel usługi            | urządzenia w sieci: wszystkie, aktywne, nieaktywne; opóźnienie | klucz API                           |
-| [PSN](#psn)                                       | kafel usługi            | PlayStation Network: kto w co gra, trofea, ostatnie gry        | klucz z przeglądarki                |
-| [Steam](#steam)                                   | kafel usługi            | kto w co gra, poziom, gry i czas gry                           | darmowy klucz API                   |
-| [Wargaming](#wargaming)                           | kafel usługi            | World of Tanks, Warships i Blitz: bitwy, wygrane, pojazdy      | darmowe ID aplikacji                |
-| [Battle.net](#battlenet)                          | kafel usługi            | World of Warcraft, Diablo III, StarCraft II                    | darmowy Client ID i sekret          |
-| [Xbox](#xbox)                                     | kafel usługi            | kto w co gra, gamerscore, osiągnięcia, ostatnie gry            | darmowy klucz OpenXBL               |
-| [RetroAchievements](#retroachievements)           | kafel usługi            | punkty, miejsce, gry ukończone i zrobione na 100%              | darmowy klucz API                   |
-| [Riot](#riot)                                     | kafel usługi            | League of Legends: ranga, wygrane, ostatnie mecze              | darmowy klucz API                   |
-| [Nintendo](#nintendo)                             | kafel usługi            | Nintendo Switch: w co się gra i jak długo                      | adres z nxapi                       |
-| [GOG](#gog)                                       | kafel usługi            | gry, godziny, osiągnięcia, ostatnie gry                        | brak, publiczny profil              |
-| [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk          | login i hasło                       |
-| [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                        | adres i login, jeśli jest ustawiony |
-| [Stan dysków (SMART)](#stan-dysków-smart)         | panel hostów            | stan każdego dysku i objawy zbliżającej się awarii             | Beszel lub Scrutiny                 |
-| [Pogoda po miejscowości](#pogoda-po-miejscowości) | wiersz pod nazwą strony | pogoda dla miejscowości znalezionej po nazwie                  | niczego                             |
-| [Powiadomienia](#powiadomienia)                   | ntfy, Discord, Telegram | wiadomości o hostach, temperaturach i dyskach                  | temat, webhook lub bot              |
+| Integracja                                        | Gdzie widać             | Co daje                                                               | Czego wymaga                        |
+| ------------------------------------------------- | ----------------------- | --------------------------------------------------------------------- | ----------------------------------- |
+| [HBM](#hbm)                                       | kafel usługi            | kopie: udane, z ostrzeżeniem, nieudane; alarmy                        | klucz API                           |
+| [NetMap](#netmap)                                 | kafel usługi            | urządzenia w sieci: wszystkie, aktywne, nieaktywne; opóźnienie        | klucz API                           |
+| [PSN](#psn)                                       | kafel usługi            | PlayStation Network: kto w co gra, trofea, ostatnie gry               | klucz z przeglądarki                |
+| [Steam](#steam)                                   | kafel usługi            | kto w co gra, poziom, gry i czas gry                                  | darmowy klucz API                   |
+| [Wargaming](#wargaming)                           | kafel usługi            | World of Tanks, Warships i Blitz: bitwy, wygrane, pojazdy             | darmowe ID aplikacji                |
+| [Battle.net](#battlenet)                          | kafel usługi            | World of Warcraft, Diablo III, StarCraft II                           | darmowy Client ID i sekret          |
+| [Xbox](#xbox)                                     | kafel usługi            | kto w co gra, gamerscore, osiągnięcia, ostatnie gry                   | darmowy klucz OpenXBL               |
+| [RetroAchievements](#retroachievements)           | kafel usługi            | punkty, miejsce, gry ukończone i zrobione na 100%                     | darmowy klucz API                   |
+| [Riot](#riot)                                     | kafel usługi            | League of Legends: ranga, wygrane, ostatnie mecze                     | darmowy klucz API                   |
+| [Nintendo](#nintendo)                             | kafel usługi            | Nintendo Switch: w co się gra i jak długo                             | adres z nxapi                       |
+| [GOG](#gog)                                       | kafel usługi            | gry, godziny, osiągnięcia, ostatnie gry                               | brak, publiczny profil              |
+| [Dozzle](#dozzle)                                 | kafel usługi            | kontenery: działające, niesprawne, z aktualizacją, najbardziej zajęte | brak albo login                     |
+| [RustDesk](#rustdesk)                             | kafel usługi            | które komputery są online, z linkiem do połączenia                    | brak                                |
+| [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk                 | login i hasło                       |
+| [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                               | adres i login, jeśli jest ustawiony |
+| [Stan dysków (SMART)](#stan-dysków-smart)         | panel hostów            | stan każdego dysku i objawy zbliżającej się awarii                    | Beszel lub Scrutiny                 |
+| [Pogoda po miejscowości](#pogoda-po-miejscowości) | wiersz pod nazwą strony | pogoda dla miejscowości znalezionej po nazwie                         | niczego                             |
+| [Powiadomienia](#powiadomienia)                   | ntfy, Discord, Telegram | wiadomości o hostach, temperaturach i dyskach                         | temat, webhook lub bot              |
 
 ## Widżety usług
 
@@ -364,6 +366,70 @@ Liczba gier, godziny, osiągnięcia i ostatnio grane tytuły. Klucz nie jest pot
 | `achievements` | zdobyte osiągnięcia | tak       |
 
 **Warto wiedzieć:** godziny liczą się tylko dla gier uruchamianych przez GOG Galaxy. Dane odświeżają się co 15 minut, a GOG nie podaje, kto jest online.
+
+### Dozzle
+
+Kontenery ze wszystkich hostów, które widzi [Dozzle](https://dozzle.dev): ile działa, które się zatrzymały lub są niesprawne, które mają nowszy obraz i które są najbardziej zajęte. Kafel tylko odczytuje: niczego nie uruchamia, nie zatrzymuje ani nie aktualizuje.
+
+W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Dozzle**, wpisz adres i zapisz. Login i hasło są potrzebne tylko wtedy, gdy Dozzle o nie pyta (logowanie `simple`).
+
+```yaml
+- Narzędzia:
+    - Dozzle:
+        widget:
+          type: dozzle
+          url: http://192.168.1.10:8080
+          username: nazwa # opcjonalnie
+          password: haslo # opcjonalnie
+          list: all # opcjonalnie: all, attention, none
+```
+
+| Pole        | Znaczenie                              | Domyślnie |
+| ----------- | -------------------------------------- | --------- |
+| `running`   | działające kontenery                   | tak       |
+| `stopped`   | zatrzymane                             | tak       |
+| `unhealthy` | niezdrowe, restartujące się lub martwe | tak       |
+| `updates`   | z nowszym obrazem                      | tak       |
+| `total`     | wszystkie kontenery                    | nie       |
+
+**Warto wiedzieć:** liczba aktualizacji pochodzi ze sprawdzania, które robi sam Dozzle; gdy jest tam wyłączone, zostaje 0. Logowanie przez inną usługę (OIDC, proxy) nie jest obsługiwane.
+
+### RustDesk
+
+Które komputery są online na Twoim serwerze [RustDesk](https://rustdesk.com). Kliknięcie otwiera RustDesk z tym komputerem. Działa także z darmowym serwerem, bez konta i klucza: kafel zadaje to samo pytanie, co aplikacja RustDesk dla swojej listy.
+
+W polu **Widżet** ustaw **RustDesk**, wpisz adres serwera ID (`hbbs`) i numery urządzeń, jeśli chcesz, to z nazwami.
+
+```yaml
+- Narzędzia:
+    - RustDesk:
+        widget:
+          type: rustdesk
+          url: 192.168.1.10
+          devices: PC=123456789, Laptop=987654321
+```
+
+| Pole      | Znaczenie                         | Domyślnie |
+| --------- | --------------------------------- | --------- |
+| `online`  | komputery online                  | tak       |
+| `offline` | komputery offline                 | tak       |
+| `devices` | wszystkie na liście               | tak       |
+| `relay`   | czy przekaźnik (`hbbr`) odpowiada | tak       |
+
+**Warto wiedzieć:** SPDpage potrzebuje dostępu do portów 21115 i 21117. Wpisz adres serwera w sieci, nie `localhost`: stamtąd serwer spodziewa się własnej konsoli. Darmowy serwer nie podaje nazw ani listy urządzeń, dlatego numery trzeba wpisać. Widzi je każdy, kto otworzy stronę; połączenie i tak wymaga hasła komputera.
+
+## Rozszerzone kafle
+
+Część widżetów Homepage ma tu drugi wygląd. W formularzu skrótu ustaw **Wygląd kafla** na **Rozszerzony**; adres i klucz zostają te same. W YAML-u to jedna linia, `extended: true`, którą oryginalna Homepage pomija.
+
+| Widżet               | Co dochodzi                                                                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plex, Jellyfin, Emby | co jest odtwarzane, z plakatem, osobą, postępem i pozostałym czasem; ostatnio dodane tytuły                                                     |
+| qBittorrent          | pobierania z paskiem postępu, prędkością i pozostałym czasem; ostatnio ukończone                                                                |
+| Immich               | zdjęcia z tego dnia w poprzednich latach albo kilka losowych. Klucz potrzebuje uprawnień `memory.read`, `asset.read` i `asset.view`             |
+| Portainer            | wszystkie środowiska z liczbą działających i wszystkich kontenerów, stackami i rozmiarem obrazów; kontenery wymagające uwagi; zatrzymane stacki |
+
+Obrazki przechodzą przez SPDpage, więc klucze nigdy nie trafiają do przeglądarki. Zdjęcia i tytuły widzi każdy, kto może otworzyć stronę.
 
 ## Panel hostów
 

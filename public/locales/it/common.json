@@ -1553,5 +1553,41 @@
         "problem_limit": "GOG ha chiesto una pausa. Nuovo tentativo a breve.",
         "problem_down": "GOG non risponde.",
         "problem_denied": "GOG non permette di mostrare questo account."
+    },
+    "dozzle": {
+        "running": "In esecuzione",
+        "stopped": "Fermati",
+        "unhealthy": "Guasti",
+        "updates": "Aggiornamenti",
+        "total": "Container",
+        "troubled": "Da controllare",
+        "well": "Tutto funziona",
+        "busy": "Più attivi ora",
+        "halted": "fermato",
+        "sick": "non sano",
+        "restarting": "in riavvio",
+        "dead": "morto",
+        "paused": "in pausa",
+        "problem_key": "Dozzle richiede nome utente e password, oppure sono errati.",
+        "problem_address": "Inserisci l’indirizzo di Dozzle, ad es. http://192.168.1.10:8080.",
+        "problem_missing": "A questo indirizzo risponde qualcosa, ma non è Dozzle.",
+        "problem_down": "Dozzle non risponde.",
+        "problem_denied": "Dozzle ha rifiutato di fornire l’elenco."
+    },
+    "rustdesk": {
+        "online": "Online",
+        "offline": "Offline",
+        "devices": "Dispositivi",
+        "relay": "Relay",
+        "works": "funziona",
+        "silent": "non risponde",
+        "list": "Computer",
+        "isOnline": "online",
+        "isOffline": "offline",
+        "problem_address": "Inserisci l’indirizzo del server ID di RustDesk.",
+        "problem_missing": "Inserisci almeno un ID dispositivo.",
+        "problem_down": "Il server RustDesk non risponde sulla porta 21115.",
+        "problem_denied": "Il server non ha capito la richiesta. Inserisci il suo indirizzo di rete, non localhost.",
+        "problem_key": "Il server ha rifiutato."
     }
 }

@@ -65,7 +65,7 @@
         "note": "optional, defaults to 1. Use 2 for Arcane v3.0.0 or later"
       }
     ],
-    "fields": []
+    "fields": ["running", "stopped", "total", "images", "images_used", "images_unused", "image_updates"]
   },
   "argocd": {
     "title": "ArgoCD",
@@ -517,6 +517,12 @@
       {
         "name": "integrations",
         "kind": "yaml"
+      },
+      {
+        "name": "previousDays",
+        "kind": "number",
+        "example": "3",
+        "optional": true
       }
     ],
     "fields": []
@@ -659,6 +665,12 @@
         "example": "7d",
         "optional": true,
         "note": "Optional"
+      },
+      {
+        "name": "slugs",
+        "kind": "yaml",
+        "example": "bitcoin, ethereum",
+        "optional": true
       }
     ],
     "fields": [],
@@ -892,7 +904,19 @@
         "note": "optional, if using API key auth instead of username/password"
       }
     ],
-    "fields": []
+    "fields": [
+      "running",
+      "stopped",
+      "paused",
+      "total",
+      "cpu",
+      "memory",
+      "images",
+      "volumes",
+      "events_today",
+      "pending_updates",
+      "stacks"
+    ]
   },
   "downloadstation": {
     "title": "Synology Download Station",
@@ -916,6 +940,43 @@
       }
     ],
     "fields": ["leech", "download", "seed", "upload"]
+  },
+  "dozzle": {
+    "title": "Dozzle",
+    "page": "dozzle",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "http://192.168.1.10:8080"
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "admin",
+        "optional": true
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "list",
+        "kind": "string",
+        "example": "all",
+        "choices": [
+          ["all", ""],
+          ["attention", ""],
+          ["none", ""]
+        ]
+      }
+    ],
+    "fields": ["running", "stopped", "unhealthy", "updates", "total"],
+    "help": "Enter a user only when Dozzle asks for one.",
+    "link": "https://dozzle.dev/guide/authentication"
   },
   "duplicati": {
     "title": "Duplicati",
@@ -991,6 +1052,12 @@
         "example": "false",
         "optional": true,
         "note": "optional, defaults to true"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["movies", "series", "episodes", "songs"],
@@ -1031,7 +1098,7 @@
         "example": "http://evcc.host.or.ip:port"
       }
     ],
-    "fields": []
+    "fields": ["pv_power", "grid_power", "home_power", "charge_power"]
   },
   "feed": {
     "title": "Feed",
@@ -1422,6 +1489,12 @@
         "example": "100",
         "optional": true,
         "note": "optional, see Chart range below"
+      },
+      {
+        "name": "chart",
+        "kind": "boolean",
+        "example": "false",
+        "optional": true
       }
     ],
     "fields": []
@@ -1539,8 +1612,17 @@
     "title": "HBM (HomeLab Backup Manager)",
     "page": "hbm",
     "options": [
-      { "name": "url", "kind": "string", "example": "https://hbm.host.or.ip" },
-      { "name": "key", "kind": "string", "example": "yourapikey", "secret": true }
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://hbm.host.or.ip"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "yourapikey",
+        "secret": true
+      }
     ],
     "fields": ["passed", "warning", "failed", "alarms", "hosts", "queued", "schedules"],
     "help": "Generate an API key in HBM under Settings > Homepage."
@@ -1709,6 +1791,48 @@
         "name": "src",
         "kind": "string",
         "example": "http://example.com"
+      },
+      {
+        "name": "classes",
+        "kind": "string",
+        "example": "h-60",
+        "optional": true
+      },
+      {
+        "name": "referrerPolicy",
+        "kind": "string",
+        "example": "same-origin",
+        "optional": true
+      },
+      {
+        "name": "allowPolicy",
+        "kind": "string",
+        "example": "autoplay; fullscreen",
+        "optional": true
+      },
+      {
+        "name": "allowFullscreen",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
+      },
+      {
+        "name": "loadingStrategy",
+        "kind": "string",
+        "example": "lazy",
+        "optional": true
+      },
+      {
+        "name": "allowScrolling",
+        "kind": "string",
+        "example": "no",
+        "optional": true
+      },
+      {
+        "name": "refreshInterval",
+        "kind": "number",
+        "example": "2000",
+        "optional": true
       }
     ],
     "fields": []
@@ -1734,6 +1858,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["users", "photos", "videos", "storage"],
@@ -1846,6 +1976,12 @@
         "example": "false",
         "optional": true,
         "note": "optional, defaults to true"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["movies", "series", "episodes", "songs", "albums"],
@@ -1996,7 +2132,7 @@
         "note": "optional, default: false"
       }
     ],
-    "fields": ["total", "running", "stopped", "unhealthy", "unknown"],
+    "fields": ["total", "running", "stopped", "unhealthy", "unknown", "down", "servers", "stacks", "containers"],
     "help": "The api key and secret can be found in the Komodo settings."
   },
   "kopia": {
@@ -2275,6 +2411,13 @@
         "name": "url",
         "kind": "string",
         "example": "http://moonraker.host.or.ip:port"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "api_keymoonraker",
+        "optional": true,
+        "secret": true
       }
     ],
     "fields": ["printer_state", "print_status", "print_progress", "layers"],
@@ -2439,6 +2582,19 @@
         "kind": "string",
         "example": "token",
         "secret": true
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "user",
+        "optional": true
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true
       }
     ],
     "fields": ["cpuload", "memoryusage", "freespace", "activeusers", "numfiles", "numshares"],
@@ -2522,6 +2678,26 @@
         "kind": "string",
         "example": "mytopic",
         "note": "required"
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "tk_accesstoken",
+        "optional": true,
+        "secret": true
+      },
+      {
+        "name": "username",
+        "kind": "string",
+        "example": "user",
+        "optional": true
+      },
+      {
+        "name": "password",
+        "kind": "string",
+        "example": "password",
+        "optional": true,
+        "secret": true
       }
     ],
     "fields": ["title", "message", "priority", "lastReceived", "tags"],
@@ -2761,6 +2937,13 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "api-token",
+        "optional": true,
+        "secret": true
       }
     ],
     "fields": ["total", "inbox"],
@@ -2937,6 +3120,12 @@
         "example": "mytokenhere",
         "secret": true,
         "note": "see https://www.plexopedia.com/plex-media-server/general/plex-token/"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["streams", "albums", "movies", "tv"],
@@ -2968,9 +3157,15 @@
         "kind": "string",
         "example": "ptr_accesskeyaccesskeyaccesskeyaccesskey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
-    "fields": [],
+    "fields": ["running", "stopped", "total"],
     "help": "In order to generate an API key, please follow the steps outlined here https://docs.portainer.io/api/access.",
     "link": "https://docs.portainer.io/api/access"
   },
@@ -3238,6 +3433,12 @@
         "example": "true",
         "optional": true,
         "note": "optional, defaults to false"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["leech", "download", "seed", "upload", "complete"],
@@ -3455,6 +3656,25 @@
     ],
     "fields": ["platforms", "totalRoms", "saves", "states", "screenshots", "totalfilesize"],
     "help": "RomM 5.5.0 and later need user credentials or a Client API Token with the roms.read scope."
+  },
+  "rustdesk": {
+    "title": "RustDesk",
+    "page": "rustdesk",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "192.168.1.10"
+      },
+      {
+        "name": "devices",
+        "kind": "string",
+        "example": "PC=123456789, Laptop=987654321"
+      }
+    ],
+    "fields": ["online", "offline", "devices", "relay"],
+    "help": "Enter the address of your own server.",
+    "link": "https://rustdesk.com/docs/en/self-host/"
   },
   "rutorrent": {
     "title": "ruTorrent",
@@ -3800,7 +4020,16 @@
         "note": "optional, defaults to all categories"
       }
     ],
-    "fields": []
+    "fields": [
+      "download",
+      "nondownload",
+      "read",
+      "unread",
+      "downloadedread",
+      "downloadedunread",
+      "nondownloadedread",
+      "nondownloadedunread"
+    ]
   },
   "swagdashboard": {
     "title": "SWAG Dashboard",

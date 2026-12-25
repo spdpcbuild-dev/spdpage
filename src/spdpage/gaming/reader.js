@@ -23,6 +23,7 @@ export function createNetwork() {
       memory.clear();
       quietUntil = 0;
     },
+    drop: (id) => memory.delete(id),
     async ask(url, options = {}) {
       if (Date.now() < quietUntil) throw new ReaderError("limit");
       let response;

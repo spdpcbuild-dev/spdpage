@@ -29,6 +29,7 @@ import diskstation from "./diskstation/widget";
 import dispatcharr from "./dispatcharr/widget";
 import dockhand from "./dockhand/widget";
 import downloadstation from "./downloadstation/widget";
+import dozzle from "./dozzle/widget";
 import duplicati from "./duplicati/widget";
 import emby from "./emby/widget";
 import esphome from "./esphome/widget";
@@ -127,6 +128,7 @@ import readarr from "./readarr/widget";
 import retroachievements from "./retroachievements/widget";
 import riot from "./riot/widget";
 import romm from "./romm/widget";
+import rustdesk from "./rustdesk/widget";
 import rutorrent from "./rutorrent/widget";
 import sabnzbd from "./sabnzbd/widget";
 import scrutiny from "./scrutiny/widget";
@@ -201,6 +203,7 @@ const widgets = {
   deluge,
   develancacheui,
   diskstation,
+  dozzle,
   duplicati,
   dispatcharr,
   dockhand,
@@ -307,6 +310,7 @@ const widgets = {
   retroachievements,
   riot,
   romm,
+  rustdesk,
   rutorrent,
   sabnzbd,
   scrutiny,

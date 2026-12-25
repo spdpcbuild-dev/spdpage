@@ -1553,5 +1553,41 @@
         "problem_limit": "GOG pidió una pausa. Se intentará de nuevo pronto.",
         "problem_down": "GOG no responde.",
         "problem_denied": "GOG no permite mostrar esta cuenta."
+    },
+    "dozzle": {
+        "running": "En marcha",
+        "stopped": "Detenidos",
+        "unhealthy": "Con fallos",
+        "updates": "Actualizaciones",
+        "total": "Contenedores",
+        "troubled": "Requieren atención",
+        "well": "Todo funciona",
+        "busy": "Más activos ahora",
+        "halted": "detenido",
+        "sick": "no saludable",
+        "restarting": "reiniciando",
+        "dead": "muerto",
+        "paused": "en pausa",
+        "problem_key": "Dozzle pide usuario y contraseña, o son incorrectos.",
+        "problem_address": "Escribe la dirección de Dozzle, p. ej. http://192.168.1.10:8080.",
+        "problem_missing": "Algo responde en esta dirección, pero no es Dozzle.",
+        "problem_down": "Dozzle no responde.",
+        "problem_denied": "Dozzle no quiso dar la lista."
+    },
+    "rustdesk": {
+        "online": "En línea",
+        "offline": "Sin conexión",
+        "devices": "Dispositivos",
+        "relay": "Repetidor",
+        "works": "funciona",
+        "silent": "no responde",
+        "list": "Ordenadores",
+        "isOnline": "en línea",
+        "isOffline": "sin conexión",
+        "problem_address": "Escribe la dirección del servidor de ID de RustDesk.",
+        "problem_missing": "Escribe al menos un ID de dispositivo.",
+        "problem_down": "El servidor RustDesk no responde en el puerto 21115.",
+        "problem_denied": "El servidor no entendió la pregunta. Escribe su dirección en la red, no localhost.",
+        "problem_key": "El servidor lo rechazó."
     }
 }

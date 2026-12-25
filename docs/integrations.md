@@ -17,6 +17,8 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 | [Riot](#riot)                               | service tile            | League of Legends: rank, victories, last matches                 | free API key                |
 | [Nintendo](#nintendo)                       | service tile            | Nintendo Switch: what is played now and for how long             | address from nxapi          |
 | [GOG](#gog)                                 | service tile            | games, hours, achievements, recent games                         | none, a public profile      |
+| [Dozzle](#dozzle)                           | service tile            | containers: running, failing, with updates, the busiest          | none, or a login            |
+| [RustDesk](#rustdesk)                       | service tile            | which computers are online, with a link to connect               | none                        |
 | [Beszel hosts](#beszel-hosts)               | hosts panel             | processor, memory, temperature, uptime, every disk               | login and password          |
 | [Glances hosts](#glances-hosts)             | hosts panel             | the same                                                         | address, and a login if set |
 | [Drive health (SMART)](#drive-health-smart) | hosts panel             | state of each drive and signs of a coming failure                | Beszel or Scrutiny          |
@@ -364,6 +366,70 @@ Number of games, hours, achievements and recently played games. No key is needed
 | `achievements` | achievements unlocked | yes        |
 
 **Good to know:** hours count only games started through GOG Galaxy. The data refreshes every 15 minutes, and GOG does not tell who is online.
+
+### Dozzle
+
+Containers of all hosts that [Dozzle](https://dozzle.dev) sees: how many run, which have stopped or fail, which have a newer image, and which are the busiest. The tile only reads; it does not start, stop or update anything.
+
+In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Dozzle**, enter the address and save. The user name and password are needed only when Dozzle asks for them (its `simple` login).
+
+```yaml
+- Tools:
+    - Dozzle:
+        widget:
+          type: dozzle
+          url: http://192.168.1.10:8080
+          username: name # optional
+          password: password # optional
+          list: all # optional: all, attention, none
+```
+
+| Field       | Meaning                       | By default |
+| ----------- | ----------------------------- | ---------- |
+| `running`   | running containers            | yes        |
+| `stopped`   | stopped                       | yes        |
+| `unhealthy` | unhealthy, restarting or dead | yes        |
+| `updates`   | with a newer image            | yes        |
+| `total`     | all containers                | no         |
+
+**Good to know:** the number of updates comes from the check that Dozzle does itself; when it is switched off there, the number stays 0. Logins through another service (OIDC, a proxy) are not supported.
+
+### RustDesk
+
+Which computers are online on your own [RustDesk](https://rustdesk.com) server. A click opens RustDesk with that computer. It works with the free server too, without an account or a key: the tile asks the same question as the RustDesk app does for its list.
+
+Set **Widget** to **RustDesk**, enter the address of the ID server (`hbbs`) and the numbers of the devices, with names if you like.
+
+```yaml
+- Tools:
+    - RustDesk:
+        widget:
+          type: rustdesk
+          url: 192.168.1.10
+          devices: PC=123456789, Laptop=987654321
+```
+
+| Field     | Meaning                            | By default |
+| --------- | ---------------------------------- | ---------- |
+| `online`  | computers online                   | yes        |
+| `offline` | computers offline                  | yes        |
+| `devices` | all on the list                    | yes        |
+| `relay`   | whether the relay (`hbbr`) answers | yes        |
+
+**Good to know:** SPDpage needs access to ports 21115 and 21117. Enter the address of the server in the network, not `localhost`: from there the server expects its own console. The free server gives no names and no list of devices, so the numbers have to be entered. Everybody who opens the page sees them; connecting still needs the password of the computer.
+
+## Extended tiles
+
+Some widgets of Homepage have a second look here. In the form of the shortcut set **Look of the tile** to **Extended**; the address and the key stay the same. In YAML it is one line, `extended: true`, which the original Homepage ignores.
+
+| Widget               | What is added                                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Plex, Jellyfin, Emby | what is playing with the poster, the person, the progress and the time left; recently added titles                            |
+| qBittorrent          | downloads with a progress bar, speed and time left; finished lately                                                           |
+| Immich               | photos of this day from earlier years, or a few random ones. The key needs `memory.read`, `asset.read` and `asset.view`       |
+| Portainer            | every environment with running and all containers, stacks and the size of images; containers that need a look; stopped stacks |
+
+Pictures come through SPDpage, so the keys never reach the browser. The photos and titles are seen by everybody who can open the page.
 
 ## Hosts panel
 

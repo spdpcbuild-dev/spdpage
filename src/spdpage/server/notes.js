@@ -3,6 +3,7 @@
 import { randomBytes } from "crypto";
 import { join } from "path";
 
+import { noteColours } from "spdpage/note-colours";
 import { DATA_DIR, readJson, writeAtomic } from "spdpage/server/store";
 import { EditError } from "spdpage/server/yaml-text";
 
@@ -12,6 +13,7 @@ const MAX_TITLE = 120;
 const MAX_TEXT = 20_000;
 export const boxPattern = /^(\s*(?:[-*]\s+)?\[)([ xX])(\]\s?)/;
 
+const colourOf = (value) => (noteColours.includes(value) ? value : "");
 const clean = (value, length) => (typeof value === "string" ? value.replace(/\r\n?/g, "\n").slice(0, length) : "");
 
 export function readNotes() {
@@ -22,7 +24,12 @@ export function readNotes() {
     notes: notes
       .filter((note) => /^[a-f0-9]{12}$/.test(note?.id))
       .slice(0, MAX_NOTES)
-      .map((note) => ({ id: note.id, title: clean(note.title, MAX_TITLE), text: clean(note.text, MAX_TEXT) })),
+      .map((note) => ({
+        id: note.id,
+        title: clean(note.title, MAX_TITLE),
+        text: clean(note.text, MAX_TEXT),
+        colour: colourOf(note.colour),
+      })),
   };
 }
 
@@ -39,7 +46,11 @@ export function changeNotes(change) {
     return write({ ...data, before: clean(change.before, MAX_TITLE) || null });
   }
   if (change?.action === "save") {
-    const values = { title: clean(change.title, MAX_TITLE).trim(), text: clean(change.text, MAX_TEXT).trimEnd() };
+    const values = {
+      title: clean(change.title, MAX_TITLE).trim(),
+      text: clean(change.text, MAX_TEXT).trimEnd(),
+      colour: colourOf(change.colour),
+    };
     if (!values.title && !values.text) throw new EditError("nothing");
     if (note) Object.assign(note, values);
     else if (change.id) throw new EditError("changed");

@@ -37,6 +37,13 @@ export function runs(points, step) {
   return result;
 }
 
+// Round numbers a few lines apart: 0, 20, 40, 60, 80 and 100 for a share.
+export function ticksOf(low, high) {
+  const step = [5, 10, 20, 25, 50, 100].find((size) => (high - low) / size <= 5) ?? high - low;
+  const first = Math.ceil(low / step) * step;
+  return Array.from({ length: Math.floor((high - first) / step) + 1 }, (_, index) => first + index * step);
+}
+
 export function temperatureRange(values, limit) {
   const low = Math.floor((Math.min(...values) - 5) / 10) * 10;
   const high = Math.ceil((Math.max(...values) + 5) / 10) * 10;
@@ -105,11 +112,11 @@ function Chart({ label, unit, points, step, range, limit, language, now, span = 
             onPointerDown={(event) => setAt(nearest(event.clientX))}
             onPointerLeave={() => setAt(null)}
           >
-            {[low, (low + high) / 2, high].map((value) => (
+            {ticksOf(low, high).map((value) => (
               <g key={value}>
                 <line className="sp-grid" x1={edges.left} x2={width - edges.right} y1={y(value)} y2={y(value)} />
                 <text x={edges.left - 6} y={y(value) + 4} textAnchor="end">
-                  {Math.round(value)}
+                  {value}
                 </text>
               </g>
             ))}

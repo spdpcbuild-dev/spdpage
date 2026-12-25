@@ -172,6 +172,9 @@ Beyond the widgets of Homepage, SPDpage adds:
 - [**Steam**](docs/integrations.md#steam): who is online and what they play, level, games and time played, on a tile
 - [**Wargaming**](docs/integrations.md#wargaming) (World of Tanks, Warships, Blitz) and [**Battle.net**](docs/integrations.md#battlenet) (World of Warcraft, Diablo III, StarCraft II): statistics of a player, on a tile
 - [**Xbox**](docs/integrations.md#xbox), [**Nintendo Switch**](docs/integrations.md#nintendo), [**GOG**](docs/integrations.md#gog), [**RetroAchievements**](docs/integrations.md#retroachievements) and [**League of Legends**](docs/integrations.md#riot): what is played, achievements, hours, ranks
+- [**Dozzle**](docs/integrations.md#dozzle): containers that run, fail or have an update, on a tile
+- [**RustDesk**](docs/integrations.md#rustdesk): which computers are online on your own server, with a link to connect
+- [**Extended tiles**](docs/integrations.md#extended-tiles) for Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer
 - [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
 - [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key
 
