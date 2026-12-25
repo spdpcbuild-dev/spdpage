@@ -28,12 +28,15 @@ import { sectionIcons, suggestIcons } from "../section-icons";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
+
 import Access from "./access";
 import AlertsView from "./alerts-view";
 import { FamilyForm, FamilyList } from "./family-form";
 import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import useMovePanel from "./move-panel";
 import { NoteForm, NoteList } from "./notes";
+
+import { FIELDS, playerOf } from "widgets/battlenet/player";
 
 const json = (method, body) => ({
   method,
@@ -509,7 +512,7 @@ function WidgetFields({ widget, onChange }) {
           <legend>{text("fields")}</legend>
           <p className="sp-hint">{text("fieldsHelp")}</p>
           <div className="sp-checks">
-            {known.fields.map((name) => (
+            {fieldsOf(widget, known).map((name) => (
               <label key={name}>
                 <input
                   type="checkbox"
@@ -549,6 +552,10 @@ function WidgetFields({ widget, onChange }) {
     </>
   );
 }
+
+// Battle.net has other numbers in each game, so the form offers those of the player written above.
+const fieldsOf = ({ type, values }, known) =>
+  (type === "battlenet" && FIELDS[playerOf(values.player)?.game]) || known.fields;
 
 const emptyWidget = { type: "", values: {}, fields: [], extra: "" };
 

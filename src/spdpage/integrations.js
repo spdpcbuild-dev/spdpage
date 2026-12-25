@@ -45,8 +45,8 @@ export const integrations = {
   },
   wargaming: {
     help: [
-      "Sign in on the page below, add an application of the Standalone type (it needs no fixed address) and copy its ID. It is free and has no end date.",
-      "Zaloguj się na stronie poniżej, dodaj aplikację typu Standalone (nie wymaga stałego adresu) i skopiuj jej ID. Jest za darmo i nie wygasa.",
+      "Sign in on the page below and press Add application. Enter any name, for example SPDpage, choose the type Mobile (Server works only from fixed addresses), press Add and copy the ID of the application. It is free and has no end date.",
+      "Zaloguj się na stronie poniżej i dodaj aplikację (Add application). Wpisz dowolną nazwę, np. SPDpage, wybierz typ Mobile (Server działa tylko ze stałych adresów), naciśnij Add i skopiuj ID aplikacji. Jest za darmo i nie wygasa.",
     ],
     labels: {
       key: ["Application ID", "ID aplikacji"],
@@ -59,8 +59,8 @@ export const integrations = {
   },
   battlenet: {
     help: [
-      "Sign in on the page below, create a client (any name; the address can be http://localhost) and copy the Client ID and Client Secret. Blizzard gives data of World of Warcraft, Diablo III and StarCraft II, but nothing about friends or who is online.",
-      "Zaloguj się na stronie poniżej, utwórz klienta (dowolna nazwa, jako adres może być http://localhost) i skopiuj Client ID oraz Client Secret. Blizzard udostępnia dane z World of Warcraft, Diablo III i StarCraft II, ale nic o znajomych i o tym, kto jest online.",
+      "Sign in on the page below, create a client (any name; the address can be http://localhost) and copy the Client ID and Client Secret. Blizzard gives data of World of Warcraft, Diablo III and StarCraft II. It gives nothing about Diablo IV or who is online.",
+      "Zaloguj się na stronie poniżej, utwórz klienta (dowolna nazwa, jako adres może być http://localhost) i skopiuj Client ID oraz Client Secret. Blizzard udostępnia dane z World of Warcraft, Diablo III i StarCraft II. Nie udostępnia niczego z Diablo IV ani o tym, kto jest online.",
     ],
     labels: {
       clientId: ["Client ID", "Client ID"],
@@ -71,8 +71,8 @@ export const integrations = {
       ],
       region: ["Region", "Region"],
       friends: [
-        "Other characters in World of Warcraft: Name-Realm after commas",
-        "Inne postacie w World of Warcraft: Nazwa-Realm po przecinku",
+        "Others from the same game after commas: Name#1234 (Diablo III) or Name-Realm (World of Warcraft)",
+        "Inni z tej samej gry po przecinku: Nazwa#1234 (Diablo III) albo Nazwa-Realm (World of Warcraft)",
       ],
       games: [
         "Length of the list (keys, heroes or matches): 0 to 10",

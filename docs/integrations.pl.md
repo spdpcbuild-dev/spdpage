@@ -174,7 +174,7 @@ Kto jest online na Steamie i w co gra, poziom, liczba gier, czas gry i ostatnio 
 
 World of Tanks, World of Warships i World of Tanks Blitz: bitwy, procent wygranych, średnie obrażenia, ranking oraz ostatnio grane pojazdy z Twoim procentem wygranych w każdym. Kafel korzysta z oficjalnego [Wargaming.net Public API](https://developers.wargaming.net) i tylko odczytuje.
 
-**1. Pobierz ID aplikacji.** Zaloguj się na <https://developers.wargaming.net/applications/> kontem Wargaming i dodaj aplikację. Wybierz typ **Standalone**: aplikacja serwerowa działa tylko z wpisanych tam adresów, a adres domowy często się zmienia.
+**1. Pobierz ID aplikacji.** Zaloguj się na <https://developers.wargaming.net/applications/> kontem Wargaming i dodaj aplikację (**Add application**). Wpisz dowolną nazwę, np. `SPDpage`, wybierz typ **Mobile**, naciśnij **Add** i skopiuj ID aplikacji. Nie wybieraj typu **Server**: działa on tylko z wpisanych tam adresów, a adres domowy często się zmienia.
 
 **2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Wargaming.net**, wpisz ID, wybierz grę i region, wpisz nick i zapisz. Dla drugiej gry dodaj drugi skrót z tym samym ID. W polu **Ikona gry** wybierzesz oryginalną ikonę; zmienia się ona razem z wybraną grą. Twój serwer pobiera ją raz z oficjalnej strony i zapisuje u siebie.
 
@@ -205,7 +205,7 @@ World of Tanks, World of Warships i World of Tanks Blitz: bitwy, procent wygrany
 
 ### Battle.net
 
-Postać z World of Warcraft, profil Diablo III albo StarCraft II. Kafel korzysta z oficjalnego [Battle.net API](https://develop.battle.net) i tylko odczytuje. Blizzard nie udostępnia niczego o znajomych, o tym, kto jest online, ani z Diablo IV i Overwatch.
+Postać z World of Warcraft, profil Diablo III albo StarCraft II. Kafel korzysta z oficjalnego [Battle.net API](https://develop.battle.net) i tylko odczytuje. Blizzard nie udostępnia niczego o tym, kto jest online, ani z Diablo IV i Overwatch.
 
 **1. Pobierz Client ID i sekret.** Zaloguj się na <https://develop.battle.net/access/clients>, utwórz klienta (dowolna nazwa, jako adres może być `http://localhost`) i skopiuj **Client ID** oraz **Client Secret**. Konto musi mieć włączony Battle.net Authenticator.
 
@@ -226,15 +226,19 @@ Postać z World of Warcraft, profil Diablo III albo StarCraft II. Kafel korzysta
           clientSecret: TWOJ_CLIENT_SECRET
           player: Nazwa-Realm
           region: eu # eu, us, kr albo tw
-          friends: Druga-Realm, Trzecia-Realm # opcjonalnie, inne postacie w World of Warcraft
+          friends: Druga-Realm, Trzecia-Realm # opcjonalnie, inni z tej samej gry; w Diablo III Nazwa#1234
           games: 3 # opcjonalnie, długość listy, od 0 do 10
 ```
 
-| Gra               | Liczby (`fields`)                                                                    | Lista                                   |
-| ----------------- | ------------------------------------------------------------------------------------ | --------------------------------------- |
-| World of Warcraft | `level`, `itemLevel` (przedmioty), `achievements` (punkty), `mythic` (ocena Mythic+) | najlepsze klucze Mythic+ w tym tygodniu |
-| Diablo III        | `paragon`, `season` (paragon w sezonie), `elites` (zabite elity), `heroes`           | bohaterowie, od ostatnio granego        |
-| StarCraft II      | `league` (1 na 1), `matches`, `seasonMatches`, `points` (osiągnięcia)                | ostatnie mecze                          |
+| Gra               | Liczby (`fields`)                                                                                                                    | Lista                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| World of Warcraft | `level`, `itemLevel` (przedmioty), `achievements` (punkty), `mythic` (ocena Mythic+)                                                 | najlepsze klucze Mythic+ w tym tygodniu                                                              |
+| Diablo III        | `paragon`, `rift` (najwyższa głęboka szczelina solo), `elites` i `monsters` (zabite), `heroes`, `season` (paragon w sezonie), `acts` | ostatnio grany bohater z obrażeniami, wytrzymałością, umiejętnościami i ekwipunkiem, potem pozostali |
+| StarCraft II      | `league` (1 na 1), `matches`, `seasonMatches`, `points` (osiągnięcia)                                                                | ostatnie mecze                                                                                       |
+
+W Diablo III nazwa ostatnio granego bohatera otwiera jego stronę w serwisie gry. Najedź na umiejętność lub przedmiot, żeby zobaczyć nazwę; kolor ramki oznacza jakość.
+
+Liczby należące do innej gry są zastępowane tymi, które ma gra tego gracza.
 
 **Gdy nie działa:** Blizzard zapomina postacie, którymi dawno nikt nie grał: wystarczy raz zalogować się do gry. Profil Diablo III pojawia się po zagraniu bohaterem online.
 

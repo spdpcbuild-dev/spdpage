@@ -174,7 +174,7 @@ Who is online on Steam and what they play, level, number of games, time played a
 
 World of Tanks, World of Warships and World of Tanks Blitz: battles, victories, average damage, rating, and the vehicles played last with your share of victories in each. The tile uses the official [Wargaming.net Public API](https://developers.wargaming.net) and only reads.
 
-**1. Get the application ID.** Sign in at <https://developers.wargaming.net/applications/> with your Wargaming account and add an application. Choose the **Standalone** type: a server application works only from addresses entered there, and a home address often changes.
+**1. Get the application ID.** Sign in at <https://developers.wargaming.net/applications/> with your Wargaming account and press **Add application**. Enter any name, for example `SPDpage`, choose the type **Mobile**, press **Add** and copy the ID of the application. Do not choose **Server**: it works only from addresses entered there, and a home address often changes.
 
 **2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Wargaming.net**, enter the ID, choose the game and the region, enter the nickname and save. For a second game add a second shortcut with the same ID. Under **Icon of the game** choose the original icon; it follows the game you pick. Your server downloads it once from the official page and keeps it.
 
@@ -205,7 +205,7 @@ World of Tanks, World of Warships and World of Tanks Blitz: battles, victories, 
 
 ### Battle.net
 
-A character of World of Warcraft, a profile of Diablo III or of StarCraft II. The tile uses the official [Battle.net API](https://develop.battle.net) and only reads. Blizzard gives nothing about friends, about who is online, or about Diablo IV and Overwatch.
+A character of World of Warcraft, a profile of Diablo III or of StarCraft II. The tile uses the official [Battle.net API](https://develop.battle.net) and only reads. Blizzard gives nothing about who is online, or about Diablo IV and Overwatch.
 
 **1. Get the client ID and secret.** Sign in at <https://develop.battle.net/access/clients>, create a client (any name; the address can be `http://localhost`) and copy **Client ID** and **Client Secret**. Your account needs the Battle.net authenticator.
 
@@ -226,15 +226,19 @@ A character of World of Warcraft, a profile of Diablo III or of StarCraft II. Th
           clientSecret: YOUR_CLIENT_SECRET
           player: Name-Realm
           region: eu # eu, us, kr or tw
-          friends: Other-Realm, Third-Realm # optional, other characters in World of Warcraft
+          friends: Other-Realm, Third-Realm # optional, others from the same game; Name#1234 in Diablo III
           games: 3 # optional, length of the list, 0 to 10
 ```
 
-| Game              | Numbers (`fields`)                                                       | List                            |
-| ----------------- | ------------------------------------------------------------------------ | ------------------------------- |
-| World of Warcraft | `level`, `itemLevel`, `achievements` (points), `mythic` (Mythic+ rating) | best Mythic+ keys this week     |
-| Diablo III        | `paragon`, `season` (paragon in the season), `elites` (killed), `heroes` | heroes, those played last first |
-| StarCraft II      | `league` (1v1), `matches`, `seasonMatches`, `points` (achievements)      | last matches                    |
+| Game              | Numbers (`fields`)                                                                                                               | List                                                                                |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| World of Warcraft | `level`, `itemLevel`, `achievements` (points), `mythic` (Mythic+ rating)                                                         | best Mythic+ keys this week                                                         |
+| Diablo III        | `paragon`, `rift` (best solo Greater Rift), `elites` and `monsters` (killed), `heroes`, `season` (paragon in the season), `acts` | the newest hero with damage, toughness, skills and equipment; then the other heroes |
+| StarCraft II      | `league` (1v1), `matches`, `seasonMatches`, `points` (achievements)                                                              | last matches                                                                        |
+
+In Diablo III the name of the newest hero opens its page on the site of the game. Point at a skill or an item to see its name; the colour of the frame shows the quality.
+
+Numbers that belong to another game are replaced with those the game of this player has.
 
 **If it does not work:** Blizzard forgets characters that nobody has played for a long time; sign in to the game once. A Diablo III profile appears after a hero has been played online.
 

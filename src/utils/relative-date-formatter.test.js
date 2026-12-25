@@ -40,6 +40,8 @@ describe("relativeDate formatter", () => {
     ["two calendar days away but under 48h", new Date(2026, 8, 25, 10, 40), "in 2 days"],
     ["previous calendar day", new Date(2026, 8, 22, 10, 0), "yesterday"],
     ["two calendar days ago but under 48h", new Date(2026, 8, 21, 20, 0), "2 days ago"],
+    ["thirteen months ago", new Date(2025, 7, 23, 16, 0), "last year"],
+    ["an hour and a half ago", new Date(2026, 8, 23, 14, 30), "1 hour ago"],
   ])("formats %s", (_description, value, expected) => {
     expect(formatRelativeDate(value.toISOString(), "en", options)).toBe(expected);
   });

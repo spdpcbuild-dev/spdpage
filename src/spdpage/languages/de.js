@@ -631,20 +631,20 @@ export const forms = {
   "Who is playing: names of friends after commas, or all for every friend online":
     "Wer gerade spielt: Namen von Freunden mit Komma getrennt oder all für alle, die online sind",
   Key: "Schlüssel",
-  "Sign in on the page below, add an application of the Standalone type (it needs no fixed address) and copy its ID. It is free and has no end date.":
-    "Auf der Seite unten anmelden, eine Anwendung vom Typ Standalone anlegen (sie braucht keine feste Adresse) und ihre ID kopieren. Kostenlos und ohne Ablaufdatum.",
+  "Sign in on the page below and press Add application. Enter any name, for example SPDpage, choose the type Mobile (Server works only from fixed addresses), press Add and copy the ID of the application. It is free and has no end date.":
+    "Auf der Seite unten anmelden und eine Anwendung hinzufügen (Add application). Einen beliebigen Namen eingeben, zum Beispiel SPDpage, den Typ Mobile wählen (Server funktioniert nur von festen Adressen), Add drücken und die ID der Anwendung kopieren. Kostenlos und ohne Ablaufdatum.",
   "Application ID": "Anwendungs-ID",
   Game: "Spiel",
   Region: "Region",
   "Player: nickname in the game": "Spieler: Name im Spiel",
   "Friends: nicknames after commas": "Freunde: Namen mit Komma getrennt",
   "Vehicles shown: 0 to 10": "Gezeigte Fahrzeuge: 0 bis 10",
-  "Sign in on the page below, create a client (any name; the address can be http://localhost) and copy the Client ID and Client Secret. Blizzard gives data of World of Warcraft, Diablo III and StarCraft II, but nothing about friends or who is online.":
-    "Auf der Seite unten anmelden, einen Client anlegen (beliebiger Name; als Adresse genügt http://localhost) und Client ID und Client Secret kopieren. Blizzard liefert Daten aus World of Warcraft, Diablo III und StarCraft II, aber nichts über Freunde oder wer online ist.",
+  "Sign in on the page below, create a client (any name; the address can be http://localhost) and copy the Client ID and Client Secret. Blizzard gives data of World of Warcraft, Diablo III and StarCraft II. It gives nothing about Diablo IV or who is online.":
+    "Auf der Seite unten anmelden, einen Client anlegen (beliebiger Name; als Adresse genügt http://localhost) und Client ID und Client Secret kopieren. Blizzard liefert Daten aus World of Warcraft, Diablo III und StarCraft II. Zu Diablo IV und dazu, wer online ist, gibt es nichts.",
   "Player: address of the profile, Name-Realm (World of Warcraft) or Name#1234 (Diablo III)":
     "Spieler: Adresse des Profils, Name-Realm (World of Warcraft) oder Name#1234 (Diablo III)",
-  "Other characters in World of Warcraft: Name-Realm after commas":
-    "Andere Charaktere in World of Warcraft: Name-Realm mit Komma getrennt",
+  "Others from the same game after commas: Name#1234 (Diablo III) or Name-Realm (World of Warcraft)":
+    "Andere aus demselben Spiel, mit Komma getrennt: Name#1234 (Diablo III) oder Name-Realm (World of Warcraft)",
   "Length of the list (keys, heroes or matches): 0 to 10": "Länge der Liste (Schlüssel, Helden oder Spiele): 0 bis 10",
   "Client ID": "Client ID",
   "Client Secret": "Client Secret",

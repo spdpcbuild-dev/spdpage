@@ -1650,6 +1650,90 @@ html.spdpage .sp-section:has(.sp-calendar) {
   opacity: 0.75;
 }
 
+/* A hero with skills and equipment */
+.gaming-hero {
+  padding-inline: 6px;
+}
+.gaming .gaming-hero h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  margin: 10px 0 6px;
+}
+.gaming-hero h4 a:hover {
+  text-decoration: underline;
+}
+.gaming-hero h4 small {
+  font-weight: 400;
+}
+.gaming-hero dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.gaming-hero dl div {
+  display: flex;
+  gap: 5px;
+}
+.gaming-hero dt {
+  opacity: 0.75;
+}
+.gaming-hero dd {
+  margin: 0;
+  font-weight: 600;
+}
+/* The class, the kind of game and the date of a hero may need two lines */
+.gaming-hero ~ ul .gaming-game .gaming-words small {
+  white-space: normal;
+}
+.gaming-gear {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.gaming-gear span {
+  --quality: #8b8b8b;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+}
+.gaming-gear[data-kind="items"] span {
+  height: 54px;
+  border: 1px solid var(--quality);
+  background: linear-gradient(
+    color-mix(in srgb, var(--quality) 22%, #16130f),
+    color-mix(in srgb, var(--quality) 48%, #16130f)
+  );
+}
+.gaming-gear [data-color="blue"] {
+  --quality: #6b7fd6;
+}
+.gaming-gear [data-color="yellow"] {
+  --quality: #d6c23c;
+}
+.gaming-gear [data-color="orange"] {
+  --quality: #c4781f;
+}
+.gaming-gear [data-color="green"] {
+  --quality: #57b030;
+}
+.gaming-gear img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
 /* Extended tiles: posters, bars, dots and photos */
 .gaming ul[data-shape="poster"] li {
   align-items: flex-start;

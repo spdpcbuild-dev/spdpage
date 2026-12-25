@@ -5,6 +5,7 @@ const { getServiceWidget } = vi.hoisted(() => ({ getServiceWidget: vi.fn() }));
 vi.mock("utils/config/service-helpers", () => ({ default: getServiceWidget }));
 
 import { forget, playerOf, readBattlenet } from "./client";
+import { numbersFor } from "./player";
 import battlenetProxyHandler from "./proxy";
 import widget from "./widget";
 
@@ -134,6 +135,100 @@ describe("Battle.net", () => {
     expect(starcraft.games).toEqual([
       { name: "Oceanborn", last: "2023-11-14T22:13:20.000Z", kind: "1v1", result: "Win" },
     ]);
+  });
+
+  it("shows the newest hero of Diablo III with skills, equipment and friends", async () => {
+    const heroes = [
+      { id: 7, name: "Slayer", classSlug: "demon-hunter", gender: 0, level: 70, "last-updated": 1700000000 },
+      {
+        id: 8,
+        name: "Morbius",
+        class: "necromancer",
+        gender: 0,
+        level: 53,
+        hardcore: true,
+        "last-updated": 1600000000,
+      },
+      { id: 9, name: "Ava", class: "crusader", gender: 1, level: 70, "last-updated": 1500000000 },
+    ];
+    const hero = {
+      highestSoloRiftCompleted: 41,
+      stats: { damage: 148702, toughness: 2124910, healing: 0 },
+      skills: {
+        active: [{ skill: { name: "Vault", icon: "demonhunter_vault" }, rune: { name: "Tumble" } }, {}],
+        passive: [],
+      },
+      items: {
+        mainHand: { name: "Buriza-Do Kyanon", icon: "unique_xbow_011_x1_demonhunter_male", displayColor: "orange" },
+        head: { name: "Dystopian Goggles", icon: "../other", displayColor: "green" },
+        waist: {},
+      },
+    };
+    answers = {
+      "/d3/profile/Name-1234/hero/7": () => json(hero),
+      "/d3/profile/Name-1234/hero/9": () => json({ highestSoloRiftCompleted: 75 }),
+      "/d3/profile/Name-1234/": () =>
+        json({
+          battleTag: "Name#1234",
+          paragonLevel: 863,
+          paragonLevelSeason: 0,
+          kills: { elites: 16323, monsters: 400000 },
+          progression: { act1: true, act2: true, act3: false, act4: false, act5: false },
+          heroes,
+        }),
+      "/d3/profile/Friend-5/": () => json({ battleTag: "Friend#5", paragonLevel: 100, heroes: [] }),
+    };
+    const data = await readBattlenet({ ...client, player: "Name#1234", friends: "Friend#5, Gone#1, Alt-Realm" });
+    const files = "https://assets.diablo3.blizzard.com/d3/icons";
+    expect(data.player.avatar).toBe(`${files}/portraits/64/demonhunter_male.png`);
+    expect(data.numbers).toEqual({
+      paragon: 863,
+      rift: 75,
+      elites: 16323,
+      monsters: 400000,
+      heroes: 3,
+      season: null,
+      acts: "2/5",
+    });
+    expect(data.hero).toMatchObject({
+      name: "Slayer",
+      kind: "demon-hunter",
+      page: "https://eu.diablo3.blizzard.com/en-us/profile/Name-1234/hero/7",
+      stats: [
+        ["damage", 148702],
+        ["toughness", 2124910],
+        ["healing", null],
+      ],
+      skills: [{ name: "Vault · Tumble", image: `${files}/skills/42/demonhunter_vault.png` }],
+      items: [
+        { name: "Dystopian Goggles", color: "green", image: null },
+        {
+          name: "Buriza-Do Kyanon",
+          color: "orange",
+          image: `${files}/items/large/unique_xbow_011_x1_demonhunter_male.png`,
+        },
+      ],
+    });
+    expect(data.games.map(({ name, image, hardcore }) => [name, image.split("/").pop(), hardcore])).toEqual([
+      ["Morbius", "p6_necro_male.png", true],
+      ["Ava", "x1_crusader_female.png", false],
+    ]);
+    expect(calls.some(({ url }) => url.includes("/hero/8"))).toBe(false);
+    expect(data.people.list.map(({ name, paragon }) => [name, paragon])).toEqual([["Friend#5", 100]]);
+    expect(data.people.unknown).toEqual(["Gone#1", "Alt-Realm"]);
+  });
+
+  it("puts known numbers in the place of those of another game", () => {
+    const numbers = { paragon: 863, rift: null, elites: 16323, monsters: 400000, heroes: 2, season: null, acts: "2/5" };
+    expect(numbersFor("d3", ["level", "achievements", "paragon", "elites"], numbers)).toEqual([
+      "paragon",
+      "elites",
+      "monsters",
+      "heroes",
+    ]);
+    expect(numbersFor("d3", ["season"], numbers)).toEqual(["season"]);
+    expect(numbersFor("d3", undefined, numbers)).toEqual(["paragon", "elites", "monsters", "heroes"]);
+    expect(numbersFor(undefined, [])).toHaveLength(4);
   });
 
   it("signs in once and never puts the secret into an address", async () => {

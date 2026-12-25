@@ -292,7 +292,7 @@
       {
         "name": "friends",
         "kind": "string",
-        "example": "Name-Realm, Name-Realm",
+        "example": "Name#1234, Name-Realm",
         "optional": true
       },
       {
@@ -308,9 +308,12 @@
       "achievements",
       "mythic",
       "paragon",
-      "season",
+      "rift",
       "elites",
+      "monsters",
       "heroes",
+      "season",
+      "acts",
       "league",
       "matches",
       "seasonMatches",
@@ -4730,7 +4733,7 @@
       }
     ],
     "fields": ["battles", "wins", "damage", "rating", "frags", "survived"],
-    "help": "Create a Standalone application and copy its ID.",
+    "help": "Add an application of the type Mobile and copy its ID.",
     "link": "https://developers.wargaming.net/applications/"
   },
   "watchtower": {

@@ -112,7 +112,8 @@ function relativeDate(date, formatter) {
     return formatter.format(Math.round((startOfDay(date) - startOfDay(new Date())) / 86400000), "day");
   }
 
-  return formatter.format(Math.floor(delta / divisor), units[unitIndex]);
+  // Towards now: thirteen months ago is "last year", not "2 years ago"
+  return formatter.format(Math.trunc(delta / divisor), units[unitIndex]);
 }
 
 module.exports = {

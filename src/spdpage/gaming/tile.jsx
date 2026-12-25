@@ -56,8 +56,18 @@ export function useHours(texts) {
       : t(`${texts}.hours`, { count: t("common.number", { value: Math.round(minutes / 60) }) });
 }
 
-// `texts` is the group of texts, `fields` all numbers in their order, `values` the numbers once they are known.
-export default function GamingTile({ service, data, texts, fields, values, keyPage, gamesTitle = "recent" }) {
+// `children` stand between the numbers and the lists. `texts` is the group of texts, `fields` all numbers in their order, `values` the numbers once they are known.
+export default function GamingTile({
+  service,
+  data,
+  texts,
+  fields,
+  values,
+  keyPage,
+  gamesTitle = "recent",
+  peopleTitle = "people",
+  children,
+}) {
   const { t } = useTranslation();
   const hours = useHours(texts);
   const pictures = data?.games?.some(({ image }) => image);
@@ -87,9 +97,10 @@ export default function GamingTile({ service, data, texts, fields, values, keyPa
           <Block key={field} label={`${texts}.${field}`} value={values?.[field]} />
         ))}
       </Container>
+      {children}
       {data?.people && (
         <>
-          <h4>{t(`${texts}.people`)}</h4>
+          <h4>{t(`${texts}.${peopleTitle}`)}</h4>
           {data.people.list.length > 0 ? (
             <ul>
               {data.people.list.map((person) => (
