@@ -146,6 +146,16 @@ function page({ language, path, title, about, body, kind = "text", data = [], tr
   const up = "../".repeat(depth) || "./";
   const home = language === "pl" ? `${up}pl/` : up;
   const other = language === "pl" ? `${up}${path}` : `${up}pl/${path}`;
+  const tongues = `<div class="tongues" role="group" aria-label="${t.tongues}">${[
+    ["en", "English", language === "en" ? "" : other],
+    ["pl", "Polski", language === "pl" ? "" : other],
+  ]
+    .map(([code, name, to]) =>
+      to
+        ? `<a href="${to}" lang="${code}" hreflang="${code}" title="${name}" aria-label="${name}">${code.toUpperCase()}</a>`
+        : `<span aria-current="true" title="${name}">${code.toUpperCase()}</span>`,
+    )
+    .join("")}</div>`;
   const own = `${SITE}${language === "pl" ? "pl/" : ""}${path}`;
   const absolute = SITE.replace(/^https:\/\/[^/]+/, "");
   // The page of a wrong address is shown at any depth, so its links are written in full.
@@ -199,11 +209,11 @@ ${verification && !path ? `<meta name="google-site-verification" content="${veri
 <script>try{var s=localStorage.getItem("spdpage-theme");if(${JSON.stringify(themes.map(([id]) => id))}.includes(s))document.documentElement.dataset.theme=s}catch(e){}</script>
 ${graph.map(json).join("\n")}
 </head>
-<body class="${kind}">
+<body class="${kind === "article" ? "text" : kind}">
 <div class="sky" aria-hidden="true"></div>
 <header class="top">
-<a class="brand" href="${home}"><img src="${up}img/logo.svg" alt="" width="34" height="34">SPDpage</a>
-<nav><a href="${home}#widgets">${t.nav.widgets}</a><a href="${home}#install">${t.nav.install}</a><a href="${home}guide/">${t.nav.guide}</a><a href="${REPO}">GitHub</a></nav><a class="tongue" href="${other}" lang="${language === "pl" ? "en" : "pl"}" hreflang="${language === "pl" ? "en" : "pl"}">${t.other}</a>
+<a class="brand" href="${home}"><img src="${up}img/logo.svg" alt="" width="34" height="34"><span>SPDpage</span></a>
+<nav><a href="${home}#widgets">${t.nav.widgets}</a><a href="${home}#install">${t.nav.install}</a><a href="${home}guide/">${t.nav.guide}</a><a class="hub" href="${REPO}">GitHub</a></nav>${tongues}
 </header>
 <main>
 ${body({ up, home, t })}
