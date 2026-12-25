@@ -27,6 +27,19 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 
 ## Service widgets
 
+### How to add a widget
+
+The same steps for every widget below:
+
+1. Press the **pencil** at the bottom of the page. The first change on a device asks for the editing password.
+2. Open a section and choose a shortcut, or press **Add shortcut**.
+3. Enter the name and the address. **Find an icon** picks the icon by itself.
+4. In **Widget** choose the one you need. Its fields appear below, with a hint where to get the key and a link to that page.
+5. Under **Values to show** choose up to four numbers. With none chosen, the widget shows its usual ones.
+6. Press **Save**.
+
+**When it does not work:** the address has to be reachable from the container of SPDpage, so use the address of the server in the network, not `localhost`. Keys stay on the server; a saved key is shown only as **Saved** and can be replaced, not read. **Undo last change** in the pencil takes back every change of tiles.
+
 ### HBM
 
 [HBM](https://github.com/spdpcbuild-dev/hbm) (HomeLab Backup Manager) runs and watches Borg backups of several machines.
@@ -420,7 +433,7 @@ Set **Widget** to **RustDesk**, enter the address of the ID server (`hbbs`) and 
 
 ## Extended tiles
 
-Some widgets of Homepage have a second look here. In the form of the shortcut set **Look of the tile** to **Extended**; the address and the key stay the same. In YAML it is one line, `extended: true`, which the original Homepage ignores.
+Some widgets of Homepage have a second look here. In the form of the shortcut set **Look of the tile** to **Extended: lists and pictures**; the address and the key stay the same. In YAML it is one line, `extended: true`, which the original Homepage ignores.
 
 | Widget               | What is added                                                                                                                 |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -430,6 +443,105 @@ Some widgets of Homepage have a second look here. In the form of the shortcut se
 | Portainer            | every environment with running and all containers, stacks and the size of images; containers that need a look; stopped stacks |
 
 Pictures come through SPDpage, so the keys never reach the browser. The photos and titles are seen by everybody who can open the page.
+
+### Plex
+
+What is playing with the poster, the person, the device, the progress and the time left, and whether Plex is transcoding; below, titles added lately.
+
+1. In Plex Web open any title, choose **Get Info > View XML**. The address of the page that opens ends with `X-Plex-Token=`; what follows is the key.
+2. In the form of the shortcut set **Widget** to **Plex**, enter the address of the server, for example `http://192.168.1.10:32400`, and the key.
+3. Set **Look of the tile** to **Extended: lists and pictures**.
+
+```yaml
+- Media:
+    - Plex:
+        widget:
+          type: plex
+          url: http://192.168.1.10:32400
+          key: YOUR_TOKEN
+          extended: true
+```
+
+### Jellyfin
+
+The same for Jellyfin and Emby. The usual list of what is playing is then switched off, so nothing is shown twice.
+
+1. In Jellyfin open **Dashboard > API Keys** and add a key; in Emby **Settings > API Keys**.
+2. Set **Widget** to **Jellyfin** or **Emby**, enter the address and the key. For Jellyfin 10.12 and newer set `version` to `2`.
+3. Set **Look of the tile** to **Extended: lists and pictures**.
+
+```yaml
+- Media:
+    - Jellyfin:
+        widget:
+          type: jellyfin
+          url: http://192.168.1.10:8096
+          key: YOUR_KEY
+          version: 2 # Jellyfin 10.12 and newer
+          extended: true
+```
+
+### qBittorrent
+
+Up to six downloads with a progress bar, size, speed and time left, then those that wait; below, the three finished last.
+
+1. In qBittorrent open **Options > Web UI** and check the user name and password.
+2. Set **Widget** to **qBittorrent** and enter the address of the Web UI, the user name and the password.
+3. Set **Look of the tile** to **Extended: lists and pictures**.
+
+```yaml
+- Media:
+    - qBittorrent:
+        widget:
+          type: qbittorrent
+          url: http://192.168.1.10:8080
+          username: name
+          password: password
+          extended: true
+```
+
+### Immich
+
+Six photos taken on this day in earlier years, with the year on each. On a day without any, six random ones.
+
+1. Sign in to Immich as an administrator, open **Account Settings > API Keys** and create a key. Give it all permissions, or only these: `server.statistics` for the numbers, `memory.read`, `asset.read` and `asset.view` for the photos.
+2. Set **Widget** to **Immich**, enter the address and the key, and set `version` to `2` (Immich 1.118 and newer).
+3. Set **Look of the tile** to **Extended: lists and pictures**.
+
+```yaml
+- Media:
+    - Immich:
+        widget:
+          type: immich
+          url: http://192.168.1.10:2283
+          key: YOUR_KEY
+          version: 2
+          extended: true
+```
+
+**Remember:** the photos belong to the owner of the key and are seen by everybody who opens the page.
+
+### Portainer
+
+Every environment of this Portainer with running and all containers, stacks and the size of images; below, containers that are unhealthy, restarting or stopped, and stopped stacks.
+
+1. In Portainer open **My account > Access tokens**, add a token and copy it at once: it is shown only then. The tile sees the environments its owner sees.
+2. Open the environment and read its number from the address: in `#!/2/docker/dashboard` it is `2`. The numbers at the top of the tile count this one.
+3. Set **Widget** to **Portainer** and enter the address, the number as `env` and the token.
+4. Set **Look of the tile** to **Extended: lists and pictures**.
+
+```yaml
+- Tools:
+    - Portainer:
+        widget:
+          type: portainer
+          url: https://192.168.1.10:9443
+          env: 2
+          key: ptr_YOUR_TOKEN
+          extended: true
+```
+
+**Good to know:** the free edition of Portainer does not tell which images have an update; the [Dozzle](#dozzle) tile does. A certificate of its own, as on port 9443, is accepted.
 
 ## Pages for the family
 

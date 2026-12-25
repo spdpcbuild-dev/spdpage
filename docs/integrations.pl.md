@@ -27,6 +27,19 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 
 ## Widżety usług
 
+### Jak dodać widget
+
+Te same kroki dla każdego widgetu poniżej:
+
+1. Naciśnij **ołówek** na dole strony. Przy pierwszej zmianie na danym urządzeniu strona pyta o hasło edycji.
+2. Otwórz sekcję i wybierz skrót albo naciśnij **Dodaj skrót**.
+3. Wpisz nazwę i adres. **Dobierz ikonę** znajdzie ikonę sama.
+4. W polu **Widget** wybierz ten, którego potrzebujesz. Pod spodem pojawią się jego pola, podpowiedź, skąd wziąć klucz, i link do tej strony.
+5. W **Pokazywane dane** zaznacz do czterech liczb. Gdy nic nie zaznaczysz, widget pokaże swoje zwykłe.
+6. Naciśnij **Zapisz**.
+
+**Gdy nie działa:** adres musi być osiągalny z kontenera SPDpage, więc wpisz adres serwera w sieci, a nie `localhost`. Klucze zostają na serwerze; zapisany klucz widać tylko jako **Zapisane** i można go zmienić, ale nie odczytać. **Cofnij ostatnią zmianę** pod ołówkiem cofa każdą zmianę kafli.
+
 ### HBM
 
 [HBM](https://github.com/spdpcbuild-dev/hbm) (HomeLab Backup Manager) wykonuje i pilnuje kopii Borg z wielu maszyn.
@@ -92,7 +105,7 @@ PlayStation Network: kto jest online i w co gra, trofea, PlayStation Plus i osta
 
 **2. Pobierz klucz.** Otwórz okno prywatne przeglądarki i zaloguj się na [playstation.com](https://www.playstation.com). W tym samym oknie otwórz <https://ca.account.sony.com/api/v1/ssocookie> i skopiuj 64 znaki po słowie `npsso`. Zamknij okno **bez wylogowania**: wylogowanie unieważnia klucz.
 
-**3. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **PlayStation Network**, wklej klucz i zapisz.
+**3. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **PlayStation Network**, wklej klucz i zapisz.
 
 ```yaml
 - Gry:
@@ -130,7 +143,7 @@ Kto jest online na Steamie i w co gra, poziom, liczba gier, czas gry i ostatnio 
 
 **2. Pokaż gry.** W Steamie otwórz **Edytuj profil > Ustawienia prywatności** i ustaw **Mój profil** oraz **Szczegóły gier** na **Publiczne**. Bez tego kafel pokaże kreski. Dla listy znajomych ustaw też **Lista znajomych** na **Publiczne**.
 
-**3. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Steam**, wpisz klucz i adres profilu i zapisz.
+**3. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Steam**, wpisz klucz i adres profilu i zapisz.
 
 ```yaml
 - Gry:
@@ -163,7 +176,7 @@ World of Tanks, World of Warships i World of Tanks Blitz: bitwy, procent wygrany
 
 **1. Pobierz ID aplikacji.** Zaloguj się na <https://developers.wargaming.net/applications/> kontem Wargaming i dodaj aplikację. Wybierz typ **Standalone**: aplikacja serwerowa działa tylko z wpisanych tam adresów, a adres domowy często się zmienia.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Wargaming.net**, wpisz ID, wybierz grę i region, wpisz nick i zapisz. Dla drugiej gry dodaj drugi skrót z tym samym ID. W polu **Ikona gry** wybierzesz oryginalną ikonę; zmienia się ona razem z wybraną grą. Twój serwer pobiera ją raz z oficjalnej strony i zapisuje u siebie.
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Wargaming.net**, wpisz ID, wybierz grę i region, wpisz nick i zapisz. Dla drugiej gry dodaj drugi skrót z tym samym ID. W polu **Ikona gry** wybierzesz oryginalną ikonę; zmienia się ona razem z wybraną grą. Twój serwer pobiera ją raz z oficjalnej strony i zapisuje u siebie.
 
 ```yaml
 - Gry:
@@ -196,7 +209,7 @@ Postać z World of Warcraft, profil Diablo III albo StarCraft II. Kafel korzysta
 
 **1. Pobierz Client ID i sekret.** Zaloguj się na <https://develop.battle.net/access/clients>, utwórz klienta (dowolna nazwa, jako adres może być `http://localhost`) i skopiuj **Client ID** oraz **Client Secret**. Konto musi mieć włączony Battle.net Authenticator.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Battle.net**, wpisz oba i gracza. Sposób zapisu gracza wskazuje grę:
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Battle.net**, wpisz oba i gracza. Sposób zapisu gracza wskazuje grę:
 
 | Gra               | Gracz                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------- |
@@ -231,7 +244,7 @@ Kto jest online i w co gra, gamerscore, osiągnięcia i ostatnio grane tytuły z
 
 **1. Pobierz klucz.** Zaloguj się na <https://xbl.io/console> kontem Microsoft i utwórz klucz API. Darmowy plan daje 150 zapytań na godzinę; kafel zadaje ich około 50, bez względu na liczbę otwartych przeglądarek, więc jeden klucz wystarcza na dwa kafle. Klucz otwiera konto Xbox, z którego powstał, a informacja, w co grasz, przechodzi przez OpenXBL; bezpieczniejsze jest osobne darmowe konto, które jest tylko znajomym graczy.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Xbox**, wpisz klucz i zapisz. Bez podania gracza kafel pokazuje właściciela klucza.
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Xbox**, wpisz klucz i zapisz. Bez podania gracza kafel pokazuje właściciela klucza.
 
 ```yaml
 - Gry:
@@ -259,7 +272,7 @@ Punkty, miejsce w rankingu, gry ukończone i zrobione na 100% oraz ostatnie gry 
 
 **1. Pobierz klucz.** Zaloguj się, otwórz <https://retroachievements.org/settings> i skopiuj **Web API Key**. Jest darmowy i nie wygasa.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **RetroAchievements**, wpisz klucz i nazwę gracza, po czym zapisz.
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **RetroAchievements**, wpisz klucz i nazwę gracza, po czym zapisz.
 
 ```yaml
 - Gry:
@@ -289,7 +302,7 @@ League of Legends: ranga, punkty ligowe, procent wygranych, poziom i ostatnie me
 
 **1. Pobierz klucz.** Zaloguj się na <https://developer.riotgames.com>. Klucz deweloperski z pierwszej strony działa **24 godziny**, akurat na próbę. Na stałe naciśnij **Register Product**, wybierz **Personal API Key** i opisz zastosowanie w jednym zdaniu; Riot zatwierdza go ręcznie, co może potrwać kilka dni.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Riot Games**, wpisz klucz, Riot ID z końcówką (`Nazwa#TAG`) i region, po czym zapisz.
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Riot Games**, wpisz klucz, Riot ID z końcówką (`Nazwa#TAG`) i region, po czym zapisz.
 
 ```yaml
 - Gry:
@@ -322,7 +335,7 @@ W co gra się teraz na Nintendo Switch, ile czasu zajęła ta gra i kiedy urucho
 
 **1. Zdobądź adres obecności.** Zarejestruj się na <https://nxapi-auth.fancy.org.uk>, dodaj konto Nintendo Switch zgodnie z opisem i skopiuj adres `https://nxapi-presence.fancy.org.uk/api/presence/…`. Na konsoli pozwól wskazanemu tam znajomemu widzieć Twój status online. Serwer należy do osoby prywatnej i to przez niego przechodzi informacja, w co grasz; możesz też uruchomić nxapi u siebie i wpisać adres własnego serwera.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Nintendo Switch**, wpisz adres i zapisz.
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Nintendo Switch**, wpisz adres i zapisz.
 
 ```yaml
 - Gry:
@@ -347,7 +360,7 @@ Liczba gier, godziny, osiągnięcia i ostatnio grane tytuły. Klucz nie jest pot
 
 **1. Otwórz profil dla wszystkich.** Zaloguj się, otwórz <https://www.gog.com/account/settings/privacy> i pozwól wszystkim widzieć profil, gry i czas gry. Sprawdź w oknie prywatnym: `https://www.gog.com/u/TwojaNazwa`.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **GOG**, wpisz nazwę i zapisz.
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **GOG**, wpisz nazwę i zapisz.
 
 ```yaml
 - Gry:
@@ -371,7 +384,7 @@ Liczba gier, godziny, osiągnięcia i ostatnio grane tytuły. Klucz nie jest pot
 
 Kontenery ze wszystkich hostów, które widzi [Dozzle](https://dozzle.dev): ile działa, które się zatrzymały lub są niesprawne, które mają nowszy obraz i które są najbardziej zajęte. Kafel tylko odczytuje: niczego nie uruchamia, nie zatrzymuje ani nie aktualizuje.
 
-W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Dozzle**, wpisz adres i zapisz. Login i hasło są potrzebne tylko wtedy, gdy Dozzle o nie pyta (logowanie `simple`).
+W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Dozzle**, wpisz adres i zapisz. Login i hasło są potrzebne tylko wtedy, gdy Dozzle o nie pyta (logowanie `simple`).
 
 ```yaml
 - Narzędzia:
@@ -398,7 +411,7 @@ W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw
 
 Które komputery są online na Twoim serwerze [RustDesk](https://rustdesk.com). Kliknięcie otwiera RustDesk z tym komputerem. Działa także z darmowym serwerem, bez konta i klucza: kafel zadaje to samo pytanie, co aplikacja RustDesk dla swojej listy.
 
-W polu **Widżet** ustaw **RustDesk**, wpisz adres serwera ID (`hbbs`) i numery urządzeń, jeśli chcesz, to z nazwami.
+W polu **Widget** ustaw **RustDesk**, wpisz adres serwera ID (`hbbs`) i numery urządzeń, jeśli chcesz, to z nazwami.
 
 ```yaml
 - Narzędzia:
@@ -420,7 +433,7 @@ W polu **Widżet** ustaw **RustDesk**, wpisz adres serwera ID (`hbbs`) i numery 
 
 ## Rozszerzone kafle
 
-Część widżetów Homepage ma tu drugi wygląd. W formularzu skrótu ustaw **Wygląd kafla** na **Rozszerzony**; adres i klucz zostają te same. W YAML-u to jedna linia, `extended: true`, którą oryginalna Homepage pomija.
+Część widżetów Homepage ma tu drugi wygląd. W formularzu skrótu ustaw **Wygląd kafla** na **Rozszerzony: listy i obrazki**; adres i klucz zostają te same. W YAML-u to jedna linia, `extended: true`, którą oryginalna Homepage pomija.
 
 | Widżet               | Co dochodzi                                                                                                                                     |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -430,6 +443,105 @@ Część widżetów Homepage ma tu drugi wygląd. W formularzu skrótu ustaw **W
 | Portainer            | wszystkie środowiska z liczbą działających i wszystkich kontenerów, stackami i rozmiarem obrazów; kontenery wymagające uwagi; zatrzymane stacki |
 
 Obrazki przechodzą przez SPDpage, więc klucze nigdy nie trafiają do przeglądarki. Zdjęcia i tytuły widzi każdy, kto może otworzyć stronę.
+
+### Plex
+
+Co jest odtwarzane, z plakatem, osobą, urządzeniem, postępem i pozostałym czasem, oraz czy Plex transkoduje; niżej ostatnio dodane tytuły.
+
+1. W Plex Web otwórz dowolny tytuł i wybierz **Get Info > View XML**. Adres strony, która się otworzy, kończy się na `X-Plex-Token=`; to, co dalej, jest kluczem.
+2. W formularzu skrótu ustaw **Widget** na **Plex**, wpisz adres serwera, np. `http://192.168.1.10:32400`, i klucz.
+3. Ustaw **Wygląd kafla** na **Rozszerzony: listy i obrazki**.
+
+```yaml
+- Media:
+    - Plex:
+        widget:
+          type: plex
+          url: http://192.168.1.10:32400
+          key: TWOJ_TOKEN
+          extended: true
+```
+
+### Jellyfin
+
+To samo dla Jellyfin i Emby. Zwykła lista odtwarzania jest wtedy wyłączona, więc nic nie pokazuje się podwójnie.
+
+1. W Jellyfin otwórz **Panel > Klucze API** i dodaj klucz; w Emby **Settings > API Keys**.
+2. Ustaw **Widget** na **Jellyfin** albo **Emby**, wpisz adres i klucz. Dla Jellyfin 10.12 i nowszych ustaw `version` na `2`.
+3. Ustaw **Wygląd kafla** na **Rozszerzony: listy i obrazki**.
+
+```yaml
+- Media:
+    - Jellyfin:
+        widget:
+          type: jellyfin
+          url: http://192.168.1.10:8096
+          key: TWOJ_KLUCZ
+          version: 2 # Jellyfin 10.12 i nowsze
+          extended: true
+```
+
+### qBittorrent
+
+Do sześciu pobierań z paskiem postępu, rozmiarem, prędkością i pozostałym czasem, potem oczekujące; niżej trzy ostatnio ukończone.
+
+1. W qBittorrent otwórz **Opcje > Interfejs WWW** i sprawdź nazwę użytkownika i hasło.
+2. Ustaw **Widget** na **qBittorrent** i wpisz adres interfejsu WWW, nazwę użytkownika i hasło.
+3. Ustaw **Wygląd kafla** na **Rozszerzony: listy i obrazki**.
+
+```yaml
+- Media:
+    - qBittorrent:
+        widget:
+          type: qbittorrent
+          url: http://192.168.1.10:8080
+          username: nazwa
+          password: haslo
+          extended: true
+```
+
+### Immich
+
+Sześć zdjęć zrobionych tego dnia w poprzednich latach, z rokiem na każdym. W dniu bez takich zdjęć sześć losowych.
+
+1. Zaloguj się do Immich jako administrator, otwórz **Ustawienia konta > Klucze API** i utwórz klucz. Nadaj mu wszystkie uprawnienia albo tylko te: `server.statistics` dla liczb oraz `memory.read`, `asset.read` i `asset.view` dla zdjęć.
+2. Ustaw **Widget** na **Immich**, wpisz adres i klucz, a `version` ustaw na `2` (Immich 1.118 i nowsze).
+3. Ustaw **Wygląd kafla** na **Rozszerzony: listy i obrazki**.
+
+```yaml
+- Media:
+    - Immich:
+        widget:
+          type: immich
+          url: http://192.168.1.10:2283
+          key: TWOJ_KLUCZ
+          version: 2
+          extended: true
+```
+
+**Pamiętaj:** zdjęcia należą do właściciela klucza i widzi je każdy, kto otworzy stronę.
+
+### Portainer
+
+Wszystkie środowiska tego Portainera z liczbą działających i wszystkich kontenerów, stackami i rozmiarem obrazów; niżej kontenery niezdrowe, restartujące się lub zatrzymane oraz zatrzymane stacki.
+
+1. W Portainerze otwórz **My account > Access tokens**, dodaj token i od razu go skopiuj: widać go tylko wtedy. Kafel widzi te środowiska, które widzi właściciel tokenu.
+2. Otwórz środowisko i odczytaj jego numer z adresu: w `#!/2/docker/dashboard` jest to `2`. Liczby u góry kafla dotyczą właśnie jego.
+3. Ustaw **Widget** na **Portainer** i wpisz adres, numer jako `env` oraz token.
+4. Ustaw **Wygląd kafla** na **Rozszerzony: listy i obrazki**.
+
+```yaml
+- Narzędzia:
+    - Portainer:
+        widget:
+          type: portainer
+          url: https://192.168.1.10:9443
+          env: 2
+          key: ptr_TWOJ_TOKEN
+          extended: true
+```
+
+**Warto wiedzieć:** darmowe wydanie Portainera nie podaje, które obrazy mają aktualizację; robi to kafel [Dozzle](#dozzle). Własny certyfikat, jak na porcie 9443, jest akceptowany.
 
 ## Strony dla domowników
 
