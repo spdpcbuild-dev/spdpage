@@ -28,6 +28,10 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 ## What it adds
 
 - **Themes** with a live preview: Nebula, Orbit, Aurora, Glass, Sahara, or the original look. A theme is a folder with colours, wallpaper and icons.
+- **Theme editor:** your own colours, transparency and corners, seen on the page at once
+- **Wizard** for the first start, with import of an existing Homepage
+- **Bookmarks put in order** by what the links are for, with a preview first
+- **On a phone** as an application, with a code to scan. See [docs/phone.md](docs/phone.md)
 - **Editing in the browser:** shortcuts, options for Homepage's service widgets, sections, bookmarks, hosts and whole files, saved to the same YAML with undo
 - **Hosts panel:** up to 10 machines with CPU, memory, temperature, uptime and their disks, read locally, from [Beszel](https://beszel.dev/) or from [Glances](https://github.com/nicolargo/glances). See [Monitoring several machines](#monitoring-several-machines)
 - **Charts** of the last 24 hours or live for each host: processor, memory and temperature

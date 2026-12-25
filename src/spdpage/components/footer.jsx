@@ -38,6 +38,16 @@ export function SettingsButton() {
     return () => window.removeEventListener("spdpage-settings", show);
   }, [close]);
 
+  // The wizard stands alone on the page.
+  useEffect(() => {
+    const hide = () => {
+      close?.();
+      setOpen(false);
+    };
+    window.addEventListener("spdpage-wizard", hide);
+    return () => window.removeEventListener("spdpage-wizard", hide);
+  }, [close]);
+
   if (!available) return null;
   return (
     <>

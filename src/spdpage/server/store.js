@@ -13,6 +13,7 @@ import {
 import { join } from "path";
 
 import { defaults, idPattern, normalizeAppearance } from "spdpage/defaults";
+import { normalizeOwn, ownFromCss } from "spdpage/own-theme";
 import { CONF_DIR } from "utils/config/config";
 import createLogger from "utils/logger";
 
@@ -51,6 +52,14 @@ export function writeAtomic(file, content, mode = 0o660) {
   }
 }
 
+function readText(file) {
+  try {
+    return readFileSync(file, "utf8");
+  } catch {
+    return "";
+  }
+}
+
 function themesIn(directory, custom) {
   let entries;
   try {
@@ -83,6 +92,11 @@ function themesIn(directory, custom) {
             : null,
         order: Number.isFinite(info.order) ? info.order : 100,
         base,
+        colour: ownFromCss(readText(join(directory, id, "theme.css"))).base, // of the page, for the browser's own bars
+        // Colours chosen in the theme editor; a theme written by hand has none and is not edited there.
+        own: custom && info.own ? normalizeOwn(info.own) : null,
+        // The browser asks again for the colours only when they changed.
+        stamp: custom ? Math.round(statSync(join(directory, id, "theme.css")).mtimeMs) : 0,
         icons,
         custom,
       };

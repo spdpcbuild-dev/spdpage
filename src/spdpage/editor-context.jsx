@@ -30,6 +30,8 @@ const errors = {
   tooManyPages: "errTooManyPages",
   slug: "errSlug",
   slugTaken: "errSlugTaken",
+  noFiles: "errNoFiles",
+  tooManyThemes: "errTooManyThemes",
 };
 
 const json = (method, body) => ({

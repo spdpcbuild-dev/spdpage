@@ -68,8 +68,14 @@ export function AppearanceProvider({ initial, children }) {
   const setMode = themeContext?.setTheme;
   const mode = themeContext?.theme;
 
+  const [draft, setDraft] = useState(null); // a theme in the editor: { mode, css, wallpaper }
   const themes = useMemo(() => initial?.themes ?? [], [initial]);
-  const theme = themes.find((item) => item.id === appearance?.theme);
+  const chosen = themes.find((item) => item.id === appearance?.theme);
+  const draftMode = draft?.mode;
+  const theme = useMemo(() => {
+    const shown = chosen ?? (draftMode ? themes[0] : undefined);
+    return shown && draftMode ? { ...shown, mode: draftMode } : shown;
+  }, [chosen, draftMode, themes]);
   const active = Boolean(theme);
   const dirty = JSON.stringify(appearance) !== JSON.stringify(saved);
 
@@ -249,6 +255,8 @@ export function AppearanceProvider({ initial, children }) {
             appearance,
             theme,
             themes,
+            draft,
+            setDraft,
             uploads,
             configWallpaper: initial.configWallpaper,
             access,
@@ -274,6 +282,7 @@ export function AppearanceProvider({ initial, children }) {
       appearance,
       theme,
       themes,
+      draft,
       uploads,
       initial,
       access,

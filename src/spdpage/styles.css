@@ -1109,6 +1109,9 @@ html:not(.spdpage) {
   background: rgb(var(--sp-tile));
   font-size: 14px;
 }
+.sp-help > :is(b, a) {
+  display: block;
+}
 .sp-help > * + * {
   margin-top: 6px;
 }
@@ -3043,4 +3046,254 @@ html.spdpage .sp-family .service-icon {
   width: 22px;
   height: 22px;
   accent-color: rgb(var(--sp-accent));
+}
+
+/* Bookmarks put in order */
+.sp-sorted ul {
+  margin: 0;
+}
+.sp-sorted legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sp-sorted legend small {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgb(var(--sp-tile-hover));
+  color: rgb(var(--sp-muted));
+  font-size: 13px;
+  font-weight: 500;
+}
+.sp-sorted li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 160px);
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 0 4px 10px;
+  border-left: 3px solid transparent;
+}
+.sp-sorted li + li {
+  margin-top: 2px;
+}
+.sp-sorted li[data-moved="true"] {
+  border-left-color: rgb(var(--sp-accent));
+}
+.sp-sorted li > span {
+  overflow-wrap: anywhere;
+}
+.sp-sorted li small {
+  display: block;
+  color: rgb(var(--sp-muted));
+  font-size: 13px;
+}
+.sp-sorted select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 30px 0 10px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background-color: rgb(var(--sp-tile));
+  color: inherit;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.sp-sorted select option {
+  background: rgb(var(--sp-solid));
+  color: rgb(var(--sp-ink));
+}
+
+/* Theme editor, phone and import, in the settings */
+.sp-control input:is([type="text"], [type="url"]) {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background: rgb(var(--sp-tile));
+  color: inherit;
+  font-size: 15px;
+}
+.sp-control input.sp-colour {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  padding: 3px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background: rgb(var(--sp-tile));
+  cursor: pointer;
+}
+.sp-phone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+.sp-phone > div {
+  display: grid;
+  flex: 1 1 220px;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+.sp-phone p {
+  overflow-wrap: anywhere;
+}
+.sp-qr {
+  flex: none;
+  width: 190px;
+  height: 190px;
+  border-radius: 10px;
+}
+.sp-steps {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+.sp-steps b,
+.sp-steps span {
+  display: block;
+}
+.sp-steps span {
+  margin-top: 2px;
+  color: rgb(var(--sp-muted));
+}
+.sp-import {
+  width: 100%;
+}
+.sp-import p {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.sp-import .sp-row {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sp-import .sp-save {
+  position: static;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.sp-import-list {
+  display: block;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgb(var(--sp-tile));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .sp-import-folder {
+    display: none;
+  }
+}
+
+/* The wizard of the first start */
+.sp-wizard-back {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 0.5);
+}
+.sp-panel.sp-wizard {
+  position: relative;
+  inset: auto;
+  width: min(620px, 100%);
+  max-height: calc((100dvh - 32px) / var(--sp-scale, 1));
+  padding: 22px 24px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.5);
+}
+.sp-wizard .sp-panel-head h2 {
+  flex: 1;
+  font-size: 23px;
+}
+.sp-wizard-place {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 16px;
+}
+.sp-wizard-place i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(var(--sp-line));
+}
+.sp-wizard-place i[data-done="true"] {
+  background: rgb(var(--sp-accent));
+}
+.sp-wizard-ok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.sp-wizard-ok svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: rgb(var(--sp-accent));
+}
+.sp-wizard-link {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+html.spdpage .sp-wizard:focus-visible,
+.sp-wizard:focus-visible {
+  outline: none;
+}
+.sp-wizard .sp-save {
+  position: static;
+  flex-wrap: wrap;
+  margin: 20px 0 0;
+  padding: 16px 0 0;
+}
+.sp-wizard .sp-save[hidden] {
+  display: none;
+}
+.sp-wizard-later {
+  margin-left: auto;
+}
+@media (max-width: 560px) {
+  .sp-wizard-back {
+    padding: 0;
+  }
+  .sp-panel.sp-wizard {
+    align-self: stretch;
+    max-height: none;
+    padding: 16px;
+    border: 0;
+    border-radius: 0;
+  }
+  .sp-wizard-link {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgb(var(--sp-line));
+  }
+  .sp-sorted li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 150px);
+  }
+}
+
+/* Saving stays in view on this long page */
+.sp-settings .sp-theme-form .sp-save {
+  bottom: 0;
+  z-index: 1;
+  margin: 12px 0 0;
+  padding: 10px 0;
+}
+.sp-settings:has(.sp-actions:not([hidden])) .sp-theme-form .sp-save {
+  bottom: 46px;
 }

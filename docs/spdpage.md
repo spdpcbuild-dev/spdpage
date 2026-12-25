@@ -34,6 +34,16 @@ The whole page is available in English, Polish, German, Spanish, French and Ital
 
 A `greeting` widget is not repeated in the header row: the name of the page stands above it, and a greeting with another text is shown next to that name.
 
+## First start and import
+
+On an empty page a wizard opens by itself: language and edit password, files of an existing Homepage, the look, this computer and the first shortcuts. Every step can be left out. It opens again from the gear > **Wizard and import**, and `SPDPAGE_NO_WIZARD=1` keeps it from opening by itself.
+
+**Import from Homepage** in the same place takes files chosen on your computer. **Replace mine** puts them in place of the present ones; **Add what is missing** takes only tiles and bookmarks that are not here yet. Pictures that the files name can be chosen with them; they are kept in `config/spdpage/icons/`. Afterwards you see which variables (`HOMEPAGE_VAR_...`) and pictures are still missing. One click takes the whole import back.
+
+## Putting bookmarks in order
+
+**Edit > Bookmarks > Put bookmarks in order** proposes groups by what the links are for. In a group, applications that do the same stand together, sorted by name: Radarr and Sonarr, then Plex and Jellyfin. A group of yours is used when its name fits or when most of its links are about the same thing; missing groups are added with an icon. Links that SPDpage does not know stay where they are. You see the page now and after the change, can send any link elsewhere and rename new groups, and nothing is saved before you agree. The list of about 1300 applications and websites is part of SPDpage, so your links are not sent anywhere.
+
 ## Editing in the browser
 
 **Edit** in the top bar opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** edits a whole file.
@@ -122,7 +132,15 @@ Both are described in [Added integrations](integrations.md): [drive health (SMAR
 
 **Automatic backup** in the same place is off until you switch it on. Choose every day or a day of the week, the hour, how many copies to keep (older ones are deleted) and, if keys should be included, a password. Copies are kept in `config/spdpage/backups/` and can be downloaded, restored or deleted from the list. They lie on the same disk as the settings, so download one now and then or include that folder in the backup of your server.
 
+## On a phone
+
+The gear > **On the phone** shows a code to scan and the steps for each phone. See [SPDpage on a phone](phone.md).
+
 ## Your own theme
+
+**Without files:** the gear > **Theme and wallpaper** > **Theme editor**. Start from any theme, choose five colours, transparency, corners and a wallpaper, and the page shows every change at once. The theme is saved as a folder in `config/themes/`, is part of the backup and can be edited or deleted later.
+
+**With files:**
 
 Create `config/themes/my-theme/` with:
 

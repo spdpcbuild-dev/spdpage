@@ -1,6 +1,6 @@
 {
   "name": "spdpage",
-  "version": "1.0.5",
+  "version": "1.0.6-dev",
   "private": true,
   "scripts": {
     "preinstall": "npx only-allow pnpm",
@@ -34,6 +34,7 @@
     "next-i18next": "^16.0.8",
     "ping": "^1.0.0",
     "pretty-bytes": "^7.2.0",
+    "qrcode-generator": "^2.0.4",
     "raw-body": "^4.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

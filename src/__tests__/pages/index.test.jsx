@@ -123,6 +123,7 @@ vi.mock("utils/config/config", () => ({
 }));
 
 vi.mock("spdpage/server/store", () => ({ readAppearance: () => null }));
+vi.mock("spdpage/server/start", () => ({ isFirstRun: () => false }));
 
 vi.mock("utils/config/api-response", () => ({
   servicesResponse,

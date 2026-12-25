@@ -20,6 +20,7 @@ import HeaderRow from "spdpage/components/header-row";
 import { useHosts } from "spdpage/components/hosts";
 import { useSearchKeys } from "spdpage/components/search-parts";
 import Sections from "spdpage/components/sections";
+import Wizard from "spdpage/components/wizard";
 import { AppearanceProvider, useAppearance } from "spdpage/context";
 import { EditorProvider } from "spdpage/editor-context";
 import useSWR, { SWRConfig } from "swr";
@@ -30,6 +31,7 @@ import { ThemeContext } from "utils/contexts/theme";
 
 import { forMain } from "spdpage/family";
 import { rightByDefault } from "spdpage/header-sides";
+import { isFirstRun } from "spdpage/server/start";
 import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
 import { getDashboardData } from "utils/config/dashboard";
@@ -52,7 +54,7 @@ const SignOut = dynamic(() => import("components/toggles/signout"), {
 export const getServerSideProps = withPageAuth(async () => {
   const data = await getDashboardData();
   // Read on every load, outside the cached dashboard data, so a saved look shows at once on every device.
-  return { props: { ...data, spdpage: readAppearance(data.initialSettings) } };
+  return { props: { ...data, spdpage: readAppearance(data.initialSettings), firstRun: isFirstRun() } };
 });
 
 function Index({ initialSettings, fallback }) {
@@ -412,7 +414,13 @@ function Home({ initialSettings }) {
           </>
         )}
         <meta name="msapplication-TileColor" content={themes[settings.color || "slate"][settings.theme || "dark"]} />
-        <meta name="theme-color" content={themes[settings.color || "slate"][settings.theme || "dark"]} />
+        <meta
+          name="theme-color"
+          content={
+            (spdpage.active && spdpage.theme?.colour) || themes[settings.color || "slate"][settings.theme || "dark"]
+          }
+        />
+        <meta name="apple-mobile-web-app-title" content={initialSettings.title || "SPDpage"} />
         <meta name="color-scheme" content="dark light"></meta>
       </Head>
 
@@ -603,11 +611,12 @@ function Page({ initialSettings, fallback }) {
   );
 }
 
-export default function Wrapper({ initialSettings, fallback, spdpage }) {
+export default function Wrapper({ initialSettings, fallback, spdpage, firstRun }) {
   return (
     <AppearanceProvider initial={spdpage}>
       <EditorProvider>
         <Page initialSettings={initialSettings} fallback={fallback} />
+        {spdpage && <Wizard first={firstRun} />}
       </EditorProvider>
     </AppearanceProvider>
   );

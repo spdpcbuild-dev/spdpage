@@ -21,6 +21,8 @@ The name and logo of Homepage belong to their owners. SPDpage uses its own logo;
 | 2026-12-24 | 1.0.0: search engine icon in the top field, alignment of the header row, charts that stay open.                                                                                                                                               |
 | 2026-12-24 | 1.0.1: sections switched with small sliders, under one button on phones.                                                                                                                                                                      |
 | 2026-12-24 | 1.0.2: HBM widget, notes, sides, order and dragging of header widgets, one place for search, live charts, new settings panel with an About page, `SPDPAGE_*` names for the environment variables.                                             |
+| 2026-12-25 | 1.0.3-1.0.5: tiles of game platforms, Dozzle and RustDesk, extended tiles, pages for the family, new editor of notes, own styles, scaling, releases made by GitHub, project page.                                                             |
+| 2026-12-25 | 1.0.6-dev: putting bookmarks in order, theme editor, wizard of the first start, import from Homepage, installation on a phone.                                                                                                                |
 
 ## Bundled third-party parts
 

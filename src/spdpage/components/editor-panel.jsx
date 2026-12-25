@@ -28,13 +28,13 @@ import { sectionIcons, suggestIcons } from "../section-icons";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
-
 import Access from "./access";
 import AlertsView from "./alerts-view";
 import { FamilyForm, FamilyList } from "./family-form";
 import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import useMovePanel from "./move-panel";
 import { NoteForm, NoteList } from "./notes";
+import SortForm from "./sort-form";
 
 import { FIELDS, playerOf } from "widgets/battlenet/player";
 
@@ -868,7 +868,7 @@ function MenuSettings() {
 
 function Bookmarks() {
   const text = useText();
-  const { go } = useEditor();
+  const { go, data } = useEditor();
   const { active, appearance } = useAppearance();
   return (
     <>
@@ -877,6 +877,14 @@ function Bookmarks() {
         <nav className="sp-links">
           <button type="button" onClick={() => go({ page: "menu", kind: "bookmarks" })}>
             {text("menuSettings")}
+            <MdChevronRight aria-hidden="true" />
+          </button>
+        </nav>
+      )}
+      {data.bookmarks.some((group) => group.group && group.items.length > 0) && (
+        <nav className="sp-links">
+          <button type="button" onClick={() => go({ page: "sort", kind: "bookmarks" })}>
+            {text("sortLinks")}
             <MdChevronRight aria-hidden="true" />
           </button>
         </nav>
@@ -1555,6 +1563,7 @@ const pages = {
   hosts: ["hostsTitle", HostList],
   host: ["addHost", HostForm, "hosts"],
   menu: ["menuSettings", MenuSettings, "bookmarks"],
+  sort: ["sortLinks", SortForm, "bookmarks"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
   notes: ["notes", NoteList],

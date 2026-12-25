@@ -12,6 +12,8 @@ import {
   MdInfoOutline,
   MdLanguage,
   MdPalette,
+  MdPhoneIphone,
+  MdRocketLaunch,
   MdSave,
   MdTune,
   MdUpload,
@@ -26,10 +28,14 @@ import useText from "../text";
 import AboutView from "./about-view";
 import Access, { PasswordChange } from "./access";
 import BackupView from "./backup-view";
+import { Card, differs, Pick, Segments, Slider } from "./cards";
 import { Field } from "./fields";
 import FilesView from "./files-view";
 import GeneralForm from "./general-form";
+import PhoneView from "./phone-view";
 import SearchForm from "./search-form";
+import StartView from "./start-view";
+import ThemeForm from "./theme-form";
 
 const WIDE = "(min-width: 761px)";
 const isWide = () => window.matchMedia(WIDE).matches;
@@ -68,70 +74,8 @@ function WallpaperLink({ upload }) {
   );
 }
 
-// One setting: what it is on the left, the control on the right.
 const withWall = ["theme", "wallpaper"];
 const themeLook = (id) => ({ theme: id, wallpaper: "theme" });
-const differs = (left, right, name) => JSON.stringify(left[name]) !== JSON.stringify(right[name]);
-
-// "sets" names the settings of a card: once one is changed, the card gets its own buttons to save it or to go back.
-// After saving, the button to go back stays and brings back what was there before. "form" does the same for a card
-// whose setting is kept elsewhere. "undoes" names more settings to bring back with them.
-function Card({ label, hint, wide, sets = [], undoes = sets, form, children }) {
-  const text = useText();
-  const { appearance, saved, previous, status, saveOnly, undoOnly, discardOnly } = useAppearance();
-  const changed = form ? form.changed : sets.some((name) => differs(appearance, saved, name));
-  const undoable = form ? form.undoable : changed || sets.some((name) => name in previous);
-  const saving = status === "saving" || Boolean(form?.busy);
-  const undo = form?.undo ?? (() => (changed ? discardOnly(sets) : undoOnly(undoes)));
-  const store = form?.save ?? (() => saveOnly(sets));
-  return (
-    <div className="sp-card" data-wide={wide} data-changed={changed} role="group" aria-label={label}>
-      <div>
-        <div>
-          <b>{label}</b>
-          {hint && <small>{hint}</small>}
-        </div>
-        {undoable && (
-          <span className="sp-card-save">
-            <button type="button" className="sp-button" disabled={saving} onClick={undo}>
-              {text("discard")}
-            </button>
-            {changed && (
-              <button type="button" className="sp-button sp-primary" disabled={saving} onClick={store}>
-                {text("save")}
-              </button>
-            )}
-          </span>
-        )}
-      </div>
-      <div className="sp-control">{children}</div>
-    </div>
-  );
-}
-
-function Segments({ value, options, onChange }) {
-  return (
-    <div className="sp-segments">
-      {options.map(([id, name]) => (
-        <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>
-          {name}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function Pick({ label, value, options, disabled, onChange }) {
-  return (
-    <select aria-label={label} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
-      {options.map(([id, name]) => (
-        <option key={id} value={id}>
-          {name}
-        </option>
-      ))}
-    </select>
-  );
-}
 
 // The present look kept under a name. A click brings it back at once, for all devices. When the look has changed since
 // then, the chosen style can be overwritten with it.
@@ -231,25 +175,6 @@ function Styles({ thumbOf }) {
   );
 }
 
-function Slider({ label, max, value, unit, onChange }) {
-  return (
-    <>
-      <input
-        type="range"
-        aria-label={label}
-        min="0"
-        max={max}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-      <output>
-        {value}
-        {unit}
-      </output>
-    </>
-  );
-}
-
 function Language({ access }) {
   const text = useText();
   const { data, setLanguage, undo, busy, error } = useEditor();
@@ -292,8 +217,15 @@ function Language({ access }) {
 }
 
 // These edit the configuration, so they wait for the password and for the files to be read.
-const configPages = { general: GeneralForm, files: FilesView, backup: BackupView, search: SearchForm };
-const parents = { search: "layout" }; // pages opened from another one, not from the list
+const configPages = {
+  general: GeneralForm,
+  files: FilesView,
+  backup: BackupView,
+  search: SearchForm,
+  theme: ThemeForm,
+  start: StartView,
+};
+const parents = { search: "layout", theme: "look" }; // pages opened from another one, not from the list
 const pages = [
   ["look", MdPalette],
   ["layout", MdDashboard],
@@ -301,10 +233,13 @@ const pages = [
   ["general", MdTune],
   ["files", MdDescription],
   ["backup", MdBackup],
+  ["phone", MdPhoneIphone],
+  ["start", MdRocketLaunch],
   ["about", MdInfoOutline],
 ];
 
-const titleOf = (id) => (id === "search" ? "searchSettings" : configPages[id] ? id : `page_${id}`);
+const titles = { search: "searchSettings", theme: "ownThemes", start: "start" };
+const titleOf = (id) => titles[id] ?? (configPages[id] ? id : `page_${id}`);
 
 export default function AppearancePanel({ first = null, onClose }) {
   const text = useText();
@@ -399,6 +334,13 @@ export default function AppearancePanel({ first = null, onClose }) {
           onChange={(id) => id !== appearance.theme && change(id === "classic" ? { theme: id } : themeLook(id))}
         />
       </Card>
+      <button type="button" className="sp-card sp-card-link" onClick={() => show("theme")}>
+        <span>
+          <b>{text("ownThemes")}</b>
+          <small>{text("ownThemesHint")}</small>
+        </span>
+        <MdChevronRight aria-hidden="true" />
+      </button>
       {!classic && (
         <>
           <Card label={text("wallpaper")} sets={newTheme ? [] : ["wallpaper"]} wide>
@@ -573,7 +515,13 @@ export default function AppearancePanel({ first = null, onClose }) {
     </>
   );
 
-  const content = { look: lookPage, layout: layoutPage, access: accessPage, about: <AboutView /> };
+  const content = {
+    look: lookPage,
+    layout: layoutPage,
+    access: accessPage,
+    phone: <PhoneView />,
+    about: <AboutView />,
+  };
 
   return createPortal(
     <aside

@@ -437,6 +437,60 @@ const actions = {
   },
 };
 
+// All bookmarks in new places at once. A link moves as it is, with its comments and options. A section that has lost
+// all its links goes; one that was empty before stays.
+function sortLinks(document, { groups }) {
+  const root = listOf(document);
+  if (!Array.isArray(groups) || !groups.every((group) => isObject(group) && Array.isArray(group.links)))
+    throw new EditError("shape");
+  const known = new Map(); // "group.link" -> the link itself
+  root.items.forEach((map, index) => {
+    const value = isMap(map) ? map.items[0]?.value : null;
+    if (isSeq(value)) value.items.forEach((item, place) => isMap(item) && known.set(`${index}.${place}`, item));
+  });
+  const before = root.items.map((map) =>
+    isMap(map) && isSeq(map.items[0]?.value) ? map.items[0].value.items.length : 0,
+  );
+  const used = new Set();
+  const takeLink = (path) => {
+    const key = String(path?.join?.("."));
+    if (!known.has(key) || used.has(key)) throw new EditError("changed");
+    used.add(key);
+    return known.get(key);
+  };
+  const names = new Set(root.items.filter((map) => isMap(map)).map(nameOf));
+  const seen = new Set();
+  const next = groups.map(({ index, name, links }) => {
+    const items = links.map(takeLink);
+    if (index === null || index === undefined) {
+      const title = cleanName(name);
+      if (names.has(title)) throw new EditError("exists");
+      names.add(title);
+      const map = newMap(document, title, []);
+      map.items[0].value.flow = false;
+      map.items[0].value.items = items;
+      return map;
+    }
+    const map = root.items[index];
+    if (!isMap(map) || seen.has(index)) throw new EditError("changed");
+    seen.add(index);
+    const value = map.items[0].value;
+    if (!isSeq(value)) {
+      if (!items.length) return map;
+      map.items[0].value = new YAMLSeq();
+      map.items[0].value.items = items;
+      return map;
+    }
+    // What is not a link, such as a note left by hand, stays at the end.
+    value.items = [...items, ...value.items.filter((item) => !isMap(item))];
+    if (items.length) value.flow = false;
+    return value.items.length || !before[index] ? map : null;
+  });
+  const own = root.items.filter((map) => isMap(map) && map.items.length).length;
+  if (used.size !== known.size || seen.size !== own) throw new EditError("changed");
+  root.items = next.filter(Boolean);
+}
+
 function editSettings(document, change) {
   if (change.action === "general") {
     if (!isObject(change.values)) throw new EditError("shape");
@@ -593,7 +647,8 @@ function flat(kind, groups) {
   return result.filter(({ data }) => isObject(data)).slice(0, 500);
 }
 
-// What is here already is only switched on; the rest is added for this page alone.
+// What is here already is only switched on; the rest is added for this page alone. Without a page, what is missing is
+// added to the main one.
 function importEntries(document, kind, slug, foreign) {
   const root = listOf(document);
   const known = [];
@@ -607,6 +662,7 @@ function importEntries(document, kind, slug, foreign) {
       (href && known.find((entry) => entry.href === href)) ||
       known.find((entry) => entry.name === name.toLowerCase() && (!href || !entry.href));
     if (found) {
+      if (!slug) return;
       const { pages, main } = markOf(document, kind, found.pair);
       setMark(document, kind, found.pair, [...pages, slug], main);
       return;
@@ -618,7 +674,7 @@ function importEntries(document, kind, slug, foreign) {
     }
     const pair = target.items[0];
     if (!isSeq(pair.value)) pair.value = new YAMLSeq();
-    const values = { ...data, showOn: slug, onMain: false };
+    const values = slug ? { ...data, showOn: slug, onMain: false } : data;
     pair.value.add(newMap(document, cleanName(unprotect(name)), kind === "bookmarks" ? [values] : values));
   });
 }
@@ -646,6 +702,18 @@ export function apply(change) {
       edit("settings.yaml", (document) => editSettings(document, look));
     }
     edit(file(change.kind), (document) => actions[change.action](document, change));
+  } else if (change.action === "sortLinks") {
+    const shown = displayOrder(overview());
+    edit("bookmarks.yaml", (document) => sortLinks(document, change));
+    const added = change.groups.filter(({ index, icon }) => (index ?? null) === null && typeof icon === "string");
+    if (added.length)
+      edit("settings.yaml", (document) =>
+        added.forEach(({ name, icon }) => {
+          const title = unprotect(cleanName(name));
+          if (!shown.includes(title)) shown.push(title);
+          editSettings(document, { action: "layout", name, values: { icon }, shown });
+        }),
+      );
   } else if (pageActions[change.action]) {
     if (typeof change.slug !== "string" || !change.slug) throw new EditError("shape");
     ["services", "bookmarks"].forEach((kind) =>
@@ -692,6 +760,39 @@ export function apply(change) {
     edit("settings.yaml", (document) => editSettings(document, { ...change, shown }));
   } else throw new EditError("shape");
   writeFiles(changes);
+  return overview();
+}
+
+// The text of services.yaml or bookmarks.yaml with the entries of another Homepage that are not in it yet. With
+// "fresh" the present entries are only samples and go away.
+export function addEntries(kind, foreign, fresh) {
+  const { text: source, secrets } = open(file(kind));
+  const document = parse(source);
+  if (fresh) listOf(document).items = [];
+  importEntries(document, kind, null, flat(kind, readForeign(foreign)));
+  return close(file(kind), print(document), secrets);
+}
+
+// The first shortcuts, from the wizard. The samples make room for them.
+export function firstLinks({ section, links, fresh }) {
+  const { text: source, secrets } = open("services.yaml");
+  const document = parse(source);
+  const root = listOf(document);
+  if (fresh) root.items = [];
+  const title = cleanName(section);
+  if (!Array.isArray(links) || !links.length || links.length > 50) throw new EditError("shape");
+  let target = root.items.find((map) => isMap(map) && nameOf(map) === title);
+  if (!target) {
+    target = newMap(document, title, []);
+    root.add(target);
+  }
+  if (!isSeq(target.items[0].value)) target.items[0].value = new YAMLSeq();
+  target.items[0].value.flow = false;
+  links.forEach(({ name, href, icon }) => {
+    const values = fill({ icon, href });
+    target.items[0].value.add(newMap(document, cleanName(name), encode(values)));
+  });
+  writeFiles({ "services.yaml": close("services.yaml", print(document), secrets) });
   return overview();
 }
 

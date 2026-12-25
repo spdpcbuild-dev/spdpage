@@ -418,6 +418,96 @@ describe("hosts", () => {
   });
 });
 
+describe("sorting bookmarks", () => {
+  const links = `# mine
+- Links:
+    - GitHub: # code
+        - href: https://github.com/
+          showOn: home
+    - Sonarr:
+        - href: http://sonarr.local
+- Empty: []
+- Old:
+    - Radarr:
+        - href: http://radarr.local
+`;
+  const names = () => edit.overview().bookmarks.map(({ name, items }) => [name, items.map((item) => item.name)]);
+  const sort = (groups) => change({ action: "sortLinks", groups });
+
+  it("moves links as they are, adds sections with icons and drops those that became empty", () => {
+    put("bookmarks.yaml", links);
+    const before = get("settings.yaml");
+    sort([
+      { index: 0, links: [[0, 0]] },
+      { index: 1, links: [] },
+      { index: 2, links: [] },
+      {
+        index: null,
+        name: "Films",
+        icon: "mdi-movie-open",
+        links: [
+          [2, 0],
+          [0, 1],
+        ],
+      },
+    ]);
+    expect(names()).toEqual([
+      ["Links", ["GitHub"]],
+      ["Empty", []],
+      ["Films", ["Radarr", "Sonarr"]],
+    ]);
+    expect(get("bookmarks.yaml")).toContain("# mine");
+    expect(get("bookmarks.yaml")).toContain("# code");
+    expect(get("bookmarks.yaml")).toContain("showOn: home");
+    expect(edit.overview().layout.Films).toEqual({ icon: "mdi-movie-open" });
+    expect(edit.overview().order).toEqual(["Network", "Media", "Links", "Empty", "Old", "Films"]);
+    files.undo();
+    expect(get("bookmarks.yaml")).toBe(links);
+    expect(get("settings.yaml")).toBe(before);
+  });
+
+  it("never loses or doubles a link", () => {
+    put("bookmarks.yaml", links);
+    const rest = [
+      { index: 1, links: [] },
+      { index: 2, links: [[2, 0]] },
+    ];
+    expect(reason(() => sort([{ index: 0, links: [[0, 0]] }, ...rest]))).toBe("changed");
+    expect(
+      reason(() =>
+        sort([
+          {
+            index: 0,
+            links: [
+              [0, 0],
+              [0, 0],
+              [0, 1],
+            ],
+          },
+          ...rest,
+        ]),
+      ),
+    ).toBe("changed");
+    expect(
+      reason(() =>
+        sort([
+          {
+            index: null,
+            name: "Old",
+            links: [
+              [0, 0],
+              [0, 1],
+            ],
+          },
+          { index: 0, links: [] },
+          ...rest,
+        ]),
+      ),
+    ).toBe("exists");
+    expect(get("bookmarks.yaml")).toBe(links);
+  });
+});
+
 describe("header widgets", () => {
   it("get a place and an order, and keep the place when edited", () => {
     put(

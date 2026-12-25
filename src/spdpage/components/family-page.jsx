@@ -112,7 +112,7 @@ function Content({ settings, weather, ...first }) {
   const { i18n } = useTranslation();
   const { theme } = useContext(ThemeContext);
   const { settings: shared, setSettings } = useContext(SettingsContext);
-  const { active } = useAppearance();
+  const { active, theme: look } = useAppearance();
   const { data = first } = useSWR(`/api/spdpage/pages?page=${first.page.slug}`, {
     fallbackData: first,
     refreshInterval: 60_000,
@@ -139,6 +139,8 @@ function Content({ settings, weather, ...first }) {
       <Head>
         <title>{page.name}</title>
         <meta name="robots" content="noindex, nofollow" />
+        <meta name="apple-mobile-web-app-title" content={page.name} />
+        {look?.colour && <meta name="theme-color" content={look.colour} />}
         <link rel="icon" href={settings.favicon ?? "/favicon-32x32.png?v=5"} />
         <link rel="apple-touch-icon" href={settings.favicon ?? "/apple-touch-icon.png?v=5"} />
       </Head>

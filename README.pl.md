@@ -28,6 +28,10 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 ## Co dodaje
 
 - **Motywy** z podglądem na żywo: Nebula, Orbit, Aurora, Glass, Sahara albo oryginalny wygląd. Motyw to folder z kolorami, tapetą i ikonami.
+- **Edytor motywów:** własne kolory, przezroczystość i rogi, od razu widoczne na stronie
+- **Kreator** pierwszego uruchomienia z importem istniejącego Homepage
+- **Porządkowanie zakładek** według przeznaczenia linków, najpierw w podglądzie
+- **Na telefonie** jak aplikacja, z kodem do zeskanowania. Zobacz [docs/phone.pl.md](docs/phone.pl.md)
 - **Edycja w przeglądarce:** skróty, opcje widżetów usług z Homepage, sekcje, zakładki, hosty i całe pliki. Zapis trafia do tych samych plików YAML i można go cofnąć.
 - **Panel hostów:** do 10 maszyn z procesorem, pamięcią, temperaturą, czasem pracy i dyskami, odczytywanych lokalnie, z [Beszela](https://beszel.dev/) albo z [Glances](https://github.com/nicolargo/glances). Zobacz [Monitoring wielu maszyn](#monitoring-wielu-maszyn).
 - **Wykresy** z ostatnich 24 godzin albo na żywo dla każdego hosta: procesor, pamięć i temperatura

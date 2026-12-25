@@ -15,11 +15,13 @@ export default function Document({ __NEXT_DATA__ }) {
         style: { "--sp-scale-set": appearance.scale / 100 },
       }
     : {};
+  const page = __NEXT_DATA__?.page === "/[page]" ? __NEXT_DATA__.query?.page : null;
+  const manifest = `/site.webmanifest?v=5${page ? `&page=${encodeURIComponent(page)}` : ""}`;
   return (
     <Html lang={lang} {...look}>
       <Head>
         <meta name="mobile-web-app-capable" content="yes" />
-        <link rel="manifest" href="/site.webmanifest?v=5" crossOrigin="use-credentials" />
+        <link rel="manifest" href={manifest} crossOrigin="use-credentials" />
         <link rel="preload" href="/api/config/custom.css" as="style" />
         <link rel="stylesheet" href="/api/config/custom.css" /> {/* eslint-disable-line @next/next/no-css-tags */}
       </Head>

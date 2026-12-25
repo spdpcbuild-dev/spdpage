@@ -12,6 +12,10 @@ vi.mock("utils/config/config", () => ({
   getSettings,
 }));
 
+const { looks } = vi.hoisted(() => ({ looks: { appearance: { theme: "classic" }, themes: [] } }));
+vi.mock("spdpage/server/store", () => ({ readAppearance: () => looks }));
+vi.mock("spdpage/server/family", () => ({ readPages: () => [{ slug: "home", name: "For all", theme: "night" }] }));
+
 import Webmanifest, { getServerSideProps } from "pages/site.webmanifest.jsx";
 
 function createMockRes() {
@@ -88,6 +92,25 @@ describe("pages/site.webmanifest", () => {
 
     const manifest = JSON.parse(res.write.mock.calls[0][0]);
     expect(manifest.icons).toEqual([]);
+  });
+
+  it("takes the colour of the shown theme, and gives each simple page an application of its own", async () => {
+    looks.appearance = { theme: "day" };
+    looks.themes = [
+      { id: "day", colour: "#ffffff" },
+      { id: "night", colour: "#000011" },
+    ];
+    const read = async (query) => {
+      getSettings.mockReturnValueOnce({ title: "Server" });
+      const res = createMockRes();
+      await getServerSideProps({ res, query });
+      return JSON.parse(res.write.mock.calls[0][0]);
+    };
+    expect(await read({})).toMatchObject({ id: "/", name: "Server", start_url: "/", theme_color: "#ffffff" });
+    const page = await read({ page: "home" });
+    expect(page).toMatchObject({ id: "/home", name: "For all", start_url: "/home", theme_color: "#000011" });
+    expect(page.icons.some(({ purpose }) => purpose === "maskable")).toBe(true);
+    expect(await read({ page: "other" })).toMatchObject({ id: "/", name: "Server" });
   });
 
   it("exports a placeholder component", () => {
