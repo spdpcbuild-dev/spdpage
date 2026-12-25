@@ -52,3 +52,7 @@ site*/
 
 # venv
 .venv/
+
+# project page
+website/node_modules/
+website/dist/
