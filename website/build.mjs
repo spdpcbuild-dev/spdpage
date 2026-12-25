@@ -1,4 +1,5 @@
 // Builds the project page into site/dist from the documentation of this repository: node build.mjs
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
@@ -6,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { Marked } from "marked";
 
-import { alsoCalled, text } from "./text.mjs";
+import { alsoCalled, analytics, text, verification } from "./text.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -43,6 +44,40 @@ const anchorOf = (heading) =>
     .replace(/[^\p{L}\p{N}\- _]/gu, "")
     .replace(/ /g, "-");
 const suffix = (language) => (language === "pl" ? ".pl" : "");
+
+// Width and height of a WebP file, so that the page does not jump while pictures load.
+const sizes = new Map();
+function sizeOf(path) {
+  if (!sizes.has(path)) {
+    const data = readFileSync(join(root, path));
+    const kind = data.toString("latin1", 12, 16);
+    let size;
+    if (kind === "VP8X") size = [1 + data.readUIntLE(24, 3), 1 + data.readUIntLE(27, 3)];
+    else if (kind === "VP8L") {
+      const bits = data.readUInt32LE(21);
+      size = [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)];
+    } else size = [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+    sizes.set(path, `width="${size[0]}" height="${size[1]}"`);
+  }
+  return sizes.get(path);
+}
+// The day a source was last changed, for the map of the site. Unknown without the history of the repository.
+function changed(...files) {
+  try {
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { cwd: root, encoding: "utf8" }).trim();
+  } catch {
+    return "";
+  }
+}
+const json = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+const bare = (html) => html.replace(/<[^>]+>/g, "");
+const author = {
+  "@type": "Organization",
+  "@id": `${SITE}#author`,
+  name: "SPD PC Build",
+  url: "https://www.spdpcbuild.pl/",
+  sameAs: ["https://github.com/spdpcbuild-dev", "https://www.facebook.com/spdpcbuild/"],
+};
 
 // --- the documentation
 // The groups and the lines about each widget stand in the tables of the list.
@@ -87,7 +122,7 @@ function markdown(source, { language, from, up }) {
         return `<a href="${escape(link(href))}">${this.parser.parseInline(tokens)}</a>`;
       },
       image({ href, text: alt }) {
-        return `<img class="tile-shot" src="${up}img/widgets/${posix.basename(href)}" alt="${escape(alt)}">`;
+        return `<img class="tile-shot" src="${up}img/widgets/${posix.basename(href)}" alt="${escape(text[language].shotOf(alt))}" ${sizeOf(posix.join(from, href))}>`;
       },
       code({ text: code }) {
         return `<div class="code"><button type="button" data-copy>${text[language].copy}</button><pre><code>${escape(code)}</code></pre></div>\n`;
@@ -105,13 +140,37 @@ function markdown(source, { language, from, up }) {
 }
 
 // --- pages
-function page({ language, path, title, about, body, kind = "text" }) {
+function page({ language, path, title, about, body, kind = "text", data = [], trail, lost }) {
   const t = text[language];
   const depth = path.split("/").filter(Boolean).length + (language === "pl" ? 1 : 0);
   const up = "../".repeat(depth) || "./";
   const home = language === "pl" ? `${up}pl/` : up;
   const other = language === "pl" ? `${up}${path}` : `${up}pl/${path}`;
   const own = `${SITE}${language === "pl" ? "pl/" : ""}${path}`;
+  const absolute = SITE.replace(/^https:\/\/[^/]+/, "");
+  // The page of a wrong address is shown at any depth, so its links are written in full.
+  const at = lost ? absolute : up;
+  const graph = trail
+    ? [
+        ...data,
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [[t.crumb, ""], ...trail].map(([name, to], index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name,
+            item: `${SITE}${language === "pl" ? "pl/" : ""}${to}`,
+          })),
+        },
+      ]
+    : data;
+  const links = lost
+    ? '<meta name="robots" content="noindex">'
+    : `<link rel="canonical" href="${own}">
+<link rel="alternate" hreflang="en" href="${SITE}${path}">
+<link rel="alternate" hreflang="pl" href="${SITE}pl/${path}">
+<link rel="alternate" hreflang="x-default" href="${SITE}${path}">`;
   const html = `<!doctype html>
 <html lang="${language}" data-theme="${themes[0][0]}">
 <head>
@@ -119,18 +178,26 @@ function page({ language, path, title, about, body, kind = "text" }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(about)}">
-<link rel="canonical" href="${own}">
-<link rel="alternate" hreflang="en" href="${SITE}${path}">
-<link rel="alternate" hreflang="pl" href="${SITE}pl/${path}">
+${links}
+<meta name="theme-color" content="#040e18">
+<meta name="author" content="SPD PC Build">
+<meta property="og:site_name" content="SPDpage">
+<meta property="og:type" content="${kind === "article" ? "article" : "website"}">
+<meta property="og:locale" content="${language === "pl" ? "pl_PL" : "en_US"}">
+<meta property="og:locale:alternate" content="${language === "pl" ? "en_US" : "pl_PL"}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(about)}">
-<meta property="og:image" content="${SITE}img/card.webp">
+<meta property="og:image" content="${SITE}img/card${suffix(language)}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escape(`SPDpage. ${t.card}`)}">
 <meta property="og:url" content="${own}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${up}img/logo.svg" type="image/svg+xml">
+${verification && !path ? `<meta name="google-site-verification" content="${verification}">\n` : ""}<link rel="icon" href="${up}img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="${up}font/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}${styles}">
 <script>try{var s=localStorage.getItem("spdpage-theme");if(${JSON.stringify(themes.map(([id]) => id))}.includes(s))document.documentElement.dataset.theme=s}catch(e){}</script>
+${graph.map(json).join("\n")}
 </head>
 <body class="${kind}">
 <div class="sky" aria-hidden="true"></div>
@@ -142,14 +209,23 @@ function page({ language, path, title, about, body, kind = "text" }) {
 ${body({ up, home, t })}
 </main>
 <footer>
-<p><a href="${COFFEE}">${t.coffee}</a><a href="${REPO}">${t.code}</a><a href="${REPO}/releases">${t.releases}</a><a href="${REPO}/issues">${t.issue}</a></p>
+<p><a href="${COFFEE}">${t.coffee}</a><a href="${REPO}">${t.code}</a><a href="${REPO}/releases">${t.releases}</a><a href="${REPO}/issues">${t.issue}</a><a href="${home}homepage/">${t.compareLink}</a>${analytics ? `<button type="button" data-consent-again>${t.consent.again}</button>` : ""}</p>
 <p>${escape(t.foot.replace("{homepage}", homepage))}</p>
 <p class="by"><span>designed by <a href="https://www.spdweb.pl/" target="_blank" rel="noopener" aria-label="SPD web"><img src="${up}img/spd-web-logo.webp" width="20" height="20" alt="SPD web" loading="lazy"></a></span><span>v${version}</span></p>
 </footer>
+${
+  analytics
+    ? `<section class="consent" data-stream="${analytics}" aria-label="${t.consent.title}" hidden><h2>${t.consent.title}</h2><p>${t.consent.text}</p><div><button type="button" class="button" data-consent="yes">${t.consent.yes}</button><button type="button" class="button" data-consent="no">${t.consent.no}</button></div></section>`
+    : ""
+}
 <script src="${up}${script}" defer></script>
 </body>
 </html>
 `;
+  if (lost) {
+    writeFileSync(join(out, "404.html"), html.replaceAll("./", at));
+    return;
+  }
   const folder = join(out, language === "pl" ? "pl" : "", path);
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, "index.html"), html);
@@ -214,7 +290,9 @@ function home(language, groups) {
         const prose = page_.replace(/```[\s\S]*?```/g, " ").replace(/\]\([^)]*\)/g, "] ");
         const href = item.type ? `${base}widgets/${item.type}/` : `${base}integrations/#${item.href.split("#")[1]}`;
         return `<li data-group="${i}" data-name="${words(`${item.name} ${alsoCalled[item.type] ?? ""}`)}" data-about="${words(item.about)}" data-text="${words([...new Set(plain(`${prose} ${group}`).split(/[^\p{L}\p{N}]+/u))].join(" "))}"><a href="${href}">${
-          item.type ? `<img src="${up}img/widgets/${item.type}${suffix(language)}.webp" alt="" loading="lazy">` : ""
+          item.type
+            ? `<img src="${up}img/widgets/${item.type}${suffix(language)}.webp" alt="${escape(t.shotOf(item.name))}" ${sizeOf(`docs/added-widgets/images/${item.type}${suffix(language)}.webp`)} loading="lazy">`
+            : ""
         }<h3>${escape(item.name)}</h3><p>${escape(item.about)}</p>${item.type === undefined || item.kind === "new" ? "" : `<small>${t.kinds.extended}</small>`}</a></li>`;
       }),
     )
@@ -223,8 +301,8 @@ function home(language, groups) {
 </section>
 ${t.show
   .map(
-    ({ h, p, img, at }, i) =>
-      `<section class="show" data-side="${i % 2 ? "left" : "right"}"><div><h2>${h}</h2><p>${p}</p></div><div class="crop" data-at="${at}"><img src="${up}img/shots/${img}.webp" alt="" loading="lazy"></div></section>`,
+    ({ h, p, img, alt, at }, i) =>
+      `<section class="show" data-side="${i % 2 ? "left" : "right"}"><div><h2>${h}</h2><p>${p}</p></div><div class="crop" data-at="${at}"><img src="${up}img/shots/${img}.webp" alt="${escape(alt)}" ${sizeOf(`docs/screenshots/${img}.webp`)} loading="lazy"></div></section>`,
   )
   .join("\n")}
 <section class="more"><h2>${t.moreH}</h2><dl>${t.more.map(([h, p]) => `<div><dt>${h}</dt><dd>${p}</dd></div>`).join("")}</dl></section>
@@ -237,8 +315,11 @@ ${t.show
 <li><h3>${t.step2}</h3>${copyable(t, "docker compose up -d")}</li>
 <li><h3>${t.step3}</h3><p><code>http://<b data-address>192.168.1.10</b>:<b data-port>2233</b></code> ${t.step3b}</p></li>
 </ol>
-<div class="from"><h3>${t.fromH}</h3><p>${t.from}</p>${copyable(t, "image: ghcr.io/spdpcbuild-dev/spdpage:latest")}<p><a href="${REPO}/blob/latest/README${suffix(language)}.md#${language === "pl" ? "instalacja" : "install"}">${t.full}</a></p></div>
-</section>`;
+<div class="from"><h3>${t.fromH}</h3><p>${t.from}</p>${copyable(t, "image: ghcr.io/spdpcbuild-dev/spdpage:latest")}<p><a href="${REPO}/blob/latest/README${suffix(language)}.md#${language === "pl" ? "instalacja" : "install"}">${t.full}</a></p><p><a href="${base}homepage/">${t.compareLink}</a></p></div>
+</section>
+<section class="faq"><h2>${t.faqH}</h2>${t.faq
+    .map(([q, a]) => `<div><h3>${q}</h3><p>${a.replace("{compare}", `${base}homepage/`)}</p></div>`)
+    .join("")}</section>`;
 }
 
 function widgetPage(language, group, item) {
@@ -260,6 +341,28 @@ ${markdown(source, { language, from: "docs/added-widgets", up })}
     .join("")}</ul></aside>`;
 }
 
+// For those who look for Homepage with an editor.
+function comparePage(count) {
+  return ({ up, home: base, t }) => {
+    const c = t.compare;
+    return `<article class="doc"><h1>${c.h1}</h1>
+<p class="lede">${c.lede}</p>
+<img class="tile-shot" src="${up}img/shots/editor.webp" alt="${escape(t.show[0].alt)}" ${sizeOf("docs/screenshots/editor.webp")}>
+<div class="table"><table><thead><tr>${c.head.map((cell) => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${c.rows
+      .map(
+        ([name, ...cells]) =>
+          `<tr><th scope="row">${name}</th>${cells.map((cell) => `<td>${cell.replace("{n}", count)}</td>`).join("")}</tr>`,
+      )
+      .join("")}</tbody></table></div>
+<h2>${c.moveH}</h2><ol>${c.move.map((step) => `<li>${step}</li>`).join("")}</ol>
+${copyable(t, "image: ghcr.io/spdpcbuild-dev/spdpage:latest")}
+<h2>${c.backH}</h2><p>${c.back.replace("{guide}", `${base}guide/`)}</p>
+<h2>${c.stayH}</h2><p>${c.stay}</p>
+<p class="edit">${c.foot.replace("{homepage}", homepage)}</p>
+<p class="actions"><a class="button main" href="${base}#install">${t.install}</a><a class="button" href="${base}#widgets">${t.see}</a></p></article>`;
+  };
+}
+
 const docPage =
   (language, source, title, file) =>
   ({ up, t }) =>
@@ -273,7 +376,7 @@ mkdirSync(join(out, "img/shots"), { recursive: true });
 cpSync(join(root, "docs/added-widgets/images"), join(out, "img/widgets"), { recursive: true });
 cpSync(join(root, "public/spdpage/wallpapers"), join(out, "img/wallpapers"), { recursive: true });
 cpSync(join(root, "public/spdpage/logo.svg"), join(out, "img/logo.svg"));
-cpSync(join(root, "docs/screenshots/desktop-aurora.webp"), join(out, "img/card.webp"));
+for (const card of ["card.jpg", "card.pl.jpg"]) cpSync(join(here, card), join(out, "img", card));
 cpSync(join(root, "src/styles/font/Manrope.woff2"), join(out, "font/Manrope.woff2"));
 for (const name of [
   ...themes.flatMap(([id]) => [`desktop-${id}`, `mobile-${id}`]),
@@ -297,21 +400,98 @@ const colours = themes
 writeFileSync(join(out, "page.css"), colours + readFileSync(join(here, "page.css"), "utf8"));
 writeFileSync(join(out, ".nojekyll"), "");
 
-const paths = [""];
+const paths = new Map([["", ["website/text.mjs", "docs/added-widgets/README.md", "package.json"]]]);
+const article = (language, title, about, path, files) => ({
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: title,
+  description: about,
+  inLanguage: language,
+  url: `${SITE}${language === "pl" ? "pl/" : ""}${path}`,
+  ...(changed(...files) && { dateModified: changed(...files) }),
+  isPartOf: { "@id": `${SITE}#website` },
+  about: { "@id": `${SITE}#app` },
+  author,
+});
 for (const language of ["en", "pl"]) {
   const t = text[language];
   const groups = listOf(language);
-  page({ language, path: "", title: t.title, about: t.about, body: home(language, groups), kind: "front" });
+  const count = groups.reduce((sum, { items }) => sum + items.length, 0);
+  page({
+    language,
+    path: "",
+    title: t.title,
+    about: t.about,
+    body: home(language, groups),
+    kind: "front",
+    data: [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": `${SITE}#website`,
+            name: "SPDpage",
+            url: SITE,
+            inLanguage: ["en", "pl"],
+            publisher: { "@id": author["@id"] },
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": `${SITE}#app`,
+            name: "SPDpage",
+            description: t.about,
+            url: `${SITE}${language === "pl" ? "pl/" : ""}`,
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Linux, Docker (amd64, arm64)",
+            softwareVersion: version,
+            license: "https://www.gnu.org/licenses/gpl-3.0.html",
+            isAccessibleForFree: true,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            downloadUrl: `${REPO}/releases/latest`,
+            releaseNotes: `${REPO}/releases`,
+            softwareHelp: `${SITE}${language === "pl" ? "pl/" : ""}guide/`,
+            screenshot: themes.map(([id]) => `${SITE}img/shots/desktop-${id}.webp`),
+            featureList: [...t.show.map(({ h }) => h), ...t.more.map(([h]) => h)],
+            author: { "@id": author["@id"] },
+          },
+          author,
+        ],
+      },
+    ],
+  });
+  const compared = ["website/text.mjs"];
+  paths.set("homepage/", compared);
+  page({
+    language,
+    path: "homepage/",
+    title: t.compare.title,
+    about: t.compare.about,
+    body: comparePage(count),
+    kind: "article",
+    trail: [[t.compare.h1, "homepage/"]],
+    data: [article(language, t.compare.h1, t.compare.about, "homepage/", compared)],
+  });
   for (const group of groups) {
     for (const item of group.items.filter(({ type }) => type)) {
       const path = `widgets/${item.type}/`;
-      if (language === "en") paths.push(path);
+      const files = [`docs/added-widgets/${item.type}${suffix(language)}.md`];
+      if (language === "en") paths.set(path, files);
+      const about = t.widgetAbout(item.name, item.about);
       page({
         language,
         path,
-        title: `${item.name} – SPDpage`,
-        about: `${item.name}: ${item.about}`,
+        title: t.widgetTitle(item.name),
+        about,
         body: widgetPage(language, group, item),
+        kind: "article",
+        trail: [[item.name, path]],
+        data: [
+          {
+            ...article(language, t.widgetTitle(item.name).split(" | ")[0], about, path, files),
+            image: `${SITE}img/widgets/${item.type}${suffix(language)}.webp`,
+          },
+        ],
       });
     }
   }
@@ -321,8 +501,10 @@ for (const language of ["en", "pl"]) {
   page({
     language,
     path: "guide/",
-    title: `${t.guideTitle} – SPDpage`,
-    about: t.about,
+    title: t.guidePage,
+    about: t.guideAbout,
+    kind: "article",
+    trail: [[t.guideTitle, "guide/"]],
     body: docPage(language, guide, t.guideTitle, list),
   });
   const rest = `docs/integrations${suffix(language)}.md`;
@@ -330,20 +512,56 @@ for (const language of ["en", "pl"]) {
   page({
     language,
     path: "integrations/",
-    title: `${name} – SPDpage`,
-    about: t.about,
+    title: t.restTitle,
+    about: t.restAbout,
+    kind: "article",
+    trail: [[name, "integrations/"]],
     body: docPage(language, body, name, rest),
   });
 }
-paths.push("guide/", "integrations/");
+paths.set("guide/", ["docs/added-widgets/README.md"]).set("integrations/", ["docs/integrations.md"]);
+page({
+  language: "en",
+  path: "",
+  title: `${text.en.lost} | SPDpage`,
+  about: text.en.lostText,
+  lost: true,
+  body: ({ t }) =>
+    `<section class="hero lost"><h1>${t.lost}</h1><p class="lede">${t.lostText}</p><p class="actions"><a class="button main" href="./">${t.lostLink}</a></p><p class="lede" lang="pl">${text.pl.lost}. ${text.pl.lostText}</p><p class="actions"><a class="button" lang="pl" href="./pl/">${text.pl.lostLink}</a></p></section>`,
+});
+const place = (path, language) => `${SITE}${language === "pl" ? "pl/" : ""}${path}`;
 writeFileSync(
   join(out, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
-    .flatMap((path) => [path, `pl/${path}`])
-    .map((path) => `<url><loc>${SITE}${path}</loc></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[
+    ...paths,
+  ]
+    .flatMap(([path, files]) =>
+      ["en", "pl"].map((language) => {
+        const day = changed(...files.map((file) => (language === "pl" ? file.replace(/\.md$/, ".pl.md") : file)));
+        return `<url><loc>${place(path, language)}</loc>${day && `<lastmod>${day}</lastmod>`}${[
+          ["en", "en"],
+          ["pl", "pl"],
+          ["x-default", "en"],
+        ]
+          .map(([code, of]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${place(path, of)}"/>`)
+          .join("")}</url>`;
+      }),
+    )
     .join("\n")}\n</urlset>\n`,
+);
+// Tells Bing and others at once what is new; see the workflow. The key only shows that the page is ours.
+const key = createHash("sha256").update(SITE).digest("hex").slice(0, 32);
+writeFileSync(join(out, `${key}.txt`), key);
+writeFileSync(
+  join(here, "indexnow.json"),
+  JSON.stringify({
+    host: new URL(SITE).host,
+    key,
+    keyLocation: `${SITE}${key}.txt`,
+    urlList: [...paths.keys()].flatMap((path) => ["en", "pl"].map((language) => place(path, language))),
+  }),
 );
 if (!existsSync(join(out, "index.html"))) throw new Error("nothing was built");
 console.log(
-  `SPDpage ${version}: ${paths.length * 2} pages, ${readdirSync(join(out, "img/widgets")).length} pictures of widgets`,
+  `SPDpage ${version}: ${paths.size * 2} pages, ${readdirSync(join(out, "img/widgets")).length} pictures of widgets`,
 );

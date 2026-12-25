@@ -341,6 +341,9 @@ html[data-theme="sahara"] .shot[data-for="sahara"] {
   margin-left: 8px;
 }
 
+.lost .lede + .actions + .lede {
+  margin-top: 60px;
+}
 .show {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
@@ -394,6 +397,26 @@ html[data-theme="sahara"] .shot[data-for="sahara"] {
   margin-top: 4px;
   color: rgb(var(--sp-muted));
   font-size: 16px;
+}
+
+.faq {
+  margin-top: clamp(90px, 11vw, 150px);
+}
+.faq div {
+  max-width: 80ch;
+}
+.faq h2 + div {
+  margin-top: 34px;
+}
+.faq div + div {
+  margin-top: 28px;
+}
+.faq h3 {
+  font-size: 20px;
+}
+.faq p {
+  margin-top: 6px;
+  color: rgb(var(--sp-ink) / 0.88);
 }
 
 .install {
@@ -592,6 +615,9 @@ td {
   text-align: left;
   vertical-align: top;
 }
+th[scope="row"] {
+  font-weight: 700;
+}
 .near {
   position: sticky;
   top: 86px;
@@ -642,6 +668,15 @@ footer a {
   padding: 8px 0;
   font-weight: 700;
 }
+footer button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--sp-accent));
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 footer .by {
   display: flex;
   flex-wrap: wrap;
@@ -661,6 +696,43 @@ footer .by a {
   min-height: 44px;
   margin: 0;
   padding: 0 0 0 7px;
+}
+
+/* The question about statistics */
+.consent {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 6;
+  width: min(420px, 100% - 28px);
+  padding: 22px;
+  border: 1px solid rgb(var(--sp-edge));
+  border-radius: var(--sp-radius);
+  background: rgb(var(--sp-solid));
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+}
+.consent[hidden] {
+  display: none;
+}
+.consent h2 {
+  font-size: 19px;
+}
+.consent p {
+  margin-top: 8px;
+  color: rgb(var(--sp-muted));
+  font-size: 15px;
+  line-height: 1.5;
+}
+.consent div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.consent .button {
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 12px;
 }
 
 @media (max-width: 900px) {
@@ -715,6 +787,11 @@ footer .by a {
     bottom: 0;
     width: 32%;
     border-width: 4px;
+  }
+  .consent {
+    right: 14px;
+    bottom: 14px;
+    padding: 18px;
   }
   .field input {
     min-height: 58px;

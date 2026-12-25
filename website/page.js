@@ -103,3 +103,72 @@ all("[data-copy]").forEach((button) => {
     }
   });
 });
+
+// --- statistics: nothing is loaded from Google before the visitor agrees
+const consent = document.querySelector(".consent");
+if (consent) {
+  const { stream } = consent.dataset;
+  let running = false;
+  const measure = () => {
+    if (running) return;
+    running = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "granted",
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", stream, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${stream}`;
+    document.head.append(script);
+  };
+  // Taking the consent back stops the measuring at once and removes its cookies.
+  const stop = () => {
+    window[`ga-disable-${stream}`] = true;
+    document.cookie
+      .split("; ")
+      .map((cookie) => cookie.split("=")[0])
+      .filter((name) => name.startsWith("_ga"))
+      .forEach((name) => {
+        ["", `; domain=${location.hostname}`, `; domain=.${location.hostname}`].forEach((domain) => {
+          document.cookie = `${name}=; path=/; max-age=0${domain}`;
+        });
+      });
+  };
+  let choice = null;
+  try {
+    choice = localStorage.getItem("spdpage-statistics");
+  } catch {
+    // without storage the question comes back on the next page
+  }
+  if (choice === "yes") measure();
+  else if (choice !== "no") consent.hidden = false;
+  all("[data-consent]", consent).forEach((button) =>
+    button.addEventListener("click", () => {
+      const { consent: answer } = button.dataset;
+      consent.hidden = true;
+      try {
+        localStorage.setItem("spdpage-statistics", answer);
+      } catch {
+        // the answer then holds for this page only
+      }
+      if (answer === "no") {
+        stop();
+      } else {
+        window[`ga-disable-${stream}`] = false;
+        measure();
+      }
+    }),
+  );
+  document.querySelector("[data-consent-again]")?.addEventListener("click", () => {
+    consent.hidden = false;
+    consent.querySelector("button").focus();
+  });
+}
