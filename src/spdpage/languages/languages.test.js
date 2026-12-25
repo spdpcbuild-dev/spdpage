@@ -1,6 +1,7 @@
 import { readFileSync } from "fs";
 
 import { describe, expect, it, vi } from "vitest";
+import { parse } from "yaml";
 
 import { complete, generalFields, headerForms, languageOptions, optionName, say } from "../forms";
 import { integrations } from "../integrations";
@@ -45,11 +46,14 @@ describe("languages", () => {
   });
 
   it("describes every added integration in both guides", () => {
-    for (const file of ["docs/integrations.md", "docs/integrations.pl.md"]) {
-      const headings = [...readFileSync(file, "utf8").matchAll(/^### (.+)$/gm)].map((match) =>
-        match[1].toLowerCase().replaceAll(".", ""),
-      );
-      expect(headings).toEqual(expect.arrayContaining(Object.keys(integrations)));
+    for (const language of ["", ".pl"]) {
+      const list = readFileSync(`docs/added-widgets/README${language}.md`, "utf8");
+      for (const type of Object.keys(integrations)) {
+        const page = readFileSync(`docs/added-widgets/${type}${language}.md`, "utf8");
+        expect(list).toContain(`(${type}${language}.md)`);
+        expect(page).toContain(`type: ${type}`);
+        for (const [, code] of page.matchAll(/```yaml\n([\s\S]*?)```/g)) expect(() => parse(code)).not.toThrow();
+      }
     }
   });
 });

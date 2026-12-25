@@ -226,7 +226,8 @@ describe("Battle.net", () => {
       "monsters",
       "heroes",
     ]);
-    expect(numbersFor("d3", ["season"], numbers)).toEqual(["season"]);
+    expect(numbersFor("d3", ["season", "elites"], numbers)).toEqual(["elites", "paragon"]);
+    expect(numbersFor("d3", ["season"])).toEqual(["season"]);
     expect(numbersFor("d3", undefined, numbers)).toEqual(["paragon", "elites", "monsters", "heroes"]);
     expect(numbersFor(undefined, [])).toHaveLength(4);
   });

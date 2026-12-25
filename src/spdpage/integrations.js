@@ -179,4 +179,4 @@ export const integrations = {
 };
 
 export const guideFor = (type, language) =>
-  `https://github.com/spdpcbuild-dev/spdpage/blob/latest/docs/integrations${String(language).startsWith("pl") ? ".pl" : ""}.md#${type}`;
+  `https://github.com/spdpcbuild-dev/spdpage/blob/latest/docs/added-widgets/${type}${String(language).startsWith("pl") ? ".pl" : ""}.md`;

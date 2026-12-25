@@ -29,10 +29,11 @@ export const FIELDS = {
   sc2: ["league", "matches", "seasonMatches", "points"],
 };
 
-// Numbers of another game stay empty for ever, so those this game knows take their place.
+// Numbers of another game and those the player does not have stay empty for ever, so known ones take their place.
 export function numbersFor(game, chosen, numbers = {}) {
   const own = FIELDS[game] ?? FIELDS.wow;
-  const picked = (chosen ?? []).filter((name) => own.includes(name));
   const known = own.filter((name) => numbers[name] !== null && numbers[name] !== undefined);
-  return [...new Set([...picked, ...known, ...own])].slice(0, Math.min(chosen?.length || 4, 4));
+  const picked = (chosen ?? []).filter((name) => own.includes(name));
+  const best = known.length > 0 ? picked.filter((name) => known.includes(name)) : picked;
+  return [...new Set([...best, ...known, ...picked, ...own])].slice(0, Math.min(chosen?.length || 4, 4));
 }

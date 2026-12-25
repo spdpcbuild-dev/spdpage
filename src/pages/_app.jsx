@@ -2,6 +2,7 @@ import { SessionProvider } from "next-auth/react";
 import { appWithTranslation } from "next-i18next/pages";
 import Head from "next/head";
 import "spdpage/styles.css";
+import "spdpage/gaming/tiles.css";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/plex-mono.css";

@@ -166,20 +166,20 @@ Wszystkie opcje (po angielsku): [docs/spdpage.md](docs/spdpage.md) dla dodatków
 
 Poza widżetami z Homepage SPDpage dodaje:
 
-- [**HBM**](docs/integrations.pl.md#hbm): udane i nieudane kopie oraz alarmy z HomeLab Backup Managera, na kaflu
-- [**NetMap**](docs/integrations.pl.md#netmap): urządzenia w Twojej sieci, aktywne i nieaktywne, na kaflu
-- [**PSN**](docs/integrations.pl.md#psn): kto jest online w PlayStation Network i w co gra, trofea i ostatnie gry, na kaflu
-- [**Steam**](docs/integrations.pl.md#steam): kto jest online i w co gra, poziom, gry i czas gry, na kaflu
-- [**Wargaming**](docs/integrations.pl.md#wargaming) (World of Tanks, Warships, Blitz) i [**Battle.net**](docs/integrations.pl.md#battlenet) (World of Warcraft, Diablo III, StarCraft II): statystyki gracza, na kaflu
-- [**Xbox**](docs/integrations.pl.md#xbox), [**Nintendo Switch**](docs/integrations.pl.md#nintendo), [**GOG**](docs/integrations.pl.md#gog), [**RetroAchievements**](docs/integrations.pl.md#retroachievements) i [**League of Legends**](docs/integrations.pl.md#riot): w co się gra, osiągnięcia, godziny, rangi
-- [**Dozzle**](docs/integrations.pl.md#dozzle): kontenery działające, niesprawne i z aktualizacją, na kaflu
-- [**RustDesk**](docs/integrations.pl.md#rustdesk): które komputery są online na Twoim serwerze, z linkiem do połączenia
-- [**Rozszerzone kafle**](docs/integrations.pl.md#rozszerzone-kafle) dla Plex, Jellyfin, Emby, qBittorrent, Immich i Portainer
+- [**HBM**](docs/added-widgets/hbm.pl.md): udane i nieudane kopie oraz alarmy z HomeLab Backup Managera, na kaflu
+- [**NetMap**](docs/added-widgets/netmap.pl.md): urządzenia w Twojej sieci, aktywne i nieaktywne, na kaflu
+- [**PSN**](docs/added-widgets/psn.pl.md): kto jest online w PlayStation Network i w co gra, trofea i ostatnie gry, na kaflu
+- [**Steam**](docs/added-widgets/steam.pl.md): kto jest online i w co gra, poziom, gry i czas gry, na kaflu
+- [**Wargaming**](docs/added-widgets/wargaming.pl.md) (World of Tanks, Warships, Blitz) i [**Battle.net**](docs/added-widgets/battlenet.pl.md) (World of Warcraft, Diablo III, StarCraft II): statystyki gracza, na kaflu
+- [**Xbox**](docs/added-widgets/xbox.pl.md), [**Nintendo Switch**](docs/added-widgets/nintendo.pl.md), [**GOG**](docs/added-widgets/gog.pl.md), [**RetroAchievements**](docs/added-widgets/retroachievements.pl.md) i [**League of Legends**](docs/added-widgets/riot.pl.md): w co się gra, osiągnięcia, godziny, rangi
+- [**Dozzle**](docs/added-widgets/dozzle.pl.md): kontenery działające, niesprawne i z aktualizacją, na kaflu
+- [**RustDesk**](docs/added-widgets/rustdesk.pl.md): które komputery są online na Twoim serwerze, z linkiem do połączenia
+- [**Rozszerzone kafle**](docs/added-widgets/README.pl.md) dla Plex, Jellyfin, Emby, qBittorrent, Immich i Portainer
 - [**Strony dla domowników**](docs/integrations.pl.md#strony-dla-domowników): prosta strona pod własnym adresem, z dużymi kaflami do wyboru
 - [**Hosty z Beszela**](docs/integrations.pl.md#hosty-z-beszela) i [**hosty z Glances**](docs/integrations.pl.md#hosty-z-glances): procesor, pamięć, temperatura i każdy dysk nawet 10 maszyn
 - [**Pogoda po miejscowości**](docs/integrations.pl.md#pogoda-po-miejscowości): bez współrzędnych i bez klucza
 
-Do każdej jest instrukcja krok po kroku: [docs/integrations.pl.md](docs/integrations.pl.md).
+**[Wszystkie dodane widgety](docs/added-widgets/README.pl.md)** mają zrzuty, instrukcje krok po kroku i konfigurację także dla oryginalnego Homepage. Resztę opisuje [docs/integrations.pl.md](docs/integrations.pl.md). Widgety samego Homepage działają bez zmian i opisuje je [jego dokumentacja](https://gethomepage.dev/widgets/) (po angielsku).
 
 ## Monitoring wielu maszyn
 

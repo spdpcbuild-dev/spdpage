@@ -1,4 +1,3 @@
-
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 import GamingTile from "spdpage/gaming/tile";
@@ -72,7 +71,8 @@ export default function Component({ service: configuredService }) {
   const values = data?.player && Object.fromEntries(ALL.map((name) => [name, show(data.numbers[name])]));
   const level = (value) => t("battlenet.onLevel", { level: value });
   const words = (...parts) => parts.filter(Boolean).join(" · ");
-  const when = (value) => value && t("common.relativeDate", { value });
+  // Hard spaces keep "1 year ago" in one line
+  const when = (value) => value && t("common.relativeDate", { value }).replace(/ /g, "\u00a0");
   const aboutHero = (hero) =>
     words(
       CLASSES.includes(hero.kind) ? t(`battlenet.${hero.kind}`) : hero.kind,

@@ -1,17 +1,44 @@
 name: Docker image
 
-# Runs when a release or version tag (1.0.0) is made, or when started by hand in the Actions tab.
+# A new version number pushed to "latest" does everything: the image is built, started on two kinds of machines, and
+# then the release with its tag is made from docs/releases/<version>.md. A push without a new number does nothing.
+# Runs also when a release or version tag (1.0.0) is made, or when started by hand in the Actions tab.
 # A tag such as 1.0.4-dev publishes that tag and "dev", never "latest".
 # By hand on "dev" it publishes the image tag "dev"; on "latest" the tags "latest" and the version number.
 on:
   workflow_dispatch:
   push:
+    branches: [latest]
     tags: ["[0-9]+.[0-9]+.[0-9]+", "[0-9]+.[0-9]+.[0-9]+-dev"]
 
 permissions: {}
 
 jobs:
+  version:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          release=false
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/latest ] &&
+            [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [ -s "docs/releases/$version.md" ] &&
+            [ -z "$(git ls-remote --tags origin "refs/tags/$version")" ]; then
+            release=true
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "$version, new release: $release"
+
   image:
+    needs: version
+    if: needs.version.outputs.release == 'true' || github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     outputs:
       digest: ${{ steps.push.outputs.digest }}
@@ -21,9 +48,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - id: package
-        run: echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
-
       - id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
@@ -32,7 +56,7 @@ jobs:
             type=ref,event=branch
             type=semver,pattern={{version}}
             type=raw,value=dev,enable=${{ endsWith(github.ref, '-dev') }}
-            type=raw,value=${{ steps.package.outputs.version }},enable=${{ github.ref == 'refs/heads/latest' }}
+            type=raw,priority=1000,value=${{ needs.version.outputs.version }},enable=${{ github.ref == 'refs/heads/latest' }}
           flavor: latest=auto
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -108,3 +132,19 @@ jobs:
           curl -fsS -o /dev/null -w '%{content_type} %{size_download}\n' http://localhost:3000/api/spdpage/icon/plex.webp | grep webp
           curl -fsS http://localhost:3000/api/spdpage/hosts | tee hosts.json
           grep -q '"online":true' hosts.json
+
+  release:
+    needs: [version, image, try]
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "SPDpage $VERSION" \
+            --notes-file "docs/releases/$VERSION.md" --latest

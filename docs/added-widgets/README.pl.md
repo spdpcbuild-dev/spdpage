@@ -1,0 +1,104 @@
+[English](README.md) | **Polski**
+
+# Widgety dodane przez SPDpage
+
+W SPDpage są dwa rodzaje widgetów:
+
+- **Wszystkie widgety z Homepage działają bez zmian.** Ich spis i konfiguracja są na stronach Homepage (po angielsku): [widgety](https://gethomepage.dev/widgets/), [usługi](https://gethomepage.dev/widgets/services/), [widgety informacyjne](https://gethomepage.dev/widgets/info/).
+- **Te poniżej powstały dla SPDpage.** Część jest nowa, a część to widgety z Homepage w bogatszym wyglądzie. Każdy ma stronę ze zrzutem, spisem wszystkiego, co pokazuje, konfiguracją dla SPDpage i konfiguracją dla oryginalnego Homepage.
+
+Dane na zrzutach są zmyślone.
+
+## Nowe widgety
+
+| Widget                                       | Co pokazuje                                                           | Czego wymaga                     | Samym YAML-em w oryginalnym Homepage |
+| -------------------------------------------- | --------------------------------------------------------------------- | -------------------------------- | ------------------------------------ |
+| [HBM](hbm.pl.md)                             | kopie: udane, z ostrzeżeniem, nieudane; alarmy                        | klucz API                        | tak                                  |
+| [NetMap](netmap.pl.md)                       | urządzenia w sieci, aktywne i nieaktywne, opóźnienie                  | klucz API                        | tak                                  |
+| [PlayStation Network](psn.pl.md)             | kto w co gra, trofea, PlayStation Plus, ostatnie gry                  | klucz z przeglądarki             | nie                                  |
+| [Steam](steam.pl.md)                         | kto w co gra, poziom, gry i czas gry                                  | darmowy klucz API                | częściowo                            |
+| [Wargaming](wargaming.pl.md)                 | World of Tanks, Warships i Blitz: bitwy, wygrane, pojazdy             | darmowe ID aplikacji             | częściowo                            |
+| [Battle.net](battlenet.pl.md)                | Diablo III z bohaterem i ekwipunkiem, World of Warcraft, StarCraft II | darmowy Client ID i sekret       | nie                                  |
+| [Xbox](xbox.pl.md)                           | kto w co gra, gamerscore, osiągnięcia, ostatnie gry                   | darmowy klucz OpenXBL            | częściowo                            |
+| [RetroAchievements](retroachievements.pl.md) | punkty, miejsce, gry na 100% i ukończone                              | darmowy klucz API                | częściowo                            |
+| [Riot Games](riot.pl.md)                     | League of Legends: ranga, wygrane, ostatnie mecze                     | darmowy klucz API                | częściowo                            |
+| [Nintendo Switch](nintendo.pl.md)            | w co się gra i jak długo                                              | adres z nxapi                    | częściowo                            |
+| [GOG](gog.pl.md)                             | gry, godziny, osiągnięcia, ostatnie gry                               | publiczny profil                 | częściowo                            |
+| [Dozzle](dozzle.pl.md)                       | kontenery: działające, niesprawne, z aktualizacją, najbardziej zajęte | login, jeśli Dozzle o niego pyta | nie                                  |
+| [RustDesk](rustdesk.pl.md)                   | które komputery są online, z linkiem do połączenia                    | niczego                          | link i ping                          |
+
+## Widgety z Homepage w rozszerzonym wyglądzie
+
+Jedna linia, `extended: true`, albo **Wygląd kafla** w formularzu skrótu. Oryginalny Homepage pomija tę linię, więc te same pliki działają w obu.
+
+| Widget                            | Co pokazuje                                                 | Czego wymaga  | Samym YAML-em w oryginalnym Homepage |
+| --------------------------------- | ----------------------------------------------------------- | ------------- | ------------------------------------ |
+| [Plex](plex.pl.md)                | co jest odtwarzane, z plakatami i postępem, ostatnio dodane | token         | częściowo                            |
+| [Jellyfin / Emby](jellyfin.pl.md) | to samo dla Jellyfin i Emby                                 | klucz API     | częściowo                            |
+| [qBittorrent](qbittorrent.pl.md)  | pobierania z postępem, oczekujące i ukończone               | login         | częściowo                            |
+| [Immich](immich.pl.md)            | zdjęcia z tego dnia z poprzednich lat                       | klucz API     | częściowo                            |
+| [Portainer](portainer.pl.md)      | wszystkie środowiska, kontenery wymagające uwagi, stacki    | token dostępu | częściowo                            |
+
+Obrazki przechodzą przez serwer, więc klucze nigdy nie trafiają do przeglądarki. Tytuły i zdjęcia widzi każdy, kto może otworzyć stronę.
+
+Hosty i dyski, stan dysków, pogoda po miejscowości, powiadomienia i strony dla domowników to nie widgety; opisuje je [spis integracji](../integrations.pl.md).
+
+## Galeria
+
+| [![HBM](images/hbm.pl.webp)](hbm.pl.md)                       | [![NetMap](images/netmap.pl.webp)](netmap.pl.md)                                  |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [![PlayStation Network](images/psn.pl.webp)](psn.pl.md)       | [![Steam](images/steam.pl.webp)](steam.pl.md)                                     |
+| [![Wargaming](images/wargaming.pl.webp)](wargaming.pl.md)     | [![Battle.net](images/battlenet.pl.webp)](battlenet.pl.md)                        |
+| [![Xbox](images/xbox.pl.webp)](xbox.pl.md)                    | [![RetroAchievements](images/retroachievements.pl.webp)](retroachievements.pl.md) |
+| [![Riot Games](images/riot.pl.webp)](riot.pl.md)              | [![Nintendo Switch](images/nintendo.pl.webp)](nintendo.pl.md)                     |
+| [![GOG](images/gog.pl.webp)](gog.pl.md)                       | [![Dozzle](images/dozzle.pl.webp)](dozzle.pl.md)                                  |
+| [![RustDesk](images/rustdesk.pl.webp)](rustdesk.pl.md)        | [![Plex](images/plex.pl.webp)](plex.pl.md)                                        |
+| [![Jellyfin / Emby](images/jellyfin.pl.webp)](jellyfin.pl.md) | [![qBittorrent](images/qbittorrent.pl.webp)](qbittorrent.pl.md)                   |
+| [![Immich](images/immich.pl.webp)](immich.pl.md)              | [![Portainer](images/portainer.pl.webp)](portainer.pl.md)                         |
+
+## Jak dodać widget
+
+Te same kroki dla każdego widgetu poniżej:
+
+1. Naciśnij **ołówek** na dole strony. Przy pierwszej zmianie na danym urządzeniu strona pyta o hasło edycji.
+2. Otwórz sekcję i wybierz skrót albo naciśnij **Dodaj skrót**.
+3. Wpisz nazwę i adres. **Dobierz ikonę** znajdzie ikonę sama.
+4. W polu **Widget** wybierz ten, którego potrzebujesz. Pod spodem pojawią się jego pola, podpowiedź, skąd wziąć klucz, i link do tej strony.
+5. W **Pokazywane dane** zaznacz do czterech liczb. Gdy nic nie zaznaczysz, widget pokaże swoje zwykłe.
+6. Naciśnij **Zapisz**.
+
+**Gdy nie działa:** adres musi być osiągalny z kontenera SPDpage, więc wpisz adres serwera w sieci, a nie `localhost`. Klucze zostają na serwerze; zapisany klucz widać tylko jako **Zapisane** i można go zmienić, ale nie odczytać. **Cofnij ostatnią zmianę** pod ołówkiem cofa każdą zmianę kafli.
+
+W plikach widget stoi w `services.yaml`, tak jak w Homepage; na każdej stronie jest przykład.
+
+## W oryginalnym Homepage, bez SPDpage
+
+Sam wpis w rodzaju `type: steam` tam nie zadziała, bo kod widgetu jest częścią SPDpage. Są trzy sposoby:
+
+### Sama konfiguracja
+
+Homepage ma uniwersalny widget [`customapi`](https://gethomepage.dev/widgets/services/customapi/), który odczytuje liczby i krótkie listy spod podanego adresu. Tam, gdzie to wystarcza, na stronie widgetu jest konfiguracja gotowa do wklejenia do `services.yaml`. Jest prostsza: bez obrazków, znajomych i podpowiedzi, gdy klucz nie działa. Każda otwarta przeglądarka pyta osobno, więc przy usługach z limitem zapytań zostaw długi `refreshInterval`.
+
+### Ten sam wygląd w oryginalnym Homepage albo w forku
+
+Kod widgetów można dodać do źródeł innego Homepage. Robi to skrypt; potrzebne są Git, Node.js i Docker:
+
+```bash
+git clone --depth 1 https://github.com/spdpcbuild-dev/spdpage.git
+git clone --depth 1 --branch v2.11.0 https://github.com/gethomepage/homepage.git
+cd spdpage
+node scripts/add-to-homepage.mjs ../homepage                       # wszystkie
+node scripts/add-to-homepage.mjs ../homepage steam dozzle extended # albo tylko wybrane
+cd ../homepage
+docker build -t homepage:widgets .
+```
+
+`extended` to rozszerzony wygląd Plex, Jellyfin, Emby, qBittorrent, Immich i Portainer. Potem wpisz `image: homepage:widgets` w swoim pliku compose; konfiguracja zostaje tam, gdzie była. Skrypt został sprawdzony ze źródłami Homepage 2.11.0. W forku, który zmienił te same miejsca, zatrzyma się i poda nazwę pliku.
+
+Nie ma tam formularzy, więc konfigurację wpisuje się ręcznie, jak w przykładach. Kod jest na licencji [GPL-3.0](../../LICENSE), tak jak Homepage: fork, który publikujesz, musi na niej zostać i podawać, skąd pochodzi kod.
+
+Trzeci sposób to zmiana jednej linii, `image`, na [SPDpage](../../README.pl.md): czyta te same pliki.
+
+---
+
+Przydało się? Możesz [postawić mi kawę](https://buymeacoffee.com/spdpc) ☕. Coś nie działa? [Napisz tutaj](https://github.com/spdpcbuild-dev/spdpage/issues).

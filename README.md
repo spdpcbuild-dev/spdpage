@@ -166,20 +166,20 @@ All options: [docs/spdpage.md](docs/spdpage.md) for what SPDpage adds, the [Home
 
 Beyond the widgets of Homepage, SPDpage adds:
 
-- [**HBM**](docs/integrations.md#hbm): successful and failed backups and alarms of HomeLab Backup Manager, on a tile
-- [**NetMap**](docs/integrations.md#netmap): devices in your network, online and offline, on a tile
-- [**PSN**](docs/integrations.md#psn): who is online on PlayStation Network and what they play, trophies and recent games, on a tile
-- [**Steam**](docs/integrations.md#steam): who is online and what they play, level, games and time played, on a tile
-- [**Wargaming**](docs/integrations.md#wargaming) (World of Tanks, Warships, Blitz) and [**Battle.net**](docs/integrations.md#battlenet) (World of Warcraft, Diablo III, StarCraft II): statistics of a player, on a tile
-- [**Xbox**](docs/integrations.md#xbox), [**Nintendo Switch**](docs/integrations.md#nintendo), [**GOG**](docs/integrations.md#gog), [**RetroAchievements**](docs/integrations.md#retroachievements) and [**League of Legends**](docs/integrations.md#riot): what is played, achievements, hours, ranks
-- [**Dozzle**](docs/integrations.md#dozzle): containers that run, fail or have an update, on a tile
-- [**RustDesk**](docs/integrations.md#rustdesk): which computers are online on your own server, with a link to connect
-- [**Extended tiles**](docs/integrations.md#extended-tiles) for Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer
+- [**HBM**](docs/added-widgets/hbm.md): successful and failed backups and alarms of HomeLab Backup Manager, on a tile
+- [**NetMap**](docs/added-widgets/netmap.md): devices in your network, online and offline, on a tile
+- [**PSN**](docs/added-widgets/psn.md): who is online on PlayStation Network and what they play, trophies and recent games, on a tile
+- [**Steam**](docs/added-widgets/steam.md): who is online and what they play, level, games and time played, on a tile
+- [**Wargaming**](docs/added-widgets/wargaming.md) (World of Tanks, Warships, Blitz) and [**Battle.net**](docs/added-widgets/battlenet.md) (World of Warcraft, Diablo III, StarCraft II): statistics of a player, on a tile
+- [**Xbox**](docs/added-widgets/xbox.md), [**Nintendo Switch**](docs/added-widgets/nintendo.md), [**GOG**](docs/added-widgets/gog.md), [**RetroAchievements**](docs/added-widgets/retroachievements.md) and [**League of Legends**](docs/added-widgets/riot.md): what is played, achievements, hours, ranks
+- [**Dozzle**](docs/added-widgets/dozzle.md): containers that run, fail or have an update, on a tile
+- [**RustDesk**](docs/added-widgets/rustdesk.md): which computers are online on your own server, with a link to connect
+- [**Extended tiles**](docs/added-widgets/README.md) for Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer
 - [**Pages for the family**](docs/integrations.md#pages-for-the-family): a simple page at its own address, with large tiles you choose
 - [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
 - [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key
 
-Each one has step-by-step instructions in [docs/integrations.md](docs/integrations.md).
+**[All added widgets](docs/added-widgets/README.md)** have pictures, step-by-step instructions and a configuration for the original Homepage too. The rest is in [docs/integrations.md](docs/integrations.md). The widgets of Homepage itself work without changes and are described in [its documentation](https://gethomepage.dev/widgets/).
 
 ## Monitoring several machines
 
