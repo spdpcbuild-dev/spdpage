@@ -416,19 +416,30 @@ html.spdpage #inner_wrapper > div {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 10px 4px;
-  color: rgb(var(--sp-muted));
-  font-size: 14px;
-  font-weight: 600;
+  margin: 0 10px 4px;
+  padding: 10px 0 6px;
+  border-bottom: 1px solid rgb(var(--sp-line));
+  color: rgb(var(--sp-ink));
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 .sp-pop a {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 0 10px;
+  min-height: 34px;
+  padding: 4px 10px;
   border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.3;
   overflow-wrap: anywhere;
+}
+/* Room for a finger */
+@media (pointer: coarse) {
+  .sp-pop a {
+    min-height: 44px;
+  }
 }
 .sp-pop a:hover {
   background: rgb(var(--sp-tile-hover));
