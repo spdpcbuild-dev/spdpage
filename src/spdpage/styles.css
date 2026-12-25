@@ -1254,10 +1254,12 @@ html:not(.spdpage) {
   aspect-ratio: 16 / 9;
   background: rgb(var(--sp-base));
 }
-.sp-style-new {
+.sp-style-buttons {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  margin: 8px auto 0;
+  gap: 8px;
+  margin: 8px 0 0;
 }
 .sp-style-form .sp-field {
   margin: 8px 0;
@@ -1613,6 +1615,10 @@ html.spdpage .sp-section:has(.sp-calendar) {
 }
 .gaming-person[data-online="true"] .gaming-avatar::after {
   background: #22c55e;
+}
+/* Room for two lines under the name, so a long title does not move the numbers below */
+.gaming .gaming-person[data-main="true"] {
+  min-height: 62px;
 }
 .gaming-person[data-main="true"] :is(img, i) {
   width: 44px;

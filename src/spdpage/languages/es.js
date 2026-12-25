@@ -41,7 +41,8 @@ export const text = {
   page_layout: "Diseño de la página",
   page_access: "Idioma y acceso",
   page_about: "Acerca de SPDpage",
-  themeHint: "Colores y formas de toda la página",
+  themeHint: "Colores y formas de toda la página, con su fondo",
+  styleOverwrite: "Sobrescribir estilo",
   blurHint: "Cuánto se ve el fondo a través de los paneles",
   dimHint: "Hace más legible el texto de la página",
   iconsHint: "Aspecto de los iconos de las aplicaciones",
@@ -313,6 +314,7 @@ export const text = {
   otherIcon: "Icono de aplicación o dirección",
   findIcon: "Buscar un icono",
   findingIcon: "Buscando un icono…",
+  gameIcons: "Icono del juego",
   foundIcons: "Encontrados para esta dirección y nombre:",
   noIconFound: "No se encontró nada. Elige uno abajo o escribe un nombre para buscar.",
   wallpaperTheme: "Según el tema",
@@ -571,4 +573,30 @@ export const forms = {
     "Longitud de la lista (piedras, héroes o partidas): de 0 a 10",
   "Client ID": "Client ID",
   "Client Secret": "Client Secret",
+  "Sign in with a Microsoft account on the page below and create a key. OpenXBL is an unofficial gateway to Xbox: it is free up to 150 questions an hour, and the tile stays below that. The key gives access to your Xbox account, so keep it like a password.":
+    "Inicia sesión con una cuenta de Microsoft en la página de abajo y crea una clave. OpenXBL es una pasarela no oficial a Xbox: gratis hasta 150 consultas por hora, y el mosaico no llega a tanto. La clave da acceso a tu cuenta de Xbox, así que protégela como una contraseña.",
+  "OpenXBL key": "Clave de OpenXBL",
+  "Player: gamertag (empty = the owner of the key)": "Jugador: gamertag (vacío = dueño de la clave)",
+  "Friends: all, or gamertags after commas": "Amigos: all o gamertags separados por comas",
+  "Sign in, open the settings and copy the Web API Key. It is free, official and has no end date.":
+    "Inicia sesión, abre los ajustes y copia la Web API Key. Es gratis, oficial y no caduca.",
+  "Player: name on RetroAchievements": "Jugador: nombre en RetroAchievements",
+  "Others: all (those followed by the owner of the key), or names after commas":
+    "Otros: all (los que sigue el dueño de la clave) o nombres separados por comas",
+  "Sign in on the page below. The development key shown there works for 24 hours, enough for a test. For lasting use press Register Product and choose Personal API Key; Riot accepts it by hand. The tile shows League of Legends.":
+    "Inicia sesión en la página de abajo. La clave de desarrollo que aparece dura 24 horas, suficiente para probar. Para uso permanente pulsa Register Product y elige Personal API Key; Riot la aprueba a mano. El mosaico muestra League of Legends.",
+  "Riot API key": "Clave API de Riot",
+  "Player: Riot ID with its ending, Name#TAG": "Jugador: Riot ID con su final, Nombre#TAG",
+  "Friends: Name#TAG after commas": "Amigos: Nombre#TAG separados por comas",
+  "Last matches shown: 0 to 10": "Últimas partidas mostradas: de 0 a 10",
+  "Nintendo has no public API, so the tile asks an nxapi server. Add your account on the page below and copy the presence address, or run your own server. The public one belongs to a private person, and what you play goes through it. Your user must share its presence with the friend that the server names.":
+    "Nintendo no tiene una API pública, así que el mosaico pregunta a un servidor nxapi. Añade tu cuenta en la página de abajo y copia la dirección de presencia, o usa tu propio servidor. El público es de un particular y por él pasa a qué juegas. Tu usuario debe compartir su presencia con el amigo que indique el servidor.",
+  "Presence address": "Dirección de presencia",
+  "Others: their presence addresses after commas": "Otros: sus direcciones de presencia separadas por comas",
+  "No key is needed. Open the page below and make the profile, games and playtime visible to everyone. GOG has no public API for this, so the tile reads the public page of the profile and may stop working when GOG changes it.":
+    "No hace falta clave. Abre la página de abajo y haz visibles para todos el perfil, los juegos y el tiempo de juego. GOG no tiene una API pública para esto: el mosaico lee la página pública del perfil y puede dejar de funcionar si GOG la cambia.",
+  "Player: name on GOG or the address of the profile": "Jugador: nombre en GOG o dirección del perfil",
+  "Friends: names after commas (their profiles must be public)":
+    "Amigos: nombres separados por comas (sus perfiles deben ser públicos)",
+  "Web API Key": "Web API Key",
 };

@@ -6,6 +6,7 @@ import { join } from "path";
 
 import { http, https } from "follow-redirects";
 
+import { gameIcons } from "spdpage/game-icons";
 import { DATA_DIR, writeAtomic } from "spdpage/server/store";
 import createLogger from "utils/logger";
 
@@ -194,8 +195,8 @@ function keep(data) {
   return `/api/spdpage/icon/${name}`;
 }
 
-async function siteIcon(base, icons) {
-  for (const href of [...icons.slice(0, 4), "/favicon.ico"]) {
+async function siteIcon(base, icons, last = ["/favicon.ico"]) {
+  for (const href of [...icons.slice(0, 4), ...last]) {
     try {
       const inline = href.match(/^data:[^,]*?(;base64)?,(.*)$/is);
       let data;
@@ -246,4 +247,33 @@ export async function findIcons({ href, name }) {
     ...page.names.map((title) => pack(matchWords(title))),
   ];
   return [...new Set(found.filter(Boolean))].slice(0, 6);
+}
+
+// Known addresses first; when a page has moved its pictures, the page itself tells where they are now.
+async function gameIcon({ icon, pictures, page }) {
+  if (icon) return icon;
+  const saved = await siteIcon(page, pictures, []);
+  if (saved) return saved;
+  try {
+    const answer = await download(page, 1024 * 1024);
+    return await siteIcon(answer.url, readPage(answer.body.toString("utf8")).icons);
+  } catch {
+    return null;
+  }
+}
+
+const gameMemory = new Map(); // a found picture stays the same until a restart
+
+// The icons to choose from for a widget of a game network, as [{ name, game, icon }].
+export async function findGameIcons(type) {
+  const known = Object.hasOwn(gameIcons, type) ? gameIcons[type] : [];
+  const found = await Promise.all(
+    known.map(async (entry) => {
+      const kept = gameMemory.get(entry);
+      const icon = kept && listSiteIcons().includes(kept.split("/").at(-1)) ? kept : await gameIcon(entry);
+      if (icon && entry.page) gameMemory.set(entry, icon);
+      return { name: entry.name, game: entry.game ?? null, icon };
+    }),
+  );
+  return found.filter(({ icon }) => icon);
 }

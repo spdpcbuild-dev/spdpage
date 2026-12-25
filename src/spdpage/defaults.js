@@ -27,6 +27,7 @@ export const defaults = {
   clock: "auto",
   scale: 100,
   styles: [], // looks saved under a name: theme, wallpaper, blur, dim and icons
+  style: "", // the name of the one chosen last
 };
 
 const choices = {
@@ -98,6 +99,7 @@ export function normalizeAppearance(input, base = defaults) {
     hostsEvery: clamp(source.hostsEvery ?? base.hostsEvery, 10, base.hostsEvery),
   };
   if (source.styles !== undefined) result.styles = normalizeStyles(source.styles);
+  if (typeof source.style === "string") result.style = source.style.trim().slice(0, 40);
   if (scales.includes(Number(source.scale))) result.scale = Number(source.scale);
   if (source.menuOrder !== undefined) result.menuOrder = normalizeMenuOrder(source.menuOrder);
   if (typeof source.theme === "string" && idPattern.test(source.theme)) result.theme = source.theme;

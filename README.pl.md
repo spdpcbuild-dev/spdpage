@@ -171,6 +171,7 @@ Poza widżetami z Homepage SPDpage dodaje:
 - [**PSN**](docs/integrations.pl.md#psn): kto jest online w PlayStation Network i w co gra, trofea i ostatnie gry, na kaflu
 - [**Steam**](docs/integrations.pl.md#steam): kto jest online i w co gra, poziom, gry i czas gry, na kaflu
 - [**Wargaming**](docs/integrations.pl.md#wargaming) (World of Tanks, Warships, Blitz) i [**Battle.net**](docs/integrations.pl.md#battlenet) (World of Warcraft, Diablo III, StarCraft II): statystyki gracza, na kaflu
+- [**Xbox**](docs/integrations.pl.md#xbox), [**Nintendo Switch**](docs/integrations.pl.md#nintendo), [**GOG**](docs/integrations.pl.md#gog), [**RetroAchievements**](docs/integrations.pl.md#retroachievements) i [**League of Legends**](docs/integrations.pl.md#riot): w co się gra, osiągnięcia, godziny, rangi
 - [**Hosty z Beszela**](docs/integrations.pl.md#hosty-z-beszela) i [**hosty z Glances**](docs/integrations.pl.md#hosty-z-glances): procesor, pamięć, temperatura i każdy dysk nawet 10 maszyn
 - [**Pogoda po miejscowości**](docs/integrations.pl.md#pogoda-po-miejscowości): bez współrzędnych i bez klucza
 

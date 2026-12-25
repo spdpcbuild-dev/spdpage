@@ -12,6 +12,11 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 | [Steam](#steam)                             | service tile            | who plays what, level, games and time played                     | free API key                |
 | [Wargaming](#wargaming)                     | service tile            | World of Tanks, Warships and Blitz: battles, victories, vehicles | free application ID         |
 | [Battle.net](#battlenet)                    | service tile            | World of Warcraft, Diablo III, StarCraft II                      | free client ID and secret   |
+| [Xbox](#xbox)                               | service tile            | who plays what, gamerscore, achievements, recent games           | free OpenXBL key            |
+| [RetroAchievements](#retroachievements)     | service tile            | points, place, games mastered and beaten                         | free API key                |
+| [Riot](#riot)                               | service tile            | League of Legends: rank, victories, last matches                 | free API key                |
+| [Nintendo](#nintendo)                       | service tile            | Nintendo Switch: what is played now and for how long             | address from nxapi          |
+| [GOG](#gog)                                 | service tile            | games, hours, achievements, recent games                         | none, a public profile      |
 | [Beszel hosts](#beszel-hosts)               | hosts panel             | processor, memory, temperature, uptime, every disk               | login and password          |
 | [Glances hosts](#glances-hosts)             | hosts panel             | the same                                                         | address, and a login if set |
 | [Drive health (SMART)](#drive-health-smart) | hosts panel             | state of each drive and signs of a coming failure                | Beszel or Scrutiny          |
@@ -156,7 +161,7 @@ World of Tanks, World of Warships and World of Tanks Blitz: battles, victories, 
 
 **1. Get the application ID.** Sign in at <https://developers.wargaming.net/applications/> with your Wargaming account and add an application. Choose the **Standalone** type: a server application works only from addresses entered there, and a home address often changes.
 
-**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Wargaming.net**, enter the ID, choose the game and the region, enter the nickname and save. For a second game add a second shortcut with the same ID.
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Wargaming.net**, enter the ID, choose the game and the region, enter the nickname and save. For a second game add a second shortcut with the same ID. Under **Icon of the game** choose the original icon; it follows the game you pick. Your server downloads it once from the official page and keeps it.
 
 ```yaml
 - Games:
@@ -217,6 +222,148 @@ A character of World of Warcraft, a profile of Diablo III or of StarCraft II. Th
 | StarCraft II      | `league` (1v1), `matches`, `seasonMatches`, `points` (achievements)      | last matches                    |
 
 **If it does not work:** Blizzard forgets characters that nobody has played for a long time; sign in to the game once. A Diablo III profile appears after a hero has been played online.
+
+### Xbox
+
+Who is online and what they play, gamerscore, achievements and recently played games with hours. Microsoft gives no such API to private persons, so the tile asks [OpenXBL](https://xbl.io), an unofficial gateway, and only reads.
+
+**1. Get the key.** Sign in at <https://xbl.io/console> with a Microsoft account and create an API key. The free plan gives 150 questions an hour; a tile asks about 50, no matter how many browsers are open, so one key is enough for two tiles. The key opens the Xbox account it was created with, and what you play goes through OpenXBL; a separate free account that is only a friend of the players is the safer way.
+
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Xbox**, enter the key and save. Without a player the tile shows the owner of the key.
+
+```yaml
+- Games:
+    - Xbox:
+        widget:
+          type: xbox
+          key: YOUR_OPENXBL_KEY
+          player: Gamertag # optional
+          friends: all # optional: all or gamertags after commas
+          games: 3 # optional, 0 to 10
+```
+
+| Field           | Meaning                                    | By default |
+| --------------- | ------------------------------------------ | ---------- |
+| `score`         | Gamerscore                                 | yes        |
+| `achievements`  | achievements unlocked                      | yes        |
+| `games`         | games ever played                          | yes        |
+| `friendsOnline` | friends online, only when `friends` is set | yes        |
+
+**Good to know:** the presence refreshes every 3 minutes and the games every 15. Friends are always those of the owner of the key. Some games do not report hours.
+
+### RetroAchievements
+
+Points, place in the ranking, games mastered and beaten, and the last games with their achievements. The tile uses the official [RetroAchievements API](https://api-docs.retroachievements.org) and only reads.
+
+**1. Get the key.** Sign in, open <https://retroachievements.org/settings> and copy the **Web API Key**. It is free and has no end date.
+
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **RetroAchievements**, enter the key and the name of the player and save.
+
+```yaml
+- Games:
+    - RetroAchievements:
+        widget:
+          type: retroachievements
+          key: YOUR_WEB_API_KEY
+          player: Name
+          friends: all # optional: all (those you follow) or names after commas
+          games: 3 # optional, 0 to 10
+```
+
+| Field        | Meaning                             | By default |
+| ------------ | ----------------------------------- | ---------- |
+| `points`     | points in the hardcore mode         | yes        |
+| `rank`       | place in the ranking                | yes        |
+| `mastered`   | games with all achievements         | yes        |
+| `beaten`     | games beaten                        | yes        |
+| `softcore`   | points in the softcore mode         | no         |
+| `truePoints` | RetroPoints, weighted by difficulty | no         |
+
+**Good to know:** the site does not tell who plays now. Somebody whose game was seen in the last 10 minutes is shown as playing.
+
+### Riot
+
+League of Legends: rank, league points, victories, level and the last matches with champions; for friends also whether they are in a match. The tile uses the official [Riot Games API](https://developer.riotgames.com) and only reads.
+
+**1. Get the key.** Sign in at <https://developer.riotgames.com>. The development key on the first page works for **24 hours**, enough for a test. For lasting use press **Register Product**, choose **Personal API Key** and describe the use in a sentence; Riot accepts it by hand, which may take some days.
+
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Riot Games**, enter the key, the Riot ID with its ending (`Name#TAG`) and the region, and save.
+
+```yaml
+- Games:
+    - League of Legends:
+        widget:
+          type: riot
+          key: RGAPI-…
+          player: Name#TAG
+          region: eun1 # eun1, euw1, na1, br1, la1, la2, tr1, ru, me1, kr, jp1, oc1, sg2, tw2, vn2
+          friends: Name#TAG, Name#TAG # optional
+          games: 3 # optional, 0 to 10
+```
+
+| Field     | Meaning                                    | By default |
+| --------- | ------------------------------------------ | ---------- |
+| `rank`    | Solo/Duo rank                              | yes        |
+| `lp`      | league points                              | yes        |
+| `winRate` | share of victories in Solo/Duo this season | yes        |
+| `level`   | level of the account                       | yes        |
+| `matches` | Solo/Duo matches this season               | no         |
+| `flex`    | Flex rank                                  | no         |
+
+**Good to know:** Riot tells who is in a match, not who is online, so friends outside a match show their rank. The friends must play in the same region. Valorant is not there: Riot does not give its statistics to personal keys.
+
+SPDpage is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.
+
+### Nintendo
+
+What is played on a Nintendo Switch now, the time spent in that game and when it was played first. Nintendo has no public API, so the tile asks a presence server of [nxapi](https://github.com/samuelthomas2774/nxapi), an open source project, and only reads.
+
+**1. Get the presence address.** Register at <https://nxapi-auth.fancy.org.uk>, add your Nintendo Switch account as described there and copy the address, `https://nxapi-presence.fancy.org.uk/api/presence/…`. On the console allow the friend named there to see your online status. This server belongs to a private person, and what you play goes through it; you can also run nxapi yourself and enter the address of your own server.
+
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Nintendo Switch**, enter the address and save.
+
+```yaml
+- Games:
+    - Nintendo Switch:
+        widget:
+          type: nintendo
+          url: https://nxapi-presence.fancy.org.uk/api/presence/0123456789abcdef
+          friends: https://…, https://… # optional, presence addresses of others
+```
+
+| Field    | Meaning                         | By default |
+| -------- | ------------------------------- | ---------- |
+| `played` | time spent in the present game  | yes        |
+| `first`  | when this game was played first | yes        |
+| `since`  | since when it is played now     | yes        |
+
+**Good to know:** the numbers belong to the game that is running, so there are dashes when nobody plays. Nintendo gives no history of games.
+
+### GOG
+
+Number of games, hours, achievements and recently played games. No key is needed. GOG has no public API for this, so the tile reads the public page of the profile; when GOG changes the page, the tile may stop working until it is corrected.
+
+**1. Open the profile to everyone.** Sign in, open <https://www.gog.com/account/settings/privacy> and let everyone see the profile, the games and the playtime. Check it in a private window: `https://www.gog.com/u/YourName`.
+
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **GOG**, enter the name and save.
+
+```yaml
+- Games:
+    - GOG:
+        widget:
+          type: gog
+          player: Name
+          friends: Name1, Name2 # optional
+          games: 3 # optional, 0 to 10
+```
+
+| Field          | Meaning               | By default |
+| -------------- | --------------------- | ---------- |
+| `games`        | games owned           | yes        |
+| `played`       | hours played          | yes        |
+| `achievements` | achievements unlocked | yes        |
+
+**Good to know:** hours count only games started through GOG Galaxy. The data refreshes every 15 minutes, and GOG does not tell who is online.
 
 ## Hosts panel
 

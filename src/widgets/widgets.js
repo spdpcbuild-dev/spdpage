@@ -48,6 +48,7 @@ import gitea from "./gitea/widget";
 import gitlab from "./gitlab/widget";
 import glances from "./glances/widget";
 import gluetun from "./gluetun/widget";
+import gog from "./gog/widget";
 import gotify from "./gotify/widget";
 import grafana from "./grafana/widget";
 import hbm from "./hbm/widget";
@@ -89,6 +90,7 @@ import netdata from "./netdata/widget";
 import netmap from "./netmap/widget";
 import nextcloud from "./nextcloud/widget";
 import nextdns from "./nextdns/widget";
+import nintendo from "./nintendo/widget";
 import npm from "./npm/widget";
 import ntfy from "./ntfy/widget";
 import nzbget from "./nzbget/widget";
@@ -122,6 +124,8 @@ import qnap from "./qnap/widget";
 import qui from "./qui/widget";
 import radarr from "./radarr/widget";
 import readarr from "./readarr/widget";
+import retroachievements from "./retroachievements/widget";
+import riot from "./riot/widget";
 import romm from "./romm/widget";
 import rutorrent from "./rutorrent/widget";
 import sabnzbd from "./sabnzbd/widget";
@@ -164,6 +168,7 @@ import wargaming from "./wargaming/widget";
 import watchtower from "./watchtower/widget";
 import wgeasy from "./wgeasy/widget";
 import whatsupdocker from "./whatsupdocker/widget";
+import xbox from "./xbox/widget";
 import xteve from "./xteve/widget";
 import yourspotify from "./yourspotify/widget";
 import zabbix from "./zabbix/widget";
@@ -218,6 +223,7 @@ const widgets = {
   gitlab,
   glances,
   gluetun,
+  gog,
   gotify,
   grafana,
   hbm,
@@ -262,6 +268,7 @@ const widgets = {
   netdata,
   nextcloud,
   nextdns,
+  nintendo,
   npm,
   ntfy,
   nzbget,
@@ -297,6 +304,8 @@ const widgets = {
   qui,
   radarr,
   readarr,
+  retroachievements,
+  riot,
   romm,
   rutorrent,
   sabnzbd,
@@ -340,6 +349,7 @@ const widgets = {
   watchtower,
   wgeasy,
   whatsupdocker,
+  xbox,
   xteve,
   yourspotify,
   zabbix,

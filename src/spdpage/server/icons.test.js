@@ -80,3 +80,56 @@ describe("findIcons", () => {
     expect(await icons.findIcons({ name: "Zzyzx", href: "http://127.0.0.1:1/" })).toEqual([]);
   });
 });
+
+describe("findGameIcons", () => {
+  it("offers icons for every tile of a game network, from the pack where it has them", async () => {
+    const { gameIcons } = await import("spdpage/game-icons");
+    const { hasIcon, packName } = await import("spdpage/icon-names");
+    for (const type of [
+      "psn",
+      "steam",
+      "wargaming",
+      "battlenet",
+      "xbox",
+      "retroachievements",
+      "riot",
+      "nintendo",
+      "gog",
+    ])
+      expect(gameIcons[type].length).toBeGreaterThan(0);
+    for (const { icon, pictures, page } of Object.values(gameIcons).flat()) {
+      if (icon) expect(hasIcon(packName(icon))).toBe(true);
+      else for (const address of [...pictures, page]) expect(address).toMatch(/^https:/);
+    }
+    expect(gameIcons.wargaming.map(({ game }) => game)).toEqual(["wot", "wows", "wotb", undefined]);
+    expect(await icons.findGameIcons("steam")).toEqual([{ name: "Steam", game: null, icon: "steam.png" }]);
+    expect(await icons.findGameIcons("constructor")).toEqual([]);
+  });
+
+  it("keeps the picture, and asks the page when the picture has moved", async () => {
+    const href = await serve({
+      "/a.png": png,
+      "/": '<link rel="icon" href="/b.png">',
+      "/b.png": Buffer.concat([png, png]),
+    });
+    vi.resetModules();
+    vi.doMock("spdpage/game-icons", () => ({
+      gameIcons: {
+        test: [
+          { name: "Direct", game: "a", pictures: [`${href}a.png`], page: `${href}none` },
+          { name: "Moved", pictures: [`${href}old.png`], page: href },
+          { name: "Gone", pictures: [`${href}old.png`], page: `${href}none` },
+        ],
+      },
+    }));
+    const fresh = await import("./icons");
+    const found = await fresh.findGameIcons("test");
+    vi.doUnmock("spdpage/game-icons");
+    expect(found.map(({ name }) => name)).toEqual(["Direct", "Moved"]);
+    expect(new Set(found.map(({ icon }) => icon)).size).toBe(2);
+    expect(found[0].icon).toMatch(/^\/api\/spdpage\/icon\/[a-f0-9]{16}\.png$/);
+    server.close();
+    server = null;
+    expect(await fresh.findGameIcons("test")).toEqual(found);
+  });
+});

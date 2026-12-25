@@ -1453,6 +1453,32 @@
     "fields": ["public_ip", "region", "country", "port_forwarded"],
     "help": "Note that to use the api key method, you must add the route GET /v1/publicip/ip to the routes array in your Gluetun config.toml."
   },
+  "gog": {
+    "title": "GOG",
+    "page": "gog",
+    "options": [
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "Name"
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "Name1, Name2",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": ["games", "played", "achievements"],
+    "help": "The profile must be public.",
+    "link": "https://www.gog.com/account/settings/privacy"
+  },
   "gotify": {
     "title": "Gotify",
     "page": "gotify",
@@ -2437,6 +2463,26 @@
     "fields": [],
     "help": "Api key is found under Account > API, profile ID is found under Setup > Endpoints > ID"
   },
+  "nintendo": {
+    "title": "Nintendo Switch",
+    "page": "nintendo",
+    "options": [
+      {
+        "name": "url",
+        "kind": "string",
+        "example": "https://nxapi-presence.fancy.org.uk/api/presence/…"
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "https://…, https://…",
+        "optional": true
+      }
+    ],
+    "fields": ["played", "first", "since"],
+    "help": "Copy the presence address from nxapi.",
+    "link": "https://nxapi-auth.fancy.org.uk"
+  },
   "npm": {
     "title": "Nginx Proxy Manager",
     "page": "nginx-proxy-manager",
@@ -3290,6 +3336,92 @@
     ],
     "fields": ["wanted", "queued", "books"],
     "help": "Find your API key under Settings > General."
+  },
+  "retroachievements": {
+    "title": "RetroAchievements",
+    "page": "retroachievements",
+    "options": [
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "32 characters",
+        "secret": true
+      },
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "Name"
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "all",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": ["points", "rank", "mastered", "beaten", "softcore", "truePoints"],
+    "help": "Copy the Web API Key from the settings.",
+    "link": "https://retroachievements.org/settings"
+  },
+  "riot": {
+    "title": "Riot Games",
+    "page": "riot",
+    "options": [
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "RGAPI-…",
+        "secret": true
+      },
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "Name#TAG"
+      },
+      {
+        "name": "region",
+        "kind": "string",
+        "example": "eun1",
+        "choices": [
+          ["eun1", "Europe Nordic & East"],
+          ["euw1", "Europe West"],
+          ["na1", "North America"],
+          ["br1", "Brazil"],
+          ["la1", "Latin America North"],
+          ["la2", "Latin America South"],
+          ["tr1", "Türkiye"],
+          ["ru", "Russia"],
+          ["me1", "Middle East"],
+          ["kr", "Korea"],
+          ["jp1", "Japan"],
+          ["oc1", "Oceania"],
+          ["sg2", "Southeast Asia"],
+          ["tw2", "Taiwan"],
+          ["vn2", "Vietnam"]
+        ]
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "Name#TAG, Name#TAG",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": ["rank", "lp", "winRate", "level", "matches", "flex"],
+    "help": "Get a key from the developer portal.",
+    "link": "https://developer.riotgames.com"
   },
   "romm": {
     "title": "Romm",
@@ -4463,6 +4595,39 @@
       }
     ],
     "fields": ["monitoring", "updates"]
+  },
+  "xbox": {
+    "title": "Xbox",
+    "page": "xbox",
+    "options": [
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "OpenXBL key",
+        "secret": true
+      },
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "Gamertag",
+        "optional": true
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "all",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": ["score", "achievements", "games", "friendsOnline"],
+    "help": "Create a free key at OpenXBL.",
+    "link": "https://xbl.io/console"
   },
   "xteve": {
     "title": "Xteve",

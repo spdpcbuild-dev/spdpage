@@ -41,7 +41,8 @@ export const text = {
   page_layout: "Disposizione della pagina",
   page_access: "Lingua e accesso",
   page_about: "Informazioni su SPDpage",
-  themeHint: "Colori e forme di tutta la pagina",
+  themeHint: "Colori e forme di tutta la pagina, con il loro sfondo",
+  styleOverwrite: "Sovrascrivi stile",
   blurHint: "Quanto lo sfondo traspare dai pannelli",
   dimHint: "Rende più leggibile il testo della pagina",
   iconsHint: "Aspetto delle icone delle applicazioni",
@@ -312,6 +313,7 @@ export const text = {
   otherIcon: "Icona di un’applicazione o indirizzo",
   findIcon: "Trova un’icona",
   findingIcon: "Ricerca di un’icona…",
+  gameIcons: "Icona del gioco",
   foundIcons: "Trovate per questo indirizzo e nome:",
   noIconFound: "Nessun risultato. Scegline una sotto o scrivi un nome da cercare.",
   wallpaperTheme: "Segui il tema",
@@ -570,4 +572,30 @@ export const forms = {
   "Length of the list (keys, heroes or matches): 0 to 10": "Lunghezza dell’elenco (chiavi, eroi o partite): da 0 a 10",
   "Client ID": "Client ID",
   "Client Secret": "Client Secret",
+  "Sign in with a Microsoft account on the page below and create a key. OpenXBL is an unofficial gateway to Xbox: it is free up to 150 questions an hour, and the tile stays below that. The key gives access to your Xbox account, so keep it like a password.":
+    "Accedi con un account Microsoft alla pagina qui sotto e crea una chiave. OpenXBL è un accesso non ufficiale a Xbox: gratis fino a 150 richieste all’ora, e il riquadro resta sotto. La chiave apre il tuo account Xbox, quindi custodiscila come una password.",
+  "OpenXBL key": "Chiave OpenXBL",
+  "Player: gamertag (empty = the owner of the key)": "Giocatore: gamertag (vuoto = proprietario della chiave)",
+  "Friends: all, or gamertags after commas": "Amici: all oppure gamertag separati da virgole",
+  "Sign in, open the settings and copy the Web API Key. It is free, official and has no end date.":
+    "Accedi, apri le impostazioni e copia la Web API Key. È gratuita, ufficiale e non scade.",
+  "Player: name on RetroAchievements": "Giocatore: nome su RetroAchievements",
+  "Others: all (those followed by the owner of the key), or names after commas":
+    "Altri: all (seguiti dal proprietario della chiave) oppure nomi separati da virgole",
+  "Sign in on the page below. The development key shown there works for 24 hours, enough for a test. For lasting use press Register Product and choose Personal API Key; Riot accepts it by hand. The tile shows League of Legends.":
+    "Accedi alla pagina qui sotto. La chiave di sviluppo mostrata dura 24 ore, quanto basta per una prova. Per l’uso stabile premi Register Product e scegli Personal API Key; Riot la approva a mano. Il riquadro mostra League of Legends.",
+  "Riot API key": "Chiave API Riot",
+  "Player: Riot ID with its ending, Name#TAG": "Giocatore: Riot ID con la parte finale, Nome#TAG",
+  "Friends: Name#TAG after commas": "Amici: Nome#TAG separati da virgole",
+  "Last matches shown: 0 to 10": "Ultime partite mostrate: da 0 a 10",
+  "Nintendo has no public API, so the tile asks an nxapi server. Add your account on the page below and copy the presence address, or run your own server. The public one belongs to a private person, and what you play goes through it. Your user must share its presence with the friend that the server names.":
+    "Nintendo non ha un’API pubblica, quindi il riquadro chiede a un server nxapi. Aggiungi l’account alla pagina qui sotto e copia l’indirizzo di presenza, oppure usa un tuo server. Quello pubblico è di un privato e vede a cosa giochi. L’utente deve condividere la presenza con l’amico indicato dal server.",
+  "Presence address": "Indirizzo di presenza",
+  "Others: their presence addresses after commas": "Altri: i loro indirizzi di presenza separati da virgole",
+  "No key is needed. Open the page below and make the profile, games and playtime visible to everyone. GOG has no public API for this, so the tile reads the public page of the profile and may stop working when GOG changes it.":
+    "Non serve alcuna chiave. Apri la pagina qui sotto e rendi visibili a tutti profilo, giochi e tempo di gioco. GOG non ha un’API pubblica per questo: il riquadro legge la pagina pubblica del profilo e può smettere di funzionare se GOG la cambia.",
+  "Player: name on GOG or the address of the profile": "Giocatore: nome su GOG o indirizzo del profilo",
+  "Friends: names after commas (their profiles must be public)":
+    "Amici: nomi separati da virgole (i loro profili devono essere pubblici)",
+  "Web API Key": "Web API Key",
 };

@@ -80,6 +80,70 @@ export const integrations = {
       ],
     },
   },
+  xbox: {
+    help: [
+      "Sign in with a Microsoft account on the page below and create a key. OpenXBL is an unofficial gateway to Xbox: it is free up to 150 questions an hour, and the tile stays below that. The key gives access to your Xbox account, so keep it like a password.",
+      "Zaloguj się kontem Microsoft na stronie poniżej i utwórz klucz. OpenXBL to nieoficjalna bramka do Xboksa: za darmo do 150 zapytań na godzinę, a kafel mieści się w tym limicie. Klucz daje dostęp do Twojego konta Xbox, więc chroń go jak hasło.",
+    ],
+    labels: {
+      key: ["OpenXBL key", "Klucz OpenXBL"],
+      player: ["Player: gamertag (empty = the owner of the key)", "Gracz: gamertag (puste = właściciel klucza)"],
+      friends: ["Friends: all, or gamertags after commas", "Znajomi: all albo gamertagi po przecinku"],
+      games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
+    },
+  },
+  retroachievements: {
+    help: [
+      "Sign in, open the settings and copy the Web API Key. It is free, official and has no end date.",
+      "Zaloguj się, otwórz ustawienia i skopiuj Web API Key. Jest darmowy, oficjalny i nie wygasa.",
+    ],
+    labels: {
+      key: ["Web API Key", "Web API Key"],
+      player: ["Player: name on RetroAchievements", "Gracz: nazwa w RetroAchievements"],
+      friends: [
+        "Others: all (those followed by the owner of the key), or names after commas",
+        "Inni: all (obserwowani przez właściciela klucza) albo nazwy po przecinku",
+      ],
+      games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
+    },
+  },
+  riot: {
+    help: [
+      "Sign in on the page below. The development key shown there works for 24 hours, enough for a test. For lasting use press Register Product and choose Personal API Key; Riot accepts it by hand. The tile shows League of Legends.",
+      "Zaloguj się na stronie poniżej. Widoczny tam klucz deweloperski działa 24 godziny, akurat na próbę. Na stałe naciśnij Register Product i wybierz Personal API Key; Riot zatwierdza go ręcznie. Kafel pokazuje League of Legends.",
+    ],
+    labels: {
+      key: ["Riot API key", "Klucz API Riot"],
+      player: ["Player: Riot ID with its ending, Name#TAG", "Gracz: Riot ID z końcówką, Nazwa#TAG"],
+      region: ["Region", "Region"],
+      friends: ["Friends: Name#TAG after commas", "Znajomi: Nazwa#TAG po przecinku"],
+      games: ["Last matches shown: 0 to 10", "Ile pokazać ostatnich meczów: od 0 do 10"],
+    },
+  },
+  nintendo: {
+    help: [
+      "Nintendo has no public API, so the tile asks an nxapi server. Add your account on the page below and copy the presence address, or run your own server. The public one belongs to a private person, and what you play goes through it. Your user must share its presence with the friend that the server names.",
+      "Nintendo nie ma publicznego API, więc kafel pyta serwer nxapi. Dodaj konto na stronie poniżej i skopiuj adres obecności albo uruchom własny serwer. Publiczny należy do osoby prywatnej i to przez niego przechodzi informacja, w co grasz. Twój użytkownik musi udostępniać obecność znajomemu wskazanemu przez serwer.",
+    ],
+    labels: {
+      url: ["Presence address", "Adres obecności"],
+      friends: ["Others: their presence addresses after commas", "Inni: ich adresy obecności po przecinku"],
+    },
+  },
+  gog: {
+    help: [
+      "No key is needed. Open the page below and make the profile, games and playtime visible to everyone. GOG has no public API for this, so the tile reads the public page of the profile and may stop working when GOG changes it.",
+      "Klucz nie jest potrzebny. Otwórz stronę poniżej i ustaw profil, gry oraz czas gry jako widoczne dla wszystkich. GOG nie ma do tego publicznego API, więc kafel czyta publiczną stronę profilu i może przestać działać, gdy GOG ją zmieni.",
+    ],
+    labels: {
+      player: ["Player: name on GOG or the address of the profile", "Gracz: nazwa w GOG albo adres profilu"],
+      friends: [
+        "Friends: names after commas (their profiles must be public)",
+        "Znajomi: nazwy po przecinku (ich profile muszą być publiczne)",
+      ],
+      games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
+    },
+  },
 };
 
 export const guideFor = (type, language) =>

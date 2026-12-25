@@ -12,6 +12,7 @@ import {
   MdInfoOutline,
   MdLanguage,
   MdPalette,
+  MdSave,
   MdTune,
   MdUpload,
 } from "react-icons/md";
@@ -68,18 +69,20 @@ function WallpaperLink({ upload }) {
 }
 
 // One setting: what it is on the left, the control on the right.
+const withWall = ["theme", "wallpaper"];
+const themeLook = (id) => ({ theme: id, wallpaper: "theme" });
 const differs = (left, right, name) => JSON.stringify(left[name]) !== JSON.stringify(right[name]);
 
 // "sets" names the settings of a card: once one is changed, the card gets its own buttons to save it or to go back.
 // After saving, the button to go back stays and brings back what was there before. "form" does the same for a card
-// whose setting is kept elsewhere.
-function Card({ label, hint, wide, sets = [], form, children }) {
+// whose setting is kept elsewhere. "undoes" names more settings to bring back with them.
+function Card({ label, hint, wide, sets = [], undoes = sets, form, children }) {
   const text = useText();
   const { appearance, saved, previous, status, saveOnly, undoOnly, discardOnly } = useAppearance();
   const changed = form ? form.changed : sets.some((name) => differs(appearance, saved, name));
   const undoable = form ? form.undoable : changed || sets.some((name) => name in previous);
   const saving = status === "saving" || Boolean(form?.busy);
-  const undo = form?.undo ?? (() => (changed ? discardOnly(sets) : undoOnly(sets)));
+  const undo = form?.undo ?? (() => (changed ? discardOnly(sets) : undoOnly(undoes)));
   const store = form?.save ?? (() => saveOnly(sets));
   return (
     <div className="sp-card" data-wide={wide} data-changed={changed} role="group" aria-label={label}>
@@ -130,20 +133,32 @@ function Pick({ label, value, options, disabled, onChange }) {
   );
 }
 
-// The present look kept under a name. A click brings it back at once, for all devices.
+// The present look kept under a name. A click brings it back at once, for all devices. When the look has changed since
+// then, the chosen style can be overwritten with it.
 function Styles({ thumbOf }) {
   const text = useText();
   const { appearance, access, change, saveOnly } = useAppearance();
   const [name, setName] = useState(null);
   const { styles } = appearance;
   const now = JSON.stringify(lookOf(appearance));
-  const keep = (next) => {
-    change({ styles: next });
-    saveOnly(["styles"]);
+  const chosen = styles.find((style) => style.name === appearance.style);
+  const keep = (next, style = appearance.style) => {
+    change({ styles: next, style });
+    saveOnly(["styles", "style"]);
+  };
+  // The same name again replaces the style. What was only a preview is saved with it.
+  const put = (title) => {
+    const style = { name: title, ...lookOf(appearance) };
+    const known = styles.some((other) => other.name === title);
+    change({
+      styles: known ? styles.map((other) => (other.name === title ? style : other)) : [...styles, style],
+      style: title,
+    });
+    saveOnly(["styles", "style", ...lookKeys]);
   };
   if (!styles.length && access !== "open") return null;
   return (
-    <Card label={text("styles")} hint={text("stylesHint")} wide>
+    <Card label={text("styles")} sets={["styles"]} hint={text("stylesHint")} wide>
       {styles.length > 0 && (
         <div className="sp-walls">
           {styles.map((style) => (
@@ -152,8 +167,8 @@ function Styles({ thumbOf }) {
                 type="button"
                 aria-pressed={JSON.stringify(lookOf(style)) === now}
                 onClick={() => {
-                  change(lookOf(style));
-                  saveOnly(lookKeys);
+                  change({ ...lookOf(style), style: style.name });
+                  saveOnly([...lookKeys, "style"]);
                 }}
               >
                 {thumbOf(style)}
@@ -164,7 +179,12 @@ function Styles({ thumbOf }) {
                   type="button"
                   className="sp-remove"
                   aria-label={`${text("styleRemove")}: ${style.name}`}
-                  onClick={() => keep(styles.filter((other) => other !== style))}
+                  onClick={() =>
+                    keep(
+                      styles.filter((other) => other !== style),
+                      style === chosen ? "" : appearance.style,
+                    )
+                  }
                 >
                   <MdDelete />
                 </button>
@@ -174,21 +194,25 @@ function Styles({ thumbOf }) {
         </div>
       )}
       {access === "open" && name === null && (
-        <button type="button" className="sp-button sp-style-new" onClick={() => setName("")}>
-          <MdBookmarkAdd aria-hidden="true" />
-          {text("styleSave")}
-        </button>
+        <div className="sp-style-buttons">
+          {chosen && JSON.stringify(lookOf(chosen)) !== now && (
+            <button type="button" className="sp-button sp-primary" onClick={() => put(chosen.name)}>
+              <MdSave aria-hidden="true" />
+              {text("styleOverwrite")}: {chosen.name}
+            </button>
+          )}
+          <button type="button" className="sp-button" onClick={() => setName("")}>
+            <MdBookmarkAdd aria-hidden="true" />
+            {text("styleSave")}
+          </button>
+        </div>
       )}
       {access === "open" && name !== null && (
         <form
           className="sp-style-form"
           onSubmit={(event) => {
             event.preventDefault();
-            const title = name.trim();
-            // The same name again replaces the style.
-            const style = { name: title, ...lookOf(appearance) };
-            const known = styles.some((other) => other.name === title);
-            keep(known ? styles.map((other) => (other.name === title ? style : other)) : [...styles, style]);
+            put(name.trim());
             setName(null);
           }}
         >
@@ -303,7 +327,11 @@ export default function AppearancePanel({ first = null, onClose }) {
     removeUpload,
   } = useAppearance();
   const panel = useRef(null);
-  const several = Object.keys(appearance).filter((name) => differs(appearance, saved, name)).length;
+  // A theme brings its wallpaper, so both are saved and taken back together.
+  const newTheme = differs(appearance, saved, "theme");
+  const several = Object.keys(appearance).filter(
+    (name) => differs(appearance, saved, name) && !(newTheme && name === "wallpaper"),
+  ).length;
   const wide = useSyncExternalStore(watchWidth, isWide, () => true);
   const [chosen, setPage] = useState(first);
   // A phone starts with the list of pages, a wide screen with the first page beside it.
@@ -351,7 +379,9 @@ export default function AppearancePanel({ first = null, onClose }) {
   const thumbOf = (style) => {
     const own = themes.find((item) => item.id === style.theme);
     const id = style.wallpaper === "theme" && own?.wallpaper ? `builtin:${own.wallpaper}` : style.wallpaper;
-    const url = wallpapers.find(([known]) => known === id)?.[2];
+    // A theme of one's own keeps its picture beside its file.
+    const file = style.wallpaper === "theme" && own?.wallpaper?.includes(".") && `${own.base}/${own.wallpaper}`;
+    const url = file || wallpapers.find(([known]) => known === id)?.[2];
     // eslint-disable-next-line @next/next/no-img-element
     return url ? <img src={url} alt="" loading="lazy" /> : <i className="sp-no-wall" aria-hidden="true" />;
   };
@@ -362,16 +392,16 @@ export default function AppearancePanel({ first = null, onClose }) {
   const lookPage = (
     <>
       <Styles thumbOf={thumbOf} />
-      <Card label={text("theme")} sets={["theme"]} hint={text("themeHint")}>
+      <Card label={text("theme")} sets={newTheme ? withWall : ["theme"]} undoes={withWall} hint={text("themeHint")}>
         <Segments
           value={appearance.theme}
           options={[...themes.map((item) => [item.id, item.name]), ["classic", text("classic")]]}
-          onChange={(id) => change({ theme: id })}
+          onChange={(id) => id !== appearance.theme && change(id === "classic" ? { theme: id } : themeLook(id))}
         />
       </Card>
       {!classic && (
         <>
-          <Card label={text("wallpaper")} sets={["wallpaper"]} wide>
+          <Card label={text("wallpaper")} sets={newTheme ? [] : ["wallpaper"]} wide>
             <div className="sp-walls">
               {wallpapers.map(([id, name, url]) => (
                 <div key={id}>

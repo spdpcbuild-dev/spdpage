@@ -47,4 +47,10 @@ describe("normalizeAppearance", () => {
     expect(normalizeAppearance({ bookmarks: "sections" }).bookmarks).toBe("bottom");
     expect(normalizeAppearance({ bookmarks: "below" }).bookmarks).toBe("below");
   });
+
+  it("remembers which style was chosen", () => {
+    expect(normalizeAppearance({}).style).toBe("");
+    expect(normalizeAppearance({ style: ` ${"a".repeat(50)}` }).style).toBe("a".repeat(40));
+    expect(normalizeAppearance({ style: 5 }, { ...defaults, style: "Mine" }).style).toBe("Mine");
+  });
 });

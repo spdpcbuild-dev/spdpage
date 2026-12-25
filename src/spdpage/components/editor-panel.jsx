@@ -18,6 +18,7 @@ import {
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { headerForms, optionName, say } from "../forms";
+import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
 import { sideOf, sides } from "../header-sides";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
@@ -245,13 +246,13 @@ const toPath = (value) => value.split(".").filter(Boolean).map(Number);
 const popular = Object.keys(applications).filter(hasIcon);
 const shownIcons = 48;
 
-function IconChoice({ icon, value, onChange }) {
+function IconChoice({ icon, value, onChange, title }) {
   const name = packName(icon);
   return (
     <button
       type="button"
-      title={name ?? icon}
-      aria-label={name ?? icon}
+      title={title ?? name ?? icon}
+      aria-label={title ?? name ?? icon}
       aria-pressed={value === icon || (name !== null && packName(value) === name)}
       onClick={() => onChange(icon)}
     >
@@ -377,6 +378,43 @@ function useIconFinder({ name, href, icon, setIcon }) {
     setIcon(value);
   };
   return { found, searching, find, choose, running };
+}
+
+// The icons of the games themselves. The one of the chosen game is set when there is no icon yet, and changes with the game.
+function GameIcons({ type, game, value, onChange }) {
+  const text = useText();
+  const [icons, setIcons] = useState([]);
+  const last = useRef(null);
+  useEffect(() => {
+    let away = false;
+    request("/api/spdpage/find-icon", json("POST", { widget: type }))
+      .then(({ ok, data }) => !away && setIcons(ok ? data.icons : []))
+      .catch(() => {});
+    return () => {
+      away = true;
+    };
+  }, [type]);
+  useEffect(() => {
+    if (icons.length === 0) return;
+    const before = last.current;
+    last.current = game;
+    const fitting = icons.find((icon) => icon.game === game) ?? icons[0];
+    const changed = before !== null && before !== game && icons.some(({ icon }) => icon === value);
+    if (!value || changed) onChange(fitting.icon);
+    // Only new icons or another game may change the choice, not the choice itself.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [icons, game]);
+  if (icons.length === 0) return null;
+  return (
+    <div className="sp-field">
+      <b>{text("gameIcons")}</b>
+      <div className="sp-icons">
+        {icons.map(({ name, icon }) => (
+          <IconChoice key={name} title={name} icon={icon} value={value} onChange={onChange} />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function WidgetFields({ widget, onChange }) {
@@ -572,6 +610,15 @@ function EntryForm({ kind, groupLabel, fields }) {
               )
             }
           />
+          {gameIcons[widget.type] && (
+            <GameIcons
+              key={widget.type}
+              type={widget.type}
+              game={widget.values.game || (widget.type === "wargaming" ? "wot" : "")}
+              value={main.icon ?? ""}
+              onChange={icons.choose}
+            />
+          )}
           {widget.type && <WidgetFields widget={widget} onChange={setWidget} />}
         </>
       )}

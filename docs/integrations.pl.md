@@ -12,6 +12,11 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 | [Steam](#steam)                                   | kafel usługi            | kto w co gra, poziom, gry i czas gry                           | darmowy klucz API                   |
 | [Wargaming](#wargaming)                           | kafel usługi            | World of Tanks, Warships i Blitz: bitwy, wygrane, pojazdy      | darmowe ID aplikacji                |
 | [Battle.net](#battlenet)                          | kafel usługi            | World of Warcraft, Diablo III, StarCraft II                    | darmowy Client ID i sekret          |
+| [Xbox](#xbox)                                     | kafel usługi            | kto w co gra, gamerscore, osiągnięcia, ostatnie gry            | darmowy klucz OpenXBL               |
+| [RetroAchievements](#retroachievements)           | kafel usługi            | punkty, miejsce, gry ukończone i zrobione na 100%              | darmowy klucz API                   |
+| [Riot](#riot)                                     | kafel usługi            | League of Legends: ranga, wygrane, ostatnie mecze              | darmowy klucz API                   |
+| [Nintendo](#nintendo)                             | kafel usługi            | Nintendo Switch: w co się gra i jak długo                      | adres z nxapi                       |
+| [GOG](#gog)                                       | kafel usługi            | gry, godziny, osiągnięcia, ostatnie gry                        | brak, publiczny profil              |
 | [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk          | login i hasło                       |
 | [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                        | adres i login, jeśli jest ustawiony |
 | [Stan dysków (SMART)](#stan-dysków-smart)         | panel hostów            | stan każdego dysku i objawy zbliżającej się awarii             | Beszel lub Scrutiny                 |
@@ -156,7 +161,7 @@ World of Tanks, World of Warships i World of Tanks Blitz: bitwy, procent wygrany
 
 **1. Pobierz ID aplikacji.** Zaloguj się na <https://developers.wargaming.net/applications/> kontem Wargaming i dodaj aplikację. Wybierz typ **Standalone**: aplikacja serwerowa działa tylko z wpisanych tam adresów, a adres domowy często się zmienia.
 
-**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Wargaming.net**, wpisz ID, wybierz grę i region, wpisz nick i zapisz. Dla drugiej gry dodaj drugi skrót z tym samym ID.
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Wargaming.net**, wpisz ID, wybierz grę i region, wpisz nick i zapisz. Dla drugiej gry dodaj drugi skrót z tym samym ID. W polu **Ikona gry** wybierzesz oryginalną ikonę; zmienia się ona razem z wybraną grą. Twój serwer pobiera ją raz z oficjalnej strony i zapisuje u siebie.
 
 ```yaml
 - Gry:
@@ -217,6 +222,148 @@ Postać z World of Warcraft, profil Diablo III albo StarCraft II. Kafel korzysta
 | StarCraft II      | `league` (1 na 1), `matches`, `seasonMatches`, `points` (osiągnięcia)                | ostatnie mecze                          |
 
 **Gdy nie działa:** Blizzard zapomina postacie, którymi dawno nikt nie grał: wystarczy raz zalogować się do gry. Profil Diablo III pojawia się po zagraniu bohaterem online.
+
+### Xbox
+
+Kto jest online i w co gra, gamerscore, osiągnięcia i ostatnio grane tytuły z godzinami. Microsoft nie udostępnia takiego API osobom prywatnym, więc kafel pyta [OpenXBL](https://xbl.io), nieoficjalną bramkę, i tylko odczytuje.
+
+**1. Pobierz klucz.** Zaloguj się na <https://xbl.io/console> kontem Microsoft i utwórz klucz API. Darmowy plan daje 150 zapytań na godzinę; kafel zadaje ich około 50, bez względu na liczbę otwartych przeglądarek, więc jeden klucz wystarcza na dwa kafle. Klucz otwiera konto Xbox, z którego powstał, a informacja, w co grasz, przechodzi przez OpenXBL; bezpieczniejsze jest osobne darmowe konto, które jest tylko znajomym graczy.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Xbox**, wpisz klucz i zapisz. Bez podania gracza kafel pokazuje właściciela klucza.
+
+```yaml
+- Gry:
+    - Xbox:
+        widget:
+          type: xbox
+          key: TWOJ_KLUCZ_OPENXBL
+          player: Gamertag # opcjonalnie
+          friends: all # opcjonalnie: all albo gamertagi po przecinku
+          games: 3 # opcjonalnie, od 0 do 10
+```
+
+| Pole            | Znaczenie                                     | Domyślnie |
+| --------------- | --------------------------------------------- | --------- |
+| `score`         | Gamerscore                                    | tak       |
+| `achievements`  | zdobyte osiągnięcia                           | tak       |
+| `games`         | gry kiedykolwiek uruchomione                  | tak       |
+| `friendsOnline` | znajomi online, tylko gdy ustawiono `friends` | tak       |
+
+**Warto wiedzieć:** obecność odświeża się co 3 minuty, a gry co 15. Znajomi to zawsze znajomi właściciela klucza. Niektóre gry nie podają godzin.
+
+### RetroAchievements
+
+Punkty, miejsce w rankingu, gry ukończone i zrobione na 100% oraz ostatnie gry z osiągnięciami. Kafel korzysta z oficjalnego [API RetroAchievements](https://api-docs.retroachievements.org) i tylko odczytuje.
+
+**1. Pobierz klucz.** Zaloguj się, otwórz <https://retroachievements.org/settings> i skopiuj **Web API Key**. Jest darmowy i nie wygasa.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **RetroAchievements**, wpisz klucz i nazwę gracza, po czym zapisz.
+
+```yaml
+- Gry:
+    - RetroAchievements:
+        widget:
+          type: retroachievements
+          key: TWOJ_WEB_API_KEY
+          player: Nazwa
+          friends: all # opcjonalnie: all (obserwowani) albo nazwy po przecinku
+          games: 3 # opcjonalnie, od 0 do 10
+```
+
+| Pole         | Znaczenie                       | Domyślnie |
+| ------------ | ------------------------------- | --------- |
+| `points`     | punkty w trybie hardcore        | tak       |
+| `rank`       | miejsce w rankingu              | tak       |
+| `mastered`   | gry ze wszystkimi osiągnięciami | tak       |
+| `beaten`     | gry ukończone                   | tak       |
+| `softcore`   | punkty w trybie softcore        | nie       |
+| `truePoints` | RetroPoints, ważone trudnością  | nie       |
+
+**Warto wiedzieć:** serwis nie podaje, kto gra teraz. Jeśli gra była widziana w ostatnich 10 minutach, kafel pokazuje, że ktoś gra.
+
+### Riot
+
+League of Legends: ranga, punkty ligowe, procent wygranych, poziom i ostatnie mecze z bohaterami; dla znajomych także to, czy są w meczu. Kafel korzysta z oficjalnego [Riot Games API](https://developer.riotgames.com) i tylko odczytuje.
+
+**1. Pobierz klucz.** Zaloguj się na <https://developer.riotgames.com>. Klucz deweloperski z pierwszej strony działa **24 godziny**, akurat na próbę. Na stałe naciśnij **Register Product**, wybierz **Personal API Key** i opisz zastosowanie w jednym zdaniu; Riot zatwierdza go ręcznie, co może potrwać kilka dni.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Riot Games**, wpisz klucz, Riot ID z końcówką (`Nazwa#TAG`) i region, po czym zapisz.
+
+```yaml
+- Gry:
+    - League of Legends:
+        widget:
+          type: riot
+          key: RGAPI-…
+          player: Nazwa#TAG
+          region: eun1 # eun1, euw1, na1, br1, la1, la2, tr1, ru, me1, kr, jp1, oc1, sg2, tw2, vn2
+          friends: Name#TAG, Name#TAG # opcjonalnie
+          games: 3 # opcjonalnie, od 0 do 10
+```
+
+| Pole      | Znaczenie                                  | Domyślnie |
+| --------- | ------------------------------------------ | --------- |
+| `rank`    | ranga Solo/Duo                             | tak       |
+| `lp`      | punkty ligowe                              | tak       |
+| `winRate` | procent wygranych w Solo/Duo w tym sezonie | tak       |
+| `level`   | poziom konta                               | tak       |
+| `matches` | mecze Solo/Duo w tym sezonie               | nie       |
+| `flex`    | ranga Flex                                 | nie       |
+
+**Warto wiedzieć:** Riot podaje, kto jest w meczu, a nie kto jest online, dlatego znajomi poza meczem pokazują rangę. Znajomi muszą grać w tym samym regionie. Valoranta nie ma: Riot nie udostępnia jego statystyk kluczom osobistym.
+
+SPDpage nie jest wspierany przez Riot Games i nie wyraża poglądów ani opinii Riot Games.
+
+### Nintendo
+
+W co gra się teraz na Nintendo Switch, ile czasu zajęła ta gra i kiedy uruchomiono ją pierwszy raz. Nintendo nie ma publicznego API, więc kafel pyta serwer obecności [nxapi](https://github.com/samuelthomas2774/nxapi), projektu open source, i tylko odczytuje.
+
+**1. Zdobądź adres obecności.** Zarejestruj się na <https://nxapi-auth.fancy.org.uk>, dodaj konto Nintendo Switch zgodnie z opisem i skopiuj adres `https://nxapi-presence.fancy.org.uk/api/presence/…`. Na konsoli pozwól wskazanemu tam znajomemu widzieć Twój status online. Serwer należy do osoby prywatnej i to przez niego przechodzi informacja, w co grasz; możesz też uruchomić nxapi u siebie i wpisać adres własnego serwera.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Nintendo Switch**, wpisz adres i zapisz.
+
+```yaml
+- Gry:
+    - Nintendo Switch:
+        widget:
+          type: nintendo
+          url: https://nxapi-presence.fancy.org.uk/api/presence/0123456789abcdef
+          friends: https://…, https://… # opcjonalnie, adresy obecności innych osób
+```
+
+| Pole     | Znaczenie                             | Domyślnie |
+| -------- | ------------------------------------- | --------- |
+| `played` | czas spędzony w obecnej grze          | tak       |
+| `first`  | kiedy pierwszy raz uruchomiono tę grę | tak       |
+| `since`  | od kiedy trwa obecna gra              | tak       |
+
+**Warto wiedzieć:** liczby dotyczą uruchomionej gry, więc gdy nikt nie gra, są kreski. Nintendo nie podaje historii gier.
+
+### GOG
+
+Liczba gier, godziny, osiągnięcia i ostatnio grane tytuły. Klucz nie jest potrzebny. GOG nie ma do tego publicznego API, więc kafel czyta publiczną stronę profilu; gdy GOG ją zmieni, kafel może nie działać do czasu poprawki.
+
+**1. Otwórz profil dla wszystkich.** Zaloguj się, otwórz <https://www.gog.com/account/settings/privacy> i pozwól wszystkim widzieć profil, gry i czas gry. Sprawdź w oknie prywatnym: `https://www.gog.com/u/TwojaNazwa`.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **GOG**, wpisz nazwę i zapisz.
+
+```yaml
+- Gry:
+    - GOG:
+        widget:
+          type: gog
+          player: Nazwa
+          friends: Name1, Name2 # opcjonalnie
+          games: 3 # opcjonalnie, od 0 do 10
+```
+
+| Pole           | Znaczenie           | Domyślnie |
+| -------------- | ------------------- | --------- |
+| `games`        | posiadane gry       | tak       |
+| `played`       | godziny gry         | tak       |
+| `achievements` | zdobyte osiągnięcia | tak       |
+
+**Warto wiedzieć:** godziny liczą się tylko dla gier uruchamianych przez GOG Galaxy. Dane odświeżają się co 15 minut, a GOG nie podaje, kto jest online.
 
 ## Panel hostów
 
