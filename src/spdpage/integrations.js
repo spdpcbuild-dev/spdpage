@@ -43,6 +43,43 @@ export const integrations = {
       games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
     },
   },
+  wargaming: {
+    help: [
+      "Sign in on the page below, add an application of the Standalone type (it needs no fixed address) and copy its ID. It is free and has no end date.",
+      "Zaloguj się na stronie poniżej, dodaj aplikację typu Standalone (nie wymaga stałego adresu) i skopiuj jej ID. Jest za darmo i nie wygasa.",
+    ],
+    labels: {
+      key: ["Application ID", "ID aplikacji"],
+      game: ["Game", "Gra"],
+      region: ["Region", "Region"],
+      player: ["Player: nickname in the game", "Gracz: nick w grze"],
+      friends: ["Friends: nicknames after commas", "Znajomi: nicki po przecinku"],
+      games: ["Vehicles shown: 0 to 10", "Ile pokazać pojazdów: od 0 do 10"],
+    },
+  },
+  battlenet: {
+    help: [
+      "Sign in on the page below, create a client (any name; the address can be http://localhost) and copy the Client ID and Client Secret. Blizzard gives data of World of Warcraft, Diablo III and StarCraft II, but nothing about friends or who is online.",
+      "Zaloguj się na stronie poniżej, utwórz klienta (dowolna nazwa, jako adres może być http://localhost) i skopiuj Client ID oraz Client Secret. Blizzard udostępnia dane z World of Warcraft, Diablo III i StarCraft II, ale nic o znajomych i o tym, kto jest online.",
+    ],
+    labels: {
+      clientId: ["Client ID", "Client ID"],
+      clientSecret: ["Client Secret", "Client Secret"],
+      player: [
+        "Player: address of the profile, Name-Realm (World of Warcraft) or Name#1234 (Diablo III)",
+        "Gracz: adres profilu, Nazwa-Realm (World of Warcraft) albo Nazwa#1234 (Diablo III)",
+      ],
+      region: ["Region", "Region"],
+      friends: [
+        "Other characters in World of Warcraft: Name-Realm after commas",
+        "Inne postacie w World of Warcraft: Nazwa-Realm po przecinku",
+      ],
+      games: [
+        "Length of the list (keys, heroes or matches): 0 to 10",
+        "Długość listy (klucze, bohaterowie lub mecze): od 0 do 10",
+      ],
+    },
+  },
 };
 
 export const guideFor = (type, language) =>

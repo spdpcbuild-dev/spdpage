@@ -258,6 +258,67 @@
       "bytes_added_30"
     ]
   },
+  "battlenet": {
+    "title": "Battle.net",
+    "page": "battlenet",
+    "options": [
+      {
+        "name": "clientId",
+        "kind": "string",
+        "example": "32 characters"
+      },
+      {
+        "name": "clientSecret",
+        "kind": "string",
+        "example": "32 characters",
+        "secret": true
+      },
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "https://worldofwarcraft.blizzard.com/en-gb/character/eu/realm/name"
+      },
+      {
+        "name": "region",
+        "kind": "string",
+        "example": "eu",
+        "choices": [
+          ["eu", "Europe"],
+          ["us", "America"],
+          ["kr", "Korea"],
+          ["tw", "Taiwan"]
+        ]
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "Name-Realm, Name-Realm",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": [
+      "level",
+      "itemLevel",
+      "achievements",
+      "mythic",
+      "paragon",
+      "season",
+      "elites",
+      "heroes",
+      "league",
+      "matches",
+      "seasonMatches",
+      "points"
+    ],
+    "help": "Create a client and copy its ID and secret.",
+    "link": "https://develop.battle.net/access/clients"
+  },
   "bazarr": {
     "title": "Bazarr",
     "page": "bazarr",
@@ -4258,6 +4319,58 @@
       "nextMonthlyCost"
     ],
     "help": "If you're using more than one currency to record subscriptions then you should also have your \"Fixer API\" key set-up (Settings > Fixer API Key). > Please Note: The monthly cost displayed is the total cost of subscriptions in that month, not the \"monthly\" average cost. Get your API key under Profile > API Key."
+  },
+  "wargaming": {
+    "title": "Wargaming.net",
+    "page": "wargaming",
+    "options": [
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "32 characters",
+        "secret": true
+      },
+      {
+        "name": "game",
+        "kind": "string",
+        "example": "wot",
+        "choices": [
+          ["wot", "World of Tanks"],
+          ["wows", "World of Warships"],
+          ["wotb", "World of Tanks Blitz"]
+        ]
+      },
+      {
+        "name": "region",
+        "kind": "string",
+        "example": "eu",
+        "choices": [
+          ["eu", "Europe"],
+          ["com", "America"],
+          ["asia", "Asia"]
+        ]
+      },
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "Nickname"
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "Name1, Name2",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": ["battles", "wins", "damage", "rating", "frags", "survived"],
+    "help": "Create a Standalone application and copy its ID.",
+    "link": "https://developers.wargaming.net/applications/"
   },
   "watchtower": {
     "title": "Watchtower",

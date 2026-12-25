@@ -1585,8 +1585,11 @@ html.spdpage .sp-section:has(.sp-calendar) {
   object-fit: cover;
 }
 .gaming li i {
-  background: currentColor;
-  opacity: 0.15;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  font-style: normal;
+  font-weight: 700;
 }
 .gaming li [data-round] {
   border-radius: 50%;
@@ -1605,10 +1608,13 @@ html.spdpage .sp-section:has(.sp-calendar) {
   background: #94a3b8;
   content: "";
 }
+.gaming-person[data-online="unknown"] .gaming-avatar::after {
+  content: none;
+}
 .gaming-person[data-online="true"] .gaming-avatar::after {
   background: #22c55e;
 }
-.gaming-person[data-main="true"] img {
+.gaming-person[data-main="true"] :is(img, i) {
   width: 44px;
   height: 44px;
 }

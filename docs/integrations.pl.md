@@ -10,6 +10,8 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 | [NetMap](#netmap)                                 | kafel usługi            | urządzenia w sieci: wszystkie, aktywne, nieaktywne; opóźnienie | klucz API                           |
 | [PSN](#psn)                                       | kafel usługi            | PlayStation Network: kto w co gra, trofea, ostatnie gry        | klucz z przeglądarki                |
 | [Steam](#steam)                                   | kafel usługi            | kto w co gra, poziom, gry i czas gry                           | darmowy klucz API                   |
+| [Wargaming](#wargaming)                           | kafel usługi            | World of Tanks, Warships i Blitz: bitwy, wygrane, pojazdy      | darmowe ID aplikacji                |
+| [Battle.net](#battlenet)                          | kafel usługi            | World of Warcraft, Diablo III, StarCraft II                    | darmowy Client ID i sekret          |
 | [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk          | login i hasło                       |
 | [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                        | adres i login, jeśli jest ustawiony |
 | [Stan dysków (SMART)](#stan-dysków-smart)         | panel hostów            | stan każdego dysku i objawy zbliżającej się awarii             | Beszel lub Scrutiny                 |
@@ -147,6 +149,74 @@ Kto jest online na Steamie i w co gra, poziom, liczba gier, czas gry i ostatnio 
 | `friends`  | ile osób z pola **friends** jest online | nie       |
 
 **Gdy nie działa:** komunikat „Steam nie przyjmuje klucza” oznacza klucz skopiowany niecały albo unieważniony. Gdy nie znaleziono gracza, wpisz cały adres profilu. Dane są pobierane raz na minutę, niezależnie od liczby przeglądarek; Steam pozwala na 100 000 zapytań dziennie.
+
+### Wargaming
+
+World of Tanks, World of Warships i World of Tanks Blitz: bitwy, procent wygranych, średnie obrażenia, ranking oraz ostatnio grane pojazdy z Twoim procentem wygranych w każdym. Kafel korzysta z oficjalnego [Wargaming.net Public API](https://developers.wargaming.net) i tylko odczytuje.
+
+**1. Pobierz ID aplikacji.** Zaloguj się na <https://developers.wargaming.net/applications/> kontem Wargaming i dodaj aplikację. Wybierz typ **Standalone**: aplikacja serwerowa działa tylko z wpisanych tam adresów, a adres domowy często się zmienia.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Wargaming.net**, wpisz ID, wybierz grę i region, wpisz nick i zapisz. Dla drugiej gry dodaj drugi skrót z tym samym ID.
+
+```yaml
+- Gry:
+    - World of Tanks:
+        widget:
+          type: wargaming
+          key: TWOJE_ID_APLIKACJI
+          game: wot # wot, wows albo wotb
+          region: eu # eu, com albo asia
+          player: Nick
+          friends: Nick1, Nick2 # opcjonalnie
+          games: 3 # opcjonalnie, od 0 do 10
+          fields: ["battles", "wins", "damage", "rating"] # opcjonalnie, do czterech
+```
+
+| Pole       | Znaczenie                                                                        | Domyślnie |
+| ---------- | -------------------------------------------------------------------------------- | --------- |
+| `battles`  | bitwy (w Warships losowe)                                                        | tak       |
+| `wins`     | procent wygranych                                                                | tak       |
+| `damage`   | średnie obrażenia w bitwie                                                       | tak       |
+| `rating`   | ranking osobisty w World of Tanks, poziom służby w Warships; Blitz go nie podaje | tak       |
+| `frags`    | zniszczeni przeciwnicy na bitwę                                                  | nie       |
+| `survived` | procent bitew, które udało się przeżyć                                           | nie       |
+
+**Warto wiedzieć:** Wargaming podaje, kiedy ktoś grał ostatnio, a nie czy gra teraz, dlatego nie ma zielonej kropki. World of Tanks nie podaje daty dla każdego czołgu, więc kafel pokazuje **najczęściej grane**; Warships i Blitz pokazują **ostatnio grane**. Profil ukryty w Warships daje kreski.
+
+### Battle.net
+
+Postać z World of Warcraft, profil Diablo III albo StarCraft II. Kafel korzysta z oficjalnego [Battle.net API](https://develop.battle.net) i tylko odczytuje. Blizzard nie udostępnia niczego o znajomych, o tym, kto jest online, ani z Diablo IV i Overwatch.
+
+**1. Pobierz Client ID i sekret.** Zaloguj się na <https://develop.battle.net/access/clients>, utwórz klienta (dowolna nazwa, jako adres może być `http://localhost`) i skopiuj **Client ID** oraz **Client Secret**. Konto musi mieć włączony Battle.net Authenticator.
+
+**2. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **Battle.net**, wpisz oba i gracza. Sposób zapisu gracza wskazuje grę:
+
+| Gra               | Gracz                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| World of Warcraft | `Nazwa-Realm` albo adres postaci, `https://worldofwarcraft.blizzard.com/…/character/eu/realm/nazwa` |
+| Diablo III        | `Nazwa#1234`, czyli BattleTag                                                                       |
+| StarCraft II      | adres profilu, `https://starcraft2.blizzard.com/…/profile/2/1/1234567`                              |
+
+```yaml
+- Gry:
+    - World of Warcraft:
+        widget:
+          type: battlenet
+          clientId: TWOJ_CLIENT_ID
+          clientSecret: TWOJ_CLIENT_SECRET
+          player: Nazwa-Realm
+          region: eu # eu, us, kr albo tw
+          friends: Druga-Realm, Trzecia-Realm # opcjonalnie, inne postacie w World of Warcraft
+          games: 3 # opcjonalnie, długość listy, od 0 do 10
+```
+
+| Gra               | Liczby (`fields`)                                                                    | Lista                                   |
+| ----------------- | ------------------------------------------------------------------------------------ | --------------------------------------- |
+| World of Warcraft | `level`, `itemLevel` (przedmioty), `achievements` (punkty), `mythic` (ocena Mythic+) | najlepsze klucze Mythic+ w tym tygodniu |
+| Diablo III        | `paragon`, `season` (paragon w sezonie), `elites` (zabite elity), `heroes`           | bohaterowie, od ostatnio granego        |
+| StarCraft II      | `league` (1 na 1), `matches`, `seasonMatches`, `points` (osiągnięcia)                | ostatnie mecze                          |
+
+**Gdy nie działa:** Blizzard zapomina postacie, którymi dawno nikt nie grał: wystarczy raz zalogować się do gry. Profil Diablo III pojawia się po zagraniu bohaterem online.
 
 ## Panel hostów
 

@@ -170,6 +170,7 @@ Beyond the widgets of Homepage, SPDpage adds:
 - [**NetMap**](docs/integrations.md#netmap): devices in your network, online and offline, on a tile
 - [**PSN**](docs/integrations.md#psn): who is online on PlayStation Network and what they play, trophies and recent games, on a tile
 - [**Steam**](docs/integrations.md#steam): who is online and what they play, level, games and time played, on a tile
+- [**Wargaming**](docs/integrations.md#wargaming) (World of Tanks, Warships, Blitz) and [**Battle.net**](docs/integrations.md#battlenet) (World of Warcraft, Diablo III, StarCraft II): statistics of a player, on a tile
 - [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
 - [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key
 

@@ -1,4 +1,5 @@
 import ResolvedIcon from "components/resolvedicon";
+import { useTranslation } from "next-i18next/pages";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -380,6 +381,7 @@ function useIconFinder({ name, href, icon, setIcon }) {
 
 function WidgetFields({ widget, onChange }) {
   const text = useText();
+  const { t } = useTranslation();
   const known = widgetOptions[widget.type];
   const added = integrations[widget.type];
   const names = (known?.options ?? []).filter((option) => option.kind !== "yaml");
@@ -424,6 +426,17 @@ function WidgetFields({ widget, onChange }) {
             />
           );
         }
+        if (option.choices) {
+          return (
+            <Select
+              key={option.name}
+              label={label}
+              value={value || option.choices[0][0]}
+              options={option.choices}
+              onChange={(next) => set(option.name, next)}
+            />
+          );
+        }
         return (
           <Field
             key={option.name}
@@ -452,7 +465,7 @@ function WidgetFields({ widget, onChange }) {
                     });
                   }}
                 />
-                {name}
+                {added ? t(`${widget.type}.${name}`) : name}
               </label>
             ))}
           </div>

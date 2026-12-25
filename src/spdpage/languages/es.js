@@ -553,4 +553,22 @@ export const forms = {
   "Who is playing: names of friends after commas, or all for every friend online":
     "Quién juega: nombres de amigos separados por comas, o all para todos los que están en línea",
   Key: "Clave",
+  "Sign in on the page below, add an application of the Standalone type (it needs no fixed address) and copy its ID. It is free and has no end date.":
+    "Inicia sesión en la página de abajo, añade una aplicación de tipo Standalone (no necesita dirección fija) y copia su ID. Es gratis y no caduca.",
+  "Application ID": "ID de la aplicación",
+  Game: "Juego",
+  Region: "Región",
+  "Player: nickname in the game": "Jugador: nombre en el juego",
+  "Friends: nicknames after commas": "Amigos: nombres separados por comas",
+  "Vehicles shown: 0 to 10": "Vehículos mostrados: de 0 a 10",
+  "Sign in on the page below, create a client (any name; the address can be http://localhost) and copy the Client ID and Client Secret. Blizzard gives data of World of Warcraft, Diablo III and StarCraft II, but nothing about friends or who is online.":
+    "Inicia sesión en la página de abajo, crea un cliente (cualquier nombre; la dirección puede ser http://localhost) y copia el Client ID y el Client Secret. Blizzard ofrece datos de World of Warcraft, Diablo III y StarCraft II, pero nada sobre amigos ni quién está en línea.",
+  "Player: address of the profile, Name-Realm (World of Warcraft) or Name#1234 (Diablo III)":
+    "Jugador: dirección del perfil, Nombre-Reino (World of Warcraft) o Nombre#1234 (Diablo III)",
+  "Other characters in World of Warcraft: Name-Realm after commas":
+    "Otros personajes de World of Warcraft: Nombre-Reino separados por comas",
+  "Length of the list (keys, heroes or matches): 0 to 10":
+    "Longitud de la lista (piedras, héroes o partidas): de 0 a 10",
+  "Client ID": "Client ID",
+  "Client Secret": "Client Secret",
 };

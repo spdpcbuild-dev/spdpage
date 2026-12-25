@@ -46,7 +46,9 @@ describe("languages", () => {
 
   it("describes every added integration in both guides", () => {
     for (const file of ["docs/integrations.md", "docs/integrations.pl.md"]) {
-      const headings = [...readFileSync(file, "utf8").matchAll(/^### (.+)$/gm)].map((match) => match[1].toLowerCase());
+      const headings = [...readFileSync(file, "utf8").matchAll(/^### (.+)$/gm)].map((match) =>
+        match[1].toLowerCase().replaceAll(".", ""),
+      );
       expect(headings).toEqual(expect.arrayContaining(Object.keys(integrations)));
     }
   });

@@ -4,17 +4,19 @@
 
 What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets are described in its [documentation](https://gethomepage.dev/widgets/).
 
-| Integration                                 | Where it shows          | What it gives                                               | Needs                       |
-| ------------------------------------------- | ----------------------- | ----------------------------------------------------------- | --------------------------- |
-| [HBM](#hbm)                                 | service tile            | backups: successful, with warnings, failed; alarms          | API key                     |
-| [NetMap](#netmap)                           | tile of a service       | devices in the network: all, online, offline; response time | API key                     |
-| [PSN](#psn)                                 | service tile            | PlayStation Network: who plays what, trophies, recent games | key from the browser        |
-| [Steam](#steam)                             | service tile            | who plays what, level, games and time played                | free API key                |
-| [Beszel hosts](#beszel-hosts)               | hosts panel             | processor, memory, temperature, uptime, every disk          | login and password          |
-| [Glances hosts](#glances-hosts)             | hosts panel             | the same                                                    | address, and a login if set |
-| [Drive health (SMART)](#drive-health-smart) | hosts panel             | state of each drive and signs of a coming failure           | Beszel or Scrutiny          |
-| [Weather by town](#weather-by-town)         | row under the title     | weather for a town found by name                            | nothing                     |
-| [Notifications](#notifications)             | ntfy, Discord, Telegram | messages about hosts, temperatures, disks and drives        | a topic, webhook or bot     |
+| Integration                                 | Where it shows          | What it gives                                                    | Needs                       |
+| ------------------------------------------- | ----------------------- | ---------------------------------------------------------------- | --------------------------- |
+| [HBM](#hbm)                                 | service tile            | backups: successful, with warnings, failed; alarms               | API key                     |
+| [NetMap](#netmap)                           | tile of a service       | devices in the network: all, online, offline; response time      | API key                     |
+| [PSN](#psn)                                 | service tile            | PlayStation Network: who plays what, trophies, recent games      | key from the browser        |
+| [Steam](#steam)                             | service tile            | who plays what, level, games and time played                     | free API key                |
+| [Wargaming](#wargaming)                     | service tile            | World of Tanks, Warships and Blitz: battles, victories, vehicles | free application ID         |
+| [Battle.net](#battlenet)                    | service tile            | World of Warcraft, Diablo III, StarCraft II                      | free client ID and secret   |
+| [Beszel hosts](#beszel-hosts)               | hosts panel             | processor, memory, temperature, uptime, every disk               | login and password          |
+| [Glances hosts](#glances-hosts)             | hosts panel             | the same                                                         | address, and a login if set |
+| [Drive health (SMART)](#drive-health-smart) | hosts panel             | state of each drive and signs of a coming failure                | Beszel or Scrutiny          |
+| [Weather by town](#weather-by-town)         | row under the title     | weather for a town found by name                                 | nothing                     |
+| [Notifications](#notifications)             | ntfy, Discord, Telegram | messages about hosts, temperatures, disks and drives             | a topic, webhook or bot     |
 
 ## Service widgets
 
@@ -147,6 +149,74 @@ Who is online on Steam and what they play, level, number of games, time played a
 | `friends`  | how many people from **friends** are online | no         |
 
 **If it does not work:** "Steam does not accept the key" means it was copied incompletely or revoked. For a player who cannot be found enter the whole address of the profile. Data is read once a minute, however many browsers show the page; Steam allows 100,000 questions a day.
+
+### Wargaming
+
+World of Tanks, World of Warships and World of Tanks Blitz: battles, victories, average damage, rating, and the vehicles played last with your share of victories in each. The tile uses the official [Wargaming.net Public API](https://developers.wargaming.net) and only reads.
+
+**1. Get the application ID.** Sign in at <https://developers.wargaming.net/applications/> with your Wargaming account and add an application. Choose the **Standalone** type: a server application works only from addresses entered there, and a home address often changes.
+
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Wargaming.net**, enter the ID, choose the game and the region, enter the nickname and save. For a second game add a second shortcut with the same ID.
+
+```yaml
+- Games:
+    - World of Tanks:
+        widget:
+          type: wargaming
+          key: YOUR_APPLICATION_ID
+          game: wot # wot, wows or wotb
+          region: eu # eu, com or asia
+          player: Nickname
+          friends: Name1, Name2 # optional
+          games: 3 # optional, 0 to 10
+          fields: ["battles", "wins", "damage", "rating"] # optional, up to four
+```
+
+| Field      | Meaning                                                                               | By default |
+| ---------- | ------------------------------------------------------------------------------------- | ---------- |
+| `battles`  | battles (random battles in Warships)                                                  | yes        |
+| `wins`     | share of victories                                                                    | yes        |
+| `damage`   | average damage in a battle                                                            | yes        |
+| `rating`   | personal rating in World of Tanks, service level in Warships; Blitz does not give one | yes        |
+| `frags`    | enemies destroyed in a battle                                                         | no         |
+| `survived` | share of battles survived                                                             | no         |
+
+**Good to know:** Wargaming tells when somebody played last, not whether they play now, so there is no green dot. World of Tanks does not give the date for each tank, so the tile shows those **played most**; Warships and Blitz show those **played recently**. A profile hidden in Warships shows dashes.
+
+### Battle.net
+
+A character of World of Warcraft, a profile of Diablo III or of StarCraft II. The tile uses the official [Battle.net API](https://develop.battle.net) and only reads. Blizzard gives nothing about friends, about who is online, or about Diablo IV and Overwatch.
+
+**1. Get the client ID and secret.** Sign in at <https://develop.battle.net/access/clients>, create a client (any name; the address can be `http://localhost`) and copy **Client ID** and **Client Secret**. Your account needs the Battle.net authenticator.
+
+**2. Add the widget.** In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Battle.net**, enter both and the player. The way the player is written tells the game:
+
+| Game              | Player                                                                                                          |
+| ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| World of Warcraft | `Name-Realm`, or the address of the character, `https://worldofwarcraft.blizzard.com/…/character/eu/realm/name` |
+| Diablo III        | `Name#1234`, your BattleTag                                                                                     |
+| StarCraft II      | the address of the profile, `https://starcraft2.blizzard.com/…/profile/2/1/1234567`                             |
+
+```yaml
+- Games:
+    - World of Warcraft:
+        widget:
+          type: battlenet
+          clientId: YOUR_CLIENT_ID
+          clientSecret: YOUR_CLIENT_SECRET
+          player: Name-Realm
+          region: eu # eu, us, kr or tw
+          friends: Other-Realm, Third-Realm # optional, other characters in World of Warcraft
+          games: 3 # optional, length of the list, 0 to 10
+```
+
+| Game              | Numbers (`fields`)                                                       | List                            |
+| ----------------- | ------------------------------------------------------------------------ | ------------------------------- |
+| World of Warcraft | `level`, `itemLevel`, `achievements` (points), `mythic` (Mythic+ rating) | best Mythic+ keys this week     |
+| Diablo III        | `paragon`, `season` (paragon in the season), `elites` (killed), `heroes` | heroes, those played last first |
+| StarCraft II      | `league` (1v1), `matches`, `seasonMatches`, `points` (achievements)      | last matches                    |
+
+**If it does not work:** Blizzard forgets characters that nobody has played for a long time; sign in to the game once. A Diablo III profile appears after a hero has been played online.
 
 ## Hosts panel
 

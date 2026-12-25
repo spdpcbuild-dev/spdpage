@@ -8,6 +8,7 @@ import authentik from "./authentik/widget";
 import autobrr from "./autobrr/widget";
 import azuredevops from "./azuredevops/widget";
 import backrest from "./backrest/widget";
+import battlenet from "./battlenet/widget";
 import bazarr from "./bazarr/widget";
 import beszel from "./beszel/widget";
 import booklore from "./booklore/widget";
@@ -159,6 +160,7 @@ import uptimerobot from "./uptimerobot/widget";
 import urbackup from "./urbackup/widget";
 import vikunja from "./vikunja/widget";
 import wallos from "./wallos/widget";
+import wargaming from "./wargaming/widget";
 import watchtower from "./watchtower/widget";
 import wgeasy from "./wgeasy/widget";
 import whatsupdocker from "./whatsupdocker/widget";
@@ -177,6 +179,7 @@ const widgets = {
   autobrr,
   azuredevops,
   backrest,
+  battlenet,
   bazarr,
   booklore,
   bookorbit,
@@ -333,6 +336,7 @@ const widgets = {
   urbackup,
   vikunja,
   wallos,
+  wargaming,
   watchtower,
   wgeasy,
   whatsupdocker,
