@@ -16,23 +16,34 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 
 <a id="extended-tiles"></a>Each has a page of its own, with a picture and a configuration also for the original Homepage: **[all added widgets](added-widgets/README.md)**.
 
-- <a id="hbm"></a>[HBM](added-widgets/hbm.md): backups: successful, with warnings, failed; alarms
-- <a id="netmap"></a>[NetMap](added-widgets/netmap.md): devices in the network, online and offline, response time
-- <a id="psn"></a>[PlayStation Network](added-widgets/psn.md): who plays what, trophies, PlayStation Plus, recent games
-- <a id="steam"></a>[Steam](added-widgets/steam.md): who plays what, level, games and time played
-- <a id="wargaming"></a>[Wargaming](added-widgets/wargaming.md): World of Tanks, Warships and Blitz: battles, victories, vehicles
+**Game platforms**
+
 - <a id="battlenet"></a>[Battle.net](added-widgets/battlenet.md): Diablo III with the hero and equipment, World of Warcraft, StarCraft II
-- <a id="xbox"></a>[Xbox](added-widgets/xbox.md): who plays what, gamerscore, achievements, recent games
-- <a id="retroachievements"></a>[RetroAchievements](added-widgets/retroachievements.md): points, place, games mastered and beaten
-- <a id="riot"></a>[Riot Games](added-widgets/riot.md): League of Legends: rank, victories, last matches
-- <a id="nintendo"></a>[Nintendo Switch](added-widgets/nintendo.md): what is played now and for how long
 - <a id="gog"></a>[GOG](added-widgets/gog.md): games, hours, achievements, recent games
-- <a id="dozzle"></a>[Dozzle](added-widgets/dozzle.md): containers: running, failing, with updates, the busiest
-- <a id="rustdesk"></a>[RustDesk](added-widgets/rustdesk.md): which computers are online, with a link to connect
-- <a id="plex"></a>[Plex](added-widgets/plex.md): what is playing with posters and progress, titles added lately
-- <a id="jellyfin"></a>[Jellyfin / Emby](added-widgets/jellyfin.md): the same for Jellyfin and Emby
-- <a id="qbittorrent"></a>[qBittorrent](added-widgets/qbittorrent.md): downloads with progress, waiting and finished ones
+- <a id="riot"></a>[League of Legends](added-widgets/riot.md): rank, victories, last matches
+- <a id="nintendo"></a>[Nintendo Switch](added-widgets/nintendo.md): what is played now and for how long
+- <a id="psn"></a>[PlayStation Network](added-widgets/psn.md): who plays what, trophies, PlayStation Plus, recent games
+- <a id="retroachievements"></a>[RetroAchievements](added-widgets/retroachievements.md): points, place, games mastered and beaten
+- <a id="steam"></a>[Steam](added-widgets/steam.md): who plays what, level, games and time played
+- <a id="wargaming"></a>[Wargaming](added-widgets/wargaming.md): battles, victories and vehicles in World of Tanks, Warships and Blitz
+- <a id="xbox"></a>[Xbox](added-widgets/xbox.md): who plays what, gamerscore, achievements, recent games
+
+**Media and photos**
+
 - <a id="immich"></a>[Immich](added-widgets/immich.md): photos of this day from earlier years
+- <a id="jellyfin"></a>[Jellyfin / Emby](added-widgets/jellyfin.md): what is playing with posters and progress, titles added lately
+- <a id="plex"></a>[Plex](added-widgets/plex.md): what is playing with posters and progress, titles added lately
+- <a id="qbittorrent"></a>[qBittorrent](added-widgets/qbittorrent.md): downloads with progress, waiting and finished ones
+
+**Network and remote access**
+
+- <a id="netmap"></a>[NetMap](added-widgets/netmap.md): devices in the network, online and offline, response time
+- <a id="rustdesk"></a>[RustDesk](added-widgets/rustdesk.md): which computers are online, with a link to connect
+
+**Servers, containers and backups**
+
+- <a id="dozzle"></a>[Dozzle](added-widgets/dozzle.md): containers that run, fail or have an update, and the busiest ones
+- <a id="hbm"></a>[HBM](added-widgets/hbm.md): backups: successful, with warnings and failed; alarms
 - <a id="portainer"></a>[Portainer](added-widgets/portainer.md): every environment, containers that need a look, stacks
 
 ## Pages for the family

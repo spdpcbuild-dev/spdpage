@@ -170,22 +170,46 @@ All options: [docs/spdpage.md](docs/spdpage.md) for what SPDpage adds, the [Home
 
 Beyond the widgets of Homepage, SPDpage adds:
 
-- [**HBM**](docs/added-widgets/hbm.md): successful and failed backups and alarms of HomeLab Backup Manager, on a tile
-- [**NetMap**](docs/added-widgets/netmap.md): devices in your network, online and offline, on a tile
-- [**PSN**](docs/added-widgets/psn.md): who is online on PlayStation Network and what they play, trophies and recent games, on a tile
-- [**Steam**](docs/added-widgets/steam.md): who is online and what they play, level, games and time played, on a tile
-- [**Wargaming**](docs/added-widgets/wargaming.md): World of Tanks, Warships and Blitz: battles, victories, average damage and vehicles
-- [**Battle.net**](docs/added-widgets/battlenet.md): Diablo III with the hero, skills and equipment, World of Warcraft and StarCraft II
-- [**Xbox**](docs/added-widgets/xbox.md): who is online and what they play, gamerscore, achievements and recent games
+### Game platforms
+
+- [**Battle.net**](docs/added-widgets/battlenet.md): Diablo III with the hero and equipment, World of Warcraft, StarCraft II
+- [**GOG**](docs/added-widgets/gog.md): games, hours, achievements, recent games
+- [**League of Legends**](docs/added-widgets/riot.md): rank, victories, last matches
 - [**Nintendo Switch**](docs/added-widgets/nintendo.md): what is played now and for how long
-- [**GOG**](docs/added-widgets/gog.md): games, hours, achievements and recent games, without a key
-- [**RetroAchievements**](docs/added-widgets/retroachievements.md): points, place in the ranking, games mastered and beaten
-- [**League of Legends**](docs/added-widgets/riot.md): rank, victories and last matches
-- [**Dozzle**](docs/added-widgets/dozzle.md): containers that run, fail or have an update, on a tile
-- [**RustDesk**](docs/added-widgets/rustdesk.md): which computers are online on your own server, with a link to connect
-- [**Extended tiles**](docs/added-widgets/README.md) for [Plex](docs/added-widgets/plex.md), [Jellyfin](docs/added-widgets/jellyfin.md), [Emby](docs/added-widgets/jellyfin.md), [qBittorrent](docs/added-widgets/qbittorrent.md), [Immich](docs/added-widgets/immich.md) and [Portainer](docs/added-widgets/portainer.md)
+- [**PlayStation Network**](docs/added-widgets/psn.md): who plays what, trophies, PlayStation Plus, recent games
+- [**RetroAchievements**](docs/added-widgets/retroachievements.md): points, place, games mastered and beaten
+- [**Steam**](docs/added-widgets/steam.md): who plays what, level, games and time played
+- [**Wargaming**](docs/added-widgets/wargaming.md): battles, victories and vehicles in World of Tanks, Warships and Blitz
+- [**Xbox**](docs/added-widgets/xbox.md): who plays what, gamerscore, achievements, recent games
+
+### Media and photos
+
+- [**Immich**](docs/added-widgets/immich.md) (extended look): photos of this day from earlier years
+- [**Jellyfin / Emby**](docs/added-widgets/jellyfin.md) (extended look): what is playing with posters and progress, titles added lately
+- [**Plex**](docs/added-widgets/plex.md) (extended look): what is playing with posters and progress, titles added lately
+- [**qBittorrent**](docs/added-widgets/qbittorrent.md) (extended look): downloads with progress, waiting and finished ones
+
+### Network and remote access
+
+- [**NetMap**](docs/added-widgets/netmap.md): devices in the network, online and offline, response time
+- [**RustDesk**](docs/added-widgets/rustdesk.md): which computers are online, with a link to connect
+
+### Servers, containers and backups
+
+- [**Dozzle**](docs/added-widgets/dozzle.md): containers that run, fail or have an update, and the busiest ones
+- [**HBM**](docs/added-widgets/hbm.md): backups: successful, with warnings and failed; alarms
+- [**Portainer**](docs/added-widgets/portainer.md) (extended look): every environment, containers that need a look, stacks
+
+### Hosts and disks
+
+- [**Beszel hosts**](docs/integrations.md#beszel-hosts): processor, memory, temperature, uptime and every disk
+- [**Drive health (SMART)**](docs/integrations.md#drive-health-smart): the state of each drive and signs of a coming failure
+- [**Glances hosts**](docs/integrations.md#glances-hosts): the same as from Beszel, for machines with Glances
+
+### The page itself
+
+- [**Notifications**](docs/integrations.md#notifications): ntfy, Discord or Telegram, about hosts, temperatures and disks
 - [**Pages for the family**](docs/integrations.md#pages-for-the-family): a simple page at its own address, with large tiles you choose
-- [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
 - [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key
 
 **[All added widgets](docs/added-widgets/README.md)** have pictures, step-by-step instructions and a configuration for the original Homepage too. The rest is in [docs/integrations.md](docs/integrations.md). The widgets of Homepage itself work without changes and are described in [its documentation](https://gethomepage.dev/widgets/).

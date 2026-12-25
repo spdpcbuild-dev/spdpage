@@ -9,35 +9,45 @@ SPDpage has two kinds of widgets:
 
 The data in the pictures is made up.
 
-## New widgets
+## Game platforms
 
-| Widget                                    | What it shows                                                           | Needs                           | With YAML alone in the original Homepage |
-| ----------------------------------------- | ----------------------------------------------------------------------- | ------------------------------- | ---------------------------------------- |
-| [HBM](hbm.md)                             | backups: successful, with warnings, failed; alarms                      | API key                         | yes                                      |
-| [NetMap](netmap.md)                       | devices in the network, online and offline, response time               | API key                         | yes                                      |
-| [PlayStation Network](psn.md)             | who plays what, trophies, PlayStation Plus, recent games                | key from the browser            | no                                       |
-| [Steam](steam.md)                         | who plays what, level, games and time played                            | free API key                    | partly                                   |
-| [Wargaming](wargaming.md)                 | World of Tanks, Warships and Blitz: battles, victories, vehicles        | free application ID             | partly                                   |
-| [Battle.net](battlenet.md)                | Diablo III with the hero and equipment, World of Warcraft, StarCraft II | free client ID and secret       | no                                       |
-| [Xbox](xbox.md)                           | who plays what, gamerscore, achievements, recent games                  | free OpenXBL key                | partly                                   |
-| [RetroAchievements](retroachievements.md) | points, place, games mastered and beaten                                | free API key                    | partly                                   |
-| [Riot Games](riot.md)                     | League of Legends: rank, victories, last matches                        | free API key                    | partly                                   |
-| [Nintendo Switch](nintendo.md)            | what is played now and for how long                                     | address from nxapi              | partly                                   |
-| [GOG](gog.md)                             | games, hours, achievements, recent games                                | a public profile                | partly                                   |
-| [Dozzle](dozzle.md)                       | containers: running, failing, with updates, the busiest                 | a login, if Dozzle asks for one | no                                       |
-| [RustDesk](rustdesk.md)                   | which computers are online, with a link to connect                      | nothing                         | a link and a ping                        |
+| Widget                                    | Kind | What it shows                                                           | Needs                     | With YAML alone in the original Homepage |
+| ----------------------------------------- | ---- | ----------------------------------------------------------------------- | ------------------------- | ---------------------------------------- |
+| [Battle.net](battlenet.md)                | new  | Diablo III with the hero and equipment, World of Warcraft, StarCraft II | free client ID and secret | no                                       |
+| [GOG](gog.md)                             | new  | games, hours, achievements, recent games                                | a public profile          | partly                                   |
+| [League of Legends](riot.md)              | new  | rank, victories, last matches                                           | free API key              | partly                                   |
+| [Nintendo Switch](nintendo.md)            | new  | what is played now and for how long                                     | address from nxapi        | partly                                   |
+| [PlayStation Network](psn.md)             | new  | who plays what, trophies, PlayStation Plus, recent games                | key from the browser      | no                                       |
+| [RetroAchievements](retroachievements.md) | new  | points, place, games mastered and beaten                                | free API key              | partly                                   |
+| [Steam](steam.md)                         | new  | who plays what, level, games and time played                            | free API key              | partly                                   |
+| [Wargaming](wargaming.md)                 | new  | battles, victories and vehicles in World of Tanks, Warships and Blitz   | free application ID       | partly                                   |
+| [Xbox](xbox.md)                           | new  | who plays what, gamerscore, achievements, recent games                  | free OpenXBL key          | partly                                   |
 
-## Widgets of Homepage with an extended look
+## Media and photos
 
-One line, `extended: true`, or **Look of the tile** in the form of the shortcut. The original Homepage ignores that line, so the same files work in both.
+| Widget                         | Kind          | What it shows                                                  | Needs   | With YAML alone in the original Homepage |
+| ------------------------------ | ------------- | -------------------------------------------------------------- | ------- | ---------------------------------------- |
+| [Immich](immich.md)            | extended look | photos of this day from earlier years                          | API key | partly                                   |
+| [Jellyfin / Emby](jellyfin.md) | extended look | what is playing with posters and progress, titles added lately | API key | partly                                   |
+| [Plex](plex.md)                | extended look | what is playing with posters and progress, titles added lately | token   | partly                                   |
+| [qBittorrent](qbittorrent.md)  | extended look | downloads with progress, waiting and finished ones             | login   | partly                                   |
 
-| Widget                         | What it shows                                                  | Needs        | With YAML alone in the original Homepage |
-| ------------------------------ | -------------------------------------------------------------- | ------------ | ---------------------------------------- |
-| [Plex](plex.md)                | what is playing with posters and progress, titles added lately | token        | partly                                   |
-| [Jellyfin / Emby](jellyfin.md) | the same for Jellyfin and Emby                                 | API key      | partly                                   |
-| [qBittorrent](qbittorrent.md)  | downloads with progress, waiting and finished ones             | login        | partly                                   |
-| [Immich](immich.md)            | photos of this day from earlier years                          | API key      | partly                                   |
-| [Portainer](portainer.md)      | every environment, containers that need a look, stacks         | access token | partly                                   |
+## Network and remote access
+
+| Widget                  | Kind | What it shows                                             | Needs   | With YAML alone in the original Homepage |
+| ----------------------- | ---- | --------------------------------------------------------- | ------- | ---------------------------------------- |
+| [NetMap](netmap.md)     | new  | devices in the network, online and offline, response time | API key | yes                                      |
+| [RustDesk](rustdesk.md) | new  | which computers are online, with a link to connect        | nothing | a link and a ping                        |
+
+## Servers, containers and backups
+
+| Widget                    | Kind          | What it shows                                                     | Needs                           | With YAML alone in the original Homepage |
+| ------------------------- | ------------- | ----------------------------------------------------------------- | ------------------------------- | ---------------------------------------- |
+| [Dozzle](dozzle.md)       | new           | containers that run, fail or have an update, and the busiest ones | a login, if Dozzle asks for one | no                                       |
+| [HBM](hbm.md)             | new           | backups: successful, with warnings and failed; alarms             | API key                         | yes                                      |
+| [Portainer](portainer.md) | extended look | every environment, containers that need a look, stacks            | access token                    | partly                                   |
+
+**Extended look** is a widget of Homepage with more in it. It is one line, `extended: true`, or **Look of the tile** in the form of the shortcut. The original Homepage ignores that line, so the same files work in both.
 
 Pictures come through the server, so the keys never reach the browser. Titles and photos are seen by everybody who can open the page.
 
@@ -45,16 +55,31 @@ Hosts and disks, drive health, weather by town, notifications and pages for the 
 
 ## Gallery
 
-| [![HBM](images/hbm.webp)](hbm.md)                       | [![NetMap](images/netmap.webp)](netmap.md)                                  |
-| ------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [![PlayStation Network](images/psn.webp)](psn.md)       | [![Steam](images/steam.webp)](steam.md)                                     |
-| [![Wargaming](images/wargaming.webp)](wargaming.md)     | [![Battle.net](images/battlenet.webp)](battlenet.md)                        |
-| [![Xbox](images/xbox.webp)](xbox.md)                    | [![RetroAchievements](images/retroachievements.webp)](retroachievements.md) |
-| [![Riot Games](images/riot.webp)](riot.md)              | [![Nintendo Switch](images/nintendo.webp)](nintendo.md)                     |
-| [![GOG](images/gog.webp)](gog.md)                       | [![Dozzle](images/dozzle.webp)](dozzle.md)                                  |
-| [![RustDesk](images/rustdesk.webp)](rustdesk.md)        | [![Plex](images/plex.webp)](plex.md)                                        |
-| [![Jellyfin / Emby](images/jellyfin.webp)](jellyfin.md) | [![qBittorrent](images/qbittorrent.webp)](qbittorrent.md)                   |
-| [![Immich](images/immich.webp)](immich.md)              | [![Portainer](images/portainer.webp)](portainer.md)                         |
+### Game platforms
+
+| [![Battle.net](images/battlenet.webp)](battlenet.md) | [![GOG](images/gog.webp)](gog.md)                                           |
+| ---------------------------------------------------- | --------------------------------------------------------------------------- |
+| [![League of Legends](images/riot.webp)](riot.md)    | [![Nintendo Switch](images/nintendo.webp)](nintendo.md)                     |
+| [![PlayStation Network](images/psn.webp)](psn.md)    | [![RetroAchievements](images/retroachievements.webp)](retroachievements.md) |
+| [![Steam](images/steam.webp)](steam.md)              | [![Wargaming](images/wargaming.webp)](wargaming.md)                         |
+| [![Xbox](images/xbox.webp)](xbox.md)                 |                                                                             |
+
+### Media and photos
+
+| [![Immich](images/immich.webp)](immich.md) | [![Jellyfin / Emby](images/jellyfin.webp)](jellyfin.md)   |
+| ------------------------------------------ | --------------------------------------------------------- |
+| [![Plex](images/plex.webp)](plex.md)       | [![qBittorrent](images/qbittorrent.webp)](qbittorrent.md) |
+
+### Network and remote access
+
+| [![NetMap](images/netmap.webp)](netmap.md) | [![RustDesk](images/rustdesk.webp)](rustdesk.md) |
+| ------------------------------------------ | ------------------------------------------------ |
+
+### Servers, containers and backups
+
+| [![Dozzle](images/dozzle.webp)](dozzle.md)          | [![HBM](images/hbm.webp)](hbm.md) |
+| --------------------------------------------------- | --------------------------------- |
+| [![Portainer](images/portainer.webp)](portainer.md) |                                   |
 
 ## How to add a widget
 
