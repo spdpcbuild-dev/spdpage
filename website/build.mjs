@@ -23,6 +23,7 @@ const themes = [
 ];
 const read = (path) => readFileSync(join(root, path), "utf8");
 const { version } = JSON.parse(read("package.json"));
+const homepage = read("HOMEPAGE_VERSION").trim().replace(/^v/, "");
 const escape = (value) =>
   String(value).replace(/[&<>"]/g, (sign) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[sign]);
 const plain = (value) =>
@@ -133,7 +134,8 @@ ${body({ up, home, t })}
 </main>
 <footer>
 <p><a href="${COFFEE}">${t.coffee}</a><a href="${REPO}">${t.code}</a><a href="${REPO}/releases">${t.releases}</a><a href="${REPO}/issues">${t.issue}</a></p>
-<p>${escape(t.foot)}</p>
+<p>${escape(t.foot.replace("{homepage}", homepage))}</p>
+<p class="by"><span>designed by <a href="https://www.spdweb.pl/" target="_blank" rel="noopener" aria-label="SPD web"><img src="${up}img/spd-web-logo.webp" width="20" height="20" alt="SPD web" loading="lazy"></a></span><span>v${version}</span></p>
 </footer>
 <script src="${up}page.js" defer></script>
 </body>
@@ -270,6 +272,7 @@ for (const name of [
 ]) {
   cpSync(join(root, `docs/screenshots/${name}.webp`), join(out, `img/shots/${name}.webp`));
 }
+cpSync(join(here, "spd-web-logo.webp"), join(out, "img/spd-web-logo.webp"));
 cpSync(join(here, "page.js"), join(out, "page.js"));
 // The colours are those of the themes themselves.
 const colours = themes

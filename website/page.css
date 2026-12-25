@@ -642,6 +642,27 @@ footer a {
   padding: 8px 0;
   font-weight: 700;
 }
+footer .by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  max-width: none;
+}
+footer .by span {
+  display: inline-flex;
+  align-items: center;
+}
+footer .by a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+}
 
 @media (max-width: 900px) {
   .sky {

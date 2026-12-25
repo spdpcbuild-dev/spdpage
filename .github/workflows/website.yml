@@ -11,6 +11,7 @@ on:
       - website/**
       - public/spdpage/**
       - package.json
+      - HOMEPAGE_VERSION
       - .github/workflows/website.yml
 
 permissions: {}
