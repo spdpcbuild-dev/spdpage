@@ -99,7 +99,11 @@ Copy your `config` folder, then change only the `image` line of your compose fil
 docker compose pull && docker compose up -d
 ```
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.2`.
+In Portainer: **Stacks**, your stack, **Editor**, **Update the stack** with **Re-pull image** switched on.
+
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.5`.
+
+**"No such image"** means that Docker was told not to download: remove `pull_policy: never` from the compose file, or change it to `pull_policy: always`. It is only right for an image you build yourself.
 
 ### Configuration
 
