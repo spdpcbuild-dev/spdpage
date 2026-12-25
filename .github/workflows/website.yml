@@ -34,6 +34,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # the sitemap takes the date of the last change of each page from the history
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: 24
@@ -45,3 +48,9 @@ jobs:
           path: website/dist
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Tell the search engines about the pages
+        continue-on-error: true
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @website/indexnow.json https://api.indexnow.org/indexnow
