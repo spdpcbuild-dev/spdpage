@@ -21,7 +21,7 @@ function network(url, options) {
   calls.push({ url: String(url), options });
   const special = Object.entries(answers).find(([part]) => `${host}${pathname}`.includes(part));
   if (special) return special[1](searchParams);
-  if (host === "oauth.battle.net") return json({ access_token: "token", expires_in: 86399 });
+  if (host === "oauth.battle.net") return json({ access_token: "token", expires_in: 50099 });
   expect(options.headers.Authorization).toBe("Bearer token");
   if (pathname.endsWith("/character-media")) return json({ assets: [{ key: "avatar", value: "https://p/a.jpg" }] });
   if (pathname.endsWith("/mythic-keystone-profile"))
@@ -139,10 +139,10 @@ describe("Battle.net", () => {
 
   it("shows the newest hero of Diablo III with skills, equipment and friends", async () => {
     const heroes = [
-      { id: 7, name: "Slayer", classSlug: "demon-hunter", gender: 0, level: 70, "last-updated": 1700000000 },
+      { id: 7, name: "Huntress", classSlug: "demon-hunter", gender: 0, level: 70, "last-updated": 1700000000 },
       {
         id: 8,
-        name: "Morbius",
+        name: "Bones",
         class: "necromancer",
         gender: 0,
         level: 53,
@@ -152,15 +152,15 @@ describe("Battle.net", () => {
       { id: 9, name: "Ava", class: "crusader", gender: 1, level: 70, "last-updated": 1500000000 },
     ];
     const hero = {
-      highestSoloRiftCompleted: 41,
-      stats: { damage: 148702, toughness: 2124910, healing: 0 },
+      highestSoloRiftCompleted: 40,
+      stats: { damage: 250000, toughness: 3000000, healing: 0 },
       skills: {
         active: [{ skill: { name: "Vault", icon: "demonhunter_vault" }, rune: { name: "Tumble" } }, {}],
         passive: [],
       },
       items: {
-        mainHand: { name: "Buriza-Do Kyanon", icon: "unique_xbow_011_x1_demonhunter_male", displayColor: "orange" },
-        head: { name: "Dystopian Goggles", icon: "../other", displayColor: "green" },
+        mainHand: { name: "Some Crossbow", icon: "some_crossbow", displayColor: "orange" },
+        head: { name: "Some Hood", icon: "../other", displayColor: "green" },
         waist: {},
       },
     };
@@ -170,9 +170,9 @@ describe("Battle.net", () => {
       "/d3/profile/Name-1234/": () =>
         json({
           battleTag: "Name#1234",
-          paragonLevel: 863,
+          paragonLevel: 500,
           paragonLevelSeason: 0,
-          kills: { elites: 16323, monsters: 400000 },
+          kills: { elites: 2500, monsters: 400000 },
           progression: { act1: true, act2: true, act3: false, act4: false, act5: false },
           heroes,
         }),
@@ -182,35 +182,35 @@ describe("Battle.net", () => {
     const files = "https://assets.diablo3.blizzard.com/d3/icons";
     expect(data.player.avatar).toBe(`${files}/portraits/64/demonhunter_male.png`);
     expect(data.numbers).toEqual({
-      paragon: 863,
+      paragon: 500,
       rift: 75,
-      elites: 16323,
+      elites: 2500,
       monsters: 400000,
       heroes: 3,
       season: null,
       acts: "2/5",
     });
     expect(data.hero).toMatchObject({
-      name: "Slayer",
+      name: "Huntress",
       kind: "demon-hunter",
       page: "https://eu.diablo3.blizzard.com/en-us/profile/Name-1234/hero/7",
       stats: [
-        ["damage", 148702],
-        ["toughness", 2124910],
+        ["damage", 250000],
+        ["toughness", 3000000],
         ["healing", null],
       ],
       skills: [{ name: "Vault · Tumble", image: `${files}/skills/42/demonhunter_vault.png` }],
       items: [
-        { name: "Dystopian Goggles", color: "green", image: null },
+        { name: "Some Hood", color: "green", image: null },
         {
-          name: "Buriza-Do Kyanon",
+          name: "Some Crossbow",
           color: "orange",
-          image: `${files}/items/large/unique_xbow_011_x1_demonhunter_male.png`,
+          image: `${files}/items/large/some_crossbow.png`,
         },
       ],
     });
     expect(data.games.map(({ name, image, hardcore }) => [name, image.split("/").pop(), hardcore])).toEqual([
-      ["Morbius", "p6_necro_male.png", true],
+      ["Bones", "p6_necro_male.png", true],
       ["Ava", "x1_crusader_female.png", false],
     ]);
     expect(calls.some(({ url }) => url.includes("/hero/8"))).toBe(false);
@@ -219,7 +219,7 @@ describe("Battle.net", () => {
   });
 
   it("puts known numbers in the place of those of another game", () => {
-    const numbers = { paragon: 863, rift: null, elites: 16323, monsters: 400000, heroes: 2, season: null, acts: "2/5" };
+    const numbers = { paragon: 500, rift: null, elites: 2500, monsters: 400000, heroes: 2, season: null, acts: "2/5" };
     expect(numbersFor("d3", ["level", "achievements", "paragon", "elites"], numbers)).toEqual([
       "paragon",
       "elites",

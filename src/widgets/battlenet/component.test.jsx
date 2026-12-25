@@ -56,23 +56,23 @@ describe("widgets/battlenet/component", () => {
   });
 
   it("shows the newest hero of Diablo III and the others", () => {
-    const hero = { id: 1, name: "Slayer", kind: "demon-hunter", level: 70, last: null, image: null };
+    const hero = { id: 1, name: "Huntress", kind: "demon-hunter", level: 70, last: null, image: null };
     const container = show({
       data: {
         game: "d3",
         player: { name: "Name#1234", online: null },
-        numbers: { paragon: 863, rift: null, elites: 16323, monsters: 9, heroes: 2, season: null, acts: "5/5" },
+        numbers: { paragon: 500, rift: null, elites: 2500, monsters: 9, heroes: 2, season: null, acts: "5/5" },
         hero: {
           ...hero,
           page: "https://eu.diablo3.blizzard.com/hero/1",
           stats: [
-            ["damage", 148702],
+            ["damage", 250000],
             ["healing", null],
           ],
           skills: [{ name: "Vault", image: null }],
           items: [{ name: "Goggles", color: "green", image: "https://a/b.png" }],
         },
-        games: [{ ...hero, id: 2, name: "Morbius", kind: "necromancer", hardcore: true }],
+        games: [{ ...hero, id: 2, name: "Bones", kind: "necromancer", hardcore: true }],
         people: { list: [{ id: "f", name: "Friend#5", paragon: 100, online: null }], unknown: [] },
       },
     });
