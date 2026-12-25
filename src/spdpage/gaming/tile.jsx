@@ -29,7 +29,7 @@ function Person({ person, main, texts }) {
   else if (person.online) state = withPlatform(t(`${texts}.online`));
   else if (person.seen) state = t(`${texts}.seen`, { when: t("common.relativeDate", { value: person.seen }) });
   return (
-    <li className="gaming-person" data-main={main} data-online={person.online}>
+    <li className="gaming-person" data-main={main} data-online={person.online} title={state}>
       <span className="gaming-avatar">
         <Picture src={person.avatar} round />
       </span>
@@ -71,7 +71,7 @@ export default function GamingTile({ service, data, texts, fields, values, keyPa
   return (
     <div className="gaming">
       {data && (
-        <ul>
+        <ul className="gaming-player">
           <Person person={data.player} main texts={texts} />
         </ul>
       )}
@@ -90,7 +90,7 @@ export default function GamingTile({ service, data, texts, fields, values, keyPa
               ))}
             </ul>
           ) : (
-            <p>{t(`${texts}.nobody`)}</p>
+            <p className="gaming-nobody">{t(`${texts}.nobody`)}</p>
           )}
           {data.people.unknown.length > 0 && (
             <p className="gaming-note">{t(`${texts}.unknown`, { names: data.people.unknown.join(", ") })}</p>
@@ -102,7 +102,7 @@ export default function GamingTile({ service, data, texts, fields, values, keyPa
           <h4>{t(`${texts}.recent`)}</h4>
           <ul>
             {data.games.map((game) => (
-              <li key={`${game.name}-${game.last}`} className="gaming-game">
+              <li key={`${game.name}-${game.last}`} className="gaming-game" title={game.name}>
                 <Picture src={game.image} />
                 <span className="gaming-words">
                   <b>{game.name}</b>

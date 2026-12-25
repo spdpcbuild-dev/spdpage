@@ -1559,7 +1559,18 @@ html.spdpage .sp-section:has(.sp-calendar) {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   column-gap: 14px;
 }
+.gaming .gaming-player {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* As high as a row of people, so tiles beside each other keep the same lines */
+.gaming .gaming-nobody {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin-block: 0;
+}
 .gaming li {
+  min-height: 46px;
   display: flex;
   align-items: center;
   gap: 10px;
