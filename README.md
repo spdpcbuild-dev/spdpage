@@ -174,11 +174,16 @@ Beyond the widgets of Homepage, SPDpage adds:
 - [**NetMap**](docs/added-widgets/netmap.md): devices in your network, online and offline, on a tile
 - [**PSN**](docs/added-widgets/psn.md): who is online on PlayStation Network and what they play, trophies and recent games, on a tile
 - [**Steam**](docs/added-widgets/steam.md): who is online and what they play, level, games and time played, on a tile
-- [**Wargaming**](docs/added-widgets/wargaming.md) (World of Tanks, Warships, Blitz) and [**Battle.net**](docs/added-widgets/battlenet.md) (World of Warcraft, Diablo III, StarCraft II): statistics of a player, on a tile
-- [**Xbox**](docs/added-widgets/xbox.md), [**Nintendo Switch**](docs/added-widgets/nintendo.md), [**GOG**](docs/added-widgets/gog.md), [**RetroAchievements**](docs/added-widgets/retroachievements.md) and [**League of Legends**](docs/added-widgets/riot.md): what is played, achievements, hours, ranks
+- [**Wargaming**](docs/added-widgets/wargaming.md): World of Tanks, Warships and Blitz: battles, victories, average damage and vehicles
+- [**Battle.net**](docs/added-widgets/battlenet.md): Diablo III with the hero, skills and equipment, World of Warcraft and StarCraft II
+- [**Xbox**](docs/added-widgets/xbox.md): who is online and what they play, gamerscore, achievements and recent games
+- [**Nintendo Switch**](docs/added-widgets/nintendo.md): what is played now and for how long
+- [**GOG**](docs/added-widgets/gog.md): games, hours, achievements and recent games, without a key
+- [**RetroAchievements**](docs/added-widgets/retroachievements.md): points, place in the ranking, games mastered and beaten
+- [**League of Legends**](docs/added-widgets/riot.md): rank, victories and last matches
 - [**Dozzle**](docs/added-widgets/dozzle.md): containers that run, fail or have an update, on a tile
 - [**RustDesk**](docs/added-widgets/rustdesk.md): which computers are online on your own server, with a link to connect
-- [**Extended tiles**](docs/added-widgets/README.md) for Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer
+- [**Extended tiles**](docs/added-widgets/README.md) for [Plex](docs/added-widgets/plex.md), [Jellyfin](docs/added-widgets/jellyfin.md), [Emby](docs/added-widgets/jellyfin.md), [qBittorrent](docs/added-widgets/qbittorrent.md), [Immich](docs/added-widgets/immich.md) and [Portainer](docs/added-widgets/portainer.md)
 - [**Pages for the family**](docs/integrations.md#pages-for-the-family): a simple page at its own address, with large tiles you choose
 - [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
 - [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key
