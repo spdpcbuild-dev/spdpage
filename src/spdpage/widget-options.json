@@ -2983,6 +2983,39 @@
     "fields": ["datastore_usage", "failed_tasks_24h", "cpu_usage", "memory_usage"],
     "help": "Create a user and an API token similar to the Proxmox VE description. The \"Audit\" role is required for both the user and token (not group)."
   },
+  "psn": {
+    "title": "PlayStation Network",
+    "page": "psn",
+    "options": [
+      {
+        "name": "key",
+        "kind": "string",
+        "example": "64 characters",
+        "secret": true
+      },
+      {
+        "name": "player",
+        "kind": "string",
+        "example": "OnlineID",
+        "optional": true
+      },
+      {
+        "name": "friends",
+        "kind": "string",
+        "example": "all / Name1, Name2",
+        "optional": true
+      },
+      {
+        "name": "games",
+        "kind": "number",
+        "example": "3",
+        "optional": true
+      }
+    ],
+    "fields": ["level", "progress", "platinum", "gold", "silver", "bronze", "trophies", "plus", "friends"],
+    "help": "Sign in at playstation.com, then open the page below and copy the value of npsso.",
+    "link": "https://ca.account.sony.com/api/v1/ssocookie"
+  },
   "pterodactyl": {
     "title": "Pterodactyl",
     "page": "pterodactyl",

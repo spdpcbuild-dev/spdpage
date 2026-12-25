@@ -402,7 +402,8 @@ function WidgetFields({ widget, onChange }) {
       )}
       {[...names, ...others.map((name) => ({ name }))].map((option) => {
         const value = widget.values[option.name] ?? "";
-        const label = option.optional ? `${option.name} (${text("optional")})` : option.name;
+        const title = added?.labels?.[option.name] ? say(added.labels[option.name], text.language) : option.name;
+        const label = option.optional ? `${title} (${text("optional")})` : title;
         if (option.secret || isMarked(value)) {
           return (
             <SecretField key={option.name} label={label} value={value} onChange={(next) => set(option.name, next)} />

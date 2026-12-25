@@ -117,6 +117,7 @@ const components = {
   pihole: dynamic(() => import("./pihole/component")),
   plantit: dynamic(() => import("./plantit/component")),
   plex: dynamic(() => import("./plex/component")),
+  psn: dynamic(() => import("./psn/component")),
   pulse: dynamic(() => import("./pulse/component")),
   portainer: dynamic(() => import("./portainer/component")),
   prometheus: dynamic(() => import("./prometheus/component")),

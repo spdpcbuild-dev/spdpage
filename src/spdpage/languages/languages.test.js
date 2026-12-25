@@ -17,7 +17,7 @@ const formTexts = [
     ...fields.map(({ label }) => label),
   ]),
   ...generalFields.map(({ label }) => label),
-  ...Object.values(integrations).map(({ help }) => help),
+  ...Object.values(integrations).flatMap(({ help, labels = {} }) => [help, ...Object.values(labels)]),
 ]
   .filter(Boolean)
   .map(([english]) => english);

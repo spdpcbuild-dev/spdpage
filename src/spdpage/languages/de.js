@@ -543,4 +543,11 @@ export const forms = {
     "In NetMap unter Profile > API keys einen Schlüssel anlegen und sofort kopieren: er wird nur dann angezeigt. Ein Benutzer mit der Rolle Viewer genügt.",
   "The text stands in smaller letters next to the name of the page. The same text as the name is not shown twice.":
     "Der Text steht in kleinerer Schrift neben dem Namen der Seite. Derselbe Text wie der Name wird nicht doppelt gezeigt.",
+  "Sign in at playstation.com in a private window, open the link below in the same window and copy the 64 characters after npsso. Then close the window without signing out. The key works for about two months and is as good as a password. Safer: use a separate free account that is only a friend of the players.":
+    "In einem privaten Fenster bei playstation.com anmelden, im selben Fenster den Link unten öffnen und die 64 Zeichen nach npsso kopieren. Danach das Fenster schließen, ohne sich abzumelden. Der Schlüssel gilt etwa zwei Monate und ist so viel wert wie ein Passwort. Sicherer: ein eigenes kostenloses Konto, das nur mit den Spielern befreundet ist.",
+  "Key (npsso)": "Schlüssel (npsso)",
+  "Player shown. Empty: the owner of the key": "Gezeigter Spieler. Leer: Besitzer des Schlüssels",
+  "Who is playing: names after commas, or all for every friend online":
+    "Wer gerade spielt: Namen mit Komma getrennt oder all für alle Freunde online",
+  "Recently played games: 0 to 10": "Zuletzt gespielte Spiele: 0 bis 10",
 };

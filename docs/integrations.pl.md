@@ -8,6 +8,7 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 | ------------------------------------------------- | ----------------------- | -------------------------------------------------------------- | ----------------------------------- |
 | [HBM](#hbm)                                       | kafel usługi            | kopie: udane, z ostrzeżeniem, nieudane; alarmy                 | klucz API                           |
 | [NetMap](#netmap)                                 | kafel usługi            | urządzenia w sieci: wszystkie, aktywne, nieaktywne; opóźnienie | klucz API                           |
+| [PSN](#psn)                                       | kafel usługi            | PlayStation Network: kto w co gra, trofea, ostatnie gry        | klucz z przeglądarki                |
 | [Hosty z Beszela](#hosty-z-beszela)               | panel hostów            | procesor, pamięć, temperatura, czas pracy, każdy dysk          | login i hasło                       |
 | [Hosty z Glances](#hosty-z-glances)               | panel hostów            | to samo                                                        | adres i login, jeśli jest ustawiony |
 | [Stan dysków (SMART)](#stan-dysków-smart)         | panel hostów            | stan każdego dysku i objawy zbliżającej się awarii             | Beszel lub Scrutiny                 |
@@ -72,6 +73,44 @@ To samo w `services.yaml`:
 | `paused`    | urządzenia ze wstrzymanym sprawdzaniem         | nie       |
 
 **Gdy nie działa:** `url` to adres samego NetMapa, bez `/api`. Klucz unieważniony, wygasły albo skopiowany nie w całości daje błąd 401: utwórz nowy. NetMap pozwala na 120 zapytań na minutę dla klucza, to z dużym zapasem wystarcza.
+
+### PSN
+
+PlayStation Network: kto jest online i w co gra, trofea, PlayStation Plus i ostatnio grane tytuły. Sony nie ma do tego publicznego API, więc kafel pyta te same adresy co aplikacja Sony na telefon, [opisane przez społeczność](https://andshrew.github.io/PlayStation-Trophies/). Tylko odczytuje. Sony nie wspiera takiego użycia i może je zmienić bez uprzedzenia, a wtedy kafel przestanie działać do czasu poprawki.
+
+**1. Wybierz konto.** Klucz jest wart tyle, co hasło do konta, i trafia też do kopii ZIP. Bezpieczniej użyć osobnego, darmowego konta, które jest tylko w znajomych u graczy; gracza do pokazania wpisz wtedy w **Pokazywany gracz**. Z własnym kontem kafel działa od razu.
+
+**2. Pobierz klucz.** Otwórz okno prywatne przeglądarki i zaloguj się na [playstation.com](https://www.playstation.com). W tym samym oknie otwórz <https://ca.account.sony.com/api/v1/ssocookie> i skopiuj 64 znaki po słowie `npsso`. Zamknij okno **bez wylogowania**: wylogowanie unieważnia klucz.
+
+**3. Dodaj widżet.** W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widżet** ustaw **PlayStation Network**, wklej klucz i zapisz.
+
+```yaml
+- Gry:
+    - PlayStation:
+        icon: playstation.png
+        href: https://www.playstation.com
+        widget:
+          type: psn
+          key: TWOJ_NPSSO
+          player: OnlineID # opcjonalnie, inny gracz zamiast właściciela klucza
+          friends: Name1, Name2 # opcjonalnie, albo all: wszyscy znajomi online
+          games: 3 # opcjonalnie, od 0 do 10
+          fields: ["level", "platinum", "trophies", "plus"] # opcjonalnie, do czterech
+```
+
+| Pole       | Znaczenie                                  | Domyślnie |
+| ---------- | ------------------------------------------ | --------- |
+| `level`    | poziom trofeów                             | tak       |
+| `platinum` | platynowe trofea                           | tak       |
+| `trophies` | wszystkie trofea                           | tak       |
+| `plus`     | czy PlayStation Plus jest aktywny          | tak       |
+| `progress` | postęp do następnego poziomu               | nie       |
+| `gold`     | złote trofea; tak samo `silver` i `bronze` | nie       |
+| `friends`  | ile osób z pola **friends** jest online    | nie       |
+
+**Klucz działa ok. dwa miesiące.** Kafel przypomina tydzień wcześniej i ma link do pobrania nowego. PlayStation nie podaje wieku klucza, więc SPDpage liczy od dnia, w którym zobaczył go pierwszy raz (zapis w `config/spdpage/psn.json`, bez samego klucza).
+
+**Gdy nie działa:** nowy klucz z tego samego konta unieważnia poprzedni, więc jedno konto nie obsłuży Home Assistanta i SPDpage dwoma różnymi kluczami. Kreski zamiast liczb oznaczają, że gracz ich nie udostępnia: na konsoli trzeba pozwolić znajomym je widzieć. Dane są pobierane raz na minutę, niezależnie od liczby przeglądarek; PlayStation pozwala na 300 zapytań w 15 minut.
 
 ## Panel hostów
 

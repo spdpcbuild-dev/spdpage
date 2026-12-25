@@ -13,6 +13,21 @@ export const integrations = {
       "W NetMapie otwórz Profile > API keys, utwórz klucz i od razu go skopiuj: widać go tylko wtedy. Wystarczy użytkownik z rolą Viewer.",
     ],
   },
+  psn: {
+    help: [
+      "Sign in at playstation.com in a private window, open the link below in the same window and copy the 64 characters after npsso. Then close the window without signing out. The key works for about two months and is as good as a password. Safer: use a separate free account that is only a friend of the players.",
+      "W oknie prywatnym zaloguj się na playstation.com, w tym samym oknie otwórz link poniżej i skopiuj 64 znaki po słowie npsso. Potem zamknij okno bez wylogowania. Klucz działa ok. dwa miesiące i jest wart tyle, co hasło. Bezpieczniej użyć osobnego, darmowego konta, które jest tylko w znajomych u graczy.",
+    ],
+    labels: {
+      key: ["Key (npsso)", "Klucz (npsso)"],
+      player: ["Player shown. Empty: the owner of the key", "Pokazywany gracz. Puste: właściciel klucza"],
+      friends: [
+        "Who is playing: names after commas, or all for every friend online",
+        "Kto teraz gra: nazwy po przecinku albo all, czyli wszyscy znajomi online",
+      ],
+      games: ["Recently played games: 0 to 10", "Ile ostatnio granych gier: od 0 do 10"],
+    },
+  },
 };
 
 export const guideFor = (type, language) =>

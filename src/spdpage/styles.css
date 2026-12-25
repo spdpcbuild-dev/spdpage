@@ -1533,6 +1533,94 @@ html.spdpage .sp-section:has(.sp-calendar) {
   height: 16px;
 }
 
+/* PlayStation Network. The colours follow the tile, so it also fits the classic view */
+.psn {
+  width: 100%;
+  font-size: 14px;
+}
+.psn h4 {
+  margin: 10px 6px 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.psn p {
+  margin: 4px 6px;
+}
+.psn-note {
+  opacity: 0.85;
+}
+.psn-note a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.psn li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px;
+}
+.psn li img,
+.psn li i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.psn li i {
+  background: currentColor;
+  opacity: 0.15;
+}
+.psn li [data-round] {
+  border-radius: 50%;
+}
+.psn-avatar {
+  position: relative;
+  flex: none;
+}
+.psn-avatar::after {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #94a3b8;
+  content: "";
+}
+.psn-person[data-online="true"] .psn-avatar::after {
+  background: #22c55e;
+}
+.psn-person[data-main="true"] img {
+  width: 44px;
+  height: 44px;
+}
+.psn-words {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.psn-words > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.psn-person[data-main="true"] small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+.psn-words b {
+  font-weight: 600;
+}
+.psn small {
+  flex: none;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
 /* Hosts and disks */
 .sp-hosts {
   display: grid;

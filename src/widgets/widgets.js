@@ -83,9 +83,9 @@ import mylar from "./mylar/widget";
 import myspeed from "./myspeed/widget";
 import navidrome from "./navidrome/widget";
 import netalertx from "./netalertx/widget";
-import netmap from "./netmap/widget";
 import netbird from "./netbird/widget";
 import netdata from "./netdata/widget";
+import netmap from "./netmap/widget";
 import nextcloud from "./nextcloud/widget";
 import nextdns from "./nextdns/widget";
 import npm from "./npm/widget";
@@ -112,6 +112,7 @@ import prometheusmetric from "./prometheusmetric/widget";
 import prowlarr from "./prowlarr/widget";
 import proxmox from "./proxmox/widget";
 import proxmoxbackupserver from "./proxmoxbackupserver/widget";
+import psn from "./psn/widget";
 import pterodactyl from "./pterodactyl/widget";
 import pulse from "./pulse/widget";
 import pyload from "./pyload/widget";
@@ -283,6 +284,7 @@ const widgets = {
   prometheusmetric,
   prowlarr,
   proxmox,
+  psn,
   pterodactyl,
   pulse,
   pyload,
