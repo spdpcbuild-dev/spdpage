@@ -1,6 +1,6 @@
 **English** | [Polski](README.pl.md)
 
-# Widgets added by SPDpage
+# Added widgets and integrations
 
 SPDpage has two kinds of widgets:
 
@@ -8,6 +8,10 @@ SPDpage has two kinds of widgets:
 - **Those below were made for SPDpage.** Some are new, others are widgets of Homepage with a richer look. Each has a page with a picture, everything it can show, the configuration for SPDpage and the one for the original Homepage.
 
 The data in the pictures is made up.
+
+**Groups:** [Game platforms](#game-platforms) · [Media and photos](#media-and-photos) · [Network and remote access](#network-and-remote-access) · [Servers, containers and backups](#servers-containers-and-backups) · [Hosts and disks](#hosts-and-disks) · [The page itself](#the-page-itself)
+
+**A–Z:** [Battle.net](battlenet.md) · [Beszel hosts](../integrations.md#beszel-hosts) · [Dozzle](dozzle.md) · [Drive health (SMART)](../integrations.md#drive-health-smart) · [Glances hosts](../integrations.md#glances-hosts) · [GOG](gog.md) · [HBM](hbm.md) · [Immich](immich.md) · [Jellyfin / Emby](jellyfin.md) · [League of Legends](riot.md) · [NetMap](netmap.md) · [Nintendo Switch](nintendo.md) · [Notifications](../integrations.md#notifications) · [Pages for the family](../integrations.md#pages-for-the-family) · [PlayStation Network](psn.md) · [Plex](plex.md) · [Portainer](portainer.md) · [qBittorrent](qbittorrent.md) · [RetroAchievements](retroachievements.md) · [RustDesk](rustdesk.md) · [Steam](steam.md) · [Wargaming](wargaming.md) · [Weather by town](../integrations.md#weather-by-town) · [Xbox](xbox.md)
 
 ## Game platforms
 
@@ -47,11 +51,25 @@ The data in the pictures is made up.
 | [HBM](hbm.md)             | new           | backups: successful, with warnings and failed; alarms             | API key                         | yes                                      |
 | [Portainer](portainer.md) | extended look | every environment, containers that need a look, stacks            | access token                    | partly                                   |
 
+## Hosts and disks
+
+| Integration                                                   | What it gives                                         |
+| ------------------------------------------------------------- | ----------------------------------------------------- |
+| [Beszel hosts](../integrations.md#beszel-hosts)               | processor, memory, temperature, uptime and every disk |
+| [Drive health (SMART)](../integrations.md#drive-health-smart) | the state of each drive and signs of a coming failure |
+| [Glances hosts](../integrations.md#glances-hosts)             | the same for machines with Glances                    |
+
+## The page itself
+
+| Integration                                                     | What it gives                                                  |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| [Notifications](../integrations.md#notifications)               | ntfy, Discord or Telegram, about hosts, temperatures and disks |
+| [Pages for the family](../integrations.md#pages-for-the-family) | a simple page at its own address, with large tiles you choose  |
+| [Weather by town](../integrations.md#weather-by-town)           | no coordinates and no key                                      |
+
 **Extended look** is a widget of Homepage with more in it. It is one line, `extended: true`, or **Look of the tile** in the form of the shortcut. The original Homepage ignores that line, so the same files work in both.
 
 Pictures come through the server, so the keys never reach the browser. Titles and photos are seen by everybody who can open the page.
-
-Hosts and disks, drive health, weather by town, notifications and pages for the family are not widgets; they are described in [Added integrations](../integrations.md).
 
 ## Gallery
 

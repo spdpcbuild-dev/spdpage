@@ -166,53 +166,16 @@ language: pl
 
 Wszystkie opcje (po angielsku): [docs/spdpage.md](docs/spdpage.md) dla dodatków SPDpage i [dokumentacja Homepage](https://gethomepage.dev/configs/) dla reszty.
 
-## Dodane integracje (widżety)
+## Dodane widgety i integracje
 
-Poza widżetami z Homepage SPDpage dodaje:
+SPDpage ma wszystkie widgety z [Homepage](https://gethomepage.dev/widgets/) i dodaje własne: dla platform gier, multimediów i zdjęć, sieci, serwerów, kontenerów i kopii.
 
-### Platformy gier
+**➜ [Zobacz wszystkie dodane widgety i integracje](docs/added-widgets/README.pl.md)**, ze zrzutami, instrukcjami krok po kroku i przykładami konfiguracji.
 
-- [**Battle.net**](docs/added-widgets/battlenet.pl.md): Diablo III z bohaterem i ekwipunkiem, World of Warcraft, StarCraft II
-- [**GOG**](docs/added-widgets/gog.pl.md): gry, godziny, osiągnięcia, ostatnie gry
-- [**League of Legends**](docs/added-widgets/riot.pl.md): ranga, wygrane, ostatnie mecze
-- [**Nintendo Switch**](docs/added-widgets/nintendo.pl.md): w co się gra i jak długo
-- [**PlayStation Network**](docs/added-widgets/psn.pl.md): kto w co gra, trofea, PlayStation Plus, ostatnie gry
-- [**RetroAchievements**](docs/added-widgets/retroachievements.pl.md): punkty, miejsce, gry na 100% i ukończone
-- [**Steam**](docs/added-widgets/steam.pl.md): kto w co gra, poziom, gry i czas gry
-- [**Wargaming**](docs/added-widgets/wargaming.pl.md): bitwy, wygrane i pojazdy w World of Tanks, Warships i Blitz
-- [**Xbox**](docs/added-widgets/xbox.pl.md): kto w co gra, gamerscore, osiągnięcia, ostatnie gry
-
-### Multimedia i zdjęcia
-
-- [**Immich**](docs/added-widgets/immich.pl.md) (rozszerzony wygląd): zdjęcia z tego dnia z poprzednich lat
-- [**Jellyfin / Emby**](docs/added-widgets/jellyfin.pl.md) (rozszerzony wygląd): co jest odtwarzane, z plakatami i postępem, ostatnio dodane
-- [**Plex**](docs/added-widgets/plex.pl.md) (rozszerzony wygląd): co jest odtwarzane, z plakatami i postępem, ostatnio dodane
-- [**qBittorrent**](docs/added-widgets/qbittorrent.pl.md) (rozszerzony wygląd): pobierania z postępem, oczekujące i ukończone
-
-### Sieć i zdalny dostęp
-
-- [**NetMap**](docs/added-widgets/netmap.pl.md): urządzenia w sieci, aktywne i nieaktywne, opóźnienie
-- [**RustDesk**](docs/added-widgets/rustdesk.pl.md): które komputery są online, z linkiem do połączenia
-
-### Serwery, kontenery i kopie
-
-- [**Dozzle**](docs/added-widgets/dozzle.pl.md): kontenery działające, niesprawne, z aktualizacją i najbardziej zajęte
-- [**HBM**](docs/added-widgets/hbm.pl.md): kopie udane, z ostrzeżeniem i nieudane, alarmy
-- [**Portainer**](docs/added-widgets/portainer.pl.md) (rozszerzony wygląd): wszystkie środowiska, kontenery wymagające uwagi, stacki
-
-### Hosty i dyski
-
-- [**Hosty z Beszela**](docs/integrations.pl.md#hosty-z-beszela): procesor, pamięć, temperatura, czas pracy i każdy dysk
-- [**Hosty z Glances**](docs/integrations.pl.md#hosty-z-glances): to samo co z Beszela, dla maszyn z Glances
-- [**Stan dysków (SMART)**](docs/integrations.pl.md#stan-dysków-smart): stan każdego dysku i objawy zbliżającej się awarii
-
-### Sama strona
-
-- [**Pogoda po miejscowości**](docs/integrations.pl.md#pogoda-po-miejscowości): bez współrzędnych i bez klucza
-- [**Powiadomienia**](docs/integrations.pl.md#powiadomienia): ntfy, Discord lub Telegram, o hostach, temperaturach i dyskach
-- [**Strony dla domowników**](docs/integrations.pl.md#strony-dla-domowników): prosta strona pod własnym adresem, z dużymi kaflami do wyboru
-
-**[Wszystkie dodane widgety](docs/added-widgets/README.pl.md)** mają zrzuty, instrukcje krok po kroku i konfigurację także dla oryginalnego Homepage. Resztę opisuje [docs/integrations.pl.md](docs/integrations.pl.md). Widgety samego Homepage działają bez zmian i opisuje je [jego dokumentacja](https://gethomepage.dev/widgets/) (po angielsku).
+|                                                                                                               |                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [<img src="docs/added-widgets/images/portainer.pl.webp" alt="Portainer">](docs/added-widgets/portainer.pl.md) | [<img src="docs/added-widgets/images/dozzle.pl.webp" alt="Dozzle">](docs/added-widgets/dozzle.pl.md) |
+| [<img src="docs/added-widgets/images/steam.pl.webp" alt="Steam">](docs/added-widgets/steam.pl.md)             | [<img src="docs/added-widgets/images/plex.pl.webp" alt="Plex">](docs/added-widgets/plex.pl.md)       |
 
 ## Monitoring wielu maszyn
 

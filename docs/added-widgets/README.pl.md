@@ -1,6 +1,6 @@
 [English](README.md) | **Polski**
 
-# Widgety dodane przez SPDpage
+# Dodane widgety i integracje
 
 W SPDpage są dwa rodzaje widgetów:
 
@@ -8,6 +8,10 @@ W SPDpage są dwa rodzaje widgetów:
 - **Te poniżej powstały dla SPDpage.** Część jest nowa, a część to widgety z Homepage w bogatszym wyglądzie. Każdy ma stronę ze zrzutem, spisem wszystkiego, co pokazuje, konfiguracją dla SPDpage i konfiguracją dla oryginalnego Homepage.
 
 Dane na zrzutach są zmyślone.
+
+**Grupy:** [Platformy gier](#platformy-gier) · [Multimedia i zdjęcia](#multimedia-i-zdjęcia) · [Sieć i zdalny dostęp](#sieć-i-zdalny-dostęp) · [Serwery, kontenery i kopie](#serwery-kontenery-i-kopie) · [Hosty i dyski](#hosty-i-dyski) · [Sama strona](#sama-strona)
+
+**A–Z:** [Battle.net](battlenet.pl.md) · [Dozzle](dozzle.pl.md) · [GOG](gog.pl.md) · [HBM](hbm.pl.md) · [Hosty z Beszela](../integrations.pl.md#hosty-z-beszela) · [Hosty z Glances](../integrations.pl.md#hosty-z-glances) · [Immich](immich.pl.md) · [Jellyfin / Emby](jellyfin.pl.md) · [League of Legends](riot.pl.md) · [NetMap](netmap.pl.md) · [Nintendo Switch](nintendo.pl.md) · [PlayStation Network](psn.pl.md) · [Plex](plex.pl.md) · [Pogoda po miejscowości](../integrations.pl.md#pogoda-po-miejscowości) · [Portainer](portainer.pl.md) · [Powiadomienia](../integrations.pl.md#powiadomienia) · [qBittorrent](qbittorrent.pl.md) · [RetroAchievements](retroachievements.pl.md) · [RustDesk](rustdesk.pl.md) · [Stan dysków (SMART)](../integrations.pl.md#stan-dysków-smart) · [Steam](steam.pl.md) · [Strony dla domowników](../integrations.pl.md#strony-dla-domowników) · [Wargaming](wargaming.pl.md) · [Xbox](xbox.pl.md)
 
 ## Platformy gier
 
@@ -47,11 +51,25 @@ Dane na zrzutach są zmyślone.
 | [HBM](hbm.pl.md)             | nowy               | kopie udane, z ostrzeżeniem i nieudane, alarmy                        | klucz API                        | tak                                  |
 | [Portainer](portainer.pl.md) | rozszerzony wygląd | wszystkie środowiska, kontenery wymagające uwagi, stacki              | token dostępu                    | częściowo                            |
 
+## Hosty i dyski
+
+| Integracja                                                     | Co daje                                                |
+| -------------------------------------------------------------- | ------------------------------------------------------ |
+| [Hosty z Beszela](../integrations.pl.md#hosty-z-beszela)       | procesor, pamięć, temperatura, czas pracy i każdy dysk |
+| [Hosty z Glances](../integrations.pl.md#hosty-z-glances)       | to samo dla maszyn z Glances                           |
+| [Stan dysków (SMART)](../integrations.pl.md#stan-dysków-smart) | stan każdego dysku i objawy zbliżającej się awarii     |
+
+## Sama strona
+
+| Integracja                                                             | Co daje                                                        |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [Pogoda po miejscowości](../integrations.pl.md#pogoda-po-miejscowości) | bez współrzędnych i bez klucza                                 |
+| [Powiadomienia](../integrations.pl.md#powiadomienia)                   | ntfy, Discord lub Telegram, o hostach, temperaturach i dyskach |
+| [Strony dla domowników](../integrations.pl.md#strony-dla-domowników)   | prosta strona pod własnym adresem, z dużymi kaflami do wyboru  |
+
 **Rozszerzony wygląd** to widget z Homepage, który pokazuje więcej. Włącza go jedna linia, `extended: true`, albo **Wygląd kafla** w formularzu skrótu. Oryginalny Homepage pomija tę linię, więc te same pliki działają w obu.
 
 Obrazki przechodzą przez serwer, więc klucze nigdy nie trafiają do przeglądarki. Tytuły i zdjęcia widzi każdy, kto może otworzyć stronę.
-
-Hosty i dyski, stan dysków, pogoda po miejscowości, powiadomienia i strony dla domowników to nie widgety; opisuje je [spis integracji](../integrations.pl.md).
 
 ## Galeria
 

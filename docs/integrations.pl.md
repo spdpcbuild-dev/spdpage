@@ -14,37 +14,7 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 
 ## Widgety
 
-<a id="rozszerzone-kafle"></a>Każdy ma własną stronę, ze zrzutem i konfiguracją także dla oryginalnego Homepage: **[wszystkie dodane widgety](added-widgets/README.pl.md)**.
-
-**Platformy gier**
-
-- <a id="battlenet"></a>[Battle.net](added-widgets/battlenet.pl.md): Diablo III z bohaterem i ekwipunkiem, World of Warcraft, StarCraft II
-- <a id="gog"></a>[GOG](added-widgets/gog.pl.md): gry, godziny, osiągnięcia, ostatnie gry
-- <a id="riot"></a>[League of Legends](added-widgets/riot.pl.md): ranga, wygrane, ostatnie mecze
-- <a id="nintendo"></a>[Nintendo Switch](added-widgets/nintendo.pl.md): w co się gra i jak długo
-- <a id="psn"></a>[PlayStation Network](added-widgets/psn.pl.md): kto w co gra, trofea, PlayStation Plus, ostatnie gry
-- <a id="retroachievements"></a>[RetroAchievements](added-widgets/retroachievements.pl.md): punkty, miejsce, gry na 100% i ukończone
-- <a id="steam"></a>[Steam](added-widgets/steam.pl.md): kto w co gra, poziom, gry i czas gry
-- <a id="wargaming"></a>[Wargaming](added-widgets/wargaming.pl.md): bitwy, wygrane i pojazdy w World of Tanks, Warships i Blitz
-- <a id="xbox"></a>[Xbox](added-widgets/xbox.pl.md): kto w co gra, gamerscore, osiągnięcia, ostatnie gry
-
-**Multimedia i zdjęcia**
-
-- <a id="immich"></a>[Immich](added-widgets/immich.pl.md): zdjęcia z tego dnia z poprzednich lat
-- <a id="jellyfin"></a>[Jellyfin / Emby](added-widgets/jellyfin.pl.md): co jest odtwarzane, z plakatami i postępem, ostatnio dodane
-- <a id="plex"></a>[Plex](added-widgets/plex.pl.md): co jest odtwarzane, z plakatami i postępem, ostatnio dodane
-- <a id="qbittorrent"></a>[qBittorrent](added-widgets/qbittorrent.pl.md): pobierania z postępem, oczekujące i ukończone
-
-**Sieć i zdalny dostęp**
-
-- <a id="netmap"></a>[NetMap](added-widgets/netmap.pl.md): urządzenia w sieci, aktywne i nieaktywne, opóźnienie
-- <a id="rustdesk"></a>[RustDesk](added-widgets/rustdesk.pl.md): które komputery są online, z linkiem do połączenia
-
-**Serwery, kontenery i kopie**
-
-- <a id="dozzle"></a>[Dozzle](added-widgets/dozzle.pl.md): kontenery działające, niesprawne, z aktualizacją i najbardziej zajęte
-- <a id="hbm"></a>[HBM](added-widgets/hbm.pl.md): kopie udane, z ostrzeżeniem i nieudane, alarmy
-- <a id="portainer"></a>[Portainer](added-widgets/portainer.pl.md): wszystkie środowiska, kontenery wymagające uwagi, stacki
+<a id="battlenet"></a><a id="gog"></a><a id="riot"></a><a id="nintendo"></a><a id="psn"></a><a id="retroachievements"></a><a id="steam"></a><a id="wargaming"></a><a id="xbox"></a><a id="immich"></a><a id="jellyfin"></a><a id="plex"></a><a id="qbittorrent"></a><a id="netmap"></a><a id="rustdesk"></a><a id="dozzle"></a><a id="hbm"></a><a id="portainer"></a><a id="rozszerzone-kafle"></a>Widgety mają własne strony, ze zrzutami: **[dodane widgety i integracje](added-widgets/README.pl.md)**.
 
 ## Strony dla domowników
 
