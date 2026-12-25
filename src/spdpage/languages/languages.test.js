@@ -1,8 +1,9 @@
-import { readFileSync } from "fs";
+import { readdirSync, readFileSync } from "fs";
 
 import { describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
 
+import { highlights, notesOf, released } from "../../../website/notes.mjs";
 import { complete, generalFields, headerForms, languageOptions, optionName, say } from "../forms";
 import { integrations } from "../integrations";
 import { en, pl } from "../text";
@@ -55,5 +56,26 @@ describe("languages", () => {
         for (const [, code] of page.matchAll(/```yaml\n([\s\S]*?)```/g)) expect(() => parse(code)).not.toThrow();
       }
     }
+  });
+
+  it("has the manuals and the descriptions of releases in both languages, as the project page needs them", () => {
+    const shape = (text) => ({
+      headings: [...text.matchAll(/^#+ /gm)].map(([mark]) => mark),
+      code: [...text.matchAll(/^```/gm)].length,
+    });
+    for (const name of ["spdpage", "phone", "integrations"]) {
+      const [english, polish] = ["", ".pl"].map((language) => readFileSync(`docs/${name}${language}.md`, "utf8"));
+      expect(shape(polish)).toEqual(shape(english));
+    }
+    expect(released(["1.0.9.md", "1.0.10.md", "1.1.0-dev.md", "0.9.9.md"])).toEqual(["1.0.10", "1.0.9", "0.9.9"]);
+    for (const file of readdirSync("docs/releases")) {
+      const source = readFileSync(`docs/releases/${file}`, "utf8");
+      const [english, polish] = ["en", "pl"].map((language) => notesOf(source, language));
+      expect(english).toMatch(/^- /m);
+      expect(polish.match(/^- /gm)).toHaveLength(english.match(/^- /gm).length);
+      expect(english + polish).not.toContain("docker pull");
+    }
+    const [first] = highlights("### New\n\n- **One:** does [this](x). And that. [How](y)\n- plain\n");
+    expect(first).toBe("**One:** does this.");
   });
 });
