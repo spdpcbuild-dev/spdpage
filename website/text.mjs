@@ -1,7 +1,7 @@
 // The number of the Google Analytics stream; it is public. Without it the page asks for no consent and counts nothing.
 export const analytics = "G-TSN2YX9Y4B";
 // The code by which Google Search Console knows the owner of the page.
-export const verification = "";
+export const verification = "zElXtHDnSFXWJ-QQHRk9IWrNGwsEtZojGMdsuYsUR-I";
 
 // Words of the project page. Everything about single widgets comes from docs/added-widgets.
 export const text = {
