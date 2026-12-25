@@ -1,5 +1,6 @@
 import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
+import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
 import { displayOrder } from "spdpage/order";
@@ -8,8 +9,8 @@ import { EditError, parse, print, protect, unprotect } from "spdpage/server/yaml
 import options from "spdpage/widget-options.json";
 
 const plainFields = {
-  services: ["icon", "href", "description", "siteMonitor", "ping", "server", "container"],
-  bookmarks: ["icon", "abbr", "href", "description"],
+  services: ["icon", "href", "description", "siteMonitor", "ping", "server", "container", "showOn", "onMain"],
+  bookmarks: ["icon", "abbr", "href", "description", "showOn", "onMain"],
   hosts: [
     "type",
     "url",
@@ -88,6 +89,7 @@ const kindsOf = (fields) => Object.fromEntries(fields.map(({ name, kind }) => [n
 
 function describe(kind, data, title) {
   const source = isObject(data) ? decode(data) : {};
+  if (Array.isArray(source.showOn)) source.showOn = pagesOf(source).join(", ");
   if (kind === "widgets") {
     const { main, rest } = split(source, headerForms[title]?.fields ?? []);
     const side = sides.includes(rest.side) ? rest.side : undefined;
@@ -498,6 +500,129 @@ function editSettings(document, change) {
   }
 }
 
+// --- Simple pages: which tiles and bookmarks each of them shows
+const address = (value) =>
+  String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/(www\.)?/, "")
+    .replace(/\/+$/, "");
+
+// Every tile or bookmark with the place that holds its values.
+function eachEntry(kind, sequence, work, path = []) {
+  sequence.items.forEach((map, index) => {
+    if (!isMap(map) || !map.items.length) return;
+    const pair = map.items[0];
+    const here = [...path, index];
+    const group = isSeq(pair.value) && (kind === "services" || path.length === 0);
+    if (group) eachEntry(kind, pair.value, work, here);
+    else if (kind === "services" || path.length) work(pair, here);
+  });
+}
+
+function valuesOf(document, kind, pair, create) {
+  const inside = kind === "bookmarks" && isSeq(pair.value) ? pair.value.items[0] : pair.value;
+  if (isMap(inside) || !create) return isMap(inside) ? inside : null;
+  pair.value = document.createNode(kind === "bookmarks" ? [{}] : {});
+  return kind === "bookmarks" ? pair.value.items[0] : pair.value;
+}
+
+function setMark(document, kind, pair, pages, main) {
+  const wanted = [...new Set(pages)].join(", ");
+  const values = valuesOf(document, kind, pair, Boolean(wanted) || !main);
+  if (!values) return;
+  if (wanted) values.set("showOn", wanted);
+  else values.delete("showOn");
+  if (main) values.delete("onMain");
+  else values.set("onMain", false);
+}
+const markOf = (document, kind, pair) => {
+  const data = valuesOf(document, kind, pair, false)?.toJSON() ?? {};
+  return { pages: pagesOf(data), main: String(data.onMain ?? true) !== "false" };
+};
+
+const pageActions = {
+  // The switches of one page; its address may have changed with the same step.
+  marks(document, kind, { slug, before, marks }) {
+    if (!Array.isArray(marks)) throw new EditError("shape");
+    eachEntry(kind, listOf(document), (pair, path) => {
+      const now = markOf(document, kind, pair);
+      const change = marks.find((mark) => mark.kind === kind && same(mark.path, path));
+      const pages = now.pages.map((page) => (page === before ? slug : page));
+      const here = change ? change.here === true : pages.includes(slug);
+      const next = [...pages.filter((page) => page !== slug), ...(here ? [slug] : [])];
+      const main = change ? change.main !== false : now.main;
+      if (!same(next, now.pages) || main !== now.main) setMark(document, kind, pair, next, main);
+    });
+  },
+  // Nothing may be lost with a page: what stood only there comes back to the main one.
+  dropPage(document, kind, { slug }) {
+    eachEntry(kind, listOf(document), (pair) => {
+      const { pages, main } = markOf(document, kind, pair);
+      if (!pages.includes(slug)) return;
+      const rest = pages.filter((page) => page !== slug);
+      setMark(document, kind, pair, rest, main || rest.length === 0);
+    });
+  },
+};
+
+function readForeign(value) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  if (value.length > 1_000_000) throw new EditError("tooLarge");
+  const document = parseDocument(protect(value));
+  if (document.errors.length) throw new EditError("yaml", document.errors[0].message.split("\n")[0]);
+  return document.toJS();
+}
+
+// The tiles of another Homepage as [{ group, name, data }]; a group inside a group is laid flat.
+function flat(kind, groups) {
+  const result = [];
+  const walk = (group, items) =>
+    (Array.isArray(items) ? items : []).forEach((item) => {
+      if (!isObject(item)) return;
+      const [name, value] = Object.entries(item)[0] ?? [];
+      if (!name) return;
+      if (kind === "services" && Array.isArray(value)) walk(group, value);
+      else result.push({ group, name, data: (kind === "bookmarks" ? value?.[0] : value) ?? {} });
+    });
+  (Array.isArray(groups) ? groups : []).forEach((item) => {
+    if (!isObject(item)) return;
+    const [group, items] = Object.entries(item)[0] ?? [];
+    if (group) walk(group, items);
+  });
+  return result.filter(({ data }) => isObject(data)).slice(0, 500);
+}
+
+// What is here already is only switched on; the rest is added for this page alone.
+function importEntries(document, kind, slug, foreign) {
+  const root = listOf(document);
+  const known = [];
+  eachEntry(kind, root, (pair) => {
+    const values = valuesOf(document, kind, pair, false)?.toJSON() ?? {};
+    known.push({ pair, name: String(pair.key?.value ?? pair.key).toLowerCase(), href: address(values.href) });
+  });
+  foreign.forEach(({ group, name, data }) => {
+    const href = address(data.href);
+    const found =
+      (href && known.find((entry) => entry.href === href)) ||
+      known.find((entry) => entry.name === name.toLowerCase() && (!href || !entry.href));
+    if (found) {
+      const { pages, main } = markOf(document, kind, found.pair);
+      setMark(document, kind, found.pair, [...pages, slug], main);
+      return;
+    }
+    let target = root.items.find((map) => isMap(map) && nameOf(map) === group);
+    if (!target) {
+      target = newMap(document, cleanName(unprotect(group)), []);
+      root.add(target);
+    }
+    const pair = target.items[0];
+    if (!isSeq(pair.value)) pair.value = new YAMLSeq();
+    const values = { ...data, showOn: slug, onMain: false };
+    pair.value.add(newMap(document, cleanName(unprotect(name)), kind === "bookmarks" ? [values] : values));
+  });
+}
+
 export function apply(change) {
   if (!isObject(change) || change.revision !== revision(structured)) throw new EditError("changed");
   const changes = {};
@@ -521,10 +646,61 @@ export function apply(change) {
       edit("settings.yaml", (document) => editSettings(document, look));
     }
     edit(file(change.kind), (document) => actions[change.action](document, change));
+  } else if (pageActions[change.action]) {
+    if (typeof change.slug !== "string" || !change.slug) throw new EditError("shape");
+    ["services", "bookmarks"].forEach((kind) =>
+      edit(file(kind), (document) => pageActions[change.action](document, kind, change)),
+    );
+  } else if (change.action === "importPage") {
+    if (typeof change.slug !== "string" || !change.slug) throw new EditError("shape");
+    const [services, bookmarks, settings] = ["services", "bookmarks", "settings"].map((name) =>
+      readForeign(change.files?.[name]),
+    );
+    const before = overview();
+    const groups = new Set([...before.services, ...before.bookmarks].map(({ name }) => name));
+    if (services)
+      edit(file("services"), (document) =>
+        importEntries(document, "services", change.slug, flat("services", services)),
+      );
+    if (bookmarks)
+      edit(file("bookmarks"), (document) =>
+        importEntries(document, "bookmarks", change.slug, flat("bookmarks", bookmarks)),
+      );
+    // The icons of sections that are new here.
+    const layout = Array.isArray(settings?.layout) ? Object.assign({}, ...settings.layout) : settings?.layout;
+    const icons = Object.entries(isObject(layout) ? layout : {}).filter(
+      ([name, values]) => !groups.has(unprotect(name)) && typeof values?.icon === "string",
+    );
+    const own = new Set([...flat("services", services), ...flat("bookmarks", bookmarks)].map(({ group }) => group));
+    if (icons.some(([name]) => own.has(name))) {
+      const shown = displayOrder(before);
+      edit("settings.yaml", (document) =>
+        icons
+          .filter(([name]) => own.has(name))
+          .forEach(([name, { icon }]) =>
+            editSettings(document, {
+              action: "layout",
+              name: unprotect(name),
+              values: { icon: unprotect(icon) },
+              shown,
+            }),
+          ),
+      );
+    }
   } else if (["layout", "order", "general"].includes(change.action)) {
     const shown = change.action === "layout" ? displayOrder(overview()) : undefined;
     edit("settings.yaml", (document) => editSettings(document, { ...change, shown }));
   } else throw new EditError("shape");
   writeFiles(changes);
   return overview();
+}
+
+// The name and the picture of another Homepage, from its settings.yaml.
+export function lookOfFile(settings) {
+  const data = readForeign(settings);
+  const background = isObject(data?.background) ? data.background.image : data?.background;
+  return {
+    name: typeof data?.title === "string" ? unprotect(data.title).slice(0, 60) : "",
+    background: /^https?:\/\//.test(background ?? "") ? unprotect(background) : "",
+  };
 }

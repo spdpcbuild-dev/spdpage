@@ -30,6 +30,7 @@ import widgetOptions from "../widget-options.json";
 
 import Access from "./access";
 import AlertsView from "./alerts-view";
+import { FamilyForm, FamilyList } from "./family-form";
 import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import useMovePanel from "./move-panel";
 import { NoteForm, NoteList } from "./notes";
@@ -201,6 +202,7 @@ function Home() {
     ["hosts", "hostsTitle"],
     ["widgets", "headerWidgets"],
     ["notes", "notes"],
+    ["families", "familyPages"],
     ["alerts", "alerts"],
   ];
   return (
@@ -1551,6 +1553,8 @@ const pages = {
   notes: ["notes", NoteList],
   note: ["addNote", NoteForm, "notes"],
   alerts: ["alerts", AlertsView],
+  families: ["familyPages", FamilyList],
+  family: ["addFamily", FamilyForm, "families"],
 };
 
 export default function EditorPanel() {
@@ -1622,7 +1626,9 @@ export default function EditorPanel() {
         </p>
       )}
       {(access === "setup" || access === "locked") && <Access />}
-      {access === "open" && data && <Page key={`${view.page}-${view.entry?.path?.join(".") ?? ""}`} />}
+      {access === "open" && data && (
+        <Page key={`${view.page}-${view.entry?.path?.join(".") ?? view.entry?.slug ?? ""}`} />
+      )}
       {view.page === "home" && (
         <button type="button" className="sp-button sp-done" onClick={stop}>
           {text("editDone")}

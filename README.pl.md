@@ -175,6 +175,7 @@ Poza widżetami z Homepage SPDpage dodaje:
 - [**Dozzle**](docs/integrations.pl.md#dozzle): kontenery działające, niesprawne i z aktualizacją, na kaflu
 - [**RustDesk**](docs/integrations.pl.md#rustdesk): które komputery są online na Twoim serwerze, z linkiem do połączenia
 - [**Rozszerzone kafle**](docs/integrations.pl.md#rozszerzone-kafle) dla Plex, Jellyfin, Emby, qBittorrent, Immich i Portainer
+- [**Strony dla domowników**](docs/integrations.pl.md#strony-dla-domowników): prosta strona pod własnym adresem, z dużymi kaflami do wyboru
 - [**Hosty z Beszela**](docs/integrations.pl.md#hosty-z-beszela) i [**hosty z Glances**](docs/integrations.pl.md#hosty-z-glances): procesor, pamięć, temperatura i każdy dysk nawet 10 maszyn
 - [**Pogoda po miejscowości**](docs/integrations.pl.md#pogoda-po-miejscowości): bez współrzędnych i bez klucza
 

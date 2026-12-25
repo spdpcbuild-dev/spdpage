@@ -28,6 +28,7 @@ import { SettingsContext } from "utils/contexts/settings";
 import { TabContext } from "utils/contexts/tab";
 import { ThemeContext } from "utils/contexts/theme";
 
+import { forMain } from "spdpage/family";
 import { rightByDefault } from "spdpage/header-sides";
 import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
@@ -185,8 +186,11 @@ function Home({ initialSettings }) {
     setSettings(initialSettings);
   }, [initialSettings, setSettings]);
 
-  const { data: services } = useSWR("/api/services");
-  const { data: bookmarks } = useSWR("/api/bookmarks");
+  const { data: everyService } = useSWR("/api/services");
+  const { data: everyBookmark } = useSWR("/api/bookmarks");
+  // What is meant only for a page of the family is not shown here.
+  const services = useMemo(() => forMain(everyService), [everyService]);
+  const bookmarks = useMemo(() => forMain(everyBookmark), [everyBookmark]);
   const { data: allWidgets } = useSWR("/api/widgets");
   // The host panel shows what these two show.
   const drawnElsewhere = [

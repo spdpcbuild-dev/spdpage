@@ -26,10 +26,11 @@ const folders = [
 const appearance = "spdpage/appearance.json";
 const alerts = "spdpage/alerts.json";
 const notes = "spdpage/notes.json";
+const pages = "spdpage/pages.json";
 const isYaml = (name) => name.endsWith(".yaml");
 const allowed = (name) =>
   editable.includes(name) ||
-  [appearance, alerts, notes].includes(name) ||
+  [appearance, alerts, notes, pages].includes(name) ||
   folders.some((folder) => folder.pattern.test(name));
 
 function walk(folder) {
@@ -74,7 +75,7 @@ export async function createBackup(password) {
       files[name] = strToU8(isYaml(name) ? unprotect(masked.text) : masked.text);
       if (masked.secrets.length) secrets[name] = masked.secrets.map(unprotect);
     });
-  const others = [appearance, notes, ...folders.flatMap((folder) => walk(folder.path))].filter(
+  const others = [appearance, notes, pages, ...folders.flatMap((folder) => walk(folder.path))].filter(
     (name) => allowed(name) && existsSync(locate(name)),
   );
   if (existsSync(locate(alerts))) {

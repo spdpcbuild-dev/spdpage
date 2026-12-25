@@ -175,6 +175,7 @@ Beyond the widgets of Homepage, SPDpage adds:
 - [**Dozzle**](docs/integrations.md#dozzle): containers that run, fail or have an update, on a tile
 - [**RustDesk**](docs/integrations.md#rustdesk): which computers are online on your own server, with a link to connect
 - [**Extended tiles**](docs/integrations.md#extended-tiles) for Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer
+- [**Pages for the family**](docs/integrations.md#pages-for-the-family): a simple page at its own address, with large tiles you choose
 - [**Beszel hosts**](docs/integrations.md#beszel-hosts) and [**Glances hosts**](docs/integrations.md#glances-hosts): processor, memory, temperature and every disk of up to 10 machines
 - [**Weather by town**](docs/integrations.md#weather-by-town): no coordinates and no key
 

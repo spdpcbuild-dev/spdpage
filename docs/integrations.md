@@ -431,6 +431,17 @@ Some widgets of Homepage have a second look here. In the form of the shortcut se
 
 Pictures come through SPDpage, so the keys never reach the browser. The photos and titles are seen by everybody who can open the page.
 
+## Pages for the family
+
+A simple page at an address of its own, for example `http://192.168.1.10:2233/dom`: a name, a clock, the weather, a search field and large tiles. No editing, no hosts, no messages about errors. It is made in the browser: **Edit > Pages for the family > Add a page**. Up to 10 pages, each with its own name, theme and wallpaper.
+
+- **What it shows** is chosen with switches, for every tile and bookmark: **Here** puts it on this page, **Main** keeps it on the main one. What is off under Main is seen only here.
+- **Numbers and lists on tiles** can be switched off; the tiles then show only the icon and the name.
+- **Moving from another Homepage:** open the saved page in the editor, then **Import from another Homepage**, and choose its `services.yaml`, `bookmarks.yaml` and `settings.yaml` together. A tile with the same address or name is only switched on, the rest is added for this page alone. The name of the page, icons of sections and a background with an internet address come along; pictures from the old `images` folder have to be uploaded again.
+- **The weather** comes from the header widgets, so one has to be there.
+
+It is a simpler view, not a lock: whoever knows the main address can still open it. In the files these are two lines of a tile, `showOn: dom` and `onMain: false`, and `spdpage/pages.json`; the backup takes them along.
+
 ## Hosts panel
 
 Both are set under **Edit > Hosts and disks > Add host**. There can be up to 10 hosts, each always visible or under the **Other hosts** button. When a host does not answer, the page says why.

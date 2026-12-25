@@ -431,6 +431,17 @@ Część widżetów Homepage ma tu drugi wygląd. W formularzu skrótu ustaw **W
 
 Obrazki przechodzą przez SPDpage, więc klucze nigdy nie trafiają do przeglądarki. Zdjęcia i tytuły widzi każdy, kto może otworzyć stronę.
 
+## Strony dla domowników
+
+Prosta strona pod własnym adresem, np. `http://192.168.1.10:2233/dom`: nazwa, zegar, pogoda, wyszukiwarka i duże kafle. Bez edycji, hostów i komunikatów o błędach. Tworzysz ją w przeglądarce: **Edytuj > Strony dla domowników > Dodaj stronę**. Mieści się 10 stron, każda z własną nazwą, motywem i tapetą.
+
+- **Co pokazuje**, wybierasz przełącznikami przy każdym kaflu i zakładce: **Tutaj** daje go na tę stronę, **Główna** zostawia na głównej. To, co wyłączysz w kolumnie Główna, widać tylko tutaj.
+- **Liczby i listy na kaflach** można wyłączyć; zostaje wtedy sama ikona z nazwą.
+- **Przeniesienie z innej instancji Homepage:** otwórz zapisaną stronę w edytorze, potem **Import z innej instancji Homepage** i wybierz naraz jej pliki `services.yaml`, `bookmarks.yaml` i `settings.yaml`. Kafel o tym samym adresie lub nazwie zostanie tylko włączony, a reszta dodana wyłącznie dla tej strony. Przechodzą też nazwa strony, ikony sekcji i tło z adresem internetowym; obrazy ze starego folderu `images` trzeba wgrać ponownie.
+- **Pogoda** pochodzi z widżetów nagłówka, więc musi tam być.
+
+To prostszy widok, a nie blokada: kto zna główny adres, nadal go otworzy. W plikach są to dwie linie przy kaflu, `showOn: dom` i `onMain: false`, oraz `spdpage/pages.json`; kopia zapasowa je zabiera.
+
 ## Panel hostów
 
 Oba źródła ustawia się w **Edytuj > Hosty i dyski > Dodaj host**. Hostów może być do 10, a każdy jest zawsze widoczny albo schowany pod przyciskiem **Pozostałe hosty**. Gdy host nie odpowiada, strona podaje powód.

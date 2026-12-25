@@ -140,7 +140,8 @@ export function saveAppearance(input, settings) {
   writeAtomic(APPEARANCE_FILE, `${JSON.stringify(next, null, 2)}\n`);
   // A new wallpaper of one's own replaces the earlier ones, so they do not pile up on the disk.
   // Those of saved styles stay.
-  const used = [next, ...next.styles].map(({ wallpaper }) => wallpaper);
+  const pages = readJson(join(DATA_DIR, "pages.json"))?.pages; // of the family, see family.js
+  const used = [next, ...next.styles, ...(Array.isArray(pages) ? pages : [])].map((look) => look?.wallpaper);
   if (next.wallpaper.startsWith("upload:")) {
     listUploads()
       .filter((name) => !used.includes(`upload:${name}`))
