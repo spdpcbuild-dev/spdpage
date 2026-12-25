@@ -1,4 +1,5 @@
 // Builds the project page into site/dist from the documentation of this repository: node build.mjs
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,6 +24,14 @@ const themes = [
 ];
 const read = (path) => readFileSync(join(root, path), "utf8");
 const { version } = JSON.parse(read("package.json"));
+// The address changes with the content, so a browser never pairs a new page with old styles.
+const stamp = (file) =>
+  createHash("sha256")
+    .update(readFileSync(join(here, file)))
+    .digest("hex")
+    .slice(0, 8);
+const styles = `page.css?v=${stamp("page.css")}-${version}`;
+const script = `page.js?v=${stamp("page.js")}`;
 const homepage = read("HOMEPAGE_VERSION").trim().replace(/^v/, "");
 const escape = (value) =>
   String(value).replace(/[&<>"]/g, (sign) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[sign]);
@@ -120,7 +129,7 @@ function page({ language, path, title, about, body, kind = "text" }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="${up}font/Manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}page.css">
+<link rel="stylesheet" href="${up}${styles}">
 <script>try{var s=localStorage.getItem("spdpage-theme");if(${JSON.stringify(themes.map(([id]) => id))}.includes(s))document.documentElement.dataset.theme=s}catch(e){}</script>
 </head>
 <body class="${kind}">
@@ -137,7 +146,7 @@ ${body({ up, home, t })}
 <p>${escape(t.foot.replace("{homepage}", homepage))}</p>
 <p class="by"><span>designed by <a href="https://www.spdweb.pl/" target="_blank" rel="noopener" aria-label="SPD web"><img src="${up}img/spd-web-logo.webp" width="20" height="20" alt="SPD web" loading="lazy"></a></span><span>v${version}</span></p>
 </footer>
-<script src="${up}page.js" defer></script>
+<script src="${up}${script}" defer></script>
 </body>
 </html>
 `;

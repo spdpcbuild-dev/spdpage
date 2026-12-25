@@ -657,11 +657,10 @@ footer .by span {
 footer .by a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   min-width: 44px;
   min-height: 44px;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 7px;
 }
 
 @media (max-width: 900px) {
