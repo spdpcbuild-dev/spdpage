@@ -3054,9 +3054,21 @@ html.spdpage .sp-family .service-icon {
 }
 .sp-sorted legend {
   display: flex;
-  flex-wrap: wrap;
+  width: 100%;
   align-items: center;
   gap: 8px;
+}
+.sp-sorted legend input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background: rgb(var(--sp-tile));
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
 }
 .sp-sorted legend small {
   padding: 1px 8px;
@@ -3089,7 +3101,15 @@ html.spdpage .sp-family .service-icon {
   color: rgb(var(--sp-muted));
   font-size: 13px;
 }
-.sp-sorted select {
+.sp-list-tools {
+  margin-top: 12px;
+}
+.sp-list-row .sp-list-group {
+  flex: 0 1 150px;
+  min-width: 0;
+}
+.sp-sorted select,
+.sp-list-group {
   width: 100%;
   min-height: 40px;
   padding: 0 30px 0 10px;
@@ -3100,7 +3120,8 @@ html.spdpage .sp-family .service-icon {
   font-size: 14px;
   text-overflow: ellipsis;
 }
-.sp-sorted select option {
+.sp-sorted select option,
+.sp-list-group option {
   background: rgb(var(--sp-solid));
   color: rgb(var(--sp-ink));
 }
@@ -3284,6 +3305,14 @@ html.spdpage .sp-wizard:focus-visible,
   }
   .sp-sorted li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 150px);
+  }
+  .sp-list-row:has(.sp-list-group) {
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+  }
+  .sp-list-row .sp-list-group {
+    order: 1;
+    flex: 1 0 100%;
   }
 }
 

@@ -1,6 +1,7 @@
 // A proposal of how to put bookmarks in order: by what the links are for, next to each other those that do the same,
 // and those by name. Nothing is changed here; the proposal is shown first and can be altered.
 import { plain, topicName, topics, whatIs } from "./link-topics";
+import { matchingIcons, suggestIcons } from "./section-icons";
 
 const byId = new Map(topics.map((topic) => [topic.id, topic]));
 export const NEW = "new:"; // sections that do not exist yet
@@ -19,13 +20,13 @@ const count = (items) => items.reduce((sum, item) => (item ? sum.set(item, (sum.
 
 // Which section each topic goes to. A section of one's own is used when its name says so, or when most of its links are
 // about that topic already; otherwise there is a new one.
-function homes(groups, links) {
+function homes(groups, links, free) {
   const result = new Map();
   const taken = new Set();
   const topicsOf = groups.map((_, index) =>
     count(links.filter(({ from }) => from === index).map(({ topic }) => topic)),
   );
-  const amounts = count(links.map(({ topic }) => topic));
+  const amounts = count(free.map(({ topic }) => topic));
   const order = topics.filter(({ id }) => amounts.has(id));
   const claim = (fits) =>
     order.forEach((topic) => {
@@ -76,10 +77,32 @@ export function readLinks(bookmarks) {
   return { groups, links };
 }
 
-// Where each link goes: { key: section }. A section is the number of an own one, or "new:<topic>".
-export function propose({ groups, links }) {
-  const places = homes(groups, links);
-  return Object.fromEntries(links.map((link) => [link.key, places.get(link.topic) ?? link.from]));
+// Where each link goes: { key: section }. A section is the number of an own one, or "new:<topic>". Links put somewhere
+// by hand, known by their names, stay there.
+export function propose({ groups, links }, kept = []) {
+  const free = links.filter(({ name }) => !kept.includes(name));
+  const places = homes(groups, links, free);
+  return Object.fromEntries(
+    links.map((link) => [link.key, (free.includes(link) ? places.get(link.topic) : null) ?? link.from]),
+  );
+}
+
+// An icon for each section that has none: { section: icon }. The name tells first, then what the links are for; two
+// sections get the same picture only when there is no other.
+export function chooseIcons(sections, iconOf) {
+  const used = new Set(sections.map(iconOf).filter(Boolean));
+  return Object.fromEntries(
+    sections
+      .filter((section) => !iconOf(section))
+      .map(({ id, name, links }) => {
+        const main = [...count(links.map(({ topic }) => topic))].sort((a, b) => b[1] - a[1])[0]?.[0];
+        const own = String(id).startsWith(NEW) ? [byId.get(id.slice(NEW.length))?.icon] : [];
+        const wanted = [...own, ...matchingIcons(name), byId.get(main)?.icon, ...suggestIcons("")].filter(Boolean);
+        const icon = wanted.find((item) => !used.has(item)) ?? wanted[0];
+        used.add(icon);
+        return [id, icon];
+      }),
+  );
 }
 
 // The sections as they would look, with what is known first and in order, and the rest behind as it stood.

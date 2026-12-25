@@ -42,7 +42,9 @@ On an empty page a wizard opens by itself: language and edit password, files of 
 
 ## Putting bookmarks in order
 
-**Edit > Bookmarks > Put bookmarks in order** proposes groups by what the links are for. In a group, applications that do the same stand together, sorted by name: Radarr and Sonarr, then Plex and Jellyfin. A group of yours is used when its name fits or when most of its links are about the same thing; missing groups are added with an icon. Links that SPDpage does not know stay where they are. You see the page now and after the change, can send any link elsewhere and rename new groups, and nothing is saved before you agree. The list of about 1300 applications and websites is part of SPDpage, so your links are not sent anywhere.
+Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, tap a link to edit it, choose another group next to it, or change the name and icon of a group.
+
+**Put bookmarks in order** in the same place proposes groups by what the links are for. In a group, applications that do the same stand together, sorted by name: Radarr and Sonarr, then Plex and Jellyfin. A group of yours is used when its name fits or when most of its links are about the same thing; missing groups are added with an icon. Links that SPDpage does not know stay where they are, and so do those you moved by hand, unless you choose **Sort these too**. You can send any link elsewhere and rename every group, and nothing is saved before you agree. Groups without an icon get one that fits their name or their links; your own icons stay. The list of about 1300 applications and websites is part of SPDpage, so your links are not sent anywhere.
 
 ## Editing in the browser
 

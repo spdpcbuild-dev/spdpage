@@ -154,6 +154,8 @@ function entries(kind, sequence, path = []) {
   });
 }
 
+const keyOf = (pair) => unprotect(String(pair.key?.value ?? pair.key));
+
 function layoutMap(document, create) {
   let layout = document.get("layout", true);
   if (isSeq(layout)) {
@@ -168,7 +170,15 @@ function layoutMap(document, create) {
     layout = new YAMLMap();
     document.set("layout", layout);
   }
-  return isMap(layout) ? layout : null;
+  if (!isMap(layout)) return null;
+  // The same name twice would stop Homepage from reading the file at all; the first one is the one in use.
+  const seen = new Set();
+  const once = layout.items.filter((pair) => {
+    const name = keyOf(pair);
+    return !seen.has(name) && seen.add(name);
+  });
+  if (once.length < layout.items.length) layout.items = once;
+  return layout;
 }
 
 export function overview() {
@@ -433,7 +443,13 @@ const actions = {
   },
   rename(document, { path, name }) {
     if (!validPath(path)) throw new EditError("shape");
-    at(listOf(document), path).map.items[0].key = document.createNode(cleanName(name));
+    const { sequence, map } = at(listOf(document), path);
+    const title = cleanName(name);
+    if (
+      sequence.items.some((item) => item !== map && isMap(item) && nameOf(item) === title && isSeq(item.items[0].value))
+    )
+      throw new EditError("exists");
+    map.items[0].key = document.createNode(title);
   },
 };
 
@@ -458,15 +474,23 @@ function sortLinks(document, { groups }) {
     used.add(key);
     return known.get(key);
   };
-  const names = new Set(root.items.filter((map) => isMap(map)).map(nameOf));
+  // The names of new sections and new names of the old ones must differ from all that stay.
+  const names = new Set(
+    root.items
+      .filter((map, index) => isMap(map) && !groups.some((group) => group.index === index && group.name !== undefined))
+      .map(nameOf),
+  );
+  const free = (name) => {
+    const title = cleanName(name);
+    if (names.has(title)) throw new EditError("exists");
+    names.add(title);
+    return title;
+  };
   const seen = new Set();
   const next = groups.map(({ index, name, links }) => {
     const items = links.map(takeLink);
     if (index === null || index === undefined) {
-      const title = cleanName(name);
-      if (names.has(title)) throw new EditError("exists");
-      names.add(title);
-      const map = newMap(document, title, []);
+      const map = newMap(document, free(name), []);
       map.items[0].value.flow = false;
       map.items[0].value.items = items;
       return map;
@@ -475,6 +499,12 @@ function sortLinks(document, { groups }) {
     if (!isMap(map) || seen.has(index)) throw new EditError("changed");
     seen.add(index);
     const value = map.items[0].value;
+    // One that is about to go does not keep its name from others.
+    const stays = !isSeq(value) || items.length || !before[index] || value.items.some((item) => !isMap(item));
+    if (name !== undefined && stays) {
+      const title = free(name);
+      if (title !== nameOf(map)) map.items[0].key = document.createNode(title);
+    }
     if (!isSeq(value)) {
       if (!items.length) return map;
       map.items[0].value = new YAMLSeq();
@@ -515,8 +545,16 @@ function editSettings(document, change) {
   }
   if (change.action === "rename") {
     const layout = layoutMap(document, false);
-    const pair = layout?.items.find((item) => unprotect(String(item.key?.value ?? item.key)) === change.oldName);
-    if (pair) pair.key = document.createNode(cleanName(change.name));
+    const pair = layout?.items.find((item) => keyOf(item) === change.oldName);
+    const title = cleanName(change.name);
+    // A look shared with a section of the same name in the other file stays with that one.
+    if (pair && unprotect(title) !== change.oldName && !change.used?.includes(change.oldName)) {
+      // A look left by a section that is gone gives way; one that is in use stays as it is.
+      const taken = layout.items.find((item) => keyOf(item) === unprotect(title));
+      if (taken)
+        layout.items = layout.items.filter((item) => item !== (change.used?.includes(keyOf(item)) ? pair : taken));
+      pair.key = document.createNode(title);
+    }
   }
   if (change.action === "layout") {
     const title = cleanName(change.name);
@@ -679,6 +717,14 @@ function importEntries(document, kind, slug, foreign) {
   });
 }
 
+// Names of the sections in use, apart from the one at `path`.
+const groupNames = (path, own) =>
+  ["services", "bookmarks"].flatMap((kind) =>
+    overview()
+      [kind].filter((item) => item.group && !(kind === own && same(item.path, path)))
+      .map(({ name }) => name),
+  );
+
 export function apply(change) {
   if (!isObject(change) || change.revision !== revision(structured)) throw new EditError("changed");
   const changes = {};
@@ -694,7 +740,13 @@ export function apply(change) {
     if (!Object.keys(plainFields).includes(change.kind)) throw new EditError("shape");
     if (change.action === "rename") {
       const group = overview()[change.kind].find((item) => same(item.path, change.path));
-      if (group?.group) edit("settings.yaml", (document) => editSettings(document, { ...change, oldName: group.name }));
+      if (group?.group)
+        edit("settings.yaml", (document) => {
+          const title = unprotect(cleanName(change.name));
+          const shown = displayOrder(overview()).map((name) => (name === group.name ? title : name));
+          editSettings(document, { ...change, oldName: group.name, used: groupNames(change.path, change.kind) });
+          if (isObject(change.values)) editSettings(document, { ...change, action: "layout", shown });
+        });
     }
     if (change.action === "addGroup" && change.icon) {
       const shown = [...displayOrder(overview()), cleanName(change.name)];
@@ -703,17 +755,31 @@ export function apply(change) {
     }
     edit(file(change.kind), (document) => actions[change.action](document, change));
   } else if (change.action === "sortLinks") {
-    const shown = displayOrder(overview());
+    const now = overview();
+    const former = new Map(now.bookmarks.filter(({ group }) => group).map(({ name, path }) => [path[0], name]));
     edit("bookmarks.yaml", (document) => sortLinks(document, change));
-    const added = change.groups.filter(({ index, icon }) => (index ?? null) === null && typeof icon === "string");
-    if (added.length)
-      edit("settings.yaml", (document) =>
-        added.forEach(({ name, icon }) => {
-          const title = unprotect(cleanName(name));
-          if (!shown.includes(title)) shown.push(title);
-          editSettings(document, { action: "layout", name, values: { icon }, shown });
-        }),
-      );
+    const groups = change.groups.map(({ index, name, icon, links }) => {
+      const old = former.get(index);
+      return { old, icon, name: name === undefined ? old : unprotect(cleanName(name)), gone: old && !links.length };
+    });
+    const renamed = groups.filter(({ old, name, gone }) => old && old !== name && !gone);
+    const names = new Map(renamed.map(({ old, name }) => [old, name]));
+    const shown = displayOrder(now).map((name) => names.get(name) ?? name);
+    groups.forEach(({ name, gone }) => !gone && !shown.includes(name) && shown.push(name));
+    edit("settings.yaml", (document) => {
+      // By way of names that nobody has, so that two sections can also swap theirs.
+      const used = now.services.filter(({ group }) => group).map(({ name }) => name);
+      const steps = [
+        ...renamed.map(({ old }, index) => ({ oldName: old, name: `\u0000${index}` })),
+        ...renamed.map(({ name }, index) => ({ oldName: `\u0000${index}`, name })),
+      ];
+      steps.forEach((step) => editSettings(document, { action: "rename", used, ...step }));
+      const layout = layoutMap(document, false);
+      groups
+        .filter(({ icon, gone }) => typeof icon === "string" && icon && !gone)
+        .filter(({ name }) => !layout?.items.some((pair) => keyOf(pair) === name && pair.value?.get?.("icon")))
+        .forEach(({ name, icon }) => editSettings(document, { action: "layout", name, values: { icon }, shown }));
+    });
   } else if (pageActions[change.action]) {
     if (typeof change.slug !== "string" || !change.slug) throw new EditError("shape");
     ["services", "bookmarks"].forEach((kind) =>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { topics, whatIs } from "./link-topics";
-import { arrange, isSorted, propose, readLinks } from "./sort-links";
+import { arrange, chooseIcons, isSorted, propose, readLinks } from "./sort-links";
 
 const group = (name, index, links) => ({
   name,
@@ -60,6 +60,26 @@ describe("sorting bookmarks", () => {
     ]);
     expect(isSorted(sorted(mix))).toBe(false);
     expect(isSorted(sorted([group("Mix", 0, ["Plex", "Blog"])]))).toBe(true);
+  });
+
+  it("leaves a link that was put somewhere by hand", () => {
+    const read = readLinks([group("Mix", 0, ["Plex", "Sonarr", "Spotify"]), group("Music", 1, ["Navidrome"])]);
+    expect(propose(read)["0.2"]).toBe(1);
+    expect(propose(read, ["Spotify"])["0.2"]).toBe(0);
+  });
+
+  it("finds an icon for each section without one, by its name or by its links", () => {
+    const result = sorted([
+      group("Network", 0, ["My page"]),
+      group("Qwerty", 1, ["Plex", "Sonarr"]),
+      group("Asdf", 2, ["Something"]),
+      group("Mine", 3, ["Else"]),
+    ]);
+    expect(chooseIcons(result, ({ name }) => (name === "Mine" ? "mine.png" : undefined))).toEqual({
+      0: "mdi-lan",
+      1: "mdi-movie-open",
+      2: "mdi-folder",
+    });
   });
 
   it("has every name of a section in six languages and each application once in its topic", () => {

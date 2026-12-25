@@ -466,6 +466,61 @@ describe("sorting bookmarks", () => {
     expect(get("settings.yaml")).toBe(before);
   });
 
+  it("gives other names and icons, and leaves the icons that are there", () => {
+    put("bookmarks.yaml", links);
+    change({ action: "layout", name: "Links", values: { icon: "mdi-web" } });
+    sort([
+      { index: 0, name: "Old", icon: "mdi-star", links: [[0, 0]] },
+      { index: 1, name: "Empty", icon: null, links: [] },
+      {
+        index: 2,
+        name: "Links",
+        icon: "mdi-star",
+        links: [
+          [2, 0],
+          [0, 1],
+        ],
+      },
+    ]);
+    expect(names()).toEqual([
+      ["Old", ["GitHub"]],
+      ["Empty", []],
+      ["Links", ["Radarr", "Sonarr"]],
+    ]);
+    expect(edit.overview().layout.Old).toEqual({ icon: "mdi-web" });
+    expect(edit.overview().layout.Links).toEqual({ icon: "mdi-star" });
+    sort([
+      { index: 0, name: "Links", links: [] },
+      { index: 1, links: [] },
+      {
+        index: 2,
+        name: "Old",
+        links: [
+          [0, 0],
+          [2, 0],
+          [2, 1],
+        ],
+      },
+    ]);
+    expect(names()).toEqual([
+      ["Empty", []],
+      ["Old", ["GitHub", "Radarr", "Sonarr"]],
+    ]);
+    expect(get("settings.yaml").match(/^ {2}Old:/gm)).toHaveLength(1);
+  });
+
+  it("renames to a name left in the layout by a section that is gone, and mends a layout with one name twice", () => {
+    put("bookmarks.yaml", links);
+    put("settings.yaml", "layout:\n  Links:\n    icon: mdi-lan\n  Gone:\n    icon: mdi-web\n");
+    change({ action: "rename", kind: "bookmarks", path: [0], name: "Gone" });
+    expect(get("settings.yaml")).toBe("layout:\n  Gone:\n    icon: mdi-lan\n");
+    expect(reason(() => change({ action: "rename", kind: "bookmarks", path: [0], name: "Old" }))).toBe("exists");
+    put("settings.yaml", "layout:\n  Gone:\n    icon: mdi-lan\n  Gone:\n    icon: mdi-web\n");
+    change({ action: "rename", kind: "bookmarks", path: [0], name: "Mine", values: { icon: "mdi-star" } });
+    expect(edit.overview().layout.Mine).toEqual({ icon: "mdi-star" });
+    expect(get("settings.yaml")).not.toContain("Gone");
+  });
+
   it("never loses or doubles a link", () => {
     put("bookmarks.yaml", links);
     const rest = [

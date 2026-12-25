@@ -1,4 +1,4 @@
-import { normalizeMenuOrder } from "./menu-order";
+import { nameList, normalizeMenuOrder } from "./menu-order";
 
 export const scales = [80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 140, 150]; // percent
 
@@ -24,6 +24,7 @@ export const defaults = {
   linksAlign: "left",
   menuOpens: "drop",
   menuOrder: null, // of the bookmarks menu, when it differs from that of the page
+  linksKept: [], // names of bookmarks put in a group by hand, so that sorting leaves them there
   clock: "auto",
   scale: 100,
   styles: [], // looks saved under a name: theme, wallpaper, blur, dim and icons
@@ -102,6 +103,7 @@ export function normalizeAppearance(input, base = defaults) {
   if (typeof source.style === "string") result.style = source.style.trim().slice(0, 40);
   if (scales.includes(Number(source.scale))) result.scale = Number(source.scale);
   if (source.menuOrder !== undefined) result.menuOrder = normalizeMenuOrder(source.menuOrder);
+  if (source.linksKept !== undefined) result.linksKept = nameList(source.linksKept);
   if (typeof source.theme === "string" && idPattern.test(source.theme)) result.theme = source.theme;
   if (typeof source.wallpaper === "string" && wallpaperPattern.test(source.wallpaper)) {
     result.wallpaper = source.wallpaper;

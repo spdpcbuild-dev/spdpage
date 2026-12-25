@@ -23,7 +23,7 @@ import { applications } from "../glyphs";
 import { sideOf, sides } from "../header-sides";
 import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
 import { guideFor, integrations } from "../integrations";
-import { menuGroups } from "../menu-order";
+import { menuGroups, renamedInMenu } from "../menu-order";
 import { sectionIcons, suggestIcons } from "../section-icons";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
@@ -72,6 +72,41 @@ function RowButtons({ kind, item, index, count }) {
   );
 }
 
+// Bookmarks put in a group by hand stay there when the rest is sorted.
+function useKeep() {
+  const { appearance, change, save } = useAppearance();
+  return (name) => {
+    if (appearance.linksKept.includes(name)) return;
+    change({ linksKept: [...appearance.linksKept, name] });
+    save();
+  };
+}
+
+// The group of a bookmark, changed right in the list.
+function LinkGroup({ item }) {
+  const text = useText();
+  const { data, run, busy } = useEditor();
+  const keep = useKeep();
+  return (
+    <select
+      className="sp-list-group"
+      aria-label={`${text("sortPlace")}: ${item.name}`}
+      value={item.path.slice(0, -1).join(".")}
+      disabled={busy}
+      onChange={async ({ target }) => {
+        const change = { action: "place", kind: "bookmarks", path: item.path, parent: toPath(target.value) };
+        if (await run({ ...change, index: Number.MAX_SAFE_INTEGER })) keep(item.name);
+      }}
+    >
+      {groupChoices(data.bookmarks).map(([path, name]) => (
+        <option key={path} value={path}>
+          {name}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 function Entries({ kind, items, page }) {
   const text = useText();
   const { go } = useEditor();
@@ -92,6 +127,7 @@ function Entries({ kind, items, page }) {
                 {item.title || item.name}
                 {item.title && item.main?.label && item.main.label !== item.title ? ` · ${item.main.label}` : ""}
               </button>
+              {kind === "bookmarks" && <LinkGroup item={item} />}
               <RowButtons kind={kind} item={item} index={index} count={items.length} />
             </div>
           )}
@@ -146,7 +182,7 @@ function AddGroup({ kind, label }) {
 // The order on the page: names in the layout first, then the rest as they stand in their files.
 function Groups({ kind, page }) {
   const text = useText();
-  const { data, run, go, busy } = useEditor();
+  const { view, data, run, go, busy } = useEditor();
   const order = displayOrder(data);
   const groups = data[kind].filter((item) => item.group).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
 
@@ -159,7 +195,7 @@ function Groups({ kind, page }) {
   };
 
   return groups.map((group, index) => (
-    <details key={group.name} className="sp-group">
+    <details key={group.name} className="sp-group" open={view.group === group.name || undefined}>
       <summary>
         {data.layout[group.name]?.icon && (
           <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
@@ -170,7 +206,7 @@ function Groups({ kind, page }) {
       <div className="sp-row">
         <button type="button" className="sp-button" onClick={() => go({ page: "group", kind, entry: group })}>
           <MdEdit />
-          {text("editSection")}
+          {text("groupLook")}
         </button>
         <button
           type="button"
@@ -570,6 +606,7 @@ function EntryForm({ kind, groupLabel, fields }) {
   const [parent, setParent] = useState((entry ? entry.path.slice(0, -1) : view.parent).join("."));
   const set = (key) => (value) => setMain((current) => ({ ...current, [key]: value }));
   const icons = useIconFinder({ name, href: main.href ?? "", icon: main.icon, setIcon: set("icon") });
+  const keep = useKeep();
   const types = Object.entries(widgetOptions).map(([type, { title }]) => [type, title]);
   if (widget.type && !widgetOptions[widget.type]) types.push([widget.type, widget.type]);
   types.sort((a, b) => a[1].localeCompare(b[1]));
@@ -590,7 +627,10 @@ function EntryForm({ kind, groupLabel, fields }) {
         ...(kind === "services" ? { widget: widget.type ? widget : null } : {}),
       },
     };
-    if (await run(change)) go({ page: kind === "bookmarks" ? "bookmarks" : "home" });
+    if (!(await run(change))) return;
+    if (kind === "bookmarks" && entry && parent !== entry.path.slice(0, -1).join(".")) keep(name.trim());
+    const [, group] = groupChoices(data[kind]).find(([path]) => path === parent) ?? [];
+    go({ page: kind === "bookmarks" ? "bookmarks" : "home", group });
   };
 
   return (
@@ -683,25 +723,23 @@ function GroupForm() {
   const [folded, setFolded] = useState(layout.initiallyCollapsed === true);
   const back = { page: kind === "bookmarks" ? "bookmarks" : "home" };
 
-  // Two steps, because the name and the look live in different files; each uses the newest state.
-  const [renamed, setRenamed] = useState(false);
+  const { appearance, change, save } = useAppearance();
   const lookChanged = icon !== (layout.icon ?? "") || folded !== (layout.initiallyCollapsed === true);
-  useEffect(() => {
-    if (!renamed) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setRenamed(false);
-    run({ action: "layout", name: name.trim(), values: { icon, initiallyCollapsed: folded } }).then(
-      (done) => done && go({ page: kind === "bookmarks" ? "bookmarks" : "home" }),
-    );
-  }, [renamed, run, go, name, icon, folded, kind]);
 
   return (
     <form
       onSubmit={async (event) => {
         event.preventDefault();
-        if (name.trim() !== entry.name && !(await run({ action: "rename", kind, path: entry.path, name }))) return;
-        if (lookChanged) setRenamed(true);
-        else go(back);
+        const title = name.trim();
+        const values = lookChanged ? { icon, initiallyCollapsed: folded } : undefined;
+        if (title !== entry.name || lookChanged) {
+          if (!(await run({ action: "rename", kind, path: entry.path, name: title, values }))) return;
+        }
+        if (kind === "bookmarks" && title !== entry.name && appearance.menuOrder) {
+          change({ menuOrder: renamedInMenu(appearance.menuOrder, entry.name, title) });
+          save();
+        }
+        go({ ...back, group: title });
       }}
     >
       <Field label={text("name")} value={name} required maxLength={120} onChange={setName} />
@@ -868,10 +906,41 @@ function MenuSettings() {
 
 function Bookmarks() {
   const text = useText();
-  const { go, data } = useEditor();
+  const { view, go, data, undo, busy } = useEditor();
   const { active, appearance } = useAppearance();
+  if (view.sorting) return <SortForm />;
+  const order = displayOrder(data);
+  const groups = data.bookmarks
+    .filter((group) => group.group)
+    .sort((left, right) => order.indexOf(left.name) - order.indexOf(right.name));
   return (
     <>
+      {view.sorted && data.lastChange === view.sorted && <p role="status">{text("sortDone")}</p>}
+      <div className="sp-row sp-list-tools">
+        {groups.length > 0 && (
+          <button
+            type="button"
+            className="sp-button sp-primary"
+            onClick={() => go({ page: "bookmark", parent: groups[0].path })}
+          >
+            <MdAdd />
+            {text("addBookmark")}
+          </button>
+        )}
+        {groups.some((group) => group.items.length > 0) && (
+          <button type="button" className="sp-button" onClick={() => go({ page: "bookmarks", sorting: true })}>
+            {text("sortLinks")}
+          </button>
+        )}
+        <button type="button" className="sp-button" disabled={busy || !data.canUndo} onClick={undo}>
+          <MdUndo />
+          {text("undo")}
+        </button>
+      </div>
+      <h3>{text("yourGroups")}</h3>
+      <Groups kind="bookmarks" page="bookmark" />
+      <AddGroup kind="bookmarks" label="addGroup" />
+      <h3 className="sp-divided">{text("linksLook")}</h3>
       <LinksLook />
       {active && appearance.bookmarks !== "bottom" && appearance.linksView === "single" && (
         <nav className="sp-links">
@@ -881,17 +950,6 @@ function Bookmarks() {
           </button>
         </nav>
       )}
-      {data.bookmarks.some((group) => group.group && group.items.length > 0) && (
-        <nav className="sp-links">
-          <button type="button" onClick={() => go({ page: "sort", kind: "bookmarks" })}>
-            {text("sortLinks")}
-            <MdChevronRight aria-hidden="true" />
-          </button>
-        </nav>
-      )}
-      <h3 className="sp-divided">{text("yourGroups")}</h3>
-      <Groups kind="bookmarks" page="bookmark" />
-      <AddGroup kind="bookmarks" label="addGroup" />
     </>
   );
 }
@@ -1563,7 +1621,6 @@ const pages = {
   hosts: ["hostsTitle", HostList],
   host: ["addHost", HostForm, "hosts"],
   menu: ["menuSettings", MenuSettings, "bookmarks"],
-  sort: ["sortLinks", SortForm, "bookmarks"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
   notes: ["notes", NoteList],
@@ -1580,7 +1637,7 @@ export default function EditorPanel() {
   const panel = useRef(null);
   const [title, Page, parentPage] = pages[view.page];
   const place = useMovePanel(panel, open);
-  const back = parentPage ?? (view.kind === "bookmarks" ? "bookmarks" : "home");
+  const back = parentPage ?? (view.kind === "bookmarks" || view.sorting ? "bookmarks" : "home");
 
   useEffect(() => {
     if (open) panel.current?.focus();
@@ -1626,7 +1683,7 @@ export default function EditorPanel() {
             <MdArrowBack />
           </button>
         )}
-        <h2>{view.entry?.title || (view.entry?.name ?? text(title))}</h2>
+        <h2>{view.entry?.title || (view.entry?.name ?? text(view.sorting ? "sortLinks" : title))}</h2>
         {place.floating && (
           <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
             <MdOutlineViewSidebar />

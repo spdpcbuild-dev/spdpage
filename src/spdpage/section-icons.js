@@ -91,8 +91,8 @@ const fits = (word, beginning) =>
   (beginning.length > 2 && word.startsWith(beginning)) ||
   (word.length > 2 && beginning.startsWith(word));
 
-// Icons for a name such as "Network" or "Sieć i serwery": the best of each topic first. Without a match, general ones.
-export function suggestIcons(name, limit = 12) {
+// Icons for a name such as "Network" or "Sieć i serwery": the best of each topic first.
+export function matchingIcons(name) {
   const words = plain(name)
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
@@ -107,9 +107,12 @@ export function suggestIcons(name, limit = 12) {
       .map(([, icons]) => icons),
   );
   const mixed = [0, 1, 2, 3].flatMap((place) => found.map((icons) => icons[place])).filter(Boolean);
-  // A few general ones after them, so that there is always something to choose from.
-  return [...new Set([...mixed, ...general.split(" ")])].slice(0, limit).map((icon) => `mdi-${icon}`);
+  return [...new Set(mixed)].map((icon) => `mdi-${icon}`);
 }
+
+// A few general ones after them, so that there is always something to choose from.
+export const suggestIcons = (name, limit = 12) =>
+  [...new Set([...matchingIcons(name), ...general.split(" ").map((icon) => `mdi-${icon}`)])].slice(0, limit);
 
 // Where the picture of "mdi-lan" is, when it is one of these; other names still come from Homepage's address.
 export function sectionIconUrl(icon) {

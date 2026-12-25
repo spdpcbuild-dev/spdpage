@@ -14,8 +14,15 @@ export const menuGroups = (groups, order) =>
     bookmarks: inOrder(group.bookmarks, order?.links?.[group.name]),
   }));
 
-const nameList = (value) =>
+export const nameList = (value) =>
   Array.isArray(value) ? value.filter((name) => typeof name === "string" && name.length <= 200).slice(0, 500) : [];
+
+// The same order after a group got another name.
+export const renamedInMenu = (order, from, to) =>
+  order && {
+    groups: order.groups.map((name) => (name === from ? to : name)),
+    links: Object.fromEntries(Object.entries(order.links).map(([name, links]) => [name === from ? to : name, links])),
+  };
 
 export function normalizeMenuOrder(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
