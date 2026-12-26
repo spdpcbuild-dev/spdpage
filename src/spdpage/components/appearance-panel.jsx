@@ -9,6 +9,7 @@ import {
   MdDashboard,
   MdDelete,
   MdDescription,
+  MdHealthAndSafety,
   MdHome,
   MdInfoOutline,
   MdLanguage,
@@ -33,6 +34,7 @@ import Access, { PasswordChange } from "./access";
 import AlertsView from "./alerts-view";
 import BackupView from "./backup-view";
 import { Card, differs, Pick, Segments, Slider } from "./cards";
+import DiagnosticsView from "./diagnostics-view";
 import { FamilyForm, FamilyList } from "./family-form";
 import { Field } from "./fields";
 import FilesView from "./files-view";
@@ -246,6 +248,7 @@ const pages = [
   ["backup", MdBackup],
   ["phone", MdPhoneIphone],
   ["start", MdRocketLaunch],
+  ["diagnostics", MdHealthAndSafety],
   ["about", MdInfoOutline],
 ];
 
@@ -542,6 +545,7 @@ export default function AppearancePanel({ first = null, onClose }) {
     layout: layoutPage,
     access: accessPage,
     phone: <PhoneView />,
+    diagnostics: access === "open" && <DiagnosticsView />,
     about: <AboutView />,
   };
 

@@ -1,6 +1,8 @@
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
+import { widgetState } from "spdpage/diagnostics";
 import GamingTile from "spdpage/gaming/tile";
+import { useWidgetMonitor } from "spdpage/widget-monitor";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
@@ -13,6 +15,13 @@ export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
   const service = withWidgetFields(configuredService, DEFAULT_FIELDS);
   const { data, error } = useWidgetAPI(service.widget, "summary", undefined, { refreshInterval: 60000 });
+  useWidgetMonitor("PSN", widgetState({
+    error,
+    problem: data?.problem,
+    ready: Boolean(data?.player),
+    keyDays: data?.keyDays,
+    loading: data === undefined,
+  }));
   if (error) return <Container service={service} error={error} />;
 
   const number = (value) => (Number.isFinite(value) ? t("common.number", { value }) : "-");

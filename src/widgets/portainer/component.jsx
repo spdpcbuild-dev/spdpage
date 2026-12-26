@@ -1,5 +1,7 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
+import { portainerState, widgetState } from "spdpage/diagnostics";
+import { useWidgetMonitor } from "spdpage/widget-monitor";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
@@ -35,8 +37,16 @@ export default function Component({ service: configuredService }) {
     widget.kubernetes ? "kubernetes/namespaces" : "",
   );
 
+  const error = applicationsError ?? servicesError ?? namespacesError;
+  const dockerError = containersError || (containersCount && !Array.isArray(containersCount) && containersCount);
+  useWidgetMonitor(
+    "Portainer",
+    widget.kubernetes
+      ? portainerState([applicationsCount, servicesCount, namespacesCount], error)
+      : widgetState({ error: dockerError, ready: Array.isArray(containersCount), loading: containersCount === undefined }),
+  );
+
   if (widget.kubernetes) {
-    const error = applicationsError ?? servicesError ?? namespacesError;
     // count can be an error object
     if (error || typeof applicationsCount === "object") {
       return <Container service={service} error={error ?? applicationsCount} />;
@@ -75,7 +85,7 @@ export default function Component({ service: configuredService }) {
     );
   }
 
-  if (containersCount.error || containersCount.message) {
+  if (!Array.isArray(containersCount)) {
     // containersData can be itself an error object e.g. if environment fails
     return <Container service={service} error={containersCount?.error ?? containersCount} />;
   }
