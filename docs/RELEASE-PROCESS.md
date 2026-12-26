@@ -2,6 +2,10 @@
 
 26 grudnia 2026 · [Przekazanie prac](HANDOVER.md) · [Dowody z CI](AUDIT-1.0.6.md)
 
+## Autorstwo commitów we wszystkich gałęziach
+
+Obowiązują [ogólne wymagania pipeline dla konta spdpcbuild-dev](https://github.com/spdpcbuild-dev/spdpcbuild-dev/blob/dev/PIPELINE.md). Każdy nowy commit wykonany w imieniu właściciela, także przez Claude’a, ChatGPT lub automatyzację, musi mieć autora i zatwierdzającego powiązanych z kontem `spdpcbuild-dev` (ID `334140785`). Przed zapisem sprawdzić tożsamość Git i konto połączenia, a po zapisie oba powiązania w GitHub API. Zachować autorstwo importowanych commitów Homepage.
+
 ## Obecnie
 
 W chwili audytu istnieją dev i latest. [Docker image](../.github/workflows/docker-image.yml) ma wyzwalacze ręczne, push na latest i tagi wersji stabilnej lub z końcówką -dev. Nowy numer na latest wymaga pasujących notatek docs/releases i braku istniejącego tagu. Sam zielony wynik workflow może oznaczać tylko sprawdzenie numeru. Obecna kolejność obejmuje lint, testy, build, push obrazu, próby uruchomienia po digest na obu architekturach i zależne od wyniku utworzenie wydania. [Project page](../.github/workflows/website.yml) publikuje stronę ręcznie lub po zmianach wskazanych ścieżek na latest. Zapis dokumentacji na dev nie publikuje wydania.
