@@ -1,4 +1,5 @@
 import { createHash } from "crypto";
+import { isIP } from "net";
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -58,6 +59,16 @@ export function endpointOf(href) {
   }
 }
 
+export const directRoot = (href) => {
+  try {
+    const url = new URL(href);
+    if (url.pathname !== "/" || url.search || url.hash || !isIP(url.hostname.replace(/^\[|\]$/g, ""))) return null;
+    return endpointOf(href);
+  } catch {
+    return null;
+  }
+};
+
 export const emptyDiscovery = () => ({ records: {}, initialized: false, last: null, history: [], notices: [] });
 
 // All decisions take a single source snapshot and fresh local inventory. No IO in this function.
@@ -101,7 +112,14 @@ export function reconcile(previous, snapshot, inventory, settings, health, now, 
     });
     state.records[id] = record;
     seen.add(id);
-    const existing = bookmarks.find((entry) => entry.managed === id || app.aliases.includes(hostname(entry.href)));
+    // An exact root IP shortcut is a conversion candidate. Adding a second DNS bookmark
+    // before the owner can approve the change would duplicate that application.
+    const existing = bookmarks.find(
+      (entry) =>
+        entry.managed === id ||
+        app.aliases.includes(hostname(entry.href)) ||
+        (app.upstream && directRoot(entry.href) === app.upstream.address),
+    );
     if (record.managed && !bookmarks.some((entry) => entry.managed === id) && !record.archivedAt)
       record.suppressed = true;
     if (existing) {

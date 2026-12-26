@@ -1,4 +1,7 @@
 export const text = {
+  discoveryChangeGroup: "Cambia gruppo",
+  discoveryHostOffline: "Un host monitorato non è disponibile. Pulizia sospesa per questo host.",
+  discoveryPartial: "Impossibile verificare alcuni percorsi. Pulizia sospesa.",
   discoveryManaged: "Gestito automaticamente",
   discovery_invalidState: "Stato di rilevamento danneggiato. Ripristina un backup verificato prima della scansione.",
   discoveryNewGroup: "Nuova sezione",

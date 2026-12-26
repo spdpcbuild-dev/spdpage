@@ -7,7 +7,15 @@ import { readCaddy, sourceConfigured } from "./caddy-source";
 import { editDiscovery, overview } from "./config-edit";
 import { revision, writeFiles } from "./config-files";
 import { enrichApplications, readEnrichment } from "./discovery-enrichment";
-import { emptyDiscovery, endpointOf, hostname, normalizeDiscovery, reconcile, resetAbsence } from "./discovery-model";
+import {
+  directRoot,
+  emptyDiscovery,
+  endpointOf,
+  hostname,
+  normalizeDiscovery,
+  reconcile,
+  resetAbsence,
+} from "./discovery-model";
 import { hostConfigs, readHosts } from "./hosts";
 import { matchName } from "./icons";
 import { shared } from "./shared";
@@ -171,16 +179,6 @@ function widgetFor(app) {
   return { type, url: app.upstream.url, complete: required.every(({ name: key }) => key === "url") };
 }
 
-const directRoot = (href) => {
-  try {
-    const url = new URL(href);
-    if (url.pathname !== "/" || url.search || url.hash || !isIP(url.hostname.replace(/^\[|\]$/g, ""))) return null;
-    return endpointOf(href);
-  } catch {
-    return null;
-  }
-};
-
 function fillComments(entries, applications) {
   for (const entry of entries) {
     const matches = applications.filter((app) => app.aliases.includes(hostname(entry.href)));
@@ -216,6 +214,8 @@ function addWidget(edit, record, group, supplied = {}) {
           endpointOf(entry.data.widget?.url) === endpointOf(proposal.url)),
     );
   if (known?.data.widget) return known.data.widget.type === proposal.type;
+  // Never add a second, singular widget alongside a user's multi-widget configuration.
+  if (known?.data.widgets) return false;
   const values = { url: proposal.url };
   for (const field of definition.options ?? []) {
     if (field.name === "url") continue;
@@ -252,12 +252,21 @@ function addWidget(edit, record, group, supplied = {}) {
 function applyScan(edit, result, snapshot, current, config, now) {
   const { state: next, actions } = result;
   fillComments(edit.inventory(), snapshot.applications);
+  const inventory = edit.inventory();
   for (const record of Object.values(next.records)) {
+    // Refresh an unanswered proposal when the upstream moves. A stale IP may now
+    // serve an unrelated application, so never reuse credentials with it.
+    if (record.widget && !record.widgetDecision) {
+      record.widget.url = record.lastSeen === now ? (record.upstream?.url ?? null) : null;
+    }
     record.conversions =
       record.lastSeen === now && record.upstream && record.conversionDecision !== "rejected"
-        ? edit
-            .inventory()
-            .filter(({ href }) => directRoot(href) === record.upstream.address)
+        ? inventory
+            .filter(
+              ({ href, kind }) =>
+                directRoot(href) === record.upstream.address &&
+                !inventory.some((entry) => entry.kind === kind && record.aliases.includes(hostname(entry.href))),
+            )
             .map(({ kind, group, name }) => ({ kind, group, name }))
         : [];
   }
@@ -371,15 +380,18 @@ export function publicDiscovery() {
         : records.flatMap(({ id, dns, conversions }) => (conversions ?? []).map((entry) => ({ id, dns, ...entry }))),
     notices: data.notices.map(({ id, name, group, created, widget }) => {
       const entry = entries.find(({ managed }) => managed === id);
+      const record = data.records[id];
       return {
         id,
         name: entry?.name ?? name,
         group: entry?.group ?? group,
         created,
         widget,
-        url: entry?.main?.href ?? data.records[id]?.url,
+        url: entry?.main?.href,
         proposal:
-          data.records[id]?.widgetDecision || data.records[id]?.archivedAt ? null : (data.records[id]?.widget ?? null),
+          entry && data.last?.status === "ok" && record?.widget?.url && !record.widgetDecision && !record.archivedAt
+            ? record.widget
+            : null,
       };
     }),
   };
@@ -415,7 +427,13 @@ export async function scanDiscovery(now = Date.now(), { force = false, add, addA
       });
       return applyScan(edit, plan, snapshot, current, config, now);
     });
-    boundedHistory(result, { at: now, status: "ok", found: snapshot.applications.length });
+    boundedHistory(result, {
+      at: now,
+      status: "ok",
+      found: snapshot.applications.length,
+      ...(Object.values(health.host).includes(false) ? { hostOffline: true } : {}),
+      ...(!snapshot.complete ? { partial: true } : {}),
+    });
     saveChanges(changes, result);
     run.first = false;
     await deliver(result);
@@ -461,6 +479,8 @@ export function discoveryAction(input) {
         );
       if (chosen.length !== 1) throw new EditError("changed");
       const [entry] = chosen;
+      if (edit.inventory().some((other) => other.kind === entry.kind && record.aliases.includes(hostname(other.href))))
+        throw new EditError("exists");
       entry.set("href", record.url);
       if (!entry.data.comment) {
         entry.set("comment", record.upstream.address);
@@ -508,7 +528,12 @@ export function discoveryAction(input) {
     } else if (input.action === "rejectWidget" && record.widget) record.widgetDecision = "rejected";
     else if (
       input.action === "addWidget" &&
-      record.widget &&
+      next.last?.status === "ok" &&
+      record.lastSeen === next.last.at &&
+      !record.archivedAt &&
+      edit.inventory().some((entry) => entry.kind === "bookmarks" && entry.managed === record.id) &&
+      record.widget?.url &&
+      record.widget.url === input.expectedUrl &&
       !record.widgetDecision &&
       addWidget(edit, record, typeof input.group === "string" ? input.group.trim().slice(0, 120) : "", input.values)
     )

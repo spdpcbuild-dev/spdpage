@@ -1,4 +1,7 @@
 export const text = {
+  discoveryChangeGroup: "Gruppe ändern",
+  discoveryHostOffline: "Ein überwachter Host ist offline. Die Bereinigung für diesen Host ist ausgesetzt.",
+  discoveryPartial: "Einige Routen konnten nicht geprüft werden. Bereinigung ausgesetzt.",
   discoveryManaged: "Automatisch verwaltet",
   discovery_invalidState:
     "Der Erkennungsstatus ist beschädigt. Stellen Sie vor dem Scan eine geprüfte Sicherung wieder her.",

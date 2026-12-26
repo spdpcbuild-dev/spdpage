@@ -4,6 +4,7 @@ import { MdContentCopy, MdEdit, MdSettings } from "react-icons/md";
 import { copyAddress, privateAddress } from "../bookmark-address";
 import { useEditor } from "../editor-context";
 import useText from "../text";
+import { zoomOf } from "../zoom";
 
 export function useBookmarkControls(bookmark, groupName) {
   const { access, data, openBookmark } = useEditor();
@@ -24,6 +25,7 @@ export function useBookmarkControls(bookmark, groupName) {
   return {
     unlocked,
     address,
+    comment: unlocked ? entry?.main?.comment?.trim() || address : "",
     edit,
     managed: Boolean(entry?.managed),
     handlers: unlocked
@@ -66,6 +68,65 @@ export function useBookmarkControls(bookmark, groupName) {
   };
 }
 
+// A menu scrolls. A native popover stays attached to the item in the DOM but is not
+// clipped by its scroll container, including the last row and the icon-only layout.
+function PrivateComment({ controls }) {
+  const text = useText();
+  const ref = useRef(null);
+  useEffect(() => {
+    const note = ref.current;
+    const row = note.parentElement;
+    if (!note.showPopover) return undefined;
+    const hide = () => {
+      if (note.matches(":popover-open")) note.hidePopover();
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+    };
+    const show = (event) => {
+      if (event.pointerType === "touch" || note.matches(":popover-open")) return;
+      const rect = row.getBoundingClientRect();
+      note.showPopover();
+      const bounds = note.getBoundingClientRect();
+      const zoom = zoomOf(note);
+      const left = Math.max(4, Math.min(rect.left, window.innerWidth - bounds.width - 4));
+      const top = rect.bottom + bounds.height < window.innerHeight ? rect.bottom - 1 : rect.top - bounds.height + 1;
+      note.style.left = `${left / zoom}px`;
+      note.style.top = `${Math.max(4, top) / zoom}px`;
+      window.addEventListener("scroll", hide, true);
+      window.addEventListener("resize", hide);
+    };
+    const leave = (event) => {
+      if (!row.contains(event.relatedTarget)) hide();
+    };
+    row.addEventListener("pointerenter", show);
+    row.addEventListener("pointerleave", leave);
+    row.addEventListener("focusin", show);
+    row.addEventListener("focusout", leave);
+    return () => {
+      hide();
+      row.removeEventListener("pointerenter", show);
+      row.removeEventListener("pointerleave", leave);
+      row.removeEventListener("focusin", show);
+      row.removeEventListener("focusout", leave);
+    };
+  }, []);
+  return (
+    <div ref={ref} popover="manual" className="sp-private-comment">
+      <span>{controls.comment}</span>
+      {controls.address && (
+        <button
+          type="button"
+          className="sp-icon-button"
+          aria-label={text("copyAddress")}
+          onClick={() => copyAddress(controls.address)}
+        >
+          <MdContentCopy />
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function BookmarkTools({ bookmark, editing, controls }) {
   const text = useText();
   if (!controls.unlocked) return null;
@@ -82,19 +143,7 @@ export function BookmarkTools({ bookmark, editing, controls }) {
           <MdEdit />
         </button>
       )}
-      {controls.address && (
-        <div className="sp-private-comment">
-          <span>{controls.address}</span>
-          <button
-            type="button"
-            className="sp-icon-button"
-            aria-label={text("copyAddress")}
-            onClick={() => copyAddress(controls.address)}
-          >
-            <MdContentCopy />
-          </button>
-        </div>
-      )}
+      {controls.comment && <PrivateComment controls={controls} />}
     </>
   );
 }

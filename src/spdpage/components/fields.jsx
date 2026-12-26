@@ -60,12 +60,18 @@ export function Choice({ label, value, options, onChange }) {
   );
 }
 
-export function Select({ label, value, options, disabled, onChange }) {
+export function Select({ label, value, options, disabled, onChange, focusGroup }) {
   const id = useId();
   return (
     <div className="sp-field">
       <label htmlFor={id}>{label}</label>
-      <select id={id} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
+      <select
+        id={id}
+        data-focus-group={focusGroup || undefined}
+        value={value}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+      >
         {options.map(([key, name]) => (
           <option key={key} value={key}>
             {name}

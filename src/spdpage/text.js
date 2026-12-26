@@ -4,6 +4,9 @@ import { createContext, useContext, useMemo } from "react";
 import { translations } from "./languages";
 
 export const en = {
+  discoveryChangeGroup: "Change group",
+  discoveryHostOffline: "A monitored host is offline. Cleanup is paused for that host.",
+  discoveryPartial: "Some routes could not be verified. Cleanup paused.",
   discoveryManaged: "Managed automatically",
   discovery_invalidState: "Discovery state is damaged. Restore a verified backup before scanning.",
   discoveryNewGroup: "New section",
@@ -708,6 +711,9 @@ export const en = {
 };
 
 export const pl = {
+  discoveryChangeGroup: "Zmień grupę",
+  discoveryHostOffline: "Monitorowany host jest niedostępny. Wstrzymano czyszczenie jego aplikacji.",
+  discoveryPartial: "Części tras nie udało się potwierdzić. Czyszczenie wstrzymane.",
   discoveryManaged: "Zarządzana automatycznie",
   discovery_invalidState: "Uszkodzony stan wykrywania. Przywróć sprawdzoną kopię przed skanowaniem.",
   discoveryNewGroup: "Nowa sekcja",

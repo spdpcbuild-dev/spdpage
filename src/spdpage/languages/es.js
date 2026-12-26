@@ -1,4 +1,7 @@
 export const text = {
+  discoveryChangeGroup: "Cambiar grupo",
+  discoveryHostOffline: "Un servidor supervisado no está disponible. Se ha pausado su limpieza.",
+  discoveryPartial: "No se pudieron verificar algunas rutas. Limpieza pausada.",
   discoveryManaged: "Gestionado automáticamente",
   discovery_invalidState: "Estado de detección dañado. Restaure una copia verificada antes de escanear.",
   discoveryNewGroup: "Nueva sección",

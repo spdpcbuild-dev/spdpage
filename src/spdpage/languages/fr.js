@@ -1,4 +1,7 @@
 export const text = {
+  discoveryChangeGroup: "Changer de groupe",
+  discoveryHostOffline: "Un hôte surveillé est hors ligne. Nettoyage suspendu pour cet hôte.",
+  discoveryPartial: "Certaines routes n’ont pas pu être vérifiées. Nettoyage suspendu.",
   discoveryManaged: "Géré automatiquement",
   discovery_invalidState: "État de détection endommagé. Restaurez une sauvegarde vérifiée avant le scan.",
   discoveryNewGroup: "Nouvelle section",

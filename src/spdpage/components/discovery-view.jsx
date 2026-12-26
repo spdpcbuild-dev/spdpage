@@ -24,7 +24,7 @@ function WidgetProposal({ proposal, group, groups, run }) {
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        run({ action: "addWidget", group: section, values });
+        run({ action: "addWidget", group: section, values, expectedUrl: proposal.url });
       }}
     >
       <p>
@@ -135,6 +135,16 @@ export default function DiscoveryView() {
     />
   );
   const action = (body) => run("POST", body);
+  const summary = ({ at, status, found, partial, hostOffline }) =>
+    [
+      new Date(at).toLocaleString(text.language),
+      text(`discovery_${status}`),
+      found,
+      partial && text("discoveryPartial"),
+      hostOffline && text("discoveryHostOffline"),
+    ]
+      .filter((part) => part || part === 0)
+      .join(" · ");
   return (
     <>
       {!info.configured && <p className="sp-hint">{text("discoveryNoSource")}</p>}
@@ -190,12 +200,7 @@ export default function DiscoveryView() {
           {text("discoveryUndoComments")}
         </button>
       </div>
-      {info.last && (
-        <p role="status">
-          {new Date(info.last.at).toLocaleString(text.language)} · {text(`discovery_${info.last.status}`)} ·{" "}
-          {info.last.found ?? ""}
-        </p>
-      )}
+      {info.last && <p role="status">{summary(info.last)}</p>}
       {info.pending.length > 0 && (
         <>
           <h3>{text("discoveryPending")}</h3>
@@ -248,11 +253,23 @@ export default function DiscoveryView() {
           <b>
             {text("discoveryAdded")}: {name} · {group}
           </b>
-          <button type="button" className="sp-button" onClick={() => editor.openBookmark(group, name, bookmarkUrl)}>
-            {text("edit")}
-          </button>
+          {bookmarkUrl && (
+            <div className="sp-row">
+              <button type="button" className="sp-button" onClick={() => editor.openBookmark(group, name, bookmarkUrl)}>
+                {text("edit")}
+              </button>
+              <button
+                type="button"
+                className="sp-button"
+                onClick={() => editor.openBookmark(group, name, bookmarkUrl, true)}
+              >
+                {text("discoveryChangeGroup")}
+              </button>
+            </div>
+          )}
           {proposal && (
             <WidgetProposal
+              key={proposal.url}
               proposal={proposal}
               group={info.settings.widgetGroup}
               groups={(editor.data?.services ?? [])
@@ -277,10 +294,8 @@ export default function DiscoveryView() {
       {info.history.length > 0 && (
         <details>
           <summary>{text("discoveryHistory")}</summary>
-          {info.history.map(({ at, status, found }, index) => (
-            <p key={`${at}-${index}`}>
-              {new Date(at).toLocaleString(text.language)} · {text(`discovery_${status}`)} · {found ?? ""}
-            </p>
+          {info.history.map((item, index) => (
+            <p key={`${item.at}-${index}`}>{summary(item)}</p>
           ))}
         </details>
       )}

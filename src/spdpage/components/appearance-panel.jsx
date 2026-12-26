@@ -303,6 +303,7 @@ export default function AppearancePanel({ first = null, onClose }) {
   const show = (id, entry = null) => {
     setFamily(entry);
     panel.current?.scrollTo?.(0, 0);
+    panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
     go({ page: "home" }); // takes away an error of the page before
     setPage(id);
   };

@@ -77,3 +77,65 @@ describe("discovery decisions", () => {
     expect(next.actions).toEqual([]);
   });
 });
+
+describe("two-host lifecycle", () => {
+  const second = {
+    ...app,
+    dns: "photos-2.example.test",
+    aliases: ["photos-2.example.test"],
+    url: "https://photos-2.example.test",
+    upstream: { address: "192.0.2.2:8080", url: "http://192.0.2.2:8080" },
+  };
+  const both = {
+    upstream: { ...health.upstream, [second.upstream.address]: true },
+    host: { ...health.host, [second.upstream.address]: true },
+  };
+  it("keeps similar DNS names on different hosts separate and does not recreate a renamed bookmark", () => {
+    const initial = { ...emptyDiscovery(), initialized: true };
+    const result = reconcile(initial, snapshot(app, second), [], settings, both, 1);
+    expect(result.actions).toHaveLength(2);
+    const entries = result.actions.map(({ id, app: route }) => ({
+      kind: "bookmarks",
+      managed: id,
+      href: route.url,
+      name: "Custom",
+      group: "Personal",
+    }));
+    expect(entries[0].managed).not.toBe(entries[1].managed);
+    const restarted = JSON.parse(JSON.stringify(result.state));
+    const retry = reconcile(restarted, snapshot(second, app), entries, settings, both, HOUR);
+    expect(retry.actions).toEqual([]);
+  });
+
+  it("resets the addition timer after a confirmed route removal, but not after a restart", () => {
+    const delayed = { ...settings, addHours: 2 };
+    const waiting = reconcile(first().state, snapshot(app, second), [], delayed, both, 1);
+    const absent = reconcile(waiting.state, snapshot(app), [], delayed, both, HOUR);
+    const returned = reconcile(absent.state, snapshot(app, second), [], delayed, both, 3 * HOUR);
+    expect(returned.actions).toEqual([]);
+    const restarted = JSON.parse(JSON.stringify(returned.state));
+    expect(reconcile(restarted, snapshot(app, second), [], delayed, both, 5 * HOUR).actions).toMatchObject([
+      { type: "add", app: second },
+    ]);
+  });
+
+  it("only archives an unreachable route after opt-in and a continuous confirmed outage on a healthy host", () => {
+    const done = accepted();
+    const entries = inventory(done.actions[0].id);
+    const down = { ...health, upstream: { [app.upstream.address]: false } };
+    const optedIn = { ...settings, cleanupUnreachable: true };
+    let next = reconcile(done.state, snapshot(app), entries, settings, down, HOUR);
+    next = reconcile(next.state, snapshot(app), entries, settings, down, 2 * HOUR);
+    expect(next.actions).toEqual([]);
+    next = reconcile(next.state, snapshot(app), entries, optedIn, down, 3 * HOUR);
+    next = reconcile(next.state, snapshot(app), entries, optedIn, health, 4 * HOUR);
+    expect(next.actions).toEqual([]);
+    next = reconcile(next.state, snapshot(app), entries, optedIn, down, 5 * HOUR);
+    next = reconcile(next.state, snapshot(app), entries, optedIn, { ...down, host: {} }, 6 * HOUR);
+    expect(next.actions).toEqual([]);
+    next = reconcile(next.state, snapshot(app), entries, optedIn, down, 7 * HOUR);
+    expect(next.actions).toEqual([]);
+    next = reconcile(next.state, snapshot(app), entries, optedIn, down, 8 * HOUR);
+    expect(next.actions).toEqual([{ type: "archive", id: done.actions[0].id }]);
+  });
+});

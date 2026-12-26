@@ -180,3 +180,72 @@ describe("discovery with YAML files", () => {
     }
   });
 });
+
+describe("discovery safeguards", () => {
+  it("proposes DNS conversion for a direct IP bookmark without creating a duplicate or replacing its note", async () => {
+    const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
+    writeFileSync(
+      configPath("bookmarks.yaml"),
+      `- Manual:\n    - Photos:\n        - href: http://127.0.0.1:${port}\n          comment: Backup\n`,
+    );
+    saveDiscovery({ enabled: true });
+    const first = await scanDiscovery(Date.now(), { force: true, addAll: true });
+    expect(first.pending).toEqual([]);
+    expect(first.conversions).toHaveLength(1);
+    expect(first.notices).toEqual([]);
+    expect(raw("bookmarks.yaml")).not.toContain("https://photos");
+    discoveryAction({ action: "convert", ...first.conversions[0], revision: first.revision });
+    expect(raw("bookmarks.yaml")).toContain(`Backup · 127.0.0.1:${port}`);
+    expect(raw("bookmarks.yaml")).toContain("https://photos.example.test");
+    expect((await scanDiscovery(Date.now(), { force: true })).conversions).toEqual([]);
+  });
+
+  it("reports incomplete scans and a monitored host outage without leaking the endpoint in history", async () => {
+    const { saveDiscovery, scanDiscovery } = await import("./discovery");
+    writeFileSync(source, JSON.stringify(caddy("photos.example.test", "*.example.test")));
+    saveDiscovery({ enabled: true, cleanup: true });
+    const result = await scanDiscovery(Date.now(), { force: true, hosts: [{ id: 0, online: false }] });
+    expect(result.history[0]).toMatchObject({ status: "ok", hostOffline: true, partial: true });
+    expect(JSON.stringify(result.history)).not.toContain("127.0.0.1");
+    expect(raw("bookmarks.yaml")).toContain("photos.example.test");
+  });
+
+  it("rejects a stale widget destination and accepts a current proposal into a new section", async () => {
+    const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
+    writeFileSync(configPath("bookmarks.yaml"), "[]\n");
+    writeFileSync(source, JSON.stringify(caddy("netdata.example.test")));
+    saveDiscovery({ enabled: true });
+    const now = Date.now();
+    const added = await scanDiscovery(now, { force: true, addAll: true });
+    const notice = added.notices[0];
+    const request = { action: "addWidget", id: notice.id, group: "New section", expectedUrl: notice.proposal.url };
+    const updated = caddy("netdata.example.test");
+    updated.apps.http.servers.main.routes[0].handle[0].upstreams[0].dial = "127.0.0.1:1";
+    writeFileSync(source, JSON.stringify(updated));
+    const current = await scanDiscovery(now + 1, { force: true });
+    expect(current.notices[0].proposal.url).toBe("http://127.0.0.1:1");
+    expect(() => discoveryAction({ ...request, revision: current.revision })).toThrow();
+    expect(raw("services.yaml")).toBe("[]\n");
+    const result = discoveryAction({
+      ...request,
+      revision: current.revision,
+      expectedUrl: current.notices[0].proposal.url,
+    });
+    expect(result.notices[0].proposal).toBeNull();
+    expect(raw("services.yaml")).toContain("New section");
+    expect(raw("services.yaml")).toContain("http://127.0.0.1:1");
+  });
+
+  it("keeps a rejected widget dismissed across restarts", async () => {
+    const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
+    writeFileSync(configPath("bookmarks.yaml"), "[]\n");
+    writeFileSync(source, JSON.stringify(caddy("netdata.example.test")));
+    saveDiscovery({ enabled: true });
+    const added = await scanDiscovery(Date.now(), { force: true, addAll: true });
+    discoveryAction({ action: "rejectWidget", id: added.notices[0].id, revision: added.revision });
+    delete globalThis.__spdpage;
+    const result = await scanDiscovery(Date.now(), { force: true });
+    expect(result.notices[0].proposal).toBeNull();
+    expect(raw("services.yaml")).toBe("[]\n");
+  });
+});

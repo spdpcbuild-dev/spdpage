@@ -248,14 +248,14 @@ export function EditorProvider({ children }) {
   );
 
   const openBookmark = useCallback(
-    async (group, name, href) => {
+    async (group, name, href, focusGroup = false) => {
       if (access !== "open") return;
       const current = await load();
       const entry = findEntry(current?.bookmarks ?? [], group, name, href);
       if (!entry) return;
       setEditing(true);
       setOpen(true);
-      go({ page: "bookmark", entry });
+      go({ page: "bookmark", entry, focusGroup });
     },
     [access, go, load],
   );

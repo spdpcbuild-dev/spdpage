@@ -2301,7 +2301,7 @@ html.spdpage .sp-footer {
 .sp-pop-in > [data-icons="true"] > h2 {
   grid-column: 1 / -1;
 }
-[data-icons="true"] > a {
+[data-icons="true"] > .sp-bookmark-item > a {
   justify-content: center;
   min-height: 52px;
   padding: 0;
@@ -3396,24 +3396,28 @@ html.spdpage .sp-wizard:focus-visible,
 }
 .sp-private-comment {
   display: none;
-  position: absolute;
-  z-index: 3;
-  top: 100%;
-  inset-inline-start: 0;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: min(360px, calc((100vw - 8px) / var(--sp-scale, 1)));
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 6px;
   padding: 5px 8px;
+  border: 1px solid rgb(var(--sp-line));
   border-radius: 6px;
-  background: rgb(var(--sp-menu, var(--sp-base, 38 48 58)));
+  background: rgb(var(--sp-solid, 38 48 58));
   color: rgb(var(--sp-ink, 255 255 255));
-  white-space: nowrap;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.3);
 }
-.sp-bookmark-item:hover .sp-private-comment,
-.sp-bookmark-item:focus-within .sp-private-comment {
+.sp-private-comment:popover-open {
   display: flex;
 }
-
-.sp-section-body .sp-bookmark-item .sp-private-comment {
-  position: static;
-  white-space: normal;
+@supports not selector(:popover-open) {
+  .sp-bookmark-item:hover .sp-private-comment,
+  .sp-bookmark-item:focus-within .sp-private-comment {
+    display: flex;
+    position: static;
+  }
 }

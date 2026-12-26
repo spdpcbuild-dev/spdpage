@@ -667,7 +667,13 @@ function EntryForm({ kind, groupLabel, fields }) {
           {text("copyAddress")}
         </button>
       )}
-      <Select label={text(groupLabel)} value={parent} options={groupChoices(data[kind])} onChange={setParent} />
+      <Select
+        focusGroup={view.focusGroup}
+        label={text(groupLabel)}
+        value={parent}
+        options={groupChoices(data[kind])}
+        onChange={setParent}
+      />
       <IconField
         value={main.icon ?? ""}
         onChange={icons.choose}
@@ -1653,9 +1659,10 @@ export default function EditorPanel() {
   const back = parentPage ?? (view.kind === "bookmarks" || view.sorting ? "bookmarks" : "home");
 
   useEffect(() => {
-    if (open) panel.current?.focus();
+    if (open && !view.focusGroup) panel.current?.focus();
     panel.current?.scrollTo?.(0, 0);
     panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
+    if (view.focusGroup) panel.current?.querySelector("[data-focus-group]")?.focus();
   }, [open, view]);
 
   // Escape also works after a pressed button was switched off and the focus went back to the page.
