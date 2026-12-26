@@ -95,6 +95,7 @@ Do sprawdzenia u właściciela:
 - [ ] **Ciemne i jasne wersje własnych obrazków i ikon stron** (A16), oryginał bez zmian.
 - [ ] **Skrypt ze skrótem do strony na pulpity domowników** (A17), ponowne uruchomienie nie tworzy drugiego skrótu.
 - [ ] **Kanały beta i RC** (A14), opisane w [publikacji obrazów](#6-publikacja-obrazów).
+- [ ] **Ujednolicenie i weryfikacja tłumaczeń całego SPDpage** (A20): sprawdzić wszystkie sześć obsługiwanych języków, wszystkie strony, ustawienia, opcje i podopcje GUI, formularze, komunikaty, podpisy, podpowiedzi oraz widoczne na głównym pulpicie widgety (w tym HomeLab Backup Manager, którego podpisy pozostają po angielsku przy wybranym polskim). Zmiana języka SPDpage musi przełączyć wszystkie teksty interfejsu i widgetów na wybrany język, również w już wyświetlonych widokach, bez osobnego ustawienia języka dla widgetu. Uzupełnić brakujące klucze tłumaczeń i usunąć teksty interfejsu zapisane na stałe; nie tłumaczyć nazw własnych, nazw nadanych przez użytkownika ani danych źródłowych. Odbiór: audyt wszystkich sześciu języków i test przełączania języka między nimi (także PL ↔ EN), bez pozostałości innego języka w elementach interfejsu i obsługiwanych widgetach.
 - [ ] Zamknięcie: sześć języków, instrukcja, notatki wydania, pomiary, pełny lint i testy.
 
 | Kiedy       | Co                                                                               |
@@ -356,6 +357,7 @@ Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplec
 | A17 | 1.0.7         | plan   | interfejs | Skrypt ze skrótem na pulpity                                                                                               |
 | A18 | 1.0.7         | plan   | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, historia. Najpierw ustalić źródło                                   |
 | A19 | 1.0.7         | plan   | interfejs | Edycja z panelu zakładek, komentarz, powiadomienia, propozycja widgetu, ustawienia skanowania. Po uzgodnieniu danych z A18 |
+| A20 | 1.0.7         | plan   | oba       | Ujednolicenie tłumaczeń i odbiór wszystkich sześciu języków: cały interfejs i widgety, w tym HBM. |
 | A11 | 1.0.8         | plan   | interfejs | MikroTik Manager                                                                                                           |
 | A09 | 1.0.9         | plan   | oba       | Portainer jako źródło: zaplecze. Podgląd propozycji i kreator: interfejs                                                   |
 | A06 | 1.1.0         | plan   | zaplecze  | Granice modułów i zderzenia z kodem Homepage                                                                               |
