@@ -1,64 +1,59 @@
 name: Docker image
 
-# A new version number pushed to "latest" does everything: the image is built, started on two kinds of machines, and
-# then the release with its tag is made from docs/releases/<version>.md. A push without a new number does nothing.
-# Runs also when a release or version tag (1.0.0) is made, or when started by hand in the Actions tab.
-# A tag such as 1.0.4-dev publishes that tag and "dev", never "latest".
-# By hand on "dev" it publishes the image tag "dev"; on "latest" the tags "latest" and the version number.
+# dev publishes only development tags. PRs run without package write permissions.
+# Candidates start on beta with a clean X.Y.Z package version, then move by digest.
 on:
-  workflow_dispatch:
+  pull_request:
+    branches: [dev, beta, rc, latest]
   push:
-    branches: [latest]
-    tags: ["[0-9]+.[0-9]+.[0-9]+", "[0-9]+.[0-9]+.[0-9]+-dev"]
+    branches: [dev, beta, rc, latest]
+    paths-ignore:
+      - "docs/**"
+      - "website/**"
+      - "*.md"
+  workflow_dispatch:
+    inputs:
+      iteration:
+        description: "Candidate number (beta, rc or stable promotion)"
+        required: false
+        type: string
+      digest:
+        description: "Approved sha256 manifest from prior channel (rc/latest only)"
+        required: false
+        type: string
 
 permissions: {}
+concurrency:
+  group: spdpage-image-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  version:
+  check:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
       version: ${{ steps.version.outputs.version }}
-      release: ${{ steps.version.outputs.release }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - id: version
+        env:
+          ITERATION: ${{ inputs.iteration }}
+        shell: bash
         run: |
           version=$(node -p 'require("./package.json").version')
-          release=false
-          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/latest ] &&
-            [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [ -s "docs/releases/$version.md" ] &&
-            [ -z "$(git ls-remote --tags origin "refs/tags/$version")" ]; then
-            release=true
+          branch="${GITHUB_BASE_REF:-$GITHUB_REF_NAME}"
+          case "$branch" in
+            dev) [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev$ ]] ;;
+            beta|rc|latest) [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ;;
+            *) exit 1 ;;
+          esac
+          if [[ "$branch" == beta && "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$ITERATION" =~ ^[1-9][0-9]*$ ]]
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "release=$release" >> "$GITHUB_OUTPUT"
-          echo "$version, new release: $release"
-
-  image:
-    needs: version
-    if: needs.version.outputs.release == 'true' || github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
-    runs-on: ubuntu-24.04
-    outputs:
-      digest: ${{ steps.push.outputs.digest }}
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - id: meta
-        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=ref,event=branch
-            type=semver,pattern={{version}}
-            type=raw,value=dev,enable=${{ endsWith(github.ref, '-dev') }}
-            type=raw,priority=1000,value=${{ needs.version.outputs.version }},enable=${{ github.ref == 'refs/heads/latest' }}
-          flavor: latest=auto
-
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10
@@ -72,13 +67,84 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
 
-      - name: Build the app
+      - name: Build for validation
+        if: github.event_name == 'pull_request'
+        run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          NEXT_PUBLIC_BUILDTIME: ${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.created'] }}
-          NEXT_PUBLIC_VERSION: ${{ steps.meta.outputs.version }}
+          NEXT_PUBLIC_VERSION: ${{ steps.version.outputs.version }}
           NEXT_PUBLIC_REVISION: ${{ github.sha }}
-        run: pnpm build
+
+  approved:
+    needs: check
+    if: github.repository == 'spdpcbuild-dev/spdpage' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && (github.ref == 'refs/heads/rc' || github.ref == 'refs/heads/latest')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      digest: ${{ steps.source.outputs.digest }}
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - id: source
+        shell: bash
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+          VERSION: ${{ needs.check.outputs.version }}
+          ITERATION: ${{ inputs.iteration }}
+          DIGEST: ${{ inputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$ITERATION" =~ ^[1-9][0-9]*$ ]]
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          prior=beta
+          if [[ "$GITHUB_REF_NAME" == latest ]]; then
+            prior=rc
+            gh api "repos/$GITHUB_REPOSITORY/contents/docs/releases/$VERSION.md?ref=$GITHUB_SHA" --jq .size | grep -Eq '^[1-9][0-9]*$'
+          fi
+          for tag in "$prior" "$VERSION-$prior.$ITERATION" "$prior-$GITHUB_SHA"; do
+            actual=$(docker buildx imagetools inspect "$IMAGE:$tag" | awk '/^Digest:/ {print $2}')
+            test "$actual" = "$DIGEST"
+          done
+          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: check
+    if: github.repository == 'spdpcbuild-dev/spdpage' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/dev' || (github.ref == 'refs/heads/beta' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && inputs.iteration != ''))
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - name: Build the app
+        run: |
+          export NEXT_PUBLIC_BUILDTIME="$(date -u +%FT%TZ)"
+          pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_PUBLIC_VERSION: ${{ needs.check.outputs.version }}
+          NEXT_PUBLIC_REVISION: ${{ github.sha }}
 
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
@@ -95,13 +161,15 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          tags: ghcr.io/${{ github.repository }}:staging-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          labels: |
+            org.opencontainers.image.version=${{ needs.check.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
           build-args: CI=true
 
-  # Starts the published image on a real machine of each kind.
   try:
-    needs: image
+    needs: [image, approved]
+    if: ${{ !cancelled() && (needs.image.result == 'success' || needs.approved.result == 'success') }}
     strategy:
       fail-fast: false
       matrix:
@@ -117,7 +185,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Start the image and open the page
         env:
-          IMAGE: ghcr.io/${{ github.repository }}@${{ needs.image.outputs.digest }}
+          IMAGE: ghcr.io/${{ github.repository }}@${{ needs.image.outputs.digest || needs.approved.outputs.digest }}
         run: |
           uname -m
           docker run -d --name page -p 3000:3000 -e SPDPAGE_ALLOWED_HOSTS=localhost:3000 "$IMAGE"
@@ -126,25 +194,89 @@ jobs:
             sleep 3
           done
           docker logs page
+          test "$(docker inspect page --format '{{.State.Health.Status}}')" = healthy
           docker exec page uname -m
           curl -fsS http://localhost:3000/ | grep -o '<title[^>]*>[^<]*'
-          curl -fsS http://localhost:3000/api/services | head -c 200
+          curl -fsS http://localhost:3000/api/services -o services.json
+          test -s services.json
           curl -fsS -o /dev/null -w '%{content_type} %{size_download}\n' http://localhost:3000/api/spdpage/icon/plex.webp | grep webp
           curl -fsS http://localhost:3000/api/spdpage/hosts | tee hosts.json
           grep -q '"online":true' hosts.json
 
+  publish:
+    needs: [check, image, approved, try]
+    if: ${{ !cancelled() && needs.check.result == 'success' && needs.try.result == 'success' && github.event_name != 'pull_request' }}
+    concurrency: spdpage-publish
+
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Promote tested manifest to the selected channel
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ghcr.io/${{ github.repository }}
+          VERSION: ${{ needs.check.outputs.version }}
+          DIGEST: ${{ needs.image.outputs.digest || needs.approved.outputs.digest }}
+          ITERATION: ${{ inputs.iteration }}
+        run: |
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          channel=$GITHUB_REF_NAME
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$channel" --jq .commit.sha)" = "$GITHUB_SHA"
+          case "$channel" in
+            dev)
+              [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev$ ]]
+              tags=("$VERSION" dev) ;;
+            beta|rc|latest)
+              [[ "$ITERATION" =~ ^[1-9][0-9]*$ ]]
+              [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+              test "$GITHUB_EVENT_NAME" = workflow_dispatch
+              test "$GITHUB_ACTOR" = "$GITHUB_REPOSITORY_OWNER"
+              immutable="$VERSION-$channel.$ITERATION"
+              if [[ "$channel" = latest ]]; then
+                immutable="$VERSION"
+                gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$VERSION" --jq '.[].ref' > existing-tags
+                if grep -Fxq "refs/tags/$VERSION" existing-tags; then exit 1; fi
+              fi
+              if docker buildx imagetools inspect "$IMAGE:$immutable" > /dev/null 2> lookup-error; then
+                echo "Version tag already exists"; exit 1
+              fi
+              grep -Eiq 'not found|manifest unknown' lookup-error
+              tags=("$immutable" "$channel-$GITHUB_SHA" "$channel") ;;
+            *) exit 1 ;;
+          esac
+          targets=()
+          for tag in "${tags[@]}"; do targets+=(-t "$IMAGE:$tag"); done
+          docker buildx imagetools create "${targets[@]}" "$IMAGE@$DIGEST"
+          for tag in "${tags[@]}"; do
+            actual=$(docker buildx imagetools inspect "$IMAGE:$tag" | awk '/^Digest:/ {print $2}')
+            test "$actual" = "$DIGEST"
+            echo "$IMAGE:$tag — $DIGEST ($GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+          done
+
   release:
-    needs: [version, image, try]
-    if: needs.version.outputs.release == 'true'
+    needs: [check, publish]
+    if: ${{ !cancelled() && needs.publish.result == 'success' && github.ref == 'refs/heads/latest' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Make the release
+        with:
+          persist-credentials: false
+      - name: Make the stable release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.version.outputs.version }}
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
           gh release create "$VERSION" --target "$GITHUB_SHA" --title "SPDpage $VERSION" \
             --notes-file "docs/releases/$VERSION.md" --latest
