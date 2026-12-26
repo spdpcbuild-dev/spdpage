@@ -100,6 +100,7 @@ Do sprawdzenia u właściciela:
 - [ ] **Kontrolka stanu na kaflu** (A08), spokojny komunikat zamiast błędu API, wiek ostatniego odczytu.
 - [ ] **Bezpieczne pierwsze hasło** (A10), bez zmian dla obecnych instalacji.
 - [ ] **Poprawki z używania 1.0.6 i części 1**, także na prawdziwym telefonie (A15). Zrobione 26 grudnia, na dev w commicie `d2a517c1`: pusta strona domowników odsyła po kafle do ustawień, a nie do edytora, w sześciu językach. Właściciel wdraża ją u siebie 26 grudnia 2026.
+- [ ] **Odpięte okna Edytuj i Ustawienia na desktopie** (A15, rozszerzenie z 26.12): zmiana szerokości i wysokości krawędziami oraz dolnymi narożnikami jak w menu zakładek; niezależne zapamiętanie rozmiaru, pozycji i trybu okna po zamknięciu i odświeżeniu; przypinanie do lewej/prawej krawędzi pozostaje bez zmian. Dopasowanie do mniejszego ekranu bez utraty zapisanej geometrii. Na telefonie bez zmian, obecne widoki nie nadpisują ustawień desktopowych. Odbiór: oba panele na desktopie, ponowne otwarcie, przeładowanie, przypięcie i odpięcie, zmiana rozdzielczości, regresja na telefonie. Wdrożenie robocze 26.12: 22 testy komponentów zaliczone (w tym oddzielne zapamiętywanie obu okien, ponowne otwarcie i odmontowanie, dopasowanie do ekranu, brak uchwytów na telefonie i brak nadpisania geometrii). Chromium 143, lokalny build 8444849: oba okna po zmianie rozmiaru i ponownym otwarciu zachowały pozycję i rozmiar. Widok 390 × 844 bez uchwytów zmiany rozmiaru i bez zmiany zapisanej geometrii. Pozostaje odbiór na urządzeniach właściciela.
 - [ ] **Ciemne i jasne wersje własnych obrazków i ikon stron** (A16), oryginał bez zmian.
 - [ ] **Skrypt ze skrótem do strony na pulpity domowników** (A17), ponowne uruchomienie nie tworzy drugiego skrótu.
 - [ ] **Kanały beta i RC** (A14), opisane w [publikacji obrazów](#6-publikacja-obrazów).
@@ -187,6 +188,12 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - [ ] Propozycja widgetu: przyjęta, odrzucona, nowa sekcja. Automatyczne dodawanie tylko po włączeniu opcji, bez duplikatów i z propozycją do uzupełnienia, gdy brak danych.
 - [ ] Powiadomienia: jedna wiadomość na aktywny kanał po zapisaniu zakładki, właściwy język, propozycja widgetu tylko gdy dostępny, brak duplikatów po skanie i restarcie, działanie bez otwartej strony.
 - [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
+
+**Stan prac A18/A19 (26.12.2026)** — [PR #2](https://github.com/spdpcbuild-dev/spdpage/pull/2), draft na bazie `8da9672d`. Pierwszy run 51967511069 nie przeszedł lint, poprawkę potwierdził run 51968497300. Runy 51969708211 i 51970281165 zakończyły sprawdzenie PR sukcesem (lint, testy, build, bez publikacji). Lokalna regresja rewizji `8444849` obejmowała 2333 zaliczone testy.
+
+- Adapter plikowy zaadaptowanego JSON Caddy tylko do odczytu, opcjonalne dopasowanie Docker/Portainer, historia, zapisy i archiwizacja przez edytor, prywatne komentarze, propozycje widgetów i trzy kanały powiadomień. Pierwszy skan czeka na decyzję o brakujących wpisach zgodnie z propozycją poniżej.
+- Kolejna poprawka w PR obejmuje dopasowanie zakładek IP przed konwersją na DNS, kopiowanie samego adresu z notatki, zabezpieczenie przed przyjęciem widgetu ze starym adresem, ostrzeżenia w historii oraz zmianę grupy z powiadomienia. Lokalnie 181/181 testów modułów SPDpage, build aplikacji i próby w Chromium 143 na danych testowych. Sprawdzono skan, widok po odblokowaniu i po zablokowaniu edycji, kopiowanie na końcu menu, długie przytrzymanie w emulacji dotyku 390 × 844, zapis zakładki, zachowanie ręcznych zmian po skanie i przyjęcie widgetu do nowej sekcji. Dodano notatki wydania PL/EN.
+- Do weryfikacji pozostają wynik CI ostatnich zmian, rzeczywiste źródło Caddy UI, dwa hosty, integracje i dostarczenie powiadomień na serwerze właściciela, urządzenia fizyczne oraz pełna regresja wydania. Nie oznaczać jako ukończone przed spełnieniem kryteriów odbioru.
 
 **Do potwierdzenia przez właściciela**
 
@@ -375,11 +382,11 @@ Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplec
 | A08 | 1.0.7         | w toku | oba       | Diagnostyka: zaplecze. Kontrolki na kaflach: interfejs, po włączeniu PR #1                                                 |
 | A10 | 1.0.7 i 1.2.0 | plan   | zaplecze  | Pierwsze hasło teraz, konta, 2FA i GitHub w 1.2.0                                                                          |
 | A14 | 1.0.7         | plan   | zaplecze  | Automatyczny awans i „Pre-release”. Informacja o RC na stronie: interfejs                                                  |
-| A15 | 1.0.7         | w toku | interfejs | Poprawki z używania i telefon                                                                                              |
+| A15 | 1.0.7         | w toku | interfejs | Poprawki z używania, telefon, niezależna geometria odpiętych okien Edytuj i Ustawienia na desktopie |
 | A16 | 1.0.7         | plan   | interfejs | Ciemne i jasne własne ikony                                                                                                |
 | A17 | 1.0.7         | plan   | interfejs | Skrypt ze skrótem na pulpity                                                                                               |
-| A18 | 1.0.7         | plan   | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, czyszczenie i odzyskanie. Najpierw ustalić źródło                   |
-| A19 | 1.0.7         | plan   | interfejs | Edycja zakładek desktop/mobile, komentarz, powiadomienia, widgety, ustawienia automatyzacji. Po uzgodnieniu danych z A18 |
+| A18 | 1.0.7         | w toku | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, czyszczenie i odzyskanie. Najpierw ustalić źródło                   |
+| A19 | 1.0.7         | w toku | interfejs | Edycja zakładek desktop/mobile, komentarz, powiadomienia, widgety, ustawienia automatyzacji. Po uzgodnieniu danych z A18 |
 | A20 | 1.0.7         | plan   | oba       | Ujednolicenie tłumaczeń i odbiór wszystkich sześciu języków: cały interfejs i widgety, w tym HBM. |
 | A11 | 1.0.8         | plan   | interfejs | MikroTik Manager                                                                                                           |
 | A09 | 1.0.9         | plan   | oba       | Portainer jako źródło: zaplecze. Podgląd propozycji i kreator: interfejs                                                   |

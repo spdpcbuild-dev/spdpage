@@ -15,6 +15,7 @@ import {
   MdUndo,
 } from "react-icons/md";
 
+import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { headerForms, optionName, say } from "../forms";
@@ -657,7 +658,22 @@ function EntryForm({ kind, groupLabel, fields }) {
           onBlur={key === "href" ? () => icons.find(false) : undefined}
         />
       ))}
-      <Select label={text(groupLabel)} value={parent} options={groupChoices(data[kind])} onChange={setParent} />
+      {kind === "bookmarks" && privateAddress(main.comment, main.href) && (
+        <button
+          type="button"
+          className="sp-button"
+          onClick={() => copyAddress(privateAddress(main.comment, main.href))}
+        >
+          {text("copyAddress")}
+        </button>
+      )}
+      <Select
+        focusGroup={view.focusGroup}
+        label={text(groupLabel)}
+        value={parent}
+        options={groupChoices(data[kind])}
+        onChange={setParent}
+      />
       <IconField
         value={main.icon ?? ""}
         onChange={icons.choose}
@@ -1613,11 +1629,14 @@ function ToSettings({ page, label }) {
 
 const pages = {
   home: ["edit", Home],
-  service: ["addService", () => <EntryForm kind="services" groupLabel="section" fields={["href", "description"]} />],
+  service: [
+    "addService",
+    () => <EntryForm kind="services" groupLabel="section" fields={["href", "description", "comment"]} />,
+  ],
   bookmarks: ["bookmarks", Bookmarks],
   bookmark: [
     "addBookmark",
-    () => <EntryForm kind="bookmarks" groupLabel="group" fields={["href", "abbr", "description"]} />,
+    () => <EntryForm kind="bookmarks" groupLabel="group" fields={["href", "abbr", "description", "comment"]} />,
     "bookmarks",
   ],
   group: ["editSection", GroupForm],
@@ -1640,8 +1659,10 @@ export default function EditorPanel() {
   const back = parentPage ?? (view.kind === "bookmarks" || view.sorting ? "bookmarks" : "home");
 
   useEffect(() => {
-    if (open) panel.current?.focus();
+    if (open && !view.focusGroup) panel.current?.focus();
     panel.current?.scrollTo?.(0, 0);
+    panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
+    if (view.focusGroup) panel.current?.querySelector("[data-focus-group]")?.focus();
   }, [open, view]);
 
   // Escape also works after a pressed button was switched off and the focus went back to the page.
@@ -1672,41 +1693,54 @@ export default function EditorPanel() {
         if (event.key === "Escape") close();
       }}
     >
-      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
-        {view.page !== "home" && (
-          <button
-            type="button"
-            className="sp-button sp-square"
-            aria-label={text("back")}
-            onClick={() => go({ page: back })}
-          >
-            <MdArrowBack />
+      <div className="sp-panel-scroll">
+        <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
+          {view.page !== "home" && (
+            <button
+              type="button"
+              className="sp-button sp-square"
+              aria-label={text("back")}
+              onClick={() => go({ page: back })}
+            >
+              <MdArrowBack />
+            </button>
+          )}
+          <h2>{view.entry?.title || (view.entry?.name ?? text(view.sorting ? "sortLinks" : title))}</h2>
+          {place.floating && (
+            <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
+              <MdOutlineViewSidebar />
+            </button>
+          )}
+          <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
+            <MdClose />
+          </button>
+        </div>
+        {error && (
+          <p role="alert" className="sp-alert">
+            {text(error.key)} {error.code === "yaml" && error.detail}
+          </p>
+        )}
+        {(access === "setup" || access === "locked") && <Access />}
+        {access === "open" && data && (
+          <Page key={`${view.page}-${view.entry?.path?.join(".") ?? view.entry?.slug ?? ""}`} />
+        )}
+        {view.page === "home" && (
+          <button type="button" className="sp-button sp-done" onClick={stop}>
+            {text("editDone")}
           </button>
         )}
-        <h2>{view.entry?.title || (view.entry?.name ?? text(view.sorting ? "sortLinks" : title))}</h2>
-        {place.floating && (
-          <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
-            <MdOutlineViewSidebar />
-          </button>
-        )}
-        <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
-          <MdClose />
-        </button>
       </div>
-      {error && (
-        <p role="alert" className="sp-alert">
-          {text(error.key)} {error.code === "yaml" && error.detail}
-        </p>
-      )}
-      {(access === "setup" || access === "locked") && <Access />}
-      {access === "open" && data && (
-        <Page key={`${view.page}-${view.entry?.path?.join(".") ?? view.entry?.slug ?? ""}`} />
-      )}
-      {view.page === "home" && (
-        <button type="button" className="sp-button sp-done" onClick={stop}>
-          {text("editDone")}
-        </button>
-      )}
+      {place.floating &&
+        ["l", "r", "b", "lb", "rb"].map((edge) => (
+          <i
+            key={edge}
+            className="sp-stretch"
+            data-edge={edge}
+            title={text("stretch")}
+            aria-hidden="true"
+            onPointerDown={place.resize(edge)}
+          />
+        ))}
     </aside>,
     document.body,
   );

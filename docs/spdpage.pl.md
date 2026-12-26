@@ -122,7 +122,7 @@ Wszystko o zakładkach jest w **Edytuj > Zakładki**: dodajesz link lub grupę, 
 
 **Edytuj** (ołówek w stopce) otwiera edytor. Kliknij kafel, żeby go zmienić, albo użyj listy, żeby dodawać, przenosić i usuwać skróty, sekcje, zakładki, hosty i widgety nagłówka. Formularz zna opcje widgetów z Homepage; całą resztę wpiszesz w **Więcej opcji (YAML)**. **Pliki konfiguracji** w kole zębatym pozwalają edytować cały plik.
 
-- Na komputerze przeciągnij edytor lub ustawienia za nagłówek, żeby przesunąć okno. Przeciągnij je do lewej lub prawej krawędzi, żeby je przypiąć. Każdy panel zapamiętuje swoją stronę. Na telefonie panele zajmują cały ekran.
+- Na komputerze przeciągnij edytor lub ustawienia za nagłówek, żeby przesunąć okno. Przeciągnij je do lewej lub prawej krawędzi, żeby je przypiąć. Rozmiar odpiętego okna zmienisz, przeciągając boczną lub dolną krawędź albo dolny narożnik, tak jak w menu zakładek. Każdy panel osobno zapamiętuje przypiętą stronę lub rozmiar i pozycję odpiętego okna w przeglądarce, również po zamknięciu i ponownym otwarciu. Na telefonie panele pozostają pełnoekranowe i nie zmieniają zapisanej geometrii desktopowej.
 - Kafle i sekcje przenosisz, przeciągając, także między sekcjami. Na telefonie najpierw przytrzymaj chwilę.
 - Zmiany trafiają do tych samych plików YAML, których używa Homepage. Komentarze zostają, odstępy mogą zostać wyrównane.
 - Zapisane hasła i klucze API nigdy nie są wysyłane do przeglądarki. `{{HOMEPAGE_VAR_...}}` zostaje bez zmian.
@@ -242,6 +242,8 @@ Wszystko jest w `config/spdpage/`:
 - `appearance.json`: wygląd i układ
 - `edit-access.json`: skrót hasła edycji
 - `alerts.json`: powiadomienia
+- `discovery-settings.json`: ustawienia wykrywania aplikacji
+- `discovery-state.json`: historia wykrywania, decyzje i archiwum odzyskiwania
 - `alerts-state.json`: co już zostało zgłoszone
 - `notes.json`: notatki
 - `pages.json`: strony dla domowników
@@ -255,3 +257,9 @@ Wszystko jest w `config/spdpage/`:
 Edytor zapisuje też pliki YAML, `custom.css` i `custom.js`. Własne motywy są w `config/themes/`.
 
 <!-- end -->
+
+### Wykrywanie z Caddy (wersja deweloperska)
+
+Zadbaj, by obecna instalacja Caddy utrzymywała aktualny snapshot **konfiguracji zaadaptowanej do JSON**, poza zapisywalną konfiguracją SPDpage. Podłącz do kontenera SPDpage tylko do odczytu osobny katalog zawierający wyłącznie ten eksport (np. `/srv/example/caddy-export:/run/spdpage:ro`), aby po podmianie pliku przez eksportera kontener czytał nową wersję i ustaw `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Nie wystawiaj administracyjnego API Caddy ani nie przyznawaj SPDpage prawa zapisu. Nie podłączaj surowego Caddyfile — adapter oczekuje JSON z `apps.http.servers`.
+
+W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną zakładek. Pierwszy skuteczny skan dopasowuje istniejące linki i pozostawia brakujące odpowiadające aplikacje do zatwierdzenia; następne nowe aplikacje mogą trafiać na zakładki automatycznie. Czyszczenie początkowo jest wyłączone i wymaga jednoznacznego IP upstreamu i potwierdzonego działania monitorowanego hosta o tym samym IP. Pusta, niedostępna lub niejednoznaczna konfiguracja nie jest dowodem usunięcia. Istniejące skonfigurowane połączenia Docker i Portainer uzupełniają aplikację z Caddy tylko przy dokładnym dopasowaniu IP i portu; same nie tworzą zakładek. Nie wymagamy dodatkowych etykiet kontenerów ani nowego dostępu do API. Opcjonalny link SPDpage w powiadomieniach jest przekazywany dopiero po wpisaniu go w ustawieniach Automatyzacji. To zachowawcza implementacja deweloperska, wymagająca sprawdzenia na właściwym eksporcie Caddy. Kopie z hasłem zachowują dane dostępowe z archiwum widgetów; nieszyfrowane nie zawierają zarchiwizowanego YAML.

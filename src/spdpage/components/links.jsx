@@ -8,27 +8,45 @@ import { menuGroups } from "../menu-order";
 import useText from "../text";
 import { zoomOf } from "../zoom";
 
+import { BookmarkGear, BookmarkTools, useBookmarkControls, useBookmarkEditing } from "./bookmark-controls";
 import useMenuBox from "./menu-box";
 
-function Links({ group, target, icons }) {
+function LinkItem({ bookmark, group, target, icons, editing }) {
+  const controls = useBookmarkControls(bookmark, group.name);
+  return (
+    <div className="sp-bookmark-item">
+      <a
+        href={bookmark.href}
+        target={bookmark.target ?? target ?? "_blank"}
+        rel="noreferrer"
+        title={icons ? bookmark.name : undefined}
+        aria-label={icons ? bookmark.name : undefined}
+        {...controls.handlers}
+      >
+        <span className="sp-link-icon">
+          {bookmark.icon ? (
+            <ResolvedIcon icon={bookmark.icon} width={icons ? 28 : 20} height={icons ? 28 : 20} />
+          ) : (
+            bookmark.abbr || (icons && bookmark.name.slice(0, 2))
+          )}
+        </span>
+        {!icons && bookmark.name}
+      </a>
+      {controls.unlocked && <BookmarkTools bookmark={bookmark} editing={editing} controls={controls} />}
+    </div>
+  );
+}
+
+function Links({ group, target, icons, editing }) {
   return group.bookmarks.map((bookmark) => (
-    <a
+    <LinkItem
       key={`${bookmark.name}-${bookmark.href}`}
-      href={bookmark.href}
-      target={bookmark.target ?? target ?? "_blank"}
-      rel="noreferrer"
-      title={icons ? bookmark.name : undefined}
-      aria-label={icons ? bookmark.name : undefined}
-    >
-      <span className="sp-link-icon">
-        {bookmark.icon ? (
-          <ResolvedIcon icon={bookmark.icon} width={icons ? 28 : 20} height={icons ? 28 : 20} />
-        ) : (
-          bookmark.abbr || (icons && bookmark.name.slice(0, 2))
-        )}
-      </span>
-      {!icons && bookmark.name}
-    </a>
+      group={group}
+      bookmark={bookmark}
+      target={target}
+      icons={icons}
+      editing={editing}
+    />
   ));
 }
 
@@ -64,6 +82,7 @@ export function LinksMenu({ groups, layout, target, icons, from = "right", class
   const { menu, setMenu, area, followed } = useMenu(isWindow);
   const frame = useRef(null);
   const open = menu !== null;
+  const edit = useBookmarkEditing(open);
   const box = useMenuBox(frame, open);
   const sides = isWindow ? ["l", "r", "b", "lb", "rb"] : from === "right" ? ["l", "b", "lb"] : ["r", "b", "rb"];
   const list = open && (
@@ -84,6 +103,7 @@ export function LinksMenu({ groups, layout, target, icons, from = "right", class
           </button>
         </div>
       )}
+      <BookmarkGear edit={edit} />
       <div className="sp-pop-in">
         {menuGroups(groups, appearance?.menuOrder).map((group) => (
           <div key={group.name} data-icons={icons}>
@@ -91,7 +111,7 @@ export function LinksMenu({ groups, layout, target, icons, from = "right", class
               {layout?.[group.name]?.icon && <ResolvedIcon icon={layout[group.name].icon} width={18} height={18} />}
               {group.name}
             </h2>
-            <Links group={group} target={target} icons={icons} />
+            <Links group={group} target={target} icons={icons} editing={edit.editing} />
           </div>
         ))}
       </div>
@@ -129,6 +149,7 @@ export function LinksMenu({ groups, layout, target, icons, from = "right", class
 export function LinksRow({ groups, layout, target, icons, view }) {
   const { menu, setMenu, area, followed } = useMenu();
   const [flip, setFlip] = useState(false);
+  const edit = useBookmarkEditing(menu !== null);
   const align = useAppearance().appearance?.linksAlign;
   // Near the right edge a list opens towards the left.
   const toggle = (name, event) => {
@@ -174,7 +195,8 @@ export function LinksRow({ groups, layout, target, icons, view }) {
           </button>
           {menu === group.name && (
             <nav className="sp-pop" data-icons={icons} data-flip={flip} aria-label={group.name} onClick={followed}>
-              <Links group={group} target={target} icons={icons} />
+              <BookmarkGear edit={edit} />
+              <Links group={group} target={target} icons={icons} editing={edit.editing} />
             </nav>
           )}
         </div>

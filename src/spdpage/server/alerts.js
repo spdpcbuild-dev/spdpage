@@ -290,3 +290,41 @@ export async function checkAlerts(hosts, now = Date.now()) {
     writeAtomic(STATE_FILE, JSON.stringify({ active, waiting, sent, problem }), 0o600);
   }
 }
+
+// Discovery uses the same delivery adapters; neither an upstream address nor a source URL is included.
+const discoveryLines = {
+  en: ["Discovered", "Added to", "Widget available"],
+  pl: ["Wykryto", "Dodano do", "Dostępny widget"],
+  de: ["Erkannt", "Hinzugefügt zu", "Widget verfügbar"],
+  es: ["Detectado", "Añadido a", "Widget disponible"],
+  fr: ["Détecté", "Ajouté à", "Widget disponible"],
+  it: ["Rilevato", "Aggiunto a", "Widget disponibile"],
+};
+export const activeDiscoveryChannels = () => {
+  const settings = readAlerts();
+  return channels.filter((channel) => settings[channel].on);
+};
+export async function sendDiscoveryAlert(channel, notice, link = "") {
+  const settings = readAlerts();
+  if (!channels.includes(channel) || !settings[channel].on) return null;
+  const [detected, added, available] = discoveryLines[String(language()).slice(0, 2)] ?? discoveryLines.en;
+  const clean = (value) =>
+    String(value)
+      .replace(
+        /https?:\/\/\S+|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b|\[[a-f0-9:]+\](?::\d+)?|\b(?:[a-z0-9-]+\.)+[a-z0-9-]+\b/gi,
+        "[…]",
+      )
+      .slice(0, 120);
+  return send(
+    channel,
+    settings,
+    "SPDpage",
+    [
+      `${detected}: ${clean(notice.name)}`,
+      `${added}: ${clean(notice.group)}`,
+      ...(notice.widget ? [`${available}: ${clean(notice.widget)}`] : []),
+      ...(link ? [link] : []),
+    ],
+    false,
+  );
+}

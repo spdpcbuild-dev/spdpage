@@ -115,7 +115,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 
 **Edit** (the pencil in the footer) opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** in the gear edits a whole file.
 
-- On desktop, drag the editor or settings by its heading to move the window. Drop it at either edge to dock it. Each panel remembers its own side. On phones the panels fill the screen.
+- On desktop, drag the editor or settings by its heading to move the window. Drop it at either edge to dock it. Resize a floating panel by dragging its side, bottom or bottom corner, just like the bookmarks window. Each panel separately remembers its docked side or floating size and position in the browser, including after closing and reopening. On phones the panels fill the screen as before and do not change desktop geometry.
 - Drag tiles and sections to move them, also between sections. On a phone hold for a moment first.
 - Changes go to the same YAML files Homepage uses. Comments stay; spacing may be tidied up.
 - Saved passwords and API keys are never sent to the browser. `{{HOMEPAGE_VAR_...}}` stays as it is.
@@ -235,6 +235,8 @@ Everything is kept in `config/spdpage/`:
 - `appearance.json`: the look and the layout
 - `edit-access.json`: a hash of the edit password
 - `alerts.json`: notifications
+- `discovery-settings.json`: application discovery settings
+- `discovery-state.json`: discovery history, decisions and recovery archive
 - `alerts-state.json`: what was already reported
 - `notes.json`: notes
 - `pages.json`: pages for the family
@@ -248,3 +250,9 @@ Everything is kept in `config/spdpage/`:
 The editor also writes the YAML files, `custom.css` and `custom.js`. Your own themes are in `config/themes/`.
 
 <!-- end -->
+
+### Caddy discovery (development)
+
+Configure the existing Caddy installation to keep an up-to-date **adapted JSON** snapshot of its running HTTP configuration, outside SPDpage's writable configuration directory. Mount a dedicated directory containing only this export read-only in the SPDpage container (for example `/srv/example/caddy-export:/run/spdpage:ro`) so atomic replacements are visible and set `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Do not expose Caddy's administrative API or give SPDpage write access to it. Do not mount an unadapted Caddyfile: the adapter expects JSON with `apps.http.servers`.
+
+In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. Existing configured Docker and Portainer connections enrich a Caddy application only when the exact IP and port match; they do not discover new bookmarks on their own. No container labels or new API access are required. The optional SPDpage link in notifications is shared only after the owner enters it in Automation settings. This is a conservative development implementation and needs verification with the actual proxy export. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.

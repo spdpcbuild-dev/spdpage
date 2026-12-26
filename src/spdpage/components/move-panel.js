@@ -1,28 +1,48 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { zoomOf } from "../zoom";
 
-const SNAP = 24; // px from the edge of the screen
+const SNAP = 24;
 const GAP = 12;
-const narrow = () => window.innerWidth <= 760; // there the panel covers the whole screen
+const narrow = () => window.innerWidth <= 760;
+const clamp = (value, low, high) => Math.round(Math.min(Math.max(value, Math.min(low, high)), high));
+const validBox = (box) =>
+  box &&
+  ["left", "top", "width", "height"].every((key) => Number.isFinite(box[key])) &&
+  box.width > 0 &&
+  box.height > 0;
 
-const clamp = (value, low, high) => Math.round(Math.min(Math.max(value, low), Math.max(low, high)));
+function read(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return validBox(saved) ? { ...saved, floating: saved.floating === true } : null;
+  } catch {
+    return null;
+  }
+}
 
-// The whole window stays on the screen.
-const fit = (left, top, element) => {
-  const { width, height } = element.getBoundingClientRect();
+// Geometry is stored in screen pixels, independent of dashboard zoom. Keep it within the current viewport.
+function fit(box, zoom, least) {
+  const width = clamp(box.width, least * zoom, window.innerWidth - 2 * GAP);
+  const height = clamp(box.height, 200 * zoom, window.innerHeight - 2 * GAP);
   return {
-    left: clamp(left, GAP, window.innerWidth - width - GAP),
-    top: clamp(top, GAP, window.innerHeight - height - GAP),
-    zoom: zoomOf(element),
+    width,
+    height,
+    left: clamp(box.left, GAP, window.innerWidth - width - GAP),
+    top: clamp(box.top, GAP, window.innerHeight - height - GAP),
+    zoom,
   };
-};
+}
 
-// The panel opens at an edge of the screen. Dragged by its heading it becomes a window, and at the left or right
-// edge it is docked again. The side it was docked at last is remembered.
+// A panel has a remembered docking side and an independent floating window. Phones never use or change the window.
 export default function useMovePanel(panel, open, storageKey = "spdpage-editor-side") {
   const [side, setSide] = useState("right");
   const [place, setPlace] = useState(null);
+  const saved = useRef(null);
+  const cancelGesture = useRef(null);
+  const windowKey = `${storageKey}-window`;
+  const settings = storageKey === "spdpage-settings-side";
+  const least = settings ? 550 : 320;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -30,70 +50,132 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSide(localStorage.getItem(storageKey) === "left" ? "left" : "right");
     } catch {
-      // private mode: the right side
+      // Private mode: keep the current side.
     }
-    setPlace(null);
-    const resize = () => setPlace((now) => now && panel.current && fit(now.left, now.top, panel.current));
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
-  }, [open, panel, storageKey]);
+    saved.current = read(windowKey) ?? saved.current;
+    const restore = () =>
+      setPlace(!narrow() && saved.current?.floating ? fit(saved.current, zoomOf(panel.current), least) : null);
+    restore();
+    window.addEventListener("resize", restore);
+    return () => {
+      cancelGesture.current?.();
+      window.removeEventListener("resize", restore);
+    };
+  }, [open, panel, storageKey, windowKey, least]);
 
-  const dock = (next) => {
+  const keep = (box, floating) => {
+    if (!validBox(box)) return;
+    const { left, top, width, height } = box;
+    saved.current = { left, top, width, height, floating };
+    try {
+      localStorage.setItem(windowKey, JSON.stringify(saved.current));
+    } catch {
+      // Keep geometry in memory while this panel is mounted.
+    }
+  };
+
+  const dock = (next, box = place) => {
+    if (narrow()) return;
     setSide(next);
     setPlace(null);
+    keep(box ?? saved.current, false);
     try {
       localStorage.setItem(storageKey, next);
     } catch {
-      // the side then lasts until the page is reloaded
+      // The side then lasts until the page is reloaded.
     }
   };
 
-  const start = (event) => {
-    if (event.button !== 0 || narrow() || event.target.closest("button, input, a")) return;
-    event.preventDefault();
-    const from = { x: event.clientX, y: event.clientY };
-    const box = panel.current.getBoundingClientRect();
-    const grip = { x: (from.x - box.left) / box.width, y: from.y - box.top };
-    const root = document.documentElement;
-    let edge = null;
-    let moving = false;
-    const move = ({ clientX, clientY }) => {
-      if (!moving && Math.hypot(clientX - from.x, clientY - from.y) < 5) return;
-      moving = true;
-      const element = panel.current;
-      if (!element) return;
-      const left = clientX - grip.x * element.getBoundingClientRect().width;
-      edge = clientX < SNAP * 2 || left < -SNAP ? "left" : null;
-      if (
-        clientX > window.innerWidth - SNAP * 2 ||
-        left + element.getBoundingClientRect().width > window.innerWidth + SNAP
-      )
-        edge = "right";
-      if (edge) root.dataset.spSnap = edge;
-      else delete root.dataset.spSnap;
-      setPlace(fit(left, clientY - grip.y, element));
+  const start =
+    (edge = "") =>
+    (event) => {
+      if (event.button !== 0 || narrow() || !panel.current || event.target.closest("button, input, a")) return;
+      event.preventDefault();
+      cancelGesture.current?.();
+      const from = { x: event.clientX, y: event.clientY };
+      const rect = panel.current.getBoundingClientRect();
+      const zoom = zoomOf(panel.current);
+      const box =
+        place ??
+        fit(
+          {
+            left: rect.left,
+            top: rect.top,
+            width: saved.current?.width ?? (settings ? 800 : 560) * zoom,
+            height: saved.current?.height ?? Math.min((settings ? 760 : 820) * zoom, window.innerHeight * 0.84),
+          },
+          zoom,
+          least,
+        );
+      const grip = {
+        x: (from.x - rect.left) / Math.max(1, rect.width),
+        y: from.y - rect.top,
+      };
+      const root = document.documentElement;
+      let snap = null;
+      let next = null;
+      const move = ({ clientX, clientY }) => {
+        const dx = clientX - from.x;
+        const dy = clientY - from.y;
+        if (!next && Math.hypot(dx, dy) < 4) return;
+        if (!panel.current || narrow()) return;
+        if (edge) {
+          const adjusted = { ...box };
+          if (edge.includes("r"))
+            adjusted.width = clamp(box.width + dx, least * zoom, window.innerWidth - GAP - box.left);
+          if (edge.includes("l")) {
+            adjusted.width = clamp(box.width - dx, least * zoom, box.left + box.width - GAP);
+            adjusted.left = box.left + box.width - adjusted.width;
+          }
+          if (edge.includes("b"))
+            adjusted.height = clamp(box.height + dy, 200 * zoom, window.innerHeight - GAP - box.top);
+          next = fit(adjusted, zoom, least);
+        } else {
+          const left = clientX - grip.x * box.width;
+          snap = clientX < SNAP * 2 || left < -SNAP ? "left" : null;
+          if (clientX > window.innerWidth - SNAP * 2 || left + box.width > window.innerWidth + SNAP) snap = "right";
+          if (snap) root.dataset.spSnap = snap;
+          else delete root.dataset.spSnap;
+          next = fit({ ...box, left, top: clientY - grip.y }, zoom, least);
+        }
+        setPlace(next);
+      };
+      const clean = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", end);
+        delete root.dataset.spSnap;
+        cancelGesture.current = null;
+      };
+      const end = (endEvent) => {
+        clean();
+        if (!next || narrow()) return;
+        if (snap && endEvent.type === "pointerup") dock(snap, next);
+        else keep(next, true);
+      };
+      cancelGesture.current = clean;
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
     };
-    const end = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", end);
-      window.removeEventListener("pointercancel", end);
-      delete root.dataset.spSnap;
-      if (moving && edge) dock(edge);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", end);
-    window.addEventListener("pointercancel", end);
-  };
 
+  const floating = place !== null;
+  const px = (value) => `${value / place.zoom}px`;
   return {
     look: {
-      "data-side": place ? "none" : side,
-      style: place
-        ? { "--sp-left": `${place.left / place.zoom}px`, "--sp-top": `${place.top / place.zoom}px` }
+      "data-side": floating ? "none" : side,
+      style: floating
+        ? {
+            "--sp-left": px(place.left),
+            "--sp-top": px(place.top),
+            "--sp-panel-w": px(place.width),
+            "--sp-panel-h": px(place.height),
+          }
         : undefined,
     },
-    onPointerDown: start,
-    floating: place !== null,
+    onPointerDown: start(),
+    resize: start,
+    floating,
     dock: () => dock(side),
   };
 }

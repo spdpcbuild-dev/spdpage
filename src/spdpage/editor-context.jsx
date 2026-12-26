@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useSWRConfig } from "swr";
 
 import { request, useAppearance } from "./context";
@@ -49,14 +49,16 @@ function findGroup(items, name) {
   return null;
 }
 
-function findEntry(items, group, name) {
+function findEntry(items, group, name, href) {
   for (const item of items) {
     if (item.group && item.name === group) {
-      const found = item.items.find((child) => !child.group && child.name === name);
+      const found = item.items.find(
+        (child) => !child.group && child.name === name && (href === undefined || child.main?.href === href),
+      );
       if (found) return found;
     }
     if (item.group) {
-      const inner = findEntry(item.items, group, name);
+      const inner = findEntry(item.items, group, name, href);
       if (inner) return inner;
     }
   }
@@ -73,16 +75,28 @@ export function EditorProvider({ children }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const loading = useRef(null);
+  // Only the main page has an EditorProvider. Recognize an existing unlocked session on reload.
+  useEffect(() => {
+    if (available) loadAccess();
+  }, [available, loadAccess]);
 
   const load = useCallback(async () => {
-    const result = await request("/api/spdpage/config").catch(() => null);
-    if (result?.ok) {
-      setData(result.data);
-      return result.data;
+    if (!loading.current) {
+      loading.current = (async () => {
+        const result = await request("/api/spdpage/config").catch(() => null);
+        if (result?.ok) {
+          setData(result.data);
+          return result.data;
+        }
+        if (result?.status === 401) await loadAccess();
+        else setError({ key: "offline" });
+        return null;
+      })().finally(() => {
+        loading.current = null;
+      });
     }
-    if (result?.status === 401) await loadAccess();
-    else setError({ key: "offline" });
-    return null;
+    return loading.current;
   }, [loadAccess]);
 
   // Show the new configuration without reloading the page.
@@ -233,6 +247,19 @@ export function EditorProvider({ children }) {
     [data, go, load],
   );
 
+  const openBookmark = useCallback(
+    async (group, name, href, focusGroup = false) => {
+      if (access !== "open") return;
+      const current = await load();
+      const entry = findEntry(current?.bookmarks ?? [], group, name, href);
+      if (!entry) return;
+      setEditing(true);
+      setOpen(true);
+      go({ page: "bookmark", entry, focusGroup });
+    },
+    [access, go, load],
+  );
+
   const openHost = useCallback(
     async (name) => {
       const current = data ?? (await load());
@@ -275,6 +302,7 @@ export function EditorProvider({ children }) {
             undo,
             send,
             openService,
+            openBookmark,
             openHost,
             moveHeader,
             openHeader,
@@ -301,6 +329,7 @@ export function EditorProvider({ children }) {
       undo,
       send,
       openService,
+      openBookmark,
       openHost,
       moveHeader,
       openHeader,

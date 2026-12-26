@@ -90,6 +90,11 @@ const files = {
   "appearance.json": ["the look and the layout", "wygląd i układ"],
   "edit-access.json": ["a hash of the edit password", "skrót hasła edycji"],
   "alerts.json": ["notifications", "powiadomienia"],
+  "discovery-settings.json": ["application discovery settings", "ustawienia wykrywania aplikacji"],
+  "discovery-state.json": [
+    "discovery history, decisions and recovery archive",
+    "historia wykrywania, decyzje i archiwum odzyskiwania",
+  ],
   "alerts-state.json": ["what was already reported", "co już zostało zgłoszone"],
   "notes.json": ["notes", "notatki"],
   "pages.json": ["pages for the family", "strony dla domowników"],

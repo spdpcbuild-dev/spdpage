@@ -4,13 +4,24 @@ import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
 import { displayOrder } from "spdpage/order";
-import { close, historyEntries, open, revision, structured, writeFiles } from "spdpage/server/config-files";
+import { close, historyEntries, open, readRaw, revision, structured, writeFiles } from "spdpage/server/config-files";
 import { EditError, parse, print, protect, unprotect } from "spdpage/server/yaml-text";
 import options from "spdpage/widget-options.json";
 
 const plainFields = {
-  services: ["icon", "href", "description", "siteMonitor", "ping", "server", "container", "showOn", "onMain"],
-  bookmarks: ["icon", "abbr", "href", "description", "showOn", "onMain"],
+  services: [
+    "icon",
+    "href",
+    "description",
+    "siteMonitor",
+    "ping",
+    "server",
+    "container",
+    "comment",
+    "showOn",
+    "onMain",
+  ],
+  bookmarks: ["icon", "abbr", "href", "description", "comment", "showOn", "onMain"],
   hosts: [
     "type",
     "url",
@@ -89,6 +100,10 @@ const kindsOf = (fields) => Object.fromEntries(fields.map(({ name, kind }) => [n
 
 function describe(kind, data, title) {
   const source = isObject(data) ? decode(data) : {};
+  delete source.spdpageDiscoveryId;
+  delete source.spdpageDiscoveryWidgetId;
+  delete source.spdpageAutoComment;
+  delete source.spdpageCommentOverride;
   if (Array.isArray(source.showOn)) source.showOn = pagesOf(source).join(", ");
   if (kind === "widgets") {
     const { main, rest } = split(source, headerForms[title]?.fields ?? []);
@@ -150,7 +165,14 @@ function entries(kind, sequence, path = []) {
       return [{ name, path: here, group: true, items: isSeq(value) ? entries(kind, value, here) : [] }];
     }
     const data = kind === "bookmarks" && isSeq(value) ? value.items[0]?.toJSON?.() : value?.toJSON?.();
-    return [{ name, path: here, ...describe(kind, data, name) }];
+    return [
+      {
+        name,
+        path: here,
+        ...describe(kind, data, name),
+        ...(data?.spdpageDiscoveryId ? { managed: data.spdpageDiscoveryId } : {}),
+      },
+    ];
   });
 }
 
@@ -380,8 +402,22 @@ const actions = {
     const pair = map.items[0];
     let node = kind === "bookmarks" && isSeq(pair.value) ? pair.value.items[0] : pair.value;
     const data = compose(kind, entry, node?.toJSON?.(), title);
-    if (isMap(node)) merge(document, node, data);
-    else {
+    if (isMap(node)) {
+      const previous = node.toJSON();
+      for (const key of [
+        "spdpageDiscoveryId",
+        "spdpageDiscoveryWidgetId",
+        "spdpageAutoComment",
+        "spdpageCommentOverride",
+      ]) {
+        if (Object.hasOwn(previous, key)) data[key] = previous[key];
+      }
+      if (previous.comment !== data.comment && previous.spdpageAutoComment !== undefined) {
+        delete data.spdpageAutoComment;
+        data.spdpageCommentOverride = true;
+      }
+      merge(document, node, data);
+    } else {
       node = document.createNode(kind === "bookmarks" ? [data] : data);
       pair.value = node;
     }
@@ -870,4 +906,117 @@ export function lookOfFile(settings) {
     name: typeof data?.title === "string" ? unprotect(data.title).slice(0, 60) : "",
     background: /^https?:\/\//.test(background ?? "") ? unprotect(background) : "",
   };
+}
+
+// The discovery worker uses the same YAML AST and history as ordinary edits. This callback is synchronous:
+// between reading the files and committing the edits there is no await, so another request cannot use stale paths.
+// Its raw values are strictly server-side (including possible widget credentials).
+export function editDiscovery(work) {
+  const kinds = ["bookmarks", "services"];
+  const documents = Object.fromEntries(kinds.map((kind) => [kind, parse(protect(readRaw(file(kind))))]));
+  const before = Object.fromEntries(kinds.map((kind) => [kind, print(documents[kind])]));
+  const inventory = () =>
+    kinds.flatMap((kind) => {
+      const document = documents[kind];
+      const root = listOf(document);
+      const result = [];
+      const visit = (sequence, parents = []) => {
+        const group = parents.at(-1) ?? "";
+        sequence.items.forEach((map) => {
+          if (!isMap(map) || map.items.length !== 1) throw new EditError("shape");
+          const pair = map.items[0];
+          const name = keyOf(pair);
+          if (isSeq(pair.value) && (kind === "services" || !group)) {
+            visit(pair.value, [...parents, name]);
+            return;
+          }
+          const values = valuesOf(document, kind, pair, false);
+          if (!values) return;
+          const data = decode(values.toJSON());
+          result.push({
+            kind,
+            group,
+            parents,
+            name,
+            data,
+            href: data.href,
+            managed: data.spdpageDiscoveryId,
+            managedWidget: data.spdpageDiscoveryWidgetId,
+            set(key, value) {
+              if (value === undefined) values.delete(key);
+              else values.set(key, encode(value));
+            },
+            restoreWidget(item) {
+              const saved = parse(protect(item.yaml));
+              if (!isMap(saved.contents) || values.has("widget")) throw new EditError("shape");
+              values.set("widget", saved.contents);
+              values.set("spdpageDiscoveryWidgetId", item.id);
+            },
+            takeWidget() {
+              const widget = values.get("widget", true);
+              if (!isMap(widget)) return null;
+              const saved = document.clone();
+              saved.contents = widget.clone();
+              values.delete("widget");
+              values.delete("spdpageDiscoveryWidgetId");
+              return {
+                kind: "widget",
+                group,
+                parents,
+                name,
+                href: data.href,
+                id: data.spdpageDiscoveryWidgetId,
+                yaml: unprotect(print(saved)),
+              };
+            },
+            remove() {
+              const index = sequence.items.indexOf(map);
+              if (index < 0) throw new EditError("changed");
+              sequence.items.splice(index, 1);
+              const saved = document.clone();
+              saved.contents = saved.createNode([]);
+              saved.contents.add(map.clone());
+              return { kind, group, parents, yaml: unprotect(print(saved)) };
+            },
+          });
+        });
+      };
+      visit(root);
+      return result;
+    });
+  const put = (kind, group, node) => {
+    if (!kinds.includes(kind)) throw new EditError("shape");
+    const document = documents[kind];
+    const root = listOf(document);
+    let sequence = root;
+    for (const name of Array.isArray(group) ? group : [group]) {
+      const title = cleanName(name);
+      let target = sequence.items.find((map) => isMap(map) && nameOf(map) === title);
+      if (!target) {
+        target = newMap(document, title, []);
+        sequence.add(target);
+      }
+      if (!isSeq(target.items[0].value)) throw new EditError("shape");
+      sequence = target.items[0].value;
+    }
+    sequence.add(node);
+  };
+  const add = (kind, group, name, data) =>
+    put(kind, group, newMap(documents[kind], cleanName(name), encode(kind === "bookmarks" ? [data] : data)));
+  const restore = ({ kind, group, parents, yaml }) => {
+    const saved = parse(protect(yaml));
+    if (!isSeq(saved.contents) || saved.contents.items.length !== 1 || !isMap(saved.contents.items[0]))
+      throw new EditError("shape");
+    put(kind, parents?.length ? parents : group, saved.contents.items[0]);
+  };
+  const result = work({ inventory, add, restore });
+  const changes = {};
+  kinds.forEach((kind) => {
+    const after = print(documents[kind]);
+    if (after !== before[kind]) {
+      parse(after);
+      changes[file(kind)] = unprotect(after);
+    }
+  });
+  return { changes, result };
 }

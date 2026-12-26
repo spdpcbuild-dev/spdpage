@@ -149,7 +149,12 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
           <div className="sp-section-body">
             {group.notes && <Notes notes={group.notes} />}
             {links ? (
-              <BookmarkList bookmarks={group.bookmarks} layout={layout} bookmarksStyle={settings.bookmarksStyle} />
+              <BookmarkList
+                groupName={group.name}
+                bookmarks={group.bookmarks}
+                layout={layout}
+                bookmarksStyle={settings.bookmarksStyle}
+              />
             ) : (
               group.services && <Tiles group={group} />
             )}

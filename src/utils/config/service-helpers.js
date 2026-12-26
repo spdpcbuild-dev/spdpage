@@ -3,6 +3,7 @@ import path from "path";
 
 import Docker from "dockerode";
 
+import { privateFields } from "spdpage/discovery-private";
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import getDockerArguments from "utils/config/docker";
 import { getKubeConfig } from "utils/config/kubernetes";
@@ -266,7 +267,7 @@ export function cleanServiceGroups(groups) {
   return groups.map((serviceGroup) => ({
     name: serviceGroup.name,
     services: serviceGroup.services.map((service) => {
-      const cleanedService = { ...service };
+      const cleanedService = privateFields(service);
       if (cleanedService.showStats !== undefined) cleanedService.showStats = JSON.parse(cleanedService.showStats);
       if (typeof service.weight === "string") {
         const weight = parseInt(service.weight, 10);

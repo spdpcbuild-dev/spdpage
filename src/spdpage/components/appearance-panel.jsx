@@ -33,6 +33,7 @@ import Access, { PasswordChange } from "./access";
 import AlertsView from "./alerts-view";
 import BackupView from "./backup-view";
 import { Card, differs, Pick, Segments, Slider } from "./cards";
+import DiscoveryView from "./discovery-view";
 import { FamilyForm, FamilyList } from "./family-form";
 import { Field } from "./fields";
 import FilesView from "./files-view";
@@ -228,6 +229,7 @@ const configPages = {
   families: FamilyList,
   family: FamilyForm,
   alerts: AlertsView,
+  discovery: DiscoveryView,
   files: FilesView,
   backup: BackupView,
   search: SearchForm,
@@ -242,6 +244,7 @@ const pages = [
   ["general", MdTune],
   ["families", MdHome],
   ["alerts", MdNotifications],
+  ["discovery", MdTune],
   ["files", MdDescription],
   ["backup", MdBackup],
   ["phone", MdPhoneIphone],
@@ -300,6 +303,7 @@ export default function AppearancePanel({ first = null, onClose }) {
   const show = (id, entry = null) => {
     setFamily(entry);
     panel.current?.scrollTo?.(0, 0);
+    panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
     go({ page: "home" }); // takes away an error of the page before
     setPage(id);
   };
@@ -559,97 +563,110 @@ export default function AppearancePanel({ first = null, onClose }) {
         if (event.key === "Escape") onClose();
       }}
     >
-      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
-        {!wide && page && (
-          <button
-            type="button"
-            className="sp-button sp-square"
-            aria-label={text("back")}
-            onClick={() => show(parents[page] ?? null)}
-          >
-            <MdArrowBack />
-          </button>
-        )}
-        <h2>{!wide && page ? heading : text("settings")}</h2>
-        {wide && place.floating && (
-          <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
-            <MdOutlineViewSidebar />
-          </button>
-        )}
-        <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={onClose}>
-          <MdClose />
-        </button>
-      </div>
-      <div className="sp-settings-body">
-        {(wide || !page) && (
-          <nav aria-label={text("settings")}>
-            {pages.map(([id, Icon]) => (
-              <button
-                key={id}
-                type="button"
-                aria-current={(parents[page] ?? page) === id ? "page" : undefined}
-                onClick={() => show(id)}
-              >
-                <Icon aria-hidden="true" />
-                {text(titleOf(id))}
-                {!wide && <MdChevronRight aria-hidden="true" />}
-              </button>
-            ))}
-          </nav>
-        )}
-        {(page || access === "setup" || access === "locked") && (
-          <div className="sp-settings-page">
-            {(access === "setup" || access === "locked") && <Access />}
-            {wide && (
-              <h3>
-                {parents[page] && (
-                  <button
-                    type="button"
-                    className="sp-button sp-square"
-                    aria-label={text("back")}
-                    onClick={() => show(parents[page])}
-                  >
-                    <MdArrowBack />
-                  </button>
-                )}
-                {heading}
-              </h3>
-            )}
-            {ConfigPage && error && (
-              <p role="alert" className="sp-alert">
-                {text(error.key)} {error.code === "yaml" && error.detail}
-              </p>
-            )}
-            {ConfigPage && access === "open" && data && (
-              <ConfigPage
-                key={page}
-                {...(page === "family" || page === "families"
-                  ? { entry: family, onFamily: (entry) => show("family", entry), onBack: () => show("families") }
-                  : {})}
-              />
-            )}
-            {page && content[page]}
-          </div>
-        )}
-      </div>
-      <div className="sp-actions" hidden={several < 2 && !status}>
-        <p className="sp-status" role="status">
-          {status ? text(status) : text("unsaved")}
-        </p>
-        <div className="sp-row" hidden={several < 2}>
-          <button
-            type="button"
-            className="sp-button sp-primary"
-            disabled={!dirty || status === "saving"}
-            onClick={save}
-          >
-            {text("saveAll")}
-          </button>
-          <button type="button" className="sp-button" disabled={!dirty || status === "saving"} onClick={discard}>
-            {text("discardAll")}
+      <div className="sp-panel-scroll">
+        <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
+          {!wide && page && (
+            <button
+              type="button"
+              className="sp-button sp-square"
+              aria-label={text("back")}
+              onClick={() => show(parents[page] ?? null)}
+            >
+              <MdArrowBack />
+            </button>
+          )}
+          <h2>{!wide && page ? heading : text("settings")}</h2>
+          {wide && place.floating && (
+            <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
+              <MdOutlineViewSidebar />
+            </button>
+          )}
+          <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={onClose}>
+            <MdClose />
           </button>
         </div>
+        <div className="sp-settings-body">
+          {(wide || !page) && (
+            <nav aria-label={text("settings")}>
+              {pages.map(([id, Icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-current={(parents[page] ?? page) === id ? "page" : undefined}
+                  onClick={() => show(id)}
+                >
+                  <Icon aria-hidden="true" />
+                  {text(titleOf(id))}
+                  {!wide && <MdChevronRight aria-hidden="true" />}
+                </button>
+              ))}
+            </nav>
+          )}
+          {(page || access === "setup" || access === "locked") && (
+            <div className="sp-settings-page">
+              {(access === "setup" || access === "locked") && <Access />}
+              {wide && (
+                <h3>
+                  {parents[page] && (
+                    <button
+                      type="button"
+                      className="sp-button sp-square"
+                      aria-label={text("back")}
+                      onClick={() => show(parents[page])}
+                    >
+                      <MdArrowBack />
+                    </button>
+                  )}
+                  {heading}
+                </h3>
+              )}
+              {ConfigPage && error && (
+                <p role="alert" className="sp-alert">
+                  {text(error.key)} {error.code === "yaml" && error.detail}
+                </p>
+              )}
+              {ConfigPage && access === "open" && data && (
+                <ConfigPage
+                  key={page}
+                  {...(page === "family" || page === "families"
+                    ? { entry: family, onFamily: (entry) => show("family", entry), onBack: () => show("families") }
+                    : {})}
+                />
+              )}
+              {page && content[page]}
+            </div>
+          )}
+        </div>
+        <div className="sp-actions" hidden={several < 2 && !status}>
+          <p className="sp-status" role="status">
+            {status ? text(status) : text("unsaved")}
+          </p>
+          <div className="sp-row" hidden={several < 2}>
+            <button
+              type="button"
+              className="sp-button sp-primary"
+              disabled={!dirty || status === "saving"}
+              onClick={save}
+            >
+              {text("saveAll")}
+            </button>
+            <button type="button" className="sp-button" disabled={!dirty || status === "saving"} onClick={discard}>
+              {text("discardAll")}
+            </button>
+          </div>
+        </div>
       </div>
+      {place.floating &&
+        ["l", "r", "b", "lb", "rb"].map((edge) => (
+          <i
+            key={edge}
+            className="sp-stretch"
+            data-edge={edge}
+            title={text("stretch")}
+            aria-hidden="true"
+            onPointerDown={place.resize(edge)}
+          />
+        ))}
     </aside>,
     document.body,
   );
