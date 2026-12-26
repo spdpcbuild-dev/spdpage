@@ -1,4 +1,6 @@
-# SPDpage
+**English** | [Polski](spdpage.pl.md)
+
+# SPDpage manual
 
 SPDpage reads the same configuration as Homepage 2.11. To switch, change only the `image` line of your compose file. The `/app/config` folder, port 3000 and all `HOMEPAGE_*` variables stay the same; `SPDPAGE_*` works as well. Your YAML files change only when you edit them in the browser.
 
@@ -30,13 +32,13 @@ spdpage:
   hosts: panel # panel, classic (keep the resources and glances widgets in the header)
 ```
 
-The whole page is available in English, Polish, German, Spanish, French and Italian: choose the language at the top of the same panel. In the other languages Homepage itself is translated by its community and the texts added by SPDpage are in English.
+The whole page is available in English, Polish, German, Spanish, French and Italian: choose the language in the gear > **Language and access**. In the other languages Homepage itself is translated by its community and the texts added by SPDpage are in English.
 
 A `greeting` widget is not repeated in the header row: the name of the page stands above it, and a greeting with another text is shown next to that name.
 
 ## Editing in the browser
 
-**Edit** in the top bar opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** edits a whole file.
+**Edit** (the pencil in the footer) opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** in the gear edits a whole file.
 
 - The editor opens at the edge of the page. Drag it by its heading to make it a window, or on to the left or right edge to dock it there.
 - Drag tiles and sections to move them, also between sections. On a phone hold for a moment first.

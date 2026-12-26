@@ -15,13 +15,21 @@ export const text = {
       `${name} on a self-hosted homelab dashboard: ${about}. Setup step by step, with YAML.`,
     guideAbout:
       "How to add a widget to SPDpage in the browser or in YAML, and how to use the added ones in the original Homepage.",
-    restAbout:
-      "Connect Beszel, Glances and Scrutiny, get notifications from ntfy, Discord or Telegram, and make simple pages for the family in SPDpage.",
-    restTitle: "Beszel, Glances, SMART and notifications | SPDpage",
     guidePage: "How to add widgets to your homelab dashboard | SPDpage",
+    manuals: {
+      spdpage: {
+        title: "SPDpage manual: appearance, hosts, bookmarks and backup",
+        about: "How to use SPDpage: themes, editing in the browser, up to 10 hosts, charts, notes and backup.",
+      },
+      integrations: {
+        title: "Beszel, Glances, SMART and notifications | SPDpage",
+        about:
+          "Connect Beszel, Glances and Scrutiny, get notifications from ntfy, Discord or Telegram, and make simple pages for the family in SPDpage.",
+      },
+    },
     crumb: "SPDpage",
     shotOf: (name) => `${name} widget in SPDpage`,
-    nav: { widgets: "Widgets", install: "Install", guide: "Guide" },
+    nav: { widgets: "Widgets", install: "Install", guide: "Manual" },
     tongues: "Language",
     h1: "Your whole homelab on one page",
     lede: "SPDpage is a self-hosted dashboard with shortcuts, live numbers from your apps, and the state of every machine and disk. You set it all in the browser, and it runs on your own server.",
@@ -160,7 +168,15 @@ export const text = {
     issue: "Report a problem",
     releases: "What is new",
     code: "Code on GitHub",
-    guideTitle: "Guide",
+    docsH: "Documentation",
+    contents: "On this page",
+    freshH: (number) => `New in ${number}`,
+    freshAll: "All changes",
+    newsTitle: "What is new in SPDpage: changes in every version",
+    newsAbout: (number) => `Changes in every version of SPDpage, the newest first. The current version is ${number}.`,
+    newsLede: "Changes in every version, the newest first.",
+    newsAll: "Releases on GitHub",
+    guideTitle: "How to add a widget",
     themes: "Theme",
     short: "PL",
   },
@@ -174,13 +190,22 @@ export const text = {
       `${name} na dashboardzie homelabu: ${about}. Konfiguracja krok po kroku, z przykładem YAML.`,
     guideAbout:
       "Jak dodać widget do SPDpage w przeglądarce albo w YAML-u i jak użyć dołożonych widgetów w oryginalnym Homepage.",
-    restAbout:
-      "Podłącz Beszel, Glances i Scrutiny, odbieraj powiadomienia z ntfy, Discorda lub Telegrama i zrób proste strony dla domowników w SPDpage.",
-    restTitle: "Beszel, Glances, SMART i powiadomienia | SPDpage",
     guidePage: "Jak dodać widget na dashboard homelabu | SPDpage",
+    manuals: {
+      spdpage: {
+        title: "Instrukcja SPDpage: wygląd, hosty, zakładki i kopie",
+        about:
+          "Jak korzystać z SPDpage: motywy, edycja w przeglądarce, do 10 hostów, wykresy, notatki i kopie zapasowe.",
+      },
+      integrations: {
+        title: "Beszel, Glances, SMART i powiadomienia | SPDpage",
+        about:
+          "Podłącz Beszel, Glances i Scrutiny, odbieraj powiadomienia z ntfy, Discorda lub Telegrama i zrób proste strony dla domowników w SPDpage.",
+      },
+    },
     crumb: "SPDpage",
     shotOf: (name) => `Widget ${name} w SPDpage`,
-    nav: { widgets: "Widgety", install: "Instalacja", guide: "Poradnik" },
+    nav: { widgets: "Widgety", install: "Instalacja", guide: "Instrukcja" },
     tongues: "Język",
     h1: "Cały Twój homelab na jednej stronie",
     lede: "SPDpage to dashboard na własnym serwerze: skróty, liczby na żywo z Twoich aplikacji, stan każdej maszyny i każdego dysku. Wszystko ustawiasz w przeglądarce.",
@@ -326,7 +351,15 @@ export const text = {
     issue: "Zgłoś problem",
     releases: "Co nowego",
     code: "Kod na GitHubie",
-    guideTitle: "Poradnik",
+    docsH: "Dokumentacja",
+    contents: "Na tej stronie",
+    freshH: (number) => `Nowości w ${number}`,
+    freshAll: "Wszystkie zmiany",
+    newsTitle: "Co nowego w SPDpage: zmiany w każdej wersji",
+    newsAbout: (number) => `Zmiany w każdej wersji SPDpage, od najnowszej. Bieżąca wersja to ${number}.`,
+    newsLede: "Zmiany w każdej wersji, od najnowszej.",
+    newsAll: "Wydania na GitHubie",
+    guideTitle: "Jak dodać widget",
     themes: "Motyw",
     short: "EN",
   },

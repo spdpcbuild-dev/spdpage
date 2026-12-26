@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { Marked } from "marked";
 
+import { highlights, notesOf, released } from "./notes.mjs";
 import { alsoCalled, analytics, text, verification } from "./text.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -69,6 +70,18 @@ function changed(...files) {
     return "";
   }
 }
+// The day a file came to the repository: for the description of a release, the day of that release.
+function added(file) {
+  try {
+    const days = execFileSync("git", ["log", "--diff-filter=A", "--format=%cs", "--", file], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    return days.trim().split("\n").at(-1);
+  } catch {
+    return "";
+  }
+}
 const json = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 const bare = (html) => html.replace(/<[^>]+>/g, "");
 const author = {
@@ -80,6 +93,31 @@ const author = {
 };
 
 // --- the documentation
+// Every docs/<name>.md with a Polish <name>.pl.md beside it gets a page by itself: "manual/" for spdpage.md, else its name.
+const manuals = readdirSync(join(root, "docs"))
+  .filter((name) => name.endsWith(".pl.md") && existsSync(join(root, "docs", name.replace(".pl.md", ".md"))))
+  .map((name) => name.slice(0, -6))
+  .sort((a, b) => (b === "spdpage") - (a === "spdpage") || a.localeCompare(b))
+  .map((name) => ({ name, path: name === "spdpage" ? "manual/" : `${name}/` }));
+function manualOf({ name }, language) {
+  const file = `docs/${name}${suffix(language)}.md`;
+  const [, title, body] = /^# ([^\n]+)\n([\s\S]*)$/m.exec(read(file));
+  const first = body.split(/\n\s*\n/).find((part) => /^\p{L}/u.test(part.trim())) ?? title;
+  const words = first
+    .trim()
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*]/g, "")
+    .replace(/\s+/g, " ");
+  const about = words.length > 160 ? `${words.slice(0, 157).replace(/\s+\S*$/, "")}…` : words;
+  return { file, title, body, about };
+}
+const news = released(readdirSync(join(root, "docs/releases"))).map((number) => {
+  const file = `docs/releases/${number}.md`;
+  const source = read(file);
+  const notes = { en: notesOf(source, "en"), pl: notesOf(source, "pl") };
+  if (!notes.en || !notes.pl) throw new Error(`${file} must describe the release in both languages`);
+  return { number, file, notes, day: added(file) };
+});
 // The groups and the lines about each widget stand in the tables of the list.
 function listOf(language) {
   const source = read(`docs/added-widgets/README${suffix(language)}.md`);
@@ -100,23 +138,26 @@ function listOf(language) {
 }
 
 // `place` is the address of the page being made, `from` the folder of its source.
-function markdown(source, { language, from, up }) {
+function markdown(source, { language, from, up, prefix = "" }) {
   const home = language === "pl" ? `${up}pl/` : up;
   const link = (href) => {
-    if (/^(https?:|mailto:|#)/.test(href)) return href;
-    const [path, hash] = href.split("#");
-    const file = posix.normalize(posix.join(from, path));
+    // The descriptions of releases name the documentation by its full address, at their own version.
+    const [, own] = /^https:\/\/github\.com\/spdpcbuild-dev\/spdpage\/blob\/[^/]+\/(docs\/.+)$/.exec(href) ?? [];
+    if (!own && /^(https?:|mailto:|#)/.test(href)) return href;
+    const [path, hash] = (own ?? href).split("#");
+    const file = own ? path : posix.normalize(posix.join(from, path));
     const tail = hash ? `#${hash}` : "";
     const [, widget, polish] = /^docs\/added-widgets\/([a-z]+)(\.pl)?\.md$/.exec(file) ?? [];
     if (widget) return `${polish ? `${up}pl/` : up}widgets/${widget}/${tail}`;
     if (/^docs\/added-widgets\/README(\.pl)?\.md$/.test(file)) return hash ? `${home}guide/${tail}` : `${home}#widgets`;
-    if (/^docs\/integrations(\.pl)?\.md$/.test(file)) return `${home}integrations/${tail}`;
+    const manual = manuals.find(({ name }) => file === `docs/${name}.md` || file === `docs/${name}.pl.md`);
+    if (manual) return `${file.endsWith(".pl.md") ? `${up}pl/` : up}${manual.path}${tail}`;
     return `${REPO}/blob/latest/${file}${tail}`;
   };
   const marked = new Marked({
     renderer: {
       heading({ tokens, depth, text: words }) {
-        return `<h${depth} id="${anchorOf(words.replace(/[`*]/g, ""))}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+        return `<h${depth} id="${prefix}${anchorOf(words.replace(/[`*]/g, ""))}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
       },
       link({ href, tokens }) {
         return `<a href="${escape(link(href))}">${this.parser.parseInline(tokens)}</a>`;
@@ -213,13 +254,13 @@ ${graph.map(json).join("\n")}
 <div class="sky" aria-hidden="true"></div>
 <header class="top">
 <a class="brand" href="${home}"><img src="${up}img/logo.svg" alt="" width="34" height="34"><span>SPDpage</span></a>
-<nav><a href="${home}#widgets">${t.nav.widgets}</a><a href="${home}#install">${t.nav.install}</a><a href="${home}guide/">${t.nav.guide}</a><a class="hub" href="${REPO}">GitHub</a></nav>${tongues}
+<nav><a href="${home}#widgets">${t.nav.widgets}</a><a href="${home}#install">${t.nav.install}</a><a href="${home}manual/">${t.nav.guide}</a><a class="hub" href="${REPO}">GitHub</a></nav>${tongues}
 </header>
 <main>
 ${body({ up, home, t })}
 </main>
 <footer>
-<p><a href="${COFFEE}">${t.coffee}</a><a href="${REPO}">${t.code}</a><a href="${REPO}/releases">${t.releases}</a><a href="${REPO}/issues">${t.issue}</a><a href="${home}homepage/">${t.compareLink}</a>${analytics ? `<button type="button" data-consent-again>${t.consent.again}</button>` : ""}</p>
+<p><a href="${COFFEE}">${t.coffee}</a><a href="${REPO}">${t.code}</a><a href="${home}news/">${t.releases}</a><a href="${REPO}/issues">${t.issue}</a><a href="${home}homepage/">${t.compareLink}</a>${analytics ? `<button type="button" data-consent-again>${t.consent.again}</button>` : ""}</p>
 <p>${escape(t.foot.replace("{homepage}", homepage))}</p>
 <p class="by"><span>designed by <a href="https://www.spdweb.pl/" target="_blank" rel="noopener" aria-label="SPD web"><img src="${up}img/spd-web-logo.webp" width="20" height="20" alt="SPD web" loading="lazy"></a></span><span>v${version}</span></p>
 </footer>
@@ -254,6 +295,17 @@ const compose = `services:
       - ./config:/app/config`;
 const copyable = (t, code) =>
   `<div class="code"><button type="button" data-copy>${t.copy}</button><pre><code>${code}</code></pre></div>`;
+
+// What the newest release has brought, from its description.
+function latest(language, base, t) {
+  const [{ number, notes } = {}] = news;
+  const list = number ? highlights(notes[language]) : [];
+  if (!list.length) return "";
+  return `<section class="fresh"><h2>${t.freshH(number)}</h2><ul>${list
+    .map((line) => `<li>${new Marked().parseInline(line)}</li>`)
+    .join("")}</ul><p class="actions"><a class="button" href="${base}news/">${t.freshAll}</a></p></section>
+`;
+}
 
 function home(language, groups) {
   const count = groups.reduce((sum, { items }) => sum + items.length, 0);
@@ -315,7 +367,7 @@ ${t.show
       `<section class="show" data-side="${i % 2 ? "left" : "right"}"><div><h2>${h}</h2><p>${p}</p></div><div class="crop" data-at="${at}"><img src="${up}img/shots/${img}.webp" alt="${escape(alt)}" ${sizeOf(`docs/screenshots/${img}.webp`)} loading="lazy"></div></section>`,
   )
   .join("\n")}
-<section class="more"><h2>${t.moreH}</h2><dl>${t.more.map(([h, p]) => `<div><dt>${h}</dt><dd>${p}</dd></div>`).join("")}</dl></section>
+${latest(language, base, t)}<section class="more"><h2>${t.moreH}</h2><dl>${t.more.map(([h, p]) => `<div><dt>${h}</dt><dd>${p}</dd></div>`).join("")}</dl></section>
 <section id="install" class="install">
 <h2>${t.installH}</h2>
 <p class="lede">${t.installLede}</p>
@@ -373,12 +425,57 @@ ${copyable(t, "image: ghcr.io/spdpcbuild-dev/spdpage:latest")}
   };
 }
 
+// The other pages of the documentation, beside each of them.
+const beside = (language, base, t, here) =>
+  `<aside class="near"><h2>${t.docsH}</h2><ul>${[
+    [manualOf(manuals[0], language).title, manuals[0].path],
+    [t.guideTitle, "guide/"],
+    ...manuals.slice(1).map((manual) => [manualOf(manual, language).title, manual.path]),
+    [t.releases, "news/"],
+  ]
+    .map(([name, path]) =>
+      path === here
+        ? `<li aria-current="page">${escape(name)}</li>`
+        : `<li><a href="${base}${path}">${escape(name)}</a></li>`,
+    )
+    .join("")}</ul></aside>`;
+const contents = (items, t) =>
+  `<nav class="contents" aria-label="${t.contents}"><ul>${items.map(([name, id]) => `<li><a href="#${id}">${escape(name)}</a></li>`).join("")}</ul></nav>`;
+
 const docPage =
-  (language, source, title, file) =>
-  ({ up, t }) =>
-    `<article class="doc"><h1>${escape(title)}</h1>
+  (language, source, title, file, path) =>
+  ({ up, home: base, t }) => {
+    const parts = [...source.replace(/```[\s\S]*?```/g, "").matchAll(/^## (.+)$/gm)].map(([, name]) => [
+      name,
+      anchorOf(name),
+    ]);
+    return `<article class="doc"><h1>${escape(title)}</h1>
+${parts.length > 5 ? contents(parts, t) : ""}
 ${markdown(source, { language, from: posix.dirname(file), up })}
-<p class="edit"><a href="${REPO}/blob/latest/${file}">${t.edit}</a></p></article>`;
+<p class="edit"><a href="${REPO}/blob/latest/${file}">${t.edit}</a></p></article>
+${beside(language, base, t, path)}`;
+  };
+
+const newsPage =
+  (language) =>
+  ({ up, home: base, t }) => {
+    const date = new Intl.DateTimeFormat(language === "pl" ? "pl-PL" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
+    return `<article class="doc"><h1>${t.releases}</h1>
+<p class="lede">${t.newsLede}</p>
+${contents(
+  news.map(({ number }) => [number, `v${number}`]),
+  t,
+)}
+${news
+  .map(
+    ({ number, notes, day }) =>
+      `<h2 id="v${number}">${number}${day ? ` <time datetime="${day}">${date.format(new Date(day))}</time>` : ""}</h2>
+${markdown(notes[language], { language, from: "docs/releases", up, prefix: `v${number}-` })}`,
+  )
+  .join("\n")}
+<p class="edit"><a href="${REPO}/releases">${t.newsAll}</a></p></article>
+${beside(language, base, t, "news/")}`;
+  };
 
 // --- files
 rmSync(out, { recursive: true, force: true });
@@ -410,7 +507,7 @@ const colours = themes
 writeFileSync(join(out, "page.css"), colours + readFileSync(join(here, "page.css"), "utf8"));
 writeFileSync(join(out, ".nojekyll"), "");
 
-const paths = new Map([["", ["website/text.mjs", "docs/added-widgets/README.md", "package.json"]]]);
+const paths = new Map([["", ["website/text.mjs", "docs/added-widgets/README.md", "docs/releases", "package.json"]]]);
 const article = (language, title, about, path, files) => ({
   "@context": "https://schema.org",
   "@type": "TechArticle",
@@ -459,8 +556,8 @@ for (const language of ["en", "pl"]) {
             isAccessibleForFree: true,
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             downloadUrl: `${REPO}/releases/latest`,
-            releaseNotes: `${REPO}/releases`,
-            softwareHelp: `${SITE}${language === "pl" ? "pl/" : ""}guide/`,
+            releaseNotes: `${SITE}${language === "pl" ? "pl/" : ""}news/`,
+            softwareHelp: `${SITE}${language === "pl" ? "pl/" : ""}manual/`,
             screenshot: themes.map(([id]) => `${SITE}img/shots/desktop-${id}.webp`),
             featureList: [...t.show.map(({ h }) => h), ...t.more.map(([h]) => h)],
             author: { "@id": author["@id"] },
@@ -515,21 +612,35 @@ for (const language of ["en", "pl"]) {
     about: t.guideAbout,
     kind: "article",
     trail: [[t.guideTitle, "guide/"]],
-    body: docPage(language, guide, t.guideTitle, list),
+    body: docPage(language, guide, t.guideTitle, list, "guide/"),
   });
-  const rest = `docs/integrations${suffix(language)}.md`;
-  const [, name, body] = /^# ([^\n]+)\n([\s\S]*)$/m.exec(read(rest));
+  for (const manual of manuals) {
+    const { path, name } = manual;
+    const { file, title, body, about } = manualOf(manual, language);
+    if (language === "en") paths.set(path, [file]);
+    const known = t.manuals[name];
+    page({
+      language,
+      path,
+      title: known?.title ?? (title.includes("SPDpage") ? title : `${title} | SPDpage`),
+      about: known?.about ?? about,
+      kind: "article",
+      trail: [[title, path]],
+      data: [article(language, title, known?.about ?? about, path, [file])],
+      body: docPage(language, body, title, file, path),
+    });
+  }
   page({
     language,
-    path: "integrations/",
-    title: t.restTitle,
-    about: t.restAbout,
+    path: "news/",
+    title: t.newsTitle,
+    about: t.newsAbout(news[0].number),
     kind: "article",
-    trail: [[name, "integrations/"]],
-    body: docPage(language, body, name, rest),
+    trail: [[t.releases, "news/"]],
+    body: newsPage(language),
   });
 }
-paths.set("guide/", ["docs/added-widgets/README.md"]).set("integrations/", ["docs/integrations.md"]);
+paths.set("guide/", ["docs/added-widgets/README.md"]).set("news/", ["docs/releases"]);
 page({
   language: "en",
   path: "",

@@ -42,7 +42,7 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 - Zakładki jako przyciski z listą nad hostami lub pod nimi albo klasycznie na dole strony
 - Własna tapeta, zwijane sekcje, układ dopasowany do telefonu i komputera
 
-Dotychczasowa konfiguracja Homepage działa bez zmian. Szczegóły: [docs/spdpage.md](docs/spdpage.md) (po angielsku).
+Dotychczasowa konfiguracja Homepage działa bez zmian. Szczegóły: [docs/spdpage.pl.md](docs/spdpage.pl.md).
 
 ## Instalacja
 
@@ -166,7 +166,7 @@ language: pl
     system: minipc
 ```
 
-Wszystkie opcje (po angielsku): [docs/spdpage.md](docs/spdpage.md) dla dodatków SPDpage i [dokumentacja Homepage](https://gethomepage.dev/configs/) dla reszty.
+Wszystkie opcje: [docs/spdpage.pl.md](docs/spdpage.pl.md) dla dodatków SPDpage i [dokumentacja Homepage](https://gethomepage.dev/configs/) (po angielsku) dla reszty.
 
 ## Dodane widgety i integracje
 
@@ -210,7 +210,7 @@ Gdy agent działa jako usługa systemowa, ustaw `EXTRA_FILESYSTEMS=/mnt/disk1__F
 
 ### Dyski maszyny z Glances
 
-Jeśli Glances działa w Dockerze, podłącz do niego system plików maszyny (`-v /:/rootfs:ro`). Jej dyski pojawią się wtedy jako `/rootfs/...`. Pełne polecenie jest w [docs/spdpage.md](docs/spdpage.md#add-a-second-host). Nie wystawiaj portu Glances do internetu.
+Jeśli Glances działa w Dockerze, podłącz do niego system plików maszyny (`-v /:/rootfs:ro`). Jej dyski pojawią się wtedy jako `/rootfs/...`. Pełne polecenie jest w [docs/spdpage.pl.md](docs/spdpage.pl.md#dodaj-drugi-host). Nie wystawiaj portu Glances do internetu.
 
 ## Plany
 
