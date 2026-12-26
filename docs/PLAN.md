@@ -119,10 +119,12 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - Najpierw ustalić, skąd istniejący Caddy UI czyta konfigurację, i wybrać odczyt bez prawa zapisu. API administracyjne Caddy pozwala też zmieniać konfigurację i zwykle słucha tylko lokalnie, więc nie wystawiać go do sieci bez ograniczenia. Możliwe wyjście: plik konfiguracji podłączony tylko do odczytu albo pośrednik, który przepuszcza sam odczyt.
 - SPDpage nie zmienia Caddy, Caddy UI ani AdGuard Home. Nie wymaga Caddy Docker Proxy ani etykiet na kontenerach.
 - Adres DNS, protokół i IP:port pochodzą z Caddy. Docker i Portainer tylko uzupełniają: host, stack, kontener. Sam kontener bez wpisu w Caddy nie tworzy zakładki. Niejednoznacznego IP lub portu nie zgadujemy, pole zostaje puste.
+- Odczyt źródła jest osobnym modułem z jednym wspólnym formatem wyniku. Pierwszy jest Caddy, a Traefik i Nginx Proxy Manager da się dodać później bez zmian w reszcie.
 
 **Skanowanie (A18)**
 
 - Działa na serwerze, także gdy nikt nie ma otwartej strony. Domyślnie co 5 minut, czas do zmiany w ustawieniach, obok przycisk „Skanuj teraz”. Dla nowych instalacji wyłączone, dopóki nie wskaże się źródła.
+- **Czas oczekiwania** przed dodaniem zakładki, do wyboru w ustawieniach od 1 do 72 godzin. Chroni przed zakładkami do aplikacji postawionych na próbę. Liczy się od pierwszego skanu, w którym aplikacja jest w Caddy i odpowiada. Aktualizacja lub restart kontenera nie liczy czasu od nowa, a zniknięcie wpisu z Caddy przed upływem kasuje oczekiwanie. Czekające aplikacje widać w ustawieniach z przyciskiem „Dodaj teraz”.
 - Usługę rozpoznaje adres DNS i źródło, nie ID kontenera. Kolejny skan, restart i aktualizacja nie tworzą duplikatu. Adres, który jest już na stronie jako zakładka lub kafel, też nie.
 - Historia przebiegów, ostatni wynik i zrozumiały błąd są w ustawieniach. Bez kluczy i tokenów w logach i przeglądarce.
 
@@ -137,9 +139,11 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 **Edycja i powiadomienia (A19)**
 
 - Dyskretne koło zębate w panelu zakładek włącza tryb, w którym każda zakładka ma swój przycisk edycji. Otwiera ten sam formularz co Edytuj > Zakładki, bez drugiego miejsca na to samo.
-- Formularz: nazwa, skrót, ikona, adres, grupa, komentarz. Komentarz jest zwykłym tekstem, widać go tylko w edycji. Serwer nie wysyła go na zwykłą stronę ani na strony domowników.
-- „Automatycznie dodano zakładkę: NetMap” zostaje na liście także po ponownym otwarciu strony, widoczne tylko z dostępem do edycji.
-- Przy powiadomieniu pytanie o widget, jeśli SPDpage ma go dla tej aplikacji: właściwy typ, wybór istniejącej lub nowej sekcji albo odrzucenie. Klucze wpisuje użytkownik. Widget nigdy nie dodaje się sam, a odrzucone pytanie nie wraca.
+- Formularz: nazwa, skrót, ikona, adres, grupa, komentarz.
+- **Komentarz z IP:port po najechaniu na zakładkę**, z przyciskiem kopiowania, żeby wkleić adres do kafla bez wchodzenia w ustawienia. Ctrl + prawy przycisk myszy na zakładce kopiuje go od razu, zwykłe menu przeglądarki zostaje. Na telefonie przytrzymanie zakładki. Komentarz to zwykły tekst, nie link. Kopiowanie ma działać także na stronie bez HTTPS.
+- Komentarz widzi tylko osoba z odblokowaną edycją. Bez niej serwer go nie wysyła, a na strony domowników nie wysyła go nigdy.
+- Powiadomienie mówi, co i gdzie dodano, np. „Wykryto NetMap i dodano do grupy Sieć”, z przyciskami do zmiany grupy i edycji. Zostaje na liście także po ponownym otwarciu strony, widoczne tylko z dostępem do edycji.
+- W tym samym powiadomieniu pytanie o widget, jeśli SPDpage ma go dla tej aplikacji: właściwy typ, wybór istniejącej lub nowej sekcji albo odrzucenie. Formularz ma już wpisany adres IP:port, więc widget nie zależy od DNS. Klucze wpisuje użytkownik. Widget nigdy nie dodaje się sam, a odrzucone pytanie nie wraca.
 
 **Odbiór**
 
@@ -148,7 +152,8 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - [ ] Ręczna zmiana nazwy, ikony, grupy i komentarza przetrwa skan.
 - [ ] Caddy nie odpowiada, odpowiada pustą lub uszkodzoną konfiguracją, jeden host jest wyłączony: nic nie znika, błąd widać w historii.
 - [ ] Kilka adresów jednej aplikacji, adres z gwiazdką, przekierowanie i strona bez reverse proxy nie tworzą przypadkowych zakładek.
-- [ ] Komentarza nie ma w danych zwykłej strony ani strony domowników.
+- [ ] Komentarz widać po najechaniu i kopiuje się na komputerze i telefonie, z HTTPS i bez. Bez odblokowanej edycji i na stronach domowników nie ma go w danych strony.
+- [ ] Zakładka pojawia się dopiero po ustawionym czasie. Restart SPDpage i aktualizacja kontenera nie zerują oczekiwania.
 - [ ] Propozycja widgetu: przyjęta, odrzucona, nowa sekcja.
 - [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
 
@@ -222,7 +227,7 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 ### Później, bez daty
 
 - Swobodny pulpit: dowolne położenie i rozmiar kafli, pinezki, widoki tymczasowe, osobny układ na telefonie. Kandydat na 1.3.0, najpierw prototyp.
-- Inne reverse proxy jako źródło wykrywania (Traefik, Nginx Proxy Manager), szablony, tryb kiosk, kolory sekcji.
+- Traefik i Nginx Proxy Manager jako kolejne źródła wykrywania, szablony, tryb kiosk, kolory sekcji.
 
 ### Uzgodnienia do późniejszych wersji
 
