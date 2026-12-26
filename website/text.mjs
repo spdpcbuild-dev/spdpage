@@ -205,7 +205,7 @@ export const text = {
     },
     crumb: "SPDpage",
     shotOf: (name) => `Widget ${name} w SPDpage`,
-    nav: { widgets: "Widgety", install: "Instalacja", guide: "Instrukcja" },
+    nav: { widgets: "Widgety", install: "Instalacja", guide: "Pomoc" },
     tongues: "Język",
     h1: "Cały Twój homelab na jednej stronie",
     lede: "SPDpage to dashboard na własnym serwerze: skróty, liczby na żywo z Twoich aplikacji, stan każdej maszyny i każdego dysku. Wszystko ustawiasz w przeglądarce.",
