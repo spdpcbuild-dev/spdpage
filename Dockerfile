@@ -45,6 +45,8 @@ COPY --link --chown=1000:1000 /public ./public/
 # A fresh container needs the templates even when the CI build has no config directory.
 COPY --link --chown=1000:1000 /src/skeleton ./src/skeleton/
 COPY --link --chmod=755 docker-entrypoint.sh /usr/local/bin/
+COPY --link scripts/caddy-export.mjs ./scripts/
+COPY --link src/spdpage/server/caddy-routes.mjs ./src/spdpage/server/
 
 # Copy only necessary files from the build stage
 COPY --link --from=builder --chown=1000:1000 /app/.next/standalone/ ./

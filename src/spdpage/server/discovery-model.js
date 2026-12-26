@@ -127,7 +127,7 @@ export function reconcile(previous, snapshot, inventory, settings, health, now, 
       if (existing.managed === id) record.managed = true;
     } else record.matched = false;
 
-    const available = health.upstream[app.upstream?.address];
+    const available = app.upstream ? health.upstream[app.upstream.address] : app.reachable;
     record.available = available === true;
     if (record.available) {
       record.firstReady ??= now;

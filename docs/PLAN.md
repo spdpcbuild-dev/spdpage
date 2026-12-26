@@ -96,7 +96,7 @@ Do sprawdzenia u właściciela:
 
 - [ ] **Wykrywanie aplikacji z Caddy i automatyczne zakładki** (A18), opis niżej.
 - [ ] **Edycja zakładek z panelu zakładek** (A19): ikona koła zębatego, komentarz z IP:port, powiadomienia o dodanych zakładkach.
-- [ ] **Diagnostyka** (A08): widok w ustawieniach, stan PSN i Portainera, raport bez danych prywatnych. Kod w [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1), testy zielone, jeszcze nie na dev.
+- [ ] **Diagnostyka** (A08): widok w ustawieniach, stan PSN i Portainera, raport bez danych prywatnych. Kod z [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1) (`87da583c`) przeszedł testy. PR zamknięty bez scalenia, jeszcze nie na dev.
 - [ ] **Kontrolka stanu na kaflu** (A08), spokojny komunikat zamiast błędu API, wiek ostatniego odczytu.
 - [ ] **Bezpieczne pierwsze hasło** (A10), bez zmian dla obecnych instalacji.
 - [ ] **Poprawki z używania 1.0.6 i części 1**, także na prawdziwym telefonie (A15). Zrobione 26 grudnia, na dev w commicie `d2a517c1`: pusta strona domowników odsyła po kafle do ustawień, a nie do edytora, w sześciu językach. Właściciel wdraża ją u siebie 26 grudnia 2026.
@@ -136,7 +136,7 @@ Wykrywanie z Caddy to największa część tej wersji. Jeśli zostaną zadania d
 
 ### Wykrywanie aplikacji z Caddy • jak ma działać
 
-Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa systemowa, panel Caddy UI bez zmian. Wpis reverse proxy dodaje zewnętrzna automatyzacja, poza SPDpage.
+Zlecenie właściciela z 26 grudnia 2026. Rozwiązanie uniwersalne. Dwa hosty Docker, Caddy jako usługa systemowa i niezmieniony panel Caddy UI to scenariusz odbioru u właściciela. Obsłużyć też instalacje bez panelu i systemd, w tym Caddy w kontenerze oraz konfigurację bez API. Nie zakładać stałej liczby hostów, domen, ścieżek, portu administracyjnego ani sposobu uruchomienia. Wpis reverse proxy dodaje zewnętrzna automatyzacja, poza SPDpage.
 
 **Źródło (A18)**
 
@@ -189,11 +189,12 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - [ ] Powiadomienia: jedna wiadomość na aktywny kanał po zapisaniu zakładki, właściwy język, propozycja widgetu tylko gdy dostępny, brak duplikatów po skanie i restarcie, działanie bez otwartej strony.
 - [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
 
-**Stan prac A18/A19 (26.12.2026)** — [PR #2](https://github.com/spdpcbuild-dev/spdpage/pull/2), draft na bazie `8da9672d`. Pierwszy run 51967511069 nie przeszedł lint, poprawkę potwierdził run 51968497300. Runy 51969708211 i 51970281165 zakończyły sprawdzenie PR sukcesem (lint, testy, build, bez publikacji). Lokalna regresja rewizji `8444849` obejmowała 2333 zaliczone testy.
+**Stan prac A18/A19 (26.12.2026)** — [PR #2](https://github.com/spdpcbuild-dev/spdpage/pull/2), draft na bazie `8da9672d`. Pierwszy run 51967511069 nie przeszedł lint, poprawkę potwierdził run 51968497300. Runy 51969708211 i 51970281165 zakończyły sprawdzenie PR sukcesem (lint, testy, build, bez publikacji). Run 51972095444 dla `65b451e6` przeszedł lint, 2341 testów i build kontrolny.
 
 - Adapter plikowy zaadaptowanego JSON Caddy tylko do odczytu, opcjonalne dopasowanie Docker/Portainer, historia, zapisy i archiwizacja przez edytor, prywatne komentarze, propozycje widgetów i trzy kanały powiadomień. Pierwszy skan czeka na decyzję o brakujących wpisach zgodnie z propozycją poniżej.
 - Kolejna poprawka w PR obejmuje dopasowanie zakładek IP przed konwersją na DNS, kopiowanie samego adresu z notatki, zabezpieczenie przed przyjęciem widgetu ze starym adresem, ostrzeżenia w historii oraz zmianę grupy z powiadomienia. Lokalnie 181/181 testów modułów SPDpage, build aplikacji i próby w Chromium 143 na danych testowych. Sprawdzono skan, widok po odblokowaniu i po zablokowaniu edycji, kopiowanie na końcu menu, długie przytrzymanie w emulacji dotyku 390 × 844, zapis zakładki, zachowanie ręcznych zmian po skanie i przyjęcie widgetu do nowej sekcji. Dodano notatki wydania PL/EN.
-- Do weryfikacji pozostają wynik CI ostatnich zmian, rzeczywiste źródło Caddy UI, dwa hosty, integracje i dostarczenie powiadomień na serwerze właściciela, urządzenia fizyczne oraz pełna regresja wydania. Nie oznaczać jako ukończone przed spełnieniem kryteriów odbioru.
+- Potwierdzono działanie lokalnego API w instalacji odbiorowej. Opcjonalny eksporter obsługuje lokalny port, gniazdo Unix oraz zaadaptowany JSON z pliku lub standardowego wejścia. SPDpage czyta wydzielony katalog tylko do odczytu. Przerwa w eksporcie zeruje odliczanie do czyszczenia. Dla usługi podanej z nazwy można sprawdzić dostępność z sieci Caddy bez zgadywania IP.
+- Do weryfikacji pozostają wynik CI ostatnich zmian, odczyt rzeczywistych tras przez eksporter, dwa hosty, integracje i dostarczenie powiadomień na serwerze właściciela, urządzenia fizyczne oraz pełna regresja wydania. Nie oznaczać jako ukończone przed spełnieniem kryteriów odbioru.
 
 **Do potwierdzenia przez właściciela**
 

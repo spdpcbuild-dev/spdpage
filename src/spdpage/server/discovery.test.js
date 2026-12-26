@@ -5,6 +5,8 @@ import { join } from "path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { collectRoutes, MAX_AGE } from "./caddy-routes.mjs";
+
 let folder;
 let source;
 let listener;
@@ -114,6 +116,32 @@ describe("discovery with YAML files", () => {
     expect(raw("bookmarks.yaml")).not.toContain("photos.example.test");
     expect(raw("bookmarks.yaml")).toContain("manual.example.test");
     discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
+    expect(raw("bookmarks.yaml")).toContain("photos.example.test");
+  });
+  it("starts cleanup over when exports stopped between scans and reports expired data", async () => {
+    const { saveDiscovery, scanDiscovery } = await import("./discovery");
+    writeFileSync(configPath("bookmarks.yaml"), "[]\n");
+    saveDiscovery({ enabled: true, cleanup: true, cleanupHours: 1 });
+    const now = Date.now();
+    const publish = (name, since, at = now) =>
+      writeFileSync(
+        source,
+        JSON.stringify({
+          ...collectRoutes(caddy(name)),
+          spdpageExport: { version: 1, at, since },
+        }),
+      );
+    publish("photos.example.test", now - 1000);
+    await scanDiscovery(now, { force: true, addAll: true });
+    expect(raw("bookmarks.yaml")).toContain("photos.example.test");
+    publish("other.example.test", now - 1000);
+    await scanDiscovery(now + 1, { force: true });
+    publish("other.example.test", now);
+    const restart = await scanDiscovery(now + 3600002, { force: true });
+    expect(restart.archive).toEqual([]);
+    publish("other.example.test", now - MAX_AGE - 50, now - MAX_AGE - 50);
+    const expired = await scanDiscovery(now + 3600003, { force: true });
+    expect(expired.last.status).toBe("staleSource");
     expect(raw("bookmarks.yaml")).toContain("photos.example.test");
   });
   it("archives a widget attached to a manual tile without removing the tile, and restores it", async () => {

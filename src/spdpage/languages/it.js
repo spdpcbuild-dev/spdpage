@@ -37,6 +37,7 @@ export const text = {
   discoveryHistory: "Cronologia scansioni",
   discovery_ok: "Scansione riuscita",
   discovery_invalidSource: "Origine Caddy non valida o inaccessibile",
+  discovery_staleSource: "Esportazione Caddy scaduta. Controlla il servizio di esportazione.",
   discovery_emptySource: "Origine Caddy vuota",
   discovery_invalidDashboard: "Configurazione dashboard non valida",
   discovery_scanFailed: "Scansione fallita",

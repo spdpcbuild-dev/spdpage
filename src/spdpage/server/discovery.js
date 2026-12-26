@@ -423,8 +423,9 @@ export async function scanDiscovery(now = Date.now(), { force = false, add, addA
       const plan = reconcile(fresh, snapshot, edit.inventory(), config, health, now, {
         add,
         addAll,
-        resetAbsence: run.first || fresh.last?.status !== "ok",
+        resetAbsence: run.first || fresh.last?.status !== "ok" || (fresh.exportSince ?? null) !== snapshot.since,
       });
+      plan.state.exportSince = snapshot.since;
       return applyScan(edit, plan, snapshot, current, config, now);
     });
     boundedHistory(result, {
@@ -442,7 +443,7 @@ export async function scanDiscovery(now = Date.now(), { force = false, add, addA
     resetAbsence(failed);
     boundedHistory(failed, {
       at: now,
-      status: ["invalidSource", "emptySource", "invalidDashboard", "noSource"].includes(error.message)
+      status: ["invalidSource", "staleSource", "emptySource", "invalidDashboard", "noSource"].includes(error.message)
         ? error.message
         : "scanFailed",
     });

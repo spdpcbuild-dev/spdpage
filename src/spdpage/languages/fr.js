@@ -38,6 +38,7 @@ export const text = {
   discoveryHistory: "Historique des scans",
   discovery_ok: "Scan réussi",
   discovery_invalidSource: "Source Caddy invalide ou inaccessible",
+  discovery_staleSource: "Export Caddy expiré. Vérifiez le service d’export.",
   discovery_emptySource: "Source Caddy vide",
   discovery_invalidDashboard: "Configuration du tableau de bord invalide",
   discovery_scanFailed: "Échec du scan",

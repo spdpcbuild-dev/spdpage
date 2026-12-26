@@ -37,6 +37,7 @@ export const text = {
   discoveryHistory: "Historial de escaneos",
   discovery_ok: "Escaneo correcto",
   discovery_invalidSource: "Origen Caddy inválido o inaccesible",
+  discovery_staleSource: "La exportación de Caddy ha caducado. Comprueba el exportador.",
   discovery_emptySource: "Origen Caddy vacío",
   discovery_invalidDashboard: "Configuración del panel inválida",
   discovery_scanFailed: "Error de escaneo",
