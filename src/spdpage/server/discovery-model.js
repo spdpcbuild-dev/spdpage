@@ -79,7 +79,10 @@ export function reconcile(previous, snapshot, inventory, settings, health, now, 
         !seen.has(record.id) &&
         record.aliases.some((alias) => app.aliases.includes(alias)),
     );
-    const id = former?.id ?? discoveryId(app.sourceId, app.dns);
+    let id = former?.id ?? discoveryId(app.sourceId, app.dns);
+    // The old primary alias can later point to a different application while its original record
+    // survives under another alias. Never reuse that record's ownership marker.
+    if (!former && state.records[id]) id = discoveryId(app.sourceId, `${app.dns}\0${app.upstream?.address ?? app.url}`);
     const record = state.records[id] ?? {
       id,
       sourceId: app.sourceId,
@@ -88,7 +91,14 @@ export function reconcile(previous, snapshot, inventory, settings, health, now, 
       suppressed: false,
       baseline: firstScan,
     };
-    Object.assign(record, { aliases: app.aliases, dns: app.dns, url: app.url, upstream: app.upstream, lastSeen: now });
+    Object.assign(record, {
+      aliases: app.aliases,
+      dns: app.dns,
+      url: app.url,
+      upstream: app.upstream,
+      metadata: app.metadata,
+      lastSeen: now,
+    });
     state.records[id] = record;
     seen.add(id);
     const existing = bookmarks.find((entry) => entry.managed === id || app.aliases.includes(hostname(entry.href)));
@@ -111,7 +121,7 @@ export function reconcile(previous, snapshot, inventory, settings, health, now, 
       !existing &&
       !record.suppressed &&
       !record.archivedAt &&
-      record.available &&
+      (record.available || (manual.has(id) && !app.upstream)) &&
       (explicit || (settings.bookmarks && !record.baseline && due))
     ) {
       actions.push({ type: "add", id, app });

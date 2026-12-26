@@ -116,4 +116,67 @@ describe("discovery with YAML files", () => {
     discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
     expect(raw("bookmarks.yaml")).toContain("photos.example.test");
   });
+  it("archives a widget attached to a manual tile without removing the tile, and restores it", async () => {
+    const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
+    const { revision } = await import("./config-files");
+    writeFileSync(configPath("bookmarks.yaml"), "[]\n");
+    writeFileSync(
+      configPath("services.yaml"),
+      "- Manual:\n    - Existing tile:\n        href: https://netdata.example.test\n        description: Preserve me\n",
+    );
+    writeFileSync(source, JSON.stringify(caddy("netdata.example.test")));
+    saveDiscovery({ enabled: true, widgets: "auto", widgetGroup: "Monitoring", cleanup: true, cleanupHours: 1 });
+    const now = Date.now();
+    await scanDiscovery(now, { force: true });
+    await scanDiscovery(now + 1, { force: true, addAll: true });
+    expect(raw("services.yaml")).toContain("type: netdata");
+    expect(raw("services.yaml")).toContain("spdpageDiscoveryWidgetId:");
+    writeFileSync(source, JSON.stringify(caddy("remaining.example.test")));
+    saveDiscovery({ enabled: true, bookmarks: false, cleanup: true, cleanupHours: 1 });
+    await scanDiscovery(now + 2, { force: true });
+    const archived = await scanDiscovery(now + 3600003, { force: true });
+    expect(archived.archive).toHaveLength(1);
+    expect(raw("services.yaml")).toContain("Preserve me");
+    expect(raw("services.yaml")).not.toContain("type: netdata");
+    discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
+    expect(raw("services.yaml")).toContain("type: netdata");
+    expect(raw("services.yaml")).toContain("Preserve me");
+  });
+
+  it("sends one notification per configured channel after saving, and no duplicates after a restart", async () => {
+    const { saveDiscovery, scanDiscovery } = await import("./discovery");
+    const { saveAlerts } = await import("./alerts");
+    const sent = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url, init) => {
+        expect(raw("bookmarks.yaml")).toContain("netdata.example.test");
+        sent.push(JSON.parse(init.body));
+        return new Response("{}", { status: 200 });
+      }),
+    );
+    try {
+      writeFileSync(configPath("settings.yaml"), "title: Test\nlanguage: pl\n");
+      writeFileSync(configPath("bookmarks.yaml"), "[]\n");
+      writeFileSync(source, JSON.stringify(caddy("netdata.example.test")));
+      saveAlerts({
+        ntfy: { on: true, url: "https://notify.example.test", topic: "test", token: "" },
+        discord: { on: true, url: "https://discord.com/api/webhooks/123/fake" },
+        telegram: { on: true, token: "123:abcdefghijklmnopqrstuv", chat: "123" },
+      });
+      saveDiscovery({ enabled: true });
+      const now = Date.now();
+      await scanDiscovery(now, { force: true });
+      expect(sent).toHaveLength(0);
+      await scanDiscovery(now + 1, { force: true, addAll: true });
+      expect(sent).toHaveLength(3);
+      expect(JSON.stringify(sent)).toContain("Wykryto");
+      expect(JSON.stringify(sent)).not.toContain("127.0.0.1");
+      delete globalThis.__spdpage;
+      await scanDiscovery(now + 2, { force: true });
+      expect(sent).toHaveLength(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

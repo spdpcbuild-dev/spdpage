@@ -1,4 +1,5 @@
 export const text = {
+  discoveryManaged: "Géré automatiquement",
   discovery_invalidState: "État de détection endommagé. Restaurez une sauvegarde vérifiée avant le scan.",
   discoveryNewGroup: "Nouvelle section",
   discoveryAddWidget: "Ajouter le widget de l’application",

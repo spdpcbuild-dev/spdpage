@@ -71,6 +71,7 @@ export function BookmarkTools({ bookmark, editing, controls }) {
   if (!controls.unlocked) return null;
   return (
     <>
+      {editing && controls.managed && <span className="sp-hint">{text("discoveryManaged")}</span>}
       {editing && (
         <button
           type="button"

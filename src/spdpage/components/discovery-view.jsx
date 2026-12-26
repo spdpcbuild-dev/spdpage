@@ -204,12 +204,18 @@ export default function DiscoveryView() {
               {text("discoveryAddAll")}
             </button>
           )}
-          {info.pending.map(({ id, dns, address }) => (
+          {info.pending.map(({ id, dns, address, metadata, available }) => (
             <div className="sp-row" key={id}>
               <span>
-                {dns} · {address}
+                {dns} · {address ?? text("none")}
+                {metadata && ` · ${[metadata.host, metadata.stack, metadata.container].filter(Boolean).join(" / ")}`}
               </span>
-              <button type="button" className="sp-button" disabled={busy} onClick={() => action({ action: "add", id })}>
+              <button
+                type="button"
+                className="sp-button"
+                disabled={busy || (!available && Boolean(address))}
+                onClick={() => action({ action: "add", id })}
+              >
                 {text("discoveryAdd")}
               </button>
             </div>

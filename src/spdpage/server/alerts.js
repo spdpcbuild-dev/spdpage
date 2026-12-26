@@ -310,7 +310,10 @@ export async function sendDiscoveryAlert(channel, notice, link = "") {
   const [detected, added, available] = discoveryLines[String(language()).slice(0, 2)] ?? discoveryLines.en;
   const clean = (value) =>
     String(value)
-      .replace(/https?:\/\/\S+|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b/g, "[…]")
+      .replace(
+        /https?:\/\/\S+|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b|\[[a-f0-9:]+\](?::\d+)?|\b(?:[a-z0-9-]+\.)+[a-z0-9-]+\b/gi,
+        "[…]",
+      )
       .slice(0, 120);
   return send(
     channel,

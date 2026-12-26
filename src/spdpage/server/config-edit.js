@@ -101,6 +101,7 @@ const kindsOf = (fields) => Object.fromEntries(fields.map(({ name, kind }) => [n
 function describe(kind, data, title) {
   const source = isObject(data) ? decode(data) : {};
   delete source.spdpageDiscoveryId;
+  delete source.spdpageDiscoveryWidgetId;
   delete source.spdpageAutoComment;
   delete source.spdpageCommentOverride;
   if (Array.isArray(source.showOn)) source.showOn = pagesOf(source).join(", ");
@@ -403,7 +404,12 @@ const actions = {
     const data = compose(kind, entry, node?.toJSON?.(), title);
     if (isMap(node)) {
       const previous = node.toJSON();
-      for (const key of ["spdpageDiscoveryId", "spdpageAutoComment", "spdpageCommentOverride"]) {
+      for (const key of [
+        "spdpageDiscoveryId",
+        "spdpageDiscoveryWidgetId",
+        "spdpageAutoComment",
+        "spdpageCommentOverride",
+      ]) {
         if (Object.hasOwn(previous, key)) data[key] = previous[key];
       }
       if (previous.comment !== data.comment && previous.spdpageAutoComment !== undefined) {
@@ -914,13 +920,14 @@ export function editDiscovery(work) {
       const document = documents[kind];
       const root = listOf(document);
       const result = [];
-      const visit = (sequence, group = "") => {
+      const visit = (sequence, parents = []) => {
+        const group = parents.at(-1) ?? "";
         sequence.items.forEach((map) => {
           if (!isMap(map) || map.items.length !== 1) throw new EditError("shape");
           const pair = map.items[0];
           const name = keyOf(pair);
           if (isSeq(pair.value) && (kind === "services" || !group)) {
-            visit(pair.value, group || name);
+            visit(pair.value, [...parents, name]);
             return;
           }
           const values = valuesOf(document, kind, pair, false);
@@ -929,13 +936,38 @@ export function editDiscovery(work) {
           result.push({
             kind,
             group,
+            parents,
             name,
             data,
             href: data.href,
             managed: data.spdpageDiscoveryId,
+            managedWidget: data.spdpageDiscoveryWidgetId,
             set(key, value) {
               if (value === undefined) values.delete(key);
               else values.set(key, encode(value));
+            },
+            restoreWidget(item) {
+              const saved = parse(protect(item.yaml));
+              if (!isMap(saved.contents) || values.has("widget")) throw new EditError("shape");
+              values.set("widget", saved.contents);
+              values.set("spdpageDiscoveryWidgetId", item.id);
+            },
+            takeWidget() {
+              const widget = values.get("widget", true);
+              if (!isMap(widget)) return null;
+              const saved = document.clone();
+              saved.contents = widget.clone();
+              values.delete("widget");
+              values.delete("spdpageDiscoveryWidgetId");
+              return {
+                kind: "widget",
+                group,
+                parents,
+                name,
+                href: data.href,
+                id: data.spdpageDiscoveryWidgetId,
+                yaml: unprotect(print(saved)),
+              };
             },
             remove() {
               const index = sequence.items.indexOf(map);
@@ -944,7 +976,7 @@ export function editDiscovery(work) {
               const saved = document.clone();
               saved.contents = saved.createNode([]);
               saved.contents.add(map.clone());
-              return { kind, group, yaml: unprotect(print(saved)) };
+              return { kind, group, parents, yaml: unprotect(print(saved)) };
             },
           });
         });
@@ -956,22 +988,26 @@ export function editDiscovery(work) {
     if (!kinds.includes(kind)) throw new EditError("shape");
     const document = documents[kind];
     const root = listOf(document);
-    const title = cleanName(group);
-    let target = root.items.find((map) => isMap(map) && nameOf(map) === title);
-    if (!target) {
-      target = newMap(document, title, []);
-      root.add(target);
+    let sequence = root;
+    for (const name of Array.isArray(group) ? group : [group]) {
+      const title = cleanName(name);
+      let target = sequence.items.find((map) => isMap(map) && nameOf(map) === title);
+      if (!target) {
+        target = newMap(document, title, []);
+        sequence.add(target);
+      }
+      if (!isSeq(target.items[0].value)) throw new EditError("shape");
+      sequence = target.items[0].value;
     }
-    if (!isSeq(target.items[0].value)) throw new EditError("shape");
-    target.items[0].value.add(node);
+    sequence.add(node);
   };
   const add = (kind, group, name, data) =>
     put(kind, group, newMap(documents[kind], cleanName(name), encode(kind === "bookmarks" ? [data] : data)));
-  const restore = ({ kind, group, yaml }) => {
+  const restore = ({ kind, group, parents, yaml }) => {
     const saved = parse(protect(yaml));
     if (!isSeq(saved.contents) || saved.contents.items.length !== 1 || !isMap(saved.contents.items[0]))
       throw new EditError("shape");
-    put(kind, group, saved.contents.items[0]);
+    put(kind, parents?.length ? parents : group, saved.contents.items[0]);
   };
   const result = work({ inventory, add, restore });
   const changes = {};

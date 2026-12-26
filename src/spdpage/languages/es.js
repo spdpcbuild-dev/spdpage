@@ -1,4 +1,5 @@
 export const text = {
+  discoveryManaged: "Gestionado automáticamente",
   discovery_invalidState: "Estado de detección dañado. Restaure una copia verificada antes de escanear.",
   discoveryNewGroup: "Nueva sección",
   discoveryAddWidget: "Añadir widget de aplicación",

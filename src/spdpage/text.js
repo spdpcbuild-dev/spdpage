@@ -4,6 +4,7 @@ import { createContext, useContext, useMemo } from "react";
 import { translations } from "./languages";
 
 export const en = {
+  discoveryManaged: "Managed automatically",
   discovery_invalidState: "Discovery state is damaged. Restore a verified backup before scanning.",
   discoveryNewGroup: "New section",
   discoveryAddWidget: "Add application widget",
@@ -707,6 +708,7 @@ export const en = {
 };
 
 export const pl = {
+  discoveryManaged: "Zarządzana automatycznie",
   discovery_invalidState: "Uszkodzony stan wykrywania. Przywróć sprawdzoną kopię przed skanowaniem.",
   discoveryNewGroup: "Nowa sekcja",
   discoveryAddWidget: "Dodaj widget aplikacji",

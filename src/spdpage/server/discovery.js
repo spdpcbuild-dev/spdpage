@@ -6,12 +6,13 @@ import { activeDiscoveryChannels, sendDiscoveryAlert } from "./alerts";
 import { readCaddy, sourceConfigured } from "./caddy-source";
 import { editDiscovery, overview } from "./config-edit";
 import { revision, writeFiles } from "./config-files";
+import { enrichApplications, readEnrichment } from "./discovery-enrichment";
 import { emptyDiscovery, endpointOf, hostname, normalizeDiscovery, reconcile, resetAbsence } from "./discovery-model";
 import { hostConfigs, readHosts } from "./hosts";
 import { matchName } from "./icons";
 import { shared } from "./shared";
 import { DATA_DIR, readJson, writeAtomic } from "./store";
-import { EditError } from "./yaml-text";
+import { EditError, parse, protect } from "./yaml-text";
 
 import { whatIs } from "spdpage/link-topics";
 import { propose, readLinks } from "spdpage/sort-links";
@@ -27,6 +28,7 @@ const state = () => {
     const saved = JSON.parse(readFileSync(STATE_FILE, "utf8"));
     if (
       !saved ||
+      !saved.records ||
       typeof saved.records !== "object" ||
       Array.isArray(saved.records) ||
       !Array.isArray(saved.history) ||
@@ -87,7 +89,7 @@ function probe(upstream) {
   });
 }
 
-async function healthOf(snapshot, previous, hosts) {
+async function healthOf(snapshot, previous, hosts, healthyHosts = []) {
   const upstreams = [
     ...new Map(
       [...snapshot.applications, ...Object.values(previous.records)]
@@ -117,6 +119,7 @@ async function healthOf(snapshot, previous, hosts) {
     // A monitor on a different IP, a DNS-only monitor or a locally monitored container is not proof of host health.
     if (matches.length === 1)
       host[target.address] = readings.find(({ id }) => id === matches[0].index)?.online === true;
+    else if (!matches.length && healthyHosts.includes(ip)) host[target.address] = true;
   });
   return { upstream, host };
 }
@@ -141,7 +144,7 @@ const abbr = (name) => {
 };
 
 function details(app, current, config) {
-  const name = prettyName(app);
+  const name = app.metadata?.service && matchName(app.metadata.service) ? app.metadata.service : prettyName(app);
   const { groups, links } = readLinks(current.bookmarks);
   const found = whatIs({ name, href: app.url });
   const candidate = { key: "candidate", from: -1, name, topic: found?.topic ?? null };
@@ -155,12 +158,14 @@ function details(app, current, config) {
 }
 
 function widgetFor(app) {
-  const name = app.dns.split(".")[0].replace(/-/g, "");
+  const names = [app.dns.split(".")[0], app.metadata?.service, app.metadata?.container]
+    .filter(Boolean)
+    .map((value) => value.toLowerCase().replace(/[^a-z0-9]/g, ""));
   // Only an exact registered application name (or title), never a fuzzy match on a similarly named service.
   const found = Object.entries(options).filter(([id, option]) =>
-    [id, option.title].some((value) => value.toLowerCase().replace(/[^a-z0-9]/g, "") === name),
+    [id, option.title].some((value) => names.includes(value.toLowerCase().replace(/[^a-z0-9]/g, ""))),
   );
-  if (found.length !== 1 || !app.upstream) return null;
+  if (found.length !== 1 || !app.upstream || !found[0][1].options?.some(({ name }) => name === "url")) return null;
   const [type, option] = found[0];
   const required = (option.options ?? []).filter((field) => !field.optional);
   return { type, url: app.upstream.url, complete: required.every(({ name: key }) => key === "url") };
@@ -182,7 +187,13 @@ function fillComments(entries, applications) {
     if (matches.length !== 1 || !matches[0].upstream) continue;
     const comment = matches[0].upstream.address;
     const { data } = entry;
-    if (data.spdpageCommentOverride || (data.comment && data.comment !== data.spdpageAutoComment)) continue;
+    if (data.spdpageCommentOverride) continue;
+    if (data.spdpageAutoComment !== undefined && data.comment !== data.spdpageAutoComment) {
+      entry.set("spdpageAutoComment", undefined);
+      entry.set("spdpageCommentOverride", true);
+      continue;
+    }
+    if (data.comment && data.comment !== data.spdpageAutoComment) continue;
     if (data.comment !== comment) {
       entry.set("comment", comment);
       entry.set("spdpageAutoComment", comment);
@@ -209,12 +220,23 @@ function addWidget(edit, record, group, supplied = {}) {
   for (const field of definition.options ?? []) {
     if (field.name === "url") continue;
     const input = supplied[field.name];
-    if (typeof input === "string" && input.trim()) values[field.name] = input.trim().slice(0, 2000);
-    else if (!field.optional) return false;
+    if (typeof input === "string" && input.trim()) {
+      const value = input.trim().slice(0, 2000);
+      if (field.kind === "number") {
+        if (!Number.isFinite(Number(value))) return false;
+        values[field.name] = Number(value);
+      } else if (field.kind === "boolean") {
+        if (!["true", "false"].includes(value)) return false;
+        values[field.name] = value === "true";
+      } else if (field.kind === "yaml") {
+        values[field.name] = parse(protect(value)).toJS();
+      } else values[field.name] = value;
+    } else if (!field.optional) return false;
   }
   if (known) {
     // Don't claim ownership of a user's pre-existing tile just because a widget was added to it.
     known.set("widget", { type: proposal.type, ...values });
+    known.set("spdpageDiscoveryWidgetId", record.id);
   } else
     edit.add("services", group, record.name, {
       href: record.url,
@@ -276,10 +298,11 @@ function applyScan(edit, result, snapshot, current, config, now) {
         delivery: Object.fromEntries(activeDiscoveryChannels().map((channel) => [channel, { tries: 0 }])),
       });
     } else if (action.type === "archive") {
-      record.archive = edit
-        .inventory()
-        .filter(({ managed }) => managed === record.id)
-        .map((entry) => entry.remove());
+      record.archive = edit.inventory().flatMap((entry) => {
+        if (entry.managed === record.id) return [entry.remove()];
+        if (entry.managedWidget === record.id) return [entry.takeWidget()].filter(Boolean);
+        return [];
+      });
     }
   }
   next.notices = next.notices.slice(0, 100);
@@ -323,14 +346,18 @@ export function publicDiscovery() {
     last: data.last,
     history: data.history,
     pending: (data.last?.status === "ok" ? records : [])
-      .filter((record) => !record.matched && !record.suppressed && !record.archivedAt && record.available)
-      .map(({ id, dns, url, upstream, firstReady, baseline }) => ({
+      .filter(
+        (record) => !record.matched && !record.suppressed && !record.archivedAt && record.lastSeen === data.last?.at,
+      )
+      .map(({ id, dns, url, upstream, firstReady, baseline, metadata, available }) => ({
         id,
         dns,
         url,
         address: upstream?.address,
         firstReady,
         baseline,
+        metadata,
+        available,
       })),
     archive: records
       .filter(
@@ -373,7 +400,9 @@ export async function scanDiscovery(now = Date.now(), { force = false, add, addA
   run.busy = true;
   try {
     const snapshot = readCaddy();
-    const health = await healthOf(snapshot, before, hosts);
+    const enrichment = await readEnrichment();
+    snapshot.applications = enrichApplications(snapshot.applications, enrichment.entries);
+    const health = await healthOf(snapshot, before, hosts, enrichment.healthyHosts);
     // Read the latest state and YAML after the async probes; no stale editor paths or file writes.
     const current = overview();
     if (Object.keys(current.broken).length) throw new Error("invalidDashboard");
@@ -436,6 +465,10 @@ export function discoveryAction(input) {
       if (!entry.data.comment) {
         entry.set("comment", record.upstream.address);
         entry.set("spdpageAutoComment", record.upstream.address);
+      } else if (!String(entry.data.comment).includes(record.upstream.address)) {
+        entry.set("comment", `${entry.data.comment} · ${record.upstream.address}`);
+        entry.set("spdpageAutoComment", undefined);
+        entry.set("spdpageCommentOverride", true);
       }
       record.conversions = record.conversions.filter(
         ({ kind, group, name }) => kind !== input.kind || group !== input.group || name !== input.name,
@@ -450,10 +483,23 @@ export function discoveryAction(input) {
     } else if (input.action === "restore" && record.archive?.length) {
       if (Date.now() - record.archivedAt >= 30 * 24 * 60 * 60 * 1000) throw new EditError("shape");
       if (
-        edit.inventory().some(({ managed, href }) => managed === record.id || record.aliases.includes(hostname(href)))
+        edit
+          .inventory()
+          .some(
+            ({ kind, managed, href }) =>
+              managed === record.id || (kind === "bookmarks" && record.aliases.includes(hostname(href))),
+          )
       )
         throw new EditError("exists");
-      record.archive.forEach(edit.restore);
+      record.archive.forEach((item) => {
+        if (item.kind !== "widget") edit.restore(item);
+        else {
+          const candidates = edit.inventory().filter(({ kind, href }) => kind === "services" && href === item.href);
+          if (candidates.length !== 1 || candidates[0].data.widget) throw new EditError("exists");
+          // Restore only the archived widget into the original shortcut, leaving its other settings alone.
+          candidates[0].restoreWidget(item);
+        }
+      });
       delete record.archive;
       delete record.archivedAt;
       record.suppressed = false;
