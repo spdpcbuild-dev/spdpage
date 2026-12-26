@@ -2,7 +2,7 @@
 
 Stan na 26 grudnia 2026 · [Start dla Claude’a](HANDOVER.md) · [Ustalenia](ROADMAP.md)
 
-[Harmonogram 1.0.7 i przydziały](PLAN-1.0.7.md) mają pierwszeństwo. ChatGPT rozpoczął etap 1 na dev z 48800757. Zakres obejmuje package.json, workflow obrazu i testów, wymagania, notatki oraz procedurę lokalnego buildu. Claude może równolegle przygotować stany widgetów i MikroTik Manager. Zmiany wspólnych plików wcześniej uzgodnić.
+[Harmonogram 1.0.7 i przydziały](PLAN-1.0.7.md) mają pierwszeństwo. Etap 1 na dev do f236d116. Zakres obejmuje package.json, workflow obrazu i testów, wymagania, notatki oraz procedurę lokalnego buildu. Claude może równolegle przygotować stany widgetów i MikroTik Manager. Zmiany wspólnych plików wcześniej uzgodnić.
 
 Poniższe identyfikatory służą koordynacji. Nie są numerami wydań ani zgłoszeniami GitHub. „Plan” wskazuje proponowanego prowadzącego, bez rozpoczęcia implementacji. Priorytet zachowują wcześniej zaplanowane wersje.
 
@@ -15,7 +15,7 @@ Poniższe identyfikatory służą koordynacji. Nie są numerami wydań ani zgło
 | A05 | W toku | ChatGPT | [Wydania](RELEASE-PROCESS.md). Najpierw próba promocji bez wpływu na latest. |
 | A06 | Plan | ChatGPT | Ocenić granice modułów i miejsca konfliktów z Homepage. Testować najpierw, wydzielać stopniowo. |
 | A07 | Plan | ChatGPT | Prototyp statycznego demo na wspólnych komponentach. Sprawdzić edycję, reset, izolację danych, ścieżki pod GitHub Pages i zgodność mobilną. |
-| A08 | Plan | Claude z przeglądem ChatGPT | Ujednolicić kontrolki, komunikaty i diagnostykę. Potwierdzić obsługę dotyku, klawiatury, wygaśnięcia tokenu i powrotu usługi. |
+| A08 | W toku | ChatGPT • diagnostyka, Claude • kontrolki | Ujednolicić kontrolki, komunikaty i diagnostykę. Potwierdzić obsługę dotyku, klawiatury, wygaśnięcia tokenu i powrotu usługi. |
 | A09 | Plan | Wspólnie | Rozwinąć kreator. ChatGPT proponuje odczyt Portainera i deduplikację, Claude widok sugestii i grupowanie. Uzgodnić format danych przed równoległą pracą. |
 | A10 | Plan | Wspólnie | Bezpieczny pierwszy start, wybór zapamiętania, 2FA i GitHub OAuth. Przetestować zachowanie obecnych instalacji oraz odzyskiwanie dostępu. |
 | A11 | Plan 1.0.7 | Claude | Kolejne integracje zgodnie z obecnym planem. Weryfikować brak duplikacji widgetów Homepage. |
@@ -48,3 +48,7 @@ Rozróżniać potwierdzenie autora, potwierdzenie społeczności i brak weryfika
 ## Format kolejnego wpisu
 
 ID • status • prowadzący i recenzent • SHA bazowe • gałąź lub PR • zakres plików • wykonane testy i dowody • ograniczenia • następny krok.
+
+## A08 • baza f236d116
+
+ChatGPT przygotowuje widok diagnostyki w appearance-panel, chronione API, wspólny model stanu oraz odczyt stanu w component.jsx PSN i Portainera. Testy obejmują awarię, ważność klucza, odzyskanie połączenia i prywatność raportu. Claude przejmuje kontrolki po integracji tych plików. Równolegle może pracować nad MikroTik Manager.
