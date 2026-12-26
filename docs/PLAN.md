@@ -147,6 +147,8 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - Powiadomienie mówi, co i gdzie dodano, np. „Wykryto NetMap i dodano do grupy Sieć”, z przyciskami do zmiany grupy i edycji. Zostaje na liście także po ponownym otwarciu strony, widoczne tylko z dostępem do edycji.
 - W tym samym powiadomieniu pytanie o widget, jeśli SPDpage ma go dla tej aplikacji: właściwy typ, wybór istniejącej lub nowej sekcji albo odrzucenie. Formularz ma już wpisany adres IP:port, więc widget nie zależy od DNS. Klucze wpisuje użytkownik. Widget nigdy nie dodaje się sam, a odrzucone pytanie nie wraca.
 
+- Po skutecznym zapisie automatycznej zakładki wysłać jedno powiadomienie Discord z nazwą aplikacji, grupą, informacją o dostępnym dedykowanym widgecie i odnośnikiem do SPDpage. Widget dodaje użytkownik, nie automat. Wysyłka po stronie serwera także bez otwartej strony, w wybranym języku (sześć języków). Opcjonalne zdarzenia: dodanie widgetu, potwierdzona zmiana adresu lub usunięcie aplikacji, nieudany zapis zakładki. Deduplikacja po skanie i restarcie, ograniczone ponawianie webhooka; błąd wysyłki nie cofa zapisu. Bez sekretów i prywatnych adresów bez zgody.
+
 **Odbiór**
 
 - [ ] Nowa aplikacja na każdym z dwóch hostów, także o podobnej nazwie, daje jedną zakładkę z właściwym IP:port.
@@ -158,6 +160,7 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - [ ] Zakładka pojawia się dopiero po ustawionym czasie. Restart SPDpage i aktualizacja kontenera nie zerują oczekiwania.
 - [ ] Istniejące zakładki i skróty z adresem DNS dostają IP:port, wpisy bez odpowiednika w Caddy i z własnym komentarzem zostają bez zmian. Cofnięcie przywraca stan sprzed uzupełnienia.
 - [ ] Propozycja widgetu: przyjęta, odrzucona, nowa sekcja.
+- [ ] Discord: jedna wiadomość po zapisaniu zakładki, właściwy język, propozycja widgetu tylko gdy dostępny, brak duplikatów po skanie i restarcie, działanie bez otwartej strony.
 - [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
 
 **Do potwierdzenia przez właściciela**
@@ -209,6 +212,11 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 
 - Historia hostów z 7 i 30 dni oraz prognoza zapełnienia dysku.
 - Powiadomienia o aplikacjach, nie tylko o hostach, z ciszą nocną.
+- Centralny mechanizm zdarzeń na serwerze, niezależny od otwartej strony, dla wszystkich monitorowanych usług i widgetów, także odziedziczonych z Homepage. Rozróżniać dostępność aplikacji, stan kontenera/hosta i stan API widgetu. Błąd API, 401/403, limit zapytań, brak danych lub pojedynczy timeout nie oznacza awarii aplikacji.
+- Stany: pierwszy odczyt/nieznany, sprawny, chwilowa niedostępność, ostrzeżenie, potwierdzona awaria, powrót. Potwierdzać awarię kolejnymi próbami i konfigurowalnym czasem (propozycja 30/60/120 s, domyślnie 60 s). Pojedynczy błąd bez potwierdzenia nie wysyła alertu. Powrót zgłaszać tylko po uprzednio zgłoszonej awarii lub ostrzeżeniu. Pierwszy odczyt nie jest zmianą stanu.
+- Kategorie włączane indywidualnie: awaria/powrót usługi, ostrzeżenie/błąd/powrót widgetu, zatrzymanie/uruchomienie/unhealthy kontenera, utrata/powrót hosta Docker, autodetekcja i zakładki A19, dostępność widgetu, aktualizacja SPDpage, progi CPU/RAM/dysku, wygasający SSL, błędy konfiguracji i kopii (jeśli źródło dostarcza wiarygodne dane).
+- Wysyłać tylko przy zmianie potwierdzonego stanu, nie przy każdym odczycie. Deduplikacja i trwały stan po restarcie, ograniczenie częstotliwości, agregacja alertów zależnych od niedostępnego hosta, cisza nocna, kontrolowane ponawianie webhooka. Zachować istniejące ustawienia i test powiadomień. Nie zwiększać niepotrzebnie liczby zapytań API.
+- Odbiór: pojedynczy timeout bez alertu, trwała awaria i powrót po jednym alercie, błąd autoryzacji widgetu przy działającej aplikacji, awaria hosta bez lawiny alertów, restart bez duplikatów, cisza nocna, wyłączona kategoria i sześć języków.
 
 ### 1.1.2 • Kopie, szukanie i motywy
 
