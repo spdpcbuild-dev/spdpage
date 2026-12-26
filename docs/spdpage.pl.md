@@ -8,7 +8,21 @@ SPDpage czyta tę samą konfigurację co Homepage 2.11. Żeby przejść, zmień 
 
 Otwórz **Ustawienia** kołem zębatym w stopce i wybierz motyw, tapetę, rozmycie szkła, styl ikon i układ sekcji. **Klasyczny** przywraca oryginalny wygląd Homepage, razem z `background`, `theme` i `color` z `settings.yaml`.
 
-Motyw, tapetę i styl ikon można dowolnie mieszać. Tapetę wgrasz z pliku albo pobierzesz z linku; zapisanie nowej własnej usuwa poprzednią.
+Wbudowane motywy:
+
+<!-- from the program: themes -->
+
+- **Nebula** (ciemny)
+- **Orbit** (ciemny)
+- **Aurora** (ciemny)
+- **Glass** (jasny)
+- **Sahara** (jasny)
+
+<!-- end -->
+
+Motyw ustawia też swoją tapetę. Potem tapetę, rozmycie, przygaszenie i styl ikon można dowolnie mieszać. Tapetę wgrasz z pliku albo pobierzesz z linku; zapisanie nowej własnej usuwa poprzednią. **Moje style** zapamiętują obecny wygląd pod nazwą i przywracają go jednym kliknięciem; wybrany styl można po zmianie nadpisać.
+
+Ikony w swoich kolorach mają wersję na ciemne i na jasne motywy, więc czarne logo nie ginie na ciemnym tle. Dotyczy to ikon wbudowanych w SPDpage, a nie własnych obrazków i ikon pobranych ze stron.
 
 Wygląd linków ustawisz w **Edytuj > Zakładki**, pod listą grup:
 
@@ -17,37 +31,84 @@ Wygląd linków ustawisz w **Edytuj > Zakładki**, pod listą grup:
 - W **Menu Zakładek** wszystkie linki są pod jednym przyciskiem. Jego własne ustawienia na tej samej stronie decydują, czy się rozwija, czy otwiera jako okno, i dają mu osobną kolejność.
 - **Nazwy linków** pozwalają pokazać same ikony, także na listach, które otwierają się z przycisków.
 
-**Wyszukiwarka** ma jedno miejsce: wśród widgetów nagłówka albo obok nazwy strony. W obu ma jedną z czterech wielkości: ikona, małe pole, duże pole albo cała wolna szerokość. Miejsce i wielkość wybierasz w koło zębate > **Układ strony**; są tam też **Ustawienia wyszukiwarki**, czyli wyszukiwarka, podpowiedzi i miejsce otwierania wyników. **Ctrl+K** (na Macu **⌘K**) przenosi do szukania. Ikona w polu należy do wybranej wyszukiwarki.
+**Wyszukiwarka** ma jedno miejsce, wśród widgetów nagłówka albo obok nazwy strony, i można ją też wyłączyć. W obu miejscach ma jedną z czterech wielkości: ikona, małe pole, duże pole albo cała wolna szerokość. Miejsce i wielkość wybierasz w kole zębatym > **Układ strony**; są tam też **Ustawienia wyszukiwarki**, czyli wyszukiwarka, podpowiedzi i miejsce otwierania wyników. **Ctrl+K** (na Macu **⌘K**) przenosi do szukania. Ikona w polu należy do wybranej wyszukiwarki.
 
 Gdy dodajesz skrót lub zakładkę, SPDpage szuka ikony po nazwie, po tytule strony, a w ostateczności bierze obrazek, który strona pokazuje na karcie przeglądarki. Około 4900 ikon aplikacji jest w obrazie, więc działają bez internetu.
 
-Zmiany są tylko podglądem, dopóki nie naciśniesz **Zapisz** przy zmienionym ustawieniu; zamknięcie panelu bez zapisu przywraca poprzedni wygląd. Zapis obowiązuje na wszystkich urządzeniach i wymaga hasła edycji, które wybierasz raz, w tym samym panelu. Jeśli włączone jest logowanie samego Homepage (`HOMEPAGE_AUTH_ENABLED`), wystarcza ono i hasło edycji nie jest potrzebne. **Zmień hasło** jest w koło zębate > **Język i dostęp**; pyta o obecne hasło i wylogowuje pozostałe przeglądarki. Gdy zapomnisz hasła, usuń `config/spdpage/edit-access.json` i od razu wybierz nowe: do tego czasu może je ustawić każdy, kto otworzy stronę.
+Zmiany są tylko podglądem, dopóki nie naciśniesz **Zapisz** przy zmienionym ustawieniu; zamknięcie panelu bez zapisu przywraca poprzedni wygląd. Po zapisaniu zostaje **Cofnij**, które przywraca stan sprzed zapisu. Zapis obowiązuje na wszystkich urządzeniach i wymaga hasła edycji, które wybierasz raz, w tym samym panelu. Jeśli włączone jest logowanie samego Homepage (`HOMEPAGE_AUTH_ENABLED`), wystarcza ono i hasło edycji nie jest potrzebne. **Zmień hasło** jest w kole zębatym > **Język i dostęp**; pyta o obecne hasło i wylogowuje pozostałe przeglądarki. Gdy zapomnisz hasła, usuń `config/spdpage/edit-access.json` i od razu wybierz nowe: do tego czasu może je ustawić każdy, kto otworzy stronę.
 
-**Skalowanie** w koło zębate > **Układ strony** powiększa lub zmniejsza całą stronę, jak w Windows. W wąskich oknach jest ograniczone, a telefony zachowują własną wielkość. **Zegar** w koło zębate > **Język i dostęp** ustawia 12 albo 24 godziny dla każdej godziny na stronie.
+**Skalowanie** w kole zębatym > **Układ strony** powiększa lub zmniejsza całą stronę, jak w Windows. W wąskich oknach jest ograniczone, a telefony zachowują własną wielkość. **Zegar** w kole zębatym > **Język i dostęp** ustawia 12 albo 24 godziny dla każdej godziny na stronie.
 
 **Znaczniki działania na kaflach** pokazują, czy aplikacja odpowiada: zielona lub czerwona kropka, czas odpowiedzi albo nic. Kafel bez własnej kontroli (`ping`, `siteMonitor`, Docker) jest sprawdzany pod swoim linkiem, raz na minutę, gdy strona jest otwarta. Szary kolor oznacza, że kontener nie zna tej nazwy; podaj mu serwer DNS, który zna Twoje lokalne nazwy (`dns:` w pliku compose).
 
 Pierwszy wygląd można też ustawić z góry w `settings.yaml`. Wybór zapisany w panelu ma pierwszeństwo.
 
+<!-- from the program: example -->
+
 ```yaml
 spdpage:
-  theme: orbit # nebula, orbit, glass, classic albo nazwa folderu własnego motywu
-  wallpaper: theme # theme, config, none albo builtin:nebula, planet, eclipse, dawn
+  theme: orbit # nebula, orbit, aurora, glass, sahara, classic, nazwa folderu własnego motywu
+  wallpaper: theme # theme, config, none, builtin:nebula, builtin:planet, builtin:aurora, builtin:eclipse, builtin:dawn, builtin:sahara
   blur: 16 # 0-40
   dim: 15 # 0-80
-  icons: glass # glass, flat, color
+  icons: glass # color, tile, glass, flat, tint
   layout: rows # rows, columns
-  bookmarks: above # above lub below (nad lub pod hostami, przyciski), bottom (klasycznie)
-  hosts: panel # panel, classic (widgety resources i glances zostają w nagłówku)
+  bookmarks: above # above, below, bottom
+  hosts: panel # panel, classic
 ```
 
-Cała strona jest dostępna po polsku, angielsku, niemiecku, hiszpańsku, francusku i włosku: język wybierasz w koło zębate > **Język i dostęp**. W innych językach samo Homepage tłumaczy jego społeczność, a teksty dodane przez SPDpage są po angielsku.
+<!-- end -->
+
+Cała strona jest dostępna po polsku, angielsku, niemiecku, hiszpańsku, francusku i włosku: język wybierasz w kole zębatym > **Język i dostęp**. W innych językach samo Homepage tłumaczy jego społeczność, a teksty dodane przez SPDpage są po angielsku.
 
 Widget `greeting` nie powtarza się w wierszu nagłówka: nad nim stoi nazwa strony, a powitanie z innym tekstem jest obok tej nazwy.
 
+## Wszystkie ustawienia
+
+Nazwy i możliwości dokładnie takie jak w programie, z nazwą każdego ustawienia w `appearance.json` i `settings.yaml` oraz tym, co jest ustawione na początku.
+
+<!-- from the program: settings -->
+
+### Koło zębate > Motyw i tapeta
+
+- **Motyw** (`theme`). Kolory i kształty całej strony, razem z tapetą. Do wyboru: Nebula `nebula`, Orbit `orbit`, Aurora `aurora`, Glass `glass`, Sahara `sahara`, Klasyczny `classic`. Na początku: Nebula.
+- **Tapeta** (`wallpaper`). Do wyboru: Zgodna z motywem `theme`, Mgławica `builtin:nebula`, Planeta `builtin:planet`, Zorza `builtin:aurora`, Zaćmienie `builtin:eclipse`, Świt `builtin:dawn`, Pustynia `builtin:sahara`, Bez tapety `none`. Na początku: Zgodna z motywem.
+- **Rozmycie szkła** (`blur`). Jak mocno tapeta prześwituje przez panele. Od 0 do 40. Na początku: 16.
+- **Przygaszenie tapety** (`dim`). Ułatwia czytanie tekstu na stronie. Od 0% do 80%. Na początku: 15%.
+- **Ikony** (`icons`). Wygląd ikon aplikacji. Do wyboru: Standardowe `color`, Standardowe na szkle `tile`, Białe na szkle `glass`, Białe `flat`, W kolorze motywu `tint`. Na początku: Standardowe.
+
+### Koło zębate > Układ strony
+
+- **Skalowanie** (`scale`). Wielkość całej strony: tekstu, kafli i paneli. Na telefonie strona zachowuje własny rozmiar. Od 80% do 150%. Na początku: 100%.
+- **Sekcje** (`layout`). Jedna pod drugą albo obok siebie. Do wyboru: Poziome `rows`, Kolumny `columns`. Na początku: Poziome.
+- **Kafle w sekcji** (`tiles`). Czy kafle rozciągają się do krawędzi. Do wyboru: Wypełnij całą szerokość `fill`, Równa szerokość `even`. Na początku: Wypełnij całą szerokość.
+- **Znaczniki działania na kaflach** (`status`). Zielony: aplikacja odpowiada, czerwony: nie, szary: nie da się sprawdzić. Do wyboru: Ukryj `hide`, Kropka `dot`, Czas odpowiedzi `time`. Na początku: Kropka.
+- **Wyszukiwarka** (`searchPlace`). Tylko w jednym miejscu: obok nazwy strony albo w pasku pod nią. Do wyboru: Widgety nagłówka `row`, Obok nazwy strony `name`, Brak `off`. Na początku: Widgety nagłówka.
+- **Wielkość wyszukiwarki** (`searchSize`). Sama ikona albo pole ze skrótem i ikoną wybranej wyszukiwarki. Do wyboru: Ikona `icon`, Małe pole `short`, Duże pole `large`, Cała szerokość `fill`. Na początku: Cała szerokość.
+- **Hosty** (`hosts`). Panel z wykresami albo widżety z oryginalnego Homepage. Do wyboru: Panel `panel`, Klasyczny `classic`. Na początku: Panel.
+
+### Koło zębate > Język i dostęp
+
+- **Zegar** (`clock`). Dla każdej godziny na stronie: zegara, wykresów, kalendarza i kopii. Do wyboru: Automatycznie `auto`, 24 godziny `24`, 12 godzin `12`. Na początku: Automatycznie.
+
+### Edytuj > Zakładki
+
+- **Gdzie pokazać linki** (`bookmarks`). Do wyboru: Nad hostami, jako przyciski `above`, Pod hostami, jako przyciski `below`, Klasycznie, na samym dole `bottom`. Na początku: Nad hostami, jako przyciski.
+- **Wygląd przycisków z linkami** (`linksView`). Do wyboru: Małe kafle `small`, Duże kafle `large`, Menu Zakładek `single`. Na początku: Małe kafle.
+- **Wyrównanie przycisków** (`linksAlign`). Do wyboru: Po lewej `left`, Na środku `center`, Po prawej `right`. Na początku: Po lewej.
+- **Jak otwiera się menu** (`menuOpens`). Do wyboru: Rozwija się pod przyciskiem `drop`, Jako okno `window`. Na początku: Rozwija się pod przyciskiem.
+
+### Edytuj > Hosty i dyski
+
+- **Wykresy** (`hostCharts`). Do wyboru: Ostatnie 24 godziny `day`, Na żywo `live`. Na początku: Ostatnie 24 godziny.
+- **Odświeżanie odczytów** (`hostsEvery`). Dla wszystkich hostów: procesor, pamięć, temperatura, obciążenie i wykresy na żywo. Im krócej, tym więcej pracy mają maszyny, gdy strona jest otwarta. Od 1 s do 10 s. Na początku: Zwykłe (Beszel raz na minutę).
+- **Miejsce na dyskach** (`diskSpace`). Do wyboru: Zajęte z całości `used`, Wolne z całości `free`. Na początku: Zajęte z całości.
+
+<!-- end -->
+
 ## Pierwsze uruchomienie i import
 
-Na pustej stronie sam otwiera się kreator: język i hasło edycji, pliki dotychczasowego Homepage, wygląd, ten komputer i pierwsze skróty. Każdy krok można pominąć. Otworzysz go ponownie w koło zębate > **Kreator i import**, a `SPDPAGE_NO_WIZARD=1` sprawia, że nie otwiera się sam.
+Na pustej stronie sam otwiera się kreator: język i hasło edycji, pliki dotychczasowego Homepage, wygląd, ten komputer i pierwsze skróty. Każdy krok można pominąć. Otworzysz go ponownie w kole zębatym > **Kreator i import**, a `SPDPAGE_NO_WIZARD=1` sprawia, że nie otwiera się sam.
 
 **Import z Homepage** w tym samym miejscu bierze pliki wybrane na Twoim komputerze. **Zastąp moje** wstawia je zamiast obecnych; **Dodaj brakujące** bierze tylko kafle i zakładki, których tu jeszcze nie ma. Razem z plikami możesz wybrać obrazki, które są w nich wymienione; trafiają do `config/spdpage/icons/`. Potem widzisz, których zmiennych (`HOMEPAGE_VAR_...`) i obrazków jeszcze brakuje. Jedno kliknięcie cofa cały import.
 
@@ -71,6 +132,7 @@ Wszystko o zakładkach jest w **Edytuj > Zakładki**: dodajesz link lub grupę, 
 - Każdy widget nagłówka stoi po lewej, na środku albo po prawej stronie wiersza, w wybranej kolejności. W `widgets.yaml` to `side: left`, `center` lub `right`.
 - **Link** w nagłówku (w Homepage widget `logo`) ma nazwę, adres i ikonę wybieraną tak jak przy skrócie. Dla strony internetowej brany jest jej własny obrazek.
 - Wiele widgetów pokazuje, skąd wziąć klucz API.
+- Kafle Plex, Jellyfin, Emby, qBittorrent, Immich i Portainer mają drugi wygląd: **Wygląd kafla** > **Rozszerzony: listy i obrazki**. Co pokazuje każdy z nich, opisuje [spis dodanych widgetów](added-widgets/README.pl.md).
 - Usług znalezionych przez etykiety Dockera lub Kubernetes nie ma w plikach, więc zmieniasz je tam, gdzie są zdefiniowane.
 
 ## Hosty
@@ -139,6 +201,10 @@ Oba opisuje strona [Dodane integracje](integrations.pl.md): [stan dysków (SMART
 
 **Edytuj > Notatki** dodaje notatki do strony. Tworzą osobną sekcję, z przełącznikiem jak inne; przeciągnij ją albo wybierz jej miejsce w tym samym formularzu. Linia zaczynająca się od `- [ ]` dostaje pole do odhaczenia prosto na stronie, a adresy stają się linkami. Przeczyta je każdy, kto może otworzyć stronę; zmiana i odhaczanie wymagają hasła edycji. Są w `config/spdpage/notes.json` i wchodzą do kopii zapasowej.
 
+## Strony dla domowników
+
+**Edytuj > Strony dla domowników** tworzy proste strony pod własnymi adresami, np. `/dom`, z dużymi kaflami, zegarem, pogodą i wyszukiwarką. Każda ma swój motyw i tapetę. Jak wybrać, co pokazują, opisują [Dodane integracje](integrations.pl.md#strony-dla-domowników).
+
 ## Kopia zapasowa
 
 **Kopia zapasowa** w kole zębatym robi jeden plik ZIP z plikami YAML, `custom.css`, `custom.js`, motywami, tapetami i Twoimi plikami z `/app/public/icons` i `/app/public/images`. Hasła i klucze API są pomijane, chyba że je zaznaczysz; wtedy są szyfrowane (AES-256-GCM) wybranym hasłem. Przywracanie najpierw pokazuje, co się zmieni, i można je cofnąć. Klucz, którego nie ma w kopii, zostaje z obecnej konfiguracji, jeśli jest w niej ten sam wpis.
@@ -169,4 +235,23 @@ Motyw pojawi się w panelu po odświeżeniu strony.
 
 ## Pliki, które zapisuje SPDpage
 
-Wszystko jest w `config/spdpage/`: `appearance.json`, `edit-access.json` (skrót hasła), `alerts.json`, `notes.json`, `metrics.json` (wykresy), `icons/` (obrazki stron z linków), `wallpapers/`, `backups/` i `history/`. Edytor zapisuje też pliki YAML, `custom.css` i `custom.js`.
+Wszystko jest w `config/spdpage/`:
+
+<!-- from the program: files -->
+
+- `appearance.json`: wygląd i układ
+- `edit-access.json`: skrót hasła edycji
+- `alerts.json`: powiadomienia
+- `alerts-state.json`: co już zostało zgłoszone
+- `notes.json`: notatki
+- `pages.json`: strony dla domowników
+- `auto-backup.json`: kiedy kopia robi się sama
+- `metrics.json`: pomiary do wykresów
+- `icons/`: obrazki stron z linków i te z importu
+- `wallpapers/`: własne tapety
+- `backups/`: kopie zrobione automatycznie
+- `history/`: wcześniejsze wersje plików
+
+Edytor zapisuje też pliki YAML, `custom.css` i `custom.js`. Własne motywy są w `config/themes/`.
+
+<!-- end -->

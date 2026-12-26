@@ -8,11 +8,27 @@ SPDpage reads the same configuration as Homepage 2.11. To switch, change only th
 
 Open **Settings** with the gear in the footer to choose a theme, wallpaper, glass blur, icon style and section layout. **Classic** brings back the original Homepage look, including `background`, `theme` and `color` from `settings.yaml`.
 
-Theme, wallpaper and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. In **Edit > Bookmarks**, next to the groups and links themselves, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The buttons are all as wide as the widest one, and **Alignment of the buttons** puts them on the left, in the middle or on the right. As a **Bookmarks menu** all links stand under one button; its own settings, on the same page, choose whether it unfolds or opens as a window and give it an order of its own. **Search** has one place: among the header widgets or beside the page name, and in either place one of four sizes: an icon, a small field, a large field, or all the width that is left. Both are chosen in the gear > **Page layout**; the search engine, suggestions and where results open are there too, under **Search settings**. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the chosen search engine. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
+Built-in themes:
+
+<!-- from the program: themes -->
+
+- **Nebula** (dark)
+- **Orbit** (dark)
+- **Aurora** (dark)
+- **Glass** (light)
+- **Sahara** (light)
+
+<!-- end -->
+
+A theme brings its wallpaper. After that wallpaper, blur, dimming and icon style can be mixed freely. A wallpaper can be uploaded or fetched from a link; saving a new one of your own removes the previous one. **My styles** keeps the present look under a name, so that one click brings it back; a chosen style can be overwritten after a change.
+
+Icons in their own colours have a version for dark and for light themes, so that a black logo does not vanish on a dark page. This works for the icons that come with SPDpage, not for your own pictures or those taken from websites.
+
+In **Edit > Bookmarks**, below the list of groups, **Where links are shown** has three choices: buttons with a list above the hosts, the same buttons below the hosts, or the classic groups at the bottom of the page. The buttons are all as wide as the widest one, and **Alignment of the buttons** puts them on the left, in the middle or on the right. As a **Bookmarks menu** all links stand under one button; its own settings, on the same page, choose whether it unfolds or opens as a window and give it an order of its own. **Search** has one place, among the header widgets or beside the page name, or is switched off. In either place it has one of four sizes: an icon, a small field, a large field, or all the width that is left. Place and size are chosen in the gear > **Page layout**; the search engine, suggestions and where results open are there too, under **Search settings**. **Ctrl+K** (**⌘K** on a Mac) jumps to the search. The icon in the field is that of the chosen search engine. **Names of links** in Edit > Bookmarks shows links as icons only, also in the lists that open from the buttons.
 
 When you add a shortcut or bookmark, SPDpage looks for its icon by name, by the title of the page, and otherwise takes the picture the page shows in a browser tab. About 4900 application icons are part of the image, so they work without internet.
 
-Changes are a preview until you press **Save**, which appears beside each setting you have changed; closing the panel without saving puts the previous look back. Saving applies to every device and needs you to choose an edit password, once, in the same panel. If Homepage's own login is on (`HOMEPAGE_AUTH_ENABLED`), that login is used and no edit password is needed. **Change the password** is in the gear > **Language and access**; it asks for the present one and signs the other browsers out. To reset a forgotten password, delete `config/spdpage/edit-access.json` and choose a new one straight away: until then, anyone who can open the page can set it.
+Changes are a preview until you press **Save**, which appears beside each setting you have changed; closing the panel without saving puts the previous look back. After saving, **Undo** stays there and brings back what was before. Saving applies to every device and needs you to choose an edit password, once, in the same panel. If Homepage's own login is on (`HOMEPAGE_AUTH_ENABLED`), that login is used and no edit password is needed. **Change the password** is in the gear > **Language and access**; it asks for the present one and signs the other browsers out. To reset a forgotten password, delete `config/spdpage/edit-access.json` and choose a new one straight away: until then, anyone who can open the page can set it.
 
 **Scaling** in the gear > **Page layout** enlarges or shrinks the whole page, as in Windows. In narrow windows it is limited, and phones keep their own size. **Clock** in the gear > **Language and access** sets 12 or 24 hours for every time on the page.
 
@@ -20,21 +36,68 @@ Changes are a preview until you press **Save**, which appears beside each settin
 
 A first look can also be preset in `settings.yaml`. A choice saved in the panel wins over it.
 
+<!-- from the program: example -->
+
 ```yaml
 spdpage:
-  theme: orbit # nebula, orbit, glass, classic or your own theme's folder name
-  wallpaper: theme # theme, config, none or builtin:nebula, planet, eclipse, dawn
+  theme: orbit # nebula, orbit, aurora, glass, sahara, classic, your own theme's folder name
+  wallpaper: theme # theme, config, none, builtin:nebula, builtin:planet, builtin:aurora, builtin:eclipse, builtin:dawn, builtin:sahara
   blur: 16 # 0-40
   dim: 15 # 0-80
-  icons: glass # glass, flat, color
+  icons: glass # color, tile, glass, flat, tint
   layout: rows # rows, columns
-  bookmarks: above # above or below (the hosts, as buttons), bottom (classic)
-  hosts: panel # panel, classic (keep the resources and glances widgets in the header)
+  bookmarks: above # above, below, bottom
+  hosts: panel # panel, classic
 ```
+
+<!-- end -->
 
 The whole page is available in English, Polish, German, Spanish, French and Italian: choose the language in the gear > **Language and access**. In the other languages Homepage itself is translated by its community and the texts added by SPDpage are in English.
 
 A `greeting` widget is not repeated in the header row: the name of the page stands above it, and a greeting with another text is shown next to that name.
+
+## Every setting
+
+The names and choices as they stand in the program, with the name of each in `appearance.json` and `settings.yaml` and what is set at first.
+
+<!-- from the program: settings -->
+
+### Gear > Theme and wallpaper
+
+- **Theme** (`theme`). Colours and shapes of the whole page, with their wallpaper. Choices: Nebula `nebula`, Orbit `orbit`, Aurora `aurora`, Glass `glass`, Sahara `sahara`, Classic `classic`. At first: Nebula.
+- **Wallpaper** (`wallpaper`). Choices: Follow the theme `theme`, Nebula `builtin:nebula`, Planet `builtin:planet`, Aurora `builtin:aurora`, Eclipse `builtin:eclipse`, Dawn `builtin:dawn`, Desert `builtin:sahara`, None `none`. At first: Follow the theme.
+- **Glass blur** (`blur`). How much the wallpaper shows through the panels. From 0 to 40. At first: 16.
+- **Wallpaper dimming** (`dim`). Makes the text on the page easier to read. From 0% to 80%. At first: 15%.
+- **Icons** (`icons`). Look of the application icons. Choices: Standard `color`, Standard on glass `tile`, White on glass `glass`, White `flat`, Theme colour `tint`. At first: Standard.
+
+### Gear > Page layout
+
+- **Scaling** (`scale`). Size of the whole page: text, tiles and panels. On a phone the page keeps its own size. From 80% to 150%. At first: 100%.
+- **Sections** (`layout`). One under another, or side by side. Choices: Rows `rows`, Columns `columns`. At first: Rows.
+- **Tiles in a section** (`tiles`). Whether the tiles stretch to the edge. Choices: Fill the full width `fill`, Equal width `even`. At first: Fill the full width.
+- **Status marks on tiles** (`status`). Green: the application answers, red: it does not, grey: it cannot be checked. Choices: Hide `hide`, Dot `dot`, Response time `time`. At first: Dot.
+- **Search** (`searchPlace`). In one place only: beside the page name or in the row below it. Choices: Header widgets `row`, Beside the page name `name`, None `off`. At first: Header widgets.
+- **Search size** (`searchSize`). Icon only, or a field with the shortcut and the icon of your search engine. Choices: Icon `icon`, Small field `short`, Large field `large`, Full width `fill`. At first: Full width.
+- **Hosts** (`hosts`). Panel with charts, or the widgets of the original Homepage. Choices: Panel `panel`, Classic `classic`. At first: Panel.
+
+### Gear > Language and access
+
+- **Clock** (`clock`). For every time on the page: the clock, charts, calendar and copies. Choices: Automatic `auto`, 24 hours `24`, 12 hours `12`. At first: Automatic.
+
+### Edit > Bookmarks
+
+- **Where links are shown** (`bookmarks`). Choices: Above the hosts, as buttons `above`, Below the hosts, as buttons `below`, Classic, at the bottom of the page `bottom`. At first: Above the hosts, as buttons.
+- **Look of the link buttons** (`linksView`). Choices: Small tiles `small`, Large tiles `large`, Bookmarks menu `single`. At first: Small tiles.
+- **Alignment of the buttons** (`linksAlign`). Choices: On the left `left`, In the middle `center`, On the right `right`. At first: On the left.
+- **How the menu opens** (`menuOpens`). Choices: Unfolds under the button `drop`, As a window `window`. At first: Unfolds under the button.
+
+### Edit > Hosts and disks
+
+- **Charts** (`hostCharts`). Choices: Last 24 hours `day`, Live `live`. At first: Last 24 hours.
+- **Refresh the readings** (`hostsEvery`). For all hosts: processor, memory, temperature, load and live charts. The shorter, the more work for the machines while the page is open. From 1 s to 10 s. At first: Usual (Beszel once a minute).
+- **Space on the disks** (`diskSpace`). Choices: Used of the total `used`, Free of the total `free`. At first: Used of the total.
+
+<!-- end -->
 
 ## First start and import
 
@@ -62,6 +125,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 - Each header widget stands on the left, in the middle or on the right of its row, in the order you choose. In `widgets.yaml` this is `side: left`, `center` or `right`.
 - A **Link** in the header (Homepage's `logo` widget) has a name, an address and an icon chosen like that of a shortcut. For a website its own picture is taken.
 - Many service widgets show where their API key comes from.
+- Tiles of Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer have a second look: **Look of the tile** > **Extended: lists and pictures**. What each one shows is in the [list of added widgets](added-widgets/README.md).
 - Services found through Docker labels or Kubernetes are not in the files, so they are edited where they are defined.
 
 ## Hosts
@@ -130,6 +194,10 @@ Both are described in [Added integrations](integrations.md): [drive health (SMAR
 
 **Edit > Notes** adds notes to the page. They form a section of their own, with a switch like the others; drag it or choose its place in the same form. A line that starts with `- [ ]` gets a box to tick right on the page, and addresses become links. Everyone who can open the page can read them; changing and ticking needs the edit password. They are kept in `config/spdpage/notes.json` and are part of the backup.
 
+## Pages for the family
+
+**Edit > Pages for the family** makes simple pages at addresses of their own, such as `/home`, with large tiles, a clock, the weather and a search field. Each has its own theme and wallpaper. How to choose what they show is in [Added integrations](integrations.md#pages-for-the-family).
+
 ## Backup
 
 **Backup** in the gear makes one ZIP with the YAML files, `custom.css`, `custom.js`, themes, wallpapers, and your own files from `/app/public/icons` and `/app/public/images`. Passwords and API keys are left out unless you tick them; then they are encrypted (AES-256-GCM) with the password you choose. Restoring shows what will change first and can be undone. A key missing from the backup is kept from the current setup where the same entry exists.
@@ -160,4 +228,23 @@ The theme appears in the panel after a page reload.
 
 ## Files SPDpage writes
 
-Everything is kept in `config/spdpage/`: `appearance.json`, `edit-access.json` (a password hash), `alerts.json`, `notes.json`, `metrics.json` (the charts), `icons/` (pictures of linked pages), `wallpapers/`, `backups/` and `history/`. The editor also writes the YAML files, `custom.css` and `custom.js`.
+Everything is kept in `config/spdpage/`:
+
+<!-- from the program: files -->
+
+- `appearance.json`: the look and the layout
+- `edit-access.json`: a hash of the edit password
+- `alerts.json`: notifications
+- `alerts-state.json`: what was already reported
+- `notes.json`: notes
+- `pages.json`: pages for the family
+- `auto-backup.json`: when the backup is made by itself
+- `metrics.json`: readings for the charts
+- `icons/`: pictures of linked pages and those from an import
+- `wallpapers/`: your own wallpapers
+- `backups/`: backups made by themselves
+- `history/`: earlier versions of the files
+
+The editor also writes the YAML files, `custom.css` and `custom.js`. Your own themes are in `config/themes/`.
+
+<!-- end -->

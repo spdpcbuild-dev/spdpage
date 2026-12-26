@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "fs";
 import { describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
 
+import { filled, manuals } from "../../../website/manual.mjs";
 import { highlights, notesOf, released } from "../../../website/notes.mjs";
 import { complete, generalFields, headerForms, languageOptions, optionName, say } from "../forms";
 import { integrations } from "../integrations";
@@ -55,6 +56,13 @@ describe("languages", () => {
         expect(page).toContain(`type: ${type}`);
         for (const [, code] of page.matchAll(/```yaml\n([\s\S]*?)```/g)) expect(() => parse(code)).not.toThrow();
       }
+    }
+  });
+
+  it("has the settings, themes and files of the program in the manual; if not, run: node website/manual.mjs", () => {
+    for (const [language, path] of Object.entries(manuals)) {
+      const source = readFileSync(path, "utf8");
+      expect(filled(source, language)).toBe(source);
     }
   });
 

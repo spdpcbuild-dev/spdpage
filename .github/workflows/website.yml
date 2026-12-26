@@ -1,6 +1,6 @@
 name: Project page
 
-# Builds the project page from docs/ and website/ and puts it on GitHub Pages.
+# Builds the project page from docs/ and website/, with the lists in the manual read from src/spdpage, and puts it on GitHub Pages.
 # Needs Settings > Pages > Source: GitHub Actions.
 on:
   workflow_dispatch:
@@ -10,6 +10,7 @@ on:
       - docs/**
       - website/**
       - public/spdpage/**
+      - src/spdpage/**
       - package.json
       - HOMEPAGE_VERSION
       - .github/workflows/website.yml

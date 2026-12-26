@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { Marked } from "marked";
 
+import { filled } from "./manual.mjs";
 import { highlights, notesOf, released } from "./notes.mjs";
 import { alsoCalled, analytics, text, verification } from "./text.mjs";
 
@@ -101,7 +102,9 @@ const manuals = readdirSync(join(root, "docs"))
   .map((name) => ({ name, path: name === "spdpage" ? "manual/" : `${name}/` }));
 function manualOf({ name }, language) {
   const file = `docs/${name}${suffix(language)}.md`;
-  const [, title, body] = /^# ([^\n]+)\n([\s\S]*)$/m.exec(read(file));
+  const [, title, body] = /^# ([^\n]+)\n([\s\S]*)$/m.exec(
+    name === "spdpage" ? filled(read(file), language) : read(file),
+  );
   const first = body.split(/\n\s*\n/).find((part) => /^\p{L}/u.test(part.trim())) ?? title;
   const words = first
     .trim()
