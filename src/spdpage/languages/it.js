@@ -12,7 +12,8 @@ export const text = {
   comment: "Commento privato",
   copyAddress: "Copia indirizzo",
   editBookmarks: "Modifica segnalibri",
-  discoveryNoSource: "Monta il JSON Caddy in sola lettura e imposta SPDPAGE_CADDY_CONFIG.",
+  discoveryNoSource:
+    "Scansione non disponibile. Monta il JSON di Caddy in sola lettura, imposta SPDPAGE_CADDY_CONFIG e ricrea il contenitore.",
   discovery_enabled: "Attiva scansione",
   discovery_minutes: "Intervallo di scansione (minuti)",
   discovery_bookmarks: "Aggiungi automaticamente nuovi segnalibri",

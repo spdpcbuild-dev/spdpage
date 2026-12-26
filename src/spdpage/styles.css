@@ -2624,6 +2624,28 @@ html.spdpage .sp-footer {
 .sp-settings-page {
   min-width: 0;
 }
+.sp-settings[data-page="discovery"] .sp-settings-page {
+  overflow-wrap: anywhere;
+}
+.sp-settings[data-page="discovery"] .sp-settings-page > :is(.sp-row, [role="status"], [role="alert"], details) {
+  margin-block-start: 12px;
+}
+.sp-settings[data-page="discovery"] .sp-row {
+  align-items: center;
+}
+.sp-settings[data-page="discovery"] .sp-settings-page .sp-button {
+  max-width: 100%;
+  padding-block: 6px;
+  white-space: normal;
+}
+.sp-settings[data-page="discovery"] .sp-check {
+  padding-block: 6px;
+  margin-bottom: 6px;
+}
+.sp-settings[data-page="discovery"] .sp-check:has(input:disabled) {
+  color: rgb(var(--sp-muted));
+  cursor: not-allowed;
+}
 .sp-settings-page > :not(h3) ~ h3 {
   margin-top: 30px;
 }
@@ -2885,6 +2907,10 @@ html.spdpage .sp-footer {
   .sp-settings-body {
     grid-template-columns: 210px minmax(0, 1fr);
     gap: 20px;
+  }
+  .sp-settings-body > nav button {
+    padding-block: 8px;
+    overflow-wrap: anywhere;
   }
   .sp-settings-body > nav {
     position: sticky;

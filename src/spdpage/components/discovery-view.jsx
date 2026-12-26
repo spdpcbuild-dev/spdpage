@@ -117,7 +117,8 @@ export default function DiscoveryView() {
       <input
         type="checkbox"
         checked={settings[key]}
-        disabled={busy || (key === "enabled" && !info.configured)}
+        aria-describedby={key === "enabled" && !info.configured ? "sp-discovery-source" : undefined}
+        disabled={busy || (key === "enabled" && !info.configured && !settings.enabled)}
         onChange={(event) => set(key)(event.target.checked)}
       />
       {text(`discovery_${key}`)}
@@ -147,7 +148,11 @@ export default function DiscoveryView() {
       .join(" · ");
   return (
     <>
-      {!info.configured && <p className="sp-hint">{text("discoveryNoSource")}</p>}
+      {!info.configured && (
+        <p className="sp-alert" id="sp-discovery-source">
+          {text("discoveryNoSource")}
+        </p>
+      )}
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -191,7 +196,7 @@ export default function DiscoveryView() {
         <button
           type="button"
           className="sp-button"
-          disabled={busy || !info.settings.enabled}
+          disabled={busy || !info.configured || !info.settings.enabled}
           onClick={() => action({ action: "scan" })}
         >
           {text("discoveryScan")}

@@ -13,7 +13,8 @@ export const text = {
   comment: "Commentaire privé",
   copyAddress: "Copier l’adresse",
   editBookmarks: "Modifier les favoris",
-  discoveryNoSource: "Montez le JSON Caddy en lecture seule et définissez SPDPAGE_CADDY_CONFIG.",
+  discoveryNoSource:
+    "Analyse indisponible. Montez le fichier JSON de Caddy en lecture seule, définissez SPDPAGE_CADDY_CONFIG et recréez le conteneur.",
   discovery_enabled: "Activer le scan",
   discovery_minutes: "Intervalle de scan (minutes)",
   discovery_bookmarks: "Ajouter automatiquement les nouveaux favoris",

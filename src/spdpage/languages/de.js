@@ -14,7 +14,8 @@ export const text = {
   comment: "Privater Kommentar",
   copyAddress: "Adresse kopieren",
   editBookmarks: "Lesezeichen bearbeiten",
-  discoveryNoSource: "Caddy-JSON schreibgeschützt einbinden und SPDPAGE_CADDY_CONFIG setzen.",
+  discoveryNoSource:
+    "Scan nicht verfügbar. Caddy-JSON schreibgeschützt einbinden, SPDPAGE_CADDY_CONFIG setzen und den Container neu erstellen.",
   discovery_enabled: "Scan aktivieren",
   discovery_minutes: "Scanintervall (Minuten)",
   discovery_bookmarks: "Neue Lesezeichen automatisch hinzufügen",

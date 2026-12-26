@@ -18,7 +18,8 @@ export const en = {
   comment: "Private comment",
   copyAddress: "Copy address",
   editBookmarks: "Edit bookmarks",
-  discoveryNoSource: "Mount adapted Caddy JSON read-only and set SPDPAGE_CADDY_CONFIG.",
+  discoveryNoSource:
+    "Scanning is unavailable. Mount Caddy JSON read-only, set SPDPAGE_CADDY_CONFIG and recreate the container.",
   discovery_enabled: "Enable scanning",
   discovery_minutes: "Scan interval (minutes)",
   discovery_bookmarks: "Add new bookmarks automatically",
@@ -726,7 +727,8 @@ export const pl = {
   comment: "Komentarz prywatny",
   copyAddress: "Kopiuj adres",
   editBookmarks: "Edytuj zakładki",
-  discoveryNoSource: "Podłącz JSON Caddy tylko do odczytu i ustaw SPDPAGE_CADDY_CONFIG.",
+  discoveryNoSource:
+    "Skanowanie jest niedostępne. Podłącz plik JSON Caddy tylko do odczytu, ustaw SPDPAGE_CADDY_CONFIG i odtwórz kontener.",
   discovery_enabled: "Włącz skanowanie",
   discovery_minutes: "Interwał skanowania (minuty)",
   discovery_bookmarks: "Automatycznie dodawaj nowe zakładki",

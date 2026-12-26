@@ -12,7 +12,8 @@ export const text = {
   comment: "Comentario privado",
   copyAddress: "Copiar dirección",
   editBookmarks: "Editar marcadores",
-  discoveryNoSource: "Monte el JSON de Caddy en modo lectura y configure SPDPAGE_CADDY_CONFIG.",
+  discoveryNoSource:
+    "Escaneo no disponible. Monta el JSON de Caddy en modo de solo lectura, define SPDPAGE_CADDY_CONFIG y vuelve a crear el contenedor.",
   discovery_enabled: "Activar escaneo",
   discovery_minutes: "Intervalo de escaneo (minutos)",
   discovery_bookmarks: "Añadir marcadores nuevos automáticamente",
