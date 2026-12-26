@@ -104,16 +104,13 @@ footer {
 }
 .top nav {
   display: flex;
-  flex-wrap: wrap;
-}
-.top nav {
   margin-left: auto;
 }
 .top nav a {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 13px;
+  padding: 0 11px;
   border-radius: calc(var(--sp-radius) * 0.6);
   color: inherit;
   font-size: 15px;
@@ -123,9 +120,16 @@ footer {
 .top nav a:hover {
   background: rgb(var(--sp-tile-hover));
 }
+.top nav a[aria-current] {
+  color: rgb(var(--sp-accent));
+}
+.burger {
+  display: none;
+}
 .tongues {
   display: flex;
   flex: none;
+  order: 1;
   padding: 4px;
   border: 1px solid rgb(var(--sp-edge));
   border-radius: 24px;
@@ -802,6 +806,86 @@ footer .by a {
   padding: 0 12px;
 }
 
+/* Where the links do not fit in one row, they unfold from a button at the end. */
+@media (max-width: 1220px) {
+  .top .tongues {
+    margin-left: auto;
+  }
+  .burger {
+    display: grid;
+    place-items: center;
+    order: 2;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    border: 0;
+    border-radius: calc(var(--sp-radius) * 0.6);
+    background: none;
+  }
+  .burger:hover {
+    background: rgb(var(--sp-tile-hover));
+  }
+  .burger i,
+  .burger i::before,
+  .burger i::after {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentcolor;
+    transition:
+      transform 0.18s,
+      background-color 0.18s;
+  }
+  .burger i {
+    position: relative;
+  }
+  .burger i::before,
+  .burger i::after {
+    position: absolute;
+    left: 0;
+    content: "";
+  }
+  .burger i::before {
+    transform: translateY(-7px);
+  }
+  .burger i::after {
+    transform: translateY(7px);
+  }
+  .burger[aria-expanded="true"] i {
+    background: transparent;
+  }
+  .burger[aria-expanded="true"] i::before {
+    background: rgb(var(--sp-ink));
+    transform: rotate(45deg);
+  }
+  .burger[aria-expanded="true"] i::after {
+    background: rgb(var(--sp-ink));
+    transform: rotate(-45deg);
+  }
+  .top nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: -1px;
+    display: none;
+    width: min(320px, 100% + 2px);
+    max-height: calc(100dvh - 90px);
+    padding: 8px;
+    border: 1px solid rgb(var(--sp-line));
+    border-radius: var(--sp-radius);
+    background: rgb(var(--sp-solid));
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+    overflow: auto;
+  }
+  .burger[aria-expanded="true"] ~ nav {
+    display: grid;
+  }
+  .top nav a {
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 17px;
+  }
+}
 @media (max-width: 900px) {
   .sky {
     background-image: linear-gradient(rgb(var(--sp-base) / 0.2), rgb(var(--sp-base) / 0.72) 85vh), var(--tall);
@@ -822,12 +906,11 @@ footer .by a {
   html {
     scroll-padding-top: 76px;
   }
-  /* One row, so that the bar can stay on the screen: GitHub is also in the footer. */
   .top {
     top: 8px;
-    gap: 0;
+    gap: 12px;
     margin-top: 8px;
-    padding: 4px 10px;
+    padding: 4px 4px 4px 10px;
   }
   .brand img {
     flex: none;
@@ -841,24 +924,6 @@ footer .by a {
     width: 32px;
     height: 32px;
     font-size: 13px;
-  }
-  .brand span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .top nav {
-    flex-wrap: nowrap;
-    margin-inline: auto;
-  }
-  .top .hub {
-    display: none;
-  }
-  .top nav a {
-    padding: 0 clamp(1px, 10vw - 32px, 12px);
-    font-size: clamp(13px, 4vw, 15px);
   }
 }
 @media (max-width: 640px) {

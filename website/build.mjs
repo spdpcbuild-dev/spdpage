@@ -180,6 +180,21 @@ function markdown(source, { language, from, up, prefix = "" }) {
   return marked.parse(source);
 }
 
+// Everything that stands in the header. A new manual in docs/ comes here by itself.
+const sections = (t, language) => {
+  const named = manuals.map((manual) => [t.nav.manuals[manual.name] ?? manualOf(manual, language).title, manual.path]);
+  return [
+    [t.nav.widgets, "#widgets"],
+    [t.nav.install, "#install"],
+    ...named.slice(0, 1),
+    [t.nav.guide, "guide/"],
+    ...named.slice(1),
+    [t.nav.news, "news/"],
+    [t.nav.compare, "homepage/"],
+    ["GitHub", REPO],
+  ];
+};
+
 // --- pages
 function page({ language, path, title, about, body, kind = "text", data = [], trail, lost }) {
   const t = text[language];
@@ -254,7 +269,13 @@ ${graph.map(json).join("\n")}
 <div class="sky" aria-hidden="true"></div>
 <header class="top">
 <a class="brand" href="${home}"><img src="${up}img/logo.svg" alt="" width="34" height="34"><span>SPDpage</span></a>
-<nav><a href="${home}#widgets">${t.nav.widgets}</a><a href="${home}#install">${t.nav.install}</a><a href="${home}manual/">${t.nav.guide}</a><a class="hub" href="${REPO}">GitHub</a></nav>${tongues}
+${tongues}<button type="button" class="burger" aria-label="${t.nav.menu}" aria-expanded="false" aria-controls="menu"><i></i></button>
+<nav id="menu" aria-label="${t.nav.menu}">${sections(t, language)
+    .map(
+      ([name, to]) =>
+        `<a href="${to.startsWith("https:") ? to : home + to}"${to && to === path ? ' aria-current="page"' : ""}>${escape(name)}</a>`,
+    )
+    .join("")}</nav>
 </header>
 <main>
 ${body({ up, home, t })}
