@@ -818,8 +818,18 @@ footer .by a {
   padding: 0 12px;
 }
 
-/* Where the links do not fit in one row, they unfold from a button at the end. */
+/* On a computer the links always stand in one row, closer to each other in a narrow window. */
 @media (max-width: 1279px) {
+  .top {
+    column-gap: 12px;
+  }
+  .top nav a {
+    padding: 0 clamp(3px, (100vw - 870px) / 18, 11px);
+    font-size: 14px;
+  }
+}
+/* On phones and narrow tablets they unfold from a button at the end. */
+@media (max-width: 959px) {
   .top .tongues {
     margin-left: auto;
   }
