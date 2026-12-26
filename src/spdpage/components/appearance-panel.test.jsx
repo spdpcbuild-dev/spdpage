@@ -1,0 +1,98 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { SWRConfig } from "swr";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { AppearanceContext } from "../context";
+import { defaults } from "../defaults";
+import { EditorContext } from "../editor-context";
+import AppearancePanel from "./appearance-panel";
+
+vi.mock("next-i18next/pages", () => ({ useTranslation: () => ({ i18n: { language: "en" } }) }));
+vi.mock("./alerts-view", () => ({ default: () => <div>Alert preferences</div> }));
+
+const button = (name) => screen.getByRole("button", { name });
+
+function show(wide = true, access = "open") {
+  vi.stubGlobal("matchMedia", () => ({ matches: wide, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+  const appearance = {
+    appearance: defaults,
+    saved: defaults,
+    themes: [],
+    uploads: [],
+    loadAccess: vi.fn(),
+    discard: vi.fn(),
+    access,
+  };
+  const editor = { go: vi.fn(), load: vi.fn(), data: { services: [], bookmarks: [], revision: 1 } };
+  render(
+    <AppearanceContext.Provider value={appearance}>
+      <EditorContext.Provider value={editor}>
+        <SWRConfig value={{ fallback: { "/api/spdpage/pages": { pages: [] } } }}>
+          <AppearancePanel first={wide ? "families" : null} onClose={vi.fn()} />
+        </SWRConfig>
+      </EditorContext.Provider>
+    </AppearanceContext.Provider>,
+  );
+}
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  localStorage.removeItem("spdpage-settings-side");
+  localStorage.removeItem("spdpage-editor-side");
+});
+
+describe("Settings panel", () => {
+  it("keeps the family form and notifications inside settings", () => {
+    show();
+    fireEvent.click(button("Add a page"));
+    expect(screen.getByRole("heading", { name: "Add a page" })).toBeTruthy();
+    fireEvent.click(button("Back"));
+    expect(button("Add a page")).toBeTruthy();
+    fireEvent.click(button("Notifications"));
+    expect(screen.getByText("Alert preferences")).toBeTruthy();
+  });
+
+  it("keeps both pages behind edit access", () => {
+    show(true, "locked");
+    expect(screen.queryByText("Add a page")).toBeNull();
+    fireEvent.click(button("Notifications"));
+    expect(screen.queryByText("Alert preferences")).toBeNull();
+  });
+
+  it("returns to the list on a phone", () => {
+    show(false);
+    fireEvent.click(button("Pages for the family"));
+    fireEvent.click(button("Add a page"));
+    fireEvent.click(button("Back"));
+    expect(button("Add a page")).toBeTruthy();
+    fireEvent.click(button("Back"));
+    expect(button("Notifications")).toBeTruthy();
+  });
+
+  it("floats and docks without changing the editor side", () => {
+    vi.stubGlobal("PointerEvent", MouseEvent);
+    vi.stubGlobal("innerWidth", 1200);
+    localStorage.setItem("spdpage-editor-side", "right");
+    show();
+    const panel = screen.getByRole("dialog");
+    const drag = (x) => {
+      fireEvent.pointerDown(screen.getByTitle("Drag to move"), { button: 0, clientX: 80, clientY: 20 });
+      fireEvent.pointerMove(window, { clientX: x, clientY: 80 });
+      fireEvent.pointerUp(window);
+    };
+    vi.spyOn(panel, "getBoundingClientRect").mockReturnValue({ width: 400, height: 400, left: 0, top: 0 });
+    drag(350);
+    expect(panel.dataset.side).toBe("none");
+    fireEvent.click(button("Back to the edge"));
+    expect(panel.dataset.side).toBe("right");
+    drag(5);
+    expect(panel.dataset.side).toBe("left");
+    expect(localStorage.getItem("spdpage-settings-side")).toBe("left");
+    expect(localStorage.getItem("spdpage-editor-side")).toBe("right");
+    drag(window.innerWidth - 1);
+    expect(panel.dataset.side).toBe("right");
+  });
+});

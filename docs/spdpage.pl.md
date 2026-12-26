@@ -122,7 +122,7 @@ Wszystko o zakładkach jest w **Edytuj > Zakładki**: dodajesz link lub grupę, 
 
 **Edytuj** (ołówek w stopce) otwiera edytor. Kliknij kafel, żeby go zmienić, albo użyj listy, żeby dodawać, przenosić i usuwać skróty, sekcje, zakładki, hosty i widgety nagłówka. Formularz zna opcje widgetów z Homepage; całą resztę wpiszesz w **Więcej opcji (YAML)**. **Pliki konfiguracji** w kole zębatym pozwalają edytować cały plik.
 
-- Edytor otwiera się przy krawędzi strony. Przeciągnij go za nagłówek, żeby zrobić z niego okno, albo do lewej lub prawej krawędzi, żeby go tam przypiąć.
+- Na komputerze przeciągnij edytor lub ustawienia za nagłówek, żeby przesunąć okno. Przeciągnij je do lewej lub prawej krawędzi, żeby je przypiąć. Każdy panel zapamiętuje swoją stronę. Na telefonie panele zajmują cały ekran.
 - Kafle i sekcje przenosisz, przeciągając, także między sekcjami. Na telefonie najpierw przytrzymaj chwilę.
 - Zmiany trafiają do tych samych plików YAML, których używa Homepage. Komentarze zostają, odstępy mogą zostać wyrównane.
 - Zapisane hasła i klucze API nigdy nie są wysyłane do przeglądarki. `{{HOMEPAGE_VAR_...}}` zostaje bez zmian.
@@ -203,7 +203,7 @@ Oba opisuje strona [Dodane integracje](integrations.pl.md): [stan dysków (SMART
 
 ## Strony dla domowników
 
-**Edytuj > Strony dla domowników** tworzy proste strony pod własnymi adresami, np. `/dom`, z dużymi kaflami, zegarem, pogodą i wyszukiwarką. Każda ma swój motyw i tapetę. Jak wybrać, co pokazują, opisują [Dodane integracje](integrations.pl.md#strony-dla-domowników).
+**Ustawienia > Strony dla domowników** tworzy proste strony pod własnymi adresami, np. `/dom`, z dużymi kaflami, zegarem, pogodą i wyszukiwarką. Każda ma swój motyw i tapetę. Jak wybrać, co pokazują, opisują [Dodane integracje](integrations.pl.md#strony-dla-domowników).
 
 ## Kopia zapasowa
 

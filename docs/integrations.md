@@ -18,7 +18,7 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 
 ## Pages for the family
 
-A simple page at an address of its own, for example `http://192.168.1.10:2233/dom`: a name, a clock, the weather, a search field and large tiles. No editing, no hosts, no messages about errors. It is made in the browser: **Edit > Pages for the family > Add a page**. Up to 10 pages, each with its own name, theme and wallpaper.
+A simple page at an address of its own, for example `http://192.168.1.10:2233/dom`: a name, a clock, the weather, a search field and large tiles. No editing, no hosts, no messages about errors. It is made in the browser: **Settings > Pages for the family > Add a page**. Up to 10 pages, each with its own name, theme and wallpaper.
 
 - **What it shows** is chosen with switches, for every tile and bookmark: **Here** puts it on this page, **Main** keeps it on the main one. What is off under Main is seen only here.
 - **Numbers and lists on tiles** can be switched off; the tiles then show only the icon and the name.
@@ -132,7 +132,7 @@ The weather widgets come from Homepage; SPDpage adds the search for a town, so n
 
 ## Notifications
 
-**Edit > Notifications** sends a message when a host stops answering, a temperature or a disk passes its limit, SMART reports a drive with signs of failure, and when things are fine again. Everything is off until you switch a channel on. **Send a test** checks it before you save.
+**Settings > Notifications** sends a message when a host stops answering, a temperature or a disk passes its limit, SMART reports a drive with signs of failure, and when things are fine again. Everything is off until you switch a channel on. **Send a test** checks it before you save.
 
 | Channel                           | What you need                                                                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |

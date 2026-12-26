@@ -8,7 +8,10 @@ export PGID=${PGID:-0}
 
 # This is in attempt to preserve the original behavior of the Dockerfile,
 # while also supporting the lscr.io /config directory
-[ ! -d "/app/config" ] && ln -s /config /app/config
+if [ ! -d /app/config ]; then
+  mkdir -p /config
+  [ -L /app/config ] || ln -s /config /app/config
+fi
 
 # SPDPAGE_ALLOWED_HOSTS and the like mean the same as Homepage's HOMEPAGE_ names, which keep working.
 # When both are set, the SPDPAGE_ one counts. Only names made of safe characters reach eval.

@@ -42,6 +42,8 @@ WORKDIR /app
 
 # Copy some files from context
 COPY --link --chown=1000:1000 /public ./public/
+# A fresh container needs the templates even when the CI build has no config directory.
+COPY --link --chown=1000:1000 /src/skeleton ./src/skeleton/
 COPY --link --chmod=755 docker-entrypoint.sh /usr/local/bin/
 
 # Copy only necessary files from the build stage

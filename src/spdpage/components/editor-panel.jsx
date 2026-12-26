@@ -29,8 +29,6 @@ import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
 import Access from "./access";
-import AlertsView from "./alerts-view";
-import { FamilyForm, FamilyList } from "./family-form";
 import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import useMovePanel from "./move-panel";
 import { NoteForm, NoteList } from "./notes";
@@ -241,8 +239,6 @@ function Home() {
     ["hosts", "hostsTitle"],
     ["widgets", "headerWidgets"],
     ["notes", "notes"],
-    ["families", "familyPages"],
-    ["alerts", "alerts"],
   ];
   return (
     <>
@@ -1632,9 +1628,6 @@ const pages = {
   header: ["addWidget", HeaderForm, "widgets"],
   notes: ["notes", NoteList],
   note: ["addNote", NoteForm, "notes"],
-  alerts: ["alerts", AlertsView],
-  families: ["familyPages", FamilyList],
-  family: ["addFamily", FamilyForm, "families"],
 };
 
 export default function EditorPanel() {

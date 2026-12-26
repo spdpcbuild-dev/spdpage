@@ -9,8 +9,11 @@ import {
   MdDashboard,
   MdDelete,
   MdDescription,
+  MdHome,
   MdInfoOutline,
   MdLanguage,
+  MdNotifications,
+  MdOutlineViewSidebar,
   MdPalette,
   MdPhoneIphone,
   MdRocketLaunch,
@@ -27,11 +30,14 @@ import useText from "../text";
 
 import AboutView from "./about-view";
 import Access, { PasswordChange } from "./access";
+import AlertsView from "./alerts-view";
 import BackupView from "./backup-view";
 import { Card, differs, Pick, Segments, Slider } from "./cards";
+import { FamilyForm, FamilyList } from "./family-form";
 import { Field } from "./fields";
 import FilesView from "./files-view";
 import GeneralForm from "./general-form";
+import useMovePanel from "./move-panel";
 import PhoneView from "./phone-view";
 import SearchForm from "./search-form";
 import StartView from "./start-view";
@@ -219,18 +225,23 @@ function Language({ access }) {
 // These edit the configuration, so they wait for the password and for the files to be read.
 const configPages = {
   general: GeneralForm,
+  families: FamilyList,
+  family: FamilyForm,
+  alerts: AlertsView,
   files: FilesView,
   backup: BackupView,
   search: SearchForm,
   theme: ThemeForm,
   start: StartView,
 };
-const parents = { search: "layout", theme: "look" }; // pages opened from another one, not from the list
+const parents = { search: "layout", theme: "look", family: "families" }; // pages opened from another one, not from the list
 const pages = [
   ["look", MdPalette],
   ["layout", MdDashboard],
   ["access", MdLanguage],
   ["general", MdTune],
+  ["families", MdHome],
+  ["alerts", MdNotifications],
   ["files", MdDescription],
   ["backup", MdBackup],
   ["phone", MdPhoneIphone],
@@ -238,7 +249,13 @@ const pages = [
   ["about", MdInfoOutline],
 ];
 
-const titles = { search: "searchSettings", theme: "ownThemes", start: "start" };
+const titles = {
+  search: "searchSettings",
+  theme: "ownThemes",
+  start: "start",
+  families: "familyPages",
+  family: "addFamily",
+};
 const titleOf = (id) => titles[id] ?? (configPages[id] ? id : `page_${id}`);
 
 export default function AppearancePanel({ first = null, onClose }) {
@@ -262,6 +279,8 @@ export default function AppearancePanel({ first = null, onClose }) {
     removeUpload,
   } = useAppearance();
   const panel = useRef(null);
+  const place = useMovePanel(panel, true, "spdpage-settings-side");
+  const [family, setFamily] = useState(null);
   // A theme brings its wallpaper, so both are saved and taken back together.
   const newTheme = differs(appearance, saved, "theme");
   const several = Object.keys(appearance).filter(
@@ -272,12 +291,15 @@ export default function AppearancePanel({ first = null, onClose }) {
   // A phone starts with the list of pages, a wide screen with the first page beside it.
   const page = chosen ?? (wide ? "look" : null);
   const ConfigPage = configPages[page];
+  const heading = (page === "family" && family?.name) || (page && text(titleOf(page)));
   const reads = Boolean(ConfigPage) && access === "open";
   useEffect(() => {
     if (reads) load();
   }, [reads, load]);
   const classic = appearance.theme === "classic";
-  const show = (id) => {
+  const show = (id, entry = null) => {
+    setFamily(entry);
+    panel.current?.scrollTo?.(0, 0);
     go({ page: "home" }); // takes away an error of the page before
     setPage(id);
   };
@@ -526,6 +548,8 @@ export default function AppearancePanel({ first = null, onClose }) {
   return createPortal(
     <aside
       className="sp-panel sp-settings"
+      data-page={page}
+      {...place.look}
       role="dialog"
       aria-label={text("settings")}
       tabIndex={-1}
@@ -535,7 +559,7 @@ export default function AppearancePanel({ first = null, onClose }) {
         if (event.key === "Escape") onClose();
       }}
     >
-      <div className="sp-panel-head">
+      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
         {!wide && page && (
           <button
             type="button"
@@ -546,7 +570,12 @@ export default function AppearancePanel({ first = null, onClose }) {
             <MdArrowBack />
           </button>
         )}
-        <h2>{text(!wide && page ? titleOf(page) : "settings")}</h2>
+        <h2>{!wide && page ? heading : text("settings")}</h2>
+        {wide && place.floating && (
+          <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
+            <MdOutlineViewSidebar />
+          </button>
+        )}
         <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={onClose}>
           <MdClose />
         </button>
@@ -583,7 +612,7 @@ export default function AppearancePanel({ first = null, onClose }) {
                     <MdArrowBack />
                   </button>
                 )}
-                {text(titleOf(page))}
+                {heading}
               </h3>
             )}
             {ConfigPage && error && (
@@ -591,7 +620,14 @@ export default function AppearancePanel({ first = null, onClose }) {
                 {text(error.key)} {error.code === "yaml" && error.detail}
               </p>
             )}
-            {ConfigPage && access === "open" && data && <ConfigPage key={page} />}
+            {ConfigPage && access === "open" && data && (
+              <ConfigPage
+                key={page}
+                {...(page === "family" || page === "families"
+                  ? { entry: family, onFamily: (entry) => show("family", entry), onBack: () => show("families") }
+                  : {})}
+              />
+            )}
             {page && content[page]}
           </div>
         )}

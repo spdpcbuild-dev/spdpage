@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 
 import { zoomOf } from "../zoom";
 
-const storageKey = "spdpage-editor-side";
 const SNAP = 24; // px from the edge of the screen
 const GAP = 12;
 const narrow = () => window.innerWidth <= 760; // there the panel covers the whole screen
@@ -21,7 +20,7 @@ const fit = (left, top, element) => {
 
 // The panel opens at an edge of the screen. Dragged by its heading it becomes a window, and at the left or right
 // edge it is docked again. The side it was docked at last is remembered.
-export default function useMovePanel(panel, open) {
+export default function useMovePanel(panel, open, storageKey = "spdpage-editor-side") {
   const [side, setSide] = useState("right");
   const [place, setPlace] = useState(null);
 
@@ -37,7 +36,7 @@ export default function useMovePanel(panel, open) {
     const resize = () => setPlace((now) => now && panel.current && fit(now.left, now.top, panel.current));
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
-  }, [open, panel]);
+  }, [open, panel, storageKey]);
 
   const dock = (next) => {
     setSide(next);

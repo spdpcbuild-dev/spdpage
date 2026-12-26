@@ -2567,7 +2567,7 @@ html.spdpage .sp-footer {
   gap: 12px;
   padding: 12px 0 24px;
 }
-.sp-settings nav button {
+.sp-settings-body > nav button {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2578,20 +2578,20 @@ html.spdpage .sp-footer {
   font-size: 15px;
   text-align: left;
 }
-.sp-settings nav button:hover {
+.sp-settings-body > nav button:hover {
   background: rgb(var(--sp-tile));
 }
-.sp-settings nav button[aria-current="page"] {
+.sp-settings-body > nav button[aria-current="page"] {
   background: rgb(var(--sp-tile-hover));
   box-shadow: inset 3px 0 0 rgb(var(--sp-accent));
   font-weight: 600;
 }
-.sp-settings nav svg {
+.sp-settings-body > nav svg {
   flex: none;
   width: 20px;
   height: 20px;
 }
-.sp-settings nav svg:nth-of-type(2) {
+.sp-settings-body > nav svg:nth-of-type(2) {
   margin-left: auto;
 }
 .sp-settings-page {
@@ -2767,6 +2767,13 @@ html.spdpage .sp-footer {
   color: rgb(var(--sp-solid));
   font-weight: 600;
 }
+.sp-settings:is([data-page="alerts"], [data-page="family"]) .sp-settings-page > form > .sp-save {
+  bottom: 0;
+  margin: 18px 0 0;
+}
+.sp-settings:is([data-page="alerts"], [data-page="family"]):has(.sp-actions:not([hidden])) .sp-settings-page > form > .sp-save {
+  position: static;
+}
 .sp-settings .sp-actions {
   bottom: 0;
   margin: auto -18px 0;
@@ -2829,25 +2836,36 @@ html.spdpage .sp-footer {
   user-select: text;
 }
 @media (min-width: 761px) {
+  .sp-settings[data-side="none"] {
+    width: min(800px, calc((100vw - 24px) / var(--sp-scale, 1)));
+    height: min(760px, calc(84dvh / var(--sp-scale, 1)));
+  }
+  .sp-settings > .sp-grip {
+    position: sticky;
+    top: -18px;
+    z-index: 4;
+    flex-shrink: 0;
+    background: rgb(var(--sp-solid));
+  }
   .sp-settings-body {
     grid-template-columns: 210px minmax(0, 1fr);
     gap: 20px;
   }
-  .sp-settings nav {
+  .sp-settings-body > nav {
     position: sticky;
-    top: 0;
+    top: 56px;
     align-self: start;
   }
 }
 @media (max-width: 760px) {
-  .sp-settings nav button {
+  .sp-settings-body > nav button {
     min-height: 56px;
     margin-bottom: 6px;
     border: 1px solid rgb(var(--sp-line));
     background: rgb(var(--sp-tile));
     font-size: 16px;
   }
-  .sp-settings .sp-settings-body:has(nav) .sp-settings-page {
+  .sp-settings .sp-settings-body:has(> nav) .sp-settings-page {
     order: -1;
   }
   .sp-card {

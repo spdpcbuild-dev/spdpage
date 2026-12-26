@@ -115,7 +115,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 
 **Edit** (the pencil in the footer) opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** in the gear edits a whole file.
 
-- The editor opens at the edge of the page. Drag it by its heading to make it a window, or on to the left or right edge to dock it there.
+- On desktop, drag the editor or settings by its heading to move the window. Drop it at either edge to dock it. Each panel remembers its own side. On phones the panels fill the screen.
 - Drag tiles and sections to move them, also between sections. On a phone hold for a moment first.
 - Changes go to the same YAML files Homepage uses. Comments stay; spacing may be tidied up.
 - Saved passwords and API keys are never sent to the browser. `{{HOMEPAGE_VAR_...}}` stays as it is.
@@ -196,7 +196,7 @@ Both are described in [Added integrations](integrations.md): [drive health (SMAR
 
 ## Pages for the family
 
-**Edit > Pages for the family** makes simple pages at addresses of their own, such as `/home`, with large tiles, a clock, the weather and a search field. Each has its own theme and wallpaper. How to choose what they show is in [Added integrations](integrations.md#pages-for-the-family).
+**Settings > Pages for the family** makes simple pages at addresses of their own, such as `/home`, with large tiles, a clock, the weather and a search field. Each has its own theme and wallpaper. How to choose what they show is in [Added integrations](integrations.md#pages-for-the-family).
 
 ## Backup
 

@@ -18,9 +18,8 @@ const post = (body) => ({
 });
 const builtin = ["nebula", "planet", "aurora", "eclipse", "dawn", "sahara"];
 
-export function FamilyList() {
+export function FamilyList({ onFamily }) {
   const text = useText();
-  const { go } = useEditor();
   const { data } = useSWR(url);
   if (!data?.pages) return null;
   return (
@@ -28,7 +27,7 @@ export function FamilyList() {
       <p className="sp-hint">{text("familyHelp")}</p>
       <nav className="sp-links">
         {data.pages.map((page) => (
-          <button key={page.slug} type="button" onClick={() => go({ page: "family", entry: page })}>
+          <button key={page.slug} type="button" onClick={() => onFamily(page)}>
             <span>
               {page.name}
               <small> /{page.slug}</small>
@@ -36,7 +35,7 @@ export function FamilyList() {
           </button>
         ))}
       </nav>
-      <button type="button" className="sp-button" onClick={() => go({ page: "family" })}>
+      <button type="button" className="sp-button" onClick={() => onFamily(null)}>
         <MdAdd />
         {text("addFamily")}
       </button>
@@ -156,12 +155,11 @@ const marksOf = (lists, slug) =>
       ]),
   );
 
-export function FamilyForm() {
+export function FamilyForm({ entry, onFamily, onBack }) {
   const text = useText();
-  const { view, go, busy, data, run, send } = useEditor();
+  const { busy, data, run, send } = useEditor();
   const { themes } = useAppearance();
   const { mutate } = useSWRConfig();
-  const { entry } = view;
   const [page, setPage] = useState(entry ?? newPage);
   const [typed, setTyped] = useState(Boolean(entry)); // an address of one's own is never replaced
   const [uploads, setUploads] = useState([]);
@@ -197,7 +195,7 @@ export function FamilyForm() {
       const done = await run({ action: "marks", slug: saved.slug, before: entry?.slug, marks: changed });
       if (!done) return;
     }
-    go({ page: "family", entry: saved });
+    onFamily(saved);
   };
   const fetchPicture = async (source) => {
     const options = typeof source === "string" ? post({ url: source }) : { method: "POST", body: source };
@@ -303,7 +301,7 @@ export function FamilyForm() {
             const result = await send(url, post({ action: "delete", slug: entry.slug }), true);
             if (!result) return;
             mutate(url, result, { revalidate: false });
-            go({ page: "families" });
+            onBack();
           })
         }
       />

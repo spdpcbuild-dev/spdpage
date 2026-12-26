@@ -18,7 +18,7 @@ Z czym łączy się SPDpage poza widżetami z Homepage. Widżety samego Homepage
 
 ## Strony dla domowników
 
-Prosta strona pod własnym adresem, np. `http://192.168.1.10:2233/dom`: nazwa, zegar, pogoda, wyszukiwarka i duże kafle. Bez edycji, hostów i komunikatów o błędach. Tworzysz ją w przeglądarce: **Edytuj > Strony dla domowników > Dodaj stronę**. Mieści się 10 stron, każda z własną nazwą, motywem i tapetą.
+Prosta strona pod własnym adresem, np. `http://192.168.1.10:2233/dom`: nazwa, zegar, pogoda, wyszukiwarka i duże kafle. Bez edycji, hostów i komunikatów o błędach. Tworzysz ją w przeglądarce: **Ustawienia > Strony dla domowników > Dodaj stronę**. Mieści się 10 stron, każda z własną nazwą, motywem i tapetą.
 
 - **Co pokazuje**, wybierasz przełącznikami przy każdym kaflu i zakładce: **Tutaj** daje go na tę stronę, **Główna** zostawia na głównej. To, co wyłączysz w kolumnie Główna, widać tylko tutaj.
 - **Liczby i listy na kaflach** można wyłączyć; zostaje wtedy sama ikona z nazwą.
@@ -132,7 +132,7 @@ Same widżety pogody pochodzą z Homepage. SPDpage dodaje wyszukiwanie miejscowo
 
 ## Powiadomienia
 
-**Edytuj > Powiadomienia** wysyła wiadomość, gdy host przestaje odpowiadać, temperatura lub dysk przekracza próg, SMART zgłasza dysk z objawami awarii oraz gdy wszystko wraca do normy. Dopóki nie włączysz kanału, nic nie jest wysyłane. Przycisk testu sprawdza kanał przed zapisaniem.
+**Ustawienia > Powiadomienia** wysyła wiadomość, gdy host przestaje odpowiadać, temperatura lub dysk przekracza próg, SMART zgłasza dysk z objawami awarii oraz gdy wszystko wraca do normy. Dopóki nie włączysz kanału, nic nie jest wysyłane. Przycisk testu sprawdza kanał przed zapisaniem.
 
 | Kanał                             | Czego potrzeba                                                                                                                                                 |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
