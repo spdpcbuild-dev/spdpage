@@ -829,7 +829,7 @@ footer .by a {
   }
 }
 /* On phones and narrow tablets they unfold from a button at the end. */
-@media (max-width: 959px) {
+@media (max-width: 919px) {
   .top .tongues {
     margin-left: auto;
   }
