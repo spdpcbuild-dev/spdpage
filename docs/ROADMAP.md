@@ -2,7 +2,7 @@
 
 [Przekazanie prac](HANDOVER.md) · [Audyt](AUDIT-1.0.6.md) · [Zadania](TASKS.md) · [Wydania](RELEASE-PROCESS.md)
 
-Dokument opisuje kierunek rozwoju. Obowiązuje dotychczasowy harmonogram. Nie rezerwujemy numerów wersji ani dat na nowe funkcje. Warianty techniczne i przykładowe wartości wymagają sprawdzenia przed wdrożeniem.
+Dokument opisuje kierunek rozwoju. Dla 1.0.7 obowiązuje [harmonogram i podział prac](PLAN-1.0.7.md). Każdy kanał ma osobny obraz GHCR. Dla dev, beta i rc wymagamy też lokalnej budowy z odpowiadającej gałęzi GitHub według [procedury](RELEASE-PROCESS.md). Warianty techniczne i przykładowe wartości wymagają sprawdzenia przed wdrożeniem.
 
 ## Zasada przewodnia
 

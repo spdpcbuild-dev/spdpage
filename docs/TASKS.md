@@ -2,21 +2,23 @@
 
 Stan na 26 grudnia 2026 · [Start dla Claude’a](HANDOVER.md) · [Ustalenia](ROADMAP.md)
 
+[Harmonogram 1.0.7 i przydziały](PLAN-1.0.7.md) mają pierwszeństwo. ChatGPT rozpoczął etap 1 na dev z 48800757. Zakres obejmuje package.json, workflow obrazu i testów, wymagania, notatki oraz procedurę lokalnego buildu. Claude może równolegle przygotować stany widgetów i MikroTik Manager. Zmiany wspólnych plików wcześniej uzgodnić.
+
 Poniższe identyfikatory służą koordynacji. Nie są numerami wydań ani zgłoszeniami GitHub. „Plan” wskazuje proponowanego prowadzącego, bez rozpoczęcia implementacji. Priorytet zachowują wcześniej zaplanowane wersje.
 
 | ID | Stan | Prowadzenie | Zakres i kryterium zakończenia |
 |---|---|---|---|
 | A01 | Wykonano | ChatGPT | [Inwentaryzacja i audyt](AUDIT-1.0.6.md) na 535204a, porównanie z v2.11.0, przegląd CI i dokumentacja ustaleń. |
-| A02 | Do synchronizacji | Claude i właściciel | Wskazać już ustalone wydania, prace w toku i pliki współdzielone. Zachować ich kolejność. |
-| A03 | Plan | ChatGPT | Zweryfikować testy na bieżącym dev. Przed zmianami rozdzielić wyniki dla tagu i gałęzi. Zebrać bazowe pomiary według planu poniżej. |
-| A04 | Plan | ChatGPT | Rozszerzyć regresję edycji, importu, dostępu i awarii. Oddzielić testowanie PR od uprawnień do publikacji. |
-| A05 | Plan | ChatGPT | [Wydania](RELEASE-PROCESS.md). Najpierw próba promocji bez wpływu na latest. |
+| A02 | Harmonogram zapisany | Claude i właściciel | Wskazać już ustalone wydania, prace w toku i pliki współdzielone. Zachować ich kolejność. |
+| A03 | W toku | ChatGPT | Zweryfikować testy na bieżącym dev. Przed zmianami rozdzielić wyniki dla tagu i gałęzi. Zebrać bazowe pomiary według planu poniżej. |
+| A04 | W toku | ChatGPT | Rozszerzyć regresję edycji, importu, dostępu i awarii. Oddzielić testowanie PR od uprawnień do publikacji. |
+| A05 | W toku | ChatGPT | [Wydania](RELEASE-PROCESS.md). Najpierw próba promocji bez wpływu na latest. |
 | A06 | Plan | ChatGPT | Ocenić granice modułów i miejsca konfliktów z Homepage. Testować najpierw, wydzielać stopniowo. |
 | A07 | Plan | ChatGPT | Prototyp statycznego demo na wspólnych komponentach. Sprawdzić edycję, reset, izolację danych, ścieżki pod GitHub Pages i zgodność mobilną. |
 | A08 | Plan | Claude z przeglądem ChatGPT | Ujednolicić kontrolki, komunikaty i diagnostykę. Potwierdzić obsługę dotyku, klawiatury, wygaśnięcia tokenu i powrotu usługi. |
 | A09 | Plan | Wspólnie | Rozwinąć kreator. ChatGPT proponuje odczyt Portainera i deduplikację, Claude widok sugestii i grupowanie. Uzgodnić format danych przed równoległą pracą. |
 | A10 | Plan | Wspólnie | Bezpieczny pierwszy start, wybór zapamiętania, 2FA i GitHub OAuth. Przetestować zachowanie obecnych instalacji oraz odzyskiwanie dostępu. |
-| A11 | Dalszy etap | Claude | Kolejne integracje zgodnie z obecnym planem. Weryfikować brak duplikacji widgetów Homepage. |
+| A11 | Plan 1.0.7 | Claude | Kolejne integracje zgodnie z obecnym planem. Weryfikować brak duplikacji widgetów Homepage. |
 | A12 | Dalszy etap | Wspólnie | Rozbudowa Quick Launch i prototyp swobodnego pulpitu po obecnie planowanych wersjach. Zachować zgodność klasycznego układu. |
 | A13 | Dalszy etap | Właściciel z pomocą zespołu | Materiały społecznościowe, galeria na forum i potwierdzanie kolejnych platform. Bez publikowania w imieniu właściciela bez zlecenia. |
 

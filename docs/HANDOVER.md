@@ -1,8 +1,8 @@
 # SPDpage • przekazanie prac dla Claude’a i ChatGPT
 
-26 grudnia 2026 • gałąź dev • stan przed dodaniem dokumentacji `535204a` • wersja 1.0.6
+26 grudnia 2026 • dev • 1.0.7-dev • etap 1 rozpoczęty przez ChatGPT na bazie 48800757.
 
-**Zakres bieżącego zlecenia obejmuje inwentaryzację, audyt i dokumentację.** W tym etapie nie zmieniamy kodu, konfiguracji, workflow, gałęzi wydawniczych, obrazów ani strony. Zapisy poniżej nie oznaczają wdrożenia ani zgody na publikację.
+**Aktualny plan pracy:** [harmonogram i podział prac](PLAN-1.0.7.md). Obowiązuje [procedura GitHub i lokalnego budowania z gałęzi](RELEASE-PROCESS.md). Nie publikować kolejnych kanałów przed decyzją o awansie. Wcześniejszy etap audytu jest zamknięty.
 
 ## Od czego zacząć
 
@@ -19,8 +19,8 @@ Claude kontynuuje wcześniej uzgodniony zakres i kolejność wydań. W README pr
 ## Podział pracy
 
 - **Właściciel projektu** ustala priorytety, akceptuje funkcje i wydania. Weryfikuje zachowanie w swoim środowisku. Przykłady publiczne mają używać danych fikcyjnych.
-- **ChatGPT / Codex** wykonał porównanie drzew, przegląd kluczowych modułów i kontrolę istniejących wyników CI. Proponowane dalsze prowadzenie prac obejmuje automatyzację testów, pomiary, obsługę wydań, separację zmian względem Homepage i demo.
-- **Claude** prowadzi dotychczasowe prace nad funkcjami, interfejsem i widgetami. Przy kolejnej sesji prosimy o wskazanie prac w toku i plików współdzielonych w TASKS. Podział przyszłych prac wymaga uzgodnienia z Claude’em.
+- **ChatGPT / Codex** wykonał porównanie drzew, przegląd kluczowych modułów i kontrolę istniejących wyników CI. Prowadzenie prac obejmuje automatyzację testów, pomiary, obsługę wydań, separację zmian względem Homepage i demo.
+- **Claude** prowadzi dotychczasowe prace nad funkcjami, interfejsem i widgetami. Przy kolejnej sesji prosimy o wskazanie prac w toku i plików współdzielonych w TASKS. Zgłosić rozbieżności z planem przed zmianami wspólnych plików.
 - **Wspólnie** rozwijamy kreator, autodetekcję, stany widgetów, logowanie i docelowo tryb pulpitu. Dla każdej zmiany jedna osoba odpowiada za implementację, druga za przegląd. Koordynacja odbywa się przez repozytorium.
 
 ## Jak uniknąć kolizji
