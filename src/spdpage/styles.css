@@ -3372,11 +3372,16 @@ html.spdpage .sp-wizard:focus-visible,
   gap: 6px;
   padding: 5px 8px;
   border-radius: 6px;
-  background: var(--sp-panel, #26303a);
-  color: var(--sp-text, #fff);
+  background: rgb(var(--sp-menu, var(--sp-base, 38 48 58)));
+  color: rgb(var(--sp-ink, 255 255 255));
   white-space: nowrap;
 }
 .sp-bookmark-item:hover .sp-private-comment,
 .sp-bookmark-item:focus-within .sp-private-comment {
   display: flex;
+}
+
+.sp-section-body .sp-bookmark-item .sp-private-comment {
+  position: static;
+  white-space: normal;
 }

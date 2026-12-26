@@ -8,6 +8,17 @@ const integer = (value, fallback, min, max) => {
 };
 const flag = (value, fallback) => (typeof value === "boolean" ? value : fallback);
 
+function safeNotifyUrl(value) {
+  try {
+    const url = new URL(value);
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash)
+      return "";
+    return url.href.slice(0, 500);
+  } catch {
+    return "";
+  }
+}
+
 export function normalizeDiscovery(input = {}) {
   return {
     enabled: flag(input.enabled, false),
@@ -17,6 +28,7 @@ export function normalizeDiscovery(input = {}) {
     group: typeof input.group === "string" && input.group.trim() ? input.group.trim().slice(0, 120) : "Discovered",
     widgets: ["off", "suggest", "auto"].includes(input.widgets) ? input.widgets : "suggest",
     widgetGroup: typeof input.widgetGroup === "string" ? input.widgetGroup.trim().slice(0, 120) : "",
+    notifyUrl: safeNotifyUrl(input.notifyUrl),
     cleanup: flag(input.cleanup, false),
     cleanupHours: integer(input.cleanupHours, 168, 1, 168),
     cleanupUnreachable: flag(input.cleanupUnreachable, false),
@@ -62,7 +74,10 @@ export function reconcile(previous, snapshot, inventory, settings, health, now, 
   const manual = new Set(options.add ?? []);
   for (const app of snapshot.applications) {
     const former = records.find(
-      (record) => record.sourceId === app.sourceId && record.aliases.some((alias) => app.aliases.includes(alias)),
+      (record) =>
+        record.sourceId === app.sourceId &&
+        !seen.has(record.id) &&
+        record.aliases.some((alias) => app.aliases.includes(alias)),
     );
     const id = former?.id ?? discoveryId(app.sourceId, app.dns);
     const record = state.records[id] ?? {

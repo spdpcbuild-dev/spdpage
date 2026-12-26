@@ -4,6 +4,12 @@ import { createContext, useContext, useMemo } from "react";
 import { translations } from "./languages";
 
 export const en = {
+  discovery_invalidState: "Discovery state is damaged. Restore a verified backup before scanning.",
+  discoveryNewGroup: "New section",
+  discoveryAddWidget: "Add application widget",
+  discoveryNotifyUrl: "SPDpage link for notifications",
+  discoveryNotifyUrlHelp:
+    "Optional. Enter a URL only if you agree to share it with the configured notification channels.",
   discovery: "Automation",
   comment: "Private comment",
   copyAddress: "Copy address",
@@ -701,6 +707,12 @@ export const en = {
 };
 
 export const pl = {
+  discovery_invalidState: "Uszkodzony stan wykrywania. Przywróć sprawdzoną kopię przed skanowaniem.",
+  discoveryNewGroup: "Nowa sekcja",
+  discoveryAddWidget: "Dodaj widget aplikacji",
+  discoveryNotifyUrl: "Link SPDpage w powiadomieniach",
+  discoveryNotifyUrlHelp:
+    "Opcjonalnie. Podaj adres tylko wtedy, gdy zgadzasz się na przekazanie go do skonfigurowanych kanałów.",
   discovery: "Automatyzacja",
   comment: "Komentarz prywatny",
   copyAddress: "Kopiuj adres",

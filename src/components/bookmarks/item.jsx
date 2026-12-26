@@ -1,11 +1,13 @@
 import classNames from "classnames";
 import ResolvedIcon from "components/resolvedicon";
 import { useContext } from "react";
+import { BookmarkTools, useBookmarkControls } from "spdpage/components/bookmark-controls";
 import { SettingsContext } from "utils/contexts/settings";
 
-export default function Item({ bookmark, iconOnly = false }) {
+export default function Item({ bookmark, iconOnly = false, groupName, editing }) {
   const description = bookmark.description ?? new URL(bookmark.href).hostname;
   const { settings } = useContext(SettingsContext);
+  const controls = useBookmarkControls(bookmark, groupName);
   const cardStyle =
     settings.cardStyle === "hairline"
       ? "shadow-xs inset-ring inset-ring-black/5 dark:inset-ring-white/5 hover:inset-ring-black/10 dark:hover:inset-ring-white/10"
@@ -15,7 +17,7 @@ export default function Item({ bookmark, iconOnly = false }) {
     <li
       key={bookmark.name}
       id={bookmark.id}
-      className={classNames("bookmark", iconOnly && "grid")}
+      className={classNames("bookmark", iconOnly && "grid", controls.unlocked && "sp-bookmark-item")}
       data-name={bookmark.name}
     >
       <a
@@ -23,6 +25,7 @@ export default function Item({ bookmark, iconOnly = false }) {
         title={bookmark.name}
         rel="noreferrer"
         target={bookmark.target ?? settings.target ?? "_blank"}
+        {...controls.handlers}
         className={classNames(
           settings.cardBlur !== undefined && `backdrop-blur${settings.cardBlur.length ? "-" : ""}${settings.cardBlur}`,
           cardStyle,
@@ -58,6 +61,7 @@ export default function Item({ bookmark, iconOnly = false }) {
           </div>
         )}
       </a>
+      {controls.unlocked && <BookmarkTools bookmark={bookmark} editing={editing} controls={controls} />}
     </li>
   );
 }

@@ -1,4 +1,11 @@
 export const text = {
+  discovery_invalidState:
+    "Der Erkennungsstatus ist beschädigt. Stellen Sie vor dem Scan eine geprüfte Sicherung wieder her.",
+  discoveryNewGroup: "Neuer Bereich",
+  discoveryAddWidget: "Anwendungs-Widget hinzufügen",
+  discoveryNotifyUrl: "SPDpage-Link für Benachrichtigungen",
+  discoveryNotifyUrlHelp:
+    "Optional. Geben Sie eine URL nur ein, wenn Sie sie mit den konfigurierten Kanälen teilen möchten.",
   discovery: "Automatisierung",
   comment: "Privater Kommentar",
   copyAddress: "Adresse kopieren",

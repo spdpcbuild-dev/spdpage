@@ -72,6 +72,8 @@ export function parseCaddy(config, sourceId = "caddy-file") {
       if (route.match !== undefined && !Array.isArray(route.match)) throw invalid();
       for (const match of route.match ?? []) {
         if (match?.host !== undefined && !Array.isArray(match.host)) throw invalid();
+        if (match?.host?.some((name) => typeof name !== "string" || name.includes("*") || name.includes("{")))
+          complete = false;
         (match?.host ?? [])
           .map(dns)
           .filter(Boolean)

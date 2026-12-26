@@ -1,9 +1,6 @@
+import { readFileSync } from "fs";
 import { connect, isIP } from "net";
 import { join } from "path";
-
-import { whatIs } from "spdpage/link-topics";
-import { propose, readLinks } from "spdpage/sort-links";
-import options from "spdpage/widget-options.json";
 
 import { activeDiscoveryChannels, sendDiscoveryAlert } from "./alerts";
 import { readCaddy, sourceConfigured } from "./caddy-source";
@@ -16,12 +13,33 @@ import { shared } from "./shared";
 import { DATA_DIR, readJson, writeAtomic } from "./store";
 import { EditError } from "./yaml-text";
 
+import { whatIs } from "spdpage/link-topics";
+import { propose, readLinks } from "spdpage/sort-links";
+import options from "spdpage/widget-options.json";
+
 const SETTINGS_FILE = join(DATA_DIR, "discovery-settings.json");
 const STATE_FILE = join(DATA_DIR, "discovery-state.json");
 const STATE_NAME = "spdpage/discovery-state.json";
 const runtime = () => shared("discovery", () => ({ busy: false, first: true }));
 const settings = () => normalizeDiscovery(readJson(SETTINGS_FILE) ?? {});
-const state = () => ({ ...emptyDiscovery(), ...readJson(STATE_FILE) });
+const state = () => {
+  try {
+    const saved = JSON.parse(readFileSync(STATE_FILE, "utf8"));
+    if (
+      !saved ||
+      typeof saved.records !== "object" ||
+      Array.isArray(saved.records) ||
+      !Array.isArray(saved.history) ||
+      !Array.isArray(saved.notices)
+    )
+      throw new EditError("invalidState");
+    return { ...emptyDiscovery(), ...saved };
+  } catch (error) {
+    if (error.code === "ENOENT") return emptyDiscovery();
+    // Never log a JSON parser excerpt; the file can hold archived widget credentials.
+    throw new EditError("invalidState");
+  }
+};
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const saveState = (value) => writeAtomic(STATE_FILE, json(value), 0o600);
 const boundedHistory = (data, item) => {
@@ -186,7 +204,7 @@ function addWidget(edit, record, group, supplied = {}) {
           record.aliases.includes(hostname(entry.href)) ||
           endpointOf(entry.data.widget?.url) === endpointOf(proposal.url)),
     );
-  if (known?.data.widget) return true;
+  if (known?.data.widget) return known.data.widget.type === proposal.type;
   const values = { url: proposal.url };
   for (const field of definition.options ?? []) {
     if (field.name === "url") continue;
@@ -225,6 +243,12 @@ function applyScan(edit, result, snapshot, current, config, now) {
     const record = next.records[action.id];
     if (action.type === "add") {
       const { group, ...info } = details(action.app, current, config);
+      if (
+        edit
+          .inventory()
+          .some((entry) => entry.kind === "bookmarks" && entry.group === group && entry.name === info.name)
+      )
+        info.name = `${info.name} (${action.app.dns})`.slice(0, 120);
       // The record is durable, and the marker travels with the entry if the user later renames or moves it.
       edit.add("bookmarks", group, info.name, {
         href: action.app.url,
@@ -271,7 +295,7 @@ async function deliver(next) {
       item.last = Date.now();
       item.done = true;
       saveState(next);
-      const problem = await sendDiscoveryAlert(channel, notice);
+      const problem = await sendDiscoveryAlert(channel, notice, settings().notifyUrl);
       if (problem) item.done = false;
       saveState(next);
     }
@@ -279,9 +303,18 @@ async function deliver(next) {
 }
 
 export function publicDiscovery() {
-  const data = state();
   const current = settings();
+  let data;
+  try {
+    data = state();
+  } catch {
+    data = emptyDiscovery();
+    data.last = { at: Date.now(), status: "invalidState" };
+  }
   const records = Object.values(data.records);
+  const entries = overview().bookmarks.flatMap(({ name: group, items = [] }) =>
+    items.map((item) => ({ ...item, group })),
+  );
   return {
     settings: current,
     revision: revision(),
@@ -289,7 +322,7 @@ export function publicDiscovery() {
     busy: runtime().busy,
     last: data.last,
     history: data.history,
-    pending: records
+    pending: (data.last?.status === "ok" ? records : [])
       .filter((record) => !record.matched && !record.suppressed && !record.archivedAt && record.available)
       .map(({ id, dns, url, upstream, firstReady, baseline }) => ({
         id,
@@ -300,25 +333,35 @@ export function publicDiscovery() {
         baseline,
       })),
     archive: records
-      .filter(({ archivedAt, archive }) => archivedAt && archive?.length)
+      .filter(
+        ({ archivedAt, archive }) =>
+          archivedAt && Date.now() - archivedAt < 30 * 24 * 60 * 60 * 1000 && archive?.length,
+      )
       .map(({ id, name, archivedAt }) => ({ id, name, archivedAt })),
-    conversions: records.flatMap(({ id, dns, conversions }) =>
-      (conversions ?? []).map((entry) => ({ id, dns, ...entry })),
-    ),
-    notices: data.notices.map(({ id, name, group, created, widget }) => ({
-      id,
-      name,
-      group,
-      created,
-      widget,
-      proposal: data.records[id]?.widgetDecision ? null : (data.records[id]?.widget ?? null),
-    })),
+    conversions:
+      data.last?.status !== "ok"
+        ? []
+        : records.flatMap(({ id, dns, conversions }) => (conversions ?? []).map((entry) => ({ id, dns, ...entry }))),
+    notices: data.notices.map(({ id, name, group, created, widget }) => {
+      const entry = entries.find(({ managed }) => managed === id);
+      return {
+        id,
+        name: entry?.name ?? name,
+        group: entry?.group ?? group,
+        created,
+        widget,
+        url: entry?.main?.href ?? data.records[id]?.url,
+        proposal:
+          data.records[id]?.widgetDecision || data.records[id]?.archivedAt ? null : (data.records[id]?.widget ?? null),
+      };
+    }),
   };
 }
 
 export async function scanDiscovery(now = Date.now(), { force = false, add, addAll, hosts } = {}) {
   const run = runtime();
   const config = settings();
+  if (!config.enabled || !sourceConfigured()) return force ? publicDiscovery() : null;
   const before = state();
   if (
     run.busy ||
@@ -326,7 +369,7 @@ export async function scanDiscovery(now = Date.now(), { force = false, add, addA
     !sourceConfigured() ||
     (!force && before.last && now - before.last.at < config.minutes * 60_000)
   )
-    return publicDiscovery();
+    return force ? publicDiscovery() : null;
   run.busy = true;
   try {
     const snapshot = readCaddy();
@@ -360,7 +403,7 @@ export async function scanDiscovery(now = Date.now(), { force = false, add, addA
   } finally {
     run.busy = false;
   }
-  return publicDiscovery();
+  return force ? publicDiscovery() : null;
 }
 
 export function discoveryAction(input) {
@@ -371,6 +414,8 @@ export function discoveryAction(input) {
   const { changes } = editDiscovery((edit) => {
     if (
       input.action === "convert" &&
+      next.last?.status === "ok" &&
+      record.lastSeen === next.last.at &&
       record.upstream &&
       record.conversions?.some(
         ({ kind, group, name }) => kind === input.kind && group === input.group && name === input.name,

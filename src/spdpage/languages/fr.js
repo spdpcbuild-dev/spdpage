@@ -1,4 +1,10 @@
 export const text = {
+  discovery_invalidState: "État de détection endommagé. Restaurez une sauvegarde vérifiée avant le scan.",
+  discoveryNewGroup: "Nouvelle section",
+  discoveryAddWidget: "Ajouter le widget de l’application",
+  discoveryNotifyUrl: "Lien SPDpage pour les notifications",
+  discoveryNotifyUrlHelp:
+    "Facultatif. Indiquez une URL uniquement si vous acceptez de la partager avec les canaux configurés.",
   discovery: "Automatisation",
   comment: "Commentaire privé",
   copyAddress: "Copier l’adresse",

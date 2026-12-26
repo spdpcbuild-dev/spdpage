@@ -77,11 +77,33 @@ export function writeFiles(changes) {
     }
   });
   writeFileSync(join(folder, "created.json"), JSON.stringify(created), { mode: 0o600 });
-  entries.forEach(([name, content]) => {
-    const file = locate(name);
-    if (content === null) unlinkSync(file);
-    else writeAtomic(file, content, name === "spdpage/discovery-state.json" ? 0o600 : undefined);
-  });
+  const written = [];
+  try {
+    entries.forEach(([name, content]) => {
+      const file = locate(name);
+      if (content === null) unlinkSync(file);
+      else writeAtomic(file, content, name === "spdpage/discovery-state.json" ? 0o600 : undefined);
+      written.push(name);
+    });
+  } catch (error) {
+    // Roll back successful writes in this batch if a later one failed. If recovery itself fails,
+    // leave the complete history snapshot in place for recovery instead of deleting it.
+    try {
+      written.reverse().forEach((name) => {
+        if (created.includes(name)) unlinkSync(locate(name));
+        else
+          writeAtomic(
+            locate(name),
+            readFileSync(join(folder, "files", name)),
+            name === "spdpage/discovery-state.json" ? 0o600 : undefined,
+          );
+      });
+      rmSync(folder, { recursive: true, force: true });
+    } catch {
+      invalidateDashboardData();
+    }
+    throw error;
+  }
   historyEntries()
     .slice(0, -KEEP)
     .forEach((name) => rmSync(join(HISTORY_DIR, name), { recursive: true, force: true }));

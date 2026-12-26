@@ -93,4 +93,27 @@ describe("discovery with YAML files", () => {
     expect(failure.last.status).toBe("invalidSource");
     expect(raw("bookmarks.yaml")).toContain("photos.example.test");
   });
+  it("archives only managed items after repeated healthy absence and restores their YAML", async () => {
+    const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
+    const { revision } = await import("./config-files");
+    writeFileSync(
+      configPath("bookmarks.yaml"),
+      "- Manual:\n    - Kept:\n        - href: https://manual.example.test\n",
+    );
+    saveDiscovery({ enabled: true, cleanup: true, cleanupHours: 1 });
+    const now = Date.now();
+    const first = await scanDiscovery(now, { force: true });
+    expect(first.pending).toHaveLength(1);
+    await scanDiscovery(now + 1, { force: true, addAll: true });
+    // Another valid route remains; a completely empty config is intentionally not accepted as a deletion.
+    writeFileSync(source, JSON.stringify(caddy("remaining.example.test")));
+    saveDiscovery({ enabled: true, bookmarks: false, cleanup: true, cleanupHours: 1 });
+    await scanDiscovery(now + 2, { force: true });
+    const archived = await scanDiscovery(now + 3600003, { force: true });
+    expect(archived.archive).toHaveLength(1);
+    expect(raw("bookmarks.yaml")).not.toContain("photos.example.test");
+    expect(raw("bookmarks.yaml")).toContain("manual.example.test");
+    discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
+    expect(raw("bookmarks.yaml")).toContain("photos.example.test");
+  });
 });

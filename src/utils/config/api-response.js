@@ -2,7 +2,6 @@ import { promises as fs } from "fs";
 import path from "path";
 
 import { privateFields } from "spdpage/discovery-private";
-
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import {
   cleanServiceGroups,

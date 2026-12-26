@@ -14,9 +14,10 @@ const json = (method, body) => ({
   body: JSON.stringify(body),
 });
 
-function WidgetProposal({ proposal, group, run }) {
+function WidgetProposal({ proposal, group, groups, run }) {
   const text = useText();
   const [section, setSection] = useState(group || "");
+  const [selection, setSelection] = useState(groups.includes(group) ? group : "");
   const [values, setValues] = useState({});
   const fields = widgetOptions[proposal.type]?.options ?? [];
   return (
@@ -29,7 +30,18 @@ function WidgetProposal({ proposal, group, run }) {
       <p>
         {widgetOptions[proposal.type]?.title ?? proposal.type} · {proposal.url}
       </p>
-      <Field label={text("group")} value={section} required maxLength={120} onChange={setSection} />
+      <Select
+        label={text("group")}
+        value={selection}
+        options={[["", text("discoveryNewGroup")], ...groups.map((name) => [name, name])]}
+        onChange={(value) => {
+          setSelection(value);
+          setSection(value);
+        }}
+      />
+      {!selection && (
+        <Field label={text("discoveryNewGroup")} value={section} required maxLength={120} onChange={setSection} />
+      )}
       {fields
         .filter(({ name }) => name !== "url")
         .map(({ name, secret, optional, example }) => (
@@ -45,7 +57,7 @@ function WidgetProposal({ proposal, group, run }) {
         ))}
       <div className="sp-row">
         <button type="submit" className="sp-button">
-          {text("addWidget")}
+          {text("discoveryAddWidget")}
         </button>
         <button type="button" className="sp-button" onClick={() => run({ action: "rejectWidget" })}>
           {text("reject")}
@@ -149,6 +161,14 @@ export default function DiscoveryView() {
           maxLength={120}
           onChange={set("widgetGroup")}
         />
+        <Field
+          label={text("discoveryNotifyUrl")}
+          help={text("discoveryNotifyUrlHelp")}
+          value={settings.notifyUrl}
+          type="url"
+          maxLength={500}
+          onChange={set("notifyUrl")}
+        />
         {check("cleanup")}
         {field("cleanupHours", 1, 168)}
         {settings.cleanup && check("cleanupUnreachable")}
@@ -217,18 +237,21 @@ export default function DiscoveryView() {
         </>
       )}
       {info.notices.length > 0 && <h3>{text("alerts")}</h3>}
-      {info.notices.map(({ id, name, group, proposal }) => (
+      {info.notices.map(({ id, name, group, proposal, url: bookmarkUrl }) => (
         <div className="sp-help" key={id}>
           <b>
             {text("discoveryAdded")}: {name} · {group}
           </b>
-          <button type="button" className="sp-button" onClick={() => editor.openBookmark(group, name)}>
+          <button type="button" className="sp-button" onClick={() => editor.openBookmark(group, name, bookmarkUrl)}>
             {text("edit")}
           </button>
           {proposal && (
             <WidgetProposal
               proposal={proposal}
               group={info.settings.widgetGroup}
+              groups={(editor.data?.services ?? [])
+                .filter(({ group: section }) => section)
+                .map(({ name: section }) => section)}
               run={(body) => action({ ...body, id })}
             />
           )}

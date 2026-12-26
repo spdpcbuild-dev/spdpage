@@ -300,8 +300,11 @@ const discoveryLines = {
   fr: ["Détecté", "Ajouté à", "Widget disponible"],
   it: ["Rilevato", "Aggiunto a", "Widget disponibile"],
 };
-export const activeDiscoveryChannels = () => channels.filter((channel) => readAlerts()[channel].on);
-export async function sendDiscoveryAlert(channel, notice) {
+export const activeDiscoveryChannels = () => {
+  const settings = readAlerts();
+  return channels.filter((channel) => settings[channel].on);
+};
+export async function sendDiscoveryAlert(channel, notice, link = "") {
   const settings = readAlerts();
   if (!channels.includes(channel) || !settings[channel].on) return null;
   const [detected, added, available] = discoveryLines[String(language()).slice(0, 2)] ?? discoveryLines.en;
@@ -317,6 +320,7 @@ export async function sendDiscoveryAlert(channel, notice) {
       `${detected}: ${clean(notice.name)}`,
       `${added}: ${clean(notice.group)}`,
       ...(notice.widget ? [`${available}: ${clean(notice.widget)}`] : []),
+      ...(link ? [link] : []),
     ],
     false,
   );

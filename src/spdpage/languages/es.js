@@ -1,4 +1,9 @@
 export const text = {
+  discovery_invalidState: "Estado de detección dañado. Restaure una copia verificada antes de escanear.",
+  discoveryNewGroup: "Nueva sección",
+  discoveryAddWidget: "Añadir widget de aplicación",
+  discoveryNotifyUrl: "Enlace de SPDpage para notificaciones",
+  discoveryNotifyUrlHelp: "Opcional. Introduzca una URL solo si acepta compartirla con los canales configurados.",
   discovery: "Automatización",
   comment: "Comentario privado",
   copyAddress: "Copiar dirección",

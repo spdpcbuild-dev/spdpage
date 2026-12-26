@@ -164,7 +164,14 @@ function entries(kind, sequence, path = []) {
       return [{ name, path: here, group: true, items: isSeq(value) ? entries(kind, value, here) : [] }];
     }
     const data = kind === "bookmarks" && isSeq(value) ? value.items[0]?.toJSON?.() : value?.toJSON?.();
-    return [{ name, path: here, ...describe(kind, data, name) }];
+    return [
+      {
+        name,
+        path: here,
+        ...describe(kind, data, name),
+        ...(data?.spdpageDiscoveryId ? { managed: data.spdpageDiscoveryId } : {}),
+      },
+    ];
   });
 }
 
