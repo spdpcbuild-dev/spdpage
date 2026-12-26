@@ -69,7 +69,7 @@ Temat: wykrywanie aplikacji z Caddy i diagnostyka. Pełna wersja trafia do wła�
 
 ### Część 1 • gotowa, właściciel ją testuje
 
-Kod do commitu `f236d116`. Właściciel uruchomił tę część u siebie 26 grudnia 2026, dokładne SHA jego obrazu do zapisania. To wcześniejsza próba pierwszej części, więc nie zaczyna liczenia 10 dni.
+Kod do commitu `f236d116`. Właściciel uruchomił tę część u siebie 26 grudnia 2026, a tego samego dnia buduje obraz z `d2a517c1`, z poprawką pustej strony domowników. To wcześniejsza próba pierwszej części, więc nie zaczyna liczenia 10 dni.
 
 - **Powiadomienia** i **Strony dla domowników** przeniesione z edytora (ołówek) do ustawień (koło zębate). W edytorze już ich nie ma.
 - Okno ustawień na komputerze można przeciągnąć za nagłówek, odczepić i przypiąć do lewej lub prawej krawędzi. Pamięta swoją stronę niezależnie od edytora.
@@ -91,7 +91,7 @@ Do sprawdzenia u właściciela:
 - [ ] **Diagnostyka** (A08): widok w ustawieniach, stan PSN i Portainera, raport bez danych prywatnych. Kod w [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1), testy zielone, jeszcze nie na dev.
 - [ ] **Kontrolka stanu na kaflu** (A08), spokojny komunikat zamiast błędu API, wiek ostatniego odczytu.
 - [ ] **Bezpieczne pierwsze hasło** (A10), bez zmian dla obecnych instalacji.
-- [ ] **Poprawki z używania 1.0.6 i części 1**, także na prawdziwym telefonie (A15). Zrobione 26 grudnia, na dev w commicie `d2a517c1`: pusta strona domowników odsyła po kafle do ustawień, a nie do edytora, w sześciu językach. Tej poprawki nie ma jeszcze w obrazie, który testuje właściciel.
+- [ ] **Poprawki z używania 1.0.6 i części 1**, także na prawdziwym telefonie (A15). Zrobione 26 grudnia, na dev w commicie `d2a517c1`: pusta strona domowników odsyła po kafle do ustawień, a nie do edytora, w sześciu językach. Właściciel wdraża ją u siebie 26 grudnia 2026.
 - [ ] **Ciemne i jasne wersje własnych obrazków i ikon stron** (A16), oryginał bez zmian.
 - [ ] **Skrypt ze skrótem do strony na pulpity domowników** (A17), ponowne uruchomienie nie tworzy drugiego skrótu.
 - [ ] **Kanały beta i RC** (A14), opisane w [publikacji obrazów](#6-publikacja-obrazów).
