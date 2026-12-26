@@ -383,7 +383,7 @@ export const text = {
   familyImported: "Fatto. I riquadri sono in questa pagina.",
   familyNoFiles: "Non sono services.yaml, bookmarks.yaml o settings.yaml.",
   familySearch: "Cerca sul web",
-  familyEmpty: "Ancora niente. Scegli i riquadri nell’editor della pagina principale.",
+  familyEmpty: "Ancora niente. Scegli i riquadri nella pagina principale: Impostazioni > Pagine per la famiglia.",
   errTooManyPages: "C’è posto per 10 pagine.",
   errSlug: "Questo indirizzo non si può usare. Scegli un’altra parola.",
   errSlugTaken: "Un’altra pagina ha già questo indirizzo.",

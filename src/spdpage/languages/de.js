@@ -384,7 +384,7 @@ export const text = {
   familyImported: "Fertig. Die Kacheln sind auf dieser Seite.",
   familyNoFiles: "Das sind nicht services.yaml, bookmarks.yaml oder settings.yaml.",
   familySearch: "Im Web suchen",
-  familyEmpty: "Noch nichts hier. Kacheln im Editor der Hauptseite auswählen.",
+  familyEmpty: "Noch nichts hier. Kacheln auf der Hauptseite auswählen: Einstellungen > Seiten für die Familie.",
   errTooManyPages: "Es ist Platz für 10 Seiten.",
   errSlug: "Diese Adresse geht nicht. Bitte ein anderes Wort wählen.",
   errSlugTaken: "Diese Adresse hat schon eine andere Seite.",

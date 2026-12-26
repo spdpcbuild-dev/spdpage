@@ -384,7 +384,7 @@ export const text = {
   familyImported: "Listo. Los mosaicos están en esta página.",
   familyNoFiles: "No son services.yaml, bookmarks.yaml ni settings.yaml.",
   familySearch: "Buscar en internet",
-  familyEmpty: "Aún no hay nada. Elige mosaicos en el editor de la página principal.",
+  familyEmpty: "Aún no hay nada. Elige mosaicos en la página principal: Ajustes > Páginas para la familia.",
   errTooManyPages: "Hay sitio para 10 páginas.",
   errSlug: "Esta dirección no se puede usar. Elige otra palabra.",
   errSlugTaken: "Otra página ya tiene esta dirección.",

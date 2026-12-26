@@ -385,7 +385,7 @@ export const text = {
   familyImported: "Terminé. Les tuiles sont sur cette page.",
   familyNoFiles: "Ce ne sont pas services.yaml, bookmarks.yaml ou settings.yaml.",
   familySearch: "Rechercher sur le web",
-  familyEmpty: "Rien pour l’instant. Choisissez des tuiles dans l’éditeur de la page principale.",
+  familyEmpty: "Rien pour l’instant. Choisissez des tuiles sur la page principale : Réglages > Pages pour la famille.",
   errTooManyPages: "Il y a de la place pour 10 pages.",
   errSlug: "Cette adresse est impossible. Choisissez un autre mot.",
   errSlugTaken: "Une autre page a déjà cette adresse.",
