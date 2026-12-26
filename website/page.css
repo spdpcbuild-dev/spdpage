@@ -86,7 +86,7 @@ footer {
   justify-content: space-between;
   gap: 6px 20px;
   margin-top: 10px;
-  padding: 8px 10px 8px 16px;
+  padding: 8px 12px;
   border: 1px solid rgb(var(--sp-line));
   border-radius: var(--sp-radius);
   background: rgb(var(--sp-solid) / 0.88);
@@ -827,7 +827,7 @@ footer .by a {
     top: 8px;
     gap: 0;
     margin-top: 8px;
-    padding: 4px 4px 4px 10px;
+    padding: 4px 10px;
   }
   .brand img {
     flex: none;
@@ -835,7 +835,6 @@ footer .by a {
     height: 30px;
   }
   .tongues {
-    margin-left: 4px;
     padding: 3px;
   }
   .tongues > * {
@@ -852,12 +851,13 @@ footer .by a {
   }
   .top nav {
     flex-wrap: nowrap;
+    margin-inline: auto;
   }
   .top .hub {
     display: none;
   }
   .top nav a {
-    padding: 0 clamp(1px, 10vw - 31px, 12px);
+    padding: 0 clamp(1px, 10vw - 32px, 12px);
     font-size: clamp(13px, 4vw, 15px);
   }
 }
