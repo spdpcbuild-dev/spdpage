@@ -9,16 +9,16 @@ Poniższe identyfikatory służą koordynacji. Nie są numerami wydań ani zgło
 | ID | Stan | Prowadzenie | Zakres i kryterium zakończenia |
 |---|---|---|---|
 | A01 | Wykonano | ChatGPT | [Inwentaryzacja i audyt](AUDIT-1.0.6.md) na 535204a, porównanie z v2.11.0, przegląd CI i dokumentacja ustaleń. |
-| A02 | Harmonogram zapisany | Claude i właściciel | Wskazać już ustalone wydania, prace w toku i pliki współdzielone. Zachować ich kolejność. |
+| A02 | Wykonano | Claude i właściciel | Wskazać już ustalone wydania, prace w toku i pliki współdzielone. Zachować ich kolejność. |
 | A03 | W toku | ChatGPT | Zweryfikować testy na bieżącym dev. Przed zmianami rozdzielić wyniki dla tagu i gałęzi. Zebrać bazowe pomiary według planu poniżej. |
 | A04 | W toku | ChatGPT | Rozszerzyć regresję edycji, importu, dostępu i awarii. Oddzielić testowanie PR od uprawnień do publikacji. |
 | A05 | W toku | ChatGPT | [Wydania](RELEASE-PROCESS.md). Najpierw próba promocji bez wpływu na latest. |
 | A06 | Plan | ChatGPT | Ocenić granice modułów i miejsca konfliktów z Homepage. Testować najpierw, wydzielać stopniowo. |
 | A07 | Plan | ChatGPT | Prototyp statycznego demo na wspólnych komponentach. Sprawdzić edycję, reset, izolację danych, ścieżki pod GitHub Pages i zgodność mobilną. |
 | A08 | Plan | Claude z przeglądem ChatGPT | Ujednolicić kontrolki, komunikaty i diagnostykę. Potwierdzić obsługę dotyku, klawiatury, wygaśnięcia tokenu i powrotu usługi. |
-| A09 | Plan | Wspólnie | Rozwinąć kreator. ChatGPT proponuje odczyt Portainera i deduplikację, Claude widok sugestii i grupowanie. Uzgodnić format danych przed równoległą pracą. |
-| A10 | Plan | Wspólnie | Bezpieczny pierwszy start, wybór zapamiętania, 2FA i GitHub OAuth. Przetestować zachowanie obecnych instalacji oraz odzyskiwanie dostępu. |
-| A11 | Plan 1.0.7 | Claude | Kolejne integracje zgodnie z obecnym planem. Weryfikować brak duplikacji widgetów Homepage. |
+| A09 | Plan 1.0.9 | Wspólnie | Rozwinąć kreator. ChatGPT proponuje odczyt Portainera i deduplikację, Claude widok sugestii i grupowanie. Uzgodnić format danych przed równoległą pracą. |
+| A10 | Pierwszy start w 1.0.7, 2FA i OAuth w 1.2.0 | Wspólnie | Bezpieczny pierwszy start, wybór zapamiętania, 2FA i GitHub OAuth. Przetestować zachowanie obecnych instalacji oraz odzyskiwanie dostępu. |
+| A11 | Plan 1.0.8 | Claude | Kolejne integracje zgodnie z obecnym planem. Weryfikować brak duplikacji widgetów Homepage. |
 | A12 | Dalszy etap | Wspólnie | Rozbudowa Quick Launch i prototyp swobodnego pulpitu po obecnie planowanych wersjach. Zachować zgodność klasycznego układu. |
 | A13 | Dalszy etap | Właściciel z pomocą zespołu | Materiały społecznościowe, galeria na forum i potwierdzanie kolejnych platform. Bez publikowania w imieniu właściciela bez zlecenia. |
 | A14 | Plan 1.0.7 | Do uzgodnienia | [Automatyczny awans z bety na RC po 5 dniach](RELEASE-PROCESS.md#czego-jeszcze-brakuje-w-automatyzacji), „Pre-release” dla RC oraz informacja o RC na stronie projektu i w README. Gotowe przed pierwszą betą, najpierw próba bez wpływu na latest. |

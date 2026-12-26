@@ -32,7 +32,7 @@ Decyzja właściciela z 26 grudnia 2026. Zastępuje wcześniejsze okna 4–5 dni
 | RC | minimum 10 dni od publikacji | wszyscy, publicznie, z prośbą o opinie | zgoda właściciela |
 | latest | do następnej wersji | wszyscy | |
 
-Od uruchomienia pełnej wersji na dev do latest mija więc co najmniej 25 dni.
+Od uruchomienia pełnej wersji na dev do latest mija więc co najmniej 25 dni. Kolejne wydania stabilne dzieli od 30 do 60 dni, według [cyklu życia wersji](PLAN-1.0.7.md#cykl-życia-wersji).
 
 - **Dev.** 10 dni liczymy od chwili, gdy cały uzgodniony zakres działa na serwerze właściciela, a nie od pierwszego commitu ani publikacji obrazu. Usterki poprawiamy w tym czasie. Wdrożenie poprawki nie zaczyna liczenia od nowa: po 10 dniach i poprawkach wersja przechodzi do bety.
 - **Beta.** Publiczna od pierwszego dnia, ale bez głośnego ogłaszania. Po 5 dniach wersja sama dostaje status Release Candidate. Awans zatrzymuje tylko znana usterka blokująca, czyli taka, która psuje stronę, konfigurację lub bezpieczeństwo.

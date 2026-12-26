@@ -2,6 +2,8 @@
 
 [Harmonogram](PLAN-1.0.7.md) określa okna czasowe. [Rejestr](TASKS.md) wskazuje osoby prowadzące. Każdy etap kończymy zapisem SHA, zakresu testu, wyniku i ograniczeń. Stan „przygotowane” oznacza dostępny kod lub opis do weryfikacji. Odbiór na lokalnej instancji wymaga osobnego potwierdzenia.
 
+**Zmiana zakresu z 26 grudnia 2026:** część 3 (MikroTik) przechodzi do 1.0.8, a części 4 i 5 (wykrywanie i kreator) do 1.0.9. Opisy zostają jako kryteria dla tych wersji. Obowiązuje [plan](PLAN-1.0.7.md).
+
 ## 2. Diagnostyka i kontrolki • A08
 
 Pierwsza część w [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1). ChatGPT odpowiada za chronioną diagnostykę w głównych ustawieniach i model stanu. Claude odpowiada za kontrolki na kafelkach. Przed zmianą wspólnych komponentów pobrać dev po integracji PR.
