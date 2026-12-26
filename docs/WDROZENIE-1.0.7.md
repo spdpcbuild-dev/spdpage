@@ -2,7 +2,20 @@
 
 [Harmonogram](PLAN-1.0.7.md) określa okna czasowe. [Rejestr](TASKS.md) wskazuje osoby prowadzące. Każdy etap kończymy zapisem SHA, zakresu testu, wyniku i ograniczeń. Stan „przygotowane” oznacza dostępny kod lub opis do weryfikacji. Odbiór na lokalnej instancji wymaga osobnego potwierdzenia.
 
-**Zmiana zakresu z 26 grudnia 2026:** część 3 (MikroTik) przechodzi do 1.0.8, a części 4 i 5 (wykrywanie i kreator) do 1.0.9. Opisy zostają jako kryteria dla tych wersji. Obowiązuje [plan](PLAN-1.0.7.md).
+## Zakres 1.0.7
+
+Zgodny z [planem](PLAN-1.0.7.md) z 26 grudnia 2026. Wdrożenie u właściciela najwcześniej 13 stycznia 2027, jednym blokiem, gdy cała lista jest gotowa.
+
+- [x] Powiadomienia i strony dla domowników w ustawieniach, przypinany panel ustawień.
+- [ ] Poprawki z używania 1.0.6, także na prawdziwym telefonie.
+- [ ] Diagnostyka i kontrolki stanu na kaflach (część 2).
+- [ ] Bezpieczny pierwszy start i stabilizacja (część 6).
+- [ ] Ciemne i jasne wersje własnych obrazków i ikon stron: czytelne w pięciu motywach, oryginał bez zmian.
+- [ ] Skrypt ze skrótem na pulpity domowników: ponowne uruchomienie nie tworzy drugiego skrótu, da się go usunąć.
+- [ ] Kanały beta i RC (A14): awans po 5 dniach, wstrzymanie przy usterce, „Pre-release”, informacja na stronie i w README. Próba bez wpływu na latest.
+- [ ] Sześć języków, instrukcja PL i EN, notatki wydania, pełny lint i testy.
+
+Części 3, 4 i 5 niżej to kryteria dla późniejszych wersji. Nie wstrzymują 1.0.7.
 
 ## 2. Diagnostyka i kontrolki • A08
 
@@ -27,12 +40,12 @@ Pierwsza część w [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1). C
 2. ChatGPT dodaje czas ostatniej poprawnej odpowiedzi i ograniczoną historię kodów błędów. Aktualizować czas przy poprawnej odpowiedzi, także przy identycznej wartości. Nie odświeżać czasu przy renderowaniu. Po zmianie konta, hosta lub wylogowaniu usunąć stare dane. Nie pokazywać danych prywatnych po utracie uprawnień.
 3. Na testowych odpowiedziach wymusić przejście działa → awaria → działa, w tym ponowne zamontowanie widżetu. Sprawdzić stan bez danych, czytelny wiek odczytu i automatyczny powrót bez przeładowania. Dopiero po odbiorze rozszerzać na dalsze integracje.
 
-## 3. MikroTik Manager • A11 • Claude
+## 3. MikroTik Manager • A11 • wersja 1.0.8
 
 - Najpierw ustalić wersję API i dostępne pola na zanonimizowanej próbce. Odczytywać dostępne informacje o modelu, RouterOS, uptime, CPU, RAM, temperaturze, WAN, DHCP i Wi-Fi. Ukrywać nieobsługiwane pola. Żadnych operacji zarządzania routerem.
 - Zweryfikować pełną i częściową odpowiedź, brak dostępu, timeout, powrót oraz widok mobilny. HBM i UPS według czasu. Rozszerzenie Proxmox wymaga oceny.
 
-## 4. Wykrywanie kontenerów • A09 • wspólnie
+## 4. Wykrywanie kontenerów • A09 • wersja 1.0.9
 
 ChatGPT przygotowuje odczyt Portainera przez backend. Claude buduje podgląd propozycji. Przed implementacją uzgodnić proponowany format pojedynczego wyniku.
 
@@ -54,7 +67,7 @@ ChatGPT przygotowuje odczyt Portainera przez backend. Claude buduje podgląd pro
 - Klucz Portainera zostaje na serwerze. Nie zgadywać adresu reverse proxy. Przy braku URL użytkownik może wkleić adres. Zachować jego ikonę, istniejące skróty i decyzje ignorowania.
 - Próba na danych syntetycznych obejmuje 61 aplikacji, dwa hosty, identyczne nazwy na różnych hostach, niedostępny host, redeploy i drugi odczyt. Anulowanie nie zmienia konfiguracji. Powtórne zatwierdzenie nie powiela wpisów.
 
-## 5. Kreator • A09 • Claude z ChatGPT
+## 5. Kreator • A09 • wersja 1.0.9
 
 1. Udostępnić czystą instalację, import Homepage, odtworzenie i przykład. Wykrywanie jest opcjonalne, można je ponowić w ustawieniach.
 2. Pokazać propozycje skrótów i widżetów. Pozwolić zmienić grupę, wyłączyć grupowanie lub pominąć pozycję. Zapis dopiero po podglądzie i potwierdzeniu.
@@ -62,7 +75,7 @@ ChatGPT przygotowuje odczyt Portainera przez backend. Claude buduje podgląd pro
 
 ## 6. Dostęp i stabilizacja • A10, A03–A05 • ChatGPT
 
-- Sprawdzić pierwszy start, blokadę zapisu, dobrowolne zapamiętanie sesji, wylogowanie urządzeń, utratę dostępu i nieudany zapis. Nie ujawniać sekretów w API, eksporcie ani logach. 2FA i GitHub OAuth pozostają poza tym cyklem.
+- Sprawdzić pierwszy start, blokadę zapisu, dobrowolne zapamiętanie sesji, wylogowanie urządzeń, utratę dostępu i nieudany zapis. Nie ujawniać sekretów w API, eksporcie ani logach. 2FA i GitHub OAuth są w planie 1.2.0.
 - Porównać 1.0.6 z kandydatem w tym samym środowisku na zestawach 15/1, 61/2 i 200/10 (kafelki lub aplikacje / hosty). Zanotować czas startu, liczbę żądań, pamięć i reakcję interfejsu zgodnie z TASKS. Oddzielić zimny i ciepły start.
 - Przed zamrożeniem sprawdzić różnice dev względem latest, autorstwo, testy i lokalny build. Zasymulować procedurę promocji bez publikacji. Decyzje o kanałach według [procedury](RELEASE-PROCESS.md). Demo GitHub Pages rozwijać równolegle.
 
