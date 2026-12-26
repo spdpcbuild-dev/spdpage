@@ -29,6 +29,7 @@ export const text = {
       },
     },
     crumb: "SPDpage",
+    motto: "clever, isn’t it?",
     shotOf: (name) => `${name} widget in SPDpage`,
     nav: {
       widgets: "Widgets",
@@ -221,6 +222,7 @@ export const text = {
       },
     },
     crumb: "SPDpage",
+    motto: "sprytne, co nie?",
     shotOf: (name) => `Widget ${name} w SPDpage`,
     nav: {
       widgets: "Widgety",
