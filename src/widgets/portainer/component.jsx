@@ -1,8 +1,8 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
+
 import { portainerState, widgetState } from "spdpage/diagnostics";
 import { useWidgetMonitor } from "spdpage/widget-monitor";
-
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 

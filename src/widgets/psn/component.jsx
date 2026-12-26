@@ -1,9 +1,9 @@
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
-import { widgetState } from "spdpage/diagnostics";
 import GamingTile from "spdpage/gaming/tile";
-import { useWidgetMonitor } from "spdpage/widget-monitor";
 
+import { widgetState } from "spdpage/diagnostics";
+import { useWidgetMonitor } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 
