@@ -18,6 +18,20 @@ all("[data-theme-id]").forEach((button) =>
   }),
 );
 
+// --- the menu of narrow screens
+const burger = document.querySelector(".burger");
+const unfold = (open) => burger.setAttribute("aria-expanded", open);
+const unfolded = () => burger.getAttribute("aria-expanded") === "true";
+burger.addEventListener("click", () => unfold(!unfolded()));
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".burger, #menu") || event.target.closest("#menu a")) unfold(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !unfolded()) return;
+  unfold(false);
+  burger.focus();
+});
+
 // --- search
 const find = document.getElementById("find");
 if (find) {
