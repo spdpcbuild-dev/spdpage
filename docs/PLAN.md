@@ -38,9 +38,17 @@ Od uruchomienia pełnej wersji na dev do latest mija więc co najmniej 25 dni.
 - **Dev.** 10 dni liczymy od chwili, gdy cały uzgodniony zakres działa na serwerze właściciela, a nie od pierwszego commitu ani publikacji obrazu. Usterki poprawiamy w tym czasie. Wdrożenie poprawki nie zaczyna liczenia od nowa: po 10 dniach i poprawkach wersja przechodzi do bety.
 - **Beta.** Publiczna od pierwszego dnia, ale bez głośnego ogłaszania. Po 5 dniach wersja sama dostaje status Release Candidate. Awans zatrzymuje tylko znana usterka blokująca, czyli taka, która psuje stronę, konfigurację lub bezpieczeństwo.
 - **Release Candidate.** Publiczny obraz, wydanie na GitHubie oznaczone jako „Pre-release” oraz informacja na stronie projektu i w README z prośbą o testy i uwagi. Do RC trafiają tylko poprawki błędów.
-- **Latest.** Najwcześniej po 10 dniach RC i zawsze po zgodzie właściciela. Upływ czasu sam nie wydaje wersji stabilnej.
+- **Latest.** Najwcześniej po 10 dniach RC i zawsze po zgodzie właściciela. Upływ czasu sam nie wydaje wersji stabilnej. Po zatwierdzeniu RC nie zmieniać kodu, konfiguracji ani obrazu: promować dokładnie ten zatwierdzony digest do latest, bez ponownego budowania. Jeżeli w trakcie testów RC pojawi się usterka, nie zatwierdzać wadliwego kandydata; ewentualna poprawka wymaga nowego kandydata i ponownej weryfikacji przed zgodą.
 
 Propozycja do potwierdzenia przez właściciela: poprawka zmieniająca obraz w trakcie RC daje kolejny numer (rc.2) i liczy 10 dni od nowa, bo testowany jest już inny obraz. Poprawka samej dokumentacji niczego nie przesuwa.
+
+**Odbiór wersji w każdym kanale (dev, beta, RC, latest)**
+
+- Niezależnie od tego, który model prowadzi lub kończy etap: model wykonujący ostatnie zmiany i zamykający wersję w danej gałęzi ma obowiązek wygenerować dla właściciela w swoim czacie skonsolidowaną listę odbiorową. Nie generować ani publikować checklisty na GitHubie. W planie pozostają wyłącznie wymagania i statusy prac.
+- DEV FINISH: po ukończeniu pełnego zakresu wersji, zielonych testach, budowie, próbach startu i publikacji obrazu dev, lista całego zakresu wydania, instrukcja wdrożenia i rozpoczęcie minimum 10 dni testów od uruchomienia u właściciela.
+- BETA FINISH: po przygotowaniu bety i każdej ostatniej poprawce przed zamknięciem jej zakresu model kończący betę przekazuje aktualną listę prób krok po kroku, uwzględniając poprawki i regresję. Nie zmienia to ustalonego czasu trwania bety ani warunków awansu.
+- RC FINISH: model kończący przygotowanie RC przekazuje analogiczną listę końcowego odbioru i wskazuje dokładny obraz do testowania. Po zatwierdzeniu przez właściciela model zamykający RC przekazuje podsumowanie zweryfikowanych testów oraz zatwierdzonego SHA i digestu. Od tej chwili nie ma już poprawek w zatwierdzonym RC; ten sam obraz staje się wersją produkcyjną po awansie.
+- Każda lista zawiera identyfikację wersji, SHA, digest, co zmieniono, ścieżki kliknięć i oczekiwane rezultaty, stan testów automatycznych, znane ograniczenia i miejsce na wynik prób właściciela. Nie oznaczać nieprzeprowadzonych prób jako zaliczonych. Po potwierdzeniu latest przekazać wynik publikacji i notatki wydania, bez ponownej listy testowej.
 
 - Jedna wersja to jeden temat i kilka większych zmian, zamiast wielu małych wydań.
 - Od uruchomienia pełnej wersji na dev nic nowego do niej nie wchodzi, tylko poprawki. Co nie jest gotowe, przechodzi do następnej.
@@ -117,10 +125,10 @@ Wykrywanie z Caddy to największa część tej wersji. Jeśli zostaną zadania d
 
 ### DEV FINISH i lista odbiorowa dla właściciela
 
-- Po ukończeniu każdego bloku model, który go realizował, generuje w swoim wątku czatu krótką listę odbiorową dla właściciela: co zmieniono, co dokładnie przeklikać, gdzie wejść, jaki jest oczekiwany rezultat i na co zwrócić uwagę. Jeżeli drugi model robi przegląd, wynik przeglądu dołącza do listy, nie zmieniając zakresu zadania.
+- Po ukończeniu poszczególnych bloków aktualizować stan zadań i dowody testów; obowiązkową skonsolidowaną listę odbiorową tworzy model zamykający pełną wersję dev, zgodnie z regułą odbiorową w sekcji 2.
 - Gdy cały uzgodniony zakres 1.0.7-dev jest ukończony, nie pozostały niewdrożone wymagania ani błędy blokujące, lint, testy, build i wymagane próby uruchomienia/publikacji przeszły, nadać tej wersji status DEV FINISH. Nie oznacza to automatycznej promocji na beta ani latest.
 - Model kończący wersję automatycznie przygotowuje w czacie jedną skonsolidowaną listę odbiorową całej wersji, wynikającą z aktualnego PLAN.md, faktycznie zrealizowanych commitów, PR, notatek wydania i kryteriów odbioru. Zawiera wersję, dokładny SHA, digest obrazu, instrukcję wdrożenia, listę konkretnych prób z oczekiwanym rezultatem (desktop/mobile, autodetekcja i deprovisioning, języki, bezpieczeństwo, awarie, ustawienia, strony domowników, widgety, regresja), status testów automatycznych oraz znane ograniczenia. Próby manualne pozostają niezaliczone do czasu potwierdzenia przez właściciela.
-- List nie generować ani nie publikować na GitHubie. Są przeznaczone dla właściciela w czacie modelu prowadzącego dany blok lub zamykającego wersję. PLAN.md pozostaje jedynym planem; nie dodawać osobnych plików z checklistami odbiorowymi.
+- List nie generować ani nie publikować na GitHubie. Są przeznaczone dla właściciela w czacie modelu zamykającego wersję w danym kanale. PLAN.md pozostaje jedynym planem; nie dodawać osobnych plików z checklistami odbiorowymi.
 - Minimum 10 dni testów właściciela liczyć od faktycznego uruchomienia pełnej wersji DEV FINISH na jego serwerze, nie od pierwszego częściowego bloku czy commitu. W tym okresie zbierać uwagi i poprawiać błędy, bez dodawania nowego zakresu; dalszy awans zgodnie z sekcją 2 i 3.
 
 ### Wykrywanie aplikacji z Caddy • jak ma działać
