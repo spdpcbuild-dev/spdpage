@@ -132,6 +132,7 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 
 - Dodaje się bez pytania: pełna nazwa, skrót 2–3 litery, ikona, adres z DNS, grupa oraz komentarz z IP:port. Grupę i ikonę wybierają mechanizmy, które już porządkują zakładki. Bez pewnego dopasowania trafia do grupy domyślnej, wybranej w ustawieniach, z ikoną zastępczą.
 - Istniejące zakładki i sekcje zostają na miejscu. Wpis jest oznaczony jako automatyczny. To, co użytkownik zmieni ręcznie, zostaje na zawsze, a skan tego nie nadpisuje.
+- **Uzupełnianie istniejących wpisów.** Zakładki i skróty dodane wcześniej po nazwie DNS, które nie mają komentarza, dostają z Caddy komentarz z IP:port. Dzieje się to przy pierwszym skanie, bez czasu oczekiwania, a dopasowanie idzie po dokładnym adresie DNS. Zmienia się tylko pusty komentarz: nazwa, ikona, grupa i adres zostają, a komentarza wpisanego ręcznie skan nie rusza. Gdy IP lub port zmieni się w Caddy, aktualizuje się tylko komentarz wpisany automatycznie. Całe uzupełnienie można cofnąć jednym kliknięciem.
 - Usunięta przez użytkownika automatyczna zakładka nie wraca przy następnym skanie.
 - Brak odpowiedzi Caddy lub hosta niczego nie usuwa. Automatyczny wpis znika dopiero po potwierdzonym, trwałym usunięciu z Caddy i da się go przywrócić. Ręcznych nie usuwamy nigdy.
 - Zapis idzie przez obecny edytor: historia, cofanie, kopia i komentarze w YAML działają jak dotąd.
@@ -154,6 +155,7 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - [ ] Kilka adresów jednej aplikacji, adres z gwiazdką, przekierowanie i strona bez reverse proxy nie tworzą przypadkowych zakładek.
 - [ ] Komentarz widać po najechaniu i kopiuje się na komputerze i telefonie, z HTTPS i bez. Bez odblokowanej edycji i na stronach domowników nie ma go w danych strony.
 - [ ] Zakładka pojawia się dopiero po ustawionym czasie. Restart SPDpage i aktualizacja kontenera nie zerują oczekiwania.
+- [ ] Istniejące zakładki i skróty z adresem DNS dostają IP:port, wpisy bez odpowiednika w Caddy i z własnym komentarzem zostają bez zmian. Cofnięcie przywraca stan sprzed uzupełnienia.
 - [ ] Propozycja widgetu: przyjęta, odrzucona, nowa sekcja.
 - [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
 
