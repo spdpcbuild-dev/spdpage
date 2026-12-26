@@ -52,20 +52,20 @@ To najwcześniejsze daty. Spóźniona wersja przesuwa następne, a odstęp nie s
 
 Wszystkie daty dotyczą 2027 roku.
 
-| Wersja | Temat                           | dev u właściciela | beta  | RC    | latest najwcześniej | Od poprzedniej |
-| ------ | ------------------------------- | ----------------- | ----- | ----- | ------------------- | -------------- |
-| 1.0.7  | Spokój i diagnostyka            | 13.01             | 23.01 | 28.01 | 07.02               | 43 dni         |
-| 1.0.8  | MikroTik i rozszerzone kafle    | 23.02             | 05.03 | 10.03 | 20.03               | 41 dni         |
-| 1.0.9  | Wykrywanie aplikacji i kreator  | 13.04             | 23.04 | 28.04 | 08.05               | 49 dni         |
-| 1.1.0  | Jeden widok, koniec klasycznego | 08.06             | 18.06 | 23.06 | 03.07               | 56 dni         |
-| 1.1.1  | Hosty i powiadomienia           | 27.07             | 06.08 | 11.08 | 21.08               | 49 dni         |
-| 1.1.2  | Kopie, szukanie i motywy        | 31.08             | 10.09 | 15.09 | 25.09               | 35 dni         |
-| 1.1.3  | Dom i sieć na kaflach           | 05.10             | 15.10 | 20.10 | 30.10               | 35 dni         |
-| 1.2.0  | Konta domowników                | 23.11             | 03.12 | 08.12 | 18.12               | 49 dni         |
+| Wersja | Temat                              | dev u właściciela | beta  | RC    | latest najwcześniej | Od poprzedniej |
+| ------ | ---------------------------------- | ----------------- | ----- | ----- | ------------------- | -------------- |
+| 1.0.7  | Wykrywanie aplikacji i diagnostyka | 13.01             | 23.01 | 28.01 | 07.02               | 43 dni         |
+| 1.0.8  | MikroTik i rozszerzone kafle       | 23.02             | 05.03 | 10.03 | 20.03               | 41 dni         |
+| 1.0.9  | Kreator i Portainer                | 13.04             | 23.04 | 28.04 | 08.05               | 49 dni         |
+| 1.1.0  | Jeden widok, koniec klasycznego    | 08.06             | 18.06 | 23.06 | 03.07               | 56 dni         |
+| 1.1.1  | Hosty i powiadomienia              | 27.07             | 06.08 | 11.08 | 21.08               | 49 dni         |
+| 1.1.2  | Kopie, szukanie i motywy           | 31.08             | 10.09 | 15.09 | 25.09               | 35 dni         |
+| 1.1.3  | Dom i sieć na kaflach              | 05.10             | 15.10 | 20.10 | 30.10               | 35 dni         |
+| 1.2.0  | Konta domowników                   | 23.11             | 03.12 | 08.12 | 18.12               | 49 dni         |
 
 ## 4. Wersja 1.0.7
 
-Temat: spokój i diagnostyka. Pełna wersja trafia do właściciela najwcześniej 13 stycznia 2027 i od jej uruchomienia liczymy 10 dni.
+Temat: wykrywanie aplikacji z Caddy i diagnostyka. Pełna wersja trafia do właściciela najwcześniej 13 stycznia 2027 i od jej uruchomienia liczymy 10 dni.
 
 ### Część 1 • gotowa, właściciel ją testuje
 
@@ -86,6 +86,8 @@ Do sprawdzenia u właściciela:
 
 ### Część 2 • w pracy
 
+- [ ] **Wykrywanie aplikacji z Caddy i automatyczne zakładki** (A18), opis niżej.
+- [ ] **Edycja zakładek z panelu zakładek** (A19): ikona koła zębatego, komentarz z IP:port, powiadomienia o dodanych zakładkach.
 - [ ] **Diagnostyka** (A08): widok w ustawieniach, stan PSN i Portainera, raport bez danych prywatnych. Kod w [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1), testy zielone, jeszcze nie na dev.
 - [ ] **Kontrolka stanu na kaflu** (A08), spokojny komunikat zamiast błędu API, wiek ostatniego odczytu.
 - [ ] **Bezpieczne pierwsze hasło** (A10), bez zmian dla obecnych instalacji.
@@ -95,14 +97,65 @@ Do sprawdzenia u właściciela:
 - [ ] **Kanały beta i RC** (A14), opisane w [publikacji obrazów](#6-publikacja-obrazów).
 - [ ] Zamknięcie: sześć języków, instrukcja, notatki wydania, pomiary, pełny lint i testy.
 
-| Kiedy       | Co                                                        |
-| ----------- | --------------------------------------------------------- |
-| do 30.12    | PR #1 na dev                                              |
-| 30.12–05.01 | Kontrolki stanu i komunikaty                              |
-| 04–08.01    | Pierwsze hasło, ikony, skrypt ze skrótem                  |
-| 04–10.01    | Kanały beta i RC                                          |
-| 10–12.01    | Zamknięcie zakresu, przegląd, pomiary                     |
-| 13.01       | Jeden blok wdrożenia dla właściciela, zapis SHA i godziny |
+| Kiedy       | Co                                                                               |
+| ----------- | -------------------------------------------------------------------------------- |
+| do 30.12    | PR #1 na dev                                                                     |
+| do 02.01    | Ustalenie źródła konfiguracji Caddy, format danych, próbka bez danych prywatnych |
+| 02–09.01    | Wykrywanie, automatyczne zakładki, edycja z panelu, powiadomienia                |
+| 30.12–05.01 | Kontrolki stanu i komunikaty                                                     |
+| 04–08.01    | Pierwsze hasło, ikony, skrypt ze skrótem                                         |
+| 04–10.01    | Kanały beta i RC                                                                 |
+| 10–12.01    | Zamknięcie zakresu, przegląd, pomiary                                            |
+| 13.01       | Jeden blok wdrożenia dla właściciela, zapis SHA i godziny                        |
+
+Wykrywanie z Caddy to największa część tej wersji. Gdy zabraknie czasu, do 1.0.8 przechodzą najpierw A17 i A16, a nie testy. Bez ustalonego źródła Caddy do 2 stycznia przesuwa się data wdrożenia.
+
+### Wykrywanie aplikacji z Caddy • jak ma działać
+
+Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa systemowa, panel Caddy UI bez zmian. Wpis reverse proxy dodaje zewnętrzna automatyzacja, poza SPDpage.
+
+**Źródło (A18)**
+
+- Najpierw ustalić, skąd istniejący Caddy UI czyta konfigurację, i wybrać odczyt bez prawa zapisu. API administracyjne Caddy pozwala też zmieniać konfigurację i zwykle słucha tylko lokalnie, więc nie wystawiać go do sieci bez ograniczenia. Możliwe wyjście: plik konfiguracji podłączony tylko do odczytu albo pośrednik, który przepuszcza sam odczyt.
+- SPDpage nie zmienia Caddy, Caddy UI ani AdGuard Home. Nie wymaga Caddy Docker Proxy ani etykiet na kontenerach.
+- Adres DNS, protokół i IP:port pochodzą z Caddy. Docker i Portainer tylko uzupełniają: host, stack, kontener. Sam kontener bez wpisu w Caddy nie tworzy zakładki. Niejednoznacznego IP lub portu nie zgadujemy, pole zostaje puste.
+
+**Skanowanie (A18)**
+
+- Działa na serwerze, także gdy nikt nie ma otwartej strony. Domyślnie co 5 minut, czas do zmiany w ustawieniach, obok przycisk „Skanuj teraz”. Dla nowych instalacji wyłączone, dopóki nie wskaże się źródła.
+- Usługę rozpoznaje adres DNS i źródło, nie ID kontenera. Kolejny skan, restart i aktualizacja nie tworzą duplikatu. Adres, który jest już na stronie jako zakładka lub kafel, też nie.
+- Historia przebiegów, ostatni wynik i zrozumiały błąd są w ustawieniach. Bez kluczy i tokenów w logach i przeglądarce.
+
+**Automatyczna zakładka (A18)**
+
+- Dodaje się bez pytania: pełna nazwa, skrót 2–3 litery, ikona, adres z DNS, grupa oraz komentarz z IP:port. Grupę i ikonę wybierają mechanizmy, które już porządkują zakładki. Bez pewnego dopasowania trafia do grupy domyślnej, wybranej w ustawieniach, z ikoną zastępczą.
+- Istniejące zakładki i sekcje zostają na miejscu. Wpis jest oznaczony jako automatyczny. To, co użytkownik zmieni ręcznie, zostaje na zawsze, a skan tego nie nadpisuje.
+- Usunięta przez użytkownika automatyczna zakładka nie wraca przy następnym skanie.
+- Brak odpowiedzi Caddy lub hosta niczego nie usuwa. Automatyczny wpis znika dopiero po potwierdzonym, trwałym usunięciu z Caddy i da się go przywrócić. Ręcznych nie usuwamy nigdy.
+- Zapis idzie przez obecny edytor: historia, cofanie, kopia i komentarze w YAML działają jak dotąd.
+
+**Edycja i powiadomienia (A19)**
+
+- Dyskretne koło zębate w panelu zakładek włącza tryb, w którym każda zakładka ma swój przycisk edycji. Otwiera ten sam formularz co Edytuj > Zakładki, bez drugiego miejsca na to samo.
+- Formularz: nazwa, skrót, ikona, adres, grupa, komentarz. Komentarz jest zwykłym tekstem, widać go tylko w edycji. Serwer nie wysyła go na zwykłą stronę ani na strony domowników.
+- „Automatycznie dodano zakładkę: NetMap” zostaje na liście także po ponownym otwarciu strony, widoczne tylko z dostępem do edycji.
+- Przy powiadomieniu pytanie o widget, jeśli SPDpage ma go dla tej aplikacji: właściwy typ, wybór istniejącej lub nowej sekcji albo odrzucenie. Klucze wpisuje użytkownik. Widget nigdy nie dodaje się sam, a odrzucone pytanie nie wraca.
+
+**Odbiór**
+
+- [ ] Nowa aplikacja na każdym z dwóch hostów, także o podobnej nazwie, daje jedną zakładkę z właściwym IP:port.
+- [ ] Drugi skan, restart SPDpage, nowe ID kontenera i dwa skany naraz nie tworzą duplikatu.
+- [ ] Ręczna zmiana nazwy, ikony, grupy i komentarza przetrwa skan.
+- [ ] Caddy nie odpowiada, odpowiada pustą lub uszkodzoną konfiguracją, jeden host jest wyłączony: nic nie znika, błąd widać w historii.
+- [ ] Kilka adresów jednej aplikacji, adres z gwiazdką, przekierowanie i strona bez reverse proxy nie tworzą przypadkowych zakładek.
+- [ ] Komentarza nie ma w danych zwykłej strony ani strony domowników.
+- [ ] Propozycja widgetu: przyjęta, odrzucona, nowa sekcja.
+- [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
+
+**Do potwierdzenia przez właściciela**
+
+1. Pierwszy skan zastanie wszystkie obecne wpisy Caddy. Propozycja: dopasować je do istniejących zakładek, a brakujące pokazać raz na liście z przyciskiem „Dodaj wszystkie”. Od drugiego skanu nowe aplikacje dodają się same.
+2. Trwałe usunięcie: propozycja to brak wpisu w każdym udanym skanie przez 7 dni, potem 30 dni na przywrócenie.
 
 ### Diagnostyka i kontrolki • jak ma działać
 
@@ -132,9 +185,9 @@ Do sprawdzenia u właściciela:
 - Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr: co nadchodzi, co się pobiera, prośby.
 - Kontrolka stanu na kolejnych widgetach.
 
-### 1.0.9 • Wykrywanie aplikacji i kreator
+### 1.0.9 • Kreator i Portainer
 
-- Propozycje skrótów z Portainera, z możliwością zmiany, pominięcia i ignorowania. Nic nie zapisuje się bez zgody, a własne ikony i układ zostają.
+- Portainer jako drugie źródło w tym samym wykrywaniu, dla aplikacji bez wpisu w Caddy. Bez pewnego adresu to tylko propozycje: można je zmienić, pominąć lub zignorować, a zapis wymaga zgody.
 - Kreator: czysta instalacja, import, odtworzenie z kopii albo przykład. Wykrywanie jest w nim krokiem do pominięcia.
 - Zapowiedź końca widoku klasycznego na stronie i lista tego, czego brakuje w nowym.
 
@@ -169,13 +222,13 @@ Do sprawdzenia u właściciela:
 ### Później, bez daty
 
 - Swobodny pulpit: dowolne położenie i rozmiar kafli, pinezki, widoki tymczasowe, osobny układ na telefonie. Kandydat na 1.3.0, najpierw prototyp.
-- Odczyt adresów z reverse proxy, szablony, tryb kiosk, kolory sekcji.
+- Inne reverse proxy jako źródło wykrywania (Traefik, Nginx Proxy Manager), szablony, tryb kiosk, kolory sekcji.
 
 ### Uzgodnienia do późniejszych wersji
 
 **MikroTik (1.0.8).** Najpierw wersja API i dostępne pola na zanonimizowanej próbce: model, RouterOS, czas pracy, procesor, pamięć, temperatura, WAN, DHCP, Wi-Fi. Nieobsługiwane pola ukryć. Sprawdzić pełną i częściową odpowiedź, brak dostępu, przekroczenie czasu, powrót i telefon.
 
-**Wykrywanie aplikacji (1.0.9).** Odczyt Portainera na serwerze, klucz nie trafia do przeglądarki. Proponowany format jednego wyniku:
+**Portainer jako źródło (1.0.9).** Rozszerza wykrywanie z 1.0.7, bez drugiego mechanizmu. Odczyt na serwerze, klucz nie trafia do przeglądarki. Proponowany format jednego wyniku:
 
 ```json
 {
@@ -270,22 +323,24 @@ Właściciel buduje obraz u siebie ze źródeł z GitHuba, a jego stack się nie
 
 Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplecze** (serwer, testy, publikacja obrazów, pomiary). Jeden tor robi, drugi sprawdza.
 
-| ID  | Wersja        | Stan   | Tor       | Zakres                                                                     |
-| --- | ------------- | ------ | --------- | -------------------------------------------------------------------------- |
-| A01 | 1.0.6         | gotowe | zaplecze  | [Audyt](AUDIT-1.0.6.md)                                                    |
-| A03 | 1.0.7         | w toku | zaplecze  | Testy na dev i pomiary bazowe                                              |
-| A04 | 1.0.7         | w toku | zaplecze  | Regresja edycji, importu, dostępu i awarii                                 |
-| A08 | 1.0.7         | w toku | oba       | Diagnostyka: zaplecze. Kontrolki na kaflach: interfejs, po włączeniu PR #1 |
-| A10 | 1.0.7 i 1.2.0 | plan   | zaplecze  | Pierwsze hasło teraz, konta, 2FA i GitHub w 1.2.0                          |
-| A14 | 1.0.7         | plan   | zaplecze  | Automatyczny awans i „Pre-release”. Informacja o RC na stronie: interfejs  |
-| A15 | 1.0.7         | w toku | interfejs | Poprawki z używania i telefon                                              |
-| A16 | 1.0.7         | plan   | interfejs | Ciemne i jasne własne ikony                                                |
-| A17 | 1.0.7         | plan   | interfejs | Skrypt ze skrótem na pulpity                                               |
-| A11 | 1.0.8         | plan   | interfejs | MikroTik Manager                                                           |
-| A09 | 1.0.9         | plan   | oba       | Odczyt Portainera: zaplecze. Podgląd propozycji i kreator: interfejs       |
-| A06 | 1.1.0         | plan   | zaplecze  | Granice modułów i zderzenia z kodem Homepage                               |
-| A07 | bez wersji    | plan   | zaplecze  | Demo na GitHub Pages                                                       |
-| A12 | po 1.2.0      | plan   | oba       | Swobodny pulpit                                                            |
+| ID  | Wersja        | Stan   | Tor       | Zakres                                                                                                                     |
+| --- | ------------- | ------ | --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| A01 | 1.0.6         | gotowe | zaplecze  | [Audyt](AUDIT-1.0.6.md)                                                                                                    |
+| A03 | 1.0.7         | w toku | zaplecze  | Testy na dev i pomiary bazowe                                                                                              |
+| A04 | 1.0.7         | w toku | zaplecze  | Regresja edycji, importu, dostępu i awarii                                                                                 |
+| A08 | 1.0.7         | w toku | oba       | Diagnostyka: zaplecze. Kontrolki na kaflach: interfejs, po włączeniu PR #1                                                 |
+| A10 | 1.0.7 i 1.2.0 | plan   | zaplecze  | Pierwsze hasło teraz, konta, 2FA i GitHub w 1.2.0                                                                          |
+| A14 | 1.0.7         | plan   | zaplecze  | Automatyczny awans i „Pre-release”. Informacja o RC na stronie: interfejs                                                  |
+| A15 | 1.0.7         | w toku | interfejs | Poprawki z używania i telefon                                                                                              |
+| A16 | 1.0.7         | plan   | interfejs | Ciemne i jasne własne ikony                                                                                                |
+| A17 | 1.0.7         | plan   | interfejs | Skrypt ze skrótem na pulpity                                                                                               |
+| A18 | 1.0.7         | plan   | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, historia. Najpierw ustalić źródło                                   |
+| A19 | 1.0.7         | plan   | interfejs | Edycja z panelu zakładek, komentarz, powiadomienia, propozycja widgetu, ustawienia skanowania. Po uzgodnieniu danych z A18 |
+| A11 | 1.0.8         | plan   | interfejs | MikroTik Manager                                                                                                           |
+| A09 | 1.0.9         | plan   | oba       | Portainer jako źródło: zaplecze. Podgląd propozycji i kreator: interfejs                                                   |
+| A06 | 1.1.0         | plan   | zaplecze  | Granice modułów i zderzenia z kodem Homepage                                                                               |
+| A07 | bez wersji    | plan   | zaplecze  | Demo na GitHub Pages                                                                                                       |
+| A12 | po 1.2.0      | plan   | oba       | Swobodny pulpit                                                                                                            |
 
 - Przed pracą pobrać `origin/dev`, sprawdzić otwarte PR i ten dokument. Większa zmiana kodu na krótkiej gałęzi z PR do dev.
 - Wspólne pliki (tłumaczenia, rejestry widgetów, strona główna, workflow) zmienia naraz jeden tor. Bez nadpisywania cudzych commitów i bez force push.
