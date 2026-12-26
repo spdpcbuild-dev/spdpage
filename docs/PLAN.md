@@ -1,0 +1,323 @@
+# SPDpage • plan, wydania i zadania
+
+Stan na 26 grudnia 2026. **To jedyny obowiązujący dokument o planach, terminach, zadaniach i wydaniach.** Zastąpił osobne pliki HANDOVER, PLAN-1.0.7, RELEASE-PROCESS, ROADMAP, TASKS i WDROZENIE-1.0.7. Zmiany planu wpisujemy tutaj, bez tworzenia kolejnych plików. [Audyt 1.0.6](AUDIT-1.0.6.md) to zapis pomiaru z jednego dnia, a nie plan.
+
+1. [Zasady](#1-zasady)
+2. [Cykl życia i droga wersji](#2-cykl-życia-i-droga-wersji)
+3. [Terminy](#3-terminy)
+4. [Wersja 1.0.7](#4-wersja-107)
+5. [Kolejne wersje](#5-kolejne-wersje)
+6. [Publikacja obrazów](#6-publikacja-obrazów)
+7. [Zadania i współpraca](#7-zadania-i-współpraca)
+8. [Jakość](#8-jakość)
+9. [Demo i społeczność](#9-demo-i-społeczność)
+
+## 1. Zasady
+
+- SPDpage zbiera informacje z homelabu na jednym pulpicie i prowadzi do właściwych aplikacji. Integracje tylko czytają dane. Bez sterowania kontenerami, restartów, zarządzania aktualizacjami, reverse proxy i kopiami infrastruktury.
+- Wszystko da się ustawić w przeglądarce, a pliki YAML Homepage działają dalej. Jedno ustawienie ma jedno miejsce.
+- Bez obowiązkowego konta w chmurze, telemetrii, zewnętrznej bazy i dodatkowych wymaganych kontenerów.
+- Sześć języków interfejsu, dokumentacja i notatki wydań po angielsku i po polsku. Listy ustawień, motywów i plików w instrukcji powstają z kodu: po ich zmianie uruchomić `node website/manual.mjs`.
+- Nowej funkcji spoza planu nie zaczynamy bez zgody właściciela. On ustala priorytety i zatwierdza latest.
+- Repozytorium jest publiczne. Bez prywatnych adresów, nazw maszyn, konfiguracji, haseł, tokenów i surowych logów. Przykłady używają danych zmyślonych.
+- Każdy nowy commit ma autora i zatwierdzającego powiązanych z kontem `spdpcbuild-dev` (ID `334140785`), według [wymagań konta](https://github.com/spdpcbuild-dev/spdpcbuild-dev/blob/dev/PIPELINE.md). W commitach i plikach nie wymieniamy narzędzi, którymi powstały. Autorstwo commitów przejętych z Homepage zostaje.
+
+## 2. Cykl życia i droga wersji
+
+Wydania stabilne dzieli od 30 do 60 dni, najczęściej około półtora miesiąca. Najpierw spokojne używanie nowej wersji i zbieranie uwag, w tym czasie praca nad następną, potem co najmniej 25 dni testów.
+
+| Etap   | Ile trwa                                                   | Kto testuje                            | Co kończy etap                             |
+| ------ | ---------------------------------------------------------- | -------------------------------------- | ------------------------------------------ |
+| dev    | minimum 10 dni od uruchomienia pełnej wersji u właściciela | właściciel                             | brak uwag albo wdrożone poprawki           |
+| beta   | 5 dni od publikacji                                        | właściciel i chętni, publicznie        | upływ 5 dni, awans na RC jest automatyczny |
+| RC     | minimum 10 dni od publikacji                               | wszyscy, publicznie, z prośbą o opinie | zgoda właściciela                          |
+| latest | do następnej wersji                                        | wszyscy                                |                                            |
+
+Od uruchomienia pełnej wersji na dev do latest mija więc co najmniej 25 dni.
+
+- **Dev.** 10 dni liczymy od chwili, gdy cały uzgodniony zakres działa na serwerze właściciela, a nie od pierwszego commitu ani publikacji obrazu. Usterki poprawiamy w tym czasie. Wdrożenie poprawki nie zaczyna liczenia od nowa: po 10 dniach i poprawkach wersja przechodzi do bety.
+- **Beta.** Publiczna od pierwszego dnia, ale bez głośnego ogłaszania. Po 5 dniach wersja sama dostaje status Release Candidate. Awans zatrzymuje tylko znana usterka blokująca, czyli taka, która psuje stronę, konfigurację lub bezpieczeństwo.
+- **Release Candidate.** Publiczny obraz, wydanie na GitHubie oznaczone jako „Pre-release” oraz informacja na stronie projektu i w README z prośbą o testy i uwagi. Do RC trafiają tylko poprawki błędów.
+- **Latest.** Najwcześniej po 10 dniach RC i zawsze po zgodzie właściciela. Upływ czasu sam nie wydaje wersji stabilnej.
+
+Propozycja do potwierdzenia przez właściciela: poprawka zmieniająca obraz w trakcie RC daje kolejny numer (rc.2) i liczy 10 dni od nowa, bo testowany jest już inny obraz. Poprawka samej dokumentacji niczego nie przesuwa.
+
+- Jedna wersja to jeden temat i kilka większych zmian, zamiast wielu małych wydań.
+- Od uruchomienia pełnej wersji na dev nic nowego do niej nie wchodzi, tylko poprawki. Co nie jest gotowe, przechodzi do następnej.
+- Poza kolejką wychodzi tylko poprawka błędu, który psuje stronę, konfigurację lub bezpieczeństwo. Bierze następny numer, a tematy przesuwają się o jeden.
+
+## 3. Terminy
+
+To najwcześniejsze daty. Spóźniona wersja przesuwa następne, a odstęp nie spada poniżej 30 dni.
+
+Wszystkie daty dotyczą 2027 roku.
+
+| Wersja | Temat                           | dev u właściciela | beta  | RC    | latest najwcześniej | Od poprzedniej |
+| ------ | ------------------------------- | ----------------- | ----- | ----- | ------------------- | -------------- |
+| 1.0.7  | Spokój i diagnostyka            | 13.01             | 23.01 | 28.01 | 07.02               | 43 dni         |
+| 1.0.8  | MikroTik i rozszerzone kafle    | 23.02             | 05.03 | 10.03 | 20.03               | 41 dni         |
+| 1.0.9  | Wykrywanie aplikacji i kreator  | 13.04             | 23.04 | 28.04 | 08.05               | 49 dni         |
+| 1.1.0  | Jeden widok, koniec klasycznego | 08.06             | 18.06 | 23.06 | 03.07               | 56 dni         |
+| 1.1.1  | Hosty i powiadomienia           | 27.07             | 06.08 | 11.08 | 21.08               | 49 dni         |
+| 1.1.2  | Kopie, szukanie i motywy        | 31.08             | 10.09 | 15.09 | 25.09               | 35 dni         |
+| 1.1.3  | Dom i sieć na kaflach           | 05.10             | 15.10 | 20.10 | 30.10               | 35 dni         |
+| 1.2.0  | Konta domowników                | 23.11             | 03.12 | 08.12 | 18.12               | 49 dni         |
+
+## 4. Wersja 1.0.7
+
+Temat: spokój i diagnostyka. Pełna wersja trafia do właściciela najwcześniej 13 stycznia 2027 i od jej uruchomienia liczymy 10 dni.
+
+### Część 1 • gotowa, właściciel ją testuje
+
+Kod do commitu `f236d116`. Właściciel uruchomił tę część u siebie 26 grudnia 2026, dokładne SHA jego obrazu do zapisania. To wcześniejsza próba pierwszej części, więc nie zaczyna liczenia 10 dni.
+
+- **Powiadomienia** i **Strony dla domowników** przeniesione z edytora (ołówek) do ustawień (koło zębate). W edytorze już ich nie ma.
+- Okno ustawień na komputerze można przeciągnąć za nagłówek, odczepić i przypiąć do lewej lub prawej krawędzi. Pamięta swoją stronę niezależnie od edytora.
+- Pusty kontener sam tworzy brakujący katalog konfiguracji i dostaje pliki wzorcowe.
+- Obraz `dev` buduje się na GitHubie po każdej zmianie kodu, po testach i próbie startu na amd64 i arm64.
+
+Do sprawdzenia u właściciela:
+
+- [ ] Istniejące strony dla domowników i powiadomienia działają jak przed zmianą, test powiadomienia dochodzi.
+- [ ] Dodanie, zmiana i usunięcie strony dla domowników w ustawieniach.
+- [ ] Odczepianie i przypinanie ustawień z obu stron, także po odświeżeniu. Edytor zachowuje swoją stronę.
+- [ ] Ustawienia na telefonie: lista, wejście, powrót, zapis.
+- [ ] Bez hasła edycji nie widać powiadomień ani stron dla domowników.
+
+### Część 2 • w pracy
+
+- [ ] **Diagnostyka** (A08): widok w ustawieniach, stan PSN i Portainera, raport bez danych prywatnych. Kod w [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1), testy zielone, jeszcze nie na dev.
+- [ ] **Kontrolka stanu na kaflu** (A08), spokojny komunikat zamiast błędu API, wiek ostatniego odczytu.
+- [ ] **Bezpieczne pierwsze hasło** (A10), bez zmian dla obecnych instalacji.
+- [ ] **Poprawki z używania 1.0.6 i części 1**, także na prawdziwym telefonie (A15). Znana: pusta strona domowników nadal odsyła po kafle do edytora, a wybiera się je teraz w ustawieniach.
+- [ ] **Ciemne i jasne wersje własnych obrazków i ikon stron** (A16), oryginał bez zmian.
+- [ ] **Skrypt ze skrótem do strony na pulpity domowników** (A17), ponowne uruchomienie nie tworzy drugiego skrótu.
+- [ ] **Kanały beta i RC** (A14), opisane w [publikacji obrazów](#6-publikacja-obrazów).
+- [ ] Zamknięcie: sześć języków, instrukcja, notatki wydania, pomiary, pełny lint i testy.
+
+| Kiedy       | Co                                                        |
+| ----------- | --------------------------------------------------------- |
+| do 30.12    | PR #1 na dev                                              |
+| 30.12–05.01 | Kontrolki stanu i komunikaty                              |
+| 04–08.01    | Pierwsze hasło, ikony, skrypt ze skrótem                  |
+| 04–10.01    | Kanały beta i RC                                          |
+| 10–12.01    | Zamknięcie zakresu, przegląd, pomiary                     |
+| 13.01       | Jeden blok wdrożenia dla właściciela, zapis SHA i godziny |
+
+### Diagnostyka i kontrolki • jak ma działać
+
+- GET `/api/spdpage/diagnostics` korzysta z istniejącej blokady edycji. Odczyt obejmuje proces SPDpage, liczbę błędów składni lub odczytu pięciu plików YAML oraz czas najnowszej lokalnej kopii z katalogu automatycznych kopii. Brak pliku jest pomijany. Wynik zero nie gwarantuje prawidłowej konfiguracji usług.
+- `src/spdpage/diagnostics.js` klasyfikuje ostatni wynik. `widget-monitor.js` przechowuje tylko typ i stan zamontowanych widżetów. Dwie instancje tej samej usługi dają dwa wpisy. Widok nie skanuje pozostałych stron i nie odpytuje ponownie integracji.
+- Raport JSON zawiera wersję, architekturę, czas pracy procesu, pamięć RSS, licznik błędów YAML, dostępność kopii oraz tablicę typów i stanów. Nie dodawać nazw, adresów, kluczy, ścieżek, treści błędów ani danych gracza.
+
+| Kod     | Kontrolka do wykonania | Próba odbiorowa                                                      |
+| ------- | ---------------------- | -------------------------------------------------------------------- |
+| pending | niebieska              | pierwszy odczyt w toku                                               |
+| empty   | szara                  | brak danych po zakończeniu odczytu                                   |
+| ok      | zielona                | pusta lista kontenerów lub poprawny odczyt po awarii                 |
+| expiry  | żółta                  | PSN zwraca od 0 do 7 dni ważności, brak daty nie wyzwala ostrzeżenia |
+| auth    | czerwona               | problem z kluczem PSN lub rozpoznany status 401/403                  |
+| down    | czerwona               | błąd transportu albo odpowiedź błędna jednej z usług Kubernetes      |
+
+- Kliknięcie, dotyk, Enter i spacja otwierają opis kontrolki, Escape zamyka. Kontrolka ma nazwę dla czytnika ekranu. Link odnowienia klucza PSN zostaje, bez powtarzania komunikatów. Gdy nie znamy terminu ważności, nie zgadujemy.
+- Czas ostatniej poprawnej odpowiedzi zmienia się przy każdej poprawnej odpowiedzi, także z tą samą wartością, a nie przy rysowaniu. Po zmianie konta lub hosta i po wylogowaniu stare dane znikają.
+- Próba: działa → awaria → działa, także po ponownym otwarciu kafla, bez przeładowania strony. Awaria jednego widgetu nie zatrzymuje innych.
+- Po zablokowaniu ustawień diagnostyka nie oddaje danych ani raportu.
+
+## 5. Kolejne wersje
+
+### 1.0.8 • MikroTik i rozszerzone kafle
+
+- MikroTik Manager przez REST API RouterOS 7, tylko odczyt, w zwykłym i rozszerzonym wyglądzie.
+- Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr: co nadchodzi, co się pobiera, prośby.
+- Kontrolka stanu na kolejnych widgetach.
+
+### 1.0.9 • Wykrywanie aplikacji i kreator
+
+- Propozycje skrótów z Portainera, z możliwością zmiany, pominięcia i ignorowania. Nic nie zapisuje się bez zgody, a własne ikony i układ zostają.
+- Kreator: czysta instalacja, import, odtworzenie z kopii albo przykład. Wykrywanie jest w nim krokiem do pominięcia.
+- Zapowiedź końca widoku klasycznego na stronie i lista tego, czego brakuje w nowym.
+
+### 1.1.0 • Jeden widok, koniec klasycznego
+
+- Jeden widok zamiast dwóch. Stare pliki YAML działają dalej, widgety `resources` i `glances` przechodzą do panelu hostów.
+- Przejęcie nowszego Homepage, jeśli wyjdzie.
+- Wyraźniejszy podział własnego kodu i kodu Homepage tam, gdzie dziś się zderzają.
+
+### 1.1.1 • Hosty i powiadomienia
+
+- Historia hostów z 7 i 30 dni oraz prognoza zapełnienia dysku.
+- Powiadomienia o aplikacjach, nie tylko o hostach, z ciszą nocną.
+
+### 1.1.2 • Kopie, szukanie i motywy
+
+- Automatyczna kopia konfiguracji także poza ten dysk.
+- Ctrl+K szuka w skrótach, hostach, notatkach i ustawieniach.
+- Eksport i import własnego motywu jednym plikiem.
+
+### 1.1.3 • Dom i sieć na kaflach
+
+- Home Assistant: wybrane czujniki i stany, tylko odczyt.
+- Rozszerzone kafle AdGuard Home, Uptime Kuma i Speedtest Tracker. UPS i Proxmox po ocenie.
+- Porządki przed 1.2: szybkość, klawiatura, czytniki ekranu, dokumentacja.
+
+### 1.2.0 • Konta domowników
+
+- Każdy domownik loguje się i widzi swoją stronę, a właściciel całość. Projekt do akceptacji przed 1.1.3.
+- Zapamiętanie sesji, wylogowanie urządzeń, opcjonalne 2FA i logowanie przez GitHub dla właściciela.
+
+### Później, bez daty
+
+- Swobodny pulpit: dowolne położenie i rozmiar kafli, pinezki, widoki tymczasowe, osobny układ na telefonie. Kandydat na 1.3.0, najpierw prototyp.
+- Odczyt adresów z reverse proxy, szablony, tryb kiosk, kolory sekcji.
+
+### Uzgodnienia do późniejszych wersji
+
+**MikroTik (1.0.8).** Najpierw wersja API i dostępne pola na zanonimizowanej próbce: model, RouterOS, czas pracy, procesor, pamięć, temperatura, WAN, DHCP, Wi-Fi. Nieobsługiwane pola ukryć. Sprawdzić pełną i częściową odpowiedź, brak dostępu, przekroczenie czasu, powrót i telefon.
+
+**Wykrywanie aplikacji (1.0.9).** Odczyt Portainera na serwerze, klucz nie trafia do przeglądarki. Proponowany format jednego wyniku:
+
+```json
+{
+  "sourceId": "source-1",
+  "environmentId": "env-1",
+  "serviceKey": "project/service",
+  "name": "Example",
+  "url": null,
+  "icon": null,
+  "widget": null,
+  "group": null,
+  "decision": "suggest"
+}
+```
+
+- Identyfikator to źródło, środowisko i usługa (w Compose projekt i usługa), więc nowe ID kontenera po aktualizacji nie tworzy duplikatu.
+- Adresu reverse proxy nie zgadujemy. Gdy go brak, użytkownik wkleja link. Pierwszeństwo ma adres wybrany ręcznie.
+- Każdą propozycję można dodać jako skrót, zakładkę lub widget, zmienić albo zignorować. Zapis dopiero po zatwierdzeniu, anulowanie niczego nie zmienia. Zatrzymany kontener lub niedostępne źródło nie usuwa skrótów.
+- Po starcie nowe aplikacje pokazywać dyskretnie i nie ponawiać tej samej sugestii.
+- Próba: 61 aplikacji na dwóch hostach, powtórzone nazwy, zmiana ID, niedostępny host, drugi odczyt, własna ikona.
+
+**Kreator (1.0.9).** Prosty przypadek w mniej niż pięć minut bez YAML. Sprawdzić każdą ścieżkę, cofnięcie, przerwanie, ponowne otwarcie i zmianę konfiguracji w tym samym czasie. Po błędzie istniejące dane zostają.
+
+**Konta (1.2.0).** Działanie bez usług zewnętrznych, odzyskiwanie dostępu przy 2FA, jawna lista kont GitHub, przeniesienie obecnych sesji. Proste strony dla domowników zostają.
+
+**Swobodny pulpit (bez daty).** Zachować klasyczny układ sekcji z automatycznym wypełnianiem. Dodać opcjonalny swobodny pulpit z pustymi przestrzeniami, dowolnym położeniem i skalowaniem kafelków, opcjonalnymi grupami oraz samodzielnymi ikonami z linkiem. Przesuwanie i zmiana rozmiaru uchwytami mają działać myszą i dotykiem. Po ponownym otwarciu układ ma przetrwać. Ustalić zachowanie przy kolizjach i na węższym ekranie, w tym niezależny układ mobilny. Zmiana trybu ma zachować klasyczną konfigurację.
+
+- Treść korzysta z dostępnego miejsca. Mały widget World of Tanks pokazuje najważniejsze liczby i mniej pojazdów. Powiększenie odsłania dalsze pozycje bez utraty ustawień. Unikać uciętych wierszy.
+- Pinezka pozwala zakotwiczyć element na stałe. Rozróżnić trwałość i blokadę przesuwania, a szczegół interakcji sprawdzić w prototypie.
+- Można wyciągnąć tymczasowy wykres CPU z Beszela, ustawić czas, przypiąć go przed upływem terminu lub zamknąć. Po terminie znika wyłącznie tymczasowy widok. Zatrzymać związane z nim odświeżanie. Przykładowe czasy to 5, 15, 30 minut, 1 lub 2 godziny, własny termin albo koniec sesji.
+- Do rozważenia w dalszym etapie pozostają kolory sekcji, harmonogram motywów, import i eksport motywów, współdzielone szablony oraz tryb kiosk. Nie są warunkiem wdrożenia pulpitu.
+
+## 6. Publikacja obrazów
+
+| Gałąź  | Obraz w `ghcr.io/spdpcbuild-dev/spdpage` | Przykład wersji | Obraz lokalny    |
+| ------ | ---------------------------------------- | --------------- | ---------------- |
+| dev    | `:dev`                                   | `:1.0.7-dev`    | `spdpage:dev`    |
+| beta   | `:beta`                                  | `:1.0.7-beta.1` | `spdpage:beta`   |
+| rc     | `:rc`                                    | `:1.0.7-rc.1`   | `spdpage:rc`     |
+| latest | `:latest`                                | `:1.0.7`        | `spdpage:latest` |
+
+- Gałęzie beta i rc jeszcze nie istnieją. Powstają przy pierwszym awansie. Stabilna jest 1.0.6.
+- Beta powstaje raz, z numerem X.Y.Z w `package.json`. RC i latest dostają ten sam, sprawdzony obraz (digest), bez ponownego budowania i bez pobierania nowszego dev.
+- Obraz przed awansem startuje na amd64 i arm64. Nieudana próba zostawia dotychczasowe kanały bez zmian.
+- Awans na latest wymaga pliku `docs/releases/X.Y.Z.md` w dwóch językach. Istniejącego wydania nie nadpisujemy. Poprzedni digest zostaje jako punkt powrotu.
+
+### Do zrobienia • A14
+
+- [ ] Zadanie, które po 5 dniach bety samo przenosi ją na RC i zatrzymuje się przy oznaczonej usterce blokującej. Dziś trzeba uruchomić workflow ręcznie z numerem i digestem.
+- [ ] Wydanie „Pre-release” na GitHubie dla RC. Dziś wydanie powstaje tylko dla latest.
+- [ ] Informacja o RC na stronie projektu i w README. Strona powstaje z latest, więc musi tam trafić bez kodu RC.
+- [ ] Próba na osobnym przykładzie: sukces, nieudany start na jednej architekturze, zmiana dev podczas bety, usterka w RC, dwa przebiegi naraz, powtórzone wydanie. W każdym złym przypadku latest bez zmian.
+
+### Tekst ogłoszenia Release Candidate
+
+Do wydania na GitHubie, README i strony projektu. Podmienić numer i datę, usunąć po wydaniu wersji stabilnej.
+
+> **SPDpage 1.0.7 Release Candidate jest gotowy do testów.** To wersja, która ma zostać następnym stabilnym wydaniem, najwcześniej DD.MM.RRRR. Jeśli możesz, uruchom ją obok swojej obecnej i daj znać, co działa, a co nie: przyda się każda uwaga, także ta najmniejsza. Przed próbą zrób kopię w Ustawienia > Kopia zapasowa. Obraz: `ghcr.io/spdpcbuild-dev/spdpage:rc`. Uwagi: [zgłoszenia na GitHubie](https://github.com/spdpcbuild-dev/spdpage/issues). Stabilna wersja to nadal `latest`.
+
+> **SPDpage 1.0.7 Release Candidate is ready for testing.** It is meant to become the next stable release, on YYYY-MM-DD at the earliest. If you can, run it beside your present one and tell us what works and what does not: every remark helps, even the smallest. Make a backup first in Settings > Backup. Image: `ghcr.io/spdpcbuild-dev/spdpage:rc`. Remarks: [issues on GitHub](https://github.com/spdpcbuild-dev/spdpage/issues). The stable version is still `latest`.
+
+### Lokalna budowa u właściciela
+
+Właściciel buduje obraz u siebie ze źródeł z GitHuba, a jego stack się nie zmienia. Dostaje jeden blok na całą wersję, po zielonych testach, z uzupełnionymi CHANNEL i EXPECTED_SHA. Blok nie rusza działającego kontenera.
+
+```bash
+(
+  set -eu
+  CHANNEL=dev
+  EXPECTED_SHA='WPISZ_PELNE_SHA_ZATWIERDZONEGO_ZESTAWU'
+  case "$CHANNEL" in dev|beta|rc) ;; *) exit 2 ;; esac
+  test -z "$(sudo git status --porcelain)" || { echo "Zachowaj lokalne zmiany przed budowaniem"; exit 1; }
+  sudo git fetch https://github.com/spdpcbuild-dev/spdpage.git "refs/heads/$CHANNEL"
+  SHA=$(sudo git rev-parse FETCH_HEAD)
+  test -n "${EXPECTED_SHA:-}" && test "$SHA" = "$EXPECTED_SHA" || { echo "Sprawdź SHA zatwierdzonego zestawu"; exit 1; }
+  if sudo git show-ref --verify --quiet "refs/heads/$CHANNEL"; then
+    sudo git merge-base --is-ancestor "refs/heads/$CHANNEL" "$SHA" || { echo "Rozbieżna historia lokalnej gałęzi"; exit 1; }
+  fi
+  sudo git checkout -B "$CHANNEL" "$SHA"
+  test "$(sudo git rev-parse HEAD)" = "$SHA"
+  VERSION=$(sed -n 's/^  "version": "\([^"]*\)",.*/\1/p' package.json)
+  test -n "$VERSION"
+  sudo docker build --build-arg VERSION="$VERSION" --build-arg REVISION="$SHA" \
+    --label "org.opencontainers.image.revision=$SHA" --label "org.opencontainers.image.version=$VERSION" \
+    -t "spdpage:$CHANNEL" .
+  sudo git log -1 --oneline
+  echo "GOTOWE $VERSION • spdpage:$CHANNEL"
+)
+```
+
+## 7. Zadania i współpraca
+
+Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplecze** (serwer, testy, publikacja obrazów, pomiary). Jeden tor robi, drugi sprawdza.
+
+| ID  | Wersja        | Stan   | Tor       | Zakres                                                                     |
+| --- | ------------- | ------ | --------- | -------------------------------------------------------------------------- |
+| A01 | 1.0.6         | gotowe | zaplecze  | [Audyt](AUDIT-1.0.6.md)                                                    |
+| A03 | 1.0.7         | w toku | zaplecze  | Testy na dev i pomiary bazowe                                              |
+| A04 | 1.0.7         | w toku | zaplecze  | Regresja edycji, importu, dostępu i awarii                                 |
+| A08 | 1.0.7         | w toku | oba       | Diagnostyka: zaplecze. Kontrolki na kaflach: interfejs, po włączeniu PR #1 |
+| A10 | 1.0.7 i 1.2.0 | plan   | zaplecze  | Pierwsze hasło teraz, konta, 2FA i GitHub w 1.2.0                          |
+| A14 | 1.0.7         | plan   | zaplecze  | Automatyczny awans i „Pre-release”. Informacja o RC na stronie: interfejs  |
+| A15 | 1.0.7         | w toku | interfejs | Poprawki z używania i telefon                                              |
+| A16 | 1.0.7         | plan   | interfejs | Ciemne i jasne własne ikony                                                |
+| A17 | 1.0.7         | plan   | interfejs | Skrypt ze skrótem na pulpity                                               |
+| A11 | 1.0.8         | plan   | interfejs | MikroTik Manager                                                           |
+| A09 | 1.0.9         | plan   | oba       | Odczyt Portainera: zaplecze. Podgląd propozycji i kreator: interfejs       |
+| A06 | 1.1.0         | plan   | zaplecze  | Granice modułów i zderzenia z kodem Homepage                               |
+| A07 | bez wersji    | plan   | zaplecze  | Demo na GitHub Pages                                                       |
+| A12 | po 1.2.0      | plan   | oba       | Swobodny pulpit                                                            |
+
+- Przed pracą pobrać `origin/dev`, sprawdzić otwarte PR i ten dokument. Większa zmiana kodu na krótkiej gałęzi z PR do dev.
+- Wspólne pliki (tłumaczenia, rejestry widgetów, strona główna, workflow) zmienia naraz jeden tor. Bez nadpisywania cudzych commitów i bez force push.
+- Po pracy zaktualizować tu stan zadania: commit lub PR, uruchomione testy, ograniczenia, następny krok.
+
+## 8. Jakość
+
+- **Regresja.** Czysty start, istniejące YAML Homepage z komentarzami i zmiennymi, edycja formularza, przenoszenie, cofanie, błędny YAML, zapis z dwóch kart, brak uprawnień, pełny dysk, restart w trakcie zapisu, odtworzenie ZIP na pustej konfiguracji. Testować w izolacji na fikcyjnych danych. Zweryfikować ochronę sekretów i raport diagnostyczny.
+- **Integracje.** Brak internetu, niedostępność jednego hosta, Portainera lub Beszela, nieaktualny token, ograniczony dostęp, pusta odpowiedź i powrót danych. Pozostałe widgety nadal działają. Przy wykrywaniu rozróżniać brak dostępu od braku usług.
+- **UI.** Testy przeglądarkowe, porównania wizualne motywów, szerokości telefonu i komputera, języków, klawiatury i kontrastu. Sprawdzić wzrost tekstu i ukrywanie nadmiaru danych. Ocenić pokrycie własnych modułów osobno od kodu odziedziczonego. 85% było sugestią, nie ustalonym progiem wydania.
+- **Wydajność.** Porównać pusty pulpit, 61 przykładowych aplikacji na dwóch hostach i wariant 200 kafelków z 10 hostami. Zapisać SHA, obraz, CPU, RAM, środowisko, liczbę kart, interwały i czas próby. Zmierzyć zimny i ciepły start, pamięć i CPU w spoczynku, czas zapisu, opóźnienie UI, liczbę wywołań API na minutę i zachowanie po zamknięciu wykresu. Powtórzyć w tych samych warunkach, raportować medianę i p95 przy odpowiedniej liczbie próbek. Najpierw pomiar, potem decyzja o limitach. Wstępne hipotezy to 200 MB, 1% jednego rdzenia, 2 s do widoku w LAN, 100 ms reakcji UI i 500 ms zapisu. Brak wyniku pomiarów.
+- **Architektura.** Wydzielać stopniowo odpowiedzialności edytora, wyglądu, hostów, widgetów, alertów, kopii, logowania, wykrywania i diagnostyki. Rozważyć wersjonowanie własnego schematu przy pierwszej niekompatybilnej zmianie. Sprawdzić walidację, migrację i powrót bez zmiany formatu plików Homepage. TypeScript oceniać tam, gdzie zmniejszy liczbę błędów. Bez obowiązkowego przepisywania aplikacji.
+
+| Środowisko                                                   | Stan i źródło                                                                                            |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Ubuntu Server, Portainer, Docker Compose                     | Działanie zgłoszone przez właściciela. Przy kolejnym teście zapisać konkretne wersje i sposób wdrożenia. |
+| Chrome na komputerze i Androidzie, przeglądarka Xiaomi       | Działanie zgłoszone przez właściciela.                                                                   |
+| Ubuntu runner amd64 i arm64                                  | Próby startowe CI dla 1.0.6 potwierdzone w audycie.                                                      |
+| Linux Mint, Edge                                             | Do osobnego potwierdzenia.                                                                               |
+| Firefox                                                      | Brak odnotowanego wyniku.                                                                                |
+| Raspberry Pi, Debian, Proxmox LXC, Unraid, TrueNAS, Synology | Testy na właściwych platformach lub potwierdzenia społeczności.                                          |
+| Caddy, Traefik, Nginx Proxy Manager                          | Instrukcje dla konkretnego wariantu proxy dopiero po weryfikacji.                                        |
+| macOS, Safari, iOS                                           | Poza planem własnych testów właściciela.                                                                 |
+
+Rozróżniać potwierdzenie autora, potwierdzenie społeczności i brak weryfikacji. Dla każdej nowej instrukcji zapisać datę, wersje, zakres i wynik. Sukces na jednym systemie nie dowodzi działania na pozostałych.
+
+## 9. Demo i społeczność
+
+Zostajemy przy GitHub Pages bez osobnej domeny. Planowana ścieżka `/spdpage/demo/` z przyciskiem „Wypróbuj demo”. Priorytetem jest możliwość samodzielnego przeklikania aplikacji. Osobna seria filmów instruktażowych nie jest potrzebna do uruchomienia dema.
+
+Współdzielić rzeczywiste komponenty aplikacji, motywy, języki, formularze i edytor. Wariant statyczny potrzebuje osobnego źródła danych w przeglądarce, ponieważ strona dziś używa logiki serwerowej. Symulować hosty, stany, historię i integracje. Każdy odwiedzający edytuje własny lokalny przykład z resetem. Nie przyjmować prawdziwych tokenów i nie łączyć się z infrastrukturą. Przy zmianach wersji sprawdzić zgodność zapisanych danych. Automatycznie budować demo wraz ze stabilnym wydaniem. Porównać przepływy, zrzuty desktopowe i mobilne oraz czasy interakcji z wersją self-hosted. Nie deklarować zgodności 1:1 przed pomiarem.
+
+Przykłady do selekcji obejmują homelab, multimedia, smart home, gry, rodzinę, sieć i backup. Strona może uzupełnić demo o przykładowe konfiguracje, wyszukiwarkę dokumentacji, czytelniejszy numer wydania, statystyki i publiczną roadmapę po akceptacji.
+
+Demo nie wstrzymuje żadnego wydania, a decyzja o jego publikacji jest osobna. Galeria i dyskusja: wątek na forum SPD PC. Reddit najwcześniej 24 stycznia 2027, po sprawdzeniu zasad społeczności. Bez publikowania w imieniu właściciela bez zlecenia.

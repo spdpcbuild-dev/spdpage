@@ -1,6 +1,6 @@
 # SPDpage 1.0.6 • inwentaryzacja i audyt techniczny
 
-26 grudnia 2026 • [Przekazanie prac](HANDOVER.md) · [Zadania](TASKS.md)
+26 grudnia 2026 • Zapis pomiaru z tego dnia. Obowiązujący plan: [PLAN](PLAN.md)
 
 ## Materiał i granice badania
 
@@ -54,11 +54,11 @@ Homepage zawierał 1530 plików, SPDpage 2124. W src dodano 217 i zmieniono 29. 
 ## Wnioski według priorytetu
 
 1. **Publikacja obrazu.** W [docker-image.yml](../.github/workflows/docker-image.yml) krok push poprzedza oba zadania try. Przy publikacji tagów stabilnych nieudany start może zostać wykryty po udostępnieniu obrazu. Przetestować tymczasowy digest, dopiero potem promować. To obserwacja kolejności operacji, nie informacja o wystąpieniu awarii.
-2. **Informacja zwrotna na dev.** Obecne workflow nie uruchamiają pełnych testów przy każdym zwykłym pushu na dev ani PR do dev. Rozdzielić testy od publikacji. [Proces wydań](RELEASE-PROCESS.md) opisuje proponowane kryteria.
+2. **Informacja zwrotna na dev.** Obecne workflow nie uruchamiają pełnych testów przy każdym zwykłym pushu na dev ani PR do dev. Rozdzielić testy od publikacji. [Proces wydań](PLAN.md#6-publikacja-obrazów) opisuje proponowane kryteria.
 3. **Pierwszy start.** [README](../README.pl.md) opisuje możliwość ustanowienia pierwszego hasła przez osobę mającą dostęp do strony. Zaplanować kontrolowane przejęcie ustawień przez właściciela, bez naruszania istniejących instalacji.
 4. **Odporność zapisu.** writeFiles tworzy historię i zapisuje po kolei, writeAtomic działa dla pojedynczego pliku. W tej funkcji nie widać automatycznego wycofania całej operacji. Przetestować błąd zapisu w połowie oraz możliwość cofnięcia. Nie rozszerzać produktu o pełny system backupu.
 5. **Powiązania z Homepage.** Najpierw zabezpieczyć zachowanie strony głównej, usług, auth i rejestrów testami. Wyprowadzać własną logikę do src/spdpage przy okazji zmian. Unikać hurtowego przepisywania. Przy kolejnych aktualizacjach przejrzeć również Dockerfile, entrypoint, zależności i lokalizacje.
-6. **Wydajność.** Brak pomiarów pozwalających stwierdzić problem. Sprawdzić rzeczywistą liczbę wywołań źródeł przy wielu kartach, nie wnioskować o niej z samego interwału UI. Plan pomiaru w [TASKS](TASKS.md).
+6. **Wydajność.** Brak pomiarów pozwalających stwierdzić problem. Sprawdzić rzeczywistą liczbę wywołań źródeł przy wielu kartach, nie wnioskować o niej z samego interwału UI. Plan pomiaru w [planie](PLAN.md#8-jakość).
 
 ## Pełna lista zmodyfikowanych plików bazowych
 
