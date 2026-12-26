@@ -15,6 +15,7 @@ import {
   MdUndo,
 } from "react-icons/md";
 
+import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { headerForms, optionName, say } from "../forms";
@@ -657,6 +658,15 @@ function EntryForm({ kind, groupLabel, fields }) {
           onBlur={key === "href" ? () => icons.find(false) : undefined}
         />
       ))}
+      {kind === "bookmarks" && privateAddress(main.comment, main.href) && (
+        <button
+          type="button"
+          className="sp-button"
+          onClick={() => copyAddress(privateAddress(main.comment, main.href))}
+        >
+          {text("copyAddress")}
+        </button>
+      )}
       <Select label={text(groupLabel)} value={parent} options={groupChoices(data[kind])} onChange={setParent} />
       <IconField
         value={main.icon ?? ""}
@@ -1613,11 +1623,14 @@ function ToSettings({ page, label }) {
 
 const pages = {
   home: ["edit", Home],
-  service: ["addService", () => <EntryForm kind="services" groupLabel="section" fields={["href", "description"]} />],
+  service: [
+    "addService",
+    () => <EntryForm kind="services" groupLabel="section" fields={["href", "description", "comment"]} />,
+  ],
   bookmarks: ["bookmarks", Bookmarks],
   bookmark: [
     "addBookmark",
-    () => <EntryForm kind="bookmarks" groupLabel="group" fields={["href", "abbr", "description"]} />,
+    () => <EntryForm kind="bookmarks" groupLabel="group" fields={["href", "abbr", "description", "comment"]} />,
     "bookmarks",
   ],
   group: ["editSection", GroupForm],

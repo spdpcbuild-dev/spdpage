@@ -1,0 +1,260 @@
+import { useEffect, useState } from "react";
+
+import { request } from "../context";
+import { useEditor } from "../editor-context";
+import useText from "../text";
+import widgetOptions from "../widget-options.json";
+
+import { Field, Select } from "./fields";
+
+const url = "/api/spdpage/discovery";
+const json = (method, body) => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+function WidgetProposal({ proposal, group, run }) {
+  const text = useText();
+  const [section, setSection] = useState(group || "");
+  const [values, setValues] = useState({});
+  const fields = widgetOptions[proposal.type]?.options ?? [];
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        run({ action: "addWidget", group: section, values });
+      }}
+    >
+      <p>
+        {widgetOptions[proposal.type]?.title ?? proposal.type} · {proposal.url}
+      </p>
+      <Field label={text("group")} value={section} required maxLength={120} onChange={setSection} />
+      {fields
+        .filter(({ name }) => name !== "url")
+        .map(({ name, secret, optional, example }) => (
+          <Field
+            key={name}
+            label={text(name)}
+            value={values[name] ?? ""}
+            type={secret ? "password" : "text"}
+            required={!optional}
+            placeholder={example}
+            onChange={(value) => setValues((before) => ({ ...before, [name]: value }))}
+          />
+        ))}
+      <div className="sp-row">
+        <button type="submit" className="sp-button">
+          {text("addWidget")}
+        </button>
+        <button type="button" className="sp-button" onClick={() => run({ action: "rejectWidget" })}>
+          {text("reject")}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+export default function DiscoveryView() {
+  const text = useText();
+  const editor = useEditor();
+  const [settings, setSettings] = useState(null);
+  const [info, setInfo] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    request(url)
+      .then((result) => {
+        if (!alive) return;
+        if (!result.ok) throw new Error("load");
+        setInfo(result.data);
+        setSettings(result.data.settings);
+      })
+      .catch(() => alive && setMessage("offline"));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const run = async (method, body) => {
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await request(url, json(method, { ...body, revision: info?.revision }));
+      if (!response.ok) {
+        setMessage(response.data?.error === "changed" ? "errChanged" : "errWrite");
+        if (response.status === 401) await editor.load();
+      } else {
+        setInfo(response.data);
+        setSettings(response.data.settings);
+        if (method === "POST") await editor.load();
+      }
+    } catch {
+      setMessage("offline");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!settings || !info) return message ? <p role="alert">{text(message)}</p> : null;
+  const set = (key) => (value) => setSettings((before) => ({ ...before, [key]: value }));
+  const check = (key) => (
+    <label key={key} className="sp-check">
+      <input
+        type="checkbox"
+        checked={settings[key]}
+        disabled={busy || (key === "enabled" && !info.configured)}
+        onChange={(event) => set(key)(event.target.checked)}
+      />
+      {text(`discovery_${key}`)}
+    </label>
+  );
+  const field = (key, min, max) => (
+    <Field
+      key={key}
+      label={text(`discovery_${key}`)}
+      value={String(settings[key])}
+      type="number"
+      min={min}
+      max={max}
+      onChange={(value) => set(key)(Number(value))}
+    />
+  );
+  const action = (body) => run("POST", body);
+  return (
+    <>
+      {!info.configured && <p className="sp-hint">{text("discoveryNoSource")}</p>}
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          run("PUT", settings);
+        }}
+      >
+        {check("enabled")}
+        {field("minutes", 1, 1440)}
+        {check("bookmarks")}
+        {field("addHours", 0, 72)}
+        <Field label={text("discovery_group")} value={settings.group} maxLength={120} onChange={set("group")} />
+        <Select
+          label={text("widget")}
+          value={settings.widgets}
+          options={["off", "suggest", "auto"].map((id) => [id, text(`discovery_${id}`)])}
+          onChange={set("widgets")}
+        />
+        <Field
+          label={text("discovery_widgetGroup")}
+          value={settings.widgetGroup}
+          maxLength={120}
+          onChange={set("widgetGroup")}
+        />
+        {check("cleanup")}
+        {field("cleanupHours", 1, 168)}
+        {settings.cleanup && check("cleanupUnreachable")}
+        <button type="submit" className="sp-button sp-primary" disabled={busy}>
+          {text("save")}
+        </button>
+      </form>
+      {message && <p role="alert">{text(message)}</p>}
+      <div className="sp-row">
+        <button
+          type="button"
+          className="sp-button"
+          disabled={busy || !info.settings.enabled}
+          onClick={() => action({ action: "scan" })}
+        >
+          {text("discoveryScan")}
+        </button>
+        <button type="button" className="sp-button" disabled={busy} onClick={() => action({ action: "undoComments" })}>
+          {text("discoveryUndoComments")}
+        </button>
+      </div>
+      {info.last && (
+        <p role="status">
+          {new Date(info.last.at).toLocaleString(text.language)} · {text(`discovery_${info.last.status}`)} ·{" "}
+          {info.last.found ?? ""}
+        </p>
+      )}
+      {info.pending.length > 0 && (
+        <>
+          <h3>{text("discoveryPending")}</h3>
+          {info.pending.some(({ baseline }) => baseline) && (
+            <button type="button" className="sp-button" disabled={busy} onClick={() => action({ action: "addAll" })}>
+              {text("discoveryAddAll")}
+            </button>
+          )}
+          {info.pending.map(({ id, dns, address }) => (
+            <div className="sp-row" key={id}>
+              <span>
+                {dns} · {address}
+              </span>
+              <button type="button" className="sp-button" disabled={busy} onClick={() => action({ action: "add", id })}>
+                {text("discoveryAdd")}
+              </button>
+            </div>
+          ))}
+        </>
+      )}
+      {info.conversions.length > 0 && (
+        <>
+          <h3>{text("discoveryConversions")}</h3>
+          {info.conversions.map((entry) => (
+            <div key={`${entry.id}-${entry.kind}-${entry.group}-${entry.name}`} className="sp-row">
+              <span>
+                {entry.name} → {entry.dns}
+              </span>
+              <button
+                type="button"
+                className="sp-button"
+                disabled={busy}
+                onClick={() => action({ action: "convert", ...entry })}
+              >
+                {text("save")}
+              </button>
+            </div>
+          ))}
+        </>
+      )}
+      {info.notices.length > 0 && <h3>{text("alerts")}</h3>}
+      {info.notices.map(({ id, name, group, proposal }) => (
+        <div className="sp-help" key={id}>
+          <b>
+            {text("discoveryAdded")}: {name} · {group}
+          </b>
+          <button type="button" className="sp-button" onClick={() => editor.openBookmark(group, name)}>
+            {text("edit")}
+          </button>
+          {proposal && (
+            <WidgetProposal
+              proposal={proposal}
+              group={info.settings.widgetGroup}
+              run={(body) => action({ ...body, id })}
+            />
+          )}
+        </div>
+      ))}
+      {info.archive.length > 0 && <h3>{text("discoveryArchive")}</h3>}
+      {info.archive.map(({ id, name, archivedAt }) => (
+        <div className="sp-row" key={id}>
+          <span>
+            {name} · {new Date(archivedAt).toLocaleDateString(text.language)}
+          </span>
+          <button type="button" className="sp-button" disabled={busy} onClick={() => action({ action: "restore", id })}>
+            {text("discoveryRestore")}
+          </button>
+        </div>
+      ))}
+      {info.history.length > 0 && (
+        <details>
+          <summary>{text("discoveryHistory")}</summary>
+          {info.history.map(({ at, status, found }, index) => (
+            <p key={`${at}-${index}`}>
+              {new Date(at).toLocaleString(text.language)} · {text(`discovery_${status}`)} · {found ?? ""}
+            </p>
+          ))}
+        </details>
+      )}
+    </>
+  );
+}

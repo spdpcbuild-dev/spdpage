@@ -27,10 +27,12 @@ const appearance = "spdpage/appearance.json";
 const alerts = "spdpage/alerts.json";
 const notes = "spdpage/notes.json";
 const pages = "spdpage/pages.json";
+const discoverySettings = "spdpage/discovery-settings.json";
+const discoveryState = "spdpage/discovery-state.json";
 const isYaml = (name) => name.endsWith(".yaml");
 const allowed = (name) =>
   editable.includes(name) ||
-  [appearance, alerts, notes, pages].includes(name) ||
+  [appearance, alerts, notes, pages, discoverySettings, discoveryState].includes(name) ||
   folders.some((folder) => folder.pattern.test(name));
 
 function walk(folder) {
@@ -75,12 +77,24 @@ export async function createBackup(password) {
       files[name] = strToU8(isYaml(name) ? unprotect(masked.text) : masked.text);
       if (masked.secrets.length) secrets[name] = masked.secrets.map(unprotect);
     });
-  const others = [appearance, notes, pages, ...folders.flatMap((folder) => walk(folder.path))].filter(
-    (name) => allowed(name) && existsSync(locate(name)),
-  );
+  const others = [
+    appearance,
+    notes,
+    pages,
+    discoverySettings,
+    ...folders.flatMap((folder) => walk(folder.path)),
+  ].filter((name) => allowed(name) && existsSync(locate(name)));
   if (existsSync(locate(alerts))) {
     files[alerts] = strToU8(JSON.stringify(publicAlerts(), null, 2));
     secrets[alerts] = readAlerts();
+  }
+  if (existsSync(locate(discoveryState))) {
+    const current = JSON.parse(readRaw(discoveryState));
+    // An archived widget may have credentials. Keep its original YAML only inside an encrypted backup.
+    secrets[discoveryState] = current;
+    const visible = structuredClone(current);
+    Object.values(visible.records ?? {}).forEach((record) => delete record.archive);
+    files[discoveryState] = strToU8(JSON.stringify(visible, null, 2));
   }
   let total = 0;
   others.forEach((name) => {
@@ -184,6 +198,24 @@ export async function restoreBackup(buffer, { password, write }) {
         parse(protect(restored.text));
         missing += restored.missing;
         content = Buffer.from(restored.text);
+      }
+      if (name === discoveryState) {
+        const restored = secrets?.[discoveryState] ?? JSON.parse(strFromU8(data));
+        Object.values(restored.records ?? {}).forEach((record) => {
+          delete record.absentSince;
+          delete record.absentScans;
+        });
+        // Do not immediately remove entries or replay parked notifications after importing state.
+        restored.last = null;
+        restored.notices?.forEach((notice) => {
+          notice.delivery = {};
+        });
+        content = Buffer.from(JSON.stringify(restored, null, 2));
+      }
+      if (name === discoverySettings) {
+        const restored = JSON.parse(strFromU8(data));
+        // A new installation might be connected to another proxy. The owner must enable discovery again.
+        content = Buffer.from(JSON.stringify({ ...restored, enabled: false }, null, 2));
       }
       if (name === alerts) {
         // Without the password the tokens in use are kept.

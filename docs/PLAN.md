@@ -188,6 +188,8 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - [ ] Powiadomienia: jedna wiadomość na aktywny kanał po zapisaniu zakładki, właściwy język, propozycja widgetu tylko gdy dostępny, brak duplikatów po skanie i restarcie, działanie bez otwartej strony.
 - [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
 
+**Stan prac A18/A19 (26.12.2026):** gałąź robocza `work/a18-a19-automation-107`, baza `8da9672d`. Implementacja adaptera zaadaptowanego JSON Caddy (plik tylko do odczytu), automatyzacji i historii skanów, zapisu zakładek, prywatnego komentarza, ochrony przed niepotwierdzonym czyszczeniem, archiwum, propozycji widgetów i edycji z panelu zakładek. Pierwszy skan wstrzymuje dodawanie do potwierdzenia. Testy izolowane adaptera, decyzji i zapisu YAML: 11 zaliczonych. Nie zakończono odbioru na rzeczywistym źródle Caddy, pełnej weryfikacji powiadomień, wszystkich przypadków pełnego edytora i urządzeń mobilnych ani regresji całego wydania. Nie scalać ani nie oznaczać zadań jako gotowe przed spełnieniem wszystkich powyższych kryteriów.
+
 **Do potwierdzenia przez właściciela**
 
 1. Pierwszy skan zastanie wszystkie obecne wpisy Caddy. Propozycja: dopasować je do istniejących zakładek, a brakujące pokazać raz na liście z przyciskiem „Dodaj wszystkie”. Od drugiego skanu nowe aplikacje dodają się same.
@@ -378,8 +380,8 @@ Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplec
 | A15 | 1.0.7         | w toku | interfejs | Poprawki z używania i telefon                                                                                              |
 | A16 | 1.0.7         | plan   | interfejs | Ciemne i jasne własne ikony                                                                                                |
 | A17 | 1.0.7         | plan   | interfejs | Skrypt ze skrótem na pulpity                                                                                               |
-| A18 | 1.0.7         | plan   | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, czyszczenie i odzyskanie. Najpierw ustalić źródło                   |
-| A19 | 1.0.7         | plan   | interfejs | Edycja zakładek desktop/mobile, komentarz, powiadomienia, widgety, ustawienia automatyzacji. Po uzgodnieniu danych z A18 |
+| A18 | 1.0.7         | w toku | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, czyszczenie i odzyskanie. Najpierw ustalić źródło                   |
+| A19 | 1.0.7         | w toku | interfejs | Edycja zakładek desktop/mobile, komentarz, powiadomienia, widgety, ustawienia automatyzacji. Po uzgodnieniu danych z A18 |
 | A20 | 1.0.7         | plan   | oba       | Ujednolicenie tłumaczeń i odbiór wszystkich sześciu języków: cały interfejs i widgety, w tym HBM. |
 | A11 | 1.0.8         | plan   | interfejs | MikroTik Manager                                                                                                           |
 | A09 | 1.0.9         | plan   | oba       | Portainer jako źródło: zaplecze. Podgląd propozycji i kreator: interfejs                                                   |

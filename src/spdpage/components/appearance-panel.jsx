@@ -33,6 +33,7 @@ import Access, { PasswordChange } from "./access";
 import AlertsView from "./alerts-view";
 import BackupView from "./backup-view";
 import { Card, differs, Pick, Segments, Slider } from "./cards";
+import DiscoveryView from "./discovery-view";
 import { FamilyForm, FamilyList } from "./family-form";
 import { Field } from "./fields";
 import FilesView from "./files-view";
@@ -228,6 +229,7 @@ const configPages = {
   families: FamilyList,
   family: FamilyForm,
   alerts: AlertsView,
+  discovery: DiscoveryView,
   files: FilesView,
   backup: BackupView,
   search: SearchForm,
@@ -242,6 +244,7 @@ const pages = [
   ["general", MdTune],
   ["families", MdHome],
   ["alerts", MdNotifications],
+  ["discovery", MdTune],
   ["files", MdDescription],
   ["backup", MdBackup],
   ["phone", MdPhoneIphone],

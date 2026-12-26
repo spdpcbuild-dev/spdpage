@@ -80,7 +80,7 @@ export function writeFiles(changes) {
   entries.forEach(([name, content]) => {
     const file = locate(name);
     if (content === null) unlinkSync(file);
-    else writeAtomic(file, content);
+    else writeAtomic(file, content, name === "spdpage/discovery-state.json" ? 0o600 : undefined);
   });
   historyEntries()
     .slice(0, -KEEP)

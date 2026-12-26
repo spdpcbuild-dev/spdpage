@@ -2,6 +2,7 @@
 // and a backup is made when it is due.
 import { checkAlerts } from "spdpage/server/alerts";
 import { checkBackup } from "spdpage/server/auto-backup";
+import { scanDiscovery } from "spdpage/server/discovery";
 import { readHosts } from "spdpage/server/hosts";
 import { record } from "spdpage/server/metrics";
 import { shared } from "spdpage/server/shared";
@@ -26,6 +27,7 @@ export async function round(now = Date.now()) {
     await attempt("Notifications", () => checkAlerts(hosts, now));
   }
   await attempt("Automatic backup", () => checkBackup(now));
+  await attempt("Application discovery", () => scanDiscovery(now, { hosts }));
 }
 
 export function startWatch() {

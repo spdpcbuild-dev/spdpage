@@ -242,6 +242,8 @@ Wszystko jest w `config/spdpage/`:
 - `appearance.json`: wygląd i układ
 - `edit-access.json`: skrót hasła edycji
 - `alerts.json`: powiadomienia
+- `discovery-settings.json`: ustawienia wykrywania aplikacji
+- `discovery-state.json`: historia wykrywania, decyzje i archiwum odzyskiwania
 - `alerts-state.json`: co już zostało zgłoszone
 - `notes.json`: notatki
 - `pages.json`: strony dla domowników
@@ -255,3 +257,9 @@ Wszystko jest w `config/spdpage/`:
 Edytor zapisuje też pliki YAML, `custom.css` i `custom.js`. Własne motywy są w `config/themes/`.
 
 <!-- end -->
+
+### Wykrywanie z Caddy (wersja deweloperska)
+
+Zadbaj, by obecna instalacja Caddy utrzymywała aktualny snapshot **konfiguracji zaadaptowanej do JSON**, poza zapisywalną konfiguracją SPDpage. Podłącz ten plik do kontenera SPDpage tylko do odczytu (np. `/run/spdpage/caddy.json:ro`) i ustaw `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Nie wystawiaj administracyjnego API Caddy ani nie przyznawaj SPDpage prawa zapisu. Nie podłączaj surowego Caddyfile — adapter oczekuje JSON z `apps.http.servers`.
+
+W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną zakładek. Pierwszy skuteczny skan dopasowuje istniejące linki i pozostawia brakujące odpowiadające aplikacje do zatwierdzenia; następne nowe aplikacje mogą trafiać na zakładki automatycznie. Czyszczenie początkowo jest wyłączone i wymaga jednoznacznego IP upstreamu i potwierdzonego działania monitorowanego hosta o tym samym IP. Pusta, niedostępna lub niejednoznaczna konfiguracja nie jest dowodem usunięcia. To zachowawcza implementacja deweloperska, wymagająca sprawdzenia na właściwym eksporcie Caddy. Kopie z hasłem zachowują dane dostępowe z archiwum widgetów; nieszyfrowane nie zawierają zarchiwizowanego YAML.

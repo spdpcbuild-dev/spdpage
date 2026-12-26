@@ -233,6 +233,19 @@ export function EditorProvider({ children }) {
     [data, go, load],
   );
 
+  const openBookmark = useCallback(
+    async (group, name) => {
+      if (access !== "open") return;
+      const current = await load();
+      const entry = findEntry(current?.bookmarks ?? [], group, name);
+      if (!entry) return;
+      setEditing(true);
+      setOpen(true);
+      go({ page: "bookmark", entry });
+    },
+    [access, go, load],
+  );
+
   const openHost = useCallback(
     async (name) => {
       const current = data ?? (await load());
@@ -275,6 +288,7 @@ export function EditorProvider({ children }) {
             undo,
             send,
             openService,
+            openBookmark,
             openHost,
             moveHeader,
             openHeader,
@@ -301,6 +315,7 @@ export function EditorProvider({ children }) {
       undo,
       send,
       openService,
+      openBookmark,
       openHost,
       moveHeader,
       openHeader,

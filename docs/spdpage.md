@@ -235,6 +235,8 @@ Everything is kept in `config/spdpage/`:
 - `appearance.json`: the look and the layout
 - `edit-access.json`: a hash of the edit password
 - `alerts.json`: notifications
+- `discovery-settings.json`: application discovery settings
+- `discovery-state.json`: discovery history, decisions and recovery archive
 - `alerts-state.json`: what was already reported
 - `notes.json`: notes
 - `pages.json`: pages for the family
@@ -248,3 +250,9 @@ Everything is kept in `config/spdpage/`:
 The editor also writes the YAML files, `custom.css` and `custom.js`. Your own themes are in `config/themes/`.
 
 <!-- end -->
+
+### Caddy discovery (development)
+
+Configure the existing Caddy installation to keep an up-to-date **adapted JSON** snapshot of its running HTTP configuration, outside SPDpage's writable configuration directory. Mount that file read-only in the SPDpage container (for example `/run/spdpage/caddy.json:ro`) and set `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Do not expose Caddy's administrative API or give SPDpage write access to it. Do not mount an unadapted Caddyfile: the adapter expects JSON with `apps.http.servers`.
+
+In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. This is a conservative development implementation and needs verification with the actual proxy export. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.
