@@ -98,18 +98,30 @@ Do sprawdzenia u właściciela:
 - [ ] **Ujednolicenie i weryfikacja tłumaczeń całego SPDpage** (A20): sprawdzić wszystkie sześć obsługiwanych języków, wszystkie strony, ustawienia, opcje i podopcje GUI, formularze, komunikaty, podpisy, podpowiedzi oraz widoczne na głównym pulpicie widgety (w tym HomeLab Backup Manager, którego podpisy pozostają po angielsku przy wybranym polskim). Zmiana języka SPDpage musi przełączyć wszystkie teksty interfejsu i widgetów na wybrany język, również w już wyświetlonych widokach, bez osobnego ustawienia języka dla widgetu. Uzupełnić brakujące klucze tłumaczeń i usunąć teksty interfejsu zapisane na stałe; nie tłumaczyć nazw własnych, nazw nadanych przez użytkownika ani danych źródłowych. Odbiór: audyt wszystkich sześciu języków i test przełączania języka między nimi (także PL ↔ EN), bez pozostałości innego języka w elementach interfejsu i obsługiwanych widgetach.
 - [ ] Zamknięcie: sześć języków, instrukcja, notatki wydania, pomiary, pełny lint i testy.
 
-| Kiedy       | Co                                                                               |
-| ----------- | -------------------------------------------------------------------------------- |
-| do 30.12    | PR #1 na dev                                                                     |
-| do 02.01    | Ustalenie źródła konfiguracji Caddy, format danych, próbka bez danych prywatnych |
-| 02–09.01    | Wykrywanie, automatyczne zakładki, edycja z panelu, powiadomienia                |
-| 30.12–05.01 | Kontrolki stanu i komunikaty                                                     |
-| 04–08.01    | Pierwsze hasło, ikony, skrypt ze skrótem                                         |
-| 04–10.01    | Kanały beta i RC                                                                 |
-| 10–12.01    | Zamknięcie zakresu, przegląd, pomiary                                            |
-| 13.01       | Jeden blok wdrożenia dla właściciela, zapis SHA i godziny                        |
+### Kolejność pozostałych bloków wdrożeniowych 1.0.7-dev
 
-Wykrywanie z Caddy to największa część tej wersji. Gdy zabraknie czasu, do 1.0.8 przechodzą najpierw A17 i A16, a nie testy. Bez ustalonego źródła Caddy do 2 stycznia przesuwa się data wdrożenia.
+Daty są roboczymi celami, nie deklaracją ukończenia. Rozwój zaczyna się 26 grudnia 2026; kolejne daty dotyczą 2027, jeśli nie zaznaczono grudnia. Nie zmieniamy terminów cyklu beta, RC i latest z sekcji 3. Większe zagadnienia realizujemy osobno, drobne poprawki łączymy w jeden spójny blok. Każdy blok ma jednoznaczny zakres, odpowiedzialny tor, aktualne bazowe SHA, przegląd i zielone testy przed scaleniem. Nie ma osobnej obowiązkowej instalacji u właściciela po każdym bloku.
+
+| Kiedy | Blok | Zakres i kryterium zakończenia |
+| --- | --- | --- |
+| 26.12, przed wdrożeniem | Kontrola bazowa | Zaplecze: sprawdzić aktualny dev, otwarte PR i wynik run 51956274575; ustalić i usunąć blokadę publikacji obrazu dev. Nie traktować udanego buildu bez publikacji jako ukończonego wydania. Ustalić bezpieczne źródło konfiguracji Caddy oraz zanonimizowaną próbkę. |
+| 26–28.12 | 1. Automatyzacja aplikacji i zakładek (A18/A19) | Oba tory, jeden spójny większy blok: odczyt Caddy, skanowanie, przypisanie grup i ikon, deduplikacja, automatyczny zapis, deprovisioning i odzyskiwanie, mobilna i desktopowa edycja, IP:port, powiadomienia i propozycje/widgety zgodnie z ustawieniami. Jeżeli źródło Caddy nie jest dostępne, najpierw implementacja i testy na fikcyjnej konfiguracji; rzeczywisty odbiór wymaga połączenia z właściwym źródłem. |
+| 29–30.12 | 2. Diagnostyka i stany (A08) | Oba tory: przegląd istniejącego PR #1 względem aktualnego dev, rozwiązanie konfliktów, diagnostyka, kontrolki stanu, ostatni poprawny odczyt, komunikaty, próby awarii i powrotu. |
+| 31.12–02.01 | 3. Drobne poprawki, GUI i bezpieczeństwo (A10/A15/A16/A17) | Oba tory, jeden blok: pierwsze hasło bez regresji obecnych instalacji, weryfikacja poprawki pustej strony domowników i pozostałe poprawki desktop/mobile, jasne i ciemne ikony, skrót na pulpit domowników. |
+| 03–04.01 | 4. Proces beta i RC (A14) | Zaplecze z przeglądem interfejsu: automatyczny awans bety do RC, pre-release i komunikat na stronie projektu, próby bez naruszania latest. Zweryfikować pełny proces publikacji. |
+| 05–07.01 | 5. Tłumaczenia (A20) | Oba tory: po zakończeniu zmian GUI zweryfikować wszystkie sześć języków, opcje i podopcje, komunikaty, formularze i widgety (w tym HBM). |
+| 08–12.01 | 6. Regresja, wydajność i przygotowanie odbioru (A03/A04) | Zaplecze i interfejs: przejść cały zakres 1.0.7, testy na desktopie i telefonie, pomiary, dokumentacja, notatki PL/EN, lint i testy, build oraz próby uruchomienia amd64/arm64 i publikacja właściwego obrazu. Usunąć regresje. Zweryfikować stan wszystkich zadań. |
+| 13.01 (najwcześniej wg sekcji 3) | DEV FINISH | Cały zaakceptowany zakres gotowy, sprawdzony i połączony na dev. Jeden kompletny blok wdrożenia dla właściciela, SHA i digest obrazu, lista odbiorowa w czacie. |
+
+Wykrywanie z Caddy to największa część tej wersji. Jeśli zostaną zadania do wykonania, przesunąć ukończenie, nie ograniczać zakresu ani testów samodzielnie. Fakt, że pojedynczy blok przeszedł CI, nie oznacza gotowości całej wersji. O ewentualnym przesunięciu A16/A17 do następnego wydania decyduje właściciel.
+
+### DEV FINISH i lista odbiorowa dla właściciela
+
+- Po ukończeniu każdego bloku model, który go realizował, generuje w swoim wątku czatu krótką listę odbiorową dla właściciela: co zmieniono, co dokładnie przeklikać, gdzie wejść, jaki jest oczekiwany rezultat i na co zwrócić uwagę. Jeżeli drugi model robi przegląd, wynik przeglądu dołącza do listy, nie zmieniając zakresu zadania.
+- Gdy cały uzgodniony zakres 1.0.7-dev jest ukończony, nie pozostały niewdrożone wymagania ani błędy blokujące, lint, testy, build i wymagane próby uruchomienia/publikacji przeszły, nadać tej wersji status DEV FINISH. Nie oznacza to automatycznej promocji na beta ani latest.
+- Model kończący wersję automatycznie przygotowuje w czacie jedną skonsolidowaną listę odbiorową całej wersji, wynikającą z aktualnego PLAN.md, faktycznie zrealizowanych commitów, PR, notatek wydania i kryteriów odbioru. Zawiera wersję, dokładny SHA, digest obrazu, instrukcję wdrożenia, listę konkretnych prób z oczekiwanym rezultatem (desktop/mobile, autodetekcja i deprovisioning, języki, bezpieczeństwo, awarie, ustawienia, strony domowników, widgety, regresja), status testów automatycznych oraz znane ograniczenia. Próby manualne pozostają niezaliczone do czasu potwierdzenia przez właściciela.
+- List nie generować ani nie publikować na GitHubie. Są przeznaczone dla właściciela w czacie modelu prowadzącego dany blok lub zamykającego wersję. PLAN.md pozostaje jedynym planem; nie dodawać osobnych plików z checklistami odbiorowymi.
+- Minimum 10 dni testów właściciela liczyć od faktycznego uruchomienia pełnej wersji DEV FINISH na jego serwerze, nie od pierwszego częściowego bloku czy commitu. W tym okresie zbierać uwagi i poprawiać błędy, bez dodawania nowego zakresu; dalszy awans zgodnie z sekcją 2 i 3.
 
 ### Wykrywanie aplikacji z Caddy • jak ma działać
 
