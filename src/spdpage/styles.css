@@ -303,8 +303,12 @@ html.spdpage #inner_wrapper > div {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   align-content: start;
   min-height: 0;
-  padding: 8px;
+  margin-block: 6px;
+  padding: 14px 8px;
   overflow: auto;
+  overscroll-behavior: contain;
+  /* Links fade out before the frame, so that they never seem to run over it. */
+  mask-image: linear-gradient(transparent, #000 14px calc(100% - 14px), transparent);
 }
 .sp-pop.sp-pop-all[data-window="true"] {
   position: fixed;

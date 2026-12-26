@@ -21,7 +21,7 @@ import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
 import { sideOf, sides } from "../header-sides";
-import { hasIcon, iconNames, iconUrl, packName } from "../icon-names";
+import { hasIcon, iconNames, iconUrl, packName, readable } from "../icon-names";
 import { guideFor, integrations } from "../integrations";
 import { menuGroups, renamedInMenu } from "../menu-order";
 import { sectionIcons, suggestIcons } from "../section-icons";
@@ -288,6 +288,7 @@ const popular = Object.keys(applications).filter(hasIcon);
 const shownIcons = 48;
 
 function IconChoice({ icon, value, onChange, title }) {
+  const { theme } = useAppearance();
   const name = packName(icon);
   return (
     <button
@@ -298,7 +299,13 @@ function IconChoice({ icon, value, onChange, title }) {
       onClick={() => onChange(icon)}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={name ? iconUrl(name) : icon} alt="" width="28" height="28" loading="lazy" />
+      <img
+        src={name ? iconUrl(readable(name, theme?.mode) || name) : icon}
+        alt=""
+        width="28"
+        height="28"
+        loading="lazy"
+      />
     </button>
   );
 }
