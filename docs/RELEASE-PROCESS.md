@@ -19,13 +19,50 @@ Każdy kanał publikuje swój obraz w GitHub Container Registry. Niezależnie od
 | rc | rc | spdpage:rc | :rc | :1.0.7-rc.1 |
 | latest | latest | spdpage:latest | :latest | :1.0.7 |
 
-Na starcie prac udostępniamy wyłącznie wersję rozwojową. Tworzenie gałęzi beta i rc oraz publikacja kolejnych kanałów dopiero po decyzji o awansie. Wersja stabilna pozostaje 1.0.6. Obowiązują ruchome terminy z [planu](PLAN-1.0.7.md). Awans na latest wymaga akceptacji właściciela.
+Na starcie prac udostępniamy wyłącznie wersję rozwojową. Gałęzie beta i rc powstają przy pierwszym awansie. Wersja stabilna pozostaje 1.0.6. Obowiązują ruchome terminy z [planu](PLAN-1.0.7.md). Awans na latest wymaga akceptacji właściciela.
+
+### Droga wersji: dev, beta, RC, latest
+
+Decyzja właściciela z 26 grudnia 2026. Zastępuje wcześniejsze okna 4–5 dni dev, 14 dni beta i do 5 dni RC.
+
+| Etap | Ile trwa | Kto testuje | Co kończy etap |
+|---|---|---|---|
+| dev | minimum 10 dni od uruchomienia pełnej wersji u właściciela | właściciel | brak uwag albo wdrożone poprawki |
+| beta | 5 dni od publikacji | właściciel i chętni, publicznie | upływ 5 dni, awans na RC jest automatyczny |
+| RC | minimum 10 dni od publikacji | wszyscy, publicznie, z prośbą o opinie | zgoda właściciela |
+| latest | do następnej wersji | wszyscy | |
+
+Od uruchomienia pełnej wersji na dev do latest mija więc co najmniej 25 dni.
+
+- **Dev.** 10 dni liczymy od chwili, gdy cały uzgodniony zakres działa na serwerze właściciela, a nie od pierwszego commitu ani publikacji obrazu. Usterki poprawiamy w tym czasie. Wdrożenie poprawki nie zaczyna liczenia od nowa: po 10 dniach i poprawkach wersja przechodzi do bety.
+- **Beta.** Publiczna od pierwszego dnia, ale bez głośnego ogłaszania. Po 5 dniach wersja sama dostaje status Release Candidate. Awans zatrzymuje tylko znana usterka blokująca, czyli taka, która psuje stronę, konfigurację lub bezpieczeństwo.
+- **Release Candidate.** Publiczny obraz, wydanie na GitHubie oznaczone jako „Pre-release” oraz informacja na stronie projektu i w README z prośbą o testy i uwagi. Do RC trafiają tylko poprawki błędów.
+- **Latest.** Najwcześniej po 10 dniach RC i zawsze po zgodzie właściciela. Upływ czasu sam nie wydaje wersji stabilnej.
+
+Propozycja do potwierdzenia przez właściciela: poprawka zmieniająca obraz w trakcie RC daje kolejny numer (rc.2) i liczy 10 dni od nowa, bo testowany jest już inny obraz. Poprawka samej dokumentacji niczego nie przesuwa.
+
+#### Tekst ogłoszenia Release Candidate
+
+Do wydania na GitHubie, README i strony projektu. Podmienić numer i datę, usunąć po wydaniu wersji stabilnej.
+
+> **SPDpage 1.0.7 Release Candidate jest gotowy do testów.** To wersja, która ma zostać następnym stabilnym wydaniem, najwcześniej DD.MM.RRRR. Jeśli możesz, uruchom ją obok swojej obecnej i daj znać, co działa, a co nie: przyda się każda uwaga, także ta najmniejsza. Przed próbą zrób kopię w Ustawienia > Kopia zapasowa. Obraz: `ghcr.io/spdpcbuild-dev/spdpage:rc`. Uwagi: [zgłoszenia na GitHubie](https://github.com/spdpcbuild-dev/spdpage/issues). Stabilna wersja to nadal `latest`.
+
+> **SPDpage 1.0.7 Release Candidate is ready for testing.** It is meant to become the next stable release, on YYYY-MM-DD at the earliest. If you can, run it beside your present one and tell us what works and what does not: every remark helps, even the smallest. Make a backup first in Settings > Backup. Image: `ghcr.io/spdpcbuild-dev/spdpage:rc`. Remarks: [issues on GitHub](https://github.com/spdpcbuild-dev/spdpage/issues). The stable version is still `latest`.
+
+#### Czego jeszcze brakuje w automatyzacji
+
+Stan na 26 grudnia 2026. Zadanie A14 w [rejestrze](TASKS.md).
+
+- Gałęzie beta i rc jeszcze nie istnieją. Workflow obrazu jest na nie przygotowany.
+- Awans z bety na RC wymaga dziś ręcznego uruchomienia workflow z numerem i digestem. Potrzebne jest zadanie, które po 5 dniach zrobi to samo.
+- Wydanie na GitHubie powstaje dziś tylko dla latest. Potrzebne jest „Pre-release” dla RC.
+- Strona projektu powstaje z latest, więc informacja o RC musi trafić na nią bez publikowania kodu RC jako stabilnego.
 
 ### Jeden blok wdrożenia dla wersji
 
 - Proste zmiany i poprawki łączymy na GitHubie w jednym zestawie do testów. Podział na zadania, commity i PR służy pracy zespołu. Jeden uzgodniony stan dev, jeden blok poleceń dla właściciela i jedna wspólna lista kontrolna. Wyjątkiem mogą być bardzo duże zmiany, z uzasadnieniem przed podziałem.
 - Po zakończeniu CI podać SHA i wersję. Blok ma sprawdzić zgodność pobranej rewizji z zatwierdzonym SHA. Po lokalnym uruchomieniu kontenera zapisać czas rozpoczęcia testów. Sama publikacja w GHCR ani zbudowanie obrazu nie uruchamiają tego okresu.
-- Po 4–5 dniach lokalnych testów dev właściciel podejmuje decyzję o becie. Beta trwa dłużej, jednocześnie lokalnie i publicznie. Proponujemy 14 dni, z możliwością wydłużenia. RC trwa maksymalnie 5 dni. Jeśli brakuje potwierdzenia lub jest usterka blokująca, wstrzymać awans. Czas nie zastępuje zgody właściciela.
+- Po co najmniej 10 dniach testów dev wersja przechodzi do bety na 5 dni, potem automatycznie do RC na co najmniej 10 dni. Szczegóły w [drodze wersji](#droga-wersji-dev-beta-rc-latest). Usterka blokująca wstrzymuje awans, a latest wymaga zgody właściciela.
 
 ### Lokalny build z gałęzi • procedura dla dev, beta i rc
 
@@ -67,8 +104,8 @@ W chwili audytu istnieją dev i latest. [Docker image](../.github/workflows/dock
 | Gałąź | Tag obrazu | Zastosowanie |
 |---|---|---|
 | dev | `:dev` | Rozwój, przegląd zmian i testy automatyczne |
-| beta | `:beta` | Testy lokalne i publiczne, roboczo 14 dni |
-| rc | `:rc` | Kandydat do wydania przez maksymalnie 5 dni |
+| beta | `:beta` | Testy lokalne i publiczne, 5 dni |
+| rc | `:rc` | Publiczny kandydat do wydania, minimum 10 dni |
 | latest | `:latest` | Stabilny obraz po przejściu obu etapów |
 | Tag Git wydania | `:<wersja>` | Niezmienny punkt powrotu |
 
@@ -79,8 +116,8 @@ Okno bety liczymy od jej rzeczywistej publikacji. Prace na dev mogą trwać dale
 1. Oddzielić CI dla dev i PR od zadań publikujących. Testy zmian bez dostępu do publikacji. Kontrolować też build strony i przykłady dokumentacji, jeśli dotyczą zmiany.
 2. Przypiąć SHA, wersję docelową i zależności. Zbudować raz wieloarchitekturowy obraz pod tymczasowym identyfikatorem. Zapisać digest manifestu i identyfikatory architektur. Sprawdzić start, stronę, API, ikony, hosty i trwałość konfiguracji na amd64 i arm64.
 3. Po sukcesie oznaczyć ten sam digest jako beta. W metadanych wydania zapisać źródłowy commit, digest, dokładny czas rozpoczęcia etapu, wyniki CI i uwagi testerów. Nie wpisywać nazwy kanału na stałe do binariów, jeżeli zmuszałoby to do przebudowy.
-4. Po zakończeniu okna testów beta i zamknięciu blokujących usterek promować sprawdzony commit i digest do rc. Po zakończeniu okna RC porównać digest, zebrać wyniki i uzyskać decyzję właściciela. Nie pobierać w tym celu bieżącego czubka dev.
-5. Przy błędzie zatrzymać promocję, naprawić na dev, dodać test regresji. Proponowana reguła dla zmiany obrazu to nowy digest i ponowny cykl od bety. Zmiana samej dokumentacji wymaga potwierdzenia, że artefakt się nie zmienił.
+4. Po 5 dniach bety bez blokujących usterek automatycznie promować sprawdzony commit i digest do rc. Po co najmniej 10 dniach RC porównać digest, zebrać wyniki i uzyskać decyzję właściciela. Nie pobierać w tym celu bieżącego czubka dev.
+5. Przy błędzie blokującym zatrzymać promocję, naprawić na dev i dodać test regresji. Zmieniony obraz dostaje nowy digest i kolejny numer w swoim kanale. Zmiana samej dokumentacji wymaga potwierdzenia, że artefakt się nie zmienił.
 6. Przyjąć tag wersji oraz latest dopiero po weryfikacji. Zastąpić dzisiejsze automatyczne przebudowanie na latest mechanizmem promocji, wykluczyć drugą publikację z tagu lub ręcznego uruchomienia. Sprawdzić, że wersja archiwalna nie została nadpisana. Opublikować dwujęzyczne notatki, GitHub Release, stronę i w przyszłości demo.
 7. Zweryfikować odczyt tagów z rejestru i dostępność strony. Zachować poprzedni digest. W razie problemu wstrzymać promocje, sprawdzić zgodność konfiguracji, wskazać poprzedni działający obraz i odnotować wycofanie. Ścieżka pilnych poprawek wymaga osobnego uzgodnienia. Nie zakładać samoczynnego skrócenia testów.
 

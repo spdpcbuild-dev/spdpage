@@ -21,22 +21,22 @@ Daty styczniowe i lutowe dotyczą 2027 roku. Obie strony aktualizują dokumentac
 
 ## Okna testów i decyzje
 
-Termin liczymy od uruchomienia uzgodnionego zestawu na lokalnej instancji dev. Tabela pokazuje przykład dla wdrożenia 13 stycznia 2027 i pełnych pięciu dni testów dev. Faktyczna data zależy od gotowości całego zakresu.
+Termin liczymy od uruchomienia pełnej wersji na lokalnej instancji dev. Tabela pokazuje przykład dla wdrożenia 13 stycznia 2027. Faktyczna data zależy od gotowości całego zakresu, a etapy opisuje [droga wersji](RELEASE-PROCESS.md#droga-wersji-dev-beta-rc-latest).
 
 | Kiedy w przykładzie | Decyzja |
 |---|---|
 | 10–12.01 | Zamknięcie zakresu, przegląd i sprawdzenie CI |
 | 13.01 | Jeden wspólny build i wdrożenie dev, zapis SHA i godziny uruchomienia |
-| 17–18.01 | Po 4–5 dniach testów właściciel zatwierdza betę lub zwraca wersję do poprawek |
-| 18.01–01.02 | Dłuższa beta lokalna i publiczna równocześnie, proponowane 14 dni od publikacji, możliwe wydłużenie |
-| 01–06.02 | RC do 5 dni od publikacji, możliwa wcześniejsza decyzja po zakończeniu testów |
-| do 06.02 w tym przykładzie | Decyzja właściciela o latest lub wstrzymanie wydania |
+| 13–23.01 | Dev: minimum 10 dni testów u właściciela, poprawki na bieżąco |
+| 23–28.01 | Beta: 5 dni publicznie i u właściciela, potem automatycznie RC |
+| 28.01–07.02 | RC: minimum 10 dni publicznie, z informacją na stronie i GitHubie oraz prośbą o uwagi |
+| najwcześniej 07.02 | Decyzja właściciela o latest |
 
-Nie promować automatycznie po upływie czasu. Przy błędzie blokującym zatrzymać awans. Zmiana funkcjonalna po zamrożeniu wymaga ponownego sprawdzenia poprawionego obrazu od bety. Zmiany kosmetyczne ocenić indywidualnie. Nie pobierać nowszego dev do zamrożonego kandydata. Szczegóły w [procedurze](RELEASE-PROCESS.md).
+Z bety na RC wersja przechodzi automatycznie po 5 dniach, a na latest tylko za zgodą właściciela. Usterka blokująca zatrzymuje awans. Nie pobierać nowszego dev do zamrożonego kandydata. Szczegóły w [procedurze](RELEASE-PROCESS.md).
 
 ## Równolegle • demo na GitHub Pages
 
-ChatGPT prowadzi analizę zależności 26–30.12, wariant statyczny 31.12–07.01, dane symulowane 08–12.01, edycję i lokalny zapis 13–17.01 oraz porównanie mobilne i desktopowe 18–21.01. Cel gotowości 22–23.01 przed planowaną promocją 24.01. Demo domyślnie odzwierciedla latest, osobny podgląd bety opcjonalny. Decyzja o publikacji osobno.
+ChatGPT prowadzi analizę zależności 26–30.12, wariant statyczny 31.12–07.01, dane symulowane 08–12.01, edycję i lokalny zapis 13–17.01 oraz porównanie mobilne i desktopowe 18–21.01. Cel gotowości 22–23.01, przed RC 1.0.7. Demo domyślnie odzwierciedla latest, osobny podgląd bety opcjonalny. Decyzja o publikacji osobno.
 
 ## Po tym cyklu • propozycje
 

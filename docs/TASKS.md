@@ -21,6 +21,7 @@ Poniższe identyfikatory służą koordynacji. Nie są numerami wydań ani zgło
 | A11 | Plan 1.0.7 | Claude | Kolejne integracje zgodnie z obecnym planem. Weryfikować brak duplikacji widgetów Homepage. |
 | A12 | Dalszy etap | Wspólnie | Rozbudowa Quick Launch i prototyp swobodnego pulpitu po obecnie planowanych wersjach. Zachować zgodność klasycznego układu. |
 | A13 | Dalszy etap | Właściciel z pomocą zespołu | Materiały społecznościowe, galeria na forum i potwierdzanie kolejnych platform. Bez publikowania w imieniu właściciela bez zlecenia. |
+| A14 | Plan 1.0.7 | Do uzgodnienia | [Automatyczny awans z bety na RC po 5 dniach](RELEASE-PROCESS.md#czego-jeszcze-brakuje-w-automatyzacji), „Pre-release” dla RC oraz informacja o RC na stronie projektu i w README. Gotowe przed pierwszą betą, najpierw próba bez wpływu na latest. |
 
 ## Jak zweryfikować jakość
 
