@@ -268,7 +268,7 @@ ${graph.map(json).join("\n")}
 <body class="${kind === "article" ? "text" : kind}">
 <div class="sky" aria-hidden="true"></div>
 <header class="top">
-<a class="brand" href="${home}"><img src="${up}img/logo.svg" alt="" width="34" height="34"><span>SPDpage</span></a>
+<a class="brand" href="${home}"><img src="${up}img/logo.svg" alt="" width="34" height="34"><span>SPDpage<small>${t.motto}</small></span></a>
 ${tongues}<button type="button" class="burger" aria-label="${t.nav.menu}" aria-expanded="false" aria-controls="menu"><i></i></button>
 <nav id="menu" aria-label="${t.nav.menu}">${sections(t, language)
     .map(
