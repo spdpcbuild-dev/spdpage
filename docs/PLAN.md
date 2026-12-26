@@ -125,9 +125,10 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 **Skanowanie (A18)**
 
 - Działa na serwerze, także gdy nikt nie ma otwartej strony. Domyślnie co 5 minut, czas do zmiany w ustawieniach, obok przycisk „Skanuj teraz”. Dla nowych instalacji wyłączone, dopóki nie wskaże się źródła.
-- **Czas oczekiwania** przed dodaniem zakładki, do wyboru w ustawieniach od 1 do 72 godzin. Chroni przed zakładkami do aplikacji postawionych na próbę. Liczy się od pierwszego skanu, w którym aplikacja jest w Caddy i odpowiada. Aktualizacja lub restart kontenera nie liczy czasu od nowa, a zniknięcie wpisu z Caddy przed upływem kasuje oczekiwanie. Czekające aplikacje widać w ustawieniach z przyciskiem „Dodaj teraz”.
-- Usługę rozpoznaje adres DNS i źródło, nie ID kontenera. Kolejny skan, restart i aktualizacja nie tworzą duplikatu. Adres, który jest już na stronie jako zakładka lub kafel, też nie.
+- **Czas oczekiwania** przed dodaniem zakładki: natychmiast (0 godzin) lub od 1 do 72 godzin, do wyboru w ustawieniach automatyzacji. Chroni przed zakładkami do aplikacji postawionych na próbę. Liczy się od pierwszego skanu, w którym aplikacja jest w Caddy i odpowiada. Aktualizacja lub restart kontenera nie liczy czasu od nowa, a zniknięcie wpisu z Caddy przed upływem kasuje oczekiwanie. Czekające aplikacje widać w ustawieniach z przyciskiem „Dodaj teraz”.
+- Usługę rozpoznaje adres DNS i źródło, nie ID kontenera. Kolejny skan, restart i aktualizacja nie tworzą duplikatu. Istniejąca zakładka tej samej usługi nie jest duplikowana. Istniejący kafel lub widget bez zakładki nie blokuje utworzenia brakującej zakładki.
 - Historia przebiegów, ostatni wynik i zrozumiały błąd są w ustawieniach. Bez kluczy i tokenów w logach i przeglądarce.
+- Osobny panel „Automatyzacja” w głównych ustawieniach (koło zębate): niezależne opcje automatycznego dodawania zakładek, proponowania lub automatycznego dodawania widgetów, czyszczenia i czasów oczekiwania.
 
 **Automatyczna zakładka (A18)**
 
@@ -136,19 +137,19 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - **Uzupełnianie istniejących wpisów.** Zakładki i skróty dodane wcześniej po nazwie DNS, które nie mają komentarza, dostają z Caddy komentarz z IP:port. Dzieje się to przy pierwszym skanie, bez czasu oczekiwania, a dopasowanie idzie po dokładnym adresie DNS. Zmienia się tylko pusty komentarz: nazwa, ikona, grupa i adres zostają, a komentarza wpisanego ręcznie skan nie rusza. Gdy IP lub port zmieni się w Caddy, aktualizuje się tylko komentarz wpisany automatycznie. Całe uzupełnienie można cofnąć jednym kliknięciem.
 - **Zasada adresu.** Link zakładki i skrótu to adres DNS, jeśli aplikacja ma go w Caddy. Gdy go nie ma, linkiem zostaje IP:port. Istniejący wpis z linkiem IP:port, dla którego Caddy zna DNS, trafia na listę proponowanych zmian: po zgodzie link zmienia się na DNS, a IP:port przechodzi do komentarza. Kopiowanie IP:port działa dla każdego wpisu, który go ma, w komentarzu albo w samym linku.
 - Usunięta przez użytkownika automatyczna zakładka nie wraca przy następnym skanie.
-- Brak odpowiedzi Caddy lub hosta niczego nie usuwa. Automatyczny wpis znika dopiero po potwierdzonym, trwałym usunięciu z Caddy i da się go przywrócić. Ręcznych nie usuwamy nigdy.
+- **Automatyczne czyszczenie (deprovisioning).** W ustawieniach automatyzacji dodać przełącznik czyszczenia nieaktywnych aplikacji oraz niezależny czas oczekiwania od 1 do 168 godzin (domyślnie 168 godzin, czyli 7 dni). Gdy skuteczne kolejne skany potwierdzą trwałe usunięcie aplikacji z Caddy, po wybranym czasie automatycznie usunąć jej zarządzaną zakładkę i powiązany widget, jeżeli istnieje. Użytkownik może dodatkowo włączyć czyszczenie trwale niedostępnej aplikacji mimo pozostawionej trasy, tylko przy poprawnym odczycie źródła i potwierdzonym działaniu hosta. Brak odpowiedzi Caddy, błąd odczytu, awaria hosta, restart albo pojedynczy timeout nie oznaczają usunięcia. Powrót aplikacji przed upływem czasu zeruje licznik. Ręcznych, niepowiązanych wpisów nie usuwać. Zachować usunięte elementy i ich konfigurację przez 30 dni z możliwością przywrócenia; nie usuwać kontenera, danych ani konfiguracji Caddy.
 - Zapis idzie przez obecny edytor: historia, cofanie, kopia i komentarze w YAML działają jak dotąd.
 
 **Edycja i powiadomienia (A19)**
 
 - Dyskretne koło zębate w panelu zakładek włącza tryb, w którym każda zakładka ma swój przycisk edycji. Otwiera ten sam formularz co Edytuj > Zakładki, bez drugiego miejsca na to samo.
 - Formularz: nazwa, skrót, ikona, adres, grupa, komentarz.
-- **Komentarz z IP:port po najechaniu na zakładkę**, z przyciskiem kopiowania, żeby wkleić adres do kafla bez wchodzenia w ustawienia. Ctrl + prawy przycisk myszy na zakładce kopiuje go od razu, zwykłe menu przeglądarki zostaje. Na telefonie przytrzymanie zakładki. Komentarz to zwykły tekst, nie link. Kopiowanie ma działać także na stronie bez HTTPS.
+- **Komentarz z IP:port po najechaniu na zakładkę**, z przyciskiem kopiowania, żeby wkleić adres do kafla bez wchodzenia w ustawienia. Ctrl + prawy przycisk myszy na zakładce kopiuje go od razu, zwykłe menu przeglądarki zostaje. Na telefonie długie przytrzymanie zakładki w rozwiniętym panelu zakładek otwiera możliwość edycji i podglądu wszystkich parametrów (nazwa, skrót, ikona, URL, grupa, komentarz z IP:port) oraz kopiowania adresu. Korzystać z tego samego formularza co na komputerze; krótki dotyk nadal otwiera skrót. Komentarz to zwykły tekst, nie link. Kopiowanie ma działać także na stronie bez HTTPS.
 - Komentarz widzi tylko osoba z odblokowaną edycją. Bez niej serwer go nie wysyła, a na strony domowników nie wysyła go nigdy.
 - Powiadomienie mówi, co i gdzie dodano, np. „Wykryto NetMap i dodano do grupy Sieć”, z przyciskami do zmiany grupy i edycji. Zostaje na liście także po ponownym otwarciu strony, widoczne tylko z dostępem do edycji.
-- W tym samym powiadomieniu pytanie o widget, jeśli SPDpage ma go dla tej aplikacji: właściwy typ, wybór istniejącej lub nowej sekcji albo odrzucenie. Formularz ma już wpisany adres IP:port, więc widget nie zależy od DNS. Klucze wpisuje użytkownik. Widget nigdy nie dodaje się sam, a odrzucone pytanie nie wraca.
+- W tym samym powiadomieniu pytanie o widget, jeśli SPDpage ma go dla tej aplikacji: właściwy typ, wybór istniejącej lub nowej sekcji albo odrzucenie. Formularz ma już wpisany adres IP:port, więc widget nie zależy od DNS. Klucze wpisuje użytkownik. W ustawieniach automatyzacji domyślnie proponować widget do akceptacji; opcjonalny tryb automatycznego dodawania użytkownik włącza świadomie. Automat dodaje tylko jednoznacznie rozpoznany widget, jeśli dostępne są wszystkie wymagane dane i ustawienia sekcji; inaczej pozostawia propozycję do uzupełnienia. Odrzucone pytanie nie wraca.
 
-- Po skutecznym zapisie automatycznej zakładki wysłać jedno powiadomienie przez skonfigurowane kanały z nazwą aplikacji, grupą, informacją o dostępnym dedykowanym widgecie i odnośnikiem do SPDpage. Widget dodaje użytkownik, nie automat. Wysyłka po stronie serwera także bez otwartej strony, w wybranym języku (sześć języków). Opcjonalne zdarzenia: dodanie widgetu, potwierdzona zmiana adresu lub usunięcie aplikacji, nieudany zapis zakładki. Deduplikacja po skanie i restarcie, ograniczone ponawianie dostarczenia; błąd wysyłki nie cofa zapisu. Bez sekretów i prywatnych adresów bez zgody.
+- Po skutecznym zapisie automatycznej zakładki wysłać jedno powiadomienie przez skonfigurowane kanały z nazwą aplikacji, grupą, informacją o dostępnym dedykowanym widgecie i odnośnikiem do SPDpage. Widget domyślnie dodaje użytkownik, a automat tylko w ustawionym przez użytkownika trybie automatycznym. Wysyłka po stronie serwera także bez otwartej strony, w wybranym języku (sześć języków). Opcjonalne zdarzenia: dodanie widgetu, potwierdzona zmiana adresu lub usunięcie aplikacji, nieudany zapis zakładki. Deduplikacja po skanie i restarcie, ograniczone ponawianie dostarczenia; błąd wysyłki nie cofa zapisu. Bez sekretów i prywatnych adresów bez zgody.
 
 **Odbiór**
 
@@ -157,17 +158,17 @@ Zlecenie właściciela z 26 grudnia 2026. Dwa hosty Docker, Caddy jako usługa s
 - [ ] Ręczna zmiana nazwy, ikony, grupy i komentarza przetrwa skan.
 - [ ] Caddy nie odpowiada, odpowiada pustą lub uszkodzoną konfiguracją, jeden host jest wyłączony: nic nie znika, błąd widać w historii.
 - [ ] Kilka adresów jednej aplikacji, adres z gwiazdką, przekierowanie i strona bez reverse proxy nie tworzą przypadkowych zakładek.
-- [ ] Komentarz widać po najechaniu i kopiuje się na komputerze i telefonie, z HTTPS i bez. Bez odblokowanej edycji i na stronach domowników nie ma go w danych strony.
-- [ ] Zakładka pojawia się dopiero po ustawionym czasie. Restart SPDpage i aktualizacja kontenera nie zerują oczekiwania.
+- [ ] Komentarz widać po najechaniu i kopiuje się na komputerze i telefonie, z HTTPS i bez. Długie przytrzymanie w rozwiniętym panelu zakładek na telefonie otwiera pełny edytor i podgląd IP:port; zapis jest trwały. Bez odblokowanej edycji i na stronach domowników nie ma go w danych strony.
+- [ ] Zakładka pojawia się natychmiast dla 0 godzin albo dopiero po ustawionym czasie; istniejący widget nie blokuje brakującej zakładki. Restart SPDpage i aktualizacja kontenera nie zerują oczekiwania.
+- [ ] Czyszczenie wyłączone, potwierdzone usunięcie po wybranym czasie, aplikacja ponownie dostępna przed terminem, awaria hosta lub Caddy, opcjonalne czyszczenie niedostępnej aplikacji oraz odzyskanie zakładki i powiązanego widgetu. Ręczne niepowiązane wpisy i konfiguracja infrastruktury bez zmian.
 - [ ] Istniejące zakładki i skróty z adresem DNS dostają IP:port, wpisy bez odpowiednika w Caddy i z własnym komentarzem zostają bez zmian. Cofnięcie przywraca stan sprzed uzupełnienia.
-- [ ] Propozycja widgetu: przyjęta, odrzucona, nowa sekcja.
+- [ ] Propozycja widgetu: przyjęta, odrzucona, nowa sekcja. Automatyczne dodawanie tylko po włączeniu opcji, bez duplikatów i z propozycją do uzupełnienia, gdy brak danych.
 - [ ] Powiadomienia: jedna wiadomość na aktywny kanał po zapisaniu zakładki, właściwy język, propozycja widgetu tylko gdy dostępny, brak duplikatów po skanie i restarcie, działanie bez otwartej strony.
 - [ ] Lint, testy, build i zielony wynik GitHub Actions. Instrukcja i notatki wydania PL i EN.
 
 **Do potwierdzenia przez właściciela**
 
 1. Pierwszy skan zastanie wszystkie obecne wpisy Caddy. Propozycja: dopasować je do istniejących zakładek, a brakujące pokazać raz na liście z przyciskiem „Dodaj wszystkie”. Od drugiego skanu nowe aplikacje dodają się same.
-2. Trwałe usunięcie: propozycja to brak wpisu w każdym udanym skanie przez 7 dni, potem 30 dni na przywrócenie.
 
 ### Diagnostyka i kontrolki • jak ma działać
 
@@ -355,8 +356,8 @@ Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplec
 | A15 | 1.0.7         | w toku | interfejs | Poprawki z używania i telefon                                                                                              |
 | A16 | 1.0.7         | plan   | interfejs | Ciemne i jasne własne ikony                                                                                                |
 | A17 | 1.0.7         | plan   | interfejs | Skrypt ze skrótem na pulpity                                                                                               |
-| A18 | 1.0.7         | plan   | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, historia. Najpierw ustalić źródło                                   |
-| A19 | 1.0.7         | plan   | interfejs | Edycja z panelu zakładek, komentarz, powiadomienia, propozycja widgetu, ustawienia skanowania. Po uzgodnieniu danych z A18 |
+| A18 | 1.0.7         | plan   | zaplecze  | Wykrywanie z Caddy, skanowanie, automatyczne zakładki, czyszczenie i odzyskanie. Najpierw ustalić źródło                   |
+| A19 | 1.0.7         | plan   | interfejs | Edycja zakładek desktop/mobile, komentarz, powiadomienia, widgety, ustawienia automatyzacji. Po uzgodnieniu danych z A18 |
 | A20 | 1.0.7         | plan   | oba       | Ujednolicenie tłumaczeń i odbiór wszystkich sześciu języków: cały interfejs i widgety, w tym HBM. |
 | A11 | 1.0.8         | plan   | interfejs | MikroTik Manager                                                                                                           |
 | A09 | 1.0.9         | plan   | oba       | Portainer jako źródło: zaplecze. Podgląd propozycji i kreator: interfejs                                                   |
