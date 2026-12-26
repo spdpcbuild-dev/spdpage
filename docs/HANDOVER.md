@@ -1,6 +1,8 @@
 # SPDpage • przekazanie prac dla Claude’a i ChatGPT
 
-26 grudnia 2026 • dev • 1.0.7-dev • etap 1 rozpoczęty przez ChatGPT na bazie 48800757.
+26 grudnia 2026 • dev • 1.0.7-dev • etap 1 do f236d116, diagnostyka A08 w [PR #1](https://github.com/spdpcbuild-dev/spdpage/pull/1).
+
+[Zadania i kryteria odbioru](WDROZENIE-1.0.7.md) • zwykłe zmiany zbieramy do jednego wdrożenia całej wersji dev. Nie wysyłać bloków budowy po pojedynczych PR. Po 4–5 dniach testów uruchomionego zestawu decyzja o dłuższej becie lokalnej i publicznej, następnie RC do 5 dni.
 
 **Aktualny plan pracy:** [harmonogram i podział prac](PLAN-1.0.7.md). Obowiązuje [procedura GitHub i lokalnego budowania z gałęzi](RELEASE-PROCESS.md). Nie publikować kolejnych kanałów przed decyzją o awansie. Wcześniejszy etap audytu jest zamknięty.
 

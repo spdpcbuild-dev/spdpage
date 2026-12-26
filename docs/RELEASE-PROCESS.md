@@ -19,7 +19,13 @@ Każdy kanał publikuje swój obraz w GitHub Container Registry. Niezależnie od
 | rc | rc | spdpage:rc | :rc | :1.0.7-rc.1 |
 | latest | latest | spdpage:latest | :latest | :1.0.7 |
 
-Na starcie prac udostępniamy wyłącznie wersję rozwojową. Tworzenie gałęzi beta i rc oraz publikacja kolejnych kanałów dopiero po decyzji o awansie. Wersja stabilna pozostaje 1.0.6. Standard testów to 14 dni bety i 14 dni RC. Minimum wynosi po 7 dni. Terminy możemy wydłużyć. Planowane daty publikacji to 18.01.2027, 01.02.2027 i 15.02.2027. Awans na latest wymaga akceptacji właściciela.
+Na starcie prac udostępniamy wyłącznie wersję rozwojową. Tworzenie gałęzi beta i rc oraz publikacja kolejnych kanałów dopiero po decyzji o awansie. Wersja stabilna pozostaje 1.0.6. Obowiązują ruchome terminy z [planu](PLAN-1.0.7.md). Awans na latest wymaga akceptacji właściciela.
+
+### Jeden blok wdrożenia dla wersji
+
+- Proste zmiany i poprawki łączymy na GitHubie w jednym zestawie do testów. Podział na zadania, commity i PR służy pracy zespołu. Jeden uzgodniony stan dev, jeden blok poleceń dla właściciela i jedna wspólna lista kontrolna. Wyjątkiem mogą być bardzo duże zmiany, z uzasadnieniem przed podziałem.
+- Po zakończeniu CI podać SHA i wersję. Blok ma sprawdzić zgodność pobranej rewizji z zatwierdzonym SHA. Po lokalnym uruchomieniu kontenera zapisać czas rozpoczęcia testów. Sama publikacja w GHCR ani zbudowanie obrazu nie uruchamiają tego okresu.
+- Po 4–5 dniach lokalnych testów dev właściciel podejmuje decyzję o becie. Beta trwa dłużej, jednocześnie lokalnie i publicznie. Proponujemy 14 dni, z możliwością wydłużenia. RC trwa maksymalnie 5 dni. Jeśli brakuje potwierdzenia lub jest usterka blokująca, wstrzymać awans. Czas nie zastępuje zgody właściciela.
 
 ### Lokalny build z gałęzi • procedura dla dev, beta i rc
 
@@ -29,10 +35,12 @@ Uruchomić w dedykowanym klonie źródeł bez własnych zmian i lokalnych commit
 (
   set -eu
   CHANNEL=dev
+  EXPECTED_SHA='WPISZ_PELNE_SHA_ZATWIERDZONEGO_ZESTAWU'
   case "$CHANNEL" in dev|beta|rc) ;; *) exit 2 ;; esac
   test -z "$(sudo git status --porcelain)" || { echo "Zachowaj lokalne zmiany przed budowaniem"; exit 1; }
   sudo git fetch https://github.com/spdpcbuild-dev/spdpage.git "refs/heads/$CHANNEL"
   SHA=$(sudo git rev-parse FETCH_HEAD)
+  test -n "${EXPECTED_SHA:-}" && test "$SHA" = "$EXPECTED_SHA" || { echo "Sprawdź SHA zatwierdzonego zestawu"; exit 1; }
   if sudo git show-ref --verify --quiet "refs/heads/$CHANNEL"; then
     sudo git merge-base --is-ancestor "refs/heads/$CHANNEL" "$SHA" || { echo "Rozbieżna historia lokalnej gałęzi"; exit 1; }
   fi
@@ -48,7 +56,7 @@ Uruchomić w dedykowanym klonie źródeł bez własnych zmian i lokalnych commit
 )
 ```
 
-Dla beta i rc zmienić jedynie CHANNEL. Ten blok buduje obraz i pozostawia działający kontener bez zmian. Lokalny build sprawdza kod z wybranej rewizji. Nie zastępuje sprawdzenia digestu oficjalnego obrazu w GHCR. Wersja bazowa zamrożonego kandydata pozostaje stała od beta do latest, numer iteracji jest w tagu rejestru.
+W przekazywanym bloku uzupełnić CHANNEL i EXPECTED_SHA dla danego kanału. Ten blok buduje obraz i pozostawia działający kontener bez zmian. Lokalny build sprawdza kod z wybranej rewizji. Nie zastępuje sprawdzenia digestu oficjalnego obrazu w GHCR. Wersja bazowa zamrożonego kandydata pozostaje stała od beta do latest, numer iteracji jest w tagu rejestru.
 
 ## Stan przed etapem 1
 
@@ -59,12 +67,12 @@ W chwili audytu istnieją dev i latest. [Docker image](../.github/workflows/dock
 | Gałąź | Tag obrazu | Zastosowanie |
 |---|---|---|
 | dev | `:dev` | Rozwój, przegląd zmian i testy automatyczne |
-| beta | `:beta` | Publiczne testy przez minimum 7 dni |
-| rc | `:rc` | Kandydat do wydania przez kolejne minimum 7 dni |
+| beta | `:beta` | Testy lokalne i publiczne, roboczo 14 dni |
+| rc | `:rc` | Kandydat do wydania przez maksymalnie 5 dni |
 | latest | `:latest` | Stabilny obraz po przejściu obu etapów |
 | Tag Git wydania | `:<wersja>` | Niezmienny punkt powrotu |
 
-W standardowym cyklu liczymy minimum 14 dni od udostępnienia bety. Prace na dev mogą trwać dalej. Zamrozić zestaw funkcji kandydata. Upływ czasu bez przeprowadzenia testu nie stanowi dowodu jakości.
+Okno bety liczymy od jej rzeczywistej publikacji. Prace na dev mogą trwać dalej. Zamrozić zestaw funkcji kandydata. Upływ czasu bez przeprowadzenia testu nie stanowi dowodu jakości.
 
 ## Docelowa procedura techniczna
 
