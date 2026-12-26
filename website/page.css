@@ -949,6 +949,24 @@ footer .by a {
   }
 }
 @media (max-width: 640px) {
+  /* All themes at once, without scrolling sideways. */
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(5px, 2vw, 10px);
+    margin: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .themes button {
+    padding: 4px 4px 8px;
+    font-size: 13px;
+  }
+  .themes img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+  }
   body {
     font-size: 16px;
   }
