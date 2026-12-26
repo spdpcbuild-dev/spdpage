@@ -122,7 +122,7 @@ Wszystko o zakładkach jest w **Edytuj > Zakładki**: dodajesz link lub grupę, 
 
 **Edytuj** (ołówek w stopce) otwiera edytor. Kliknij kafel, żeby go zmienić, albo użyj listy, żeby dodawać, przenosić i usuwać skróty, sekcje, zakładki, hosty i widgety nagłówka. Formularz zna opcje widgetów z Homepage; całą resztę wpiszesz w **Więcej opcji (YAML)**. **Pliki konfiguracji** w kole zębatym pozwalają edytować cały plik.
 
-- Na komputerze przeciągnij edytor lub ustawienia za nagłówek, żeby przesunąć okno. Przeciągnij je do lewej lub prawej krawędzi, żeby je przypiąć. Każdy panel zapamiętuje swoją stronę. Na telefonie panele zajmują cały ekran.
+- Na komputerze przeciągnij edytor lub ustawienia za nagłówek, żeby przesunąć okno. Przeciągnij je do lewej lub prawej krawędzi, żeby je przypiąć. Rozmiar odpiętego okna zmienisz, przeciągając boczną lub dolną krawędź albo dolny narożnik, tak jak w menu zakładek. Każdy panel osobno zapamiętuje przypiętą stronę lub rozmiar i pozycję odpiętego okna w przeglądarce, również po zamknięciu i ponownym otwarciu. Na telefonie panele pozostają pełnoekranowe i nie zmieniają zapisanej geometrii desktopowej.
 - Kafle i sekcje przenosisz, przeciągając, także między sekcjami. Na telefonie najpierw przytrzymaj chwilę.
 - Zmiany trafiają do tych samych plików YAML, których używa Homepage. Komentarze zostają, odstępy mogą zostać wyrównane.
 - Zapisane hasła i klucze API nigdy nie są wysyłane do przeglądarki. `{{HOMEPAGE_VAR_...}}` zostaje bez zmian.

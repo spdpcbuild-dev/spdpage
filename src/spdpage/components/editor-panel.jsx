@@ -1655,6 +1655,7 @@ export default function EditorPanel() {
   useEffect(() => {
     if (open) panel.current?.focus();
     panel.current?.scrollTo?.(0, 0);
+    panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
   }, [open, view]);
 
   // Escape also works after a pressed button was switched off and the focus went back to the page.
@@ -1685,41 +1686,54 @@ export default function EditorPanel() {
         if (event.key === "Escape") close();
       }}
     >
-      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
-        {view.page !== "home" && (
-          <button
-            type="button"
-            className="sp-button sp-square"
-            aria-label={text("back")}
-            onClick={() => go({ page: back })}
-          >
-            <MdArrowBack />
+      <div className="sp-panel-scroll">
+        <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
+          {view.page !== "home" && (
+            <button
+              type="button"
+              className="sp-button sp-square"
+              aria-label={text("back")}
+              onClick={() => go({ page: back })}
+            >
+              <MdArrowBack />
+            </button>
+          )}
+          <h2>{view.entry?.title || (view.entry?.name ?? text(view.sorting ? "sortLinks" : title))}</h2>
+          {place.floating && (
+            <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
+              <MdOutlineViewSidebar />
+            </button>
+          )}
+          <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
+            <MdClose />
+          </button>
+        </div>
+        {error && (
+          <p role="alert" className="sp-alert">
+            {text(error.key)} {error.code === "yaml" && error.detail}
+          </p>
+        )}
+        {(access === "setup" || access === "locked") && <Access />}
+        {access === "open" && data && (
+          <Page key={`${view.page}-${view.entry?.path?.join(".") ?? view.entry?.slug ?? ""}`} />
+        )}
+        {view.page === "home" && (
+          <button type="button" className="sp-button sp-done" onClick={stop}>
+            {text("editDone")}
           </button>
         )}
-        <h2>{view.entry?.title || (view.entry?.name ?? text(view.sorting ? "sortLinks" : title))}</h2>
-        {place.floating && (
-          <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
-            <MdOutlineViewSidebar />
-          </button>
-        )}
-        <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
-          <MdClose />
-        </button>
       </div>
-      {error && (
-        <p role="alert" className="sp-alert">
-          {text(error.key)} {error.code === "yaml" && error.detail}
-        </p>
-      )}
-      {(access === "setup" || access === "locked") && <Access />}
-      {access === "open" && data && (
-        <Page key={`${view.page}-${view.entry?.path?.join(".") ?? view.entry?.slug ?? ""}`} />
-      )}
-      {view.page === "home" && (
-        <button type="button" className="sp-button sp-done" onClick={stop}>
-          {text("editDone")}
-        </button>
-      )}
+      {place.floating &&
+        ["l", "r", "b", "lb", "rb"].map((edge) => (
+          <i
+            key={edge}
+            className="sp-stretch"
+            data-edge={edge}
+            title={text("stretch")}
+            aria-hidden="true"
+            onPointerDown={place.resize(edge)}
+          />
+        ))}
     </aside>,
     document.body,
   );

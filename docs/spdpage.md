@@ -115,7 +115,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 
 **Edit** (the pencil in the footer) opens the editor. Tap a tile to change it, or use the list to add, move and delete shortcuts, sections, bookmarks, hosts and header widgets. The form knows the options of Homepage's service widgets; anything else goes under **More options (YAML)**. **Configuration files** in the gear edits a whole file.
 
-- On desktop, drag the editor or settings by its heading to move the window. Drop it at either edge to dock it. Each panel remembers its own side. On phones the panels fill the screen.
+- On desktop, drag the editor or settings by its heading to move the window. Drop it at either edge to dock it. Resize a floating panel by dragging its side, bottom or bottom corner, just like the bookmarks window. Each panel separately remembers its docked side or floating size and position in the browser, including after closing and reopening. On phones the panels fill the screen as before and do not change desktop geometry.
 - Drag tiles and sections to move them, also between sections. On a phone hold for a moment first.
 - Changes go to the same YAML files Homepage uses. Comments stay; spacing may be tidied up.
 - Saved passwords and API keys are never sent to the browser. `{{HOMEPAGE_VAR_...}}` stays as it is.

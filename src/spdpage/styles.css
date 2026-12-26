@@ -981,6 +981,9 @@ html:not(.spdpage) {
   box-shadow: -20px 0 60px rgb(0 0 0 / 0.4);
   color: rgb(var(--sp-ink));
 }
+.sp-panel-scroll {
+  display: contents;
+}
 @media (min-width: 761px) {
   .sp-grip {
     margin: -18px -18px 0;
@@ -1000,11 +1003,35 @@ html:not(.spdpage) {
   }
   .sp-panel[data-side="none"] {
     inset: var(--sp-top) auto auto var(--sp-left);
-    width: min(560px, calc((100vw - 24px) / var(--sp-scale, 1)));
-    max-height: min(820px, calc((100dvh - 24px) / var(--sp-scale, 1)));
+    display: flex;
+    flex-direction: column;
+    width: min(var(--sp-panel-w, 560px), calc((100vw - 24px) / var(--sp-scale, 1)));
+    height: min(var(--sp-panel-h, 820px), calc((100dvh - 24px) / var(--sp-scale, 1)));
+    max-height: calc((100dvh - 24px) / var(--sp-scale, 1));
+    padding: 0;
+    overflow: visible;
     border: 1px solid rgb(var(--sp-line));
     border-radius: 16px;
     box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+  }
+  .sp-panel[data-side="none"] > .sp-panel-scroll {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 18px 18px 40px;
+    border-radius: inherit;
+  }
+  .sp-panel[data-side="none"] > .sp-stretch {
+    z-index: 5;
+  }
+  .sp-panel[data-side="none"] .sp-grip {
+    position: sticky;
+    top: -18px;
+    z-index: 4;
+    background: rgb(var(--sp-solid));
   }
   [data-sp-snap]::after {
     content: "";
@@ -2443,7 +2470,7 @@ html.spdpage .sp-footer {
   border-color: rgb(var(--sp-note) / 0.6);
   background: linear-gradient(rgb(var(--sp-note) / 0.16), rgb(var(--sp-note) / 0.16)), rgb(var(--sp-tile));
 }
-.sp-editor[data-page="note"] {
+.sp-editor[data-page="note"]:not([data-side="none"]) {
   width: min(980px, calc(100vw / var(--sp-scale, 1)));
 }
 .sp-note-form,
@@ -2840,10 +2867,15 @@ html.spdpage .sp-footer {
 }
 @media (min-width: 761px) {
   .sp-settings[data-side="none"] {
-    width: min(800px, calc((100vw - 24px) / var(--sp-scale, 1)));
-    height: min(760px, calc(84dvh / var(--sp-scale, 1)));
+    width: min(var(--sp-panel-w, 800px), calc((100vw - 24px) / var(--sp-scale, 1)));
+    height: min(var(--sp-panel-h, 760px), calc((100dvh - 24px) / var(--sp-scale, 1)));
   }
-  .sp-settings > .sp-grip {
+  .sp-settings[data-side="none"] > .sp-panel-scroll {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+  .sp-settings > .sp-panel-scroll > .sp-grip {
     position: sticky;
     top: -18px;
     z-index: 4;

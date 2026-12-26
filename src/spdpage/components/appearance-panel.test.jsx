@@ -42,6 +42,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
   localStorage.removeItem("spdpage-settings-side");
   localStorage.removeItem("spdpage-editor-side");
+  localStorage.removeItem("spdpage-settings-side-window");
+  localStorage.removeItem("spdpage-editor-side-window");
 });
 
 describe("Settings panel", () => {
@@ -64,6 +66,7 @@ describe("Settings panel", () => {
 
   it("returns to the list on a phone", () => {
     show(false);
+    expect(screen.getByRole("dialog").querySelectorAll(".sp-stretch")).toHaveLength(0);
     fireEvent.click(button("Pages for the family"));
     fireEvent.click(button("Add a page"));
     fireEvent.click(button("Back"));
@@ -86,8 +89,10 @@ describe("Settings panel", () => {
     vi.spyOn(panel, "getBoundingClientRect").mockReturnValue({ width: 400, height: 400, left: 0, top: 0 });
     drag(350);
     expect(panel.dataset.side).toBe("none");
+    expect(panel.querySelectorAll(".sp-stretch")).toHaveLength(5);
     fireEvent.click(button("Back to the edge"));
     expect(panel.dataset.side).toBe("right");
+    expect(panel.querySelectorAll(".sp-stretch")).toHaveLength(0);
     drag(5);
     expect(panel.dataset.side).toBe("left");
     expect(localStorage.getItem("spdpage-settings-side")).toBe("left");
