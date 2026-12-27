@@ -76,6 +76,27 @@ describe("notebooks", () => {
     expect(notes.readNotes().before).toBe("Media");
   });
 
+  it("limits new notebook names without truncating existing long titles and records real page dates", () => {
+    const file = join(folder, "spdpage", "notes.json");
+    mkdirSync(join(folder, "spdpage"), { recursive: true });
+    const old = { id: "abcd12345678", title: "A previously existing long notebook title", colour: "blue", revision: 0 };
+    writeFileSync(file, JSON.stringify({ books: [old], notes: [{ ...old, bookId: old.id, text: "Legacy" }] }));
+    expect(notes.readNotes().books[0].title).toBe(old.title);
+    expect(notes.readNotes().notes[0]).not.toHaveProperty("createdAt");
+    expect(() => notes.changeNotes({ action: "saveBook", title: "X".repeat(31) })).toThrow("bookNameLong");
+    expect(notes.changeNotes({ action: "saveBook", id: old.id, title: old.title, colour: "red" }).books[0].title).toBe(
+      old.title,
+    );
+    const fresh = notes.changeNotes({ action: "saveBook", title: "X".repeat(30) }).books.at(-1);
+    const page = notes.changeNotes({ action: "save", bookId: fresh.id, title: "Page" }).notes.at(-1);
+    expect(page.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(page.updatedAt).toBe(page.createdAt);
+    expect(notes.changeNotes({ action: "save", id: page.id, title: "Changed" }).notes.at(-1).createdAt).toBe(
+      page.createdAt,
+    );
+    expect(notes.readNotes().notes[0]).not.toHaveProperty("createdAt");
+  });
+
   it("persists drops at any position and rejects stale or cross-book drops", () => {
     for (const title of ["A", "B", "C"]) notes.changeNotes({ action: "saveBook", title });
     const books = notes.readNotes().books.map((b) => b.id);

@@ -4,6 +4,7 @@ import { existsSync, readFileSync, rmSync } from "fs";
 import { join } from "path";
 
 import { noteColours } from "spdpage/note-colours";
+import { BOOK_TITLE_LIMIT } from "spdpage/note-limits";
 import { DATA_DIR, readJson, writeAtomic } from "spdpage/server/store";
 import { EditError } from "spdpage/server/yaml-text";
 
@@ -19,6 +20,10 @@ export const boxPattern = /^(\s*(?:[-*]\s+)?\[)([ xX])(\]\s?)/;
 
 const colourOf = (value) => (noteColours.includes(value) ? value : "");
 const clean = (value, length) => (typeof value === "string" ? value.replace(/\r\n?/g, "\n").slice(0, length) : "");
+const savedDate = (value) =>
+  typeof value === "string" &&
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) &&
+  Number.isFinite(Date.parse(value));
 const header = (item) => ({
   id: item.id,
   title: clean(item.title, MAX_TITLE),
@@ -36,6 +41,8 @@ function readStoredNotes() {
       ...header(note),
       bookId: validId(note.bookId) ? note.bookId : note.id,
       text: clean(note.text, MAX_TEXT),
+      ...(savedDate(note.createdAt) ? { createdAt: note.createdAt } : {}),
+      ...(savedDate(note.updatedAt) ? { updatedAt: note.updatedAt } : {}),
       images: Array.isArray(note.images)
         ? note.images.filter((name) => typeof name === "string" && imageName.test(name))
         : [],
@@ -224,6 +231,7 @@ export function changeNotes(change, token) {
     else {
       const title = clean(change.title, MAX_TITLE).trim();
       if (!title) throw new EditError("nothing");
+      if (title.length > BOOK_TITLE_LIMIT && title !== book?.title) throw new EditError("bookNameLong");
       const colour = colourOf(change.colour);
       if (book) Object.assign(book, { title, colour, revision: book.revision + 1 });
       else if (data.books.length >= MAX_NOTES) throw new EditError("tooManyBooks");
@@ -242,6 +250,7 @@ export function changeNotes(change, token) {
       text: clean(change.text, MAX_TEXT).trimEnd(),
       colour: note?.colour ?? book?.colour ?? colourOf(change.colour),
       images: attachments(change.images, previous, pending),
+      updatedAt: new Date().toISOString(),
     };
     if (!note && !values.title && !values.text && !values.images.length) throw new EditError("nothing");
     if (note) Object.assign(note, values, { revision: note.revision + 1 });
@@ -253,7 +262,7 @@ export function changeNotes(change, token) {
         if (data.books.length >= MAX_NOTES) throw new EditError("tooManyBooks");
         data.books.push({ id, title: values.title, colour: values.colour, revision: 0 });
       } else if (!data.books.some((book) => book.id === change.bookId)) throw new EditError("changed");
-      data.notes.push({ id, bookId: change.bookId || id, ...values, revision: 0 });
+      data.notes.push({ id, bookId: change.bookId || id, ...values, createdAt: values.updatedAt, revision: 0 });
     }
     return persist(data, pending, previous);
   }

@@ -4,12 +4,15 @@ import useText from "../text";
 import Toggle from "./toggle";
 
 const box = /^\s*(?:[-*]\s+)?\[([ xX])\]\s?(.*)$/;
-const parts = /(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/;
+const parts =
+  /(\*\*[^*\n]+\*\*|\*[^*\n]+\*|<u>[^<\n]+<\/u>|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/;
 
 function Words({ children }) {
   return children.split(parts).map((part, index) => {
     if (index % 2 === 0) return part;
     if (part.startsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith("*")) return <em key={index}>{part.slice(1, -1)}</em>;
+    if (part.startsWith("<u>")) return <u key={index}>{part.slice(3, -4)}</u>;
     if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
     const [, title, address] = /^\[([^\]]+)\]\((.+)\)$/.exec(part) ?? [];
     return (

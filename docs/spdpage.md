@@ -194,12 +194,12 @@ Both are described in [Added integrations](integrations.md): [drive health (SMAR
 
 In **Settings → Notes**, create your first notebook. Open any notebook tile on the dashboard to launch **SPDnote**. Existing notes and screenshots remain available.
 
-1. Choose a notebook on the left and a note on the right. Search in the active notebook. On phones use the three navigation buttons.
+1. Choose a notebook on the left and a note on the right. Search in the active notebook. On phones, tap a notebook on the dashboard and then a note from the list; Back returns to the pages and then to recent notes / notebooks. The dashboard arranges notebook cards two per row, initially up to ten; expand for more. The add button stays at the first row.
 2. Drag the window header to move it, resize with the edges or corners, or maximize and restore it. The editor saves automatically; switching or closing waits for the save.
-3. Edit the title and text directly, use the formatting toolbar, and check off tasks. Paste a screenshot or use the image button (up to three JPEG attachments, 1 MiB each).
-4. Use the pencil to rename or recolour the whole notebook. Drag notebooks and notes to reorder them. Only empty notebooks can be deleted.
+3. Tap the title or anywhere in the note to write; formatting and image controls appear above the keyboard and image selection is also available in note options. Checking an item strikes through its text. Paste or drop a screenshot or use the image button (up to three JPEG attachments, 1 MiB each).
+4. Use the desktop pencil or mobile notebook options to rename or recolour the whole notebook. New names are limited to 30 characters; longer existing names remain stored. Drag notebooks and notes to reorder them. Only empty notebooks can be deleted.
 
-Use the lock button to set, change or remove a 4–6 digit PIN and choose the inactivity timeout. Protected notes and screenshots are not returned by the notes API without unlocking. Closing the window or switching notebooks locks it. The PIN does not encrypt disk files or backup archives; administrators with direct file or backup access can read them. Unprotected notebooks are visible to anyone with dashboard access. Keep the existing editing password to protect changes.
+Use the lock button or notebook options to set, change or remove a 4–6 digit PIN and choose the inactivity timeout. Protected notes and screenshots are not returned by the notes API without unlocking. Closing the window or switching notebooks locks it. The PIN does not encrypt disk files or backup archives; administrators with direct file or backup access can read them. Unprotected notebooks are visible to anyone with dashboard access. Keep the existing editing password to protect changes.
 
 ## Pages for the family
 
