@@ -205,6 +205,8 @@ Use the lock button or notebook options to set, change or remove a 4–6 digit P
 
 **Settings > Pages for the family** makes simple pages at addresses of their own, such as `/home`, with large tiles, a clock, the weather and a search field. Each has its own theme and wallpaper. How to choose what they show is in [Added integrations](integrations.md#pages-for-the-family).
 
+The theme selector in the family page header changes only that page’s theme. The choice is stored on the server and applies on every device; a separately selected wallpaper is preserved. No general settings or editor access is needed. Anyone who can access the page can change its theme.
+
 ## Backup
 
 **Backup** in the gear makes one ZIP with the YAML files, `custom.css`, `custom.js`, themes, wallpapers, and your own files from `/app/public/icons` and `/app/public/images`. Passwords and API keys are left out unless you tick them; then they are encrypted (AES-256-GCM) with the password you choose. Restoring shows what will change first and can be undone. A key missing from the backup is kept from the current setup where the same entry exists.

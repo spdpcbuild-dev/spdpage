@@ -3271,6 +3271,51 @@ html.spdpage .sp-footer {
   font-weight: 800;
   overflow-wrap: anywhere;
 }
+/* Only the theme is editable from a family page. */
+.sp-family-theme {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.sp-family-theme label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: var(--sp-radius);
+  background: rgb(var(--sp-panel));
+}
+.sp-family-theme svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: rgb(var(--sp-accent));
+}
+html.spdpage .sp-family-theme select {
+  min-width: 0;
+  max-width: 100%;
+  width: 12em;
+  min-height: 36px;
+  background-color: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.sp-family-theme select option {
+  background: rgb(var(--sp-base));
+  color: rgb(var(--sp-ink));
+}
+.sp-family-theme small {
+  max-width: 18em;
+  overflow-wrap: anywhere;
+}
 .sp-family-clock {
   display: flex;
   flex-direction: column;

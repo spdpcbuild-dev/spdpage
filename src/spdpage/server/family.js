@@ -43,4 +43,21 @@ export function savePage(value, before) {
   return write(at < 0 ? [...pages, page] : pages.map((item, index) => (index === at ? page : item)));
 }
 
+// A visitor can change only the theme of an existing family page, not its other settings.
+export function setPageTheme(slug, theme) {
+  if (typeof slug !== "string" || typeof theme !== "string" || !listThemes().some(({ id }) => id === theme)) {
+    throw new EditError("shape");
+  }
+  if (!readPages().some((page) => page.slug === slug)) throw new EditError("missing");
+  // Preserve the original file, including other pages and any settings this version does not know.
+  const data = readJson(FILE);
+  const at = data.pages.findIndex((page) => String(page?.slug ?? "") === slug);
+  if (at < 0) throw new EditError("missing");
+  if (data.pages[at].theme !== theme) {
+    const pages = data.pages.map((page, index) => (index === at ? { ...page, theme } : page));
+    writeAtomic(FILE, `${JSON.stringify({ ...data, pages }, null, 2)}\n`);
+  }
+  return theme;
+}
+
 export const deletePage = (slug) => write(readPages().filter((page) => page.slug !== slug));

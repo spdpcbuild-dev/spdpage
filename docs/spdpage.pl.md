@@ -212,6 +212,8 @@ Przycisk kłódki lub menu opcji notatnika umożliwia ustawienie, zmianę lub us
 
 **Ustawienia > Strony dla domowników** tworzy proste strony pod własnymi adresami, np. `/dom`, z dużymi kaflami, zegarem, pogodą i wyszukiwarką. Każda ma swój motyw i tapetę. Jak wybrać, co pokazują, opisują [Dodane integracje](integrations.pl.md#strony-dla-domowników).
 
+Wybór motywu w nagłówku strony domownika zmienia wyłącznie motyw tej strony. Wybór jest zapisywany na serwerze i obowiązuje na każdym urządzeniu; osobno wybrana tapeta pozostaje bez zmian. Nie wymaga dostępu do ogólnych ustawień ani edytora. Każdy, kto ma dostęp do strony, może zmienić jej motyw.
+
 ## Kopia zapasowa
 
 **Kopia zapasowa** w kole zębatym robi jeden plik ZIP z plikami YAML, `custom.css`, `custom.js`, motywami, tapetami i Twoimi plikami z `/app/public/icons` i `/app/public/images`. Hasła i klucze API są pomijane, chyba że je zaznaczysz; wtedy są szyfrowane (AES-256-GCM) wybranym hasłem. Przywracanie najpierw pokazuje, co się zmieni, i można je cofnąć. Klucz, którego nie ma w kopii, zostaje z obecnej konfiguracji, jeśli jest w niej ten sam wpis.
