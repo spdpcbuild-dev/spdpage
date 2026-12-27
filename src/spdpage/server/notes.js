@@ -99,9 +99,23 @@ function write(data, pending = new Map(), previous = []) {
 function checkRevision(item, change) {
   if (!item || (change.revision !== undefined && change.revision !== item.revision)) throw new EditError("changed");
 }
-function move(items, index, down) {
+function move(items, index, change) {
+  let target = Math.max(0, index + (change.down ? 1 : -1));
+  if (change.targetId !== undefined) {
+    // A stale drag must never overwrite a concurrent reorder or cross notebooks.
+    const bookId = items[index].bookId;
+    const siblings = items.filter((item) => item.bookId === bookId);
+    if (
+      !Array.isArray(change.order) ||
+      siblings.length !== change.order.length ||
+      siblings.some((item, i) => item.id !== change.order[i])
+    )
+      throw new EditError("changed");
+    target = items.findIndex((item) => item.id === change.targetId && item.bookId === bookId);
+    if (target < 0) throw new EditError("changed");
+  }
   const [item] = items.splice(index, 1);
-  items.splice(Math.max(0, index + (down ? 1 : -1)), 0, item);
+  items.splice(target, 0, item);
 }
 
 export function changeNotes(change) {
@@ -116,7 +130,7 @@ export function changeNotes(change) {
     if (change.action === "deleteBook") {
       if (data.notes.some((item) => item.bookId === book.id)) throw new EditError("changed");
       data.books.splice(index, 1);
-    } else if (change.action === "moveBook") move(data.books, index, change.down);
+    } else if (change.action === "moveBook") move(data.books, index, change);
     else {
       const title = clean(change.title, MAX_TITLE).trim();
       if (!title) throw new EditError("nothing");
@@ -156,7 +170,7 @@ export function changeNotes(change) {
     data.notes.splice(at, 1);
     return write(data, new Map(), note.images);
   }
-  if (change.action === "move") move(data.notes, at, change.down);
+  if (change.action === "move") move(data.notes, at, change);
   else if (change.action === "tick") {
     const lines = note.text.split("\n");
     if (lines[change.line] !== change.content || !boxPattern.test(change.content)) throw new EditError("changed");

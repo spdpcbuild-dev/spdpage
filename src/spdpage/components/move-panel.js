@@ -22,9 +22,9 @@ function read(key) {
 }
 
 // Geometry is stored in screen pixels, independent of dashboard zoom. Keep it within the current viewport.
-function fit(box, zoom, least) {
+function fit(box, zoom, least, minHeight) {
   const width = clamp(box.width, least * zoom, window.innerWidth - 2 * GAP);
-  const height = clamp(box.height, 200 * zoom, window.innerHeight - 2 * GAP);
+  const height = clamp(box.height, minHeight * zoom, window.innerHeight - 2 * GAP);
   return {
     width,
     height,
@@ -44,6 +44,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
   const settings = storageKey === "spdpage-settings-side";
   const notebook = storageKey === "spdpage-notebook";
   const least = settings ? 550 : 320;
+  const minHeight = notebook ? 340 : 200;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -62,7 +63,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
         ? { width, height, left: (window.innerWidth - width) / 2, top: (window.innerHeight - height) / 2 }
         : null;
       const box = saved.current?.floating ? saved.current : initial;
-      setPlace(!narrow() && box ? fit(box, zoom, least) : null);
+      setPlace(!narrow() && box ? fit(box, zoom, least, minHeight) : null);
     };
     restore();
     window.addEventListener("resize", restore);
@@ -70,7 +71,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
       cancelGesture.current?.();
       window.removeEventListener("resize", restore);
     };
-  }, [open, panel, storageKey, windowKey, least, notebook]);
+  }, [open, panel, storageKey, windowKey, least, minHeight, notebook]);
 
   const keep = (box, floating) => {
     if (!validBox(box)) return;
@@ -115,6 +116,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
           },
           zoom,
           least,
+          minHeight,
         );
       const grip = {
         x: (from.x - rect.left) / Math.max(1, rect.width),
@@ -137,8 +139,8 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
             adjusted.left = box.left + box.width - adjusted.width;
           }
           if (edge.includes("b"))
-            adjusted.height = clamp(box.height + dy, 200 * zoom, window.innerHeight - GAP - box.top);
-          next = fit(adjusted, zoom, least);
+            adjusted.height = clamp(box.height + dy, minHeight * zoom, window.innerHeight - GAP - box.top);
+          next = fit(adjusted, zoom, least, minHeight);
         } else {
           const left = clientX - grip.x * box.width;
           snap = clientX < SNAP * 2 || left < -SNAP ? "left" : null;
@@ -146,7 +148,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
           if (notebook) snap = null;
           if (snap) root.dataset.spSnap = snap;
           else delete root.dataset.spSnap;
-          next = fit({ ...box, left, top: clientY - grip.y }, zoom, least);
+          next = fit({ ...box, left, top: clientY - grip.y }, zoom, least, minHeight);
         }
         setPlace(next);
       };

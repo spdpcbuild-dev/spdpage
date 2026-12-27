@@ -24,20 +24,20 @@ function Tiles() {
   const values = useNotes();
   return <Notes {...values} />;
 }
-function show(access = "open", settings = false) {
+function show(access = "open", settings = false, initial = data) {
   const editor = {
     start: vi.fn(),
     go: vi.fn(),
     send: vi.fn().mockResolvedValue({ books: [book], notes: [] }),
     data: { services: [], bookmarks: [], order: [] },
   };
-  const fetcher = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => data });
+  const fetcher = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => initial });
   vi.stubGlobal("fetch", fetcher);
   render(
     <AppearanceContext.Provider value={{ access, loadAccess: vi.fn() }}>
       <EditorContext.Provider value={editor}>
         <SWRConfig
-          value={{ provider: () => new Map(), fallback: { [url]: settings ? { notes: [], books: [] } : data } }}
+          value={{ provider: () => new Map(), fallback: { [url]: settings ? { notes: [], books: [] } : initial } }}
         >
           {settings ? <NoteList /> : <Tiles />}
         </SWRConfig>
@@ -84,8 +84,15 @@ describe("notebooks", () => {
     click("Close");
     click("Work");
     expect(screen.getByRole("dialog").style.getPropertyValue("--sp-panel-w")).toBe("850px");
+    const page = screen.getByRole("article");
     click("Edit");
+    expect(screen.getByRole("article")).toBe(page);
+    expect(screen.getByRole("dialog").style.getPropertyValue("--sp-panel-w")).toBe("850px");
+    expect(screen.queryByText("Preview")).toBeNull();
+    expect(screen.queryByText("Write")).toBeNull();
+    expect(screen.getByLabelText("Text", { selector: "textarea" })).toHaveFocus();
     click("Blue");
+    expect(page.querySelector("form")).toHaveAttribute("data-colour", "blue");
     const area = screen.getByLabelText("Text", { selector: "textarea" });
     fireEvent.change(area, { target: { value: "Updated" } });
     const image = "data:image/jpeg;base64,example";
@@ -94,6 +101,9 @@ describe("notebooks", () => {
     vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue(image);
     fireEvent.paste(area, { clipboardData: { files: [new File(["pixels"], "shot.png", { type: "image/png" })] } });
     expect(await screen.findByAltText("Screenshot 1")).toHaveAttribute("src", image);
+    for (const button of within(screen.getByRole("dialog")).getAllByRole("button")) {
+      expect(button.title.trim()).not.toBe("");
+    }
     click("Save");
     await waitFor(() => expect(screen.queryByRole("textbox")).toBeNull());
     expect(fetcher).toHaveBeenCalledTimes(1);
@@ -109,6 +119,117 @@ describe("notebooks", () => {
     expect(editor.start).not.toHaveBeenCalled();
     expect(editor.go).not.toHaveBeenCalled();
     expect(editor.send).not.toHaveBeenCalled();
+  });
+
+  it("keeps actions on the same page in the smallest desktop window, including discard and delete confirmation", () => {
+    vi.stubGlobal("innerWidth", 1200);
+    localStorage.setItem(
+      "spdpage-notebook-window",
+      JSON.stringify({ width: 320, height: 200, top: 10, left: 10, floating: true }),
+    );
+    const { fetcher } = show();
+    click("Work");
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.style.getPropertyValue("--sp-panel-h")).toBe("340px");
+    click("Edit");
+    const area = screen.getByRole("textbox", { name: "Text" });
+    fireEvent.change(area, { target: { value: "A long note\n".repeat(900) } });
+    area.setSelectionRange(0, 1);
+    click("Bold");
+    expect(area.value.startsWith("**A** long note")).toBe(true);
+    click("Drop the unsaved changes");
+    expect(area).toHaveValue(note.text);
+    click("Delete");
+    expect(screen.getByRole("button", { name: "Really delete?" })).toHaveAttribute("title", "Really delete?");
+    click("Cancel");
+    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("dialog")).toBe(dialog);
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("edits directly on a phone without a preview switch", () => {
+    vi.stubGlobal("innerWidth", 390);
+    show();
+    click("Work");
+    click("Edit");
+    expect(screen.getByRole("textbox", { name: "Text" })).toHaveFocus();
+    expect(screen.queryByText("Preview")).toBeNull();
+    expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("title", "Save");
+    expect(screen.getByRole("dialog").querySelector(".sp-stretch")).toBeNull();
+  });
+
+  it("turns selected lines into independent tasks, continues with Enter and saves checked items", async () => {
+    const { fetcher } = show();
+    click("Work");
+    click("Edit");
+    const area = screen.getByRole("textbox", { name: "Text" });
+    fireEvent.change(area, { target: { value: "Milk\nBread" } });
+    area.select();
+    click("Checklist");
+    const milk = screen.getByRole("switch", { name: "Milk" });
+    const bread = screen.getByRole("switch", { name: "Bread" });
+    fireEvent.click(milk);
+    expect(milk).toHaveAttribute("aria-checked", "true");
+    expect(milk.parentElement).toHaveAttribute("data-done", "true");
+    expect(bread.parentElement).toHaveAttribute("data-done", "false");
+    fireEvent.click(milk);
+    expect(milk.parentElement).toHaveAttribute("data-done", "false");
+    fireEvent.click(bread);
+    const line = screen.getByDisplayValue("Bread");
+    line.focus();
+    line.setSelectionRange(5, 5);
+    fireEvent.keyDown(line, { key: "Enter" });
+    expect(screen.getAllByRole("switch")).toHaveLength(3);
+    const next = screen.getByRole("textbox", { name: "Checklist 3" });
+    expect(next).toHaveFocus();
+    fireEvent.change(next, { target: { value: "Apples" } });
+    click("Save");
+    await waitFor(() => expect(screen.queryByRole("textbox")).toBeNull());
+    expect(JSON.parse(fetcher.mock.calls[0][1].body).text).toBe("- [ ] Milk\n- [x] Bread\n- [ ] Apples");
+  });
+
+  it("deletes a page in read mode only after confirmation, keeping the notebook", async () => {
+    const { fetcher } = show();
+    click("Work");
+    click("Delete");
+    expect(fetcher).not.toHaveBeenCalled();
+    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ...data, notes: [] }) });
+    click("Really delete?");
+    await waitFor(() => expect(screen.queryByText(note.text)).toBeNull());
+    expect(screen.getByRole("dialog", { name: book.title })).toBeTruthy();
+    expect(JSON.parse(fetcher.mock.calls[0][1].body)).toEqual({ action: "delete", id: note.id, revision: 0 });
+  });
+
+  it("reorders notebooks and pages by dragging, leaving the same page open", async () => {
+    const other = { ...book, id: "222222222222", title: "Personal" };
+    const second = { ...note, id: "333333333333", title: "Page two", text: "Other page" };
+    const books = [book, other];
+    const notes = [note, second];
+    const { fetcher, editor } = show("open", false, { books, notes });
+    const drag = (from, to, result) => {
+      const first = screen.getByRole("button", { name: from });
+      const last = screen.getByRole("button", { name: to });
+      const dataTransfer = { setData: vi.fn() };
+      fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => result });
+      fireEvent.dragStart(first, { dataTransfer });
+      fireEvent.dragOver(last, { dataTransfer });
+      expect(last.dataset.destination).toBe("true");
+      fireEvent.drop(last, { dataTransfer });
+      fireEvent.dragEnd(first, { dataTransfer });
+    };
+    drag("Work", "Personal", { books: [other, book], notes });
+    await waitFor(() => expect(screen.getAllByRole("button")[0]).toHaveTextContent("Personal"));
+    click("Work");
+    drag("Page one", "Page two", { books: [other, book], notes: [second, note] });
+    await waitFor(() =>
+      expect(within(screen.getByRole("navigation")).getAllByRole("button")[1]).toHaveTextContent("Page two"),
+    );
+    expect(screen.getByText(note.text)).toBeTruthy();
+    expect(fetcher.mock.calls.map(([, options]) => JSON.parse(options.body))).toEqual([
+      { action: "moveBook", id: book.id, revision: 0, order: [book.id, other.id], targetId: other.id },
+      { action: "move", id: note.id, revision: 0, order: [note.id, second.id], targetId: second.id },
+    ]);
+    expect(editor.start).not.toHaveBeenCalled();
   });
 
   it("adds a second book from the dashboard and offers a new page there", async () => {

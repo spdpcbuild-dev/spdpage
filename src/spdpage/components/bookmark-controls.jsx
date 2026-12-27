@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MdContentCopy, MdEdit, MdSettings } from "react-icons/md";
 
 import { copyAddress, privateAddress } from "../bookmark-address";
@@ -19,13 +19,17 @@ export function useBookmarkControls(bookmark, groupName) {
   const held = useRef(false);
   const unlocked = Boolean(groupName) && access === "open";
   const address = unlocked ? privateAddress(entry?.main?.comment, bookmark.href) : "";
+  const comment = unlocked ? entry?.main?.comment?.trim() || address : "";
+  const [anchor, setAnchor] = useState(null);
   const edit = () => openBookmark?.(groupName, bookmark.name, bookmark.href);
   const cancel = () => clearTimeout(timer.current);
   useEffect(() => () => clearTimeout(timer.current), []);
   return {
     unlocked,
     address,
-    comment: unlocked ? entry?.main?.comment?.trim() || address : "",
+    comment,
+    anchor,
+    setAnchor,
     edit,
     managed: Boolean(entry?.managed),
     handlers: unlocked
@@ -61,6 +65,10 @@ export function useBookmarkControls(bookmark, groupName) {
               event.preventDefault();
               event.stopPropagation();
               held.current = false;
+            } else if (comment && event.ctrlKey && event.button === 0) {
+              event.preventDefault();
+              event.stopPropagation();
+              setAnchor(anchor ? null : event.currentTarget);
             }
           },
         }
@@ -73,43 +81,41 @@ export function useBookmarkControls(bookmark, groupName) {
 function PrivateComment({ controls }) {
   const text = useText();
   const ref = useRef(null);
-  useEffect(() => {
+  const { anchor, setAnchor } = controls;
+  useLayoutEffect(() => {
     const note = ref.current;
-    const row = note.parentElement;
-    if (!note.showPopover) return undefined;
-    const hide = () => {
-      if (note.matches(":popover-open")) note.hidePopover();
+    const rect = anchor.getBoundingClientRect();
+    note.showPopover?.();
+    const bounds = note.getBoundingClientRect();
+    const zoom = zoomOf(note);
+    const left = Math.max(4, Math.min(rect.left, window.innerWidth - bounds.width - 4));
+    const top = rect.bottom + bounds.height < window.innerHeight ? rect.bottom + 1 : rect.top - bounds.height - 1;
+    note.style.left = `${left / zoom}px`;
+    note.style.top = `${Math.max(4, top) / zoom}px`;
+    const hide = () => setAnchor(null);
+    const outside = (event) => {
+      if (!note.contains(event.target) && !anchor.contains(event.target)) hide();
+    };
+    const escape = (event) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      hide();
+      anchor.focus({ preventScroll: true });
+    };
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("focusin", outside, true);
+    document.addEventListener("keydown", escape, true);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    return () => {
+      note.hidePopover?.();
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("focusin", outside, true);
+      document.removeEventListener("keydown", escape, true);
       window.removeEventListener("scroll", hide, true);
       window.removeEventListener("resize", hide);
     };
-    const show = (event) => {
-      if (event.pointerType === "touch" || note.matches(":popover-open")) return;
-      const rect = row.getBoundingClientRect();
-      note.showPopover();
-      const bounds = note.getBoundingClientRect();
-      const zoom = zoomOf(note);
-      const left = Math.max(4, Math.min(rect.left, window.innerWidth - bounds.width - 4));
-      const top = rect.bottom + bounds.height < window.innerHeight ? rect.bottom - 1 : rect.top - bounds.height + 1;
-      note.style.left = `${left / zoom}px`;
-      note.style.top = `${Math.max(4, top) / zoom}px`;
-      window.addEventListener("scroll", hide, true);
-      window.addEventListener("resize", hide);
-    };
-    const leave = (event) => {
-      if (!row.contains(event.relatedTarget)) hide();
-    };
-    row.addEventListener("pointerenter", show);
-    row.addEventListener("pointerleave", leave);
-    row.addEventListener("focusin", show);
-    row.addEventListener("focusout", leave);
-    return () => {
-      hide();
-      row.removeEventListener("pointerenter", show);
-      row.removeEventListener("pointerleave", leave);
-      row.removeEventListener("focusin", show);
-      row.removeEventListener("focusout", leave);
-    };
-  }, []);
+  }, [anchor, setAnchor]);
   return (
     <div ref={ref} popover="manual" className="sp-private-comment">
       <span>{controls.comment}</span>
@@ -132,18 +138,19 @@ export function BookmarkTools({ bookmark, editing, controls }) {
   if (!controls.unlocked) return null;
   return (
     <>
-      {editing && controls.managed && <span className="sp-hint">{text("discoveryManaged")}</span>}
       {editing && (
         <button
           type="button"
           className="sp-icon-button"
+          data-managed={controls.managed || undefined}
+          title={controls.managed ? text("discoveryManaged") : undefined}
           aria-label={`${text("edit")} ${bookmark.name}`}
           onClick={controls.edit}
         >
           <MdEdit />
         </button>
       )}
-      {controls.comment && <PrivateComment controls={controls} />}
+      {controls.comment && controls.anchor && <PrivateComment controls={controls} />}
     </>
   );
 }
@@ -167,7 +174,7 @@ export function BookmarkGear({ edit }) {
   return (
     <button
       type="button"
-      className="sp-icon-button"
+      className="sp-icon-button sp-bookmark-gear"
       aria-label={text("editBookmarks")}
       aria-pressed={edit.editing}
       onClick={edit.toggle}

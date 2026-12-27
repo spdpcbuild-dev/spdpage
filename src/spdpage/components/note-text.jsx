@@ -1,4 +1,6 @@
 // How a note is written: headings, bold, code, lists, boxes to tick and links. Nothing here is put in as HTML.
+import useText from "../text";
+
 import Toggle from "./toggle";
 
 const box = /^\s*(?:[-*]\s+)?\[([ xX])\]\s?(.*)$/;
@@ -18,16 +20,29 @@ function Words({ children }) {
   });
 }
 
+export function taskOf(line) {
+  const match = box.exec(line);
+  if (!match) return null;
+  const [, mark, label] = match;
+  return { done: mark !== " ", label, prefix: line.slice(0, line.length - label.length) };
+}
+
 export const toggled = (line) => line.replace(/\[([ xX])\]/, (all, mark) => (mark === " " ? "[x]" : "[ ]"));
 
 export default function NoteText({ children, onTick }) {
+  const text = useText();
   return children.split("\n").map((line, index) => {
-    const [, mark, label] = box.exec(line) ?? [];
-    if (mark !== undefined) {
-      const done = mark !== " ";
+    const task = taskOf(line);
+    if (task) {
+      const { done, label } = task;
       return (
         <div key={index} className="sp-tick" data-done={done}>
-          <Toggle checked={done} aria-label={label} onChange={() => onTick(index, line)} />
+          <Toggle
+            checked={done}
+            aria-label={label || text("noteBox")}
+            title={text("noteBox") + " · " + label}
+            onChange={() => onTick(index, line)}
+          />
           <span>
             <Words>{label}</Words>
           </span>

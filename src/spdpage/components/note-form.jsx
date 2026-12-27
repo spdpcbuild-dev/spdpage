@@ -1,19 +1,23 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   MdAddPhotoAlternate,
+  MdCheck,
+  MdChecklist,
   MdClose,
+  MdDeleteOutline,
   MdFormatBold,
   MdFormatListBulleted,
   MdLink,
+  MdSave,
   MdTitle,
-  MdToggleOn,
+  MdUndo,
 } from "react-icons/md";
 
 import { noteColours } from "../note-colours";
 import useText from "../text";
 
-import { Field, SaveRow } from "./fields";
-import NoteText, { toggled } from "./note-text";
+import NoteBody from "./note-body";
+import { taskOf } from "./note-text";
 
 // Rasterize locally to strip metadata and bound the POST even for a large clipboard image.
 async function screenshot(file) {
@@ -38,6 +42,20 @@ async function screenshot(file) {
   }
 }
 
+function NoteAction({ label, children, primary, ...props }) {
+  return (
+    <button
+      type="button"
+      className={primary ? "sp-button sp-square sp-primary" : "sp-button sp-square"}
+      title={label}
+      aria-label={label}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function NoteImages({ images, remove }) {
   const text = useText();
   if (!images?.length) return null;
@@ -60,14 +78,9 @@ export function NoteImages({ images, remove }) {
               <img src={src} alt={label} loading="lazy" />
             </a>
             {remove && (
-              <button
-                type="button"
-                className="sp-button sp-square"
-                aria-label={text("delete") + " " + label}
-                onClick={() => remove(index)}
-              >
+              <NoteAction label={text("delete") + " " + label} onClick={() => remove(index)}>
                 <MdClose />
-              </button>
+              </NoteAction>
             )}
           </figure>
         );
@@ -79,18 +92,46 @@ export function NoteImages({ images, remove }) {
 // What was typed but not saved waits here, so closing the editor by accident loses nothing.
 const drafts = new Map();
 
+export function DeleteNote({ entry, busy, onDelete }) {
+  const text = useText();
+  const [pending, setPending] = useState(null);
+  if (!pending)
+    return (
+      <NoteAction label={text("delete")} disabled={busy} onClick={() => setPending(entry)}>
+        <MdDeleteOutline />
+      </NoteAction>
+    );
+  return (
+    <span className="sp-note-confirm">
+      <span>{text("confirmDelete")}</span>
+      <NoteAction label={text("cancel")} disabled={busy} onClick={() => setPending(null)}>
+        <MdClose />
+      </NoteAction>
+      <NoteAction
+        label={text("confirmDelete")}
+        disabled={busy}
+        onClick={async () => {
+          if (await onDelete(pending)) drafts.delete(pending.id);
+          setPending(null);
+        }}
+      >
+        <MdCheck />
+      </NoteAction>
+    </span>
+  );
+}
+
 const tools = [
   ["noteHeading", MdTitle],
   ["noteBold", MdFormatBold],
   ["noteList", MdFormatListBulleted],
-  ["noteBox", MdToggleOn],
+  ["noteBox", MdChecklist],
   ["noteLink", MdLink],
 ];
 const listStart = /^(\s*(?:[-*]\s+)?(?:\[[ xX]\]\s?)?)(.*)$/;
 
 export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
   const text = useText();
-  const id = useId();
   const key = entry?.id ?? bookId + "-new";
   const kept = drafts.get(key);
   const [title, setTitle] = useState(kept?.title ?? entry?.title ?? "");
@@ -100,7 +141,6 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
   const [processing, setProcessing] = useState(false);
   const [failed, setFailed] = useState(false);
   const file = useRef(null);
-  const [side, setSide] = useState("write"); // on a phone only one of the two fits
   const area = useRef(null);
   const caret = useRef(null); // where the pointer goes after a button changed the text
   const keep = (values) =>
@@ -138,29 +178,38 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
 
   useLayoutEffect(() => {
     if (!caret.current) return;
-    area.current?.focus();
-    area.current?.setSelectionRange(...caret.current);
+    area.current.focus(...caret.current);
     caret.current = null;
   }, [body]);
 
   const write = (next, from, to = from) => {
+    if (next.length > 20000 || next === body) return;
     if (from !== undefined) caret.current = [from, to];
     setBody(next);
     keep({ body: next });
   };
   // Puts a sign before every chosen line, or takes it away when all have it.
   const mark = (sign) => {
-    const { selectionStart: start, selectionEnd: end } = area.current;
+    const { start, end } = area.current.selection();
     const first = body.lastIndexOf("\n", start - 1) + 1;
-    const last = body.indexOf("\n", end) < 0 ? body.length : body.indexOf("\n", end);
+    const lastBreak = body.indexOf("\n", end > start ? end - 1 : end);
+    const last = lastBreak < 0 ? body.length : lastBreak;
     const lines = body.slice(first, last).split("\n");
-    const all = lines.every((line) => line.startsWith(sign));
+    const tasks = sign === "- [ ] ";
+    const all = lines.every((line) => (tasks ? taskOf(line) : line.startsWith(sign)));
     const plain = (line) => line.replace(/^(#{1,3}\s+|[-*]\s+\[[ xX]\]\s?|[-*]\s+)/, "");
-    const next = lines.map((line) => (all ? line.slice(sign.length) : sign + plain(line))).join("\n");
+    const next = lines
+      .map((line) => {
+        const task = taskOf(line);
+        if (all) return tasks ? task.label : line.slice(sign.length);
+        if (tasks && task) return line;
+        return sign + (task?.label ?? plain(line));
+      })
+      .join("\n");
     write(body.slice(0, first) + next + body.slice(last), first + next.length);
   };
   const wrap = (before, after, empty) => {
-    const { selectionStart: start, selectionEnd: end } = area.current;
+    const { start, end } = area.current.selection();
     const inside = body.slice(start, end) || empty;
     write(
       body.slice(0, start) + before + inside + after + body.slice(end),
@@ -169,7 +218,7 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
     );
   };
   const link = () => {
-    const { selectionStart: start, selectionEnd: end } = area.current;
+    const { start, end } = area.current.selection();
     const chosen = body.slice(start, end);
     const words = chosen || text("noteLinkWord");
     const at = start + words.length + 3;
@@ -188,13 +237,14 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
     }
     if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
     // The next line of a list begins by itself; Enter on an empty one ends the list.
-    const { selectionStart: start, selectionEnd: end } = area.current;
+    const { start, end } = area.current.selection();
     if (start !== end) return;
     const first = body.lastIndexOf("\n", start - 1) + 1;
     const [, sign, rest] = listStart.exec(body.slice(first, start)) ?? [];
     if (!sign?.trim()) return;
     event.preventDefault();
-    if (!rest.trim()) write(body.slice(0, first) + body.slice(start), first);
+    if (!rest.trim() && (body[start] === "\n" || start === body.length))
+      write(body.slice(0, first) + body.slice(start), first);
     else {
       const next = `\n${sign.replace(/\[[xX]\]/, "[ ]")}`;
       write(body.slice(0, start) + next + body.slice(start), start + next.length);
@@ -208,7 +258,8 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
 
   return (
     <form
-      className="sp-note-form"
+      className="sp-note-paper sp-note-form"
+      data-colour={colour || undefined}
       onPaste={(event) => {
         const image = Array.from(event.clipboardData?.files ?? []).find((item) => item.type.startsWith("image/"));
         if (!image) return;
@@ -233,29 +284,45 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
           drafts.delete(key);
       }}
     >
-      <Field
-        label={text("noteTitle")}
-        value={title}
-        maxLength={120}
-        onChange={(next) => {
-          setTitle(next);
-          keep({ title: next });
-        }}
-      />
+      <h3>
+        <input
+          aria-label={text("noteTitle")}
+          placeholder={text("noteTitle")}
+          value={title}
+          maxLength={120}
+          onChange={(event) => {
+            setTitle(event.target.value);
+            keep({ title: event.target.value });
+          }}
+        />
+        {entry && <DeleteNote entry={entry} busy={busy || processing} onDelete={onDelete} />}
+        <NoteAction
+          label={text("noteForget")}
+          disabled={!kept || processing || busy}
+          onClick={() => {
+            drafts.delete(key);
+            setTitle(entry?.title ?? "");
+            setBody(entry?.text ?? "");
+            setColour(entry?.colour ?? "");
+            setImages(entry?.images ?? []);
+            setFailed(false);
+            caret.current = [(entry?.text ?? "").length];
+            area.current.focus();
+          }}
+        >
+          <MdUndo />
+        </NoteAction>
+        <NoteAction type="submit" primary label={text(busy ? "saving" : "save")} disabled={busy || processing}>
+          <MdSave />
+        </NoteAction>
+      </h3>
+      <NoteBody editor={area} body={body} write={write} press={press} />
       <div className="sp-note-tools">
         <span role="toolbar" aria-label={text("noteText")}>
           {tools.map(([label, Icon]) => (
-            <button
-              key={label}
-              type="button"
-              className="sp-button sp-square"
-              title={text(label)}
-              aria-label={text(label)}
-              disabled={side !== "write"}
-              onClick={() => use(label)}
-            >
+            <NoteAction key={label} label={text(label)} onClick={() => use(label)}>
               <Icon />
-            </button>
+            </NoteAction>
           ))}
         </span>
         <input
@@ -268,16 +335,14 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
             event.target.value = "";
           }}
         />
-        <button
-          type="button"
-          className="sp-button sp-square"
-          aria-label={text("noteImage")}
-          title={text("noteImage")}
+        <NoteAction
+          label={text("noteImage")}
+          title={text("notePaste")}
           onClick={() => file.current?.click()}
           disabled={processing || busy || images.length >= 3}
         >
           <MdAddPhotoAlternate />
-        </button>
+        </NoteAction>
         <span role="group" aria-label={text("noteColour")}>
           {["", ...noteColours].map((name) => (
             <button
@@ -295,85 +360,12 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
             />
           ))}
         </span>
-        <span className="sp-segments sp-note-sides">
-          {["write", "look"].map((name) => (
-            <button key={name} type="button" aria-pressed={side === name} onClick={() => setSide(name)}>
-              {text(`note_${name}`)}
-            </button>
-          ))}
-        </span>
-      </div>
-      <div className="sp-note-both" data-side={side}>
-        <div className="sp-field">
-          <label htmlFor={id}>{text("noteText")}</label>
-          <textarea
-            id={id}
-            ref={area}
-            value={body}
-            maxLength={20000}
-            spellCheck
-            onKeyDown={press}
-            onChange={(event) => write(event.target.value)}
-          />
-        </div>
-        <div className="sp-field">
-          <b>{text("note_look")}</b>
-          <div className="sp-notes">
-            <article data-colour={colour || undefined}>
-              {title && (
-                <h3>
-                  <span>{title}</span>
-                </h3>
-              )}
-              <NoteText
-                onTick={(line, content) =>
-                  write(
-                    body
-                      .split("\n")
-                      .map((item, index) => (index === line ? toggled(content) : item))
-                      .join("\n"),
-                  )
-                }
-              >
-                {body}
-              </NoteText>
-            </article>
-          </div>
-        </div>
       </div>
       <NoteImages
         images={images}
         remove={processing || busy ? undefined : (index) => updateImages(images.filter((_, i) => index !== i))}
       />
-      <p className="sp-hint">
-        {text("notePaste")} {text("noteHelp")}
-      </p>
       {failed && <p role="alert">{text("errNoteImage")}</p>}
-      {kept && (
-        <button
-          type="button"
-          className="sp-button"
-          onClick={() => {
-            drafts.delete(key);
-            setTitle(entry?.title ?? "");
-            setBody(entry?.text ?? "");
-            setColour(entry?.colour ?? "");
-            setImages(entry?.images ?? []);
-            setFailed(false);
-          }}
-        >
-          {text("noteForget")}
-        </button>
-      )}
-      <SaveRow
-        busy={busy || processing}
-        onDelete={
-          entry &&
-          (async () => {
-            if (await onDelete(entry)) drafts.delete(key);
-          })
-        }
-      />
     </form>
   );
 }
