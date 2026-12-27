@@ -4,7 +4,6 @@ import ErrorBoundary from "components/errorboundry";
 import ResolvedIcon from "components/resolvedicon";
 import Item from "components/services/item";
 import Widget from "components/widgets/widget";
-import { useTranslation } from "next-i18next/pages";
 import Head from "next/head";
 import { useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { MdSearch } from "react-icons/md";
@@ -19,7 +18,7 @@ import useText from "../text";
 import Backdrop from "./backdrop";
 
 import { searchProviders } from "components/widgets/search/providers";
-import normalizeLanguage from "utils/language";
+import useDashboardLanguage from "utils/hooks/dashboard-language";
 
 const never = () => () => {};
 
@@ -110,7 +109,7 @@ function Links({ group, target }) {
 
 function Content({ settings, weather, ...first }) {
   const text = useText();
-  const { i18n } = useTranslation();
+  useDashboardLanguage(settings.language);
   const { theme } = useContext(ThemeContext);
   const { settings: shared, setSettings } = useContext(SettingsContext);
   const { active, theme: look } = useAppearance();
@@ -122,10 +121,6 @@ function Content({ settings, weather, ...first }) {
 
   // Something out of order is for the one who looks after it, not for the family.
   useEffect(() => setSettings({ ...settings, hideErrors: true }), [settings, setSettings]);
-  useEffect(() => {
-    const language = normalizeLanguage(settings.language);
-    if (language) i18n.changeLanguage(language);
-  }, [i18n, settings.language]);
   useEffect(() => {
     const { classList } = document.documentElement;
     classList.toggle("dark", theme === "dark");

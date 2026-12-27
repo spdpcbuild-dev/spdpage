@@ -199,14 +199,14 @@ Oba opisuje strona [Dodane integracje](integrations.pl.md): [stan dysków (SMART
 
 ## Notatki
 
-W **Ustawienia → Notatki** nadaj pierwszemu notatnikowi tytuł, wybierz kolor i kliknij **Dodaj notatnik**. W tym samym miejscu możesz zmienić kolejność notatników i położenie sekcji. Kolejne notatniki dodasz przyciskiem **+** w sekcji **Notatki** na pulpicie. Każda wcześniejsza notatka otwiera się jako pierwsza karteczka osobnego notatnika.
+W **Ustawienia → Notatki** utwórz pierwszy notatnik. Otwórz dowolny kafel notatnika na pulpicie, aby uruchomić **SPDnote**. Dotychczasowe notatki i zrzuty pozostają dostępne.
 
-1. Kliknij kafel z tytułem. Na komputerze przeciągnij nagłówek okna, a rozmiar zmień bokami lub dolnymi narożnikami. Przeglądarka zapamięta położenie i rozmiar. Na telefonie okno wypełnia ekran.
-2. Wybierz **Dodaj notatkę** lub otwórz karteczkę i kliknij **Edytuj**. Możesz zmienić kolor, użyć pogrubienia i dodać zadania przez `- [ ]`. Edycja karteczki pozostawia widgety i skróty w zwykłym trybie.
-3. Wklej zrzut ekranu w formularzu (Ctrl+V lub ⌘V) albo użyj przycisku obrazka. Zapisz zmiany. Do karteczki można dodać trzy obrazy. SPDpage zmniejsza je do maksymalnie 2560 pikseli na dłuższym boku i zapisuje jako JPEG do 1 MiB każdy.
-4. Ołówkiem w nagłówku zmienisz nazwę i kolor notatnika. Usunąć można tylko pusty notatnik.
+1. Wybierz notatnik po lewej i notatkę po prawej. Szukaj w aktywnym notatniku. Na telefonie użyj trzech przycisków nawigacji.
+2. Przeciągnij nagłówek okna, zmień rozmiar krawędziami lub narożnikami albo zmaksymalizuj i przywróć okno. Edytor zapisuje automatycznie; przełączenie lub zamknięcie czeka na zapis.
+3. Edytuj tytuł i treść bezpośrednio, używaj paska formatowania i odhaczaj zadania. Wklej zrzut lub użyj przycisku obrazka (do trzech załączników JPEG, 1 MiB każdy).
+4. Ołówkiem zmień nazwę lub kolor całego notatnika. Przeciągaj notatniki i notatki, aby zmienić kolejność. Usunąć można tylko pusty notatnik.
 
-**Każdy z dostępem do pulpitu może czytać karteczki i oglądać zrzuty.** Edycja i oznaczanie zadań wymagają odblokowania. Kopia zapasowa obejmuje `config/spdpage/notes.json` i katalog `config/spdpage/note-images/`. Nie umieszczaj w notatkach haseł ani zrzutów z poufnymi danymi.
+Przycisk kłódki umożliwia ustawienie, zmianę lub usunięcie PIN-u 4–6 cyfr oraz wybór czasu bezczynności. Chronione notatki i zrzuty nie są zwracane przez API notatek przed odblokowaniem. Zamknięcie okna lub zmiana notatnika blokują dostęp. PIN nie szyfruje plików na dysku ani kopii zapasowych; administrator z bezpośrednim dostępem do plików lub kopii może je odczytać. Niezabezpieczone notatniki widzi każdy z dostępem do pulpitu. Dotychczasowe hasło edycji nadal chroni zmiany.
 
 ## Strony dla domowników
 

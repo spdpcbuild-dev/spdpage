@@ -3784,3 +3784,161 @@ html.spdpage .sp-wizard:focus-visible,
     z-index: 80;
   }
 }
+
+/* SPDnote: an independent workspace using the dashboard's own theme tokens. */
+[data-colour="orange"] {
+  --sp-note: 249 115 22;
+}
+.sp-panel.spdnote[data-maximized="true"] {
+  inset: 0 !important;
+  width: calc(100vw / var(--sp-scale, 1)) !important;
+  height: calc(100dvh / var(--sp-scale, 1)) !important;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+}
+.spdnote .spdnote-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgb(var(--sp-line));
+  background: rgb(var(--sp-note) / 0.12);
+}
+.spdnote-active-book {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.spdnote .sp-book-workspace {
+  flex-direction: row;
+}
+.spdnote .sp-book-workspace nav {
+  flex: 0 0 min(180px, 24%);
+  flex-direction: column;
+  border-bottom: 0;
+  padding: 8px;
+  min-width: 0;
+  gap: 5px;
+}
+.spdnote .spdnote-pages {
+  border-inline-end: 0;
+  border-inline-start: 1px solid rgb(var(--sp-line));
+}
+.spdnote .sp-book-workspace nav button {
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 34px;
+}
+.spdnote .spdnote-books button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.spdnote .spdnote-books button span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.spdnote .spdnote-books svg {
+  flex: none;
+}
+.spdnote .spdnote-pages button:not(.sp-primary) {
+  border-radius: 0 7px 7px 0;
+  background: rgb(var(--sp-note) / 0.15);
+}
+.spdnote .spdnote-pages button[aria-current] {
+  background: rgb(var(--sp-note) / 0.3);
+}
+.spdnote .spdnote-pages input,
+.spdnote-pin input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  background: rgb(var(--sp-tile));
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 5px;
+  padding: 6px;
+  color: inherit;
+}
+.spdnote .sp-book-page {
+  padding: 0;
+}
+.spdnote .sp-book-page > .sp-notes {
+  min-height: 100%;
+}
+.spdnote .sp-book-page .sp-note-paper {
+  border: 0;
+  border-radius: 0;
+  background-image: linear-gradient(rgb(var(--sp-note) / 0.13), rgb(var(--sp-note) / 0.13));
+  padding: 12px;
+}
+.spdnote .sp-note-tools {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(var(--sp-line));
+  gap: 5px;
+}
+.spdnote .spdnote-save-state {
+  font-size: 11px;
+  color: rgb(var(--sp-muted));
+  margin-inline-start: auto;
+}
+.spdnote .sp-book-form,
+.spdnote .sp-access,
+.spdnote .sp-book-page > .sp-hint {
+  padding: 12px;
+}
+.spdnote-pin {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  margin: auto;
+}
+.spdnote-pin-field {
+  display: grid;
+  gap: 5px;
+}
+.spdnote[data-left="false"] .spdnote-books,
+.spdnote[data-right="false"] .spdnote-pages {
+  display: none;
+}
+.spdnote-mobile-nav {
+  display: none;
+}
+@container (max-width: 650px) {
+  .spdnote .spdnote-mobile-nav {
+    display: flex;
+    gap: 4px;
+    padding: 4px 8px;
+    border-bottom: 1px solid rgb(var(--sp-line));
+  }
+  .spdnote-mobile-nav button {
+    flex: 1;
+    min-width: 0;
+    padding: 4px;
+    font-size: 12px;
+  }
+  .spdnote-mobile-nav button[aria-pressed="true"] {
+    background: rgb(var(--sp-note) / 0.22);
+  }
+  .spdnote .sp-book-workspace > * {
+    display: none;
+  }
+  .spdnote[data-pane="books"][data-left] .spdnote-books,
+  .spdnote[data-pane="pages"][data-right] .spdnote-pages,
+  .spdnote[data-pane="editor"] .sp-book-page {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+  .spdnote[data-pane="editor"] .sp-book-page {
+    display: block;
+  }
+  .spdnote .sp-book-workspace nav button {
+    min-height: 38px;
+  }
+}

@@ -95,7 +95,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
     const place = main.findIndex((group) => group.name === notes.before);
     main.splice(place < 0 ? main.length : place, 0, { name: NOTES, notes: notes.books });
   }
-  const titleOf = (group) => (group.notes ? text("notes") : group.name);
+  const titleOf = (group) => (group.notes ? "SPDnote" : group.name);
 
   // Notes keep their own place: the section they stand before.
   const dropSection = async (from, to, after) => {

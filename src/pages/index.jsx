@@ -6,7 +6,6 @@ import ServicesGroup from "components/services/group";
 import Tab, { slugifyAndEncode } from "components/tab";
 import Revalidate from "components/toggles/revalidate";
 import Widget from "components/widgets/widget";
-import { useTranslation } from "next-i18next/pages";
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -35,8 +34,8 @@ import { isFirstRun } from "spdpage/server/start";
 import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
 import { getDashboardData } from "utils/config/dashboard";
+import useDashboardLanguage from "utils/hooks/dashboard-language";
 import useWindowFocus from "utils/hooks/window-focus";
-import normalizeLanguage from "utils/language";
 import themes from "utils/styles/themes";
 
 const ThemeToggle = dynamic(() => import("components/toggles/theme"), {
@@ -174,7 +173,7 @@ function getAllServices(services) {
 }
 
 function Home({ initialSettings }) {
-  const { i18n } = useTranslation();
+  useDashboardLanguage(initialSettings.language);
   const { theme, setTheme } = useContext(ThemeContext);
   const { color, setColor } = useContext(ColorContext);
   const { settings, setSettings } = useContext(SettingsContext);
@@ -206,11 +205,6 @@ function Home({ initialSettings }) {
   );
 
   useEffect(() => {
-    const language = normalizeLanguage(settings.language);
-    if (language) {
-      i18n.changeLanguage(language);
-    }
-
     if (!spdpage.active && settings.theme && theme !== settings.theme) {
       setTheme(settings.theme);
     }
@@ -218,7 +212,7 @@ function Home({ initialSettings }) {
     if (settings.color && color !== settings.color) {
       setColor(settings.color);
     }
-  }, [i18n, settings, color, setColor, theme, setTheme, spdpage.active]);
+  }, [settings, color, setColor, theme, setTheme, spdpage.active]);
 
   const [searching, setSearching] = useState(false);
   const [searchString, setSearchString] = useState("");
