@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import {
   MdAddPhotoAlternate,
   MdCheck,
@@ -13,7 +13,6 @@ import {
   MdUndo,
 } from "react-icons/md";
 
-import { noteColours } from "../note-colours";
 import useText from "../text";
 
 import NoteBody from "./note-body";
@@ -56,7 +55,41 @@ function NoteAction({ label, children, primary, ...props }) {
   );
 }
 
-export function NoteImages({ images, remove }) {
+function SecuredImage({ name, label, session }) {
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    let objectUrl;
+    let active = true;
+    const controller = new AbortController();
+    fetch("/api/spdpage/notes?image=" + encodeURIComponent(name), {
+      headers: { "X-SPDnote-Session": session },
+      signal: controller.signal,
+      cache: "no-store",
+    })
+      .then((response) => (response.ok ? response.blob() : null))
+      .then((blob) => {
+        if (!active || !blob) return;
+        objectUrl = URL.createObjectURL(blob);
+        setSrc(objectUrl);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [name, session]);
+  return (
+    src && (
+      <a href={src} download={name}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={label} />
+      </a>
+    )
+  );
+}
+
+export function NoteImages({ images, remove, session }) {
   const text = useText();
   if (!images?.length) return null;
   return (
@@ -68,15 +101,19 @@ export function NoteImages({ images, remove }) {
         const label = text("noteImage") + " " + (index + 1);
         return (
           <figure key={index}>
-            <a
-              href={src}
-              target="_blank"
-              rel="noreferrer"
-              download={src.startsWith("data:") ? "screenshot.jpg" : undefined}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={label} loading="lazy" />
-            </a>
+            {session && !image.startsWith("data:") ? (
+              <SecuredImage key={image + session} name={image} label={label} session={session} />
+            ) : (
+              <a
+                href={src}
+                target="_blank"
+                rel="noreferrer"
+                download={src.startsWith("data:") ? "screenshot.jpg" : undefined}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt={label} loading="lazy" />
+              </a>
+            )}
             {remove && (
               <NoteAction label={text("delete") + " " + label} onClick={() => remove(index)}>
                 <MdClose />
@@ -130,21 +167,97 @@ const tools = [
 ];
 const listStart = /^(\s*(?:[-*]\s+)?(?:\[[ xX]\]\s?)?)(.*)$/;
 
-export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
+export default function NoteForm({ bookId, entry, busy, onSave, onDelete, colour, flushRef, session }) {
   const text = useText();
   const key = entry?.id ?? bookId + "-new";
   const kept = drafts.get(key);
   const [title, setTitle] = useState(kept?.title ?? entry?.title ?? "");
   const [body, setBody] = useState(kept?.body ?? entry?.text ?? "");
-  const [colour, setColour] = useState(kept?.colour ?? entry?.colour ?? "");
   const [images, setImages] = useState(kept?.images ?? entry?.images ?? []);
   const [processing, setProcessing] = useState(false);
   const [failed, setFailed] = useState(false);
   const file = useRef(null);
   const area = useRef(null);
   const caret = useRef(null); // where the pointer goes after a button changed the text
-  const keep = (values) =>
-    drafts.set(key, { title, body, colour, images, revision: kept?.revision ?? entry?.revision, ...values });
+  const revision = useRef(kept?.revision ?? entry?.revision);
+  const saving = useRef(null);
+  const [dirty, setDirty] = useState(Boolean(kept));
+  const [saveFailed, setSaveFailed] = useState(false);
+  const saveRef = useRef(onSave);
+  useEffect(() => {
+    saveRef.current = onSave;
+  }, [onSave]);
+  const keep = (values) => {
+    drafts.set(key, { title, body, images, ...drafts.get(key), revision: revision.current, ...values });
+    setDirty(true);
+    setSaveFailed(false);
+  };
+  const flush = useCallback(async () => {
+    if (processing) return false;
+    if (saving.current) return saving.current;
+    const attempt = (async () => {
+      while (drafts.has(key)) {
+        const current = drafts.get(key);
+        const result = await saveRef.current({
+          action: "save",
+          bookId,
+          id: entry?.id,
+          revision: current.revision,
+          title: current.title,
+          text: current.body,
+          images: current.images,
+        });
+        const updated = result?.notes.find((note) => note.id === entry?.id);
+        if (!updated) {
+          setSaveFailed(true);
+          return false;
+        }
+        revision.current = updated.revision;
+        const latest = drafts.get(key);
+        if (latest === current) {
+          drafts.delete(key);
+          setDirty(false);
+        } else if (latest) {
+          drafts.set(key, { ...latest, revision: updated.revision, images: updated.images });
+        }
+        setImages(updated.images);
+        setSaveFailed(false);
+      }
+      return true;
+    })();
+    saving.current = attempt;
+    try {
+      return await attempt;
+    } finally {
+      saving.current = null;
+    }
+  }, [processing, key, bookId, entry?.id]);
+  useImperativeHandle(flushRef, () => ({ flush, dirty: () => drafts.has(key) || processing }), [
+    flush,
+    key,
+    processing,
+  ]);
+  useEffect(() => {
+    if (!dirty || processing || busy || saveFailed) return undefined;
+    const timer = setTimeout(() => flushRef.current?.flush(), 750);
+    return () => clearTimeout(timer);
+  }, [title, body, images, dirty, processing, busy, saveFailed, flushRef]);
+  useEffect(() => {
+    const warn = (event) => {
+      if (!drafts.has(key)) return;
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [key]);
+  useEffect(() => {
+    if (drafts.has(key) || saving.current || revision.current === entry?.revision) return;
+    revision.current = entry?.revision;
+    setTitle(entry?.title ?? "");
+    setBody(entry?.text ?? "");
+    setImages(entry?.images ?? []);
+  }, [entry, key]);
   const updateImages = (next) => {
     setImages(next);
     keep({ images: next });
@@ -160,14 +273,7 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
     try {
       const image = await screenshot(item);
       setImages([...images, image]);
-      drafts.set(key, {
-        title,
-        body,
-        colour,
-        revision: entry?.revision,
-        ...drafts.get(key),
-        images: [...images, image],
-      });
+      keep({ images: [...images, image] });
       setFailed(false);
     } catch {
       setFailed(true);
@@ -266,22 +372,9 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
         event.preventDefault();
         attach(image);
       }}
-      onSubmit={async (event) => {
+      onSubmit={(event) => {
         event.preventDefault();
-        if (busy || processing) return;
-        if (
-          await onSave({
-            action: "save",
-            bookId,
-            id: entry?.id,
-            revision: kept?.revision ?? entry?.revision,
-            title,
-            text: body,
-            colour,
-            images,
-          })
-        )
-          drafts.delete(key);
+        flush();
       }}
     >
       <h3>
@@ -298,13 +391,15 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
         {entry && <DeleteNote entry={entry} busy={busy || processing} onDelete={onDelete} />}
         <NoteAction
           label={text("noteForget")}
-          disabled={!kept || processing || busy}
+          disabled={!dirty || processing || busy}
           onClick={() => {
             drafts.delete(key);
             setTitle(entry?.title ?? "");
             setBody(entry?.text ?? "");
-            setColour(entry?.colour ?? "");
             setImages(entry?.images ?? []);
+            setDirty(false);
+            setSaveFailed(false);
+            revision.current = entry?.revision;
             setFailed(false);
             caret.current = [(entry?.text ?? "").length];
             area.current.focus();
@@ -316,7 +411,6 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
           <MdSave />
         </NoteAction>
       </h3>
-      <NoteBody editor={area} body={body} write={write} press={press} />
       <div className="sp-note-tools">
         <span role="toolbar" aria-label={text("noteText")}>
           {tools.map(([label, Icon]) => (
@@ -343,26 +437,14 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete }) {
         >
           <MdAddPhotoAlternate />
         </NoteAction>
-        <span role="group" aria-label={text("noteColour")}>
-          {["", ...noteColours].map((name) => (
-            <button
-              key={name}
-              type="button"
-              className="sp-note-colour"
-              data-colour={name || undefined}
-              title={text(`colour_${name || "none"}`)}
-              aria-label={text(`colour_${name || "none"}`)}
-              aria-pressed={colour === name}
-              onClick={() => {
-                setColour(name);
-                keep({ colour: name });
-              }}
-            />
-          ))}
+        <span className="spdnote-save-state" role="status">
+          {text(saveFailed ? "errWrite" : busy ? "saving" : dirty ? "spdnoteUnsaved" : "spdnoteSaved")}
         </span>
       </div>
+      <NoteBody editor={area} body={body} write={write} press={press} />
       <NoteImages
         images={images}
+        session={session}
         remove={processing || busy ? undefined : (index) => updateImages(images.filter((_, i) => index !== i))}
       />
       {failed && <p role="alert">{text("errNoteImage")}</p>}

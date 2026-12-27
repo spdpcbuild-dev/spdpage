@@ -161,3 +161,78 @@ describe("notebooks", () => {
     expect(notes.readNotes().notes).toEqual([]);
   });
 });
+
+describe("SPDnote PIN access", () => {
+  it("filters all protected pages, never serializes PIN hashes, revokes sessions and checks each write", () => {
+    const [book] = notes.changeNotes({ action: "saveBook", title: "Protected", colour: "green" }).books;
+    const [note] = notes.changeNotes({ action: "save", bookId: book.id, title: "Secret", text: "Private" }).notes;
+    const result = notes.changeNotes({ action: "setPin", id: book.id, revision: 0, next: "1234", minutes: 1 });
+    expect(result.notes).toEqual([]);
+    expect(result.books[0]).toMatchObject({ protected: true, minutes: 1 });
+    expect(JSON.stringify(result)).not.toContain("hash");
+    expect(readFileSync(join(folder, "spdpage", "notes.json"), "utf8")).not.toContain('"1234"');
+    for (const change of [
+      { action: "save", id: note.id, title: "Changed" },
+      { action: "save", bookId: book.id, title: "New" },
+      { action: "delete", id: note.id },
+      { action: "move", id: note.id },
+      { action: "tick", id: note.id, line: 0, content: "Private" },
+      { action: "saveBook", id: book.id, title: "Rename" },
+    ])
+      expect(() => notes.changeNotes(change)).toThrow("pinLocked");
+    expect(() => notes.notebookSession({ action: "unlockBook", id: book.id, pin: "1111" })).toThrow("pinWrong");
+    const { token } = notes.notebookSession({ action: "unlockBook", id: book.id, pin: "1234" });
+    expect(notes.readNotes(token).notes[0]).toMatchObject({ title: "Secret", text: "Private" });
+    expect(notes.readNotes().notes).toEqual([]);
+    const changed = notes.changeNotes({ action: "saveBook", id: book.id, title: "Protected", colour: "orange" }, token);
+    expect(changed.notes[0].colour).toBe("orange");
+    expect(() => notes.changeNotes({ action: "setPin", id: book.id, pin: "9999", next: "" }, token)).toThrow(
+      "pinWrong",
+    );
+    notes.changeNotes({ action: "setPin", id: book.id, pin: "1234", next: "123456" }, token);
+    expect(notes.readNotes(token).notes).toEqual([]);
+    const next = notes.notebookSession({ action: "unlockBook", id: book.id, pin: "123456" });
+    notes.notebookSession({ action: "lockBook" }, next.token);
+    expect(notes.readNotes(next.token).notes).toEqual([]);
+    notes.changeNotes({ action: "setPin", id: book.id, pin: "123456", next: "" });
+    expect(notes.readNotes().notes[0].title).toBe("Secret");
+  });
+
+  it("rate limits attempts and expires idle sessions separately", () => {
+    vi.useFakeTimers();
+    try {
+      const [book] = notes.changeNotes({ action: "saveBook", title: "Private" }).books;
+      notes.changeNotes({ action: "save", bookId: book.id, title: "Hidden" });
+      notes.changeNotes({ action: "setPin", id: book.id, next: "1234", minutes: 1 });
+      for (let i = 0; i < 5; i++)
+        expect(() => notes.notebookSession({ action: "unlockBook", id: book.id, pin: "9999" })).toThrow("pinWrong");
+      expect(() => notes.notebookSession({ action: "unlockBook", id: book.id, pin: "1234" })).toThrow("pinWait");
+      vi.advanceTimersByTime(60_001);
+      const { token } = notes.notebookSession({ action: "unlockBook", id: book.id, pin: "1234" });
+      vi.advanceTimersByTime(45_000);
+      notes.notebookSession({ action: "touchBook", id: book.id }, token);
+      vi.advanceTimersByTime(45_000);
+      expect(notes.readNotes(token).notes).toHaveLength(1);
+      vi.advanceTimersByTime(15_001);
+      expect(notes.readNotes(token).notes).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not grant a token access to another book's attachments", () => {
+    const uri =
+      "data:image/jpeg;base64," + Buffer.from([255, 216, 255, ...Array(20).fill(0), 255, 217]).toString("base64");
+    const first = notes.changeNotes({ action: "save", title: "One", images: [uri] });
+    const second = notes.changeNotes({ action: "save", title: "Two", images: [uri] });
+    const [a, b] = second.books;
+    const [imageA, imageB] = second.notes.map((note) => note.images[0]);
+    notes.changeNotes({ action: "setPin", id: a.id, next: "1234" });
+    notes.changeNotes({ action: "setPin", id: b.id, next: "2345" });
+    const { token } = notes.notebookSession({ action: "unlockBook", id: a.id, pin: "1234" });
+    expect(notes.readNotes(token).notes.map((note) => note.id)).toEqual([first.notes[0].id]);
+    expect(notes.readNoteImage(imageA)).toBeNull();
+    expect(notes.readNoteImage(imageA, token)).toBeTruthy();
+    expect(notes.readNoteImage(imageB, token)).toBeNull();
+  });
+});

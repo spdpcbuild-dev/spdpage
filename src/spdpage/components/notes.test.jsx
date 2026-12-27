@@ -63,198 +63,209 @@ describe("notebooks", () => {
     expect(editor.start).not.toHaveBeenCalled();
   });
 
-  it("opens just the notebook, resizes the window, edits a page and pastes a screenshot", async () => {
+  it("opens a three-panel editor immediately, resizes, maximizes, and preserves window geometry", async () => {
     vi.stubGlobal("PointerEvent", MouseEvent);
     vi.stubGlobal("innerWidth", 1400);
     vi.stubGlobal("innerHeight", 1000);
-    const { editor, fetcher } = show();
-    expect(screen.queryByText(note.text)).toBeNull();
+    const { editor } = show();
     expect(screen.queryByText(note.title)).toBeNull();
     click("Work");
-    const dialog = screen.getByRole("dialog", { name: "Work" });
-    expect(within(dialog).getByText(note.text)).toBeTruthy();
-    const drag = (target, x, y) => {
-      fireEvent.pointerDown(target, { button: 0, clientX: 500, clientY: 180 });
-      fireEvent.pointerMove(window, { clientX: 500 + x, clientY: 180 + y });
-      fireEvent.pointerUp(window);
-    };
-    drag(dialog.querySelector('[data-edge="rb"]'), -110, -80);
+    const dialog = screen.getByRole("dialog", { name: "SPDnote" });
+    expect(within(dialog).getByRole("navigation", { name: "Notebooks" })).toBeTruthy();
+    expect(within(dialog).getByRole("navigation", { name: "Notes" })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Text" })).toHaveValue(note.text);
+    const target = dialog.querySelector('[data-edge="rb"]');
+    fireEvent.pointerDown(target, { button: 0, clientX: 500, clientY: 180 });
+    fireEvent.pointerMove(window, { clientX: 390, clientY: 100 });
+    fireEvent.pointerUp(window);
     expect(dialog.style.getPropertyValue("--sp-panel-w")).toBe("850px");
-    expect(dialog.style.getPropertyValue("--sp-panel-h")).toBe("650px");
+    click("Maximize");
+    expect(dialog.dataset.maximized).toBe("true");
+    click("Restore window");
+    expect(dialog.dataset.maximized).toBe("false");
     click("Close");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     click("Work");
     expect(screen.getByRole("dialog").style.getPropertyValue("--sp-panel-w")).toBe("850px");
-    const page = screen.getByRole("article");
-    click("Edit");
-    expect(screen.getByRole("article")).toBe(page);
-    expect(screen.getByRole("dialog").style.getPropertyValue("--sp-panel-w")).toBe("850px");
-    expect(screen.queryByText("Preview")).toBeNull();
-    expect(screen.queryByText("Write")).toBeNull();
-    expect(screen.getByLabelText("Text", { selector: "textarea" })).toHaveFocus();
-    click("Blue");
-    expect(page.querySelector("form")).toHaveAttribute("data-colour", "blue");
-    const area = screen.getByLabelText("Text", { selector: "textarea" });
-    fireEvent.change(area, { target: { value: "Updated" } });
-    const image = "data:image/jpeg;base64,example";
-    vi.stubGlobal("createImageBitmap", vi.fn().mockResolvedValue({ width: 200, height: 100, close: vi.fn() }));
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ fillRect: vi.fn(), drawImage: vi.fn() });
-    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue(image);
-    fireEvent.paste(area, { clipboardData: { files: [new File(["pixels"], "shot.png", { type: "image/png" })] } });
-    expect(await screen.findByAltText("Screenshot 1")).toHaveAttribute("src", image);
-    for (const button of within(screen.getByRole("dialog")).getAllByRole("button")) {
-      expect(button.title.trim()).not.toBe("");
-    }
-    click("Save");
-    await waitFor(() => expect(screen.queryByRole("textbox")).toBeNull());
-    expect(fetcher).toHaveBeenCalledTimes(1);
-    expect(fetcher.mock.calls[0][0]).toBe(url);
+    expect(editor.start).not.toHaveBeenCalled();
+  });
+
+  it("autosaves directly and retains the editor", async () => {
+    const { fetcher } = show();
+    click("Work");
+    const input = screen.getByRole("textbox", { name: "Text" });
+    const next = { ...data, notes: [{ ...note, text: "Updated", revision: 1 }] };
+    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => next });
+    fireEvent.change(input, { target: { value: "Updated" } });
+    await waitFor(() => expect(fetcher).toHaveBeenCalled(), { timeout: 2000 });
     expect(JSON.parse(fetcher.mock.calls[0][1].body)).toMatchObject({
       action: "save",
       id: note.id,
-      bookId: book.id,
       text: "Updated",
-      images: [image],
-      colour: "blue",
+      revision: 0,
     });
-    expect(editor.start).not.toHaveBeenCalled();
-    expect(editor.go).not.toHaveBeenCalled();
-    expect(editor.send).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved"));
+    expect(screen.getByRole("textbox", { name: "Text" })).toHaveValue("Updated");
   });
 
-  it("keeps actions on the same page in the smallest desktop window, including discard and delete confirmation", () => {
-    vi.stubGlobal("innerWidth", 1200);
-    localStorage.setItem(
-      "spdpage-notebook-window",
-      JSON.stringify({ width: 320, height: 200, top: 10, left: 10, floating: true }),
+  it("flushes a draft before switching notebooks or closing", async () => {
+    const other = { ...book, id: "222222222222", title: "Personal" };
+    const next = { ...data, books: [book, other], notes: [{ ...note, text: "Draft", revision: 1 }] };
+    const { fetcher } = show("open", false, { ...data, books: [book, other] });
+    click("Work");
+    fireEvent.change(screen.getByRole("textbox", { name: "Text" }), { target: { value: "Draft" } });
+    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => next });
+    fireEvent.click(
+      within(screen.getByRole("navigation", { name: "Notebooks" })).getByRole("button", { name: "Personal" }),
     );
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: "Text" })).toBeNull());
+    expect(JSON.parse(fetcher.mock.calls[0][1].body).text).toBe("Draft");
+    click("Close");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("retains a failed draft and refuses to close until saved or discarded", async () => {
     const { fetcher } = show();
     click("Work");
-    const dialog = screen.getByRole("dialog");
-    expect(dialog.style.getPropertyValue("--sp-panel-h")).toBe("340px");
-    click("Edit");
-    const area = screen.getByRole("textbox", { name: "Text" });
-    fireEvent.change(area, { target: { value: "A long note\n".repeat(900) } });
-    area.setSelectionRange(0, 1);
-    click("Bold");
-    expect(area.value.startsWith("**A** long note")).toBe(true);
+    fireEvent.change(screen.getByRole("textbox", { name: "Text" }), { target: { value: "Failed draft" } });
+    fetcher.mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({ error: "write" }) });
+    click("Close");
+    await waitFor(() => expect(screen.getAllByRole("alert").length).toBeGreaterThan(0));
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Text" })).toHaveValue("Failed draft");
     click("Drop the unsaved changes");
-    expect(area).toHaveValue(note.text);
-    click("Delete");
-    expect(screen.getByRole("button", { name: "Really delete?" })).toHaveAttribute("title", "Really delete?");
-    click("Cancel");
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
-    expect(screen.getByRole("dialog")).toBe(dialog);
-    expect(fetcher).not.toHaveBeenCalled();
+    click("Close");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
-  it("edits directly on a phone without a preview switch", () => {
-    vi.stubGlobal("innerWidth", 390);
-    show();
-    click("Work");
-    click("Edit");
-    expect(screen.getByRole("textbox", { name: "Text" })).toHaveFocus();
-    expect(screen.queryByText("Preview")).toBeNull();
-    expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("title", "Save");
-    expect(screen.getByRole("dialog").querySelector(".sp-stretch")).toBeNull();
-  });
-
-  it("turns selected lines into independent tasks, continues with Enter and saves checked items", async () => {
+  it("preserves checklist formatting, screenshot paste and explicit save", async () => {
     const { fetcher } = show();
     click("Work");
-    click("Edit");
     const area = screen.getByRole("textbox", { name: "Text" });
     fireEvent.change(area, { target: { value: "Milk\nBread" } });
     area.select();
     click("Checklist");
-    const milk = screen.getByRole("switch", { name: "Milk" });
-    const bread = screen.getByRole("switch", { name: "Bread" });
-    fireEvent.click(milk);
-    expect(milk).toHaveAttribute("aria-checked", "true");
-    expect(milk.parentElement).toHaveAttribute("data-done", "true");
-    expect(bread.parentElement).toHaveAttribute("data-done", "false");
-    fireEvent.click(milk);
-    expect(milk.parentElement).toHaveAttribute("data-done", "false");
-    fireEvent.click(bread);
+    fireEvent.click(screen.getByRole("switch", { name: "Milk" }));
+    expect(screen.getByRole("switch", { name: "Milk" }).parentElement).toHaveAttribute("data-done", "true");
     const line = screen.getByDisplayValue("Bread");
     line.focus();
     line.setSelectionRange(5, 5);
     fireEvent.keyDown(line, { key: "Enter" });
-    expect(screen.getAllByRole("switch")).toHaveLength(3);
-    const next = screen.getByRole("textbox", { name: "Checklist 3" });
-    expect(next).toHaveFocus();
-    fireEvent.change(next, { target: { value: "Apples" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Checklist 3" }), { target: { value: "Apples" } });
+    const image = "data:image/jpeg;base64,example";
+    vi.stubGlobal("createImageBitmap", vi.fn().mockResolvedValue({ width: 200, height: 100, close: vi.fn() }));
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ fillRect: vi.fn(), drawImage: vi.fn() });
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue(image);
+    fireEvent.paste(screen.getByRole("textbox", { name: "Checklist 3" }), {
+      clipboardData: { files: [new File(["pixels"], "shot.png", { type: "image/png" })] },
+    });
+    expect(await screen.findByAltText("Screenshot 1")).toHaveAttribute("src", image);
+    fetcher.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        ...data,
+        notes: [{ ...note, text: "- [x] Milk\n- [ ] Bread\n- [ ] Apples", images: ["123.jpg"], revision: 1 }],
+      }),
+    });
     click("Save");
-    await waitFor(() => expect(screen.queryByRole("textbox")).toBeNull());
-    expect(JSON.parse(fetcher.mock.calls[0][1].body).text).toBe("- [ ] Milk\n- [x] Bread\n- [ ] Apples");
+    await waitFor(() => expect(fetcher).toHaveBeenCalled());
+    expect(JSON.parse(fetcher.mock.calls[0][1].body)).toMatchObject({
+      text: "- [x] Milk\n- [ ] Bread\n- [ ] Apples",
+      images: [image],
+    });
   });
 
-  it("deletes a page in read mode only after confirmation, keeping the notebook", async () => {
+  it("does not disclose protected titles or content until unlocking, and clears on close", async () => {
+    const locked = { ...book, protected: true, minutes: 5 };
+    const { fetcher } = show("open", false, { ...data, books: [locked], notes: [] });
+    fireEvent.click(screen.getByRole("button", { name: /Work/ }));
+    expect(screen.queryByText(note.title)).toBeNull();
+    expect(screen.queryByDisplayValue(note.text)).toBeNull();
+    fireEvent.change(screen.getByLabelText("Current PIN"), { target: { value: "1234" } });
+    fetcher.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ ...data, books: [locked], token: "secret", expires: Date.now() + 300_000 }),
+    });
+    click("Unlock");
+    expect(await screen.findByDisplayValue(note.text)).toBeTruthy();
+    click("Close");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(fetcher.mock.calls.some(([, options]) => JSON.parse(options.body).action === "lockBook")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: /Work/ }));
+    expect(screen.queryByText(note.title)).toBeNull();
+    expect(screen.getByLabelText("Current PIN")).toBeTruthy();
+  });
+
+  it("supports adding a book and a note, inherited colour, search and page deletion", async () => {
     const { fetcher } = show();
-    click("Work");
+    const nextBook = { id: "111111111111", title: "Personal", colour: "green", revision: 0 };
+    const nextPage = {
+      id: "222222222222",
+      bookId: nextBook.id,
+      title: "Note",
+      text: "",
+      revision: 0,
+      images: [],
+      colour: "green",
+    };
+    const next = { ...data, books: [book, nextBook] };
+    click("Add a notebook");
+    const dialog = within(screen.getByRole("dialog"));
+    fireEvent.change(dialog.getByLabelText("Notebook title"), { target: { value: nextBook.title } });
+    fireEvent.click(dialog.getByRole("button", { name: "Green" }));
+    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => next });
+    fireEvent.submit(dialog.getByLabelText("Notebook title").closest("form"));
+    await waitFor(() => expect(dialog.getByRole("button", { name: "Add a note" })).toBeTruthy());
+    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ...next, notes: [note, nextPage] }) });
+    click("Add a note");
+    await waitFor(() => expect(dialog.getByRole("textbox", { name: "Title" })).toHaveValue("Note"));
+    expect(dialog.getByRole("article").querySelector("form")).toHaveAttribute("data-colour", "green");
+    fireEvent.change(dialog.getByRole("searchbox"), { target: { value: "nonexistent" } });
+    expect(
+      within(dialog.getByRole("navigation", { name: "Notes" })).queryByRole("button", { name: "Note" }),
+    ).toBeNull();
     click("Delete");
-    expect(fetcher).not.toHaveBeenCalled();
-    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ...data, notes: [] }) });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => next });
     click("Really delete?");
-    await waitFor(() => expect(screen.queryByText(note.text)).toBeNull());
-    expect(screen.getByRole("dialog", { name: book.title })).toBeTruthy();
-    expect(JSON.parse(fetcher.mock.calls[0][1].body)).toEqual({ action: "delete", id: note.id, revision: 0 });
+    await waitFor(() => expect(dialog.queryByRole("textbox", { name: "Title" })).toBeNull());
   });
 
-  it("reorders notebooks and pages by dragging, leaving the same page open", async () => {
+  it("reorders page and notebook tabs without changing the open note", async () => {
     const other = { ...book, id: "222222222222", title: "Personal" };
     const second = { ...note, id: "333333333333", title: "Page two", text: "Other page" };
-    const books = [book, other];
-    const notes = [note, second];
-    const { fetcher, editor } = show("open", false, { books, notes });
-    const drag = (from, to, result) => {
-      const first = screen.getByRole("button", { name: from });
-      const last = screen.getByRole("button", { name: to });
+    const initial = { books: [book, other], notes: [note, second] };
+    const { fetcher } = show("open", false, initial);
+    click("Work");
+    const drag = (scope, from, to, result) => {
+      const first = scope.getByRole("button", { name: from });
+      const last = scope.getByRole("button", { name: to });
       const dataTransfer = { setData: vi.fn() };
       fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => result });
       fireEvent.dragStart(first, { dataTransfer });
       fireEvent.dragOver(last, { dataTransfer });
       expect(last.dataset.destination).toBe("true");
       fireEvent.drop(last, { dataTransfer });
-      fireEvent.dragEnd(first, { dataTransfer });
     };
-    drag("Work", "Personal", { books: [other, book], notes });
-    await waitFor(() => expect(screen.getAllByRole("button")[0]).toHaveTextContent("Personal"));
-    click("Work");
-    drag("Page one", "Page two", { books: [other, book], notes: [second, note] });
-    await waitFor(() =>
-      expect(within(screen.getByRole("navigation")).getAllByRole("button")[1]).toHaveTextContent("Page two"),
-    );
-    expect(screen.getByText(note.text)).toBeTruthy();
-    expect(fetcher.mock.calls.map(([, options]) => JSON.parse(options.body))).toEqual([
-      { action: "moveBook", id: book.id, revision: 0, order: [book.id, other.id], targetId: other.id },
-      { action: "move", id: note.id, revision: 0, order: [note.id, second.id], targetId: second.id },
-    ]);
-    expect(editor.start).not.toHaveBeenCalled();
+    const left = within(screen.getByRole("navigation", { name: "Notebooks" }));
+    drag(left, "Work", "Personal", { ...initial, books: [other, book] });
+    await waitFor(() => expect(left.getAllByRole("button")[0]).toHaveTextContent("Personal"));
+    const right = within(screen.getByRole("navigation", { name: "Notes" }));
+    drag(right, "Page one", "Page two", { books: [other, book], notes: [second, note] });
+    await waitFor(() => expect(right.getAllByRole("button")[1]).toHaveTextContent("Page two"));
+    expect(screen.getByRole("textbox", { name: "Text" })).toHaveValue(note.text);
   });
 
-  it("adds a second book from the dashboard and offers a new page there", async () => {
-    const { fetcher } = show();
-    const next = { id: "ccddaabb1234", title: "New book" };
-    fetcher.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ...data, books: [book, next] }) });
-    click("Add a notebook");
-    const dialog = within(screen.getByRole("dialog"));
-    fireEvent.change(dialog.getByLabelText("Notebook title"), { target: { value: next.title } });
-    fireEvent.click(dialog.getByRole("button", { name: "Add a notebook" }));
-    expect(await screen.findByRole("dialog", { name: next.title })).toBeTruthy();
-    expect(screen.queryByText(note.text)).toBeNull();
-    click("Add a note");
-    expect(screen.getByLabelText("Title")).toHaveValue("");
-  });
-
-  it("keeps the phone read-only until unlocked without entering dashboard edit mode", () => {
+  it("keeps read-only access and mobile navigation independent from dashboard editing", async () => {
     vi.stubGlobal("innerWidth", 390);
-    const { editor, fetcher } = show("locked");
+    const { editor } = show("locked");
     click("Work");
     expect(screen.getByRole("dialog").querySelector(".sp-stretch")).toBeNull();
     expect(screen.getByText(note.text)).toBeTruthy();
     click("Edit");
-    expect(screen.getByRole("button", { name: "Unlock" })).toBeTruthy();
-    expect(fetcher).not.toHaveBeenCalled();
+    expect(await screen.findByRole("button", { name: "Unlock" })).toBeTruthy();
     expect(editor.start).not.toHaveBeenCalled();
   });
 });

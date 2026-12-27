@@ -192,14 +192,14 @@ Both are described in [Added integrations](integrations.md): [drive health (SMAR
 
 ## Notes
 
-In **Settings → Notes**, enter the first notebook title, choose a colour and click **Add a notebook**. The same settings control notebook order and section placement. Add subsequent notebooks with **+** in the **Notes** section on the dashboard. Each existing note opens as the first page of its own notebook.
+In **Settings → Notes**, create your first notebook. Open any notebook tile on the dashboard to launch **SPDnote**. Existing notes and screenshots remain available.
 
-1. Click the title tile. On desktop, drag the window header to move it and use the sides or bottom corners to resize it. The browser remembers its position and size. On a phone the notebook fills the screen.
-2. Choose **Add a note** or open a page and click **Edit**. Choose a colour, format text or start tasks with `- [ ]`. Widgets and shortcuts remain in their normal mode.
-3. Paste a screenshot into the form (Ctrl+V or ⌘V) or use the image button, then save. Each note holds up to three images. SPDpage scales images to at most 2560 pixels on the longest side and stores JPEGs up to 1 MiB each.
-4. Use the pencil in the header to rename or recolour the notebook. Only empty notebooks can be deleted.
+1. Choose a notebook on the left and a note on the right. Search in the active notebook. On phones use the three navigation buttons.
+2. Drag the window header to move it, resize with the edges or corners, or maximize and restore it. The editor saves automatically; switching or closing waits for the save.
+3. Edit the title and text directly, use the formatting toolbar, and check off tasks. Paste a screenshot or use the image button (up to three JPEG attachments, 1 MiB each).
+4. Use the pencil to rename or recolour the whole notebook. Drag notebooks and notes to reorder them. Only empty notebooks can be deleted.
 
-**Anyone with dashboard access can read notes and see screenshots.** Editing or ticking tasks requires edit access. Backups include `config/spdpage/notes.json` and `config/spdpage/note-images/`. Keep passwords and confidential screenshots out of notes.
+Use the lock button to set, change or remove a 4–6 digit PIN and choose the inactivity timeout. Protected notes and screenshots are not returned by the notes API without unlocking. Closing the window or switching notebooks locks it. The PIN does not encrypt disk files or backup archives; administrators with direct file or backup access can read them. Unprotected notebooks are visible to anyone with dashboard access. Keep the existing editing password to protect changes.
 
 ## Pages for the family
 
