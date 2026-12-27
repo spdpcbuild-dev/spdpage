@@ -32,7 +32,6 @@ import widgetOptions from "../widget-options.json";
 import Access from "./access";
 import { BooleanField, Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import useMovePanel from "./move-panel";
-import { NoteForm, NoteList } from "./notes";
 import SortForm from "./sort-form";
 import Toggle from "./toggle";
 
@@ -240,7 +239,6 @@ function Home() {
     ["bookmarks", "bookmarks"],
     ["hosts", "hostsTitle"],
     ["widgets", "headerWidgets"],
-    ["notes", "notes"],
   ];
   return (
     <>
@@ -1626,8 +1624,6 @@ const pages = {
   menu: ["menuSettings", MenuSettings, "bookmarks"],
   widgets: ["headerWidgets", HeaderList],
   header: ["addWidget", HeaderForm, "widgets"],
-  notes: ["notes", NoteList],
-  note: ["addNote", NoteForm, "notes"],
 };
 
 export default function EditorPanel() {

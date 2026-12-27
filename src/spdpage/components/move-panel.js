@@ -42,6 +42,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
   const cancelGesture = useRef(null);
   const windowKey = `${storageKey}-window`;
   const settings = storageKey === "spdpage-settings-side";
+  const notebook = storageKey === "spdpage-notebook";
   const least = settings ? 550 : 320;
 
   useEffect(() => {
@@ -53,15 +54,23 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
       // Private mode: keep the current side.
     }
     saved.current = read(windowKey) ?? saved.current;
-    const restore = () =>
-      setPlace(!narrow() && saved.current?.floating ? fit(saved.current, zoomOf(panel.current), least) : null);
+    const restore = () => {
+      const zoom = zoomOf(panel.current);
+      const width = Math.min(960 * zoom, window.innerWidth * 0.88);
+      const height = Math.min(730 * zoom, window.innerHeight * 0.85);
+      const initial = notebook
+        ? { width, height, left: (window.innerWidth - width) / 2, top: (window.innerHeight - height) / 2 }
+        : null;
+      const box = saved.current?.floating ? saved.current : initial;
+      setPlace(!narrow() && box ? fit(box, zoom, least) : null);
+    };
     restore();
     window.addEventListener("resize", restore);
     return () => {
       cancelGesture.current?.();
       window.removeEventListener("resize", restore);
     };
-  }, [open, panel, storageKey, windowKey, least]);
+  }, [open, panel, storageKey, windowKey, least, notebook]);
 
   const keep = (box, floating) => {
     if (!validBox(box)) return;
@@ -134,6 +143,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
           const left = clientX - grip.x * box.width;
           snap = clientX < SNAP * 2 || left < -SNAP ? "left" : null;
           if (clientX > window.innerWidth - SNAP * 2 || left + box.width > window.innerWidth + SNAP) snap = "right";
+          if (notebook) snap = null;
           if (snap) root.dataset.spSnap = snap;
           else delete root.dataset.spSnap;
           next = fit({ ...box, left, top: clientY - grip.y }, zoom, least);

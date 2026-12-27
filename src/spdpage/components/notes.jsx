@@ -1,24 +1,18 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
-import {
-  MdAdd,
-  MdArrowDownward,
-  MdArrowUpward,
-  MdEdit,
-  MdFormatBold,
-  MdFormatListBulleted,
-  MdLink,
-  MdTitle,
-  MdToggleOn,
-} from "react-icons/md";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { MdAdd, MdArrowBack, MdArrowDownward, MdArrowUpward, MdClose, MdEdit, MdMenuBook } from "react-icons/md";
 import useSWR, { useSWRConfig } from "swr";
 
-import { request } from "../context";
+import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { noteColours } from "../note-colours";
 import useText from "../text";
 
+import Access from "./access";
 import { Field, SaveRow, Select } from "./fields";
-import NoteText, { toggled } from "./note-text";
+import useMovePanel from "./move-panel";
+import NoteForm, { NoteImages } from "./note-form";
+import NoteText from "./note-text";
 
 const url = "/api/spdpage/notes";
 const post = (body) => ({
@@ -28,44 +22,9 @@ const post = (body) => ({
 });
 
 export const useNotes = () => useSWR(url, { refreshInterval: 60_000 }).data;
-
-// Stands among the sections; the name cannot clash with one of theirs.
 export const NOTES = "\u0000notes";
 
-export function Notes({ notes }) {
-  const text = useText();
-  const { start } = useEditor();
-  const { mutate } = useSWRConfig();
-
-  const tick = async (id, line, content) => {
-    const result = await request(url, post({ action: "tick", id, line, content })).catch(() => null);
-    if (result?.ok) mutate(url, result.data, { revalidate: false });
-    else if (result?.status === 401) start({ page: "notes" });
-    else mutate(url);
-  };
-
-  return (
-    <div className="sp-notes">
-      {notes.map((note) => (
-        <article key={note.id} data-colour={note.colour || undefined}>
-          <h3>
-            <span>{note.title || text("note")}</span>
-            <button
-              type="button"
-              className="sp-icon-button"
-              aria-label={`${text("edit")}: ${note.title || text("note")}`}
-              onClick={() => start({ page: "note", entry: note })}
-            >
-              <MdEdit />
-            </button>
-          </h3>
-          <NoteText onTick={(line, content) => tick(note.id, line, content)}>{note.text}</NoteText>
-        </article>
-      ))}
-    </div>
-  );
-}
-
+// Only section placement and ordering belong to the dashboard configuration.
 export function useChange() {
   const { send } = useEditor();
   const { mutate } = useSWRConfig();
@@ -76,9 +35,51 @@ export function useChange() {
   };
 }
 
+function BookForm({ book, busy, onSave, onDelete }) {
+  const text = useText();
+  const [title, setTitle] = useState(book?.title ?? "");
+  const [colour, setColour] = useState(book?.colour ?? "violet");
+  return (
+    <form
+      className="sp-book-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (title.trim()) onSave({ action: "saveBook", id: book?.id, revision: book?.revision, title, colour });
+      }}
+    >
+      <Field label={text("bookTitle")} required maxLength={120} value={title} onChange={setTitle} />
+      <div className="sp-note-tools">
+        <span role="group" aria-label={text("bookColour")}>
+          {noteColours.map((name) => (
+            <button
+              key={name}
+              type="button"
+              className="sp-note-colour"
+              data-colour={name}
+              aria-label={text("colour_" + name)}
+              title={text("colour_" + name)}
+              aria-pressed={colour === name}
+              onClick={() => setColour(name)}
+            />
+          ))}
+        </span>
+      </div>
+      {book && !onDelete && <p className="sp-hint">{text("emptyBookFirst")}</p>}
+      {book ? (
+        <SaveRow busy={busy} onDelete={onDelete} />
+      ) : (
+        <button type="submit" className="sp-button sp-primary" disabled={busy || !title.trim()}>
+          <MdAdd />
+          {text("addBook")}
+        </button>
+      )}
+    </form>
+  );
+}
+
 export function NoteList() {
   const text = useText();
-  const { go, busy, data: config } = useEditor();
+  const { busy, data: config } = useEditor();
   const change = useChange();
   const data = useNotes();
   if (!data) return null;
@@ -87,272 +88,308 @@ export function NoteList() {
   return (
     <>
       <p className="sp-hint">{text("notesHelp")}</p>
-      {data.notes.length > 0 && (
-        <ul className="sp-list">
-          {data.notes.map((note, index) => (
-            <li key={note.id}>
-              <div className="sp-list-row">
-                <button type="button" className="sp-list-main" onClick={() => go({ page: "note", entry: note })}>
-                  {note.title || note.text.split("\n")[0].slice(0, 60)}
-                </button>
-                {[
-                  ["moveUp", MdArrowUpward, index === 0, false],
-                  ["moveDown", MdArrowDownward, index === data.notes.length - 1, true],
-                ].map(([label, Icon, edge, down]) => (
-                  <button
-                    key={label}
-                    type="button"
-                    className="sp-icon-button"
-                    aria-label={`${text(label)}: ${note.title || text("note")}`}
-                    disabled={busy || edge}
-                    onClick={() => change({ action: "move", id: note.id, down })}
-                  >
-                    <Icon />
-                  </button>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ul>
+      {data.books.length === 0 ? (
+        <BookForm onSave={change} busy={busy} />
+      ) : (
+        <>
+          <p className="sp-hint">{text("booksHelp")}</p>
+          <ul className="sp-list">
+            {data.books.map((book, index) => (
+              <li key={book.id}>
+                <div className="sp-list-row">
+                  <span className="sp-list-main">{book.title || text("notebook")}</span>
+                  {[
+                    ["moveUp", MdArrowUpward, index === 0, false],
+                    ["moveDown", MdArrowDownward, index === data.books.length - 1, true],
+                  ].map(([label, Icon, edge, down]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      className="sp-icon-button"
+                      aria-label={text(label) + " " + (book.title || text("notebook"))}
+                      disabled={busy || edge}
+                      onClick={() => change({ action: "moveBook", id: book.id, down })}
+                    >
+                      <Icon />
+                    </button>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
-      <button type="button" className="sp-button" onClick={() => go({ page: "note" })}>
-        <MdAdd />
-        {text("addNote")}
-      </button>
       <Select
         label={text("notesPlace")}
         value={sections.includes(data.before) ? data.before : ""}
         disabled={busy}
-        options={[...sections.map((name) => [name, `${text("notesBefore")} ${name}`]), ["", text("notesLast")]]}
+        options={[...sections.map((name) => [name, text("notesBefore") + " " + name]), ["", text("notesLast")]]}
         onChange={(before) => change({ action: "place", before })}
       />
     </>
   );
 }
 
-// What was typed but not saved waits here, so closing the editor by accident loses nothing.
-const drafts = new Map();
+const errors = {
+  changed: "errChanged",
+  tooManyBooks: "errTooManyBooks",
+  tooManyNotes: "errTooManyNotes",
+  nothing: "errNothing",
+  noteImage: "errNoteImage",
+};
 
-const tools = [
-  ["noteHeading", MdTitle],
-  ["noteBold", MdFormatBold],
-  ["noteList", MdFormatListBulleted],
-  ["noteBox", MdToggleOn],
-  ["noteLink", MdLink],
-];
-const listStart = /^(\s*(?:[-*]\s+)?(?:\[[ xX]\]\s?)?)(.*)$/;
-
-export function NoteForm() {
+function Notebook({ book, notes, onSelect, onClose }) {
   const text = useText();
-  const id = useId();
-  const { view, go, busy } = useEditor();
-  const change = useChange();
-  const { entry } = view;
-  const key = entry?.id ?? "new";
-  const kept = drafts.get(key);
-  const [title, setTitle] = useState(kept?.title ?? entry?.title ?? "");
-  const [body, setBody] = useState(kept?.body ?? entry?.text ?? "");
-  const [colour, setColour] = useState(kept?.colour ?? entry?.colour ?? "");
-  const [side, setSide] = useState("write"); // on a phone only one of the two fits
-  const area = useRef(null);
-  const caret = useRef(null); // where the pointer goes after a button changed the text
-  const keep = (values) => drafts.set(key, { title, body, colour, ...values });
+  const { access, loadAccess } = useAppearance();
+  const { mutate } = useSWRConfig();
+  const panel = useRef(null);
+  const position = useMovePanel(panel, true, "spdpage-notebook");
+  const [view, setView] = useState(book ? "read" : "book");
+  const [selected, select] = useState(null);
+  const [editing, edit] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const [unlock, setUnlock] = useState(false);
+  const active = notes.find((item) => item.id === selected) ?? notes[0];
+  const title = book ? book.title || text("notebook") : text("addBook");
+  const locked = access !== "open" && (view !== "read" || unlock);
 
-  useLayoutEffect(() => {
-    if (!caret.current) return;
-    area.current?.focus();
-    area.current?.setSelectionRange(...caret.current);
-    caret.current = null;
-  }, [body]);
+  useEffect(() => {
+    const origin = document.activeElement;
+    panel.current?.focus();
+    return () => origin?.focus?.();
+  }, []);
+  useEffect(() => {
+    panel.current?.querySelector(".sp-book-page")?.scrollTo?.(0, 0);
+  }, [active?.id, view]);
 
-  const write = (next, from, to = from) => {
-    if (from !== undefined) caret.current = [from, to];
-    setBody(next);
-    keep({ body: next });
-  };
-  // Puts a sign before every chosen line, or takes it away when all have it.
-  const mark = (sign) => {
-    const { selectionStart: start, selectionEnd: end } = area.current;
-    const first = body.lastIndexOf("\n", start - 1) + 1;
-    const last = body.indexOf("\n", end) < 0 ? body.length : body.indexOf("\n", end);
-    const lines = body.slice(first, last).split("\n");
-    const all = lines.every((line) => line.startsWith(sign));
-    const plain = (line) => line.replace(/^(#{1,3}\s+|[-*]\s+\[[ xX]\]\s?|[-*]\s+)/, "");
-    const next = lines.map((line) => (all ? line.slice(sign.length) : sign + plain(line))).join("\n");
-    write(body.slice(0, first) + next + body.slice(last), first + next.length);
-  };
-  const wrap = (before, after, empty) => {
-    const { selectionStart: start, selectionEnd: end } = area.current;
-    const inside = body.slice(start, end) || empty;
-    write(
-      body.slice(0, start) + before + inside + after + body.slice(end),
-      start + before.length,
-      start + before.length + inside.length,
-    );
-  };
-  const link = () => {
-    const { selectionStart: start, selectionEnd: end } = area.current;
-    const chosen = body.slice(start, end);
-    const words = chosen || text("noteLinkWord");
-    const at = start + words.length + 3;
-    write(`${body.slice(0, start)}[${words}](https://)${body.slice(end)}`, at, at + 8);
-  };
-  const press = (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "b") {
-      event.preventDefault();
-      wrap("**", "**", text("noteText"));
-      return;
+  function show(next, entry = null) {
+    setError(null);
+    setUnlock(false);
+    edit(entry);
+    setView(next);
+  }
+  async function change(body) {
+    if (busy) return null;
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await request(url, post(body));
+      if (result.status === 401) {
+        setUnlock(true);
+        await loadAccess();
+        return null;
+      }
+      if (!result.ok) {
+        setError(errors[result.data.error] ?? (result.status === 413 ? "errNoteImage" : "errWrite"));
+        if (result.data.error === "changed") mutate(url);
+        return null;
+      }
+      await mutate(url, result.data, { revalidate: false });
+      return result.data;
+    } catch {
+      setError("offline");
+      return null;
+    } finally {
+      setBusy(false);
     }
-    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-      event.preventDefault();
-      event.currentTarget.form.requestSubmit();
-      return;
-    }
-    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
-    // The next line of a list begins by itself; Enter on an empty one ends the list.
-    const { selectionStart: start, selectionEnd: end } = area.current;
-    if (start !== end) return;
-    const first = body.lastIndexOf("\n", start - 1) + 1;
-    const [, sign, rest] = listStart.exec(body.slice(first, start)) ?? [];
-    if (!sign?.trim()) return;
-    event.preventDefault();
-    if (!rest.trim()) write(body.slice(0, first) + body.slice(start), first);
-    else {
-      const next = `\n${sign.replace(/\[[xX]\]/, "[ ]")}`;
-      write(body.slice(0, start) + next + body.slice(start), start + next.length);
-    }
+  }
+  const savePage = async (values) => {
+    const next = await change(values);
+    if (!next) return false;
+    select(values.action === "delete" ? null : (values.id ?? next.notes.at(-1).id));
+    show("read");
+    return true;
   };
-  const use = (tool) => {
-    if (tool === "noteBold") wrap("**", "**", text("noteText"));
-    else if (tool === "noteLink") link();
-    else mark({ noteHeading: "## ", noteList: "- ", noteBox: "- [ ] " }[tool]);
+  const saveBook = async (values) => {
+    const next = await change(values);
+    if (!next) return;
+    if (book) show("read");
+    else onSelect(next.books.at(-1).id);
   };
-
-  return (
-    <form
-      className="sp-note-form"
-      onSubmit={async (event) => {
-        event.preventDefault();
-        if (await change({ action: "save", id: entry?.id, title, text: body, colour })) {
-          drafts.delete(key);
-          go({ page: "notes" });
-        }
+  const back = () => {
+    if (busy) return;
+    if (book && (view !== "read" || locked)) show("read");
+    else onClose();
+  };
+  return createPortal(
+    <aside
+      className="sp-panel sp-notebook"
+      {...position.look}
+      ref={panel}
+      role="dialog"
+      aria-label={title}
+      tabIndex={-1}
+      data-colour={book?.colour || "violet"}
+      onKeyDown={(event) => {
+        event.stopPropagation();
+        if (event.key === "Escape") back();
       }}
     >
-      <Field
-        label={text("noteTitle")}
-        value={title}
-        maxLength={120}
-        onChange={(next) => {
-          setTitle(next);
-          keep({ title: next });
-        }}
-      />
-      <div className="sp-note-tools">
-        <span role="toolbar" aria-label={text("noteText")}>
-          {tools.map(([label, Icon]) => (
-            <button
-              key={label}
-              type="button"
-              className="sp-button sp-square"
-              title={text(label)}
-              aria-label={text(label)}
-              disabled={side !== "write"}
-              onClick={() => use(label)}
-            >
-              <Icon />
-            </button>
-          ))}
-        </span>
-        <span role="group" aria-label={text("noteColour")}>
-          {["", ...noteColours].map((name) => (
-            <button
-              key={name}
-              type="button"
-              className="sp-note-colour"
-              data-colour={name || undefined}
-              title={text(`colour_${name || "none"}`)}
-              aria-label={text(`colour_${name || "none"}`)}
-              aria-pressed={colour === name}
-              onClick={() => {
-                setColour(name);
-                keep({ colour: name });
-              }}
-            />
-          ))}
-        </span>
-        <span className="sp-segments sp-note-sides">
-          {["write", "look"].map((name) => (
-            <button key={name} type="button" aria-pressed={side === name} onClick={() => setSide(name)}>
-              {text(`note_${name}`)}
-            </button>
-          ))}
-        </span>
-      </div>
-      <div className="sp-note-both" data-side={side}>
-        <div className="sp-field">
-          <label htmlFor={id}>{text("noteText")}</label>
-          <textarea
-            id={id}
-            ref={area}
-            value={body}
-            spellCheck
-            onKeyDown={press}
-            onChange={(event) => write(event.target.value)}
-          />
-        </div>
-        <div className="sp-field">
-          <b>{text("note_look")}</b>
-          <div className="sp-notes">
-            <article data-colour={colour || undefined}>
-              {title && (
-                <h3>
-                  <span>{title}</span>
-                </h3>
-              )}
-              <NoteText
-                onTick={(line, content) =>
-                  write(
-                    body
-                      .split("\n")
-                      .map((item, index) => (index === line ? toggled(content) : item))
-                      .join("\n"),
-                  )
-                }
-              >
-                {body}
-              </NoteText>
-            </article>
-          </div>
-        </div>
-      </div>
-      <p className="sp-hint">{text("noteHelp")}</p>
-      {kept && (
+      <div className="sp-panel-head sp-grip" onPointerDown={position.onPointerDown}>
+        {book && (view !== "read" || locked) ? (
+          <button type="button" className="sp-button sp-square" aria-label={text("back")} onClick={back}>
+            <MdArrowBack />
+          </button>
+        ) : (
+          <MdMenuBook aria-hidden="true" />
+        )}
+        <h2>{title}</h2>
+        {book && view === "read" && !locked && (
+          <button
+            type="button"
+            className="sp-button sp-square"
+            aria-label={text("editBook")}
+            title={text("editBook")}
+            disabled={busy}
+            onClick={() => show("book", book)}
+          >
+            <MdEdit />
+          </button>
+        )}
         <button
           type="button"
-          className="sp-button"
-          onClick={() => {
-            drafts.delete(key);
-            setTitle(entry?.title ?? "");
-            setBody(entry?.text ?? "");
-            setColour(entry?.colour ?? "");
-          }}
+          className="sp-button sp-square"
+          aria-label={text("close")}
+          onClick={onClose}
+          disabled={busy}
         >
-          {text("noteForget")}
+          <MdClose />
         </button>
+      </div>
+      {error && (
+        <p className="sp-alert" role="alert">
+          {text(error)}
+        </p>
       )}
-      <SaveRow
-        busy={busy}
-        onDelete={
-          entry &&
-          (async () => {
-            if (await change({ action: "delete", id: entry.id })) {
-              drafts.delete(key);
-              go({ page: "notes" });
-            }
-          })
-        }
-      />
-    </form>
+      <div className="sp-book-workspace">
+        {book && (
+          <nav aria-label={text("notes")}>
+            <button type="button" className="sp-button sp-primary" disabled={busy} onClick={() => show("write")}>
+              <MdAdd />
+              {text("addNote")}
+            </button>
+            {notes.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                disabled={busy}
+                data-colour={item.colour || "violet"}
+                aria-current={(view === "write" ? editing?.id : active?.id) === item.id ? "page" : undefined}
+                onClick={() => {
+                  select(item.id);
+                  show("read");
+                }}
+              >
+                {item.title || text("note") + " " + (index + 1)}
+              </button>
+            ))}
+          </nav>
+        )}
+        <div className="sp-book-page">
+          {locked ? (
+            <Access />
+          ) : view === "book" ? (
+            <BookForm
+              book={editing}
+              busy={busy}
+              onSave={saveBook}
+              onDelete={
+                book && !notes.length
+                  ? async () => {
+                      if (await change({ action: "deleteBook", id: book.id, revision: book.revision })) onClose();
+                    }
+                  : null
+              }
+            />
+          ) : view === "write" ? (
+            <NoteForm
+              key={editing?.id ?? "new"}
+              bookId={book.id}
+              entry={editing}
+              busy={busy}
+              onSave={savePage}
+              onDelete={(item) => savePage({ action: "delete", id: item.id, revision: item.revision })}
+            />
+          ) : active ? (
+            <div className="sp-notes">
+              <article data-colour={active.colour || undefined}>
+                <h3>
+                  <span>{active.title || text("note")}</span>
+                  <button type="button" className="sp-button" disabled={busy} onClick={() => show("write", active)}>
+                    <MdEdit />
+                    {text("edit")}
+                  </button>
+                </h3>
+                <NoteText
+                  onTick={(line, content) => {
+                    if (access !== "open") setUnlock(true);
+                    else change({ action: "tick", id: active.id, revision: active.revision, line, content });
+                  }}
+                >
+                  {active.text}
+                </NoteText>
+                <NoteImages images={active.images} />
+              </article>
+            </div>
+          ) : (
+            <p className="sp-hint">{text("emptyBook")}</p>
+          )}
+          <p className="sp-hint sp-book-privacy">{text("notesHelp")}</p>
+        </div>
+      </div>
+      {position.floating &&
+        ["l", "r", "b", "lb", "rb"].map((edge) => (
+          <i
+            key={edge}
+            className="sp-stretch"
+            data-edge={edge}
+            title={text("stretch")}
+            aria-hidden="true"
+            onPointerDown={position.resize(edge)}
+          />
+        ))}
+    </aside>,
+    document.body,
+  );
+}
+
+export function Notes({ books, notes }) {
+  const text = useText();
+  const [open, setOpen] = useState(null);
+  const book = books.find((item) => item.id === open);
+  return (
+    <div className="sp-book-tiles">
+      {books.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          className="sp-book-tile"
+          data-colour={item.colour || "violet"}
+          onClick={() => setOpen(item.id)}
+        >
+          <MdMenuBook aria-hidden="true" />
+          <span>{item.title || text("notebook")}</span>
+        </button>
+      ))}
+      <button
+        type="button"
+        className="sp-book-add"
+        aria-label={text("addBook")}
+        title={text("addBook")}
+        onClick={() => setOpen("new")}
+      >
+        <MdAdd />
+      </button>
+      {(book || open === "new") && (
+        <Notebook
+          key={open}
+          book={book}
+          notes={notes.filter((item) => item.bookId === open)}
+          onSelect={setOpen}
+          onClose={() => setOpen(null)}
+        />
+      )}
+    </div>
   );
 }

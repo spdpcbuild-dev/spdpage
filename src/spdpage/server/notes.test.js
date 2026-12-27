@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 
@@ -40,5 +40,90 @@ describe("notes", () => {
     expect(notes.readNotes().notes[0].text).toBe("Buy:\n- [x] disk\n[ ] cable");
     expect(() => notes.changeNotes({ action: "tick", id, line: 1, content: "- [ ] disk" })).toThrow("changed");
     expect(() => notes.changeNotes({ action: "tick", id, line: 0, content: "Buy:" })).toThrow("changed");
+  });
+});
+
+describe("notebooks", () => {
+  it("opens each old note without rewriting it, then adds a page without changing other books", () => {
+    const file = join(folder, "spdpage", "notes.json");
+    mkdirSync(join(folder, "spdpage"), { recursive: true });
+    const old = {
+      before: "Media",
+      notes: [
+        { id: "abcd12345678", title: "Book", text: "[ ] shopping", colour: "blue" },
+        { id: "123456abcdef", title: "", text: "no heading", colour: "yellow" },
+      ],
+    };
+    writeFileSync(file, JSON.stringify(old));
+    const { books } = notes.readNotes();
+    expect(books).toMatchObject([
+      { title: "Book", colour: "blue" },
+      { title: "", colour: "yellow" },
+    ]);
+    expect(readFileSync(file, "utf8")).toBe(JSON.stringify(old));
+    const add = notes.changeNotes({
+      action: "save",
+      bookId: books[0].id,
+      title: "Another page",
+      text: "more",
+      colour: "red",
+    });
+    expect(add.notes.map((n) => n.bookId)).toEqual([books[0].id, books[1].id, books[0].id]);
+    expect(add.notes.slice(0, 2)).toMatchObject(old.notes);
+    expect(() => notes.changeNotes({ action: "deleteBook", id: books[0].id })).toThrow("changed");
+    notes.changeNotes({ action: "moveBook", id: books[0].id, down: true });
+    expect(notes.readNotes().books[0].id).toBe(books[1].id);
+    expect(notes.readNotes().before).toBe("Media");
+  });
+
+  it("protects new edits, including ticks and titles, from another tab", () => {
+    const [book] = notes.changeNotes({ action: "saveBook", title: "Start" }).books;
+    notes.changeNotes({ action: "saveBook", id: book.id, title: "Now", revision: 0 });
+    expect(() => notes.changeNotes({ action: "saveBook", id: book.id, title: "Old", revision: 0 })).toThrow("changed");
+    const [page] = notes.changeNotes({ action: "save", bookId: book.id, text: "[ ] a" }).notes;
+    notes.changeNotes({ action: "tick", id: page.id, line: 0, content: "[ ] a", revision: 0 });
+    expect(() => notes.changeNotes({ action: "save", id: page.id, text: "oops", revision: 0 })).toThrow("changed");
+    expect(notes.readNotes().notes[0].text).toBe("[x] a");
+    notes.changeNotes({ action: "delete", id: page.id, revision: 1 });
+    notes.changeNotes({ action: "deleteBook", id: book.id, revision: 1 });
+    expect(() => notes.changeNotes({ action: "save", bookId: book.id, title: "new" })).toThrow("changed");
+  });
+
+  it("saves screenshots outside the list and restores them with the backup", async () => {
+    const image = Buffer.from(
+      "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAABAAEDAREAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAVAQEBAAAAAAAAAAAAAAAAAAAGCf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AD3VTB3/2Q==",
+      "base64",
+    );
+    const uri = "data:image/jpeg;base64," + image.toString("base64");
+    const {
+      notes: [page],
+    } = notes.changeNotes({ action: "save", images: [uri] });
+    const [name] = page.images;
+    expect(name).toMatch(/^[a-f0-9]{24}\.jpg$/);
+    expect(notes.readNoteImage(name)).toEqual(image);
+    expect(notes.readNoteImage("../notes.json")).toBeNull();
+    const backup = await import("./backup");
+    const archive = await backup.createBackup(null);
+    notes.changeNotes({ action: "save", id: page.id, text: "Updated" });
+    expect(notes.readNoteImage(name)).toEqual(image);
+    notes.changeNotes({ action: "delete", id: page.id });
+    expect(notes.readNoteImage(name)).toBeNull();
+    await backup.restoreBackup(archive, { write: true });
+    expect(notes.readNoteImage(name)).toEqual(image);
+    notes.changeNotes({ action: "save", id: page.id, text: "No image", images: [] });
+    expect(notes.readNoteImage(name)).toBeNull();
+  });
+
+  it("refuses other file types, too many images and unowned references", () => {
+    for (const images of [
+      ["data:image/svg+xml;base64,QQ=="],
+      ["data:image/jpeg;base64,QQ=="],
+      ["../file"],
+      ["0".repeat(24) + ".jpg"],
+      ["a", "b", "c", "d"],
+    ]) {
+      expect(() => notes.changeNotes({ action: "save", images })).toThrow("noteImage");
+    }
+    expect(notes.readNotes().notes).toEqual([]);
   });
 });

@@ -91,9 +91,9 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
     ...groups.filter((group) => group.services),
     ...(appearance.bookmarks === "bottom" ? groups.filter((group) => group.bookmarks?.length) : []),
   ];
-  if (notes?.notes.length) {
+  if (notes?.books?.length) {
     const place = main.findIndex((group) => group.name === notes.before);
-    main.splice(place < 0 ? main.length : place, 0, { name: NOTES, notes: notes.notes });
+    main.splice(place < 0 ? main.length : place, 0, { name: NOTES, notes: notes.books });
   }
   const titleOf = (group) => (group.notes ? text("notes") : group.name);
 
@@ -148,7 +148,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
         )}
         {open && (
           <div className="sp-section-body">
-            {group.notes && <Notes notes={group.notes} />}
+            {group.notes && <Notes books={group.notes} notes={notes.notes} />}
             {links ? (
               <BookmarkList
                 groupName={group.name}

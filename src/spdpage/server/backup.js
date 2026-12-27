@@ -21,6 +21,7 @@ const folders = [
   { path: "public/icons", pattern: /^public\/icons\/[\w][\w .-]*\.(svg|png|jpe?g|webp|gif|ico)$/ },
   { path: "public/images", pattern: /^public\/images\/(?!solisquad\.svg$)[\w][\w .-]*\.(svg|png|jpe?g|webp|gif)$/ },
   { path: "spdpage/icons", pattern: /^spdpage\/icons\/[a-f0-9]{16}\.(png|jpg|webp|gif|ico|svg)$/ },
+  { path: "spdpage/note-images", pattern: /^spdpage\/note-images\/[a-f0-9]{24}\.jpg$/ },
   { path: "spdpage/wallpapers", pattern: /^spdpage\/wallpapers\/[a-f0-9]{16}\.(jpg|png|webp)$/ },
 ];
 const appearance = "spdpage/appearance.json";

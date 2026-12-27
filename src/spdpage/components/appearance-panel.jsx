@@ -12,6 +12,7 @@ import {
   MdHome,
   MdInfoOutline,
   MdLanguage,
+  MdMenuBook,
   MdNotifications,
   MdOutlineViewSidebar,
   MdPalette,
@@ -39,6 +40,7 @@ import { Field } from "./fields";
 import FilesView from "./files-view";
 import GeneralForm from "./general-form";
 import useMovePanel from "./move-panel";
+import { NoteList } from "./notes";
 import PhoneView from "./phone-view";
 import SearchForm from "./search-form";
 import StartView from "./start-view";
@@ -229,6 +231,7 @@ const configPages = {
   families: FamilyList,
   family: FamilyForm,
   alerts: AlertsView,
+  notes: NoteList,
   discovery: DiscoveryView,
   files: FilesView,
   backup: BackupView,
@@ -243,6 +246,7 @@ const pages = [
   ["access", MdLanguage],
   ["general", MdTune],
   ["families", MdHome],
+  ["notes", MdMenuBook],
   ["alerts", MdNotifications],
   ["discovery", MdTune],
   ["files", MdDescription],

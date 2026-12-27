@@ -192,7 +192,14 @@ Both are described in [Added integrations](integrations.md): [drive health (SMAR
 
 ## Notes
 
-**Edit > Notes** adds notes to the page. They form a section of their own, with a switch like the others; drag it or choose its place in the same form. A line that starts with `- [ ]` gets a box to tick right on the page, and addresses become links. Everyone who can open the page can read them; changing and ticking needs the edit password. They are kept in `config/spdpage/notes.json` and are part of the backup.
+In **Settings → Notes**, enter the first notebook title, choose a colour and click **Add a notebook**. The same settings control notebook order and section placement. Add subsequent notebooks with **+** in the **Notes** section on the dashboard. Each existing note opens as the first page of its own notebook.
+
+1. Click the title tile. On desktop, drag the window header to move it and use the sides or bottom corners to resize it. The browser remembers its position and size. On a phone the notebook fills the screen.
+2. Choose **Add a note** or open a page and click **Edit**. Choose a colour, format text or start tasks with `- [ ]`. Widgets and shortcuts remain in their normal mode.
+3. Paste a screenshot into the form (Ctrl+V or ⌘V) or use the image button, then save. Each note holds up to three images. SPDpage scales images to at most 2560 pixels on the longest side and stores JPEGs up to 1 MiB each.
+4. Use the pencil in the header to rename or recolour the notebook. Only empty notebooks can be deleted.
+
+**Anyone with dashboard access can read notes and see screenshots.** Editing or ticking tasks requires edit access. Backups include `config/spdpage/notes.json` and `config/spdpage/note-images/`. Keep passwords and confidential screenshots out of notes.
 
 ## Pages for the family
 
@@ -238,7 +245,8 @@ Everything is kept in `config/spdpage/`:
 - `discovery-settings.json`: application discovery settings
 - `discovery-state.json`: discovery history, decisions and recovery archive
 - `alerts-state.json`: what was already reported
-- `notes.json`: notes
+- `notes.json`: notebooks and notes
+- `note-images/`: screenshots in notes
 - `pages.json`: pages for the family
 - `auto-backup.json`: when the backup is made by itself
 - `metrics.json`: readings for the charts
@@ -251,9 +259,40 @@ The editor also writes the YAML files, `custom.css` and `custom.js`. Your own th
 
 <!-- end -->
 
-### Caddy discovery (development)
+## Caddy discovery (development)
 
-Choose the source that represents your running Caddy configuration. Caddy UI, systemd, container labels and Docker API access are optional. SPDpage reads **one local file**. Keep the admin API, socket, full configuration and secrets out of the dashboard container. Share a dedicated directory read-only (for example `/srv/example/export:/run/spdpage:ro`) and set `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Mount the directory so atomic file replacements are visible. Only the producer should have write access. Give the dashboard read access through the file owner or group (file mode 0640). For separate machines, deliver only the filtered file over a trusted channel, preserving timestamps in its contents.
+**Automation requires the SPDpage process to have read access to the JSON file.** The `:ro` mount blocks writes from the container. Grant read access on the host. Choose one of the methods below. Keep the Caddy admin API and socket private.
+
+### One SPDpage container and a Caddy file
+
+If Caddy saves its active configuration to `autosave.json`, you can mount this file without an additional container. **Any process running as the permitted UID with access to the path can read the entire configuration, including any secrets.** Choose the filtered export if you cannot share the whole file.
+
+Merge the variable and mount into your existing Compose service. Replace the example path with the actual file on the host. The file must exist before you recreate the container.
+
+```yaml
+services:
+  spdpage:
+    environment:
+      SPDPAGE_CADDY_CONFIG: /run/caddy/autosave.json
+    volumes:
+      - /srv/example/caddy/autosave.json:/run/caddy/autosave.json:ro
+```
+
+After recreating the container, check the UID and GID of `next-server` with `sudo docker top spdpage -eo pid,uid,gid,comm`. If scanning reports permission denied, use a Linux file ACL to grant read access to that user only. This example assumes UID and GID `1000` without ID remapping. With remapping, use the host UID for `setfacl` and the container IDs for `docker exec`. Adjust the container name and path as needed.
+
+```sh
+sudo setfacl -m u:1000:r-- /srv/example/caddy/autosave.json
+sudo getfacl -cn /srv/example/caddy/autosave.json
+sudo docker exec --user 1000:1000 spdpage sh -c 'node /app/scripts/caddy-export.mjs --input "$SPDPAGE_CADDY_CONFIG" --check'
+```
+
+The check prints counts without the configuration contents. In **Settings → Automation**, enable scanning, save and select **Scan now**. Check the latest history entry. Leave cleanup disabled if the result shows `complete: false`.
+
+CaddyUI sends changes to the Caddy API. Ordinary in-place writes preserve the ACL. If a new file replaces the old one, recheck permissions, restore the ACL if needed and recreate the SPDpage container because a single-file mount may still refer to the old file.
+
+### Filtered export
+
+Share a dedicated directory read-only (for example `/srv/example/export:/run/spdpage:ro`) and set `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Mount the directory so atomic file replacements are visible. Only the producer should have write access. Give the dashboard read access through the file owner or group (file mode 0640). For separate machines, deliver only the filtered file over a trusted channel, preserving timestamps in its contents.
 
 The optional exporter runs with Node.js 24 from the repository root or the matching SPDpage image. Use **one** of these examples, replacing the paths and port. Create the output directory first. Use `--check` in place of `--dir ... --watch` to print counts only.
 
@@ -268,5 +307,7 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 - **No admin API.** Run the file or pipe example once a minute with your scheduler, only against the configuration actually in use. Adapt with the same Caddy modules, environment and imports. A file can diverge from the running configuration after API edits or a resume. A successful file read alone cannot establish that Caddy is running. Leave cleanup off without reliable live data. Existing installations can still mount a trusted, sanitized `apps.http.servers` JSON snapshot directly. Raw Caddyfile text is unsupported. Only exporter snapshots carry freshness information.
 - **Availability.** Add `--probe-names` only for trusted configurations to check a single named backend such as `photos:8080` over TCP from Caddy’s network. The export records success without the internal name or a guessed IP. A TCP connection does not validate application content. Automatic IP comments, widget URLs and cleanup still require a literal IP. Exact DNS root routes on HTTP 80 and HTTPS 443 are supported. Mixed or conditional routes can make the scan partial and suspend cleanup.
 - **Interruptions.** Live mode refreshes every minute. A failed export is marked unavailable. An export older than three minutes is rejected. After an interruption cleanup needs fresh confirmations. Keep the clocks synchronized.
+
+### Scanning
 
 In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. Existing configured Docker and Portainer connections enrich a Caddy application only when the exact IP and port match; they do not discover new bookmarks on their own. No container labels or new API access are required. The optional SPDpage link in notifications is shared only after the owner enters it in Automation settings. This is a conservative development implementation and needs verification with the actual proxy export. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.

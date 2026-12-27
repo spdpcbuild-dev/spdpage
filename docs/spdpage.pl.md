@@ -199,7 +199,14 @@ Oba opisuje strona [Dodane integracje](integrations.pl.md): [stan dysków (SMART
 
 ## Notatki
 
-**Edytuj > Notatki** dodaje notatki do strony. Tworzą osobną sekcję, z przełącznikiem jak inne; przeciągnij ją albo wybierz jej miejsce w tym samym formularzu. Linia zaczynająca się od `- [ ]` dostaje pole do odhaczenia prosto na stronie, a adresy stają się linkami. Przeczyta je każdy, kto może otworzyć stronę; zmiana i odhaczanie wymagają hasła edycji. Są w `config/spdpage/notes.json` i wchodzą do kopii zapasowej.
+W **Ustawienia → Notatki** nadaj pierwszemu notatnikowi tytuł, wybierz kolor i kliknij **Dodaj notatnik**. W tym samym miejscu możesz zmienić kolejność notatników i położenie sekcji. Kolejne notatniki dodasz przyciskiem **+** w sekcji **Notatki** na pulpicie. Każda wcześniejsza notatka otwiera się jako pierwsza karteczka osobnego notatnika.
+
+1. Kliknij kafel z tytułem. Na komputerze przeciągnij nagłówek okna, a rozmiar zmień bokami lub dolnymi narożnikami. Przeglądarka zapamięta położenie i rozmiar. Na telefonie okno wypełnia ekran.
+2. Wybierz **Dodaj notatkę** lub otwórz karteczkę i kliknij **Edytuj**. Możesz zmienić kolor, użyć pogrubienia i dodać zadania przez `- [ ]`. Edycja karteczki pozostawia widgety i skróty w zwykłym trybie.
+3. Wklej zrzut ekranu w formularzu (Ctrl+V lub ⌘V) albo użyj przycisku obrazka. Zapisz zmiany. Do karteczki można dodać trzy obrazy. SPDpage zmniejsza je do maksymalnie 2560 pikseli na dłuższym boku i zapisuje jako JPEG do 1 MiB każdy.
+4. Ołówkiem w nagłówku zmienisz nazwę i kolor notatnika. Usunąć można tylko pusty notatnik.
+
+**Każdy z dostępem do pulpitu może czytać karteczki i oglądać zrzuty.** Edycja i oznaczanie zadań wymagają odblokowania. Kopia zapasowa obejmuje `config/spdpage/notes.json` i katalog `config/spdpage/note-images/`. Nie umieszczaj w notatkach haseł ani zrzutów z poufnymi danymi.
 
 ## Strony dla domowników
 
@@ -245,7 +252,8 @@ Wszystko jest w `config/spdpage/`:
 - `discovery-settings.json`: ustawienia wykrywania aplikacji
 - `discovery-state.json`: historia wykrywania, decyzje i archiwum odzyskiwania
 - `alerts-state.json`: co już zostało zgłoszone
-- `notes.json`: notatki
+- `notes.json`: notatniki i karteczki
+- `note-images/`: zrzuty ekranu w notatkach
 - `pages.json`: strony dla domowników
 - `auto-backup.json`: kiedy kopia robi się sama
 - `metrics.json`: pomiary do wykresów
@@ -258,9 +266,40 @@ Edytor zapisuje też pliki YAML, `custom.css` i `custom.js`. Własne motywy są 
 
 <!-- end -->
 
-### Wykrywanie z Caddy (wersja deweloperska)
+## Wykrywanie z Caddy (wersja deweloperska)
 
-Wybierz źródło zgodne z działającą konfiguracją Caddy. Caddy UI, systemd, etykiety kontenerów i dostęp do API Dockera są opcjonalne. SPDpage czyta **jeden lokalny plik**. Nie przekazuj kontenerowi pulpitu dostępu do administracyjnego API, jego gniazda, pełnej konfiguracji ani sekretów. Podłącz osobny katalog tylko do odczytu (np. `/srv/example/export:/run/spdpage:ro`) i ustaw `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Podłączenie katalogu pozwala zobaczyć plik po atomowej podmianie. Zapis przyznaj wyłącznie eksporterowi, a odczyt pulpitowi przez właściciela lub grupę pliku (tryb 0640). Między maszynami przesyłaj bezpiecznym kanałem tylko przefiltrowany plik, zachowując znaczniki czasu w jego treści.
+**Automatyzacja wymaga prawa odczytu pliku JSON przez użytkownika procesu SPDpage.** Opcja `:ro` blokuje zapis przez kontener. Uprawnienia do odczytu nadajesz na hoście. Wybierz jeden z poniższych wariantów. Nie udostępniaj pulpitowi administracyjnego API ani gniazda Caddy.
+
+### Jeden kontener SPDpage i plik Caddy
+
+Jeżeli Caddy zapisuje aktywną konfigurację w `autosave.json`, możesz podłączyć ten plik bez dodatkowego kontenera. **Każdy proces o uprawnionym UID z dostępem do ścieżki będzie mógł przeczytać całą konfigurację, w tym ewentualne sekrety.** Jeśli nie możesz udostępnić jej w całości, wybierz przefiltrowany eksport.
+
+Do istniejącej usługi SPDpage w Compose dodaj zmienną i montowanie. Zastąp przykładową ścieżkę rzeczywistym plikiem na hoście. Plik musi istnieć przed odtworzeniem kontenera.
+
+```yaml
+services:
+  spdpage:
+    environment:
+      SPDPAGE_CADDY_CONFIG: /run/caddy/autosave.json
+    volumes:
+      - /srv/example/caddy/autosave.json:/run/caddy/autosave.json:ro
+```
+
+Po odtworzeniu kontenera sprawdź UID i GID procesu `next-server` poleceniem `sudo docker top spdpage -eo pid,uid,gid,comm`. Jeśli skan zgłasza brak uprawnień, w Linuksie z obsługą ACL nadaj odczyt tylko temu użytkownikowi. Poniżej przykład dla UID i GID `1000` bez mapowania identyfikatorów. Przy mapowaniu UID użyj w `setfacl` identyfikatora z hosta, a w `docker exec` identyfikatorów wewnątrz kontenera. Dopasuj też nazwę kontenera i ścieżkę.
+
+```sh
+sudo setfacl -m u:1000:r-- /srv/example/caddy/autosave.json
+sudo getfacl -cn /srv/example/caddy/autosave.json
+sudo docker exec --user 1000:1000 spdpage sh -c 'node /app/scripts/caddy-export.mjs --input "$SPDPAGE_CADDY_CONFIG" --check'
+```
+
+Test wyświetla liczniki bez treści konfiguracji. W **Ustawienia → Automatyzacja** włącz skanowanie, zapisz i wybierz **Skanuj teraz**. Sprawdź najnowszy wpis w historii. Przy `complete: false` pozostaw czyszczenie wyłączone.
+
+Zmiany przez CaddyUI trafiają do API Caddy. Zwykłe nadpisanie zawartości zachowuje ACL. Jeśli plik zostanie zastąpiony nowym, sprawdź prawa ponownie, w razie potrzeby przywróć ACL i odtwórz kontener SPDpage, bo montowanie pojedynczego pliku może nadal wskazywać starą wersję.
+
+### Przefiltrowany eksport
+
+Podłącz osobny katalog tylko do odczytu (np. `/srv/example/export:/run/spdpage:ro`) i ustaw `SPDPAGE_CADDY_CONFIG=/run/spdpage/caddy.json`. Podłączenie katalogu pozwala zobaczyć plik po atomowej podmianie. Zapis przyznaj wyłącznie eksporterowi, a odczyt pulpitowi przez właściciela lub grupę pliku (tryb 0640). Między maszynami przesyłaj bezpiecznym kanałem tylko przefiltrowany plik, zachowując znaczniki czasu w jego treści.
 
 Opcjonalny eksporter działa z Node.js 24 w głównym katalogu repozytorium lub w obrazie odpowiedniej wersji SPDpage. Wybierz **jeden** przykład, dostosuj ścieżki i port. Najpierw utwórz katalog docelowy. Opcja `--check` zamiast `--dir ... --watch` wyświetla tylko liczniki.
 
@@ -275,5 +314,7 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 - **Bez API.** Uruchamiaj wariant plikowy lub potok co minutę z własnego harmonogramu, tylko dla faktycznie używanej konfiguracji. Przy adaptacji zachowaj te same moduły, środowisko i importy Caddy. Po zmianach przez API lub wznowieniu pracy zawartość pliku może odbiegać od aktywnej konfiguracji. Sam odczyt pliku nie potwierdza działania Caddy. Bez wiarygodnych danych o działaniu pozostaw czyszczenie wyłączone. Nadal można podłączyć bezpośrednio zaufany JSON `apps.http.servers` oczyszczony z sekretów. Surowy tekst Caddyfile wymaga adaptacji. Tylko plik z eksportera zawiera dane o świeżości.
 - **Dostępność.** Tylko dla zaufanej konfiguracji dodaj `--probe-names`, aby sprawdzić po TCP pojedynczą usługę podaną z nazwy, np. `photos:8080`, z sieci Caddy. Eksport zapisuje powodzenie bez nazwy wewnętrznej i zgadywania IP. Połączenie TCP nie sprawdza treści odpowiedzi aplikacji. Automatyczny komentarz IP, adres widgetu i czyszczenie nadal wymagają jawnego IP. Obsługiwane są dokładne nazwy DNS dla tras głównych HTTP 80 i HTTPS 443. Trasy mieszane lub warunkowe mogą oznaczać niepełny skan i wstrzymać czyszczenie.
 - **Przerwy.** Tryb ciągły odświeża dane co minutę. Błąd oznacza eksport jako niedostępny. Po trzech minutach bez odświeżenia pulpit odrzuci plik. Po przerwie czyszczenie wymaga nowych potwierdzeń. Zsynchronizuj zegary maszyn.
+
+### Skanowanie
 
 W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną zakładek. Pierwszy skuteczny skan dopasowuje istniejące linki i pozostawia brakujące odpowiadające aplikacje do zatwierdzenia; następne nowe aplikacje mogą trafiać na zakładki automatycznie. Czyszczenie początkowo jest wyłączone i wymaga jednoznacznego IP upstreamu i potwierdzonego działania monitorowanego hosta o tym samym IP. Pusta, niedostępna lub niejednoznaczna konfiguracja nie jest dowodem usunięcia. Istniejące skonfigurowane połączenia Docker i Portainer uzupełniają aplikację z Caddy tylko przy dokładnym dopasowaniu IP i portu; same nie tworzą zakładek. Nie wymagamy dodatkowych etykiet kontenerów ani nowego dostępu do API. Opcjonalny link SPDpage w powiadomieniach jest przekazywany dopiero po wpisaniu go w ustawieniach Automatyzacji. To zachowawcza implementacja deweloperska, wymagająca sprawdzenia na właściwym eksporcie Caddy. Kopie z hasłem zachowują dane dostępowe z archiwum widgetów; nieszyfrowane nie zawierają zarchiwizowanego YAML.
