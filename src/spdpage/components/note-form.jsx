@@ -6,7 +6,10 @@ import {
   MdClose,
   MdDeleteOutline,
   MdFormatBold,
+  MdFormatItalic,
   MdFormatListBulleted,
+  MdFormatListNumbered,
+  MdFormatUnderlined,
   MdLink,
   MdSave,
   MdTitle,
@@ -161,21 +164,39 @@ export function DeleteNote({ entry, busy, onDelete }) {
 const tools = [
   ["noteHeading", MdTitle],
   ["noteBold", MdFormatBold],
+  ["noteItalic", MdFormatItalic],
+  ["noteUnderline", MdFormatUnderlined],
   ["noteList", MdFormatListBulleted],
+  ["noteNumbered", MdFormatListNumbered],
   ["noteBox", MdChecklist],
   ["noteLink", MdLink],
 ];
-const listStart = /^(\s*(?:[-*]\s+)?(?:\[[ xX]\]\s?)?)(.*)$/;
+const listStart = /^(\s*(?:(?:[-*]|\d+\.)\s+)?(?:\[[ xX]\]\s?)?)(.*)$/;
 
-export default function NoteForm({ bookId, entry, busy, onSave, onDelete, colour, flushRef, session }) {
+export default function NoteForm({
+  bookId,
+  entry,
+  busy,
+  onSave,
+  onDelete,
+  colour,
+  flushRef,
+  session,
+  compact,
+  menuOpen,
+}) {
   const text = useText();
   const key = entry?.id ?? bookId + "-new";
   const kept = drafts.get(key);
+  const date = entry?.createdAt || entry?.updatedAt;
+  const when =
+    date && new Intl.DateTimeFormat(text.language, { dateStyle: "long", timeStyle: "short" }).format(new Date(date));
   const [title, setTitle] = useState(kept?.title ?? entry?.title ?? "");
   const [body, setBody] = useState(kept?.body ?? entry?.text ?? "");
   const [images, setImages] = useState(kept?.images ?? entry?.images ?? []);
   const [processing, setProcessing] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [writing, setWriting] = useState(false);
   const file = useRef(null);
   const area = useRef(null);
   const caret = useRef(null); // where the pointer goes after a button changed the text
@@ -302,12 +323,17 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete, colour
     const last = lastBreak < 0 ? body.length : lastBreak;
     const lines = body.slice(first, last).split("\n");
     const tasks = sign === "- [ ] ";
-    const all = lines.every((line) => (tasks ? taskOf(line) : line.startsWith(sign)));
-    const plain = (line) => line.replace(/^(#{1,3}\s+|[-*]\s+\[[ xX]\]\s?|[-*]\s+)/, "");
+    const numbered = sign === "1. ";
+    const numberedPattern = /^\d+\.\s+/;
+    const all = lines.every((line) =>
+      tasks ? taskOf(line) : numbered ? numberedPattern.test(line) : line.startsWith(sign),
+    );
+    const plain = (line) => line.replace(/^(#{1,3}\s+|[-*]\s+\[[ xX]\]\s?|[-*]\s+|\d+\.\s+)/, "");
     const next = lines
-      .map((line) => {
+      .map((line, index) => {
         const task = taskOf(line);
-        if (all) return tasks ? task.label : line.slice(sign.length);
+        if (all) return tasks ? task.label : numbered ? line.replace(numberedPattern, "") : line.slice(sign.length);
+        if (numbered) return index + 1 + ". " + (task?.label ?? plain(line));
         if (tasks && task) return line;
         return sign + (task?.label ?? plain(line));
       })
@@ -352,69 +378,116 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete, colour
     if (!rest.trim() && (body[start] === "\n" || start === body.length))
       write(body.slice(0, first) + body.slice(start), first);
     else {
-      const next = `\n${sign.replace(/\[[xX]\]/, "[ ]")}`;
+      const next = `\n${sign.replace(/\[[xX]\]/, "[ ]").replace(/^(\s*)(\d+)\./, (_, space, number) => space + (Number(number) + 1) + ".")}`;
       write(body.slice(0, start) + next + body.slice(start), start + next.length);
     }
   };
   const use = (tool) => {
     if (tool === "noteBold") wrap("**", "**", text("noteText"));
+    else if (tool === "noteItalic") wrap("*", "*", text("noteText"));
+    else if (tool === "noteUnderline") wrap("<u>", "</u>", text("noteText"));
     else if (tool === "noteLink") link();
-    else mark({ noteHeading: "## ", noteList: "- ", noteBox: "- [ ] " }[tool]);
+    else mark({ noteHeading: "## ", noteList: "- ", noteNumbered: "1. ", noteBox: "- [ ] " }[tool]);
   };
 
   return (
     <form
       className="sp-note-paper sp-note-form"
       data-colour={colour || undefined}
+      data-writing={writing || undefined}
+      onFocus={(event) => {
+        if (event.target.matches("textarea, input:not([type=file])")) setWriting(true);
+      }}
       onPaste={(event) => {
         const image = Array.from(event.clipboardData?.files ?? []).find((item) => item.type.startsWith("image/"));
         if (!image) return;
         event.preventDefault();
         attach(image);
       }}
+      onDragOver={(event) => {
+        if (Array.from(event.dataTransfer?.types ?? []).includes("Files")) event.preventDefault();
+      }}
+      onDrop={(event) => {
+        const image = Array.from(event.dataTransfer?.files ?? []).find((item) => item.type.startsWith("image/"));
+        if (image) {
+          event.preventDefault();
+          attach(image);
+        }
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         flush();
       }}
     >
-      <h3>
-        <input
-          aria-label={text("noteTitle")}
-          placeholder={text("noteTitle")}
-          value={title}
-          maxLength={120}
-          onChange={(event) => {
-            setTitle(event.target.value);
-            keep({ title: event.target.value });
-          }}
+      <div
+        className="spdnote-document"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) area.current?.focus();
+        }}
+      >
+        <h3>
+          <input
+            aria-label={text("noteTitle")}
+            placeholder={text("noteTitle")}
+            value={title}
+            maxLength={120}
+            onChange={(event) => {
+              setTitle(event.target.value);
+              keep({ title: event.target.value });
+            }}
+          />
+        </h3>
+        {when && <div className="spdnote-date">{when}</div>}
+        <div className="spdnote-note-actions" data-expanded={menuOpen || undefined}>
+          {compact && (
+            <NoteAction
+              label={text("notePaste")}
+              onClick={() => file.current?.click()}
+              disabled={processing || busy || images.length >= 3}
+            >
+              <MdAddPhotoAlternate />
+            </NoteAction>
+          )}
+          {entry && <DeleteNote entry={entry} busy={busy || processing} onDelete={onDelete} />}
+          <NoteAction
+            label={text("noteForget")}
+            disabled={!dirty || processing || busy}
+            onClick={() => {
+              drafts.delete(key);
+              setTitle(entry?.title ?? "");
+              setBody(entry?.text ?? "");
+              setImages(entry?.images ?? []);
+              setDirty(false);
+              setSaveFailed(false);
+              revision.current = entry?.revision;
+              setFailed(false);
+              caret.current = [(entry?.text ?? "").length];
+              area.current?.focus();
+            }}
+          >
+            <MdUndo />
+          </NoteAction>
+          <NoteAction type="submit" primary label={text(busy ? "saving" : "save")} disabled={busy || processing}>
+            <MdSave />
+          </NoteAction>
+        </div>
+        <NoteBody editor={area} body={body} write={write} press={press} />
+        <NoteImages
+          images={images}
+          session={session}
+          remove={processing || busy ? undefined : (index) => updateImages(images.filter((_, i) => index !== i))}
         />
-        {entry && <DeleteNote entry={entry} busy={busy || processing} onDelete={onDelete} />}
-        <NoteAction
-          label={text("noteForget")}
-          disabled={!dirty || processing || busy}
-          onClick={() => {
-            drafts.delete(key);
-            setTitle(entry?.title ?? "");
-            setBody(entry?.text ?? "");
-            setImages(entry?.images ?? []);
-            setDirty(false);
-            setSaveFailed(false);
-            revision.current = entry?.revision;
-            setFailed(false);
-            caret.current = [(entry?.text ?? "").length];
-            area.current.focus();
-          }}
-        >
-          <MdUndo />
-        </NoteAction>
-        <NoteAction type="submit" primary label={text(busy ? "saving" : "save")} disabled={busy || processing}>
-          <MdSave />
-        </NoteAction>
-      </h3>
+        {failed && <p role="alert">{text("errNoteImage")}</p>}
+      </div>
       <div className="sp-note-tools">
         <span role="toolbar" aria-label={text("noteText")}>
           {tools.map(([label, Icon]) => (
-            <NoteAction key={label} label={text(label)} onClick={() => use(label)}>
+            <NoteAction
+              key={label}
+              label={text(label)}
+              onPointerDown={(event) => event.preventDefault()}
+              onClick={() => use(label)}
+            >
               <Icon />
             </NoteAction>
           ))}
@@ -437,17 +510,21 @@ export default function NoteForm({ bookId, entry, busy, onSave, onDelete, colour
         >
           <MdAddPhotoAlternate />
         </NoteAction>
-        <span className="spdnote-save-state" role="status">
-          {text(saveFailed ? "errWrite" : busy ? "saving" : dirty ? "spdnoteUnsaved" : "spdnoteSaved")}
-        </span>
+        {compact && (
+          <NoteAction
+            label={text("spdnoteDone")}
+            onClick={() => {
+              document.activeElement?.blur();
+              setWriting(false);
+            }}
+          >
+            <MdCheck />
+          </NoteAction>
+        )}
       </div>
-      <NoteBody editor={area} body={body} write={write} press={press} />
-      <NoteImages
-        images={images}
-        session={session}
-        remove={processing || busy ? undefined : (index) => updateImages(images.filter((_, i) => index !== i))}
-      />
-      {failed && <p role="alert">{text("errNoteImage")}</p>}
+      <span className="spdnote-save-state" role="status">
+        {text(saveFailed ? "errWrite" : busy || processing ? "saving" : dirty ? "spdnoteUnsaved" : "spdnoteSaved")}
+      </span>
     </form>
   );
 }

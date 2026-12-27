@@ -201,12 +201,12 @@ Oba opisuje strona [Dodane integracje](integrations.pl.md): [stan dysków (SMART
 
 W **Ustawienia → Notatki** utwórz pierwszy notatnik. Otwórz dowolny kafel notatnika na pulpicie, aby uruchomić **SPDnote**. Dotychczasowe notatki i zrzuty pozostają dostępne.
 
-1. Wybierz notatnik po lewej i notatkę po prawej. Szukaj w aktywnym notatniku. Na telefonie użyj trzech przycisków nawigacji.
+1. Wybierz notatnik po lewej i notatkę po prawej. Szukaj w aktywnym notatniku. Na telefonie wybierz notatnik na pulpicie, następnie notatkę z listy; strzałka wstecz prowadzi do listy stron i dalej do ostatnich notatek / listy notatników. Kafle notatników na pulpicie ustawiają się po dwa w rzędzie, do dziesięciu; kolejne można rozwinąć. Plus ma stałe miejsce obok pierwszego rzędu.
 2. Przeciągnij nagłówek okna, zmień rozmiar krawędziami lub narożnikami albo zmaksymalizuj i przywróć okno. Edytor zapisuje automatycznie; przełączenie lub zamknięcie czeka na zapis.
-3. Edytuj tytuł i treść bezpośrednio, używaj paska formatowania i odhaczaj zadania. Wklej zrzut lub użyj przycisku obrazka (do trzech załączników JPEG, 1 MiB każdy).
-4. Ołówkiem zmień nazwę lub kolor całego notatnika. Przeciągaj notatniki i notatki, aby zmienić kolejność. Usunąć można tylko pusty notatnik.
+3. Dotknij tytułu lub dowolnego miejsca treści, aby pisać; formatowanie i obrazki są dostępne w pasku nad klawiaturą oraz w opcjach notatki. Odhaczenie zadania przekreśla tekst. Wklej zrzut, przeciągnij obraz lub użyj przycisku obrazka (do trzech załączników JPEG, 1 MiB każdy).
+4. Ołówkiem na komputerze lub menu opcji notatnika na telefonie zmień nazwę lub kolor całego notatnika. Nowe nazwy mają maksymalnie 30 znaków; wcześniejsze dłuższe nazwy pozostają zapisane. Przeciągaj notatniki i notatki, aby zmienić kolejność. Usunąć można tylko pusty notatnik.
 
-Przycisk kłódki umożliwia ustawienie, zmianę lub usunięcie PIN-u 4–6 cyfr oraz wybór czasu bezczynności. Chronione notatki i zrzuty nie są zwracane przez API notatek przed odblokowaniem. Zamknięcie okna lub zmiana notatnika blokują dostęp. PIN nie szyfruje plików na dysku ani kopii zapasowych; administrator z bezpośrednim dostępem do plików lub kopii może je odczytać. Niezabezpieczone notatniki widzi każdy z dostępem do pulpitu. Dotychczasowe hasło edycji nadal chroni zmiany.
+Przycisk kłódki lub menu opcji notatnika umożliwia ustawienie, zmianę lub usunięcie PIN-u 4–6 cyfr oraz wybór czasu bezczynności. Chronione notatki i zrzuty nie są zwracane przez API notatek przed odblokowaniem. Zamknięcie okna lub zmiana notatnika blokują dostęp. PIN nie szyfruje plików na dysku ani kopii zapasowych; administrator z bezpośrednim dostępem do plików lub kopii może je odczytać. Niezabezpieczone notatniki widzi każdy z dostępem do pulpitu. Dotychczasowe hasło edycji nadal chroni zmiany.
 
 ## Strony dla domowników
 

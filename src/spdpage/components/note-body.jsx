@@ -1,8 +1,8 @@
-import { useImperativeHandle, useLayoutEffect, useRef } from "react";
+import { useImperativeHandle, useRef } from "react";
 
 import useText from "../text";
 
-import { taskOf, toggled } from "./note-text";
+import NoteText, { taskOf, toggled } from "./note-text";
 import Toggle from "./toggle";
 
 // Keep ordinary paragraphs together so multi-line selection still works. Positions
@@ -36,19 +36,26 @@ export default function NoteBody({ editor, body, write, press }) {
   useImperativeHandle(editor, () => ({
     focus,
     selection() {
-      const input = current.current;
+      const input = root.current?.contains(current.current)
+        ? current.current
+        : Array.from(root.current?.querySelectorAll("textarea") ?? []).at(-1);
+      if (!input) return { start: body.length, end: body.length };
       const offset = Number(input.dataset.offset);
       return { start: offset + input.selectionStart, end: offset + input.selectionEnd };
     },
   }));
-  useLayoutEffect(() => {
-    editor.current.focus();
-  }, [editor]);
 
   return (
-    <div className="sp-note-body" ref={root}>
+    <div
+      className="sp-note-body"
+      ref={root}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) focus();
+      }}
+    >
       {parts.map(({ task, start, offset, value }, index) => {
         const label = task ? task.label || text("noteBox") : text("noteText");
+        const formatted = !task && /(?:\*[^*]+\*|<u>|https?:\/\/|`[^`]+`|^#{1,3}\s|^[-*]\s)/m.test(value);
         return (
           <div className="sp-note-line" key={index} data-done={task?.done}>
             {task && (
@@ -59,7 +66,17 @@ export default function NoteBody({ editor, body, write, press }) {
                 onChange={() => write(body.slice(0, start) + toggled(task.prefix) + body.slice(offset))}
               />
             )}
-            <div className="sp-note-input" data-value={value}>
+            <div className="sp-note-input" data-value={value} data-formatted={formatted || undefined}>
+              {formatted && (
+                <div
+                  className="spdnote-rich"
+                  onClick={(event) => {
+                    if (!event.target.closest("a")) focus(offset + value.length);
+                  }}
+                >
+                  <NoteText>{value}</NoteText>
+                </div>
+              )}
               <textarea
                 data-offset={offset}
                 aria-label={task ? text("noteBox") + " " + (index + 1) : text("noteText")}

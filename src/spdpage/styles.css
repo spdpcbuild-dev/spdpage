@@ -3906,39 +3906,499 @@ html.spdpage .sp-wizard:focus-visible,
 .spdnote[data-right="false"] .spdnote-pages {
   display: none;
 }
-.spdnote-mobile-nav {
+/* Dashboard: a separate add control never shifts with the notebook grid. */
+.sp-book-grid {
+  display: contents;
+}
+.sp-book-tile > span {
+  min-width: 0;
+}
+.sp-book-grid > button:hover {
+  background: rgb(var(--sp-note, var(--sp-accent)) / 0.2);
+}
+.sp-book-more {
   display: none;
 }
-@container (max-width: 650px) {
-  .spdnote .spdnote-mobile-nav {
-    display: flex;
-    gap: 4px;
-    padding: 4px 8px;
-    border-bottom: 1px solid rgb(var(--sp-line));
+@media (max-width: 760px) {
+  .sp-book-tiles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(44px, 13vw, 58px);
+    align-items: start;
+    gap: 8px;
   }
-  .spdnote-mobile-nav button {
-    flex: 1;
+  .sp-book-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1;
+    gap: 8px;
     min-width: 0;
-    padding: 4px;
-    font-size: 12px;
   }
-  .spdnote-mobile-nav button[aria-pressed="true"] {
-    background: rgb(var(--sp-note) / 0.22);
-  }
-  .spdnote .sp-book-workspace > * {
+  .sp-book-grid:not([data-expanded]) > [data-over-limit] {
     display: none;
   }
-  .spdnote[data-pane="books"][data-left] .spdnote-books,
-  .spdnote[data-pane="pages"][data-right] .spdnote-pages,
-  .spdnote[data-pane="editor"] .sp-book-page {
+  .sp-book-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    width: 100%;
+    padding: 8px;
+    gap: 6px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    font-size: clamp(11px, 3.2vw, 14px);
+    line-height: 1.3;
+  }
+  .sp-book-tile > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .sp-book-tile > svg:last-child:not(:first-child) {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 14px;
+    height: 14px;
+  }
+  .sp-book-add {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    min-height: 44px;
+    aspect-ratio: 1;
+    padding: 0;
+  }
+  .sp-book-more {
+    grid-column: 1 / -1;
     display: flex;
-    flex: 1;
-    min-width: 0;
+    justify-content: center;
+    min-height: 36px;
   }
-  .spdnote[data-pane="editor"] .sp-book-page {
-    display: block;
+  .sp-book-tiles > .sp-alert {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
-  .spdnote .sp-book-workspace nav button {
-    min-height: 38px;
+}
+
+/* The workspace uses the same theme as SPDpage, with a quiet paper surface. */
+.spdnote .sp-book-workspace[hidden] {
+  display: none;
+}
+.spdnote .spdnote-center {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.spdnote .spdnote-center > .spdnote-heading {
+  flex: none;
+  min-height: 40px;
+  background: rgb(var(--sp-note) / 0.065);
+}
+.spdnote .spdnote-heading > svg {
+  color: rgb(var(--sp-note));
+  flex: none;
+}
+.spdnote .spdnote-center > .sp-book-page {
+  flex: 1;
+  min-height: 0;
+}
+.spdnote .spdnote-pages {
+  overflow: hidden;
+}
+.spdnote .spdnote-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.spdnote .sp-book-page .sp-note-paper {
+  background: linear-gradient(rgb(var(--sp-note) / 0.055), rgb(var(--sp-note) / 0.055)), rgb(var(--sp-solid));
+  min-height: 0;
+  padding: 0;
+}
+.spdnote .sp-note-form {
+  height: 100%;
+  overflow: hidden;
+}
+.spdnote .spdnote-document {
+  order: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 26px;
+  scroll-padding-block-end: 20px;
+}
+.spdnote .spdnote-document h3 {
+  flex: none;
+  font-size: clamp(18px, 3cqw, 27px);
+  line-height: 1.4;
+  margin-bottom: 4px;
+  padding-bottom: 8px;
+}
+.spdnote .spdnote-document h3 input {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.spdnote .spdnote-date {
+  flex: none;
+  color: rgb(var(--sp-muted));
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+.spdnote .spdnote-note-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  flex: none;
+  margin: 0 0 8px;
+}
+.spdnote .sp-note-tools {
+  order: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  align-items: center;
+  margin: 0;
+  padding: 5px 8px;
+  background: rgb(var(--sp-tile));
+}
+.spdnote .sp-note-tools [role="toolbar"] {
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.spdnote .sp-note-tools .sp-square {
+  flex: none;
+}
+.spdnote .spdnote-save-state {
+  order: 3;
+  flex: none;
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border-top: 1px solid rgb(var(--sp-line));
+  color: rgb(var(--sp-muted));
+  text-align: end;
+}
+.spdnote .sp-note-body {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+  min-height: 70px;
+}
+.spdnote .sp-note-form :is(input, textarea):focus {
+  outline: none;
+  box-shadow: none;
+}
+.spdnote .sp-note-form textarea {
+  cursor: text;
+}
+.spdnote .sp-note-form .sp-note-images {
+  flex: none;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.spdnote .sp-note-form figure {
+  width: min(185px, 45%);
+}
+.spdnote .sp-note-form figure img {
+  height: auto;
+  max-height: 180px;
+  object-fit: contain;
+}
+.spdnote .spdnote-empty {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  gap: 8px;
+}
+
+/* Compact view: home -> notebook pages -> note, without duplicated navigation. */
+.spdnote[data-compact] .sp-book-workspace {
+  flex-direction: column;
+  border-radius: 0;
+}
+.spdnote[data-compact] .sp-book-workspace > :is(.spdnote-center, .spdnote-pages) {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
+.spdnote-mobile-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 54px;
+  padding: 8px 10px;
+  background: rgb(var(--sp-solid));
+  border-bottom: 1px solid rgb(var(--sp-line));
+  flex: none;
+}
+.spdnote-mobile-head > svg {
+  width: 24px;
+  height: 24px;
+  color: rgb(var(--sp-note));
+  flex: none;
+}
+.spdnote-mobile-title {
+  flex: 1;
+  min-width: 0;
+}
+.spdnote-mobile-title strong,
+.spdnote-mobile-title small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spdnote-mobile-title strong {
+  font-size: 17px;
+}
+.spdnote-mobile-title small {
+  font-size: 11px;
+  color: rgb(var(--sp-muted));
+}
+.spdnote[data-compact] .sp-square {
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  flex: none;
+}
+.spdnote-options {
+  position: absolute;
+  top: 52px;
+  inset-inline-end: 8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  gap: 3px;
+  max-width: calc(100% - 16px);
+  background: rgb(var(--sp-solid));
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 10px;
+  box-shadow: 0 6px 20px #0005;
+}
+.spdnote-options button {
+  justify-content: flex-start;
+}
+.spdnote-home {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 9px 10px 0;
+  gap: 9px;
+}
+.spdnote-segment {
+  display: flex;
+  padding: 3px;
+  gap: 3px;
+  background: rgb(var(--sp-tile));
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 10px;
+}
+.spdnote-segment button {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 5px;
+  border-radius: 7px;
+  color: rgb(var(--sp-ink));
+  font-size: 13px;
+}
+.spdnote-segment button[aria-pressed="true"] {
+  background: rgb(var(--sp-accent));
+  color: rgb(var(--sp-on-accent));
+  font-weight: 650;
+}
+.spdnote-search {
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 7px;
+  color: inherit;
+  background: rgb(var(--sp-tile));
+  width: 100%;
+  padding: 9px;
+  min-height: 38px;
+}
+.spdnote-home-books,
+.spdnote-recent {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.spdnote-home-books button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: start;
+  border-bottom: 1px solid rgb(var(--sp-line));
+  padding: 15px 9px;
+  min-height: 53px;
+}
+.spdnote-home-books button span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.spdnote-home-books button svg {
+  color: rgb(var(--sp-note));
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.spdnote-recent {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  grid-template-columns: 1fr;
+}
+.spdnote-recent[data-tiles="true"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.spdnote-recent > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  text-align: start;
+  padding: 12px 10px;
+  border-radius: 9px;
+  border: 1px solid rgb(var(--sp-line));
+  border-top: 3px solid rgb(var(--sp-note));
+  background: linear-gradient(rgb(var(--sp-note) / 0.07), rgb(var(--sp-note) / 0.07)), rgb(var(--sp-tile));
+}
+.spdnote-recent > button > :is(small, strong, span) {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.spdnote-recent > button > small,
+.spdnote-recent > button > span {
+  font-size: 12px;
+  color: rgb(var(--sp-muted));
+}
+.spdnote-recent > button > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.spdnote-mobile-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 0 14px;
+  flex: none;
+}
+.spdnote[data-compact] .spdnote-pages {
+  padding: 10px;
+  background: rgb(var(--sp-solid));
+}
+.spdnote[data-compact] .spdnote-add-page {
+  order: 3;
+  align-self: flex-end;
+  margin: 8px 0 4px;
+  border-radius: 16px;
+  min-height: 42px;
+}
+.spdnote[data-compact] .spdnote-page-list {
+  padding: 4px 0;
+  gap: 4px;
+}
+.spdnote[data-compact] .spdnote-page-list button {
+  min-height: 50px;
+  padding: 12px 10px;
+  font-size: 15px;
+}
+.spdnote[data-compact] .spdnote-document {
+  padding: 18px 16px 24px;
+}
+.spdnote[data-compact] .spdnote-document h3 {
+  font-size: 25px;
+}
+.spdnote[data-compact] .sp-note-input {
+  font-size: 16px;
+  line-height: 25px;
+}
+.spdnote[data-compact] .spdnote-note-actions:not([data-expanded]) {
+  display: none;
+}
+.spdnote[data-compact] .sp-note-tools {
+  order: 3;
+  border-top: 1px solid rgb(var(--sp-line));
+  border-bottom: 0;
+  padding: 6px;
+}
+.spdnote[data-compact] .sp-note-form:not([data-writing]) .sp-note-tools {
+  display: none;
+}
+.spdnote[data-compact] .spdnote-save-state {
+  order: 4;
+}
+@media (max-width: 760px) {
+  .sp-panel.spdnote,
+  .sp-panel.spdnote[data-maximized="true"] {
+    inset: calc(var(--spdnote-view-top, 0px) / var(--sp-scale, 1)) 0 auto !important;
+    width: calc(100vw / var(--sp-scale, 1)) !important;
+    height: calc(var(--spdnote-view-height, 100dvh) / var(--sp-scale, 1)) !important;
+    max-height: none;
+    border-radius: 0;
+    overflow: hidden;
   }
+}
+/* Formatted text stays on the page; focusing the same block reveals its editable source. */
+.spdnote .sp-note-input[data-formatted] .spdnote-rich {
+  grid-area: 1 / 1;
+  z-index: 1;
+  cursor: text;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.spdnote .sp-note-input[data-formatted]:not(:has(textarea:focus)) textarea {
+  opacity: 0;
+  pointer-events: none;
+}
+.spdnote .sp-note-input[data-formatted]:has(textarea:focus) .spdnote-rich {
+  visibility: hidden;
+  pointer-events: none;
+}
+.spdnote .spdnote-rich p {
+  margin: 0;
+  line-height: inherit;
+  font-size: inherit;
+}
+.spdnote .spdnote-rich h4 {
+  line-height: inherit;
+  margin: 0;
+}
+.spdnote[data-compact] .spdnote-note-actions[data-expanded] {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: rgb(var(--sp-solid));
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  padding: 5px;
 }

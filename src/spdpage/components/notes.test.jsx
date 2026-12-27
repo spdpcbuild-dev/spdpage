@@ -263,9 +263,70 @@ describe("notebooks", () => {
     const { editor } = show("locked");
     click("Work");
     expect(screen.getByRole("dialog").querySelector(".sp-stretch")).toBeNull();
-    expect(screen.getByText(note.text)).toBeTruthy();
+    expect(screen.queryByText(note.text)).toBeNull();
+    click("Page one");
+    expect(await screen.findByText(note.text)).toBeTruthy();
     click("Edit");
     expect(await screen.findByRole("button", { name: "Unlock" })).toBeTruthy();
     expect(editor.start).not.toHaveBeenCalled();
+  });
+
+  it("uses one mobile screen at a time, saves on back, and opens recent notes directly", async () => {
+    vi.stubGlobal("innerWidth", 390);
+    const { fetcher } = show();
+    click("Work");
+    const dialog = within(screen.getByRole("dialog"));
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-pane", "pages");
+    expect(dialog.queryByRole("textbox", { name: "Text" })).toBeNull();
+    click("Page one");
+    const input = await dialog.findByRole("textbox", { name: "Text" });
+    fireEvent.focus(input);
+    expect(input.closest("form")).toHaveAttribute("data-writing", "true");
+    fireEvent.change(input, { target: { value: "Updated from phone" } });
+    fetcher.mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ ...data, notes: [{ ...note, revision: 1, text: "Updated from phone" }] }),
+    });
+    click("Back");
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveAttribute("data-pane", "pages"));
+    expect(JSON.parse(fetcher.mock.calls[0][1].body).text).toBe("Updated from phone");
+    click("Back");
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveAttribute("data-pane", "home"));
+    click("Recent notes");
+    expect(dialog.getByText("Updated from phone")).toBeTruthy();
+    fireEvent.click(dialog.getByRole("button", { name: /Page one.*Work/ }));
+    expect(await dialog.findByDisplayValue("Updated from phone")).toBeTruthy();
+  });
+
+  it("keeps locked pages out of recent notes even when old history refers to them", async () => {
+    vi.stubGlobal("innerWidth", 390);
+    const other = { ...book, id: "222222222222", title: "Protected", protected: true, minutes: 5 };
+    const hidden = { ...note, id: "333333333333", title: "Secret title", bookId: other.id };
+    localStorage.setItem("spdnote-public-recent", JSON.stringify([hidden.id, note.id]));
+    show("open", false, { ...data, books: [book, other], notes: [note, hidden] });
+    click("Work");
+    click("Back");
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveAttribute("data-pane", "home"));
+    click("Recent notes");
+    expect(screen.queryByText("Secret title")).toBeNull();
+    expect(JSON.parse(localStorage.getItem("spdnote-public-recent"))).toEqual([note.id]);
+  });
+
+  it("marks the additional mobile dashboard tiles after the tenth and toggles expansion", () => {
+    const books = Array.from({ length: 12 }, (_, i) => ({
+      ...book,
+      id: String(i).padStart(12, "0"),
+      title: "Notebook " + i,
+    }));
+    show("open", false, { ...data, books });
+    const grid = document.querySelector(".sp-book-grid");
+    expect(grid.querySelectorAll(".sp-book-tile")).toHaveLength(12);
+    expect(grid.querySelectorAll("[data-over-limit]")).toHaveLength(2);
+    expect(grid.nextElementSibling).toHaveClass("sp-book-add");
+    click("Show more notebooks (2)");
+    expect(grid).toHaveAttribute("data-expanded", "true");
+    click("Show fewer");
+    expect(grid).not.toHaveAttribute("data-expanded");
   });
 });
