@@ -3,7 +3,9 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { EditorContext } from "../editor-context";
+import { LanguageContext } from "../text";
 import { BookmarkTools, useBookmarkControls } from "./bookmark-controls";
+import { LinksMenu } from "./links";
 
 const bookmark = { name: "Photos", href: "https://photos.example.test" };
 const data = {
@@ -47,12 +49,54 @@ describe("protected bookmark controls", () => {
     expect(screen.queryByText("192.0.2.1:8080")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
   });
+  it("reveals private comments only on Ctrl + left click, without following the link", () => {
+    show("open");
+    const link = screen.getByRole("link");
+    const comment = () => screen.queryByText("192.0.2.1:8080");
+    fireEvent.pointerEnter(link);
+    fireEvent.focus(link);
+    expect(comment()).toBeNull();
+    expect(fireEvent.click(link, { ctrlKey: true, button: 0 })).toBe(false);
+    expect(comment()).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(comment()).toBeNull();
+    fireEvent.click(link, { ctrlKey: true });
+    fireEvent.pointerDown(document.body);
+    expect(comment()).toBeNull();
+  });
   it("opens the existing full editor for the exact link", () => {
     const edit = vi.fn();
     show("open", edit);
-    expect(screen.getByText("192.0.2.1:8080")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Edit Photos/i }));
     expect(edit).toHaveBeenCalledWith("Media", "Photos", bookmark.href);
+  });
+  it.each([false, true])("keeps the managed hint inside the edit control and toggles the gear (icons %s)", (icons) => {
+    const edit = vi.fn();
+    const [group] = data.bookmarks;
+    const manual = { name: "Radio", href: "https://radio.example.test" };
+    const managed = { bookmarks: [{ ...group, items: [{ ...group.items[0], managed: true }] }] };
+    render(
+      <LanguageContext.Provider value="pl">
+        <EditorContext.Provider value={{ access: "open", openBookmark: edit, data: managed }}>
+          <LinksMenu groups={[{ name: group.name, bookmarks: [bookmark, manual] }]} icons={icons} />
+        </EditorContext.Provider>
+      </LanguageContext.Provider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Menu Zakładek" }));
+    const gear = screen.getByRole("button", { name: "Edytuj zakładki", pressed: false });
+    expect(screen.queryByTitle("Zarządzana automatycznie")).toBeNull();
+    fireEvent.click(gear);
+    expect(gear.getAttribute("aria-pressed")).toBe("true");
+    const pencil = screen.getByRole("button", { name: "Edytuj Photos" });
+    expect(screen.getByTitle("Zarządzana automatycznie")).toBe(pencil);
+    expect(pencil.dataset.managed).toBe("true");
+    expect(screen.getByRole("button", { name: "Edytuj Radio" }).hasAttribute("data-managed")).toBe(false);
+    expect(screen.queryByText("Zarządzana automatycznie")).toBeNull();
+    fireEvent.click(pencil);
+    expect(edit).toHaveBeenCalledWith("Media", "Photos", bookmark.href);
+    fireEvent.click(gear);
+    expect(gear.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.queryByTitle("Zarządzana automatycznie")).toBeNull();
   });
   it("preserves normal context menus and opens the full editor on a held touch", () => {
     vi.useFakeTimers();

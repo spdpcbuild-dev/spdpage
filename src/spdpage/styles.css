@@ -1636,7 +1636,8 @@ html.spdpage .sp-section:has(.sp-calendar) {
   color: rgb(var(--sp-muted));
 }
 .sp-host-name:hover > svg:last-child,
-.sp-host-name[aria-expanded="true"] > svg:last-child {
+.sp-host-name[aria-expanded="true"] > svg:last-child,
+.sp-bookmark-gear[aria-pressed="true"] > svg {
   color: rgb(var(--sp-accent));
 }
 .sp-charts {
@@ -2404,12 +2405,10 @@ html.spdpage .sp-footer {
 /* Notes */
 .sp-notes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
 }
-.sp-notes article {
+.sp-note-paper {
   min-width: 0;
-  padding: 10px 14px 14px;
   border: 1px solid rgb(var(--sp-line));
   border-radius: var(--sp-radius);
   background: rgb(var(--sp-tile));
@@ -2422,10 +2421,6 @@ html.spdpage .sp-footer {
   font-size: 16px;
   font-weight: 700;
   overflow-wrap: anywhere;
-}
-.sp-notes h3 .sp-icon-button {
-  flex: none;
-  margin: -4px -10px -4px 0;
 }
 .sp-notes p,
 .sp-tick span {
@@ -2478,9 +2473,29 @@ html.spdpage .sp-footer {
 [data-colour="violet"] {
   --sp-note: 168 85 247;
 }
-.sp-notes article[data-colour] {
+.sp-note-paper[data-colour] {
   border-color: rgb(var(--sp-note) / 0.6);
   background: linear-gradient(rgb(var(--sp-note) / 0.16), rgb(var(--sp-note) / 0.16)), rgb(var(--sp-tile));
+}
+.sp-note-name {
+  flex: 1;
+  min-width: 0;
+}
+.sp-note-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 55%;
+  font-size: 13px;
+}
+.sp-book-tile[draggable="true"],
+.sp-book-workspace nav [draggable="true"] {
+  cursor: grab;
+}
+.sp-book-tile[data-destination],
+.sp-book-workspace nav [data-destination] {
+  outline: 2px solid rgb(var(--sp-accent));
+  outline-offset: 1px;
 }
 .sp-book-tiles {
   display: flex;
@@ -2534,7 +2549,7 @@ html.spdpage .sp-footer {
 .sp-notebook > .sp-grip {
   flex: none;
   margin: 0;
-  padding: 10px 16px;
+  padding: 6px 12px;
   border-bottom: 1px solid rgb(var(--sp-line));
   border-radius: 15px 15px 0 0;
   background: linear-gradient(90deg, rgb(var(--sp-note) / 0.22), transparent);
@@ -2557,17 +2572,18 @@ html.spdpage .sp-footer {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px 12px;
+  padding: 10px 8px;
   overflow: auto;
   background: rgb(var(--sp-note) / 0.055);
   border-inline-end: 1px solid rgb(var(--sp-line));
 }
 .sp-book-workspace nav button {
   flex: none;
-  min-height: 44px;
+  min-height: 32px;
+  font-size: 14px;
+  padding: 4px 8px;
 }
 .sp-book-workspace nav button:not(.sp-primary) {
-  padding: 10px 12px;
   text-align: left;
   border-radius: 6px;
   border-inline-start: 4px solid rgb(var(--sp-note));
@@ -2584,22 +2600,24 @@ html.spdpage .sp-footer {
   min-width: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 16px;
+  padding: 10px;
+  min-height: 0;
   scroll-padding: 12px 0 78px;
   container-type: inline-size;
 }
 .sp-book-page > .sp-notes {
   min-height: calc(100% - 60px);
 }
-.sp-book-page > .sp-notes article {
-  padding: 18px 22px;
+.sp-book-page .sp-note-paper {
+  padding: 10px 12px;
   background-image: repeating-linear-gradient(transparent 0 23px, rgb(var(--sp-line) / 0.32) 23px 24px);
 }
 .sp-book-page > .sp-notes h3 {
-  margin-bottom: 14px;
-  padding-bottom: 12px;
+  gap: 5px;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid rgb(var(--sp-note) / 0.55);
-  font-size: 21px;
+  font-size: 18px;
 }
 .sp-book-page > .sp-notes h3 button {
   flex: none;
@@ -2609,9 +2627,9 @@ html.spdpage .sp-footer {
 }
 .sp-book-page .sp-save {
   z-index: 1;
-  bottom: -16px;
-  margin: 12px -16px 0;
-  padding: 10px 16px;
+  bottom: -10px;
+  margin: 12px -10px 0;
+  padding: 10px;
 }
 .sp-book-form .sp-note-tools {
   margin: 14px 4px;
@@ -2658,32 +2676,150 @@ html.spdpage .sp-footer {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .sp-book-page > .sp-notes article {
+  .sp-book-page .sp-note-paper {
     padding: 10px;
   }
-  .sp-book-page > .sp-notes h3 {
-    flex-wrap: wrap;
+  .sp-book-page {
+    padding: 6px;
   }
 }
-.sp-note-form,
-.sp-note-both > .sp-field {
-  display: flex;
-  flex-direction: column;
+/* Only the text scrolls. Keep both action rows and the attachment controls in view. */
+.sp-notebook .sp-square {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  border-radius: 6px;
+}
+.sp-notebook .sp-square svg {
+  width: 17px;
+  height: 17px;
+}
+.sp-book-page[data-writing="true"] > .sp-notes {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
 }
 .sp-note-form {
-  min-height: calc(100% - 60px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sp-note-form > :not(.sp-note-body) {
+  flex: none;
+}
+.sp-note-form input,
+.sp-note-form textarea {
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+}
+.sp-note-form input {
+  flex: 1;
+}
+.sp-note-body {
+  flex: 1;
+  min-height: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  margin: -5px;
+}
+.sp-note-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.sp-note-line:only-child {
+  min-height: 100%;
+}
+/* The hidden grid cell sizes each text block to its wrapped lines. */
+.sp-note-input {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  font-size: 15px;
+  line-height: 24px;
+}
+.sp-note-input::after,
+.sp-note-input textarea {
+  grid-area: 1 / 1;
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: none;
+  overflow: hidden;
+}
+.sp-note-input::after {
+  content: attr(data-value) " ";
+  visibility: hidden;
+}
+.sp-note-line[data-done="true"] textarea {
+  color: rgb(var(--sp-muted));
+  text-decoration: line-through;
+}
+.sp-note-form :is(input, textarea):focus {
+  outline: 1px solid rgb(var(--sp-accent) / 0.6);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 .sp-note-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 18px;
-  margin: 4px 0 8px;
+  gap: 6px;
+  margin-top: 10px;
 }
 .sp-note-tools > span {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
+}
+.sp-note-form .sp-note-tools > [role="group"] {
+  margin-inline-start: auto;
+  gap: 8px;
+  padding: 3px;
+}
+.sp-note-form .sp-note-colour {
+  width: 22px;
+  height: 22px;
+}
+.sp-note-form .sp-note-images {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sp-note-form figure {
+  margin: 0;
+  width: min(96px, 30%);
+}
+.sp-note-form figure img {
+  width: 100%;
+  height: 42px;
+  object-fit: cover;
+}
+.sp-note-form figure button {
+  top: 2px;
+  right: 2px;
+}
+.sp-note-form [role="alert"] {
+  color: rgb(var(--sp-ink));
+  font-size: 13px;
+}
+@media (pointer: coarse) {
+  .sp-notebook .sp-square {
+    width: 36px;
+    height: 36px;
+  }
+  .sp-note-input {
+    font-size: 16px;
+  }
+  .sp-note-form .sp-note-colour {
+    width: 28px;
+    height: 28px;
+  }
 }
 .sp-note-colour {
   width: 28px;
@@ -2696,53 +2832,18 @@ html.spdpage .sp-footer {
   outline: 3px solid rgb(var(--sp-accent));
   outline-offset: 2px;
 }
-.sp-note-both {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.sp-note-both textarea {
-  flex: 1;
-  min-height: 200px;
-  line-height: 1.5;
-}
-.sp-note-both .sp-notes h3 {
-  margin: 0 0 4px;
-}
-.sp-note-both .sp-notes {
-  grid-template-columns: minmax(0, 1fr);
-}
-.sp-note-tools > .sp-note-sides {
-  display: none;
-}
-@container (max-width: 680px) {
-  .sp-note-tools > .sp-note-sides {
-    display: flex;
-  }
-  .sp-note-both {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .sp-note-both[data-side="write"] > :last-child,
-  .sp-note-both[data-side="look"] > :first-child {
-    display: none;
-  }
-}
 .sp-tick {
   display: flex;
   gap: 4px;
 }
-.sp-tick button {
-  display: grid;
+.sp-notebook :is(.sp-tick, .sp-note-line) .sp-switch {
   flex: none;
-  place-items: center;
-  width: 44px;
-  height: 40px;
-  margin-left: -5px;
+  min-height: 24px;
+  padding: 2px 0;
 }
 .sp-tick span {
   min-width: 0;
-  padding-top: 9px;
+  line-height: 24px;
 }
 .sp-tick[data-done="true"] span {
   color: rgb(var(--sp-muted));
@@ -3634,6 +3735,29 @@ html.spdpage .sp-wizard:focus-visible,
   flex: 1;
   min-width: 0;
 }
+/* Keep the status inside the pencil's hit area, even in narrow columns. */
+.sp-bookmark-item > button[data-managed="true"] {
+  position: relative;
+}
+.sp-bookmark-item > button[data-managed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--sp-accent));
+}
+[data-icons="true"] > .sp-bookmark-item:has(> button),
+.bookmark.grid.sp-bookmark-item:has(> button) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+[data-icons="true"] > .sp-bookmark-item:has(> button) > a {
+  width: 100%;
+}
 .sp-private-comment {
   display: none;
   position: fixed;
@@ -3655,9 +3779,8 @@ html.spdpage .sp-wizard:focus-visible,
   display: flex;
 }
 @supports not selector(:popover-open) {
-  .sp-bookmark-item:hover .sp-private-comment,
-  .sp-bookmark-item:focus-within .sp-private-comment {
+  .sp-private-comment {
     display: flex;
-    position: static;
+    z-index: 80;
   }
 }

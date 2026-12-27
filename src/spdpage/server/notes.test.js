@@ -76,6 +76,40 @@ describe("notebooks", () => {
     expect(notes.readNotes().before).toBe("Media");
   });
 
+  it("persists drops at any position and rejects stale or cross-book drops", () => {
+    for (const title of ["A", "B", "C"]) notes.changeNotes({ action: "saveBook", title });
+    const books = notes.readNotes().books.map((b) => b.id);
+    const [a, b, c] = books;
+    const moveBook = { action: "moveBook", id: c, order: books, targetId: a };
+    notes.changeNotes(moveBook);
+    expect(notes.readNotes().books.map((item) => item.id)).toEqual([c, a, b]);
+    expect(() => notes.changeNotes(moveBook)).toThrow("changed");
+    for (const [bookId, title] of [
+      [a, "A1"],
+      [b, "B1"],
+      [a, "A2"],
+      [a, "A3"],
+    ])
+      notes.changeNotes({ action: "save", bookId, title });
+    const [one, foreign, two, three] = notes.readNotes().notes.map((item) => item.id);
+    const move = { action: "move", id: one, order: [one, two, three], targetId: three };
+    expect(() => notes.changeNotes({ ...move, targetId: foreign })).toThrow("changed");
+    notes.changeNotes(move);
+    expect(() => notes.changeNotes(move)).toThrow("changed");
+    expect(
+      notes
+        .readNotes()
+        .notes.filter((item) => item.bookId === a)
+        .map((item) => item.title),
+    ).toEqual(["A2", "A3", "A1"]);
+    expect(
+      notes
+        .readNotes()
+        .notes.filter((item) => item.bookId === b)
+        .map((item) => item.title),
+    ).toEqual(["B1"]);
+  });
+
   it("protects new edits, including ticks and titles, from another tab", () => {
     const [book] = notes.changeNotes({ action: "saveBook", title: "Start" }).books;
     notes.changeNotes({ action: "saveBook", id: book.id, title: "Now", revision: 0 });
