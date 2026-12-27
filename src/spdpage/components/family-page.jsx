@@ -16,6 +16,7 @@ import { AppearanceProvider, useAppearance } from "../context";
 import useText from "../text";
 
 import Backdrop from "./backdrop";
+import FamilyTheme from "./family-theme";
 
 import { searchProviders } from "components/widgets/search/providers";
 import useDashboardLanguage from "utils/hooks/dashboard-language";
@@ -113,7 +114,7 @@ function Content({ settings, weather, ...first }) {
   const { theme } = useContext(ThemeContext);
   const { settings: shared, setSettings } = useContext(SettingsContext);
   const { active, theme: look } = useAppearance();
-  const { data = first } = useSWR(`/api/spdpage/pages?page=${first.page.slug}`, {
+  const { data = first, mutate } = useSWR(`/api/spdpage/pages?page=${first.page.slug}`, {
     fallbackData: first,
     refreshInterval: 60_000,
   });
@@ -146,6 +147,19 @@ function Content({ settings, weather, ...first }) {
           <main className={classNames("sp-family", !page.details && "sp-family-plain")}>
             <header>
               <h1>{page.name}</h1>
+              <FamilyTheme
+                key={page.slug}
+                page={page}
+                onTheme={(selected) =>
+                  mutate(
+                    (previous) => {
+                      const current = previous?.page ? previous : first;
+                      return { ...current, page: { ...current.page, theme: selected } };
+                    },
+                    { revalidate: false },
+                  )
+                }
+              />
               {page.clock && <Clock />}
               {weather.length > 0 && page.weather && (
                 <div className="sp-family-weather">

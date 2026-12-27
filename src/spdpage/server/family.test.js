@@ -47,6 +47,8 @@ beforeEach(async () => {
 });
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.doUnmock("next-auth/jwt");
+  vi.doUnmock("utils/config/api-response");
   rmSync(folder, { recursive: true, force: true });
 });
 
@@ -73,6 +75,85 @@ describe("pages of the family", () => {
     expect(family.savePage({ slug: "home", name: "Dom", theme: "gone" }, "dom")).toMatchObject([{ slug: "home" }]);
     expect(family.readPages()[0].theme).not.toBe("gone");
     expect(family.deletePage("home")).toEqual([]);
+  });
+
+  it("persists only the chosen page's theme and keeps all other settings intact", () => {
+    family.savePage({
+      slug: "dom",
+      name: "Dom",
+      theme: "nebula",
+      wallpaper: "builtin:aurora",
+      clock: false,
+      order: [familyKey("services", "Media", "Plex")],
+      tiles: { [familyKey("services", "Media", "Plex")]: { label: "Films", details: false } },
+    });
+    family.savePage({ slug: "kids", theme: "glass", wallpaper: "none" });
+    const [home, kids] = family.readPages();
+    const raw = JSON.parse(get("spdpage/pages.json"));
+    raw.pages[1].futureSetting = "retained";
+    raw.futureMetadata = true;
+    put("spdpage/pages.json", JSON.stringify(raw));
+    put("spdpage/appearance.json", JSON.stringify({ theme: "sahara" }));
+    expect(family.setPageTheme("dom", "orbit")).toBe("orbit");
+    expect(family.readPages()).toEqual([{ ...home, theme: "orbit" }, kids]);
+    expect(JSON.parse(get("spdpage/pages.json"))).toEqual({
+      ...raw,
+      pages: [{ ...raw.pages[0], theme: "orbit" }, raw.pages[1]],
+    });
+    expect(familyView(family.readPages()[0], [], []).page.theme).toBe("orbit");
+    expect(get("spdpage/appearance.json")).toBe('{"theme":"sahara"}');
+    expect(get("settings.yaml")).toBe("title: Main\n");
+    expect(get("services.yaml")).toBe(services);
+    expect(get("bookmarks.yaml")).toBe(bookmarks);
+
+    const saved = get("spdpage/pages.json");
+    for (const invalid of ["../orbit", "unknown", null, ["orbit"]]) {
+      expect(() => family.setPageTheme("dom", invalid)).toThrow("shape");
+    }
+    expect(() => family.setPageTheme("gone", "orbit")).toThrow("missing");
+    expect(get("spdpage/pages.json")).toBe(saved);
+  });
+
+  it("allows only the narrow theme write without editor access, with host, login and header checks", async () => {
+    vi.stubEnv("HOMEPAGE_AUTH_ENABLED", "false");
+    vi.stubEnv("HOMEPAGE_ALLOWED_HOSTS", "family.local");
+    vi.doMock("next-auth/jwt", () => ({ getToken: vi.fn().mockResolvedValue(null) }));
+    vi.doMock("utils/config/api-response", () => ({
+      servicesResponse: async () => [],
+      bookmarksResponse: async () => [],
+    }));
+    family.savePage({ slug: "dom", name: "Dom", theme: "nebula" });
+    const { default: handler } = await import("pages/api/spdpage/pages");
+    async function send(body, headers = { host: "family.local", "x-spdpage": "1" }, method = "POST") {
+      const res = {
+        statusCode: 200,
+        setHeader: vi.fn(),
+        status(code) {
+          this.statusCode = code;
+          return this;
+        },
+        json(data) {
+          this.data = data;
+          return this;
+        },
+      };
+      await handler({ method, body, headers, query: { page: "dom" } }, res);
+      return res;
+    }
+    const changeTheme = { action: "theme", slug: "dom", theme: "orbit" };
+    expect((await send(changeTheme, { host: "family.local" })).statusCode).toBe(403);
+    expect((await send(changeTheme, { host: "other.local", "x-spdpage": "1" })).statusCode).toBe(400);
+    expect((await send({ ...changeTheme, name: "Intruder" })).statusCode).toBe(422);
+    expect((await send({ ...changeTheme, slug: "absent" })).statusCode).toBe(404);
+    expect((await send({ ...changeTheme, theme: "unknown" })).statusCode).toBe(422);
+    expect((await send({ action: "delete", slug: "dom" })).statusCode).toBe(401);
+    expect((await send({ action: "save", page: { slug: "dom", name: "New" }, before: "dom" })).statusCode).toBe(401);
+    expect((await send(changeTheme)).data).toEqual({ theme: "orbit" });
+    expect((await send(undefined, undefined, "GET")).data.page).toMatchObject({ name: "Dom", theme: "orbit" });
+
+    vi.stubEnv("HOMEPAGE_AUTH_ENABLED", "true");
+    expect((await send({ ...changeTheme, theme: "glass" })).statusCode).toBe(401);
+    expect(family.readPages()[0].theme).toBe("orbit");
   });
 
   it("switches tiles and keeps comments", () => {

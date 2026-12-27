@@ -1,7 +1,7 @@
 import { familyView } from "spdpage/family";
 import { lookOfFile } from "spdpage/server/config-edit";
 import { canEdit, requireEdit } from "spdpage/server/edit-access";
-import { deletePage, readPages, savePage } from "spdpage/server/family";
+import { deletePage, readPages, savePage, setPageTheme } from "spdpage/server/family";
 import { withAuth } from "utils/auth";
 import { bookmarksResponse, servicesResponse } from "utils/config/api-response";
 import createLogger from "utils/logger";
@@ -22,9 +22,26 @@ const change = requireEdit((req, res) => {
   }
 });
 
+// Same authentication and CSRF protection as other page writes, but no editor access is required.
+function changeTheme(req, res) {
+  if (req.headers?.["x-spdpage"] !== "1") return res.status(403).json({ error: "Missing request header" });
+  try {
+    const { slug, theme } = req.body;
+    if (Object.keys(req.body).some((key) => !["action", "slug", "theme"].includes(key))) {
+      return res.status(422).json({ error: "shape" });
+    }
+    return res.json({ theme: setPageTheme(slug, theme) });
+  } catch (error) {
+    if (error.code === "missing") return res.status(404).json({ error: "missing" });
+    if (error.code && !error.errno) return res.status(422).json({ error: error.code });
+    logger.error("Could not save the family page theme: %s", error.message);
+    return res.status(500).json({ error: "write" });
+  }
+}
+
 async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  if (req.method === "POST") return change(req, res);
+  if (req.method === "POST") return req.body?.action === "theme" ? changeTheme(req, res) : change(req, res);
   if (req.method !== "GET") return res.status(405).end();
   const { page: slug } = req.query;
   if (slug === undefined) {
