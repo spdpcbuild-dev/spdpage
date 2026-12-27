@@ -14,11 +14,12 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-async function show(configured, enabled) {
+async function show(configured, enabled, last) {
   request.mockResolvedValue({
     ok: true,
     data: {
       configured,
+      last,
       settings: {
         enabled,
         minutes: 5,
@@ -39,27 +40,35 @@ async function show(configured, enabled) {
     },
   });
   render(<DiscoveryView />);
-  return screen.findByRole("checkbox", { name: "discovery_enabled" });
+  return screen.findByRole("switch", { name: "discovery_enabled" });
 }
 
 it("explains why a source is needed and prevents scans without it", async () => {
-  const checkbox = await show(false, false);
-  expect(checkbox.disabled).toBe(true);
-  expect(document.getElementById(checkbox.getAttribute("aria-describedby")).textContent).toBe("discoveryNoSource");
+  const toggle = await show(false, false);
+  expect(toggle.disabled).toBe(true);
+  expect(document.getElementById(toggle.getAttribute("aria-describedby")).textContent).toBe("discoveryNoSource");
   expect(screen.getByText("discoveryScan").disabled).toBe(true);
 });
 
 it("allows switching off a previously enabled scan if the mount setting is gone", async () => {
-  const checkbox = await show(false, true);
+  const toggle = await show(false, true);
   expect(screen.getByText("discoveryScan").disabled).toBe(true);
-  fireEvent.click(checkbox);
-  expect(checkbox.checked).toBe(false);
-  expect(checkbox.disabled).toBe(true);
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-checked")).toBe("false");
+  expect(toggle.disabled).toBe(true);
 });
 
 it("allows enabling scans when Caddy is configured", async () => {
-  const checkbox = await show(true, false);
+  const toggle = await show(true, false);
   expect(screen.queryByText("discoveryNoSource")).toBeNull();
-  fireEvent.click(checkbox);
-  expect(checkbox.checked).toBe(true);
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
+});
+
+it("highlights read permission errors without disabling a retry", async () => {
+  await show(true, true, { at: Date.now(), status: "sourceDenied" });
+  const status = screen.getByRole("status");
+  expect(status.textContent).toContain("discovery_sourceDenied");
+  expect(status.classList.contains("sp-alert")).toBe(true);
+  expect(screen.getByText("discoveryScan").disabled).toBe(false);
 });

@@ -2,6 +2,7 @@
 // config/spdpage/alerts.json, closed to other users; the browser only learns that a token is saved.
 import { join } from "path";
 
+import { discoveryEvents, hostEvents, thresholds } from "spdpage/alert-events";
 import { alertText } from "spdpage/server/alert-texts";
 import { SAVED, shared } from "spdpage/server/shared";
 import { DATA_DIR, readJson, writeAtomic } from "spdpage/server/store";
@@ -15,10 +16,16 @@ const STATE_FILE = join(DATA_DIR, "alerts-state.json");
 const TIMEOUT = 10_000;
 const KEEP_TRYING = 60; // messages wait through about an hour without internet
 
-export const events = ["offline", "temperature", "disk", "smart", "recovery"];
+export const events = [...hostEvents, ...discoveryEvents];
 export const secretFields = { ntfy: ["token"], discord: ["url"], telegram: ["token"] };
 export const defaults = {
-  events: { offline: true, temperature: true, disk: true, smart: true, recovery: true },
+  events: Object.fromEntries(
+    events.map((key) => [
+      key,
+      ["offline", "temperature", "disk", "smart", "recovery", "bookmark", "widgetAvailable"].includes(key),
+    ]),
+  ),
+  thresholds,
   minutes: 3,
   ntfy: { on: false, url: "https://ntfy.sh", topic: "", token: "" },
   discord: { on: false, url: "" },
@@ -42,6 +49,12 @@ export function normalize(input, saved = defaults) {
         name,
         typeof source.events?.[name] === "boolean" ? source.events[name] : saved.events[name],
       ]),
+    ),
+    thresholds: Object.fromEntries(
+      Object.keys(thresholds).map((key) => {
+        const limit = Number(source.thresholds?.[key]);
+        return [key, Number.isInteger(limit) && limit >= 1 && limit <= 100 ? limit : saved.thresholds[key]];
+      }),
     ),
     minutes: Number.isFinite(minutes) ? Math.min(60, Math.max(1, minutes)) : defaults.minutes,
   };
@@ -157,7 +170,7 @@ export async function testAlert(channel, input) {
   return send(channel, settings, title(), [alertText("test", language())], false);
 }
 
-const emptyState = () => ({ active: {}, pending: {}, waiting: [], tries: 0, sent: {}, problem: {} });
+const emptyState = () => ({ active: {}, pending: {}, waiting: [], sent: {}, problem: {} });
 const state = () => shared("alerts", () => ({ ...emptyState(), ...readJson(STATE_FILE) }));
 
 export function alertStatus() {
@@ -169,7 +182,7 @@ const percent = (disk) => (disk.total > 0 && disk.used !== null ? Math.floor((di
 
 // Every condition with its state now: true is a problem, false is fine, null means "cannot tell, keep as it was".
 // A small distance below the limit is needed before a problem counts as over, so a value at the limit does not flicker.
-export function conditions(hosts, active = {}) {
+export function conditions(hosts, active = {}, limits = thresholds) {
   return hosts.flatMap((host) => {
     const name = host.name || "SPDpage";
     const list = [
@@ -186,6 +199,23 @@ export function conditions(hosts, active = {}) {
       if (!host.online || !Number.isFinite(value)) return null;
       return value >= (active[key] ? limit - margin : limit);
     };
+    const memory =
+      host.memoryTotal > 0 && Number.isFinite(host.memoryUsed) ? (100 * host.memoryUsed) / host.memoryTotal : null;
+    for (const [event, value] of [
+      ["cpu", host.cpu],
+      ["ram", memory],
+    ]) {
+      const key = `${event}|${name}`;
+      const limit = limits[event];
+      list.push({
+        key,
+        event,
+        bad: judge(key, value, limit, Math.min(3, limit - 1)),
+        on: event,
+        off: `${event}Normal`,
+        values: { host: name, value: Math.floor(value), limit },
+      });
+    }
     const hot = `temperature|${name}`;
     list.push({
       key: hot,
@@ -230,7 +260,15 @@ export async function checkAlerts(hosts, now = Date.now()) {
     // Nothing to send to: start afresh when a channel is added.
     Object.assign(data, emptyState());
   } else {
-    const list = conditions(hosts, data.active);
+    const list = conditions(hosts, data.active, settings.thresholds);
+    // Older queued messages lack a category. Do not retry them if a related filter is off.
+    data.waiting = data.waiting.filter(
+      ({ event, urgent }) =>
+        (event
+          ? settings.events[event]
+          : ["offline", "temperature", "disk", "smart"].every((key) => settings.events[key])) &&
+        (urgent || settings.events.recovery),
+    );
     const known = new Set(list.map(({ key }) => key));
     // A disk of a host that is off is not in the list now, but it is not gone either.
     const off = hosts.flatMap((host) => {
@@ -240,7 +278,10 @@ export async function checkAlerts(hosts, now = Date.now()) {
     });
     [data.active, data.pending].forEach((group) =>
       Object.keys(group)
-        .filter((key) => !known.has(key) && !off.some((start) => key.startsWith(start)))
+        .filter(
+          (key) =>
+            !settings.events[key.split("|")[0]] || (!known.has(key) && !off.some((start) => key.startsWith(start))),
+        )
         .forEach((key) => delete group[key]),
     );
     list.forEach(({ key, event, bad, on, off: over, values }) => {
@@ -254,7 +295,8 @@ export async function checkAlerts(hosts, now = Date.now()) {
         delete data.pending[key];
         if (!data.active[key]) return;
         delete data.active[key];
-        if (settings.events.recovery) data.waiting.push({ text: alertText(over, language(), values), urgent: false });
+        if (settings.events.recovery)
+          data.waiting.push({ event, text: alertText(over, language(), values), urgent: false });
         return;
       }
       if (data.active[key]) return;
@@ -263,26 +305,37 @@ export async function checkAlerts(hosts, now = Date.now()) {
       delete data.pending[key];
       const text = alertText(on, language(), values);
       data.active[key] = { since: now, text };
-      data.waiting.push({ text, urgent: true });
+      data.waiting.push({ event, text, urgent: true });
     });
     if (data.waiting.length) {
-      const lines = data.waiting.map(({ text }) => text);
-      const urgent = data.waiting.some((item) => item.urgent);
-      const results = await Promise.all(used.map((channel) => send(channel, settings, title(), lines, urgent)));
-      used.forEach((channel, index) => {
-        if (results[index]) {
-          data.problem[channel] = results[index];
-          logger.error("Notification through %s failed: %s", channel, results[index]);
-        } else {
+      // Retry only failed destinations, even when another adapter already succeeded.
+      for (const item of data.waiting)
+        item.remaining = (item.remaining ?? used).filter((channel) => used.includes(channel));
+      await Promise.all(
+        used.map(async (channel) => {
+          const batch = data.waiting.filter((item) => item.remaining.includes(channel));
+          if (!batch.length) return;
+          const problem = await send(
+            channel,
+            settings,
+            title(),
+            batch.map(({ text }) => text),
+            batch.some((item) => item.urgent),
+          );
+          if (problem) {
+            data.problem[channel] = problem;
+            logger.error("Notification through %s failed: %s", channel, problem);
+            return;
+          }
           delete data.problem[channel];
           data.sent[channel] = now;
-        }
+          for (const item of batch) item.remaining = item.remaining.filter((other) => other !== channel);
+        }),
+      );
+      data.waiting = data.waiting.filter((item) => {
+        item.tries = (item.tries ?? 0) + 1;
+        return item.remaining.length && item.tries < KEEP_TRYING;
       });
-      data.tries += 1;
-      if (results.includes(null) || data.tries >= KEEP_TRYING) {
-        data.waiting = [];
-        data.tries = 0;
-      }
     }
   }
   if (JSON.stringify([data.active, data.waiting, data.sent, data.problem]) !== before) {
@@ -300,13 +353,19 @@ const discoveryLines = {
   fr: ["Détecté", "Ajouté à", "Widget disponible"],
   it: ["Rilevato", "Aggiunto a", "Widget disponibile"],
 };
-export const activeDiscoveryChannels = () => {
+export function discoveryDelivery(types) {
   const settings = readAlerts();
-  return channels.filter((channel) => settings[channel].on);
-};
+  const selected = types.filter((type) => discoveryEvents.includes(type) && settings.events[type]);
+  const active = selected.length ? channels.filter((channel) => settings[channel].on) : [];
+  return { types: selected, delivery: Object.fromEntries(active.map((channel) => [channel, { tries: 0 }])) };
+}
 export async function sendDiscoveryAlert(channel, notice, link = "") {
   const settings = readAlerts();
   if (!channels.includes(channel) || !settings[channel].on) return null;
+  // Notices stored before event filters were introduced contain only a bookmark and possibly a widget.
+  const types = notice.types ?? ["bookmark", ...(notice.widget ? ["widgetAvailable"] : [])];
+  const selected = types.filter((type) => discoveryEvents.includes(type) && settings.events[type]);
+  if (!selected.length) return null;
   const [detected, added, available] = discoveryLines[String(language()).slice(0, 2)] ?? discoveryLines.en;
   const clean = (value) =>
     String(value)
@@ -315,16 +374,14 @@ export async function sendDiscoveryAlert(channel, notice, link = "") {
         "[…]",
       )
       .slice(0, 120);
-  return send(
-    channel,
-    settings,
-    "SPDpage",
-    [
-      `${detected}: ${clean(notice.name)}`,
-      `${added}: ${clean(notice.group)}`,
-      ...(notice.widget ? [`${available}: ${clean(notice.widget)}`] : []),
-      ...(link ? [link] : []),
-    ],
-    false,
-  );
+  const lines = [];
+  if (selected.includes("bookmark"))
+    lines.push(`${detected}: ${clean(notice.name)}`, `${added}: ${clean(notice.group)}`);
+  if (selected.includes("widgetAvailable") && notice.widget) lines.push(`${available}: ${clean(notice.widget)}`);
+  for (const type of ["widgetAdded", "converted", "archived", "scanError"]) {
+    if (selected.includes(type)) lines.push(alertText(type, language(), { name: clean(notice.name ?? "") }));
+  }
+  if (!lines.length) return null;
+  if (link) lines.push(link);
+  return send(channel, settings, "SPDpage", lines, selected.includes("scanError"));
 }

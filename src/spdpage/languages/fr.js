@@ -38,7 +38,18 @@ export const text = {
   discoveryRestore: "Restaurer",
   discoveryHistory: "Historique des scans",
   discovery_ok: "Scan réussi",
+  metricSources:
+    "Pour le processeur, la RAM et l’occupation des disques à distance, utilisez Beszel ou Glances. En local, SPDpage voit uniquement les ressources accessibles. Montez les disques supplémentaires en lecture seule.",
+  alertSources:
+    "Réglez les seuils de température et d’occupation dans Modifier → Machines et disques. SMART nécessite Beszel ou Scrutiny.",
+  discovery_sourceDenied:
+    "Lecture du fichier Caddy refusée. Vérifiez les droits de l’utilisateur SPDpage (UID et ACL).",
+  discovery_sourceMount:
+    "Fichier Caddy absent ou montage obsolète. Vérifiez SPDPAGE_CADDY_CONFIG, montez le JSON en lecture seule et recréez le conteneur.",
+  discovery_sourceSize: "Le fichier Caddy dépasse 4 Mio.",
+  discovery_sourceChanged: "Le fichier Caddy a changé pendant la lecture. Relancez l’analyse.",
   discovery_invalidSource: "Source Caddy invalide ou inaccessible",
+  discovery_sourceFormat: "JSON Caddy incorrect ou structure de routes non prise en charge.",
   discovery_staleSource: "Export Caddy expiré. Vérifiez le service d’export.",
   discovery_emptySource: "Source Caddy vide",
   discovery_invalidDashboard: "Configuration du tableau de bord invalide",
@@ -289,10 +300,21 @@ export const text = {
   coveredHelp:
     "Ces entrées de l’ancien Homepage ne sont visibles qu’avec le thème Classique, ou quand Machines est sur Classique dans les réglages. Dans la nouvelle apparence, le panneau des machines montre la même chose ; il se règle ici :",
   alerts: "Notifications",
-  alertsHelp:
-    "Un message quand une machine a un problème. Vérifié chaque minute, même sans page ouverte. Les seuils de température et de disque se règlent pour chaque machine.",
+  alertsHelp: "Un message quand une machine a un problème. Vérifié chaque minute, même sans page ouverte.",
   alertsNow: "Problèmes en cours",
   alertsWhen: "Quand",
+  alertOn_cpu: "Utilisation élevée du processeur",
+  alertOn_ram: "Utilisation élevée de la RAM",
+  alertLimit_cpu: "Seuil CPU (%)",
+  alertLimit_ram: "Seuil RAM (%)",
+  alertOn_bookmark: "Favori ajouté",
+  alertOn_widgetAvailable: "Widget disponible",
+  alertOn_widgetAdded: "Widget ajouté",
+  alertOn_converted: "Adresse remplacée par un nom DNS",
+  alertOn_archived: "Application archivée",
+  alertOn_scanError: "Échec de l’analyse ou de l’enregistrement",
+  alertDiscoveryHelp:
+    "Ces filtres s’appliquent à tous les canaux actifs. Le tableau de bord et les règles d’automatisation restent inchangés.",
   alertOn_offline: "Une machine ne répond pas",
   alertOn_temperature: "La température atteint son seuil",
   alertOn_disk: "Un disque dépasse son seuil",
@@ -418,6 +440,10 @@ export const text = {
   family_weather: "Météo (des widgets d’en-tête)",
   family_search: "Recherche sur le web",
   family_details: "Chiffres et listes sur les tuiles",
+  familyLayout: "Ordre et aspect des tuiles",
+  familyLayoutHelp:
+    "Déplacez les sections et les tuiles avec les flèches. Le crayon modifie la tuile uniquement sur cette page.",
+  familyResetOrder: "Rétablir l’ordre par défaut",
   familyTiles: "Tuiles et favoris",
   familyTilesHelp: "Activez ce que cette page affiche. Ce que vous désactivez sous Principale n’apparaît qu’ici.",
   familyHere: "Ici",

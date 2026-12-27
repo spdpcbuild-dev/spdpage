@@ -1,16 +1,18 @@
 // Simple pages for the people at home: their list, and one page with the switches of all tiles.
 import { useState } from "react";
-import { MdAdd, MdOpenInNew, MdUpload } from "react-icons/md";
+import { MdAdd, MdArrowDownward, MdArrowUpward, MdEdit, MdOpenInNew, MdUpload } from "react-icons/md";
 import useSWR, { useSWRConfig } from "swr";
 
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
-import { newPage, pagesOf, slugOf } from "../family";
+import { familyKey, newPage, ordered, pagesOf, slugOf } from "../family";
 import useText from "../text";
 
+import { IconField } from "./editor-panel";
 import { Field, SaveRow, Select } from "./fields";
+import Toggle from "./toggle";
 
-const url = "/api/spdpage/pages";
+const url = "/api/spdpage/pages?edit=1";
 const post = (body) => ({
   method: "POST",
   headers: { "Content-Type": "application/json" },
@@ -50,10 +52,138 @@ const listOf = (kind, groups) =>
   groups
     .filter((group) => group.group)
     .map((group) => {
-      const walk = (items) => items.flatMap((item) => (item.group ? walk(item.items) : [{ ...item, kind }]));
+      const walk = (items, names = [group.name]) =>
+        items.flatMap((item) =>
+          item.group
+            ? walk(item.items, [...names, item.name])
+            : [{ ...item, kind, key: familyKey(kind, ...names, item.name) }],
+        );
       return { group: group.name, kind, items: walk(group.items) };
     })
     .filter(({ items }) => items.length);
+
+function Position({ list, at, move, label }) {
+  const text = useText();
+  return (
+    <div className="sp-family-move">
+      {[-1, 1].map((step) => {
+        const action = text(step < 0 ? "moveUp" : "moveDown");
+        return (
+          <button
+            key={step}
+            type="button"
+            className="sp-icon-button"
+            aria-label={`${action}: ${label}`}
+            title={action}
+            disabled={!list[at + step]}
+            onClick={() => move(list, at, step)}
+          >
+            {step < 0 ? <MdArrowUpward /> : <MdArrowDownward />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function FamilyLayout({ page, set, lists, marks }) {
+  const text = useText();
+  const [editing, edit] = useState(null);
+  const sections = ordered(
+    lists
+      .map((list) => ({
+        ...list,
+        key: familyKey(list.kind, list.group),
+        items: ordered(
+          list.items.filter((item) => marks[keyOf(item.kind, item.path)]?.here),
+          page.order,
+        ),
+      }))
+      .filter((list) => list.items.length),
+    page.order,
+  );
+  if (!sections.length) return null;
+  const move = (list, at, step) => {
+    const keys = list.map(({ key }) => key);
+    [keys[at], keys[at + step]] = [keys[at + step], keys[at]];
+    const selected = new Set(keys);
+    set({ order: [...keys, ...(page.order ?? []).filter((key) => !selected.has(key))] });
+  };
+  return (
+    <details className="sp-help sp-family-order">
+      <summary>{text("familyLayout")}</summary>
+      <p className="sp-hint">{text("familyLayoutHelp")}</p>
+      {sections.map((section, index) => (
+        <div key={section.key}>
+          <div className="sp-family-sort">
+            <b>
+              {section.group} · {text(section.kind)}
+            </b>
+            <Position list={sections} at={index} label={section.group} move={move} />
+          </div>
+          {section.items.map((item, at) => {
+            const own = page.tiles?.[item.key] ?? {};
+            const change = (patch) => set({ tiles: { ...page.tiles, [item.key]: { ...own, ...patch } } });
+            const label = own.label || item.name;
+            const open = editing === item.key;
+            return (
+              <div key={item.key}>
+                <div className="sp-family-sort">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-label={`${text("edit")}: ${label}`}
+                    onClick={() => edit(open ? null : item.key)}
+                  >
+                    <MdEdit />
+                    <span>{label}</span>
+                  </button>
+                  <Position list={section.items} at={at} label={label} move={move} />
+                </div>
+                {open && (
+                  <div className="sp-help">
+                    <Field
+                      label={text("name")}
+                      placeholder={item.name}
+                      value={own.label ?? ""}
+                      maxLength={120}
+                      onChange={(value) => change({ label: value })}
+                    />
+                    {section.kind === "services" && (
+                      <>
+                        <Field
+                          label={text("description")}
+                          placeholder={item.main?.description}
+                          value={own.description ?? ""}
+                          maxLength={240}
+                          onChange={(description) => change({ description })}
+                        />
+                        <Toggle checked={own.details ?? page.details} onChange={(details) => change({ details })}>
+                          {text("family_details")}
+                        </Toggle>
+                      </>
+                    )}
+                    <IconField value={own.icon ?? ""} onChange={(icon) => change({ icon })} />
+                    <button
+                      type="button"
+                      className="sp-button"
+                      onClick={() => set({ tiles: { ...page.tiles, [item.key]: {} } })}
+                    >
+                      {text("asDefault")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+      <button type="button" className="sp-button" disabled={!page.order?.length} onClick={() => set({ order: [] })}>
+        {text("familyResetOrder")}
+      </button>
+    </details>
+  );
+}
 
 function Switches({ lists, marks, setMarks }) {
   const text = useText();
@@ -91,12 +221,11 @@ function Switches({ lists, marks, setMarks }) {
             <div key={item.path.join(".")} className="sp-family-row">
               <span>{item.name}</span>
               {["here", "main"].map((side) => (
-                <input
+                <Toggle
                   key={side}
-                  type="checkbox"
                   aria-label={`${item.name}: ${text(side === "here" ? "familyHere" : "familyMain")}`}
                   checked={mark?.[side] ?? false}
-                  onChange={(event) => change([item], { [side]: event.target.checked })}
+                  onChange={(next) => change([item], { [side]: next })}
                 />
               ))}
             </div>
@@ -271,15 +400,15 @@ export function FamilyForm({ entry, onFamily, onBack }) {
         <legend>{text("familyShows")}</legend>
         <div className="sp-checks">
           {["clock", "weather", "search", "details"].map((name) => (
-            <label key={name}>
-              <input type="checkbox" checked={page[name]} onChange={(event) => set({ [name]: event.target.checked })} />
+            <Toggle key={name} checked={page[name]} onChange={(next) => set({ [name]: next })}>
               {text(`family_${name}`)}
-            </label>
+            </Toggle>
           ))}
         </div>
       </fieldset>
       <h3>{text("familyTiles")}</h3>
       <p className="sp-hint">{text("familyTilesHelp")}</p>
+      <FamilyLayout page={page} set={set} lists={lists} marks={marks} />
       <Switches lists={lists} marks={marks} setMarks={setMarks} />
       {entry && (
         <Import

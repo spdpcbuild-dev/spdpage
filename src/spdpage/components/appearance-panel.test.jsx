@@ -29,7 +29,7 @@ function show(wide = true, access = "open") {
   render(
     <AppearanceContext.Provider value={appearance}>
       <EditorContext.Provider value={editor}>
-        <SWRConfig value={{ fallback: { "/api/spdpage/pages": { pages: [] } } }}>
+        <SWRConfig value={{ fallback: { "/api/spdpage/pages?edit=1": { pages: [] } } }}>
           <AppearancePanel first={wide ? "families" : null} onClose={vi.fn()} />
         </SWRConfig>
       </EditorContext.Provider>

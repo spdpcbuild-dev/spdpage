@@ -17,7 +17,7 @@ async function handler(req, res) {
           }),
         );
       }
-      return res.json(discoveryAction(req.body ?? {}));
+      return res.json(await discoveryAction(req.body ?? {}));
     }
     return res.status(405).end();
   } catch (error) {

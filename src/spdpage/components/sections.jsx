@@ -12,6 +12,7 @@ import useDrag from "./drag";
 import Hosts from "./hosts";
 import { LinksMenu, LinksRow } from "./links";
 import { NOTES, Notes, useChange, useNotes } from "./notes";
+import Toggle from "./toggle";
 
 const storageKey = "spdpage-sections";
 
@@ -203,17 +204,13 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
           <div data-open={menu}>
             <div>
               {foldable.map((group) => (
-                <button
+                <Toggle
                   key={`${!group.services}-${group.name}`}
-                  type="button"
-                  role="switch"
-                  className="sp-switch"
-                  aria-checked={isOpen(group.name)}
-                  onClick={() => update({ [group.name]: !isOpen(group.name) })}
+                  checked={isOpen(group.name)}
+                  onChange={(next) => update({ [group.name]: next })}
                 >
-                  <i aria-hidden="true" />
-                  <span>{titleOf(group)}</span>
-                </button>
+                  {titleOf(group)}
+                </Toggle>
               ))}
             </div>
             <button

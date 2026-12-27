@@ -9,6 +9,8 @@ import { renamedInMenu } from "../menu-order";
 import { arrange, chooseIcons, isSorted, propose, readLinks } from "../sort-links";
 import useText from "../text";
 
+import Toggle from "./toggle";
+
 const none = [];
 
 export default function SortForm() {
@@ -98,10 +100,9 @@ export default function SortForm() {
         </p>
       )}
       {missing > 0 && (
-        <label className="sp-check">
-          <input type="checkbox" checked={icons} onChange={({ target }) => setIcons(target.checked)} />
+        <Toggle checked={icons} onChange={setIcons}>
           {text("sortIcons")}: {missing}
-        </label>
+        </Toggle>
       )}
       {plan.map((group) => (
         <fieldset key={group.id} className="sp-sorted">

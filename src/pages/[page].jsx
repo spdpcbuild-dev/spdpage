@@ -1,6 +1,6 @@
 import FamilyPage from "spdpage/components/family-page";
 
-import { forPage } from "spdpage/family";
+import { familyView } from "spdpage/family";
 import { readPages } from "spdpage/server/family";
 import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
@@ -9,13 +9,12 @@ import { getDashboardData } from "utils/config/dashboard";
 const weather = ["openmeteo", "openweathermap", "weatherapi"];
 
 export const getServerSideProps = withPageAuth(async ({ params }) => {
-  const page = readPages().find(({ slug }) => slug === params.page);
-  if (!page) return { notFound: true };
+  const selected = readPages().find(({ slug }) => slug === params.page);
+  if (!selected) return { notFound: true };
   const { initialSettings, fallback, ...translations } = await getDashboardData();
   const look = readAppearance(initialSettings);
   // Only what this page shows leaves the server; the rest of the configuration stays there.
-  const services = forPage(fallback["/api/services"], page.slug);
-  const bookmarks = forPage(fallback["/api/bookmarks"], page.slug);
+  const { page, services, bookmarks } = familyView(selected, fallback["/api/services"], fallback["/api/bookmarks"]);
   const names = [...services, ...bookmarks].map(({ name }) => name);
   const { language, target, statusStyle, favicon, layout, quicklaunch } = initialSettings;
   const settings = {

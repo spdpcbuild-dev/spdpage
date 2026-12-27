@@ -6,6 +6,7 @@ import useText from "../text";
 
 import AutoBackup from "./auto-backup";
 import { Field } from "./fields";
+import Toggle from "./toggle";
 
 const states = { new: "stateNew", changed: "stateChanged", same: "stateSame" };
 
@@ -86,10 +87,9 @@ export default function BackupView() {
     <>
       <form onSubmit={download}>
         <p className="sp-hint">{text("backupHelp")}</p>
-        <label className="sp-check">
-          <input type="checkbox" checked={keys} onChange={(event) => setKeys(event.target.checked)} />
+        <Toggle checked={keys} onChange={setKeys}>
           {text("backupKeys")}
-        </label>
+        </Toggle>
         {keys && (
           <Field
             label={text("backupPasswordLabel")}

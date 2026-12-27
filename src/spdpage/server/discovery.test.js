@@ -1,11 +1,11 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, truncateSync, writeFileSync } from "fs";
 import { createServer } from "net";
 import { tmpdir } from "os";
 import { join } from "path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { collectRoutes, MAX_AGE } from "./caddy-routes.mjs";
+import { collectRoutes, MAX_AGE, MAX_BYTES } from "./caddy-routes.mjs";
 
 let folder;
 let source;
@@ -62,6 +62,43 @@ afterEach(async () => {
 });
 
 describe("discovery with YAML files", () => {
+  it("distinguishes mount and file failures without exposing configuration or editing YAML", async () => {
+    const { saveDiscovery, scanDiscovery } = await import("./discovery");
+    saveDiscovery({ enabled: true, cleanup: true });
+    const before = raw("bookmarks.yaml");
+    const check = async (status) => {
+      const result = await scanDiscovery(Date.now(), { force: true });
+      expect(result.last.status).toBe(status);
+      expect(result.history[0].status).toBe(status);
+      expect(JSON.stringify(result)).not.toContain(folder);
+      expect(raw("bookmarks.yaml")).toBe(before);
+    };
+    truncateSync(source, MAX_BYTES + 1);
+    await check("sourceSize");
+    truncateSync(source, 0);
+    await check("emptySource");
+    rmSync(source);
+    await check("sourceMount");
+    vi.stubEnv("SPDPAGE_CADDY_CONFIG", folder);
+    await check("sourceMount");
+  });
+
+  it.skipIf(process.getuid?.() === 0 || process.platform === "win32")(
+    "reports denied access and recovers on the next scan",
+    async () => {
+      const { saveDiscovery, scanDiscovery } = await import("./discovery");
+      saveDiscovery({ enabled: true });
+      chmodSync(source, 0);
+      const denied = await scanDiscovery(Date.now(), { force: true });
+      expect(denied.last.status).toBe("sourceDenied");
+      expect(JSON.stringify(denied)).not.toContain(folder);
+      chmodSync(source, 0o600);
+      const recovered = await scanDiscovery(Date.now(), { force: true });
+      expect(recovered.last.status).toBe("ok");
+      expect(recovered.history[1].status).toBe("sourceDenied");
+    },
+  );
+
   it("fills only a private comment, keeps YAML comments, and permits one-click undo", async () => {
     const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
     const { revision } = await import("./config-files");
@@ -71,7 +108,7 @@ describe("discovery with YAML files", () => {
     expect(raw("bookmarks.yaml")).toContain(`comment: 127.0.0.1:${port}`);
     expect(raw("bookmarks.yaml")).toContain("# Keep this comment");
     expect(first.pending).toEqual([]);
-    discoveryAction({ action: "undoComments", revision: revision() });
+    await discoveryAction({ action: "undoComments", revision: revision() });
     await scanDiscovery(Date.now(), { force: true });
     expect(raw("bookmarks.yaml")).not.toContain("comment:");
     expect(raw("bookmarks.yaml")).toContain("spdpageCommentOverride: true");
@@ -92,7 +129,7 @@ describe("discovery with YAML files", () => {
     expect(raw("bookmarks.yaml")).toContain("spdpageDiscoveryId:");
     writeFileSync(source, "{ broken");
     const failure = await scanDiscovery(Date.now(), { force: true });
-    expect(failure.last.status).toBe("invalidSource");
+    expect(failure.last.status).toBe("sourceFormat");
     expect(raw("bookmarks.yaml")).toContain("photos.example.test");
   });
   it("archives only managed items after repeated healthy absence and restores their YAML", async () => {
@@ -115,7 +152,7 @@ describe("discovery with YAML files", () => {
     expect(archived.archive).toHaveLength(1);
     expect(raw("bookmarks.yaml")).not.toContain("photos.example.test");
     expect(raw("bookmarks.yaml")).toContain("manual.example.test");
-    discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
+    await discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
     expect(raw("bookmarks.yaml")).toContain("photos.example.test");
   });
   it("starts cleanup over when exports stopped between scans and reports expired data", async () => {
@@ -166,11 +203,59 @@ describe("discovery with YAML files", () => {
     expect(archived.archive).toHaveLength(1);
     expect(raw("services.yaml")).toContain("Preserve me");
     expect(raw("services.yaml")).not.toContain("type: netdata");
-    discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
+    await discoveryAction({ action: "restore", id: archived.archive[0].id, revision: revision() });
     expect(raw("services.yaml")).toContain("type: netdata");
     expect(raw("services.yaml")).toContain("Preserve me");
   });
 
+  it("notifies once per Caddy failure and keeps proposals when outbound bookmark alerts are off", async () => {
+    const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
+    const { saveAlerts } = await import("./alerts");
+    const sent = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url, init) => {
+        sent.push(JSON.parse(init.body).content);
+        return new Response("{}", { status: 200 });
+      }),
+    );
+    try {
+      saveAlerts({
+        events: { bookmark: false, widgetAvailable: false, widgetAdded: true, scanError: true },
+        discord: { on: true, url: "https://discord.com/api/webhooks/123/fake" },
+      });
+      saveDiscovery({ enabled: true });
+      const now = Date.now();
+      writeFileSync(source, "{ malformed secret");
+      await scanDiscovery(now, { force: true });
+      delete globalThis.__spdpage;
+      await scanDiscovery(now + 1, { force: true });
+      expect(sent).toHaveLength(1);
+      expect(sent[0]).toContain("Caddy");
+      expect(sent[0]).not.toContain("secret");
+      writeFileSync(source, JSON.stringify(caddy("netdata.example.test")));
+      const result = await scanDiscovery(now + 2, { force: true, addAll: true });
+      expect(sent).toHaveLength(1);
+      const notice = result.notices[0];
+      await discoveryAction({
+        action: "addWidget",
+        id: notice.id,
+        expectedUrl: notice.proposal.url,
+        group: "Test",
+        revision: result.revision,
+      });
+      expect(sent[1]).toContain("Widget added");
+      expect(sent[1]).not.toContain("127.0.0.1");
+      delete globalThis.__spdpage;
+      await scanDiscovery(now + 3, { force: true });
+      expect(sent).toHaveLength(2);
+      rmSync(source);
+      await scanDiscovery(now + 4, { force: true });
+      expect(sent).toHaveLength(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("sends one notification per configured channel after saving, and no duplicates after a restart", async () => {
     const { saveDiscovery, scanDiscovery } = await import("./discovery");
     const { saveAlerts } = await import("./alerts");
@@ -222,7 +307,7 @@ describe("discovery safeguards", () => {
     expect(first.conversions).toHaveLength(1);
     expect(first.notices).toEqual([]);
     expect(raw("bookmarks.yaml")).not.toContain("https://photos");
-    discoveryAction({ action: "convert", ...first.conversions[0], revision: first.revision });
+    await discoveryAction({ action: "convert", ...first.conversions[0], revision: first.revision });
     expect(raw("bookmarks.yaml")).toContain(`Backup · 127.0.0.1:${port}`);
     expect(raw("bookmarks.yaml")).toContain("https://photos.example.test");
     expect((await scanDiscovery(Date.now(), { force: true })).conversions).toEqual([]);
@@ -252,9 +337,9 @@ describe("discovery safeguards", () => {
     writeFileSync(source, JSON.stringify(updated));
     const current = await scanDiscovery(now + 1, { force: true });
     expect(current.notices[0].proposal.url).toBe("http://127.0.0.1:1");
-    expect(() => discoveryAction({ ...request, revision: current.revision })).toThrow();
+    await expect(discoveryAction({ ...request, revision: current.revision })).rejects.toThrow();
     expect(raw("services.yaml")).toBe("[]\n");
-    const result = discoveryAction({
+    const result = await discoveryAction({
       ...request,
       revision: current.revision,
       expectedUrl: current.notices[0].proposal.url,
@@ -270,7 +355,7 @@ describe("discovery safeguards", () => {
     writeFileSync(source, JSON.stringify(caddy("netdata.example.test")));
     saveDiscovery({ enabled: true });
     const added = await scanDiscovery(Date.now(), { force: true, addAll: true });
-    discoveryAction({ action: "rejectWidget", id: added.notices[0].id, revision: added.revision });
+    await discoveryAction({ action: "rejectWidget", id: added.notices[0].id, revision: added.revision });
     delete globalThis.__spdpage;
     const result = await scanDiscovery(Date.now(), { force: true });
     expect(result.notices[0].proposal).toBeNull();

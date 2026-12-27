@@ -37,7 +37,17 @@ export const text = {
   discoveryRestore: "Ripristina",
   discoveryHistory: "Cronologia scansioni",
   discovery_ok: "Scansione riuscita",
+  metricSources:
+    "Per CPU, RAM e utilizzo dei dischi sugli host remoti usa Beszel o Glances. In locale SPDpage vede solo le risorse accessibili. Monta i dischi aggiuntivi in sola lettura.",
+  alertSources:
+    "Imposta le soglie di temperatura e occupazione in Modifica → Host e dischi. SMART richiede Beszel o Scrutiny.",
+  discovery_sourceDenied: "Lettura del file Caddy negata. Verifica i permessi dell’utente SPDpage (UID e ACL).",
+  discovery_sourceMount:
+    "File Caddy assente o montaggio obsoleto. Controlla SPDPAGE_CADDY_CONFIG, monta il JSON in sola lettura e ricrea il contenitore.",
+  discovery_sourceSize: "Il file Caddy supera i 4 MiB.",
+  discovery_sourceChanged: "Il file Caddy è cambiato durante la lettura. Ripeti la scansione.",
   discovery_invalidSource: "Origine Caddy non valida o inaccessibile",
+  discovery_sourceFormat: "JSON Caddy non valido o struttura delle rotte non supportata.",
   discovery_staleSource: "Esportazione Caddy scaduta. Controlla il servizio di esportazione.",
   discovery_emptySource: "Origine Caddy vuota",
   discovery_invalidDashboard: "Configurazione dashboard non valida",
@@ -287,10 +297,21 @@ export const text = {
   coveredHelp:
     "Queste voci del vecchio Homepage si vedono solo nel tema Classico, o quando Host è su Classico nelle impostazioni. Nel nuovo aspetto le stesse cose sono nel pannello degli host, che si imposta qui:",
   alerts: "Notifiche",
-  alertsHelp:
-    "Un messaggio quando qualcosa non va in un host. Controllo ogni minuto, anche senza pagine aperte. I limiti di temperatura e dischi si impostano in ogni host.",
+  alertsHelp: "Un messaggio quando qualcosa non va in un host. Controllo ogni minuto, anche senza pagine aperte.",
   alertsNow: "Problemi attuali",
   alertsWhen: "Quando",
+  alertOn_cpu: "Utilizzo elevato della CPU",
+  alertOn_ram: "Utilizzo elevato della RAM",
+  alertLimit_cpu: "Soglia CPU (%)",
+  alertLimit_ram: "Soglia RAM (%)",
+  alertOn_bookmark: "Segnalibro aggiunto",
+  alertOn_widgetAvailable: "Widget disponibile",
+  alertOn_widgetAdded: "Widget aggiunto",
+  alertOn_converted: "Indirizzo sostituito con un nome DNS",
+  alertOn_archived: "Applicazione archiviata",
+  alertOn_scanError: "Scansione o salvataggio non riuscito",
+  alertDiscoveryHelp:
+    "I filtri valgono per tutti i canali attivi. Non modificano la dashboard o le regole di automazione.",
   alertOn_offline: "Un host non risponde",
   alertOn_temperature: "La temperatura raggiunge il limite",
   alertOn_disk: "Un disco supera il limite",
@@ -415,6 +436,10 @@ export const text = {
   family_weather: "Meteo (dai widget di intestazione)",
   family_search: "Ricerca sul web",
   family_details: "Numeri ed elenchi sui riquadri",
+  familyLayout: "Ordine e aspetto dei riquadri",
+  familyLayoutHelp:
+    "Usa le frecce per spostare sezioni e riquadri. La matita modifica il riquadro solo in questa pagina.",
+  familyResetOrder: "Ripristina ordine",
   familyTiles: "Riquadri e segnalibri",
   familyTilesHelp: "Attiva ciò che questa pagina mostra. Ciò che disattivi in Principale si vede solo qui.",
   familyHere: "Qui",

@@ -1,6 +1,6 @@
-import { forPage } from "spdpage/family";
+import { familyView } from "spdpage/family";
 import { lookOfFile } from "spdpage/server/config-edit";
-import { requireEdit } from "spdpage/server/edit-access";
+import { canEdit, requireEdit } from "spdpage/server/edit-access";
 import { deletePage, readPages, savePage } from "spdpage/server/family";
 import { withAuth } from "utils/auth";
 import { bookmarksResponse, servicesResponse } from "utils/config/api-response";
@@ -27,11 +27,18 @@ async function handler(req, res) {
   if (req.method === "POST") return change(req, res);
   if (req.method !== "GET") return res.status(405).end();
   const { page: slug } = req.query;
-  if (slug === undefined) return res.json({ pages: readPages() });
+  if (slug === undefined) {
+    const pages = readPages();
+    if (req.query.edit === "1") {
+      if (!canEdit(req)) return res.status(401).json({ error: "locked" });
+      return res.json({ pages });
+    }
+    return res.json({ pages: pages.map(({ slug: address, name }) => ({ slug: address, name })) });
+  }
   const page = readPages().find((item) => item.slug === slug);
   if (!page) return res.status(404).json({ error: "missing" });
   const [services, bookmarks] = await Promise.all([servicesResponse(), bookmarksResponse()]);
-  return res.json({ page, services: forPage(services, slug), bookmarks: forPage(bookmarks, slug) });
+  return res.json(familyView(page, services, bookmarks));
 }
 
 export default withAuth(handler);

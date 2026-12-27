@@ -2,8 +2,8 @@ import { readFileSync } from "fs";
 import { connect, isIP } from "net";
 import { join } from "path";
 
-import { activeDiscoveryChannels, sendDiscoveryAlert } from "./alerts";
-import { readCaddy, sourceConfigured } from "./caddy-source";
+import { discoveryDelivery, sendDiscoveryAlert } from "./alerts";
+import { readCaddy, sourceConfigured, sourceErrors } from "./caddy-source";
 import { editDiscovery, overview } from "./config-edit";
 import { revision, writeFiles } from "./config-files";
 import { enrichApplications, readEnrichment } from "./discovery-enrichment";
@@ -249,6 +249,13 @@ function addWidget(edit, record, group, supplied = {}) {
   return true;
 }
 
+// Keep delivery-only events separate from the editable bookmark suggestions in the GUI.
+function enqueue(next, type, name) {
+  const notice = { name, ...discoveryDelivery([type]) };
+  if (!Object.keys(notice.delivery).length) return;
+  next.outbox = [notice, ...(next.outbox ?? [])].slice(0, 100);
+}
+
 function applyScan(edit, result, snapshot, current, config, now) {
   const { state: next, actions } = result;
   fillComments(edit.inventory(), snapshot.applications);
@@ -304,7 +311,10 @@ function applyScan(edit, result, snapshot, current, config, now) {
         name: record.name,
         group,
         widget: record.widget?.type ?? null,
-        delivery: Object.fromEntries(activeDiscoveryChannels().map((channel) => [channel, { tries: 0 }])),
+        ...discoveryDelivery([
+          "bookmark",
+          ...(record.widget ? [record.widgetDecision === "accepted" ? "widgetAdded" : "widgetAvailable"] : []),
+        ]),
       });
     } else if (action.type === "archive") {
       record.archive = edit.inventory().flatMap((entry) => {
@@ -312,6 +322,7 @@ function applyScan(edit, result, snapshot, current, config, now) {
         if (entry.managedWidget === record.id) return [entry.takeWidget()].filter(Boolean);
         return [];
       });
+      if (record.archive.length) enqueue(next, "archived", record.name);
     }
   }
   next.notices = next.notices.slice(0, 100);
@@ -319,7 +330,7 @@ function applyScan(edit, result, snapshot, current, config, now) {
 }
 
 async function deliver(next) {
-  for (const notice of next.notices) {
+  for (const notice of [...(next.outbox ?? []), ...next.notices]) {
     for (const [channel, item] of Object.entries(notice.delivery ?? {})) {
       if (item.done || item.tries >= 3 || (item.last && Date.now() - item.last < 60_000)) continue;
       // Record the attempt before sending. An interrupted HTTP request has an unknown outcome and is not retried.
@@ -331,6 +342,12 @@ async function deliver(next) {
       if (problem) item.done = false;
       saveState(next);
     }
+  }
+  if (next.outbox?.length) {
+    next.outbox = next.outbox.filter((notice) =>
+      Object.values(notice.delivery).some((item) => !item.done && item.tries < 3),
+    );
+    saveState(next);
   }
 }
 
@@ -435,26 +452,29 @@ export async function scanDiscovery(now = Date.now(), { force = false, add, addA
       ...(Object.values(health.host).includes(false) ? { hostOffline: true } : {}),
       ...(!snapshot.complete ? { partial: true } : {}),
     });
+    // Never retry a stale scan error after the source has recovered.
+    if (result.outbox) result.outbox = result.outbox.filter((notice) => !notice.types.includes("scanError"));
     saveChanges(changes, result);
     run.first = false;
     await deliver(result);
   } catch (error) {
     const failed = state();
     resetAbsence(failed);
+    if (!failed.last || failed.last.status === "ok") enqueue(failed, "scanError");
     boundedHistory(failed, {
       at: now,
-      status: ["invalidSource", "staleSource", "emptySource", "invalidDashboard", "noSource"].includes(error.message)
-        ? error.message
-        : "scanFailed",
+      status:
+        sourceErrors.includes(error.message) || error.message === "invalidDashboard" ? error.message : "scanFailed",
     });
     saveState(failed);
+    await deliver(failed);
   } finally {
     run.busy = false;
   }
   return force ? publicDiscovery() : null;
 }
 
-export function discoveryAction(input) {
+export async function discoveryAction(input) {
   if (runtime().busy || input.revision !== revision()) throw new EditError("changed");
   const next = state();
   const record = next.records[input.id];
@@ -483,6 +503,7 @@ export function discoveryAction(input) {
       if (edit.inventory().some((other) => other.kind === entry.kind && record.aliases.includes(hostname(other.href))))
         throw new EditError("exists");
       entry.set("href", record.url);
+      enqueue(next, "converted", entry.name);
       if (!entry.data.comment) {
         entry.set("comment", record.upstream.address);
         entry.set("spdpageAutoComment", record.upstream.address);
@@ -537,10 +558,20 @@ export function discoveryAction(input) {
       record.widget.url === input.expectedUrl &&
       !record.widgetDecision &&
       addWidget(edit, record, typeof input.group === "string" ? input.group.trim().slice(0, 120) : "", input.values)
-    )
+    ) {
       record.widgetDecision = "accepted";
-    else throw new EditError("shape");
+      enqueue(next, "widgetAdded", record.name);
+    } else throw new EditError("shape");
   });
   saveChanges(changes, next);
+  if (next.outbox?.length) {
+    const run = runtime();
+    run.busy = true;
+    try {
+      await deliver(next);
+    } finally {
+      run.busy = false;
+    }
+  }
   return publicDiscovery();
 }

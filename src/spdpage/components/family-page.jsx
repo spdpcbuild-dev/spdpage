@@ -71,9 +71,10 @@ function Tiles({ group, details }) {
         <ul className="sp-tiles services-list">
           {group.services.map((service) => (
             <Item
-              key={service.name}
-              service={details ? service : { ...service, widgets: [], showStats: false }}
-              groupName={group.name}
+              key={JSON.stringify([service.familyGroup ?? group.name, service.name])}
+              displayName={service.familyLabel}
+              service={(service.familyDetails ?? details) ? service : { ...service, widgets: [], showStats: false }}
+              groupName={service.familyGroup ?? group.name}
             />
           ))}
         </ul>
@@ -100,7 +101,7 @@ function Links({ group, target }) {
           ) : (
             <i>{bookmark.abbr || bookmark.name.slice(0, 2)}</i>
           )}
-          <span>{bookmark.name}</span>
+          <span>{bookmark.familyLabel ?? bookmark.name}</span>
         </a>
       ))}
     </div>
@@ -133,7 +134,7 @@ function Content({ settings, weather, ...first }) {
     if (![...classList].some((name) => name.startsWith("theme-"))) classList.add("theme-slate");
   }, [theme]);
 
-  const groups = [...services, ...bookmarks];
+  const groups = [...services, ...bookmarks].sort((a, b) => (a.familyPosition ?? 0) - (b.familyPosition ?? 0));
   return (
     <>
       <Head>

@@ -5,7 +5,8 @@ import { useEditor } from "../editor-context";
 import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
-import { Field, Select } from "./fields";
+import { BooleanField, Field, Select } from "./fields";
+import Toggle from "./toggle";
 
 const url = "/api/spdpage/discovery";
 const json = (method, body) => ({
@@ -44,17 +45,26 @@ function WidgetProposal({ proposal, group, groups, run }) {
       )}
       {fields
         .filter(({ name }) => name !== "url")
-        .map(({ name, secret, optional, example }) => (
-          <Field
-            key={name}
-            label={text(name)}
-            value={values[name] ?? ""}
-            type={secret ? "password" : "text"}
-            required={!optional}
-            placeholder={example}
-            onChange={(value) => setValues((before) => ({ ...before, [name]: value }))}
-          />
-        ))}
+        .map(({ name, secret, optional, example, kind }) =>
+          kind === "boolean" && !secret ? (
+            <BooleanField
+              key={name}
+              label={text(name)}
+              value={values[name] ?? ""}
+              onChange={(value) => setValues((before) => ({ ...before, [name]: value }))}
+            />
+          ) : (
+            <Field
+              key={name}
+              label={text(name)}
+              value={values[name] ?? ""}
+              type={secret ? "password" : "text"}
+              required={!optional}
+              placeholder={example}
+              onChange={(value) => setValues((before) => ({ ...before, [name]: value }))}
+            />
+          ),
+        )}
       <div className="sp-row">
         <button type="submit" className="sp-button">
           {text("discoveryAddWidget")}
@@ -113,16 +123,15 @@ export default function DiscoveryView() {
   if (!settings || !info) return message ? <p role="alert">{text(message)}</p> : null;
   const set = (key) => (value) => setSettings((before) => ({ ...before, [key]: value }));
   const check = (key) => (
-    <label key={key} className="sp-check">
-      <input
-        type="checkbox"
-        checked={settings[key]}
-        aria-describedby={key === "enabled" && !info.configured ? "sp-discovery-source" : undefined}
-        disabled={busy || (key === "enabled" && !info.configured && !settings.enabled)}
-        onChange={(event) => set(key)(event.target.checked)}
-      />
+    <Toggle
+      key={key}
+      checked={settings[key]}
+      aria-describedby={key === "enabled" && !info.configured ? "sp-discovery-source" : undefined}
+      disabled={busy || (key === "enabled" && !info.configured && !settings.enabled)}
+      onChange={set(key)}
+    >
       {text(`discovery_${key}`)}
-    </label>
+    </Toggle>
   );
   const field = (key, min, max) => (
     <Field
@@ -205,7 +214,11 @@ export default function DiscoveryView() {
           {text("discoveryUndoComments")}
         </button>
       </div>
-      {info.last && <p role="status">{summary(info.last)}</p>}
+      {info.last && (
+        <p role="status" className={info.last.status === "ok" ? undefined : "sp-alert"}>
+          {summary(info.last)}
+        </p>
+      )}
       {info.pending.length > 0 && (
         <>
           <h3>{text("discoveryPending")}</h3>

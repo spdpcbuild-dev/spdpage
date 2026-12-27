@@ -37,7 +37,18 @@ export const text = {
   discoveryRestore: "Restaurar",
   discoveryHistory: "Historial de escaneos",
   discovery_ok: "Escaneo correcto",
+  metricSources:
+    "Para ver la CPU, la RAM y el uso de disco de equipos remotos, usa Beszel o Glances. En local solo se ven los recursos accesibles para SPDpage. Monta los discos adicionales en modo de solo lectura.",
+  alertSources:
+    "Configura los umbrales de temperatura y espacio usado en Editar → Equipos y discos. SMART requiere Beszel o Scrutiny.",
+  discovery_sourceDenied:
+    "Sin permiso para leer el archivo de Caddy. Comprueba los permisos del usuario de SPDpage (UID y ACL).",
+  discovery_sourceMount:
+    "Falta el archivo de Caddy o el montaje está desactualizado. Comprueba SPDPAGE_CADDY_CONFIG, monta el JSON en modo de solo lectura y vuelve a crear el contenedor.",
+  discovery_sourceSize: "El archivo de Caddy supera los 4 MiB.",
+  discovery_sourceChanged: "El archivo de Caddy cambió durante la lectura. Repite el análisis.",
   discovery_invalidSource: "Origen Caddy inválido o inaccesible",
+  discovery_sourceFormat: "JSON de Caddy no válido o estructura de rutas no compatible.",
   discovery_staleSource: "La exportación de Caddy ha caducado. Comprueba el exportador.",
   discovery_emptySource: "Origen Caddy vacío",
   discovery_invalidDashboard: "Configuración del panel inválida",
@@ -289,9 +300,21 @@ export const text = {
     "Estas entradas del antiguo Homepage solo se ven en el tema Clásico o cuando Equipos está en Clásico en los ajustes. En el nuevo aspecto muestra lo mismo el panel de equipos, que se configura aquí:",
   alerts: "Notificaciones",
   alertsHelp:
-    "Un mensaje cuando algo va mal en un equipo. Se comprueba cada minuto, también sin ninguna página abierta. Los límites de temperatura y discos se fijan en cada equipo.",
+    "Un mensaje cuando algo va mal en un equipo. Se comprueba cada minuto, también sin ninguna página abierta.",
   alertsNow: "Problemas ahora",
   alertsWhen: "Cuándo",
+  alertOn_cpu: "Uso alto de CPU",
+  alertOn_ram: "Uso alto de RAM",
+  alertLimit_cpu: "Umbral de CPU (%)",
+  alertLimit_ram: "Umbral de RAM (%)",
+  alertOn_bookmark: "Marcador añadido",
+  alertOn_widgetAvailable: "Widget disponible",
+  alertOn_widgetAdded: "Widget añadido",
+  alertOn_converted: "Dirección cambiada a DNS",
+  alertOn_archived: "Aplicación archivada",
+  alertOn_scanError: "Error al analizar o guardar",
+  alertDiscoveryHelp:
+    "Los filtros se aplican a todos los canales activos. No cambian el panel ni las reglas de automatización.",
   alertOn_offline: "Un equipo no responde",
   alertOn_temperature: "La temperatura alcanza su límite",
   alertOn_disk: "Un disco supera su límite",
@@ -416,6 +439,10 @@ export const text = {
   family_weather: "Tiempo (de los widgets de cabecera)",
   family_search: "Buscador web",
   family_details: "Números y listas en los mosaicos",
+  familyLayout: "Orden y aspecto de los mosaicos",
+  familyLayoutHelp:
+    "Usa las flechas para mover secciones y mosaicos. El lápiz permite editar el mosaico solo en esta página.",
+  familyResetOrder: "Restablecer el orden",
   familyTiles: "Mosaicos y marcadores",
   familyTilesHelp: "Activa lo que muestra esta página. Lo que desactives en Principal se verá solo aquí.",
   familyHere: "Aquí",

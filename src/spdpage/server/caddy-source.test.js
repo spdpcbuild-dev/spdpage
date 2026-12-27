@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { closeSync, mkdtempSync, openSync, rmSync, writeFileSync } from "fs";
+import { tmpdir } from "os";
+import { join } from "path";
 
-import { parseCaddy } from "./caddy-source";
+import { describe, expect, it, vi } from "vitest";
+
+import { parseCaddy, readCaddy } from "./caddy-source";
 
 const proxy = (dial) => ({ handler: "reverse_proxy", upstreams: [{ dial }] });
 const route = (host, handle) => ({ match: [{ host: [host] }], handle: [handle] });
@@ -53,4 +57,21 @@ describe("Caddy discovery adapter", () => {
     expect(() => parseCaddy({ apps: {} })).toThrow("invalidSource");
     expect(() => parseCaddy(config({ match: [], handle: null }))).toThrow("invalidSource");
   });
+});
+
+it.runIf(process.platform === "linux")("rejects a stale single-file mount after its inode was unlinked", () => {
+  const dir = mkdtempSync(join(tmpdir(), "spdpage-mount-"));
+  const file = join(dir, "snapshot.json");
+  writeFileSync(file, JSON.stringify(config(route("one.example.test", proxy("192.0.2.1:80")))));
+  const fd = openSync(file, "r");
+  try {
+    vi.stubEnv("SPDPAGE_CADDY_CONFIG", `/proc/self/fd/${fd}`);
+    expect(readCaddy().applications).toHaveLength(1);
+    rmSync(file);
+    expect(() => readCaddy()).toThrow("sourceMount");
+  } finally {
+    vi.unstubAllEnvs();
+    closeSync(fd);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -1027,11 +1027,15 @@ html:not(.spdpage) {
   .sp-panel[data-side="none"] > .sp-stretch {
     z-index: 5;
   }
-  .sp-panel[data-side="none"] .sp-grip {
-    position: sticky;
-    top: -18px;
-    z-index: 4;
-    background: rgb(var(--sp-solid));
+  .sp-editor[data-side="none"] > .sp-grip {
+    flex: none;
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgb(var(--sp-line));
+  }
+  .sp-editor[data-side="none"] > .sp-panel-scroll {
+    border-radius: 0 0 16px 16px;
+    scroll-padding-block: 12px 80px;
   }
   [data-sp-snap]::after {
     content: "";
@@ -2002,21 +2006,29 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
 }
-.sp-checks label,
-.sp-check {
+.sp-panel .sp-switch {
+  min-height: 44px;
+  max-width: 100%;
+  padding-block: 5px;
+}
+.sp-panel .sp-switch:disabled {
+  color: rgb(var(--sp-muted));
+  cursor: not-allowed;
+}
+.sp-switch:focus-visible {
+  outline: 2px solid rgb(var(--sp-accent));
+  outline-offset: 2px;
+}
+.sp-boolean {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 15px;
-  overflow-wrap: anywhere;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
 }
-.sp-panel input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  border-radius: 5px;
-  color: rgb(var(--sp-accent));
+.sp-boolean > .sp-switch {
+  flex: 1 1 130px;
 }
 .sp-save {
   position: sticky;
@@ -2545,11 +2557,7 @@ html.spdpage .sp-footer {
   place-items: center;
   width: 44px;
   height: 40px;
-  margin-left: -11px;
-}
-.sp-tick svg {
-  width: 22px;
-  height: 22px;
+  margin-left: -5px;
 }
 .sp-tick span {
   min-width: 0;
@@ -2638,13 +2646,8 @@ html.spdpage .sp-footer {
   padding-block: 6px;
   white-space: normal;
 }
-.sp-settings[data-page="discovery"] .sp-check {
-  padding-block: 6px;
+.sp-settings[data-page="discovery"] .sp-switch {
   margin-bottom: 6px;
-}
-.sp-settings[data-page="discovery"] .sp-check:has(input:disabled) {
-  color: rgb(var(--sp-muted));
-  cursor: not-allowed;
 }
 .sp-settings-page > :not(h3) ~ h3 {
   margin-top: 30px;
@@ -3125,10 +3128,40 @@ html.spdpage .sp-family .service-icon {
   justify-self: start;
   overflow-wrap: anywhere;
 }
-.sp-family-row input {
-  width: 22px;
-  height: 22px;
-  accent-color: rgb(var(--sp-accent));
+.sp-family-row .sp-switch {
+  width: 44px;
+  justify-content: center;
+}
+
+.sp-family-sort,
+.sp-family-sort > button,
+.sp-family-move {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-family-sort {
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(var(--sp-line));
+}
+.sp-family-sort > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.sp-family-sort > button {
+  flex: 1;
+  min-height: 44px;
+}
+.sp-family-sort > button svg,
+.sp-family-move {
+  flex: none;
+}
+.sp-family-order > div {
+  margin-bottom: 16px;
+}
+.sp-family-order .sp-help {
+  margin-block: 8px;
 }
 
 /* Bookmarks put in order */

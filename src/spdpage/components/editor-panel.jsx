@@ -30,10 +30,11 @@ import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
 import Access from "./access";
-import { Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
+import { BooleanField, Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import useMovePanel from "./move-panel";
 import { NoteForm, NoteList } from "./notes";
 import SortForm from "./sort-form";
+import Toggle from "./toggle";
 
 import { FIELDS, playerOf } from "widgets/battlenet/player";
 
@@ -307,7 +308,7 @@ function IconChoice({ icon, value, onChange, title }) {
   );
 }
 
-function IconField({ value, onChange, found, searching, onFind }) {
+export function IconField({ value, onChange, found, searching, onFind }) {
   const text = useText();
   const query = value.startsWith("/")
     ? ""
@@ -494,35 +495,20 @@ function WidgetFields({ widget, onChange }) {
             <SecretField key={option.name} label={label} value={value} onChange={(next) => set(option.name, next)} />
           );
         }
-        if (option.name === "extended") {
+        if (option.name === "extended")
           return (
-            <Select
+            <Toggle
               key={option.name}
-              label={text("tileLook")}
-              value={value === "true" ? "true" : ""}
-              options={[
-                ["", text("look_plain")],
-                ["true", text("look_more")],
-              ]}
-              onChange={(next) => set(option.name, next)}
-            />
+              checked={value === "true"}
+              onChange={(next) => set(option.name, next ? "true" : "")}
+            >
+              {text("look_more")}
+            </Toggle>
           );
-        }
-        if (option.kind === "boolean") {
+        if (option.kind === "boolean")
           return (
-            <Select
-              key={option.name}
-              label={label}
-              value={value}
-              options={[
-                ["", "–"],
-                ["true", "true"],
-                ["false", "false"],
-              ]}
-              onChange={(next) => set(option.name, next)}
-            />
+            <BooleanField key={option.name} label={label} value={value} onChange={(next) => set(option.name, next)} />
           );
-        }
         if (option.choices) {
           return (
             <Select
@@ -553,20 +539,16 @@ function WidgetFields({ widget, onChange }) {
           <p className="sp-hint">{text("fieldsHelp")}</p>
           <div className="sp-checks">
             {fieldsOf(widget, known).map((name) => (
-              <label key={name}>
-                <input
-                  type="checkbox"
-                  checked={(widget.fields ?? []).includes(name)}
-                  onChange={(event) => {
-                    const current = widget.fields ?? [];
-                    onChange({
-                      ...widget,
-                      fields: event.target.checked ? [...current, name] : current.filter((item) => item !== name),
-                    });
-                  }}
-                />
+              <Toggle
+                key={name}
+                checked={(widget.fields ?? []).includes(name)}
+                onChange={(next) => {
+                  const current = widget.fields ?? [];
+                  onChange({ ...widget, fields: next ? [...current, name] : current.filter((item) => item !== name) });
+                }}
+              >
                 {added ? t(`${widget.type}.${name}`) : name}
-              </label>
+              </Toggle>
             ))}
           </div>
         </fieldset>
@@ -763,10 +745,9 @@ function GroupForm() {
     >
       <Field label={text("name")} value={name} required maxLength={120} onChange={setName} />
       <SectionIcon name={name} value={icon} onChange={setIcon} more />
-      <label className="sp-check">
-        <input type="checkbox" checked={folded} onChange={(event) => setFolded(event.target.checked)} />
+      <Toggle checked={folded} onChange={setFolded}>
         {text("collapsed")}
-      </label>
+      </Toggle>
       <SaveRow
         busy={busy}
         onDelete={async () => {
@@ -783,15 +764,12 @@ function LinksLook() {
   const { active, appearance, change, save, status } = useAppearance();
   const { data, run } = useEditor();
   const names = (
-    <Choice
-      label={text("linkNames")}
-      value={data.general.bookmarksStyle ?? ""}
-      options={[
-        ["", text("linkNames_on")],
-        ["icons", text("linkNames_off")],
-      ]}
-      onChange={(bookmarksStyle) => run({ action: "general", values: { bookmarksStyle } })}
-    />
+    <Toggle
+      checked={data.general.bookmarksStyle !== "icons"}
+      onChange={(next) => run({ action: "general", values: { bookmarksStyle: next ? "" : "icons" } })}
+    >
+      {text("linkNames")}
+    </Toggle>
   );
   if (!active) return names;
   const set = (values) => {
@@ -982,6 +960,7 @@ function HostList() {
   if (!data.hosts.length) {
     return (
       <>
+        <p className="sp-hint">{text("metricSources")}</p>
         {data.widgets.some((item) => ["resources", "glances"].includes(item.name)) && (
           <>
             <p className="sp-hint">{text("importHelp")}</p>
@@ -999,6 +978,7 @@ function HostList() {
   }
   return (
     <>
+      <p className="sp-hint">{text("metricSources")}</p>
       <Entries kind="hosts" items={data.hosts} page="host" />
       {data.hosts.length < maxHosts ? (
         <button type="button" className="sp-button" onClick={() => go({ page: "host" })}>
@@ -1186,15 +1166,9 @@ function HostForm() {
       }}
     >
       <Field label={text("name")} value={name} required maxLength={120} onChange={setName} />
-      <Select
-        label={text("hostShow")}
-        value={main.folded === "true" ? "true" : ""}
-        options={[
-          ["", text("hostShown")],
-          ["true", text("hostFolded")],
-        ]}
-        onChange={set("folded")}
-      />
+      <Toggle checked={main.folded === "true"} onChange={(next) => set("folded")(next ? "true" : "")}>
+        {text("hostFolded")}
+      </Toggle>
       <Select
         label={text("hostType")}
         value={main.type}
@@ -1278,6 +1252,8 @@ export function FormFields({ fields, values, onChange }) {
       onChange: (next) => onChange(name, next),
     };
     if (secret) return <SecretField key={name} {...shared} />;
+    if (kind === "boolean" && ["", "true", "false", true, false].includes(shared.value))
+      return <BooleanField key={name} {...shared} />;
     const choices = kind === "boolean" ? ["true", "false"] : options;
     if (!choices) return <Field key={name} {...shared} placeholder={example} />;
     const known = shared.value === "" || choices.includes(shared.value) ? choices : [...choices, shared.value];
@@ -1554,6 +1530,7 @@ function HeaderForm() {
           )}
         </p>
       )}
+      {name === "resources" && <p className="sp-hint">{text("metricSources")}</p>}
       {form?.places && (
         <TownSearch
           onChoose={(place) =>
@@ -1589,14 +1566,18 @@ function HeaderForm() {
         />
       )}
       <TextArea label={text("more")} rows={form ? 3 : 10} value={extra} onChange={setExtra} />
-      <a className="sp-docs" href="https://gethomepage.dev/widgets/" target="_blank" rel="noreferrer">
+      <a
+        className="sp-docs"
+        href={
+          infoPages.includes(name)
+            ? `https://gethomepage.dev/widgets/info/${name}/`
+            : "https://gethomepage.dev/widgets/"
+        }
+        target="_blank"
+        rel="noreferrer"
+      >
         {text("docs")}
       </a>
-      {infoPages.includes(name) && (
-        <a className="sp-docs" href={`https://gethomepage.dev/widgets/info/${name}/`} target="_blank" rel="noreferrer">
-          {text("docs")}: {say(form?.title ?? name, text.language)}
-        </a>
-      )}
       <SaveRow
         busy={busy}
         onDelete={
@@ -1693,28 +1674,28 @@ export default function EditorPanel() {
         if (event.key === "Escape") close();
       }}
     >
-      <div className="sp-panel-scroll">
-        <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
-          {view.page !== "home" && (
-            <button
-              type="button"
-              className="sp-button sp-square"
-              aria-label={text("back")}
-              onClick={() => go({ page: back })}
-            >
-              <MdArrowBack />
-            </button>
-          )}
-          <h2>{view.entry?.title || (view.entry?.name ?? text(view.sorting ? "sortLinks" : title))}</h2>
-          {place.floating && (
-            <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
-              <MdOutlineViewSidebar />
-            </button>
-          )}
-          <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
-            <MdClose />
+      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
+        {view.page !== "home" && (
+          <button
+            type="button"
+            className="sp-button sp-square"
+            aria-label={text("back")}
+            onClick={() => go({ page: back })}
+          >
+            <MdArrowBack />
           </button>
-        </div>
+        )}
+        <h2>{view.entry?.title || (view.entry?.name ?? text(view.sorting ? "sortLinks" : title))}</h2>
+        {place.floating && (
+          <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
+            <MdOutlineViewSidebar />
+          </button>
+        )}
+        <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={close}>
+          <MdClose />
+        </button>
+      </div>
+      <div className="sp-panel-scroll">
         {error && (
           <p role="alert" className="sp-alert">
             {text(error.key)} {error.code === "yaml" && error.detail}

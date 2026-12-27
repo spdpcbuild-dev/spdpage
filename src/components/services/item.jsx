@@ -14,7 +14,7 @@ import SiteMonitor from "./site-monitor";
 import Status from "./status";
 import Widget from "./widget";
 
-export default function Item({ service, groupName, useEqualHeights }) {
+export default function Item({ service, groupName, useEqualHeights, displayName }) {
   const hasLink = service.href && service.href !== "#";
   const { settings } = useContext(SettingsContext);
   const showStats = service.showStats === false ? false : settings.showStats;
@@ -81,7 +81,7 @@ export default function Item({ service, groupName, useEqualHeights }) {
               className="flex-1 flex items-center justify-between rounded-r-md service-title-text"
             >
               <div className="flex-1 px-2 py-2 text-sm text-left z-10 service-name">
-                {service.name}
+                {displayName ?? service.name}
                 <p className="text-theme-500 dark:text-theme-300 text-xs font-light service-description">
                   {service.description}
                 </p>
@@ -90,7 +90,7 @@ export default function Item({ service, groupName, useEqualHeights }) {
           ) : (
             <div className="flex-1 flex items-center justify-between rounded-r-md service-title-text">
               <div className="flex-1 px-2 py-2 text-sm text-left z-10 service-name">
-                {service.name}
+                {displayName ?? service.name}
                 <p className="text-theme-500 dark:text-theme-300 text-xs font-light service-description">
                   {service.description}
                 </p>

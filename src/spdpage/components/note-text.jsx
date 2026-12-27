@@ -1,5 +1,5 @@
 // How a note is written: headings, bold, code, lists, boxes to tick and links. Nothing here is put in as HTML.
-import { MdCheckBox, MdCheckBoxOutlineBlank } from "react-icons/md";
+import Toggle from "./toggle";
 
 const box = /^\s*(?:[-*]\s+)?\[([ xX])\]\s?(.*)$/;
 const parts = /(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/;
@@ -27,15 +27,7 @@ export default function NoteText({ children, onTick }) {
       const done = mark !== " ";
       return (
         <div key={index} className="sp-tick" data-done={done}>
-          <button
-            type="button"
-            role="checkbox"
-            aria-checked={done}
-            aria-label={label}
-            onClick={() => onTick(index, line)}
-          >
-            {done ? <MdCheckBox /> : <MdCheckBoxOutlineBlank />}
-          </button>
+          <Toggle checked={done} aria-label={label} onChange={() => onTick(index, line)} />
           <span>
             <Words>{label}</Words>
           </span>

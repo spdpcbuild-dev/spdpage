@@ -27,6 +27,7 @@ export function normalizePage(value) {
   if (!slugPattern.test(slug)) return null;
   return {
     slug,
+    ...preferences(value),
     name:
       String(value.name ?? "")
         .trim()
@@ -37,6 +38,8 @@ export function normalizePage(value) {
 }
 
 export const newPage = {
+  order: [],
+  tiles: {},
   name: "",
   slug: "",
   ...lookOf(normalizeAppearance({})),
@@ -67,3 +70,64 @@ function sift(groups, wanted, keepEmpty) {
 
 export const forMain = (groups) => groups && sift(groups, onMain, true);
 export const forPage = (groups, slug) => sift(groups, (entry) => pagesOf(entry).includes(slug), false);
+
+// Use section and item names rather than YAML indices so main-page sorting cannot move a family's tiles.
+export const familyKey = (kind, ...names) => JSON.stringify([kind, ...names]);
+
+export function ordered(items, order = []) {
+  const ranks = new Map(order.map((key, index) => [key, index]));
+  return [...items].sort((a, b) => (ranks.get(a.key) ?? order.length) - (ranks.get(b.key) ?? order.length));
+}
+
+function preferences(value) {
+  const valid = (key) => typeof key === "string" && key.length <= 1024 && /^\["(?:services|bookmarks)",/.test(key);
+  const order = Array.isArray(value.order) ? [...new Set(value.order.filter(valid))].slice(0, 2000) : [];
+  const tiles = {};
+  for (const [key, item] of Object.entries(value.tiles ?? {}).slice(0, 2000)) {
+    if (!valid(key) || !item || typeof item !== "object") continue;
+    const own = {};
+    if (typeof item.label === "string" && item.label.trim()) own.label = item.label.trim().slice(0, 120);
+    if (typeof item.icon === "string" && item.icon.trim()) own.icon = item.icon.trim().slice(0, 500);
+    if (typeof item.description === "string" && item.description.trim())
+      own.description = item.description.trim().slice(0, 240);
+    if (typeof item.details === "boolean") own.details = item.details;
+    if (Object.keys(own).length) tiles[key] = own;
+  }
+  return { order, tiles };
+}
+
+// Apply customisations only after filtering membership. Never send hidden tile preferences to a family page.
+export function familyView({ order = [], tiles = {}, ...page }, services, bookmarks) {
+  const ranks = new Map(order.map((key, index) => [key, index]));
+  const section = (kind, group) => {
+    const path = [group.name];
+    const rank = ranks.get(familyKey(kind, ...path)) ?? order.length;
+    const collect = (current, names) => [
+      ...(current[kind] ?? []).map((item) => ({
+        key: familyKey(kind, ...names, item.name),
+        item,
+        groupName: current.name,
+      })),
+      ...(current.groups ?? []).flatMap((child) => collect(child, [...names, child.name])),
+    ];
+    const items = collect(group, path);
+    if (!items.some(({ key }) => ranks.has(key) || tiles[key])) return { ...group, familyPosition: rank };
+    const sorted = ordered(items, order).map(({ key, item, groupName }) => {
+      const own = tiles[key] ?? {};
+      return {
+        ...item,
+        familyGroup: groupName,
+        ...(own.label && { familyLabel: own.label }),
+        ...(own.icon && { icon: own.icon }),
+        ...(own.description && { description: own.description }),
+        ...(typeof own.details === "boolean" && { familyDetails: own.details }),
+      };
+    });
+    return { ...group, familyPosition: rank, [kind]: sorted, groups: [] };
+  };
+  return {
+    page,
+    services: forPage(services, page.slug).map((group) => section("services", group)),
+    bookmarks: forPage(bookmarks, page.slug).map((group) => section("bookmarks", group)),
+  };
+}

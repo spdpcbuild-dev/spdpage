@@ -2,6 +2,8 @@ import { useId, useState } from "react";
 
 import useText from "../text";
 
+import Toggle from "./toggle";
+
 export const isMarked = (value) => /^__SPDPAGE_SECRET_\d+__$/.test(value ?? "");
 
 export function Field({ label, help, value, onChange, ...rest }) {
@@ -149,5 +151,33 @@ export function SaveUndo({ form, busy }) {
         </div>
       )}
     </>
+  );
+}
+
+// An omitted YAML property inherits the widget default, which may differ from explicit false.
+export function BooleanField({ label, value, onChange }) {
+  const text = useText();
+  const inherited = value === "" || value == null;
+  const id = useId();
+  return (
+    <div className="sp-boolean">
+      <Toggle
+        checked={value === "true" || value === true}
+        onChange={(next) => onChange(String(next))}
+        aria-describedby={inherited ? id : undefined}
+      >
+        {label}
+      </Toggle>
+      <button
+        id={id}
+        type="button"
+        className="sp-button"
+        disabled={inherited}
+        onClick={() => onChange("")}
+        aria-label={`${text("asDefault")}: ${label}`}
+      >
+        {text("asDefault")}
+      </button>
+    </div>
   );
 }

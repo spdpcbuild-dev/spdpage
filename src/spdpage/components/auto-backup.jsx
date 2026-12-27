@@ -7,6 +7,7 @@ import useText from "../text";
 
 import { Choice, Field, Select } from "./fields";
 import { size } from "./hosts";
+import Toggle from "./toggle";
 
 const url = "/api/spdpage/auto-backup";
 const SAVED = "__saved__";
@@ -100,10 +101,9 @@ export default function AutoBackup({ onSave, onRestore }) {
           store(settings, settings.password === data.settings.password ? data.settings : null);
         }}
       >
-        <label className="sp-check">
-          <input type="checkbox" checked={settings.on} onChange={({ target }) => set({ on: target.checked })} />
+        <Toggle checked={settings.on} onChange={(on) => set({ on })}>
           {text("autoBackupOn")}
-        </label>
+        </Toggle>
         {settings.on && (
           <>
             <Choice

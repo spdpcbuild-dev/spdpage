@@ -28,7 +28,7 @@ describe("the text of a note", () => {
   it("ticks", () => {
     const onTick = vi.fn();
     const { container } = renderWithProviders(<NoteText onTick={onTick}>{"a\n- [ ] milk"}</NoteText>);
-    fireEvent.click(container.querySelector("[role=checkbox]"));
+    fireEvent.click(container.querySelector("[role=switch]"));
     expect(onTick).toHaveBeenCalledWith(1, "- [ ] milk");
     expect(toggled("- [ ] milk")).toBe("- [x] milk");
     expect(toggled("[X] milk")).toBe("[ ] milk");

@@ -138,6 +138,78 @@ describe("notifications", () => {
     expect(alertStatus().problem).toEqual({});
   });
 
+  it("keeps the existing host filters and makes CPU and RAM thresholds opt-in", async () => {
+    const { checkAlerts, saveAlerts, readAlerts } = await import("./alerts");
+    saveAlerts({ ...on(), minutes: 1, events: { disk: false } });
+    const busy = host({ cpu: 96, memoryUsed: 15 });
+    await checkAlerts([busy], start);
+    expect(got).toHaveLength(0);
+    saveAlerts({ events: { cpu: true, ram: true }, thresholds: { cpu: 95, ram: "92" } });
+    expect(readAlerts()).toMatchObject({ events: { disk: false, bookmark: true }, thresholds: { cpu: 95, ram: 92 } });
+    await checkAlerts([busy], start + MINUTE);
+    expect(got[0].message).toContain("CPU 96% (limit 95%)");
+    expect(got[0].message).toContain("RAM 93% (limit 92%)");
+    await checkAlerts([host({ cpu: null, memoryUsed: null })], start + 2 * MINUTE);
+    expect(got).toHaveLength(1);
+    saveAlerts({ events: { ram: false } });
+    await checkAlerts([host()], start + 3 * MINUTE);
+    expect(got[1].message).toContain("CPU back to normal");
+    expect(got[1].message).not.toContain("RAM");
+  });
+
+  it("drops retries for disabled categories after restart while preserving other messages", async () => {
+    const { checkAlerts, saveAlerts } = await import("./alerts");
+    saveAlerts({ ...on(), minutes: 1, events: { cpu: true, ram: true } });
+    answer = 500;
+    const busy = host({ cpu: 99, memoryUsed: 16 });
+    await checkAlerts([busy], start);
+    saveAlerts({ events: { cpu: false } });
+    delete globalThis.__spdpage;
+    answer = 200;
+    await checkAlerts([busy], start + MINUTE);
+    expect(got).toHaveLength(2);
+    expect(got[1].message).toContain("RAM");
+    expect(got[1].message).not.toContain("CPU");
+  });
+
+  it("filters bookmark and widget messages independently including queued retries", async () => {
+    const { saveAlerts, sendDiscoveryAlert, discoveryDelivery } = await import("./alerts");
+    saveAlerts({ ...on(), events: { bookmark: false } });
+    const make = () => ({
+      name: "Photos",
+      group: "Media",
+      widget: "netdata",
+      ...discoveryDelivery(["bookmark", "widgetAvailable"]),
+    });
+    const notice = make();
+    await sendDiscoveryAlert("ntfy", notice);
+    expect(got[0].message).toBe("Widget available: netdata");
+    saveAlerts({ events: { bookmark: true, widgetAvailable: false } });
+    await sendDiscoveryAlert("ntfy", notice);
+    expect(got).toHaveLength(1);
+    await sendDiscoveryAlert("ntfy", make());
+    expect(got[1].message).toBe("Discovered: Photos\nAdded to: Media");
+  });
+
+  it("does not resend a successful Discord message when only ntfy failed", async () => {
+    const { checkAlerts, saveAlerts } = await import("./alerts");
+    saveAlerts({ ...on(), minutes: 1, discord: { on: true, url: "https://discord.com/api/webhooks/123/fake" } });
+    const calls = [];
+    vi.stubGlobal("fetch", async (url) => {
+      calls.push(url);
+      return new Response("{}", { status: url === base && calls.length === 1 ? 500 : 200 });
+    });
+    try {
+      await checkAlerts([host({ online: false })], start);
+      delete globalThis.__spdpage;
+      await checkAlerts([host({ online: false })], start + MINUTE);
+      expect(calls.filter((url) => url === base)).toHaveLength(2);
+      expect(calls.filter((url) => url.includes("discord.com"))).toHaveLength(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("never gives tokens to the browser and checks the fields", async () => {
     const { publicAlerts, readAlerts, saveAlerts, testAlert } = await import("./alerts");
     saveAlerts(on());

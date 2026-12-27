@@ -4,7 +4,7 @@ import { join } from "path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { forMain, forPage, freeSlug, normalizePage, slugOf } from "spdpage/family";
+import { familyKey, familyView, forMain, forPage, freeSlug, normalizePage, slugOf } from "spdpage/family";
 
 let folder;
 let edit;
@@ -157,6 +157,62 @@ describe("pages of the family", () => {
     files.undo();
     expect(get("services.yaml")).toBe(services);
     expect(() => change({ action: "importPage", slug: "dom", files: { services: "a: [" } })).toThrow();
+  });
+
+  it("persists independent order and tile settings without editing the dashboard or exposing hidden tiles", () => {
+    const showOn = "home,kids";
+    const original = [
+      {
+        name: "Media",
+        services: [{ name: "Player", showOn }, { name: "Private" }],
+        groups: [{ name: "Other", services: [{ name: "Radio", showOn, widgets: [{ type: "radio" }] }] }],
+      },
+    ];
+    const links = [
+      {
+        name: "Media",
+        bookmarks: [
+          { name: "A", showOn },
+          { name: "B", showOn },
+        ],
+      },
+    ];
+    const radio = familyKey("services", "Media", "Other", "Radio");
+    const privateKey = familyKey("services", "Media", "Private");
+    const b = familyKey("bookmarks", "Media", "B");
+    const before = JSON.stringify([original, links]);
+    family.savePage({
+      slug: "home",
+      order: [familyKey("bookmarks", "Media"), radio, b, privateKey],
+      tiles: {
+        [radio]: { label: "Music", icon: "radio.png", details: false, description: "Jazz", token: "private" },
+        [b]: { label: "Link" },
+        [privateKey]: { label: "Hidden" },
+      },
+    });
+    family.savePage({ slug: "kids" });
+    const [home, kids] = family.readPages();
+    const first = familyView(home, original, links);
+    expect(first.services[0].services[0]).toMatchObject({
+      name: "Radio",
+      familyGroup: "Other",
+      familyLabel: "Music",
+      familyDetails: false,
+      description: "Jazz",
+      icon: "radio.png",
+      widgets: [{ type: "radio" }],
+    });
+    expect(first.bookmarks[0].bookmarks[0]).toMatchObject({ name: "B", familyLabel: "Link" });
+    expect(first.bookmarks[0].familyPosition).toBeLessThan(first.services[0].familyPosition);
+    expect(JSON.stringify(first)).not.toMatch(/Hidden|Private|private/);
+    const second = familyView(kids, original, links);
+    expect(second.services[0].services[0].name).toBe("Player");
+    expect(second.bookmarks[0].bookmarks[0].name).toBe("A");
+    expect(JSON.stringify(second)).not.toContain("Music");
+    expect(JSON.stringify([original, links])).toBe(before);
+    expect(get("services.yaml")).toBe(services);
+    expect(get("bookmarks.yaml")).toBe(bookmarks);
+    expect(get("spdpage/pages.json")).not.toContain("token");
   });
 
   it("shows each page its own tiles", () => {

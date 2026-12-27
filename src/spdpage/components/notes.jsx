@@ -3,12 +3,12 @@ import {
   MdAdd,
   MdArrowDownward,
   MdArrowUpward,
-  MdCheckBox,
   MdEdit,
   MdFormatBold,
   MdFormatListBulleted,
   MdLink,
   MdTitle,
+  MdToggleOn,
 } from "react-icons/md";
 import useSWR, { useSWRConfig } from "swr";
 
@@ -137,7 +137,7 @@ const tools = [
   ["noteHeading", MdTitle],
   ["noteBold", MdFormatBold],
   ["noteList", MdFormatListBulleted],
-  ["noteBox", MdCheckBox],
+  ["noteBox", MdToggleOn],
   ["noteLink", MdLink],
 ];
 const listStart = /^(\s*(?:[-*]\s+)?(?:\[[ xX]\]\s?)?)(.*)$/;

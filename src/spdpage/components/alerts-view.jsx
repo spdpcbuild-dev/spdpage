@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 
+import { discoveryEvents, hostEvents, thresholds } from "../alert-events";
 import { request } from "../context";
 import useText from "../text";
 
 import { Field, SaveRow } from "./fields";
+import Toggle from "./toggle";
 
 const url = "/api/spdpage/alerts";
 const SAVED = "__saved__";
@@ -97,6 +99,16 @@ export default function AlertsView() {
     }
   };
 
+  const switchEvent = (event) => (
+    <Toggle
+      key={event}
+      checked={settings.events[event]}
+      disabled={busy}
+      onChange={(next) => set("events", event, next)}
+    >
+      {text(`alertOn_${event}`)}
+    </Toggle>
+  );
   return (
     <form onSubmit={save}>
       <p className="sp-hint">{text("alertsHelp")}</p>
@@ -109,17 +121,24 @@ export default function AlertsView() {
         </div>
       )}
       <h3>{text("alertsWhen")}</h3>
-      {["offline", "temperature", "disk", "smart", "recovery"].map((event) => (
-        <label key={event} className="sp-check">
-          <input
-            type="checkbox"
-            checked={settings.events[event]}
-            onChange={({ target }) =>
-              setSettings({ ...settings, events: { ...settings.events, [event]: target.checked } })
-            }
-          />
-          {text(`alertOn_${event}`)}
-        </label>
+      <p className="sp-hint">
+        {text("metricSources")} {text("alertSources")}
+      </p>
+      {hostEvents.map((event) => (
+        <div key={event}>
+          {switchEvent(event)}
+          {event in thresholds && settings.events[event] && (
+            <Field
+              label={text(`alertLimit_${event}`)}
+              type="number"
+              min="1"
+              max="100"
+              required
+              value={settings.thresholds[event]}
+              onChange={(value) => set("thresholds", event, value)}
+            />
+          )}
+        </div>
       ))}
       <Field
         label={text("alertMinutes")}
@@ -130,13 +149,15 @@ export default function AlertsView() {
         value={settings.minutes}
         onChange={(minutes) => setSettings({ ...settings, minutes })}
       />
+      <h3>{text("discovery")}</h3>
+      <p className="sp-hint">{text("alertDiscoveryHelp")}</p>
+      {discoveryEvents.map(switchEvent)}
       <h3>{text("alertsWhere")}</h3>
       {channels.map(({ id, name, link, fields, optional }) => (
         <fieldset key={id} className="sp-channel">
-          <label className="sp-check">
-            <input type="checkbox" checked={settings[id].on} onChange={({ target }) => set(id, "on", target.checked)} />
+          <Toggle checked={settings[id].on} disabled={busy} onChange={(next) => set(id, "on", next)}>
             <b>{name}</b>
-          </label>
+          </Toggle>
           {settings[id].on && (
             <>
               <p className="sp-hint">
