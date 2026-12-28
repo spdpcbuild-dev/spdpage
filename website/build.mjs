@@ -433,7 +433,7 @@ function comparePage(count) {
     const c = t.compare;
     return `<article class="doc"><h1>${c.h1}</h1>
 <p class="lede">${c.lede}</p>
-<img class="tile-shot" src="${up}img/shots/${language === "pl" ? "editor-pl" : "editor"}.webp" alt="${escape(t.show[0].alt)}" ${sizeOf(`docs/screenshots/${language === "pl" ? "editor-pl" : "editor"}.webp`)}>
+<img class="tile-shot" src="${up}img/shots/${t.show[0].img}.webp" alt="${escape(t.show[0].alt)}" ${sizeOf(`docs/screenshots/${t.show[0].img}.webp`)}>
 <div class="table"><table><thead><tr>${c.head.map((cell) => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${c.rows
       .map(
         ([name, ...cells]) =>
