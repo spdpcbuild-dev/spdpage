@@ -111,7 +111,9 @@ Do sprawdzenia u właściciela:
 
 **Status wdrożenia 27.12.2026 • A15, A18, A19 i A20**
 
-**Najnowszy pakiet na dev** • [PR #6](https://github.com/spdpcbuild-dev/spdpage/pull/6) scalony 27.12 jako [`8cefc15e`](https://github.com/spdpcbuild-dev/spdpage/commit/8cefc15ed7d4298a5d72201b19427ff0089a3558). [CI PR](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52137828402) i [CI dev](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52139062560): lint, 639/639 plików i 2393/2393 testów, build — sukces; uruchomienie na AMD64 i ARM64 oraz publikacja obu tagów `dev` i `1.0.7-dev` w GHCR — sukces, digest `sha256:a703c38ec512029e8cebb7e2d38402154a4393922164c41fd84972a82956b03a`. Druga iteracja SPDnote/A15 zrealizowana, blok budowy NASTY przekazany, właściciel rozpoczął testy. Odbiór wizualny i funkcjonalny pozostaje otwarty. Bez awansu kanału i Release.
+**Najnowszy pakiet na dev** • [PR #7](https://github.com/spdpcbuild-dev/spdpage/pull/7) scalony 27.12 jako [`1ca32c01`](https://github.com/spdpcbuild-dev/spdpage/commit/1ca32c01fe690130e947c1467f1b8ac933bf0bf0). [CI PR](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52141527872) i [CI dev](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52142575124): lint, 640/640 plików i 2397/2397 testów, build — sukces; próby startu AMD64 i ARM64 — sukces; publikacja `dev` i `1.0.7-dev` w GHCR — sukces, digest `sha256:3e635e7b2caab4c3a396f2c6afc65b61759763524f72779589dd3369840eee37`. Wybór motywu strony domownika zapisuje się na serwerze per strona, bez zmiany innych ustawień. Blok budowy NASTY przekazany; potwierdzenie uruchomienia PR #7 i odbiór właściciela pozostają otwarte. Bez Release i awansu kanału.
+
+**Poprzedni pakiet na dev** • [PR #6](https://github.com/spdpcbuild-dev/spdpage/pull/6) scalony 27.12 jako [`8cefc15e`](https://github.com/spdpcbuild-dev/spdpage/commit/8cefc15ed7d4298a5d72201b19427ff0089a3558). [CI PR](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52137828402) i [CI dev](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52139062560): lint, 639/639 plików i 2393/2393 testów, build — sukces; uruchomienie na AMD64 i ARM64 oraz publikacja obu tagów `dev` i `1.0.7-dev` w GHCR — sukces, digest `sha256:a703c38ec512029e8cebb7e2d38402154a4393922164c41fd84972a82956b03a`. Druga iteracja SPDnote/A15 zrealizowana, blok budowy NASTY przekazany, właściciel rozpoczął testy. Odbiór wizualny i funkcjonalny pozostaje otwarty. Bez awansu kanału i Release.
 
 **Poprzedni pakiet na dev** • [PR #5](https://github.com/spdpcbuild-dev/spdpage/pull/5) scalony 27.12 jako [`705e192d`](https://github.com/spdpcbuild-dev/spdpage/commit/705e192dfc4a32cb9a24f301031c7282e3c81afa). [CI PR](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52130443078): lint, pełne testy i build — sukces. [CI dev](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52131422567): lint, 639/639 plików testowych i 2389/2389 testów, build obrazu, uruchomienie na AMD64 i ARM64, publikacja — sukces. Oba tagi `ghcr.io/spdpcbuild-dev/spdpage:dev` oraz `:1.0.7-dev` wskazują na `sha256:eba9b71bceefc4deaf980b542902519b84e66d9e676fdc23c0c6b93a82cf242a`. SPDnote i poprawka synchronizacji języka widgetów/HBM zrealizowane na dev. 27.12 właściciel potwierdził lokalne zbudowanie obrazu `spdpage:dev` z commita `705e192d` i odtworzenie kontenera na NASTY. Odbiór funkcjonalny pozostaje otwarty (w szczególności wygląd na desktopie i telefonie, blokada PIN, przełączanie języka na jego konfiguracji); nie zamykamy całego A15 ani A20. Bez GitHub Release, bez awansu do beta/RC/latest. Następny blok kodu: A08.
 
@@ -123,7 +125,7 @@ Do sprawdzenia u właściciela:
 - **A20 • poprawka zmiany języka widgetów/HBM — implementacja zrealizowana 27.12.** Synchronizacja języka z zapisanym ustawieniem, uzupełnianie brakującego lub pustego słownika common przed zmianą języka. Test z rzeczywistym i18next: wszystkie siedem podpisów HBM przełączają się EN → PL → DE → ES → FR → IT → EN → PL bez odmontowania widgetu. Własne etykiety customapi nie są tłumaczone na siłę. Pełny audyt wszystkich widgetów i odbiór HBM na instalacji właściciela pozostają otwarte.
 - **A15 • poprawki notatników z 27.12.** Edycja na tej samej kartce, bez podglądu. Małe przyciski z opisami, przewijanie treści między paskami narzędzi, miniatury zrzutów, lista zadań z przekreśleniem ukończonych pozycji. Usunięcie kartki z widoku czytania i edycji wymaga potwierdzenia. Nadal można usunąć tylko pusty notatnik. Przeciąganie myszą zmienia kolejność notatników oraz kartek w obrębie notatnika. Zapis chroniony przed zmianą kolejności w drugiej karcie.
 - **A19 • poprawki zakładek z 27.12.** Włączona edycja podświetla koło zębate jak aktywny wykres. Znacznik przy ołówku zastępuje napis ściskający nazwę. Ctrl + lewy przycisk pokazuje komentarz, Ctrl + prawy kopiuje adres. Pierwsze wrażenia z wdrożenia są pozytywne.
-- **Stan wersji.** 27.12 właściciel potwierdził uruchomienie poprzedniego pakietu (PR #4) na swoim serwerze i rozpoczęcie testów. Właściciel potwierdził także zbudowanie obrazu PR #5 i odtworzenie kontenera na NASTY; odbiór funkcjonalny PR #5 pozostaje otwarty. Wstępnie ocenił wygląd i działanie jako znacznie lepsze. Pełny odbiór na komputerze i telefonie pozostaje otwarty. Nadal otwarte są A15, A18, A19 i A20. Następny zaplanowany blok implementacji to A08; wybór motywu bezpośrednio przez domownika (A15) zaimplementowano z zapisem na serwerze per strona, do odbioru na urządzeniach. Bez GitHub Release, DEV FINISH i awansu do beta.
+- **Stan wersji.** 27.12 właściciel potwierdził uruchomienie poprzedniego pakietu (PR #4) na swoim serwerze i rozpoczęcie testów. Właściciel potwierdził także zbudowanie obrazu PR #5 i odtworzenie kontenera na NASTY; odbiór funkcjonalny PR #5 pozostaje otwarty. Wstępnie ocenił wygląd i działanie jako znacznie lepsze. Pełny odbiór na komputerze i telefonie pozostaje otwarty. Nadal otwarte są A15, A18, A19 i A20. Następny blok implementacji zaczyna się od A08; proponowany wspólny pakiet A08/A10/A16/A17, z drobnymi poprawkami A15 z odbioru i oddzielnymi testami bezpieczeństwa A10, bez zmiany numeracji i harmonogramu. Wybór motywu domownika zapisany na serwerze per strona (PR #7, CI zielone), do odbioru na urządzeniach. Bez GitHub Release, DEV FINISH i awansu do beta.
 
 **Pierwsze wdrożenie notatników** [`e8dd8b31`](https://github.com/spdpcbuild-dev/spdpage/commit/e8dd8b311d3bc128a965cdf09a08681f2fd729c8) na bazie `8e3566c4`. Wersja pozostaje częściowa. Odbiór wdrożonych funkcji na urządzeniach właściciela pozostaje otwarty.
 
@@ -145,6 +147,8 @@ Do sprawdzenia u właściciela:
 - **Pozostały zakres.** Po odbiorze i poprawkach A15/A18/A19 pozostają diagnostyka A08, pierwsze hasło A10, ikony A16, skrót A17, automatyzacja beta i RC A14, pełny audyt sześciu języków A20 oraz regresja, pomiary i dokumentacja A03/A04. Wersja pozostaje w rozwoju. Okres testów DEV FINISH jeszcze się nie rozpoczął.
 
 ### Kolejność pozostałych bloków wdrożeniowych 1.0.7-dev
+
+**Proponowane połączenie kolejnych prac (28.12):** A08, następnie A10/A16/A17 i zgłoszone drobne poprawki A15 w jednym spójnym pakiecie dev, o ile zakres i testy pozwalają. Jeden obraz i jeden blok wdrożeniowy na NASTY; A10 sprawdzić odrębnie pod kątem bezpieczeństwa i regresji istniejących danych. A14 oraz audyt A20 (po zamknięciu zmian GUI) pozostają osobnymi etapami; A03/A04 na końcu. Nie oznacza to rozpoczęcia ani ukończenia tych zadań.
 
 Daty są roboczymi celami, nie deklaracją ukończenia. Rozwój zaczyna się 26 grudnia 2026; kolejne daty dotyczą 2027, jeśli nie zaznaczono grudnia. Nie zmieniamy terminów cyklu beta, RC i latest z sekcji 3. Większe zagadnienia realizujemy osobno, drobne poprawki łączymy w jeden spójny blok. Każdy blok ma jednoznaczny zakres, odpowiedzialny tor, aktualne bazowe SHA, przegląd i zielone testy przed scaleniem. Nie ma osobnej obowiązkowej instalacji u właściciela po każdym bloku.
 
@@ -380,34 +384,14 @@ Do wydania na GitHubie, README i strony projektu. Podmienić numer i datę, usun
 
 > **SPDpage 1.0.7 Release Candidate is ready for testing.** It is meant to become the next stable release, on YYYY-MM-DD at the earliest. If you can, run it beside your present one and tell us what works and what does not: every remark helps, even the smallest. Make a backup first in Settings > Backup. Image: `ghcr.io/spdpcbuild-dev/spdpage:rc`. Remarks: [issues on GitHub](https://github.com/spdpcbuild-dev/spdpage/issues). The stable version is still `latest`.
 
-### Lokalna budowa u właściciela
+### Lokalna budowa i pełne wdrożenie u właściciela
 
-Właściciel buduje obraz u siebie ze źródeł z GitHuba, a jego stack się nie zmienia. Dostaje jeden blok na całą wersję, po zielonych testach, z uzupełnionymi CHANNEL i EXPECTED_SHA. Blok nie rusza działającego kontenera.
+**Wymaganie właściciela od 28.12.2026 (obowiązuje wszystkie modele, także Claude):** po każdym ukończonym pakiecie zmian dostarczyć w czacie JEDEN kompletny, gotowy do wklejenia blok poleceń na NASTY. Blok ma nie tylko zbudować obraz, lecz także automatycznie odtworzyć i uruchomić właściwy istniejący kontener SPDpage. Właściciel nie ma wykonywać ręcznego „Recreate” ani innych kliknięć w Portainerze. Nie wystarczy samo `docker build` lub `docker restart`.
 
-```bash
-(
-  set -eu
-  CHANNEL=dev
-  EXPECTED_SHA='WPISZ_PELNE_SHA_ZATWIERDZONEGO_ZESTAWU'
-  case "$CHANNEL" in dev|beta|rc) ;; *) exit 2 ;; esac
-  test -z "$(sudo git status --porcelain)" || { echo "Zachowaj lokalne zmiany przed budowaniem"; exit 1; }
-  sudo git fetch https://github.com/spdpcbuild-dev/spdpage.git "refs/heads/$CHANNEL"
-  SHA=$(sudo git rev-parse FETCH_HEAD)
-  test -n "${EXPECTED_SHA:-}" && test "$SHA" = "$EXPECTED_SHA" || { echo "Sprawdź SHA zatwierdzonego zestawu"; exit 1; }
-  if sudo git show-ref --verify --quiet "refs/heads/$CHANNEL"; then
-    sudo git merge-base --is-ancestor "refs/heads/$CHANNEL" "$SHA" || { echo "Rozbieżna historia lokalnej gałęzi"; exit 1; }
-  fi
-  sudo git checkout -B "$CHANNEL" "$SHA"
-  test "$(sudo git rev-parse HEAD)" = "$SHA"
-  VERSION=$(sed -n 's/^  "version": "\([^"]*\)",.*/\1/p' package.json)
-  test -n "$VERSION"
-  sudo docker build --build-arg VERSION="$VERSION" --build-arg REVISION="$SHA" \
-    --label "org.opencontainers.image.revision=$SHA" --label "org.opencontainers.image.version=$VERSION" \
-    -t "spdpage:$CHANNEL" .
-  sudo git log -1 --oneline
-  echo "GOTOWE $VERSION • spdpage:$CHANNEL"
-)
-```
+- Przed przekazaniem bloku sprawdzić faktyczny wynik CI na GitHubie oraz podać wersję i pełny SHA kodu z właściwego kanału. Budować z dokładnie tego SHA w tymczasowym katalogu (także gdy polecenia uruchomiono w katalogu domowym); nie nadpisywać lokalnej pracy ani historii gałęzi. Zachować oznaczenia obrazu i tag lokalny `spdpage:dev` (analogicznie dla innych uzgodnionych kanałów). Nie nadpisywać manifestu wieloarchitekturowego w GHCR.
+- Przed odtworzeniem jednoznacznie ustalić istniejący stack, usługę, manifest Compose oraz niezbędne pliki środowiska. Wykorzystać rzeczywistą konfigurację, np. `docker compose ... up -d --no-deps --force-recreate --no-build --pull never <usługa>` dla już zbudowanego obrazu, albo obsługiwany mechanizm aktualizacji Portainera. Nie zgadywać nazw, portów, ścieżek, zmiennych ani sekretów; jeśli brakuje tych danych, poprosić o bezpieczny odczyt tylko potrzebnych metadanych. Nigdy nie zapisywać sekretów lub prywatnej konfiguracji NASTY w publicznym repozytorium.
+- Utrzymać dotychczasowe woluminy i bind mounty, pliki konfiguracji, zmienne, porty, sieci, uprawnienia, nazwę oraz politykę restartu. Nie zatrzymywać innych usług, nie usuwać woluminów, nie wykonywać `compose down` całego stacka ani operacji prune. Nie usuwać starego kontenera przed poprawną budową i weryfikacją warunków odtworzenia. Zachować poprzedni obraz jako punkt wycofania.
+- Po odtworzeniu zweryfikować nowy identyfikator obrazu, uruchomienie, stan zdrowia (jeżeli skonfigurowany) lub odpowiedź aplikacji, oraz pokazać krótkie podsumowanie i ewentualny błąd. W razie niepowodzenia nie wypisywać sukcesu; podać bezpieczny sposób przywrócenia poprzedniego obrazu z zachowaniem tych samych danych. Dokładny blok generować dla zweryfikowanej konfiguracji właściciela, nie dla przykładowego stacka.
 
 ## 7. Zadania i współpraca
 
