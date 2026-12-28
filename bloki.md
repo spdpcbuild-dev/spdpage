@@ -2,7 +2,7 @@
 
 Każdy wpis: dokładna wersja, pełny SHA kodu, link do zielonego CI oraz gotowy blok aktualizacji. Bez sekretów i prywatnych ścieżek instalacji w repozytorium. Skrypt zachowuje konfigurację, wolumeny, nazwę kontenera i poprzedni obraz; odtwarza tylko SPDpage, bez Recreate w Portainerze.
 
-## 1.0.7-dev — 28.12.2026
+## 1.0.7-dev — 28.12.2026, 20:48 CET
 
 - Kod: [`cf55cc3705596e80c8ddabc0e9c71cccbfec3c35`](https://github.com/spdpcbuild-dev/spdpage/commit/cf55cc3705596e80c8ddabc0e9c71cccbfec3c35)
 - [CI 52369763370](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52369763370) — **success**: lint, 2461/2461 testów (650 plików), 11/11 offline polityka wydania, build, 9 prób Chromium, trzy 60-sekundowe pomiary, start amd64/arm64 i publikacja dokładnego manifestu.
@@ -22,3 +22,14 @@ Każdy wpis: dokładna wersja, pełny SHA kodu, link do zielonego CI oraz gotowy
 ```
 
 Po uruchomieniu ocenić funkcje na urządzeniach właściciela zgodnie z checklistą przekazaną w czacie. Nie oznacza automatycznej promocji na beta/RC/latest ani potwierdzenia rzeczywistego odbioru.
+
+
+## 1.0.7-dev — poprawki odbiorowe — 28.12.2026, 21:37 CET
+
+- Kod: [`8f1ec5d1dac1c8315e80d42b703a35a6f9001e55`](https://github.com/spdpcbuild-dev/spdpage/commit/8f1ec5d1dac1c8315e80d42b703a35a6f9001e55)
+- [CI 52380624613](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52380624613) — **oczekuje na końcowy wynik**. Kod, 18 prób Chromium, 23 testy celowane i 7 testów ustawień zaliczone lokalnie. Bieżące poprawki suwaka oraz podstrony/ikony nie wymagają modyfikacji konfiguracji użytkownika.
+- Poniższy blok ma bramkę CI: `gh run watch --exit-status` musi zakończyć się sukcesem, inaczej skrypt aktualizacji nie uruchomi się. Wymaga działającego GitHub CLI. Nie jest deklaracją ukończonego CI ani wdrożenia na NASTY.
+
+```bash
+( set -euo pipefail; SHA=8f1ec5d1dac1c8315e80d42b703a35a6f9001e55; gh run watch 52380624613 -R spdpcbuild-dev/spdpage --exit-status --interval 10; tmp=$(mktemp); trap 'rm -f -- "$tmp"' EXIT; curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"; bash -n "$tmp"; bash "$tmp" "$SHA" )
+```
