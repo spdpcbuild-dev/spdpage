@@ -537,3 +537,5 @@ Na prośbę właściciela 28.12 o 23:45 uzupełniono instrukcję PL/EN krok po k
 
 
 29.12.2026, 00:08 CET: [Pages 52405305487](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52405305487) success, opublikowany commit `20d85881b74c4ff8a42ed7e38875731f60930e93`; 50 podstron, statyczne testy 3/3 oraz Chromium 10/10 kombinacji język/motyw (galeria i 8 rzeczywistych ilustracji w każdym wariancie, poprawne wymiary, ładowanie obrazów, zmiana języka i pamięć motywu, mobilny widok i ilustracja porównania). Odbiór HTTP opublikowanego HTML potwierdził 8 map ilustracji i wszystkie 40 referencji w każdym języku. Weryfikacja Chromium dotyczy dokładnego artefaktu przed publikacją Pages; odrębna próba przeglądarkowa z chmury do publicznego URL była blokowana przez środowisko sieci/proxy. Bez zmiany opublikowanego obrazu i wydania 1.0.7. Zachowano stopkę `designed by` SPDweb i dotychczasowe odnośniki.
+
+Dodatkowa kontrola publicznej witryny po publikacji: pobrano wszystkie 80 zrzutów WebP z rzeczywistych adresów Pages, a sumy Git SHA-1 treści były identyczne z 80 wcześniej zweryfikowanymi blobami. Żaden wariant nie był niedostępny ani nie został zastąpiony innym obrazem.
