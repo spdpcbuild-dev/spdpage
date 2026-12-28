@@ -1,7 +1,24 @@
 # Bloki wdrożeniowe SPDpage
 
-Każdy wpis opisuje dokładną wersję, pełny SHA kodu, link do zakończonych testów CI oraz gotowy blok do aktualizacji. Używać wyłącznie zweryfikowanego wpisu odpowiadającego właściwemu kanałowi. Nie umieszczać sekretów ani prywatnych ścieżek instalacji w repozytorium. Skrypt lokalnego wdrożenia zachowuje istniejące środowisko i dane oraz odtwarza tylko kontener SPDpage, bez operacji Recreate w Portainerze.
+Każdy wpis: dokładna wersja, pełny SHA kodu, link do zielonego CI oraz gotowy blok aktualizacji. Bez sekretów i prywatnych ścieżek instalacji w repozytorium. Skrypt zachowuje konfigurację, wolumeny, nazwę kontenera i poprzedni obraz; odtwarza tylko SPDpage, bez Recreate w Portainerze.
 
-## 1.0.7-dev — bieżące prace
+## 1.0.7-dev — 28.12.2026
 
-Blok dla konkretnego commitu zostanie wpisany dopiero po zaliczeniu CI, publikacji obrazu dev i sprawdzeniu jego metadanych. Nie używać niezweryfikowanej rewizji.
+- Kod: [`cf55cc3705596e80c8ddabc0e9c71cccbfec3c35`](https://github.com/spdpcbuild-dev/spdpage/commit/cf55cc3705596e80c8ddabc0e9c71cccbfec3c35)
+- [CI 52369763370](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52369763370) — **success**: lint, 2461/2461 testów (650 plików), 11/11 offline polityka wydania, build, 9 prób Chromium, trzy 60-sekundowe pomiary, start amd64/arm64 i publikacja dokładnego manifestu.
+- Digest obu opublikowanych tagów `dev` i `1.0.7-dev`: `sha256:a03d0ca778003f5424bffe64fa389f402b8938c6727525911dd255d96dbeb57e`.
+- Wykonaj na hoście z działającym istniejącym kontenerem `spdpage` korzystającym z lokalnego obrazu `spdpage:dev` i pojedynczego rzeczywistego manifestu Compose/Portainer. Skrypt sprawdza istniejący stack i mounty, zachowuje poprzedni obraz i prywatną kopię konfiguracji na hoście, buduje z dokładnego SHA i odtwarza wyłącznie tę usługę. Nie uruchamiano na hoście właściciela przez asystenta. Nie wykonuj na instalacji z innym układem bez dostosowania; skrypt przerwie przy niezgodności.
+
+```bash
+(
+  set -euo pipefail
+  SHA=cf55cc3705596e80c8ddabc0e9c71cccbfec3c35
+  tmp=$(mktemp)
+  trap 'rm -f -- "$tmp"' EXIT
+  curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"
+  bash -n "$tmp"
+  bash "$tmp" "$SHA"
+)
+```
+
+Po uruchomieniu ocenić funkcje na urządzeniach właściciela zgodnie z checklistą przekazaną w czacie. Nie oznacza automatycznej promocji na beta/RC/latest ani potwierdzenia rzeczywistego odbioru.
