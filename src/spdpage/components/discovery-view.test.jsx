@@ -3,10 +3,11 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, expect, it, vi } from "vitest";
 
 import { request } from "../context";
-import DiscoveryView from "./discovery-view";
+import DiscoveryView, { DiscoveryProposalWindow } from "./discovery-view";
 
 vi.mock("../context", () => ({ request: vi.fn() }));
-vi.mock("../editor-context", () => ({ useEditor: () => ({ load: vi.fn(), openBookmark: vi.fn() }) }));
+const editor = vi.hoisted(() => ({ load: vi.fn(), openBookmark: vi.fn(), refreshPage: vi.fn() }));
+vi.mock("../editor-context", () => ({ useEditor: () => editor }));
 vi.mock("../text", () => ({ default: () => (key) => key }));
 
 afterEach(() => {
@@ -14,7 +15,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-async function show(configured, enabled, last, extra = {}, onPending) {
+async function show(configured, enabled, last, extra = {}, onPending, proposals = false) {
   request.mockResolvedValue({
     ok: true,
     data: {
@@ -40,6 +41,10 @@ async function show(configured, enabled, last, extra = {}, onPending) {
       ...extra,
     },
   });
+  if (proposals) {
+    render(<DiscoveryProposalWindow onPending={onPending} onClose={vi.fn()} />);
+    return screen.findByRole("region", { name: "discoveryBookmarkProposals" });
+  }
   render(<DiscoveryView onPending={onPending} />);
   return screen.findByRole("switch", { name: "discovery_enabled" });
 }
@@ -74,17 +79,16 @@ it("highlights read permission errors without disabling a retry", async () => {
   expect(screen.getByText("discoveryScan").disabled).toBe(false);
 });
 
-it("puts actionable applications before settings, displays their count and keeps unavailable entries disabled", async () => {
+it("shows actionable applications in their own proposal window and disables unavailable entries", async () => {
   const count = vi.fn();
   const pending = [
     { id: "a", dns: "new.local", address: "10.0.0.5:8080", available: true, baseline: true },
     { id: "b", dns: "unreachable.local", address: "10.0.0.6:8080", available: false },
   ];
-  const toggle = await show(true, true, undefined, { pending }, count);
-  const section = screen.getByRole("region", { name: "discoveryPending" });
+  const section = await show(true, true, undefined, { pending }, count, true);
   expect(section.classList.contains("sp-discovery-action-section")).toBe(true);
   expect(within(section).getByText("2").className).toBe("sp-discovery-count");
-  expect(section.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(screen.queryByRole("switch", { name: "discovery_enabled" })).toBeNull();
   expect(within(section).getByText("new.local")).toBeTruthy();
   expect(within(section).getByRole("button", { name: "discoveryAddAll" })).toBeTruthy();
   const buttons = within(section).getAllByRole("button", { name: "discoveryAdd" });
@@ -95,32 +99,35 @@ it("puts actionable applications before settings, displays their count and keeps
   const first = await request.mock.results[0].value;
   request.mockResolvedValue({ ok: true, data: { ...first.data, pending: [] } });
   fireEvent.click(buttons[0]);
-  await waitFor(() => expect(screen.queryByRole("region", { name: "discoveryPending" })).toBeNull());
-  expect(JSON.parse(request.mock.calls[1][1].body)).toMatchObject({ action: "add", id: "a" });
+  await waitFor(() => expect(screen.queryByText("new.local")).toBeNull());
+  const call = request.mock.calls.find(([, options]) => options?.method === "POST");
+  expect(JSON.parse(call[1].body)).toMatchObject({ action: "add", id: "a" });
+  expect(editor.refreshPage).toHaveBeenCalled();
   expect(count).toHaveBeenLastCalledWith(0);
 });
 
-it("distinguishes actionable DNS and widget proposals from completed notifications", async () => {
-  await show(true, true, undefined, {
+it("separates settings and proposal lists, excludes retired DNS and counts active widgets", async () => {
+  const count = vi.fn();
+  const extra = {
     conversions: [{ id: "a", name: "Cockpit", dns: "cockpit.local", group: "Lab", kind: "bookmarks" }],
+    pending: [{ id: "a", dns: "existing-route.local", address: "10.0.0.2:90", available: true }],
     notices: [
       { id: "a", name: "Previously added", group: "Lab" },
       { id: "b", name: "New service", group: "Lab", proposal: { type: "portainer", url: "http://portainer.local" } },
     ],
-  });
-  const dns = screen.getByRole("region", { name: "discoveryConversions" });
-  expect(within(dns).getByText("1")).toBeTruthy();
-  expect(within(dns).getByText("Cockpit")).toBeTruthy();
-  expect(
-    screen
-      .getByText("discoveryAdded: Previously added · Lab")
-      .closest(".sp-help")
-      .querySelector(".sp-discovery-widget-proposal"),
-  ).toBeNull();
-  expect(
-    screen
-      .getByText("discoveryAdded: New service · Lab")
-      .closest(".sp-help")
-      .querySelector(".sp-discovery-widget-proposal"),
-  ).toBeTruthy();
+  };
+  await show(true, true, undefined, extra, count);
+  expect(screen.queryByRole("region", { name: "discoveryBookmarkProposals" })).toBeNull();
+  expect(screen.queryByText("Cockpit")).toBeNull();
+  expect(screen.getByText("discoveryAdded: Previously added · Lab")).toBeTruthy();
+  expect(count).toHaveBeenLastCalledWith(2);
+  cleanup();
+  await show(true, true, undefined, extra, count, true);
+  expect(screen.getByRole("region", { name: "discoveryWidgetProposals" })).toBeTruthy();
+  expect(screen.getByText("existing-route.local")).toBeTruthy();
+  expect(screen.getByText("New service")).toBeTruthy();
+  expect(screen.queryByText("Cockpit")).toBeNull();
+  expect(screen.queryByText("Previously added")).toBeNull();
+  expect(screen.getByRole("dialog").querySelectorAll(".sp-panel-scroll")).toHaveLength(1);
+  expect(count).toHaveBeenLastCalledWith(2);
 });

@@ -33,7 +33,7 @@ export default function Component({ service }) {
           <Container service={service}>
             <div className="flex flex-col w-full">
               <div className="bg-theme-200/50 dark:bg-theme-900/20 rounded-sm m-1 flex-1 flex flex-row items-center justify-between p-1 text-xs animate-pulse">
-                <div className="font-thin pl-2">Loading...</div>
+                <div className="font-thin pl-2">{t("ui.loading")}</div>
               </div>
             </div>
           </Container>
@@ -61,7 +61,7 @@ export default function Component({ service }) {
         return (
           <Container service={service}>
             {mappings.slice(0, 4).map((item) => (
-              <Block label={item.label} key={item.label} />
+              <Block label={item.label} key={item.label} literalLabel />
             ))}
           </Container>
         );
@@ -74,12 +74,12 @@ export default function Component({ service }) {
       if (mappings.items) listItems = shvl.get(customData, mappings.items, null);
       let error;
       if (!listItems || !Array.isArray(listItems)) {
-        error = { message: "Unable to find items" };
+        error = { message: t("ui.itemsUnavailable") };
       }
       const name = mappings.name;
       const label = mappings.label;
       if (!name || !label) {
-        error = { message: "Name and label properties are required" };
+        error = { message: t("ui.nameAndLabelRequired") };
       }
       if (error) {
         return <Container service={service} error={error}></Container>;
@@ -95,7 +95,7 @@ export default function Component({ service }) {
           <div className="flex flex-col w-full">
             {listItems.length === 0 ? (
               <div className="bg-theme-200/50 dark:bg-theme-900/20 rounded-sm m-1 flex-1 flex flex-row items-center justify-between p-1 text-xs">
-                <div className="font-thin pl-2">No items found</div>
+                <div className="font-thin pl-2">{t("ui.noItemsFound")}</div>
               </div>
             ) : (
               listItems.map((item, index) => {
@@ -169,6 +169,7 @@ export default function Component({ service }) {
           {mappings.slice(0, 4).map((mapping) => (
             <Block
               label={mapping.label}
+              literalLabel
               key={mapping.label}
               value={formatValue(t, mapping, getValue(mapping.field, customData))}
             />

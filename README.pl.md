@@ -83,7 +83,7 @@ docker compose up -d
 
 W Portainerze: **Stacks > Add stack**, wklej plik, zamiast `./config` i `./icons` podaj pełne ścieżki i kliknij **Deploy the stack**.
 
-**3.** Otwórz `http://192.168.1.10:2233`. Na dole strony ołówek otwiera edytor, a koło zębate wygląd i język. Przy pierwszej zmianie **ustawiasz hasło edycji: zrób to od razu**, bo do tego czasu może je ustawić każdy, kto otworzy stronę.
+**3.** Otwórz `http://192.168.1.10:2233`. Na dole strony ołówek otwiera edytor, a koło zębate wygląd i język. Przy pierwszej zmianie **ustawiasz hasło edycji**. Odczytaj jednorazowy kod lokalnie na serwerze poleceniem `docker exec spdpage cat /app/config/spdpage/setup-code` (podaj nazwę swojego kontenera), a potem wpisz kod i wybrane hasło w kreatorze. Kod nie jest zwracany przez API, po konfiguracji znika i nie jest potrzebny przy istniejącym haśle edycji ani logowaniu Homepage.
 
 Bez Compose:
 

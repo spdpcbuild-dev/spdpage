@@ -8,7 +8,7 @@ import { menuGroups } from "../menu-order";
 import useText from "../text";
 import { zoomOf } from "../zoom";
 
-import { BookmarkGear, BookmarkTools, useBookmarkControls, useBookmarkEditing } from "./bookmark-controls";
+import { BookmarkEditSwitch, BookmarkTools, useBookmarkControls, useBookmarkEditing } from "./bookmark-controls";
 import useMenuBox from "./menu-box";
 
 function LinkItem({ bookmark, group, target, icons, editing }) {
@@ -70,7 +70,8 @@ function useMenu(stays = false) {
     };
   }, [menu, stays]);
   // The click itself must finish first.
-  const followed = (event) => !stays && event.target.closest("a") && setTimeout(() => setMenu(null));
+  const followed = (event) =>
+    !stays && !event.defaultPrevented && event.target.closest("a") && setTimeout(() => setMenu(null));
   return { menu, setMenu, area, followed };
 }
 
@@ -103,7 +104,7 @@ export function LinksMenu({ groups, layout, target, icons, from = "right", class
           </button>
         </div>
       )}
-      <BookmarkGear edit={edit} />
+      <BookmarkEditSwitch edit={edit} />
       <div className="sp-pop-in">
         {menuGroups(groups, appearance?.menuOrder).map((group) => (
           <div key={group.name} data-icons={icons}>
@@ -149,7 +150,7 @@ export function LinksMenu({ groups, layout, target, icons, from = "right", class
 export function LinksRow({ groups, layout, target, icons, view }) {
   const { menu, setMenu, area, followed } = useMenu();
   const [flip, setFlip] = useState(false);
-  const edit = useBookmarkEditing(menu !== null);
+  const edit = useBookmarkEditing(menu !== null, menu);
   const align = useAppearance().appearance?.linksAlign;
   // Near the right edge a list opens towards the left.
   const toggle = (name, event) => {
@@ -195,7 +196,7 @@ export function LinksRow({ groups, layout, target, icons, view }) {
           </button>
           {menu === group.name && (
             <nav className="sp-pop" data-icons={icons} data-flip={flip} aria-label={group.name} onClick={followed}>
-              <BookmarkGear edit={edit} />
+              <BookmarkEditSwitch edit={edit} />
               <Links group={group} target={target} icons={icons} editing={edit.editing} />
             </nav>
           )}

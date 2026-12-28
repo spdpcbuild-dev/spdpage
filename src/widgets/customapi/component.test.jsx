@@ -108,7 +108,7 @@ describe("widgets/customapi/component", () => {
       { settings: { hideErrors: false } },
     );
 
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.getByText("ui.loading")).toBeInTheDocument();
   });
 
   it("renders dynamic-list errors when required mapping properties are missing", () => {
@@ -127,7 +127,7 @@ describe("widgets/customapi/component", () => {
       { settings: { hideErrors: false } },
     );
 
-    expect(screen.getByText("Name and label properties are required")).toBeInTheDocument();
+    expect(screen.getByText("ui.nameAndLabelRequired")).toBeInTheDocument();
   });
 
   it("renders dynamic-list items with a target link and enforces the limit", () => {

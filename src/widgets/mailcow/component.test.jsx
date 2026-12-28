@@ -40,7 +40,7 @@ describe("widgets/mailcow/component", () => {
     });
 
     expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
-    expect(screen.getByText("No domains found")).toBeInTheDocument();
+    expect(screen.getByText("ui.noDomains")).toBeInTheDocument();
   });
 
   it("renders computed totals when loaded", () => {

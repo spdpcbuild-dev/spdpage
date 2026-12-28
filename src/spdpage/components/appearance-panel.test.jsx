@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { SWRConfig } from "swr";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -17,7 +17,16 @@ const button = (name) => screen.getByRole("button", { name });
 function show(wide = true, access = "open", pending = 0) {
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValue({ ok: true, json: async () => ({ pending: Array(pending).fill({}) }) }),
+    vi
+      .fn()
+      .mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          pending: Array.from({ length: pending }, (_, id) => ({ id, dns: `service-${id}.local` })),
+          notices: [],
+          settings: { widgetGroup: "Lab" },
+        }),
+      }),
   );
   vi.stubGlobal("matchMedia", () => ({ matches: wide, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
   const appearance = {
@@ -48,6 +57,7 @@ afterEach(() => {
   localStorage.removeItem("spdpage-editor-side");
   localStorage.removeItem("spdpage-settings-side-window");
   localStorage.removeItem("spdpage-editor-side-window");
+  localStorage.removeItem("spdpage-proposals-window");
 });
 
 describe("Settings panel", () => {
@@ -70,13 +80,38 @@ describe("Settings panel", () => {
 
   it("shows a pending application count only with edit access", async () => {
     show(true, "open", 3);
-    const indicator = await screen.findByRole("button", { name: "Automation · Waiting applications: 3" });
+    const indicator = await screen.findByRole("button", { name: "Bookmark and widget proposals: 3" });
     expect(indicator.querySelector(".sp-discovery-count").textContent).toBe("3");
     cleanup();
     show(true, "locked", 3);
     await waitFor(() => expect(button("Automation")).toBeTruthy());
     expect(screen.queryByText("3")).toBeNull();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("opens a separate proposal window and remembers its own width after resizing", async () => {
+    vi.stubGlobal("PointerEvent", MouseEvent);
+    vi.stubGlobal("innerWidth", 1200);
+    vi.stubGlobal("innerHeight", 850);
+    show(true, "open", 1);
+    const parent = screen.getByRole("dialog", { name: "Settings" });
+    fireEvent.click(await screen.findByRole("button", { name: "Bookmark and widget proposals: 1" }));
+    const child = screen.getByRole("dialog", { name: "Bookmark and widget proposals" });
+    expect(parent.dataset.side).toBe("right");
+    expect(child.dataset.side).toBe("none");
+    expect(child.querySelectorAll(".sp-stretch")).toHaveLength(5);
+    fireEvent.pointerDown(child.querySelector('.sp-stretch[data-edge="r"]'), { button: 0, clientX: 900, clientY: 400 });
+    fireEvent.pointerMove(window, { clientX: 850, clientY: 400 });
+    fireEvent.pointerUp(window);
+    const saved = JSON.parse(localStorage.getItem("spdpage-proposals-window"));
+    expect(saved.width).toBeGreaterThan(0);
+    expect(localStorage.getItem("spdpage-settings-side-window")).toBeNull();
+    fireEvent.click(within(child).getByRole("button", { name: "Back" }));
+    expect(screen.queryByRole("dialog", { name: "Bookmark and widget proposals" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Bookmark and widget proposals: 1" }));
+    expect(
+      screen.getByRole("dialog", { name: "Bookmark and widget proposals" }).style.getPropertyValue("--sp-panel-w"),
+    ).toBe(`${saved.width}px`);
   });
 
   it("returns to the list on a phone", () => {

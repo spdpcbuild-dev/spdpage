@@ -378,7 +378,7 @@ export async function sendDiscoveryAlert(channel, notice, link = "") {
   if (selected.includes("bookmark"))
     lines.push(`${detected}: ${clean(notice.name)}`, `${added}: ${clean(notice.group)}`);
   if (selected.includes("widgetAvailable") && notice.widget) lines.push(`${available}: ${clean(notice.widget)}`);
-  for (const type of ["widgetAdded", "converted", "archived", "scanError"]) {
+  for (const type of ["widgetAdded", "archived", "scanError"]) {
     if (selected.includes(type)) lines.push(alertText(type, language(), { name: clean(notice.name ?? "") }));
   }
   if (!lines.length) return null;

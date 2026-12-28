@@ -1,5 +1,6 @@
 import { Popover, Transition } from "@headlessui/react";
 import classNames from "classnames";
+import { useTranslation } from "next-i18next/pages";
 import { Fragment, useContext } from "react";
 import { IoColorPalette } from "react-icons/io5";
 import { ColorContext } from "utils/contexts/color";
@@ -31,6 +32,7 @@ const colors = [
 
 export default function ColorToggle() {
   const { color: active, setColor } = useContext(ColorContext);
+  const { t } = useTranslation();
 
   if (!active) {
     return null;
@@ -44,7 +46,7 @@ export default function ColorToggle() {
             className="h-5 w-5 text-theme-800 dark:text-theme-200 transition duration-150 ease-in-out"
             aria-hidden="true"
           />
-          <span className="sr-only">Change color</span>
+          <span className="sr-only">{t("ui.changeColor")}</span>
         </Popover.Button>
         <Transition
           as={Fragment}

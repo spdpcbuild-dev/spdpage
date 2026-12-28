@@ -5,8 +5,11 @@ import { useAppearance } from "spdpage/context";
 import { SettingsContext } from "utils/contexts/settings";
 import { ThemeContext } from "utils/contexts/theme";
 
+import ContrastPicture from "./contrastpicture";
+
 import { iconUrl, packName, readable } from "spdpage/icon-names";
 import { hueOf, sectionIconUrl } from "spdpage/section-icons";
+
 
 const iconSetURLs = {
   mdi: "https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/",
@@ -172,6 +175,9 @@ export default function ResolvedIcon({ icon, width = 32, height = 32, alt = "log
     );
   }
   if (["color", "tile"].includes(appearance.icons)) {
+    if (!bundled && /^(https?:|\/)/.test(icon)) {
+      return <ContrastPicture icon={icon} width={width} height={height} alt={alt} mode={theme.mode} />;
+    }
     const seen = bundled ? readable(bundled, theme.mode) : null;
     if (seen === bundled || seen === null) return original;
     if (seen) return <OriginalIcon icon={iconUrl(seen)} width={width} height={height} alt={alt} />;

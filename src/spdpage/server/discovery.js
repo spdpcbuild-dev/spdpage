@@ -7,15 +7,7 @@ import { readCaddy, sourceConfigured, sourceErrors } from "./caddy-source";
 import { editDiscovery, overview } from "./config-edit";
 import { revision, writeFiles } from "./config-files";
 import { enrichApplications, readEnrichment } from "./discovery-enrichment";
-import {
-  directRoot,
-  emptyDiscovery,
-  endpointOf,
-  hostname,
-  normalizeDiscovery,
-  reconcile,
-  resetAbsence,
-} from "./discovery-model";
+import { emptyDiscovery, endpointOf, hostname, normalizeDiscovery, reconcile, resetAbsence } from "./discovery-model";
 import { hostConfigs, readHosts } from "./hosts";
 import { matchName } from "./icons";
 import { shared } from "./shared";
@@ -43,7 +35,21 @@ const state = () => {
       !Array.isArray(saved.notices)
     )
       throw new EditError("invalidState");
-    return { ...emptyDiscovery(), ...saved };
+    // Retire DNS-conversion suggestions without modifying bookmarks or Caddy.
+    Object.values(saved.records).forEach((record) => {
+      delete record.conversions;
+      delete record.conversionDecision;
+    });
+    const retire = (notice) => ({
+      ...notice,
+      ...(Array.isArray(notice.types) ? { types: notice.types.filter((type) => type !== "converted") } : {}),
+    });
+    return {
+      ...emptyDiscovery(),
+      ...saved,
+      notices: saved.notices.map(retire),
+      outbox: (saved.outbox ?? []).map(retire).filter(({ types }) => !types || types.length),
+    };
   } catch (error) {
     if (error.code === "ENOENT") return emptyDiscovery();
     // Never log a JSON parser excerpt; the file can hold archived widget credentials.
@@ -259,23 +265,12 @@ function enqueue(next, type, name) {
 function applyScan(edit, result, snapshot, current, config, now) {
   const { state: next, actions } = result;
   fillComments(edit.inventory(), snapshot.applications);
-  const inventory = edit.inventory();
   for (const record of Object.values(next.records)) {
     // Refresh an unanswered proposal when the upstream moves. A stale IP may now
     // serve an unrelated application, so never reuse credentials with it.
     if (record.widget && !record.widgetDecision) {
       record.widget.url = record.lastSeen === now ? (record.upstream?.url ?? null) : null;
     }
-    record.conversions =
-      record.lastSeen === now && record.upstream && record.conversionDecision !== "rejected"
-        ? inventory
-            .filter(
-              ({ href, kind }) =>
-                directRoot(href) === record.upstream.address &&
-                !inventory.some((entry) => entry.kind === kind && record.aliases.includes(hostname(entry.href))),
-            )
-            .map(({ kind, group, name }) => ({ kind, group, name }))
-        : [];
   }
   for (const action of actions) {
     const record = next.records[action.id];
@@ -364,8 +359,24 @@ export function publicDiscovery() {
   const entries = overview().bookmarks.flatMap(({ name: group, items = [] }) =>
     items.map((item) => ({ ...item, group })),
   );
+  const managedEntries = new Map(entries.filter(({ managed }) => managed).map((entry) => [entry.managed, entry]));
+  // Pending widgets are current inventory, not the bounded notification history.
+  const widgetProposals = records.flatMap((record) => {
+    const entry = managedEntries.get(record.id);
+    if (
+      !entry ||
+      data.last?.status !== "ok" ||
+      record.lastSeen !== data.last.at ||
+      !record.widget?.url ||
+      record.widgetDecision ||
+      record.archivedAt
+    )
+      return [];
+    return [{ id: record.id, name: entry.name, group: entry.group, proposal: record.widget }];
+  });
   return {
     settings: current,
+    widgetProposals,
     revision: revision(),
     configured: sourceConfigured(),
     busy: runtime().busy,
@@ -391,10 +402,6 @@ export function publicDiscovery() {
           archivedAt && Date.now() - archivedAt < 30 * 24 * 60 * 60 * 1000 && archive?.length,
       )
       .map(({ id, name, archivedAt }) => ({ id, name, archivedAt })),
-    conversions:
-      data.last?.status !== "ok"
-        ? []
-        : records.flatMap(({ id, dns, conversions }) => (conversions ?? []).map((entry) => ({ id, dns, ...entry }))),
     notices: data.notices.map(({ id, name, group, created, widget }) => {
       const entry = entries.find(({ managed }) => managed === id);
       const record = data.records[id];
@@ -480,42 +487,7 @@ export async function discoveryAction(input) {
   const record = next.records[input.id];
   if (input.action !== "undoComments" && !record) throw new EditError("shape");
   const { changes } = editDiscovery((edit) => {
-    if (
-      input.action === "convert" &&
-      next.last?.status === "ok" &&
-      record.lastSeen === next.last.at &&
-      record.upstream &&
-      record.conversions?.some(
-        ({ kind, group, name }) => kind === input.kind && group === input.group && name === input.name,
-      )
-    ) {
-      const chosen = edit
-        .inventory()
-        .filter(
-          ({ kind, group, name, href }) =>
-            kind === input.kind &&
-            group === input.group &&
-            name === input.name &&
-            directRoot(href) === record.upstream.address,
-        );
-      if (chosen.length !== 1) throw new EditError("changed");
-      const [entry] = chosen;
-      if (edit.inventory().some((other) => other.kind === entry.kind && record.aliases.includes(hostname(other.href))))
-        throw new EditError("exists");
-      entry.set("href", record.url);
-      enqueue(next, "converted", entry.name);
-      if (!entry.data.comment) {
-        entry.set("comment", record.upstream.address);
-        entry.set("spdpageAutoComment", record.upstream.address);
-      } else if (!String(entry.data.comment).includes(record.upstream.address)) {
-        entry.set("comment", `${entry.data.comment} · ${record.upstream.address}`);
-        entry.set("spdpageAutoComment", undefined);
-        entry.set("spdpageCommentOverride", true);
-      }
-      record.conversions = record.conversions.filter(
-        ({ kind, group, name }) => kind !== input.kind || group !== input.group || name !== input.name,
-      );
-    } else if (input.action === "undoComments") {
+    if (input.action === "undoComments") {
       for (const entry of edit.inventory()) {
         if (entry.data.spdpageAutoComment === undefined) continue;
         if (entry.data.comment === entry.data.spdpageAutoComment) entry.set("comment", undefined);

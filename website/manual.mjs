@@ -89,6 +89,10 @@ const others = ["headerRow", "menuOrder", "linksKept", "styles", "style"];
 const files = {
   "appearance.json": ["the look and the layout", "wygląd i układ"],
   "edit-access.json": ["a hash of the edit password", "skrót hasła edycji"],
+  "setup-code": [
+    "a one-time local setup code (removed after configuring the edit password)",
+    "jednorazowy lokalny kod konfiguracji (usuwany po ustawieniu hasła edycji)",
+  ],
   "alerts.json": ["notifications", "powiadomienia"],
   "discovery-settings.json": ["application discovery settings", "ustawienia wykrywania aplikacji"],
   "discovery-state.json": [
@@ -185,7 +189,7 @@ function makeParts(language) {
     settings: [...pages].map(([title, items]) => `### ${title}\n\n${items.map(line).join("\n")}`).join("\n\n"),
     files: [
       ...Object.entries(files).map(
-        ([name, about]) => `- ${code(name.includes(".") ? name : `${name}/`)}: ${about[language === "pl" ? 1 : 0]}`,
+        ([name, about]) => `- ${code(name.includes(".") || name === "setup-code" ? name : `${name}/`)}: ${about[language === "pl" ? 1 : 0]}`,
       ),
       "",
       word.also,

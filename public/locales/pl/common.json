@@ -133,7 +133,7 @@
     "emby": {
         "playing": "Odtwarzanie",
         "transcoding": "Transkodowanie",
-        "bitrate": "Bitrate",
+        "bitrate": "Przepływność",
         "no_active": "Brak aktywnych strumieni",
         "movies": "Filmy",
         "series": "Seriale",
@@ -143,7 +143,7 @@
     "jellyfin": {
         "playing": "Odtwarza",
         "transcoding": "Transkoduje",
-        "bitrate": "Bitrate",
+        "bitrate": "Przepływność",
         "no_active": "Brak aktywnych strumieni",
         "movies": "Filmy",
         "series": "Seriale",
@@ -152,8 +152,8 @@
         "albums": "Albumy"
     },
     "esphome": {
-        "offline": "Offline",
-        "offline_alt": "Offline",
+        "offline": "Niedostępny",
+        "offline_alt": "Niedostępny",
         "online": "Dostępny",
         "total": "Razem",
         "unknown": "Nieznany"
@@ -169,8 +169,8 @@
     "flood": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "Pobieranie",
+        "seed": "Udostępnianie"
     },
     "freshrss": {
         "subscriptions": "Subskrypcje",
@@ -197,7 +197,7 @@
         "externalIPv6Prefix": "Zewn. prefiks IPv6"
     },
     "caddy": {
-        "upstreams": "Upstreams",
+        "upstreams": "Serwery docelowe",
         "requests": "Aktualne zapytania",
         "requests_failed": "Nieudane zapytania"
     },
@@ -214,7 +214,7 @@
     "tautulli": {
         "playing": "Odtwarza",
         "transcoding": "Transkoduje",
-        "bitrate": "Bitrate",
+        "bitrate": "Przepływność",
         "no_active": "Brak aktywnych strumieni",
         "plex_connection_error": "Sprawdź połączenie z Plex"
     },
@@ -223,7 +223,7 @@
         "streams": "Strumienie",
         "transcodes": "Transkodowania",
         "directplay": "Odtwarzanie bezpośrednie",
-        "bitrate": "Bitrate"
+        "bitrate": "Przepływność"
     },
     "omada": {
         "connectedAp": "Połączone punkty dostępowe",
@@ -256,24 +256,24 @@
     "transmission": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "Pobieranie",
+        "seed": "Udostępnianie"
     },
     "qbittorrent": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Leech",
-        "seed": "Seed",
+        "leech": "Pobieranie",
+        "seed": "Udostępnianie",
         "complete": "Ukończone"
     },
     "qui": {
-        "leech": "Leech",
+        "leech": "Pobieranie",
         "download": "Pobieranie",
-        "seed": "Seed",
+        "seed": "Udostępnianie",
         "upload": "Wysyłanie",
         "total": "Razem",
         "errored": "Z błędami",
-        "ratio": "Ratio",
+        "ratio": "Współczynnik",
         "freeSpace": "Wolne"
     },
     "qnap": {
@@ -287,8 +287,8 @@
     "deluge": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "Pobieranie",
+        "seed": "Udostępnianie"
     },
     "develancacheui": {
         "cachehitbytes": "Trafienia w cache'u",
@@ -297,8 +297,8 @@
     "downloadstation": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "Pobieranie",
+        "seed": "Udostępnianie"
     },
     "sonarr": {
         "wanted": "Poszukiwane",
@@ -475,7 +475,8 @@
         "numActiveSessions": "Sesje",
         "numConnections": "Połączenia",
         "dataRelayed": "Przekazane",
-        "transferRate": "Szybkość"
+        "transferRate": "Szybkość",
+        "bytesProxied": "Przekazane"
     },
     "mastodon": {
         "user_count": "Użytkownicy",
@@ -491,8 +492,8 @@
         "players": "Gracze",
         "version": "Wersja",
         "status": "Status",
-        "up": "Online",
-        "down": "Offline",
+        "up": "Dostępny",
+        "down": "Niedostępny",
         "latency": "Opóźnienie"
     },
     "miniflux": {
@@ -668,7 +669,7 @@
         "signalStrength": "Siła sygnału",
         "signalQuality": "Jakość",
         "symbolQuality": "Jakość",
-        "networkRate": "Bitrate",
+        "networkRate": "Przepływność",
         "clientIP": "Klient"
     },
     "scrutiny": {
@@ -693,7 +694,7 @@
         "battery_charge": "Stan baterii",
         "ups_load": "Obciążenie UPS",
         "ups_status": "Status UPS",
-        "online": "Online",
+        "online": "Dostępny",
         "on_battery": "Na baterii",
         "low_battery": "Niski poziom baterii"
     },
@@ -748,7 +749,7 @@
         "down": "Nie działa",
         "temp": "Temperatura",
         "disk": "Użycie dysku",
-        "wanIP": "WAN IP"
+        "wanIP": "IP WAN"
     },
     "proxmoxbackupserver": {
         "datastore_usage": "Magazyn danych",
@@ -767,7 +768,8 @@
         "down": "Niedziałające",
         "uptime": "Czas działania",
         "incident": "Incydent",
-        "m": "min"
+        "m": "min",
+        "incidents": "Incydenty"
     },
     "atsumeru": {
         "series": "Serie",
@@ -917,8 +919,8 @@
     },
     "gamedig": {
         "status": "Status",
-        "online": "Online",
-        "offline": "Offline",
+        "online": "Dostępny",
+        "offline": "Niedostępny",
         "name": "Nazwa",
         "map": "Mapa",
         "currentPlayers": "Gracze online",
@@ -989,7 +991,9 @@
         "domains": "Domeny",
         "mailboxes": "Skrzynki",
         "mails": "Poczta",
-        "storage": "Pamięć"
+        "storage": "Pamięć",
+        "aliases": "Aliasy",
+        "quarantined": "W kwarantannie"
     },
     "maintainerr": {
         "itemsHandled": "Obsługiwane elementy",
@@ -1130,8 +1134,8 @@
         "address": "Adres",
         "last_seen": "Ostatnio dostępny",
         "status": "Status",
-        "online": "Online",
-        "offline": "Offline"
+        "online": "Dostępny",
+        "offline": "Niedostępny"
     },
     "beszel": {
         "name": "Nazwa",
@@ -1145,7 +1149,7 @@
         "cpu": "Procesor",
         "memory": "PAM",
         "disk": "Dysk",
-        "network": "NET",
+        "network": "Sieć",
         "temp": "Temperatura",
         "load": "Obciążenie",
         "gpu": "GPU",
@@ -1166,7 +1170,8 @@
         "suspended": "Zawieszone"
     },
     "spoolman": {
-        "loading": "Ładowanie"
+        "loading": "Ładowanie",
+        "noSpools": "Brak szpul"
     },
     "gitlab": {
         "groups": "Grupy",
@@ -1337,8 +1342,8 @@
         "friends": "Znajomi online",
         "yes": "Aktywny",
         "no": "Brak",
-        "online": "Online",
-        "offline": "Offline",
+        "online": "Dostępny",
+        "offline": "Niedostępny",
         "plays": "Gra w {{game}}",
         "seen": "Ostatnio online {{when}}",
         "people": "Kto teraz gra",
@@ -1362,8 +1367,8 @@
         "played": "Czas gry",
         "lately": "Ostatnie 2 tyg.",
         "friends": "Znajomi online",
-        "online": "Online",
-        "offline": "Offline",
+        "online": "Dostępny",
+        "offline": "Niedostępny",
         "plays": "Gra w {{game}}",
         "seen": "Ostatnio online {{when}}",
         "people": "Kto teraz gra",
@@ -1444,7 +1449,7 @@
         "toughness": "Wytrzymałość",
         "healing": "Leczenie",
         "seasonal": "sezonowy",
-        "hardcore": "hardcore",
+        "hardcore": "Hardcore",
         "people_d3": "Znajomi",
         "list_d3more": "Pozostali bohaterowie",
         "barbarian": "Barbarzyńca",
@@ -1462,14 +1467,14 @@
         "friendsOnline": "Znajomi online",
         "problem_key": "OpenXBL nie przyjmuje klucza. Utwórz nowy.",
         "problem_missing": "Nie ma takiego gracza. Sprawdź gamertag.",
-        "online": "Online",
+        "online": "Dostępny",
         "plays": "Gra w {{game}}",
         "unknown": "Nie znaleziono: {{names}}",
         "minutes": "{{count}} min",
         "recent": "Ostatnio grane",
         "hours": "{{count}} godz.",
         "seen": "Ostatnio online {{when}}",
-        "offline": "Offline",
+        "offline": "Niedostępny",
         "people": "Kto teraz gra",
         "nobody": "Nikogo nie ma online",
         "newKey": "Otwórz stronę z kluczem",
@@ -1486,7 +1491,7 @@
         "truePoints": "RetroPoints",
         "problem_key": "RetroAchievements nie przyjmuje klucza.",
         "problem_missing": "Nie ma takiego gracza. Sprawdź nazwę.",
-        "online": "Online",
+        "online": "Dostępny",
         "plays": "Gra w {{game}}",
         "unknown": "Nie znaleziono: {{names}}",
         "minutes": "{{count}} min",
@@ -1513,7 +1518,7 @@
         "remake": "Powtórka",
         "problem_key": "Riot nie przyjmuje klucza. Klucz deweloperski działa 24 godziny, a osobisty nie wygasa.",
         "problem_missing": "Nie ma takiego gracza. Wpisz Riot ID z końcówką: Nazwa#TAG.",
-        "online": "Online",
+        "online": "Dostępny",
         "plays": "Gra w {{game}}",
         "unknown": "Nie znaleziono: {{names}}",
         "minutes": "{{count}} min",
@@ -1535,14 +1540,14 @@
         "problem_key": "Serwer nxapi nie przyjmuje tego adresu.",
         "problem_address": "To nie jest adres obecności z nxapi. Skopiuj cały adres.",
         "problem_missing": "Serwer nxapi nie zna tego gracza. Sprawdź, czy konto jest dodane i udostępnia swoją obecność.",
-        "online": "Online",
+        "online": "Dostępny",
         "plays": "Gra w {{game}}",
         "unknown": "Nie znaleziono: {{names}}",
         "minutes": "{{count}} min",
         "recent": "Ostatnio grane",
         "hours": "{{count}} godz.",
         "seen": "Ostatnio online {{when}}",
-        "offline": "Offline",
+        "offline": "Niedostępny",
         "people": "Znajomi",
         "nobody": "Nikogo nie znaleziono",
         "newKey": "Otwórz stronę z kluczem",
@@ -1557,7 +1562,7 @@
         "achievements": "Osiągnięcia",
         "problem_key": "GOG nie pozwala pokazać tego profilu.",
         "problem_missing": "Nie ma takiego publicznego profilu. Sprawdź nazwę i ustawienia prywatności w GOG.",
-        "online": "Online",
+        "online": "Dostępny",
         "plays": "Gra w {{game}}",
         "unknown": "Nie znaleziono: {{names}}",
         "minutes": "{{count}} min",
@@ -1592,19 +1597,47 @@
         "problem_denied": "Dozzle nie podał listy."
     },
     "rustdesk": {
-        "online": "Online",
-        "offline": "Offline",
+        "online": "Dostępny",
+        "offline": "Niedostępny",
         "devices": "Urządzenia",
         "relay": "Przekaźnik",
         "works": "działa",
         "silent": "milczy",
         "list": "Komputery",
-        "isOnline": "online",
-        "isOffline": "offline",
+        "isOnline": "dostępny",
+        "isOffline": "niedostępny",
         "problem_address": "Wpisz adres serwera ID RustDeska.",
         "problem_missing": "Wpisz przynajmniej jeden numer urządzenia.",
         "problem_down": "Serwer RustDesk nie odpowiada na porcie 21115.",
         "problem_denied": "Serwer nie zrozumiał pytania. Wpisz jego adres w sieci, a nie localhost.",
         "problem_key": "Serwer odmówił."
+    },
+    "ui": {
+        "error": "Błąd",
+        "configReason": "Powód: „{{reason}}” w wierszu {{line}}",
+        "checkLogs": "Sprawdź dziennik, aby uzyskać szczegóły.",
+        "updateAvailable": "Dostępna aktualizacja",
+        "changeColor": "Zmień kolor",
+        "somethingWrong": "Coś poszło nie tak.",
+        "pingStatus": "Stan ping",
+        "siteMonitorStatus": "Stan monitorowania strony",
+        "viewContainerStats": "Pokaż statystyki kontenera",
+        "viewProxmoxStats": "Pokaż statystyki Proxmox",
+        "loading": "Ładowanie…",
+        "noItemsFound": "Nie znaleziono elementów",
+        "itemsUnavailable": "Nie można znaleźć elementów",
+        "nameAndLabelRequired": "Wymagane są właściwości name i label",
+        "noDomains": "Nie znaleziono domen",
+        "noBeszelItems": "API Beszela nie zwróciło elementów",
+        "noBeszelSystem": "Nie znaleziono systemu o ID {{id}}",
+        "noTorrentData": "Nie zwrócono danych torrentów",
+        "vehicleNotFound": "Nie znaleziono pojazdu",
+        "widgetEvents": "Zdarzenia"
+    },
+    "overseerr": {
+        "pending": "Oczekujące",
+        "processing": "Przetwarzane",
+        "approved": "Zaakceptowane",
+        "available": "Dostępne"
     }
 }

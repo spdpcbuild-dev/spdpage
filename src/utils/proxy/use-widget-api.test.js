@@ -50,6 +50,20 @@ describe("utils/proxy/use-widget-api", () => {
     expect(result.error).toBe(dataError);
   });
 
+  it("retains HTTP status for monitored widgets without exposing the raw response", async () => {
+    useSWR.mockReturnValue({});
+    const request = vi.fn().mockResolvedValue({ ok: false, status: 403, json: vi.fn() });
+    vi.stubGlobal("fetch", request);
+    try {
+      useWidgetAPI({ service_group: "g", service_name: "s", index: 0 }, "status", {}, { diagnosticRevision: "rev" });
+      const [url, config] = useSWR.mock.calls[0];
+      expect(url).toContain("diagRevision=rev");
+      expect(await config.fetcher(url)).toEqual({ error: { status: 403 } });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("disables the request when endpoint is an empty string", () => {
     useSWR.mockReturnValue({ data: undefined, error: undefined, mutate: vi.fn() });
 

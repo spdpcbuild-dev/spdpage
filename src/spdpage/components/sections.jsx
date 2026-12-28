@@ -8,6 +8,7 @@ import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import useText from "../text";
 
+import { BookmarkEditSwitch, useBookmarkEditing } from "./bookmark-controls";
 import useDrag from "./drag";
 import Hosts from "./hosts";
 import { LinksMenu, LinksRow } from "./links";
@@ -93,9 +94,14 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   ];
   if (notes?.books?.length) {
     const place = main.findIndex((group) => group.name === notes.before);
-    main.splice(place < 0 ? main.length : place, 0, { name: NOTES, notes: notes.books });
+    main.splice(place < 0 ? main.length : place, 0, {
+      name: NOTES,
+      notes: notes.books,
+    });
   }
   const titleOf = (group) => (group.notes ? "SPDnote" : group.name);
+  const inlineEdit = useBookmarkEditing(appearance.bookmarks === "bottom" && main.some((group) => group.bookmarks));
+  const firstBookmarkGroup = main.find((group) => group.bookmarks);
 
   // Notes keep their own place: the section they stand before.
   const dropSection = async (from, to, after) => {
@@ -152,6 +158,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
             {links ? (
               <BookmarkList
                 groupName={group.name}
+                edit={inlineEdit}
                 bookmarks={group.bookmarks}
                 layout={layout}
                 bookmarksStyle={settings.bookmarksStyle}
@@ -224,7 +231,16 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
         </div>
       )}
       <div id="services" className="sp-sections">
-        {main.map(section)}
+        {main.flatMap((group) =>
+          group === firstBookmarkGroup && inlineEdit.allowed
+            ? [
+                <div key="bookmark-edit-controls" className="sp-bookmark-zone-switch">
+                  <BookmarkEditSwitch edit={inlineEdit} />
+                </div>,
+                section(group),
+              ]
+            : [section(group)],
+        )}
       </div>
     </div>
   );

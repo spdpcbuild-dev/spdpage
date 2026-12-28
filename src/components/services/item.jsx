@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import ResolvedIcon from "components/resolvedicon";
+import { useTranslation } from "next-i18next/pages";
 import { useContext, useState } from "react";
 import { useAppearance } from "spdpage/context";
 import { SettingsContext } from "utils/contexts/settings";
@@ -15,6 +16,7 @@ import Status from "./status";
 import Widget from "./widget";
 
 export default function Item({ service, groupName, useEqualHeights, displayName }) {
+  const { t } = useTranslation();
   const hasLink = service.href && service.href !== "#";
   const { settings } = useContext(SettingsContext);
   const showStats = service.showStats === false ? false : settings.showStats;
@@ -106,14 +108,14 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
             {showMonitors && service.ping && (
               <div className="shrink-0 flex items-center justify-center service-tag service-ping">
                 <Ping groupName={groupName} serviceName={service.name} style={statusStyle} />
-                <span className="sr-only">Ping status</span>
+                <span className="sr-only">{t("ui.pingStatus")}</span>
               </div>
             )}
 
             {showMonitors && (service.siteMonitor || byLink) && (
               <div className="shrink-0 flex items-center justify-center service-tag service-site-monitor">
                 <SiteMonitor groupName={groupName} serviceName={service.name} style={statusStyle} byLink={byLink} />
-                <span className="sr-only">Site monitor status</span>
+                <span className="sr-only">{t("ui.siteMonitorStatus")}</span>
               </div>
             )}
 
@@ -124,7 +126,7 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
                 className="shrink-0 flex items-center justify-center cursor-pointer service-tag service-container-stats"
               >
                 <Status service={service} style={statusStyle} />
-                <span className="sr-only">View container stats</span>
+                <span className="sr-only">{t("ui.viewContainerStats")}</span>
               </button>
             )}
             {service.app && !service.external && (
@@ -134,7 +136,7 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
                 className="shrink-0 flex items-center justify-center cursor-pointer service-tag service-app"
               >
                 <KubernetesStatus service={service} style={statusStyle} />
-                <span className="sr-only">View container stats</span>
+                <span className="sr-only">{t("ui.viewContainerStats")}</span>
               </button>
             )}
             {service.proxmoxNode && service.proxmoxVMID && (
@@ -144,7 +146,7 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
                 className="shrink-0 flex items-center justify-center cursor-pointer service-tag service-proxmoxstatus"
               >
                 <ProxmoxStatus service={service} style={statusStyle} />
-                <span className="sr-only">View Proxmox stats</span>
+                <span className="sr-only">{t("ui.viewProxmoxStats")}</span>
               </button>
             )}
           </div>

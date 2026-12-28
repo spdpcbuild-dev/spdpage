@@ -1,4 +1,10 @@
+import { useTranslation } from "next-i18next/pages";
 import React from "react";
+
+function ErrorText() {
+  const { t } = useTranslation();
+  return <div className="font-medium mb-1">{t("ui.somethingWrong")}</div>;
+}
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -25,7 +31,7 @@ export default class ErrorBoundary extends React.Component {
       // Error path
       return (
         <div className="inline-block text-sm bg-rose-100 text-rose-900 dark:bg-rose-900 dark:text-rose-100 rounded-md p-2 m-1">
-          <div className="font-medium mb-1">Something went wrong.</div>
+          <ErrorText />
           <details className="text-xs font-mono whitespace-pre">
             <summary>{error && error.toString()}</summary>
             {errorInfo.componentStack}

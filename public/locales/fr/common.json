@@ -197,7 +197,7 @@
         "externalIPv6Prefix": "Préfixe IPv6 externe"
     },
     "caddy": {
-        "upstreams": "Upstreams",
+        "upstreams": "Serveurs cibles",
         "requests": "Requêtes en cours",
         "requests_failed": "Requêtes échouées"
     },
@@ -396,7 +396,7 @@
         "authorized": "Autorisée",
         "is_external": "Externe",
         "update_available": "Mise à jour disponible",
-        "tags": "Tags",
+        "tags": "Étiquettes",
         "last_seen": "Vu pour la dernière fois",
         "now": "Maintenant",
         "years": "{{number}}a",
@@ -475,7 +475,8 @@
         "numActiveSessions": "Sessions",
         "numConnections": "Connexions",
         "dataRelayed": "Relayé",
-        "transferRate": "Taux de transfert"
+        "transferRate": "Taux de transfert",
+        "bytesProxied": "Relayé"
     },
     "mastodon": {
         "user_count": "Utilisateurs",
@@ -608,7 +609,7 @@
         "updates": "Mises à jour",
         "update_available": "Mise à jour disponible",
         "up_to_date": "À jour",
-        "child_bridges": "Child Bridges",
+        "child_bridges": "Ponts enfants",
         "child_bridges_status": "{{ok}}/{{total}}",
         "up": "En ligne",
         "pending": "En attente",
@@ -662,7 +663,7 @@
     "hdhomerun": {
         "channels": "Chaînes",
         "hd": "HD",
-        "tunerCount": "Tuners",
+        "tunerCount": "Syntoniseurs",
         "channelNumber": "Canal",
         "channelNetwork": "Réseau",
         "signalStrength": "Force",
@@ -751,7 +752,7 @@
         "wanIP": "IP WAN"
     },
     "proxmoxbackupserver": {
-        "datastore_usage": "Datastore",
+        "datastore_usage": "Stockage de données",
         "failed_tasks_24h": "Tâches échouées 24h",
         "cpu_usage": "CPU",
         "memory_usage": "Mémoire"
@@ -767,7 +768,8 @@
         "down": "Sites inactifs",
         "uptime": "Disponibilité",
         "incident": "Incident",
-        "m": "m"
+        "m": "m",
+        "incidents": "Incidents"
     },
     "atsumeru": {
         "series": "Séries",
@@ -905,7 +907,7 @@
     "azuredevops": {
         "result": "Résultat",
         "status": "Statut",
-        "buildId": "Build ID",
+        "buildId": "ID de compilation",
         "succeeded": "Réussi",
         "notStarted": "Arrêté",
         "failed": "Échoué",
@@ -989,7 +991,9 @@
         "domains": "Domaines",
         "mailboxes": "Boites mail",
         "mails": "Courriels",
-        "storage": "Stockage"
+        "storage": "Stockage",
+        "aliases": "Alias",
+        "quarantined": "En quarantaine"
     },
     "maintainerr": {
         "itemsHandled": "Éléments traités",
@@ -1016,7 +1020,7 @@
         "priority": "Priorité",
         "lastReceived": "Dernière réception",
         "message": "Message",
-        "tags": "Tags",
+        "tags": "Étiquettes",
         "none": "Aucun",
         "min": "Min",
         "low": "Bas",
@@ -1049,7 +1053,7 @@
         "performers": "Acteurs",
         "studios": "Studios",
         "movies": "Films",
-        "tags": "Tags",
+        "tags": "Étiquettes",
         "oCount": "O-mètre"
     },
     "tandoor": {
@@ -1087,7 +1091,7 @@
         "upload": "Envoi"
     },
     "stocks": {
-        "stocks": "Stocks",
+        "stocks": "Actions",
         "loading": "Chargement",
         "open": "Ouvert - Marché américain",
         "closed": "Fermé - marché américain",
@@ -1166,7 +1170,8 @@
         "suspended": "Suspendu"
     },
     "spoolman": {
-        "loading": "Chargement"
+        "loading": "Chargement",
+        "noSpools": "Aucune bobine"
     },
     "gitlab": {
         "groups": "Groupes",
@@ -1186,7 +1191,7 @@
         "archived": "Archivé",
         "highlights": "À la une",
         "lists": "Listes",
-        "tags": "Tags"
+        "tags": "Étiquettes"
     },
     "slskd": {
         "slskStatus": "Réseau",
@@ -1217,7 +1222,7 @@
         "unhealthy": "Non fonctionnel",
         "unknown": "Inconnu",
         "servers": "Serveurs",
-        "stacks": "Stacks",
+        "stacks": "Piles",
         "containers": "Conteneurs"
     },
     "filebrowser": {
@@ -1283,7 +1288,7 @@
         "volumes": "Volumes",
         "events_today": "Événements aujourd'hui",
         "pending_updates": "Mises à jour en attente",
-        "stacks": "Stacks",
+        "stacks": "Piles",
         "paused": "En pause",
         "total": "Total",
         "environment_not_found": "Environnement introuvable"
@@ -1479,7 +1484,7 @@
     },
     "retroachievements": {
         "points": "Points",
-        "rank": "Place",
+        "rank": "Rang",
         "mastered": "Maîtrisés",
         "beaten": "Terminés",
         "softcore": "Points softcore",
@@ -1606,5 +1611,33 @@
         "problem_down": "Le serveur RustDesk ne répond pas sur le port 21115.",
         "problem_denied": "Le serveur n’a pas compris la question. Saisissez son adresse réseau, pas localhost.",
         "problem_key": "Le serveur a refusé."
+    },
+    "ui": {
+        "error": "Erreur",
+        "configReason": "Raison : « {{reason}} » à la ligne {{line}}",
+        "checkLogs": "Consultez les journaux pour plus de détails.",
+        "updateAvailable": "Mise à jour disponible",
+        "changeColor": "Changer la couleur",
+        "somethingWrong": "Une erreur est survenue.",
+        "pingStatus": "État du ping",
+        "siteMonitorStatus": "État de surveillance du site",
+        "viewContainerStats": "Voir les statistiques du conteneur",
+        "viewProxmoxStats": "Voir les statistiques de Proxmox",
+        "loading": "Chargement…",
+        "noItemsFound": "Aucun élément trouvé",
+        "itemsUnavailable": "Impossible de trouver les éléments",
+        "nameAndLabelRequired": "Les propriétés name et label sont requises",
+        "noDomains": "Aucun domaine trouvé",
+        "noBeszelItems": "L’API de Beszel n’a renvoyé aucun élément",
+        "noBeszelSystem": "Système avec ID {{id}} introuvable",
+        "noTorrentData": "Aucune donnée de torrent renvoyée",
+        "vehicleNotFound": "Véhicule introuvable",
+        "widgetEvents": "Événements"
+    },
+    "overseerr": {
+        "pending": "En attente",
+        "processing": "En traitement",
+        "approved": "Validées",
+        "available": "Disponibles"
     }
 }

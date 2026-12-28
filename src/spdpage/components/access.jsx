@@ -7,6 +7,7 @@ export default function Access() {
   const text = useText();
   const { access, enterPassword } = useAppearance();
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   const field = useId();
@@ -15,9 +16,10 @@ export default function Access() {
   const submit = async (event) => {
     event.preventDefault();
     setBusy(true);
-    const result = await enterPassword(password, create);
+    const result = await enterPassword(password, create, create ? code : undefined);
     setBusy(false);
     setPassword("");
+    setCode("");
     setError(result === "ok" ? null : result);
   };
 
@@ -25,6 +27,24 @@ export default function Access() {
     <form className="sp-access" onSubmit={submit}>
       <h3>{text(create ? "setupTitle" : "lockedTitle")}</h3>
       <p>{text(create ? "setupHelp" : "lockedHelp")}</p>
+      {create && (
+        <div className="sp-field">
+          <p>{text("setupCodeHelp")}</p>
+          <code>docker exec spdpage cat /app/config/spdpage/setup-code</code>
+          <label htmlFor={`${field}-code`}>{text("setupCode")}</label>
+          <input
+            id={`${field}-code`}
+            type="password"
+            autoComplete="off"
+            minLength={48}
+            maxLength={128}
+            required
+            spellCheck={false}
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
+          />
+        </div>
+      )}
       <label htmlFor={field}>{text("password")}</label>
       <div className="sp-row">
         <input
@@ -46,7 +66,7 @@ export default function Access() {
         <details className="sp-forgot">
           <summary>{text("forgot")}</summary>
           <p>{text("forgotHelp")}</p>
-          <code>docker exec spdpage rm /app/config/spdpage/edit-access.json</code>
+          <code>docker exec spdpage rm -f /app/config/spdpage/edit-access.json /app/config/spdpage/setup-code</code>
         </details>
       )}
     </form>

@@ -169,8 +169,8 @@
     "flood": {
         "download": "Download",
         "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "Empfang",
+        "seed": "Verteilung"
     },
     "freshrss": {
         "subscriptions": "Abonnements",
@@ -186,8 +186,8 @@
         "connectionStatusDisconnected": "Getrennt",
         "connectionStatusConnected": "Verbunden",
         "uptime": "Betriebszeit",
-        "maxDown": "Max. Down",
-        "maxUp": "Max. Up",
+        "maxDown": "Max. Empfang",
+        "maxUp": "Max. Versand",
         "down": "Download",
         "up": "Upload",
         "received": "Empfangen",
@@ -197,7 +197,7 @@
         "externalIPv6Prefix": "Ext. IPv6-Präfix"
     },
     "caddy": {
-        "upstreams": "Upstreams",
+        "upstreams": "Zielserver",
         "requests": "Aktuelle Anfragen",
         "requests_failed": "Fehlgeschlagene Anfragen"
     },
@@ -256,24 +256,24 @@
     "transmission": {
         "download": "Download",
         "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "Empfang",
+        "seed": "Verteilung"
     },
     "qbittorrent": {
         "download": "Download",
         "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed",
-        "complete": "Complete"
+        "leech": "Empfang",
+        "seed": "Verteilung",
+        "complete": "Abgeschlossen"
     },
     "qui": {
-        "leech": "Leech",
+        "leech": "Empfang",
         "download": "Download",
         "seed": "Verteilen",
         "upload": "Upload",
         "total": "Gesamt",
         "errored": "Fehlerhaft",
-        "ratio": "Ratio",
+        "ratio": "Verhältnis",
         "freeSpace": "Frei"
     },
     "qnap": {
@@ -287,8 +287,8 @@
     "deluge": {
         "download": "Download",
         "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "Empfang",
+        "seed": "Verteilung"
     },
     "develancacheui": {
         "cachehitbytes": "Cache-Hit-Bytes",
@@ -297,7 +297,7 @@
     "downloadstation": {
         "download": "Download",
         "upload": "Upload",
-        "leech": "Leech",
+        "leech": "Empfang",
         "seed": "Verteilen"
     },
     "sonarr": {
@@ -475,7 +475,8 @@
         "numActiveSessions": "Sitzungen",
         "numConnections": "Verbindungen",
         "dataRelayed": "Weitergeleitet",
-        "transferRate": "Rate"
+        "transferRate": "Rate",
+        "bytesProxied": "Weitergeleitet"
     },
     "mastodon": {
         "user_count": "Benutzer",
@@ -493,7 +494,7 @@
         "status": "Status",
         "up": "Online",
         "down": "Offline",
-        "latency": "Latency"
+        "latency": "Latenz"
     },
     "miniflux": {
         "read": "Gelesen",
@@ -685,7 +686,7 @@
         "sites": "Standorte",
         "resources": "Ressourcen",
         "targets": "Ziele",
-        "traffic": "Traffic",
+        "traffic": "Datenverkehr",
         "in": "Eingehend",
         "out": "Ausgehend"
     },
@@ -705,7 +706,7 @@
         "cpuLoad": "CPU-Auslastung",
         "memoryUsed": "RAM Verbrauch",
         "uptime": "Betriebszeit",
-        "numberOfLeases": "Leases"
+        "numberOfLeases": "DHCP-Leases"
     },
     "xteve": {
         "streams_all": "Alle Streams",
@@ -767,7 +768,8 @@
         "down": "Offline",
         "uptime": "Betriebszeit",
         "incident": "Vorfall",
-        "m": "m"
+        "m": "m",
+        "incidents": "Vorfälle"
     },
     "atsumeru": {
         "series": "Serien",
@@ -989,7 +991,9 @@
         "domains": "Domains",
         "mailboxes": "Postfächer",
         "mails": "E-Mails",
-        "storage": "Speicher"
+        "storage": "Speicher",
+        "aliases": "Aliasse",
+        "quarantined": "In Quarantäne"
     },
     "maintainerr": {
         "itemsHandled": "Elemente bearbeitet",
@@ -1034,7 +1038,7 @@
         "notifications": "Benachrichtigungen",
         "issues": "Probleme",
         "pulls": "Pull-Requests",
-        "repositories": "Repositories"
+        "repositories": "Repositorien"
     },
     "stash": {
         "scenes": "Szenen",
@@ -1061,7 +1065,7 @@
         "items": "Objekte",
         "totalWithWarranty": "Mit Garantie",
         "locations": "Orte",
-        "labels": "Labels",
+        "labels": "Bezeichnungen",
         "users": "Benutzer",
         "totalValue": "Gesamtwert"
     },
@@ -1166,12 +1170,13 @@
         "suspended": "Angehalten"
     },
     "spoolman": {
-        "loading": "Wird geladen"
+        "loading": "Wird geladen",
+        "noSpools": "Keine Spulen"
     },
     "gitlab": {
         "groups": "Gruppen",
         "issues": "Probleme",
-        "merges": "Merge Requests",
+        "merges": "Merge-Anfragen",
         "projects": "Projekte"
     },
     "apcups": {
@@ -1269,7 +1274,7 @@
     },
     "arcane": {
         "containers": "Container",
-        "images": "Images",
+        "images": "Abbilder",
         "image_updates": "Image-Updates",
         "images_unused": "Ungenutzt",
         "environment_required": "Umgebungs-ID erforderlich"
@@ -1279,8 +1284,8 @@
         "stopped": "Gestoppt",
         "cpu": "CPU",
         "memory": "RAM",
-        "images": "Images",
-        "volumes": "Volumes",
+        "images": "Abbilder",
+        "volumes": "Datenträger",
         "events_today": "Heutige Ereignisse",
         "pending_updates": "Ausstehende Updates",
         "stacks": "Stacks",
@@ -1313,7 +1318,7 @@
         "warning": "Warnungen",
         "failed": "Fehlgeschlagen",
         "alarms": "Alarme",
-        "hosts": "Hosts",
+        "hosts": "Rechner",
         "queued": "Wartend",
         "schedules": "Zeitpläne"
     },
@@ -1575,7 +1580,7 @@
         "running": "Läuft",
         "stopped": "Gestoppt",
         "unhealthy": "Fehlerhaft",
-        "updates": "Updates",
+        "updates": "Aktualisierungen",
         "total": "Container",
         "troubled": "Brauchen Aufmerksamkeit",
         "well": "Alles läuft",
@@ -1595,7 +1600,7 @@
         "online": "Online",
         "offline": "Offline",
         "devices": "Geräte",
-        "relay": "Relay",
+        "relay": "Relais",
         "works": "läuft",
         "silent": "antwortet nicht",
         "list": "Computer",
@@ -1606,5 +1611,33 @@
         "problem_down": "Der RustDesk-Server antwortet nicht auf Port 21115.",
         "problem_denied": "Der Server hat die Frage nicht verstanden. Bitte seine Netzwerkadresse eingeben, nicht localhost.",
         "problem_key": "Der Server hat abgelehnt."
+    },
+    "ui": {
+        "error": "Fehler",
+        "configReason": "Grund: „{{reason}}“ in Zeile {{line}}",
+        "checkLogs": "Details stehen in den Protokollen.",
+        "updateAvailable": "Update verfügbar",
+        "changeColor": "Farbe ändern",
+        "somethingWrong": "Etwas ist schiefgelaufen.",
+        "pingStatus": "Ping-Status",
+        "siteMonitorStatus": "Status der Website-Überwachung",
+        "viewContainerStats": "Containerstatistiken anzeigen",
+        "viewProxmoxStats": "Proxmox-Statistiken anzeigen",
+        "loading": "Wird geladen…",
+        "noItemsFound": "Keine Einträge gefunden",
+        "itemsUnavailable": "Einträge konnten nicht gefunden werden",
+        "nameAndLabelRequired": "Die Eigenschaften name und label sind erforderlich",
+        "noDomains": "Keine Domains gefunden",
+        "noBeszelItems": "Beszel-API hat keine Einträge zurückgegeben",
+        "noBeszelSystem": "System mit ID {{id}} nicht gefunden",
+        "noTorrentData": "Keine Torrent-Daten zurückgegeben",
+        "vehicleNotFound": "Fahrzeug nicht gefunden",
+        "widgetEvents": "Ereignisse"
+    },
+    "overseerr": {
+        "pending": "Ausstehend",
+        "processing": "Wird verarbeitet",
+        "approved": "Bestätigt",
+        "available": "Verfügbar"
     }
 }

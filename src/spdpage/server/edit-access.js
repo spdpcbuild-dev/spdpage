@@ -1,7 +1,18 @@
 // Editing needs a signed-in user. With Homepage's own login switched on, that login is enough. Without it,
-// an edit password is chosen in the browser on first use, so no environment variable has to be added.
+// the first edit password is claimed using a one-time code available only on the server.
 import { createHmac, randomBytes, scrypt, timingSafeEqual } from "crypto";
-import { existsSync } from "fs";
+import {
+  closeSync,
+  existsSync,
+  fsyncSync,
+  linkSync,
+  lstatSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  unlinkSync,
+  writeFileSync,
+} from "fs";
 import { join } from "path";
 import { promisify } from "util";
 
@@ -10,6 +21,7 @@ import { isAuthEnabled } from "utils/env";
 
 const derive = promisify(scrypt);
 const FILE = join(DATA_DIR, "edit-access.json");
+const CODE_FILE = join(DATA_DIR, "setup-code");
 const COOKIE = "spdpage_edit";
 const LIFETIME = 30 * 24 * 60 * 60;
 const MAX_FAILURES = 5;
@@ -17,10 +29,12 @@ const WINDOW = 60_000;
 export const MIN_PASSWORD = 8;
 
 let failures = [];
+let codeFailures = [];
 let settingUp = false;
 
 export function resetFailures() {
   failures = [];
+  codeFailures = [];
 }
 
 function stored() {
@@ -52,10 +66,50 @@ export function canEdit(req) {
   return same(signature, sign(expires, data.secret));
 }
 
+// Publish a complete new file without overwriting an existing file, even if a different
+// module instance or process handles another request. A crash may leave an unlinked temporary
+// file, never a partial credential at its canonical path.
+function writeExclusive(file, content) {
+  mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  const temporary = `${file}.${randomBytes(8).toString("hex")}.tmp`;
+  const fd = openSync(temporary, "wx", 0o600);
+  try {
+    try {
+      writeFileSync(fd, content);
+      fsyncSync(fd);
+    } finally {
+      closeSync(fd);
+    }
+    linkSync(temporary, file);
+    return true;
+  } catch (error) {
+    if (error.code === "EEXIST") return false;
+    throw error;
+  } finally {
+    unlinkSync(temporary);
+  }
+}
+
+// Never return the code through HTTP. Only the server operator can read this private file.
+function ensureSetupCode() {
+  if (isAuthEnabled() || existsSync(FILE)) return null;
+  if (!existsSync(CODE_FILE)) writeExclusive(CODE_FILE, `${randomBytes(24).toString("hex")}\n`);
+  const info = lstatSync(CODE_FILE);
+  if (!info.isFile() || (info.mode & 0o077) !== 0 || info.size !== 49) return null;
+  const code = readFileSync(CODE_FILE, "utf8").trim();
+  return /^[a-f0-9]{48}$/.test(code) ? code : null;
+}
+
 export function accessState(req) {
   if (canEdit(req)) return "open";
-  // A damaged file must not reopen the first-use setup to whoever comes along.
-  return existsSync(FILE) ? "locked" : "setup";
+  // A damaged password file must not reopen setup. An unavailable code also cannot authorize it.
+  if (existsSync(FILE)) return "locked";
+  try {
+    ensureSetupCode();
+  } catch {
+    // Read-only dashboard access must keep working. POST setup reports the unavailable code.
+  }
+  return "setup";
 }
 
 function setCookie(req, res, value, age) {
@@ -74,23 +128,51 @@ function startSession(req, res, secret) {
 const allowed = (password) => typeof password === "string" && password.length >= MIN_PASSWORD && password.length <= 200;
 
 // The new secret signs everyone else out.
-async function write(req, res, password) {
+async function credentials(password) {
   const salt = randomBytes(16).toString("hex");
   const secret = randomBytes(32).toString("hex");
   const hash = (await derive(password, salt, 64)).toString("hex");
-  writeAtomic(FILE, JSON.stringify({ salt, hash, secret }), 0o600);
-  startSession(req, res, secret);
+  return { salt, hash, secret };
+}
+
+async function write(req, res, password) {
+  const data = await credentials(password);
+  writeAtomic(FILE, JSON.stringify(data), 0o600);
+  startSession(req, res, data.secret);
 }
 
 // With Homepage's own login there is no edit password to change.
 export const hasPassword = () => !isAuthEnabled() && stored() !== null;
 
-export async function setup(req, res, password) {
-  if (settingUp || existsSync(FILE)) return "exists";
+export async function setup(req, res, password, code) {
+  if (isAuthEnabled() || settingUp || existsSync(FILE)) return "exists";
   if (!allowed(password)) return "short";
+  const now = Date.now();
+  codeFailures = codeFailures.filter((time) => now - time < WINDOW);
+  if (codeFailures.length >= MAX_FAILURES) return "wait";
+  try {
+    const expected = ensureSetupCode();
+    if (!expected) return "setupUnavailable";
+    if (typeof code !== "string" || code.length > 128 || !same(code.trim(), expected)) {
+      codeFailures.push(now);
+      return "setupCodeWrong";
+    }
+  } catch {
+    return "setupUnavailable";
+  }
   settingUp = true;
   try {
-    await write(req, res, password);
+    const data = await credentials(password);
+    if (!writeExclusive(FILE, JSON.stringify(data))) return "exists";
+    // The password file now independently prevents reuse of the code. Remove the code if
+    // possible; the documented local reset also removes both files, including a stale code.
+    try {
+      unlinkSync(CODE_FILE);
+    } catch {
+      // The completed password still wins.
+    }
+    codeFailures = [];
+    startSession(req, res, data.secret);
     return "ok";
   } finally {
     settingUp = false;

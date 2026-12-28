@@ -112,8 +112,7 @@ export function reconcile(previous, snapshot, inventory, settings, health, now, 
     });
     state.records[id] = record;
     seen.add(id);
-    // An exact root IP shortcut is a conversion candidate. Adding a second DNS bookmark
-    // before the owner can approve the change would duplicate that application.
+    // Keep an existing exact root IP bookmark unchanged; it already represents this application.
     const existing = bookmarks.find(
       (entry) =>
         entry.managed === id ||

@@ -5,11 +5,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("components/services/item", () => ({ default: ({ service }) => <li>{service.name}</li> }));
 vi.mock("components/bookmarks/list", () => ({
-  default: ({ bookmarks }) => bookmarks.map((item) => <div key={item.name}>{item.name}</div>),
+  default: ({ bookmarks, edit }) =>
+    bookmarks.map((item) => (
+      <div key={item.name} data-bookmark-editing={String(edit?.editing)}>
+        {item.name}
+      </div>
+    )),
 }));
 vi.mock("components/resolvedicon", () => ({ default: () => <i /> }));
 
 import { AppearanceContext } from "../context";
+import { EditorContext } from "../editor-context";
 import Sections from "./sections";
 
 const groups = [
@@ -70,6 +76,26 @@ describe("Sections", () => {
     const names = [...container.querySelectorAll("h2 button > span:first-child")].map((item) => item.textContent);
     expect(names).toEqual(["Media", "Network", "Links"]);
     expect(screen.getByText("GitHub")).toBeTruthy();
+  });
+
+  it("shares one standalone bookmark switch across all bottom groups, without editing services", () => {
+    const second = { name: "Other", bookmarks: [{ name: "Radio", href: "https://radio.example.test" }] };
+    const { container } = render(
+      <AppearanceContext.Provider value={{ active: true, appearance: { bookmarks: "bottom", linksView: "single" } }}>
+        <EditorContext.Provider value={{ access: "open", editing: false }}>
+          <Sections groups={[...groups, second]} bookmarks={[groups[2], second]} settings={{}} />
+        </EditorContext.Provider>
+      </AppearanceContext.Provider>,
+    );
+    const controls = screen.getAllByRole("switch", { name: "Edit bookmarks" });
+    expect(controls).toHaveLength(1);
+    fireEvent.click(controls[0]);
+    expect(screen.getByText("GitHub").dataset.bookmarkEditing).toBe("true");
+    expect(screen.getByText("Radio").dataset.bookmarkEditing).toBe("true");
+    expect(container.querySelector(".sp-content").dataset.editing).toBe("false");
+    fireEvent.click(controls[0]);
+    expect(screen.getByText("GitHub").dataset.bookmarkEditing).toBe("false");
+    expect(screen.getByText("Radio").dataset.bookmarkEditing).toBe("false");
   });
 
   it("shows links below the hosts as buttons with a list that folds after a click", () => {

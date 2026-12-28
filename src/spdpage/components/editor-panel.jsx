@@ -27,6 +27,7 @@ import { guideFor, integrations } from "../integrations";
 import { menuGroups, renamedInMenu } from "../menu-order";
 import { sectionIcons, suggestIcons } from "../section-icons";
 import useText from "../text";
+import { widgetChoiceLabel, widgetFieldLabel, widgetHelpText, widgetOptionLabel } from "../widget-localization";
 import widgetOptions from "../widget-options.json";
 
 import Access from "./access";
@@ -461,6 +462,16 @@ function GameIcons({ type, game, value, onChange }) {
   );
 }
 
+// Service widgets append their API path, except custom or direct-endpoint widgets.
+function widgetBaseUrl(type, option) {
+  return (
+    option.name === "url" &&
+    option.kind === "string" &&
+    !["customapi", "feed", "nintendo", "minecraft"].includes(type) &&
+    /^https?(?:\[s\])?:\/\//i.test(option.example ?? "")
+  );
+}
+
 function WidgetFields({ widget, onChange }) {
   const text = useText();
   const { t } = useTranslation();
@@ -476,7 +487,11 @@ function WidgetFields({ widget, onChange }) {
       {(known?.help || known?.link) && (
         <div className="sp-help">
           <b>{text("keyHelp")}</b>
-          {added ? <p>{say(added.help, text.language)}</p> : known.help && <p lang="en">{known.help}</p>}
+          {added ? (
+            <p>{say(added.help, text.language)}</p>
+          ) : (
+            known.help && <p>{widgetHelpText(widget.type, known.help, text.language)}</p>
+          )}
           {known.link && (
             <a href={known.link} target="_blank" rel="noreferrer">
               {known.link}
@@ -486,7 +501,9 @@ function WidgetFields({ widget, onChange }) {
       )}
       {[...names, ...others.map((name) => ({ name }))].map((option) => {
         const value = widget.values[option.name] ?? "";
-        const title = added?.labels?.[option.name] ? say(added.labels[option.name], text.language) : option.name;
+        const title = added?.labels?.[option.name]
+          ? say(added.labels[option.name], text.language)
+          : widgetOptionLabel(option.name, text.language);
         const label = option.optional ? `${title} (${text("optional")})` : title;
         if (option.secret || isMarked(value)) {
           return (
@@ -515,7 +532,9 @@ function WidgetFields({ widget, onChange }) {
               value={value || option.choices[0][0]}
               options={option.choices.map(([id, name]) => [
                 id,
-                added?.choices?.[option.name]?.[id] ? say(added.choices[option.name][id], text.language) : name,
+                added?.choices?.[option.name]?.[id]
+                  ? say(added.choices[option.name][id], text.language)
+                  : widgetChoiceLabel(name, text.language),
               ])}
               onChange={(next) => set(option.name, next)}
             />
@@ -527,6 +546,7 @@ function WidgetFields({ widget, onChange }) {
             label={label}
             value={value}
             placeholder={option.example}
+            help={widgetBaseUrl(widget.type, option) ? text("widgetBaseUrlHint") : undefined}
             onChange={(next) => set(option.name, next)}
           />
         );
@@ -545,7 +565,7 @@ function WidgetFields({ widget, onChange }) {
                   onChange({ ...widget, fields: next ? [...current, name] : current.filter((item) => item !== name) });
                 }}
               >
-                {added ? t(`${widget.type}.${name}`) : name}
+                {widgetFieldLabel(t, widget.type, name, widget.values)}
               </Toggle>
             ))}
           </div>
@@ -554,7 +574,7 @@ function WidgetFields({ widget, onChange }) {
       <TextArea
         label={text("more")}
         value={widget.extra}
-        help={examples.join(", ")}
+        help={examples.map((name) => widgetOptionLabel(name, text.language)).join(", ")}
         onChange={(extra) => onChange({ ...widget, extra })}
       />
       {known && (
@@ -1662,7 +1682,7 @@ export default function EditorPanel() {
       data-page={view.page}
       {...place.look}
       role="dialog"
-      aria-label={text("edit")}
+      aria-label={text(view.bookmarkOnly ? "editBookmarks" : "edit")}
       tabIndex={-1}
       ref={panel}
       onKeyDown={(event) => {
@@ -1676,7 +1696,7 @@ export default function EditorPanel() {
             type="button"
             className="sp-button sp-square"
             aria-label={text("back")}
-            onClick={() => go({ page: back })}
+            onClick={() => (view.bookmarkOnly && back === "home" ? close() : go({ page: back }))}
           >
             <MdArrowBack />
           </button>

@@ -1,0 +1,178 @@
+"""Browser acceptance smoke for independent bookmark controls on an isolated built SPDpage.
+Run against the Next standalone from this checkout, with public, .next/static and src/skeleton copied in.
+Uses synthetic local config and no external network requests.
+"""
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from urllib.request import urlopen
+
+from playwright.sync_api import sync_playwright
+import yaml
+
+
+def dump(path, payload):
+    path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+
+
+def port():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+def verify(page, url, switch_case, config, appearance, width):
+    (config / "spdpage" / "appearance.json").write_text(json.dumps(appearance))
+    page.set_viewport_size({"width": width, "height": 844 if width < 800 else 900})
+    page.goto(url, wait_until="domcontentloaded")
+    page.locator("#footer .sp-footer-button").first.wait_for()
+    if switch_case in ("single", "window"):
+        page.locator(".sp-menu > button:visible").first.click()
+        page.locator(".sp-pop:visible").first.wait_for()
+    elif switch_case == "row":
+        page.locator(".sp-links-row .sp-menu > button:visible").first.click()
+        page.locator(".sp-pop:visible").first.wait_for()
+    bar = page.locator(".sp-bookmark-edit-bar:visible")
+    bar.wait_for()
+    assert bar.count() == 1, (switch_case, width, bar.count())
+    switch = bar.get_by_role("switch")
+    assert switch.get_attribute("aria-checked") == "false"
+    assert bar.locator("[role=status]").count() == 0
+    switch.focus()
+    page.keyboard.press("Space")
+    assert switch.get_attribute("aria-checked") == "true"
+    status = bar.locator("[role=status]")
+    assert status.get_attribute("data-state") == "enabled"
+    pencil = page.locator(".sp-bookmark-item button[aria-label*='Photos']:visible")
+    pencil.wait_for()
+    assert not page.locator("#footer .sp-footer-button[aria-pressed='true']").count()
+    assert not page.locator(".sp-content[data-editing='true']").count()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1")
+    switch.click()
+    assert status.get_attribute("data-state") == "disabled"
+    assert not pencil.count()
+    if switch_case == "single" and width > 800:
+        status.wait_for(state="hidden", timeout=7000)
+    switch.click()
+    pencil.click()
+    form = page.locator("aside.sp-editor[data-page='bookmark']")
+    form.wait_for()
+    assert form.locator("input").evaluate_all(
+        "(inputs) => inputs.some((input) => input.value === '192.0.2.1:8080')")
+    assert not page.locator("#footer .sp-footer-button[aria-pressed='true']").count()
+    assert not page.locator(".sp-content[data-editing='true']").count()
+    form.get_by_role("button", name="Back", exact=True).click()
+    listing = page.locator("aside.sp-editor[data-page='bookmarks']")
+    listing.wait_for()
+    if switch_case == "single" and width > 800:
+        listing.locator("details.sp-group > summary").filter(has_text="Media").click()
+        assert listing.get_by_role("button", name="Move down: Photos").count() == 1
+        listing.get_by_role("button", name="Move down: Photos").click()
+        # Real write to synthetic YAML only; do not reorder services.
+        for _ in range(50):
+            items = yaml.safe_load((config / "bookmarks.yaml").read_text())[0]["Media"]
+            if list(items[0]) == ["Radio"]:
+                break
+            page.wait_for_timeout(100)
+        else:
+            raise AssertionError("Bookmark change of order was not persisted")
+    listing.get_by_role("button", name="Back", exact=True).click()
+    listing.wait_for(state="hidden")
+    assert not page.locator("#footer .sp-footer-button[aria-pressed='true']").count()
+    print(f"PASS {switch_case} {width}")
+
+
+def main(server, proposals_only=False):
+    with tempfile.TemporaryDirectory(prefix="spdpage-bookmark-smoke-") as work:
+        config = Path(work)
+        dump(config / "services.yaml", [{"Services": [{"Fixture": {"href": "https://service.example.invalid"}}]}])
+        dump(config / "bookmarks.yaml", [
+            {"Media": [
+                {"Photos": [{"abbr": "PH", "href": "https://photos.example.invalid", "comment": "192.0.2.1:8080"}]},
+                {"Radio": [{"abbr": "RA", "href": "https://radio.example.invalid"}]},
+            ]},
+            {"Other": [{"Other link": [{"abbr": "OT", "href": "https://other.example.invalid"}]}]},
+        ])
+        dump(config / "widgets.yaml", [])
+        dump(config / "settings.yaml", {"title": "Bookmark acceptance", "language": "en", "hideVersion": True, "theme": "dark"})
+        dump(config / "hosts.yaml", [])
+        (config / "spdpage").mkdir()
+        (config / "spdpage" / "appearance.json").write_text(json.dumps({"theme": "nebula", "hosts": "classic"}))
+        listen = port()
+        url = f"http://127.0.0.1:{listen}"
+        log = config / "server.log"
+        with log.open("w") as stream:
+            process = subprocess.Popen(
+                ["node", "server.js"], cwd=server, stdout=stream, stderr=subprocess.STDOUT,
+                env={**os.environ, "PORT": str(listen), "HOSTNAME": "127.0.0.1",
+                     "HOMEPAGE_ALLOWED_HOSTS": f"127.0.0.1:{listen}", "HOMEPAGE_CONFIG_DIR": str(config),
+                     "SPDPAGE_NO_WIZARD": "1", "NEXT_TELEMETRY_DISABLED": "1"})
+            try:
+                for _ in range(100):
+                    if process.poll() is not None:
+                        raise RuntimeError(log.read_text()[-3000:])
+                    try:
+                        with urlopen(url + "/api/healthcheck", timeout=1) as response:
+                            if response.status == 200:
+                                break
+                    except OSError:
+                        time.sleep(.25)
+                else:
+                    raise RuntimeError("health check timeout")
+                with sync_playwright() as pw:
+                    browser = pw.chromium.launch(executable_path=os.environ.get("SPDPAGE_CHROMIUM") or shutil.which("google-chrome") or shutil.which("chromium"),
+                                                 args=["--no-sandbox"])
+                    context = browser.new_context(locale="en-US", viewport={"width": 1440, "height": 900})
+                    context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url + "/") else route.abort())
+                    page = context.new_page()
+                    errors = []
+                    page.on("pageerror", lambda err: errors.append(str(err)))
+                    assert page.request.get(url + "/api/spdpage/session").json()["access"] == "setup"
+                    code = (config / "spdpage" / "setup-code").read_text().strip()
+                    claim = page.request.post(url + "/api/spdpage/session", data={"create": True, "password": "Synthetic smoke password", "code": code},
+                                              headers={"x-spdpage": "1"})
+                    assert claim.ok, claim.status
+                    fixtures = [
+                        ("single", {"theme": "nebula", "bookmarks": "above", "linksView": "single", "menuOpens": "drop"}, 1440),
+                        ("window", {"theme": "glass", "bookmarks": "above", "linksView": "single", "menuOpens": "window"}, 1440),
+                        ("row", {"theme": "nebula", "bookmarks": "below", "linksView": "large"}, 1440),
+                        ("bottom", {"theme": "nebula", "bookmarks": "bottom", "layout": "columns"}, 1440),
+                        ("classic", {"theme": "classic", "bookmarks": "bottom"}, 1440),
+                        ("single", {"theme": "nebula", "bookmarks": "above", "linksView": "single", "menuOpens": "drop"}, 390),
+                        ("bottom", {"theme": "nebula", "bookmarks": "bottom"}, 390),
+                        ("classic", {"theme": "classic", "bookmarks": "bottom"}, 390),
+                    ]
+                    for case, appearance, width in ([] if proposals_only else fixtures):
+                        verify(page, url, case, config, {"hosts": "classic", **appearance}, width)
+                    page.set_viewport_size({"width": 1440, "height": 900})
+                    page.goto(url, wait_until="domcontentloaded")
+                    page.get_by_role("button", name="Settings", exact=True).click()
+                    page.get_by_role("button", name="Bookmark and widget proposals", exact=True).click()
+                    proposal = page.get_by_role("dialog", name="Bookmark and widget proposals")
+                    proposal.wait_for()
+                    proposal.get_by_role("region", name="Bookmark proposals").wait_for()
+                    proposal.get_by_role("region", name="Widget proposals").wait_for()
+                    assert proposal.locator(".sp-panel-scroll").count() == 1
+                    assert proposal.locator(".sp-discovery-columns").evaluate("node => getComputedStyle(node).gridTemplateColumns.split(' ').length") == 2
+                    proposal.get_by_role("button", name="Back").click()
+                    proposal.wait_for(state="hidden")
+                    print("PASS independent proposal window and shared scroll")
+                    assert not errors, errors
+                    browser.close()
+            finally:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]).resolve(), "--proposals-only" in sys.argv[2:])

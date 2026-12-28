@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { MdContentCopy, MdEdit, MdSettings } from "react-icons/md";
+import { MdContentCopy, MdEdit, MdFormatListBulleted } from "react-icons/md";
 
 import { copyAddress, privateAddress } from "../bookmark-address";
 import { useEditor } from "../editor-context";
 import useText from "../text";
 import { zoomOf } from "../zoom";
+
+import Toggle from "./toggle";
 
 export function useBookmarkControls(bookmark, groupName) {
   const { access, data, openBookmark } = useEditor();
@@ -155,31 +157,60 @@ export function BookmarkTools({ bookmark, editing, controls }) {
   );
 }
 
-export function useBookmarkEditing(open) {
-  const { access, load } = useEditor();
-  const [editing, setEditing] = useState(false);
+export function useBookmarkEditing(open, scope = "bookmarks") {
+  const { access, load, openBookmarks } = useEditor();
+  const key = open && access === "open" ? scope : null;
+  const [mode, setMode] = useState({ key: null, editing: false, status: null });
+  const editing = key !== null && mode.key === key && mode.editing;
+  const status = key !== null && mode.key === key ? mode.status : null;
   useEffect(() => {
     if (open && access === "open") load?.();
   }, [open, access, load]);
+  // Closing a panel (or locking access) ends only its own edit session.
+  useEffect(() => {
+    if (mode.key !== null && mode.key !== key) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMode({ key: null, editing: false, status: null });
+    }
+  }, [key, mode.key]);
+  useEffect(() => {
+    if (status !== "disabled") return undefined;
+    const timer = setTimeout(() => setMode((current) => ({ ...current, status: null })), 5000);
+    return () => clearTimeout(timer);
+  }, [status, key]);
   return {
-    editing: access === "open" && editing,
-    toggle: () => setEditing((current) => !current),
-    allowed: access === "open",
+    editing,
+    status,
+    toggle: (next) => {
+      if (key !== null) setMode({ key, editing: next, status: next ? "enabled" : "disabled" });
+    },
+    allowed: key !== null,
+    openList: openBookmarks,
   };
 }
 
-export function BookmarkGear({ edit }) {
+export function BookmarkEditSwitch({ edit }) {
   const text = useText();
   if (!edit.allowed) return null;
   return (
-    <button
-      type="button"
-      className="sp-icon-button sp-bookmark-gear"
-      aria-label={text("editBookmarks")}
-      aria-pressed={edit.editing}
-      onClick={edit.toggle}
-    >
-      <MdSettings />
-    </button>
+    <div className="sp-bookmark-edit-bar">
+      <Toggle aria-label={text("editBookmarks")} checked={edit.editing} onChange={edit.toggle} />
+      {edit.status && (
+        <span className="sp-bookmark-edit-status" role="status" data-state={edit.status}>
+          {text(edit.status === "enabled" ? "bookmarkEditEnabled" : "bookmarkEditDisabled")}
+        </span>
+      )}
+      {edit.editing && edit.openList && (
+        <button
+          type="button"
+          className="sp-icon-button"
+          aria-label={text("bookmarks")}
+          title={text("bookmarks")}
+          onClick={edit.openList}
+        >
+          <MdFormatListBulleted aria-hidden="true" />
+        </button>
+      )}
+    </div>
   );
 }

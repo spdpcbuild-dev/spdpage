@@ -163,6 +163,6 @@ describe("widgets/beszel/component", () => {
       settings: { hideErrors: false },
     });
 
-    expect(screen.getByText("System with id missing not found")).toBeInTheDocument();
+    expect(screen.getByText("ui.noBeszelSystem")).toBeInTheDocument();
   });
 });

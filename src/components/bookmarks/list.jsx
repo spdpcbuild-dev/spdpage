@@ -1,11 +1,12 @@
 import classNames from "classnames";
 import Item from "components/bookmarks/item";
-import { BookmarkGear, useBookmarkEditing } from "spdpage/components/bookmark-controls";
+import { BookmarkEditSwitch, useBookmarkEditing } from "spdpage/components/bookmark-controls";
 
 import { columnMap } from "../../utils/layout/columns";
 
-export default function List({ bookmarks, layout, bookmarksStyle, groupName }) {
-  const edit = useBookmarkEditing(Boolean(groupName));
+export default function List({ bookmarks, layout, bookmarksStyle, groupName, edit: sharedEdit }) {
+  const localEdit = useBookmarkEditing(Boolean(groupName) && !sharedEdit);
+  const edit = sharedEdit ?? localEdit;
   let classes = layout?.style === "row" ? `grid ${columnMap[layout?.columns]} gap-x-2` : "flex flex-col bookmark-list";
   const style = {};
   if (layout?.iconsOnly || bookmarksStyle === "icons") {
@@ -14,7 +15,7 @@ export default function List({ bookmarks, layout, bookmarksStyle, groupName }) {
   }
   return (
     <>
-      {groupName && edit.allowed && <BookmarkGear edit={edit} />}
+      {groupName && !sharedEdit && edit.allowed && <BookmarkEditSwitch edit={edit} />}
       <ul className={classNames(classes, "mb-2", layout?.header === false ? "" : "mt-3")} style={style}>
         {bookmarks.map((bookmark) => (
           <Item

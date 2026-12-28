@@ -1,94 +1,79 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
+import WidgetHealth from "spdpage/components/widget-health";
 
+import { portainerState, widgetState } from "spdpage/diagnostics";
+import { useReadTimes, useWidgetMonitor } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 
 const DOCKER_FIELDS = ["running", "stopped", "total"];
 const KUBERNETES_FIELDS = ["applications", "services", "namespaces"];
-
-export default function Component({ service: configuredService }) {
-  const defaultFields = configuredService.widget.kubernetes ? KUBERNETES_FIELDS : DOCKER_FIELDS;
-  const service = withWidgetFields(configuredService, defaultFields);
+export default function Component({ service }) {
+  return <MonitoredComponent key={JSON.stringify(service.widget)} configuredService={service} />;
+}
+function MonitoredComponent({ configuredService }) {
+  const service = withWidgetFields(
+    configuredService,
+    configuredService.widget.kubernetes ? KUBERNETES_FIELDS : DOCKER_FIELDS,
+  );
   const { widget } = service;
-
-  const { data: containersCount, error: containersError } = useWidgetAPI(
+  const { record, lastSuccess, revision } = useReadTimes(widget.kubernetes ? KUBERNETES_FIELDS : ["containers"]);
+  const containers = useWidgetAPI(
     widget,
     widget.kubernetes ? "" : "docker/containers",
-    {
-      all: 1,
-    },
+    { all: 1 },
+    { onSuccess: record("containers", Array.isArray), diagnosticRevision: revision },
   );
-
-  const { data: applicationsCount, error: applicationsError } = useWidgetAPI(
-    widget,
-    widget.kubernetes ? "kubernetes/applications" : "",
-  );
-
-  const { data: servicesCount, error: servicesError } = useWidgetAPI(
-    widget,
-    widget.kubernetes ? "kubernetes/services" : "",
-  );
-
-  const { data: namespacesCount, error: namespacesError } = useWidgetAPI(
-    widget,
-    widget.kubernetes ? "kubernetes/namespaces" : "",
-  );
-
-  if (widget.kubernetes) {
-    const error = applicationsError ?? servicesError ?? namespacesError;
-    // count can be an error object
-    if (error || typeof applicationsCount === "object") {
-      return <Container service={service} error={error ?? applicationsCount} />;
-    }
-
-    if (applicationsCount == undefined || servicesCount == undefined || namespacesCount == undefined) {
-      return (
-        <Container service={service}>
-          <Block label="portainer.applications" />
-          <Block label="portainer.services" />
-          <Block label="portainer.namespaces" />
-        </Container>
-      );
-    }
-
-    return (
-      <Container service={service}>
-        <Block label="portainer.applications" value={applicationsCount ?? 0} />
-        <Block label="portainer.services" value={servicesCount ?? 0} />
-        <Block label="portainer.namespaces" value={namespacesCount ?? 0} />
-      </Container>
-    );
-  }
-
-  if (containersError) {
-    return <Container service={service} error={containersError} />;
-  }
-
-  if (!containersCount) {
-    return (
-      <Container service={service}>
-        <Block label="portainer.running" />
-        <Block label="portainer.stopped" />
-        <Block label="portainer.total" />
-      </Container>
-    );
-  }
-
-  if (containersCount.error || containersCount.message) {
-    // containersData can be itself an error object e.g. if environment fails
-    return <Container service={service} error={containersCount?.error ?? containersCount} />;
-  }
-
-  const running = containersCount.filter((c) => c.State === "running").length;
-  const stopped = containersCount.filter((c) => c.State === "exited").length;
-  const total = containersCount.length;
-
+  const applications = useWidgetAPI(widget, widget.kubernetes ? "kubernetes/applications" : "", undefined, {
+    onSuccess: record("applications", Number.isFinite),
+    diagnosticRevision: revision,
+  });
+  const services = useWidgetAPI(widget, widget.kubernetes ? "kubernetes/services" : "", undefined, {
+    onSuccess: record("services", Number.isFinite),
+    diagnosticRevision: revision,
+  });
+  const namespaces = useWidgetAPI(widget, widget.kubernetes ? "kubernetes/namespaces" : "", undefined, {
+    onSuccess: record("namespaces", Number.isFinite),
+    diagnosticRevision: revision,
+  });
+  const counts = [applications, services, namespaces].map((answer) => answer.data);
+  const dockerError =
+    containers.error || (containers.data != null && !Array.isArray(containers.data) && (containers.data || true));
+  const state = widget.kubernetes
+    ? portainerState(
+        counts,
+        applications.error ?? services.error ?? namespaces.error,
+        [applications, services, namespaces].some((answer) => answer.data === undefined && answer.isLoading !== false),
+      )
+    : widgetState({
+        error: dockerError,
+        ready: Array.isArray(containers.data),
+        loading: containers.data === undefined && containers.isLoading !== false,
+      });
+  useWidgetMonitor("Portainer", state, lastSuccess);
+  const ready = state === "ok";
+  const failed = state === "auth" || state === "down";
+  const values = widget.kubernetes
+    ? counts
+    : Array.isArray(containers.data)
+      ? [
+          containers.data.filter((c) => c?.State === "running").length,
+          containers.data.filter((c) => c?.State === "exited").length,
+          containers.data.length,
+        ]
+      : [];
+  const labels = widget.kubernetes ? KUBERNETES_FIELDS : DOCKER_FIELDS;
   return (
-    <Container service={service}>
-      <Block label="portainer.running" value={running} />
-      <Block label="portainer.stopped" value={stopped} />
-      <Block label="portainer.total" value={total} />
-    </Container>
+    <>
+      <WidgetHealth state={state} lastSuccess={lastSuccess} message={failed} />
+      {!failed && (
+        <Container service={service}>
+          {labels.map((label, index) => (
+            <Block key={label} label={`portainer.${label}`} value={ready ? values[index] : undefined} />
+          ))}
+        </Container>
+      )}
+    </>
   );
 }

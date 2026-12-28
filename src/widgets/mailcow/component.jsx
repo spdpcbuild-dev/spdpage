@@ -11,7 +11,7 @@ export default function Component({ service }) {
   const { data: resultData, error: resultError } = useWidgetAPI(widget, "domains");
 
   if (resultError || (resultData && Object.keys(resultData).length === 0)) {
-    return <Container service={service} error={resultError ?? { message: "No domains found" }} />;
+    return <Container service={service} error={resultError ?? { message: t("ui.noDomains") }} />;
   }
 
   if (!resultData) {

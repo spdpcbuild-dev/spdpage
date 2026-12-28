@@ -21,16 +21,16 @@
         "seconds": "s"
     },
     "auth": {
-        "signout": "Sign out",
-        "loginRequired": "Login Required",
-        "loginDescription": "Login to view your dashboard.",
-        "signIn": "Sign in",
+        "signout": "Esci",
+        "loginRequired": "Accesso richiesto",
+        "loginDescription": "Accedi per visualizzare la tua dashboard.",
+        "signIn": "Accedi",
         "password": "Password",
-        "loginVia": "Login via {{provider}}",
-        "redirecting": "Redirecting to {{provider}}",
-        "invalidPassword": "Invalid password. Please try again.",
-        "authenticationError": "Authentication error",
-        "authenticationErrorDescription": "Auth is disabled or misconfigured."
+        "loginVia": "Accedi tramite {{provider}}",
+        "redirecting": "Reindirizzamento a {{provider}}",
+        "invalidPassword": "Password errata. Riprova.",
+        "authenticationError": "Errore di autenticazione",
+        "authenticationErrorDescription": "L’autenticazione è disabilitata o configurata in modo errato."
     },
     "widget": {
         "missing_type": "Tipo del Widget Mancante: {{type}}",
@@ -49,8 +49,8 @@
     },
     "search": {
         "placeholder": "Cerca…",
-        "provider": "Search engine: {{name}}",
-        "select_provider": "Select search engine"
+        "provider": "Motore di ricerca: {{name}}",
+        "select_provider": "Seleziona il motore di ricerca"
     },
     "resources": {
         "cpu": "CPU",
@@ -59,9 +59,9 @@
         "free": "Libero",
         "used": "In utilizzo",
         "load": "Carico",
-        "temp": "TEMP",
+        "temp": "TEMP.",
         "max": "Max",
-        "uptime": "UP"
+        "uptime": "ATTIVO"
     },
     "unifi": {
         "users": "Utenti",
@@ -76,7 +76,7 @@
         "lan_users": "Utenti LAN",
         "wlan_users": "Utenti WLAN",
         "up": "SU",
-        "down": "DOWN",
+        "down": "INATTIVO",
         "wait": "Attendere prego",
         "empty_data": "Stato del sottosistema sconosciuto"
     },
@@ -86,13 +86,13 @@
         "no_data": "Nessun dato di archiviazione disponibile"
     },
     "duplicati": {
-        "jobs": "Jobs",
-        "stored": "Stored",
-        "lastBackup": "Last Run",
-        "nextRun": "Next Run",
-        "running": "Running",
-        "warnings": "Warnings",
-        "errors": "Errors"
+        "jobs": "Operazioni",
+        "stored": "Archiviati",
+        "lastBackup": "Ultima esecuzione",
+        "nextRun": "Prossima esecuzione",
+        "running": "In esecuzione",
+        "warnings": "Avvisi",
+        "errors": "Errori"
     },
     "docker": {
         "rx": "RX",
@@ -109,17 +109,17 @@
         "not_found": "Non trovato",
         "exited": "Uscito",
         "partial": "Parziale",
-        "created": "Created",
-        "paused": "Paused",
-        "restarting": "Restarting",
-        "removing": "Removing",
-        "dead": "Dead"
+        "created": "Creato",
+        "paused": "In pausa",
+        "restarting": "Riavvio",
+        "removing": "Rimozione",
+        "dead": "Terminato"
     },
     "ping": {
         "error": "Errore",
         "ping": "Ping",
-        "down": "Down",
-        "up": "Up",
+        "down": "Non attivo",
+        "up": "Attivo",
         "not_available": "Non disponibile"
     },
     "siteMonitor": {
@@ -133,7 +133,7 @@
     "emby": {
         "playing": "In riproduzione",
         "transcoding": "Transcodifica",
-        "bitrate": "Bitrate",
+        "bitrate": "Velocità in bit",
         "no_active": "Nessuno Stream Attivo",
         "movies": "Film",
         "series": "Serie",
@@ -149,12 +149,12 @@
         "series": "Serie",
         "episodes": "Episodi",
         "songs": "Canzoni",
-        "albums": "Albums"
+        "albums": "Album"
     },
     "esphome": {
         "offline": "Disconnesso",
         "offline_alt": "Disconnesso",
-        "online": "Online",
+        "online": "In linea",
         "total": "Totale",
         "unknown": "Sconosciuto"
     },
@@ -170,7 +170,7 @@
         "download": "Download",
         "upload": "Upload",
         "leech": "In download",
-        "seed": "Seed"
+        "seed": "In condivisione"
     },
     "freshrss": {
         "subscriptions": "Iscrizioni",
@@ -186,8 +186,8 @@
         "connectionStatusDisconnected": "Disconnesso",
         "connectionStatusConnected": "Connesso",
         "uptime": "Tempo di funzionamento",
-        "maxDown": "Max. Down",
-        "maxUp": "Max. Up",
+        "maxDown": "Max. ricezione",
+        "maxUp": "Max. invio",
         "down": "Giù",
         "up": "Su",
         "received": "Ricevuti",
@@ -257,24 +257,24 @@
         "download": "Download",
         "upload": "Upload",
         "leech": "In download",
-        "seed": "Seed"
+        "seed": "In condivisione"
     },
     "qbittorrent": {
         "download": "Download",
         "upload": "Upload",
         "leech": "In download",
-        "seed": "Seed",
-        "complete": "Complete"
+        "seed": "In condivisione",
+        "complete": "Completati"
     },
     "qui": {
-        "leech": "Leech",
+        "leech": "In download",
         "download": "Download",
-        "seed": "Seed",
+        "seed": "In condivisione",
         "upload": "Upload",
-        "total": "Total",
-        "errored": "Errored",
-        "ratio": "Ratio",
-        "freeSpace": "Free"
+        "total": "Totale",
+        "errored": "In errore",
+        "ratio": "Rapporto",
+        "freeSpace": "Libero"
     },
     "qnap": {
         "cpuUsage": "Utilizzo CPU",
@@ -288,41 +288,41 @@
         "download": "Download",
         "upload": "Upload",
         "leech": "Leecher",
-        "seed": "Seed"
+        "seed": "In condivisione"
     },
     "develancacheui": {
-        "cachehitbytes": "Cache Hit Bytes",
-        "cachemissbytes": "Cache Miss Bytes"
+        "cachehitbytes": "Byte da cache",
+        "cachemissbytes": "Byte non in cache"
     },
     "downloadstation": {
         "download": "Download",
         "upload": "Upload",
-        "leech": "Leech",
-        "seed": "Seed"
+        "leech": "In download",
+        "seed": "In condivisione"
     },
     "sonarr": {
         "wanted": "Richiesti",
         "queued": "In coda",
-        "series": "Series",
-        "queue": "Queue",
-        "unknown": "Unknown"
+        "series": "Serie",
+        "queue": "Coda",
+        "unknown": "Sconosciuto"
     },
     "radarr": {
-        "wanted": "Wanted",
+        "wanted": "Richiesti",
         "missing": "Mancanti",
-        "queued": "Queued",
-        "movies": "Movies",
-        "queue": "Queue",
-        "unknown": "Unknown"
+        "queued": "In coda",
+        "movies": "Film",
+        "queue": "Coda",
+        "unknown": "Sconosciuto"
     },
     "lidarr": {
-        "wanted": "Wanted",
-        "queued": "Queued",
+        "wanted": "Richiesti",
+        "queued": "In coda",
         "artists": "Artisti"
     },
     "readarr": {
-        "wanted": "Wanted",
-        "queued": "Queued",
+        "wanted": "Richiesti",
+        "queued": "In coda",
         "books": "Libri"
     },
     "bazarr": {
@@ -335,16 +335,16 @@
         "available": "Disponibili"
     },
     "seerr": {
-        "pending": "Pending",
-        "approved": "Approved",
-        "available": "Available",
-        "completed": "Completed",
-        "processing": "Processing",
-        "issues": "Open Issues"
+        "pending": "In attesa",
+        "approved": "Approvati",
+        "available": "Disponibili",
+        "completed": "Completati",
+        "processing": "In elaborazione",
+        "issues": "Problemi aperti"
     },
     "netalertx": {
-        "total": "Total",
-        "connected": "Connected",
+        "total": "Totale",
+        "connected": "Connesso",
         "new_devices": "Nuovi Dispositivi",
         "down_alerts": "Avvisi di Disservizio"
     },
@@ -355,8 +355,8 @@
         "gravity": "Gravity"
     },
     "adguard": {
-        "queries": "Queries",
-        "blocked": "Blocked",
+        "queries": "Richieste",
+        "blocked": "Bloccati",
         "filtered": "Filtrati",
         "latency": "Latenza"
     },
@@ -368,16 +368,16 @@
     "portainer": {
         "running": "In esecuzione",
         "stopped": "Fermati",
-        "total": "Total",
-        "applications": "Applications",
-        "services": "Services",
+        "total": "Totale",
+        "applications": "Applicazioni",
+        "services": "Servizi",
         "namespaces": "Namespaces"
     },
     "suwayomi": {
         "download": "Scaricati",
         "nondownload": "Non Scaricato",
-        "read": "Read",
-        "unread": "Unread",
+        "read": "Letti",
+        "unread": "Non letti",
         "downloadedread": "Scaricato E Letto",
         "downloadedunread": "Scaricato E Non Letto",
         "nondownloadedread": "Non Scaricato E Letto",
@@ -387,16 +387,16 @@
         "address": "Indirizzo",
         "expires": "Scade",
         "never": "Mai",
-        "user": "User",
-        "hostname": "Hostname",
-        "name": "Name",
-        "client_version": "Client Version",
+        "user": "Utente",
+        "hostname": "Nome host",
+        "name": "Nome",
+        "client_version": "Versione client",
         "os": "OS",
-        "created": "Created",
+        "created": "Creato",
         "authorized": "Autorizzato",
         "is_external": "È esterno",
         "update_available": "Aggiornamento Disponibile",
-        "tags": "Tags",
+        "tags": "Tag",
         "last_seen": "Ultima visualizzazione",
         "now": "Adesso",
         "years": "{{number}}a",
@@ -435,18 +435,18 @@
     },
     "trilium": {
         "version": "Versione",
-        "notesCount": "Notes",
-        "dbSize": "Database Size",
-        "unknown": "Unknown"
+        "notesCount": "Note",
+        "dbSize": "Dimensione database",
+        "unknown": "Sconosciuto"
     },
     "navidrome": {
-        "nothing_streaming": "No Active Streams",
+        "nothing_streaming": "Nessuna trasmissione attiva",
         "please_wait": "Attendere prego"
     },
     "npm": {
         "enabled": "Abilitato",
         "disabled": "Disabilitati",
-        "total": "Total"
+        "total": "Totale"
     },
     "coinmarketcap": {
         "configure": "Configurare una o più criptomonete da seguire",
@@ -457,28 +457,29 @@
     },
     "gotify": {
         "apps": "Applicazioni",
-        "clients": "Clients",
+        "clients": "Client",
         "messages": "Messaggi"
     },
     "prowlarr": {
         "enableIndexers": "Indicizzatori",
         "numberOfGrabs": "Grab",
-        "numberOfQueries": "Queries",
+        "numberOfQueries": "Richieste",
         "numberOfFailGrabs": "Grabs Falliti",
         "numberOfFailQueries": "Queries Fallite"
     },
     "jackett": {
         "configured": "Configurato",
-        "errored": "Errored"
+        "errored": "In errore"
     },
     "strelaysrv": {
         "numActiveSessions": "Sessioni",
         "numConnections": "Connessioni",
         "dataRelayed": "Ritrasmessi",
-        "transferRate": "Rate"
+        "transferRate": "Velocità",
+        "bytesProxied": "Ritrasmessi"
     },
     "mastodon": {
-        "user_count": "Users",
+        "user_count": "Utenti",
         "status_count": "Messaggi",
         "domain_count": "Domini"
     },
@@ -491,9 +492,9 @@
         "players": "Giocatori",
         "version": "Versione",
         "status": "Stato",
-        "up": "Online",
+        "up": "In linea",
         "down": "Disconnesso",
-        "latency": "Latency"
+        "latency": "Latenza"
     },
     "miniflux": {
         "read": "Letti",
@@ -503,7 +504,7 @@
         "users": "Utenti",
         "loginsLast24H": "Accessi (24h)",
         "failedLoginsLast24H": "Accessi Falliti (24h)",
-        "authorizationsLast24H": "Auths (24h)"
+        "authorizationsLast24H": "Autenticazioni (24h)"
     },
     "proxmox": {
         "mem": "MEM",
@@ -512,15 +513,15 @@
         "vms": "Macchine Virtuali"
     },
     "pulse": {
-        "nodes": "Nodes",
-        "vms": "VMs",
-        "lxcs": "LXCs"
+        "nodes": "Nodi",
+        "vms": "VM",
+        "lxcs": "LXC"
     },
     "glances": {
         "cpu": "CPU",
         "load": "Carico",
         "wait": "Attendere prego",
-        "temp": "TEMP",
+        "temp": "TEMP.",
         "_temp": "Temp.",
         "warn": "Avviso",
         "uptime": "SU",
@@ -617,9 +618,9 @@
     },
     "healthchecks": {
         "new": "Nuovo",
-        "up": "Up",
+        "up": "Attivo",
         "grace": "Periodo di Tolleranza",
-        "down": "Down",
+        "down": "Non attivo",
         "paused": "In Pausa",
         "status": "Stato",
         "last_ping": "Ultimo Ping",
@@ -657,7 +658,7 @@
         "public_ip": "IP pubblico",
         "region": "Località",
         "country": "Paese",
-        "port_forwarded": "Port Forwarded"
+        "port_forwarded": "Porta inoltrata"
     },
     "hdhomerun": {
         "channels": "Canali",
@@ -668,7 +669,7 @@
         "signalStrength": "Intensità",
         "signalQuality": "Qualità",
         "symbolQuality": "Qualità",
-        "networkRate": "Bitrate",
+        "networkRate": "Velocità in bit",
         "clientIP": "Client"
     },
     "scrutiny": {
@@ -693,7 +694,7 @@
         "battery_charge": "Carica Batteria",
         "ups_load": "Carico UPS",
         "ups_status": "Stato UPS",
-        "online": "Online",
+        "online": "In linea",
         "on_battery": "Alimentazione a batteria",
         "low_battery": "Batteria Quasi Scarica"
     },
@@ -721,8 +722,8 @@
     "opnsense": {
         "cpu": "Carico della CPU",
         "memory": "Memoria in uso",
-        "wanUpload": "WAN Upload",
-        "wanDownload": "WAN Download"
+        "wanUpload": "Invio WAN",
+        "wanDownload": "Ricezione WAN"
     },
     "moonraker": {
         "printer_state": "Stato stampante",
@@ -744,9 +745,9 @@
         "load": "Carico Medio",
         "memory": "Uso Memoria",
         "wanStatus": "Stato WAN",
-        "up": "Up",
-        "down": "Down",
-        "temp": "Temp",
+        "up": "Attivo",
+        "down": "Non attivo",
+        "temp": "Temp.",
         "disk": "Uso Disco",
         "wanIP": "IP WAN"
     },
@@ -757,55 +758,56 @@
         "memory_usage": "Memoria"
     },
     "immich": {
-        "users": "Users",
+        "users": "Utenti",
         "photos": "Foto",
-        "videos": "Videos",
+        "videos": "Video",
         "storage": "Archiviazione"
     },
     "uptimekuma": {
         "up": "Siti On",
         "down": "Siti Down",
-        "uptime": "Uptime",
+        "uptime": "Tempo di attività",
         "incident": "Incidente",
-        "m": "m"
+        "m": "m",
+        "incidents": "Incidenti"
     },
     "atsumeru": {
-        "series": "Series",
+        "series": "Serie",
         "archives": "Archivi",
         "chapters": "Capitoli",
         "categories": "Categorie"
     },
     "komga": {
         "libraries": "Librerie",
-        "series": "Series",
-        "books": "Books"
+        "series": "Serie",
+        "books": "Libri"
     },
     "diskstation": {
-        "days": "Days",
-        "uptime": "Uptime",
+        "days": "Giorni",
+        "uptime": "Tempo di attività",
         "volumeAvailable": "Disponibili"
     },
     "dispatcharr": {
-        "channels": "Channels",
-        "streams": "Streams"
+        "channels": "Canali",
+        "streams": "Flussi"
     },
     "mylar": {
-        "series": "Series",
+        "series": "Serie",
         "issues": "Problemi",
-        "wanted": "Wanted"
+        "wanted": "Richiesti"
     },
     "photoprism": {
-        "albums": "Albums",
-        "photos": "Photos",
-        "videos": "Videos",
+        "albums": "Album",
+        "photos": "Foto",
+        "videos": "Video",
         "people": "Persone"
     },
     "fileflows": {
-        "queue": "Queue",
-        "processing": "Processing",
-        "processed": "Processed",
+        "queue": "Coda",
+        "processing": "In elaborazione",
+        "processed": "Elaborati",
         "time": "Tempo",
-        "failed": "Failed"
+        "failed": "Non riuscito"
     },
     "firefly": {
         "networth": "Valore Netto",
@@ -826,11 +828,11 @@
         "numshares": "Oggetti Condivisi"
     },
     "kopia": {
-        "status": "Status",
+        "status": "Stato",
         "size": "Dimensione",
         "lastrun": "Ultima esecuzione",
         "nextrun": "Prossima esecuzione",
-        "failed": "Failed"
+        "failed": "Non riuscito"
     },
     "unmanic": {
         "active_workers": "Lavoratori Attivi",
@@ -847,21 +849,21 @@
         "targets_total": "Targets Totali"
     },
     "gatus": {
-        "up": "Sites Up",
-        "down": "Sites Down",
-        "uptime": "Uptime"
+        "up": "Siti attivi",
+        "down": "Siti inattivi",
+        "uptime": "Tempo di attività"
     },
     "ghostfolio": {
-        "gross_percent_today": "Today",
+        "gross_percent_today": "Oggi",
         "gross_percent_1y": "Un anno",
         "gross_percent_max": "Sempre",
-        "net_worth": "Net Worth"
+        "net_worth": "Valore netto"
     },
     "audiobookshelf": {
         "podcasts": "Podcast",
-        "books": "Books",
+        "books": "Libri",
         "podcastsDuration": "Durata",
-        "booksDuration": "Duration"
+        "booksDuration": "Durata"
     },
     "homeassistant": {
         "people_home": "Persone a Casa",
@@ -870,59 +872,59 @@
     },
     "whatsupdocker": {
         "monitoring": "Monitoraggio",
-        "updates": "Updates"
+        "updates": "Aggiornamenti"
     },
     "calibreweb": {
-        "books": "Books",
+        "books": "Libri",
         "authors": "Autori",
-        "categories": "Categories",
-        "series": "Series"
+        "categories": "Categorie",
+        "series": "Serie"
     },
     "booklore": {
-        "libraries": "Libraries",
-        "books": "Books",
-        "reading": "Reading",
-        "finished": "Finished"
+        "libraries": "Biblioteche",
+        "books": "Libri",
+        "reading": "In lettura",
+        "finished": "Terminati"
     },
     "bookorbit": {
-        "books": "Books",
-        "authors": "Authors",
-        "series": "Series",
-        "storage": "Storage",
-        "reading": "Reading",
-        "finished": "Finished"
+        "books": "Libri",
+        "authors": "Autori",
+        "series": "Serie",
+        "storage": "Archiviazione",
+        "reading": "In lettura",
+        "finished": "Terminati"
     },
     "jdownloader": {
-        "downloadCount": "Queue",
-        "downloadBytesRemaining": "Remaining",
-        "downloadTotalBytes": "Size",
-        "downloadSpeed": "Speed"
+        "downloadCount": "Coda",
+        "downloadBytesRemaining": "Rimanenti",
+        "downloadTotalBytes": "Dimensione",
+        "downloadSpeed": "Velocità"
     },
     "kavita": {
-        "seriesCount": "Series",
-        "totalFiles": "Files"
+        "seriesCount": "Serie",
+        "totalFiles": "File"
     },
     "azuredevops": {
         "result": "Risultato",
-        "status": "Status",
+        "status": "Stato",
         "buildId": "ID Build",
         "succeeded": "Riuscito",
         "notStarted": "Non Avviato",
-        "failed": "Failed",
+        "failed": "Non riuscito",
         "canceled": "Cancellato",
         "inProgress": "In corso",
         "totalPrs": "PR Totali",
         "myPrs": "Miei PR",
-        "approved": "Approved"
+        "approved": "Approvati"
     },
     "gamedig": {
-        "status": "Status",
-        "online": "Online",
-        "offline": "Offline",
+        "status": "Stato",
+        "online": "In linea",
+        "offline": "Non in linea",
         "name": "Nome",
         "map": "Mappa",
         "currentPlayers": "Giocatori attuali",
-        "players": "Players",
+        "players": "Giocatori",
         "maxPlayers": "Giocatori max",
         "bots": "Bot",
         "ping": "Ping"
@@ -935,39 +937,39 @@
     },
     "mealie": {
         "recipes": "Ricette",
-        "users": "Users",
-        "categories": "Categories",
+        "users": "Utenti",
+        "categories": "Categorie",
         "tags": "Tag"
     },
     "openmediavault": {
         "downloading": "Download in corso",
-        "total": "Total",
-        "running": "Running",
-        "stopped": "Stopped",
-        "passed": "Passed",
-        "failed": "Failed"
+        "total": "Totale",
+        "running": "In esecuzione",
+        "stopped": "Fermati",
+        "passed": "Riusciti",
+        "failed": "Non riuscito"
     },
     "openwrt": {
-        "uptime": "Uptime",
+        "uptime": "Tempo di attività",
         "cpuLoad": "Media Carico Cpu (5m)",
-        "up": "Up",
-        "down": "Down",
+        "up": "Attivo",
+        "down": "Non attivo",
         "bytesTx": "Trasmessi",
-        "bytesRx": "Received"
+        "bytesRx": "Ricevuti"
     },
     "uptimerobot": {
-        "status": "Status",
-        "uptime": "Uptime",
+        "status": "Stato",
+        "uptime": "Tempo di attività",
         "lastDown": "Ultimo periodo di inattività",
         "downDuration": "Durata inattività",
-        "sitesUp": "Sites Up",
-        "sitesDown": "Sites Down",
-        "paused": "Paused",
+        "sitesUp": "Siti attivi",
+        "sitesDown": "Siti inattivi",
+        "paused": "In pausa",
         "notyetchecked": "Non ancora controllati",
-        "up": "Up",
+        "up": "Attivo",
         "seemsdown": "Sembrano non attivi",
-        "down": "Down",
-        "unknown": "Unknown"
+        "down": "Non attivo",
+        "unknown": "Sconosciuto"
     },
     "calendar": {
         "inCinemas": "Al cinema",
@@ -986,53 +988,55 @@
         "totalfilesize": "Dimensioni totali"
     },
     "mailcow": {
-        "domains": "Domains",
+        "domains": "Domini",
         "mailboxes": "Caselle di posta",
         "mails": "Mail",
-        "storage": "Storage"
+        "storage": "Archiviazione",
+        "aliases": "Alias",
+        "quarantined": "In quarantena"
     },
     "maintainerr": {
-        "itemsHandled": "Items Handled",
-        "episodesHandled": "Episodes Handled",
-        "moviesHandled": "Movies Handled",
-        "showsHandled": "Shows Handled",
-        "seasonsHandled": "Seasons Handled",
-        "reclaimable": "Reclaimable",
-        "movieReclaimable": "Movie Reclaimable",
-        "showReclaimable": "Show Reclaimable",
-        "totalCapacity": "Total Capacity"
+        "itemsHandled": "Elementi gestiti",
+        "episodesHandled": "Episodi gestiti",
+        "moviesHandled": "Film gestiti",
+        "showsHandled": "Serie gestite",
+        "seasonsHandled": "Stagioni gestite",
+        "reclaimable": "Spazio recuperabile",
+        "movieReclaimable": "Spazio film recuperabile",
+        "showReclaimable": "Spazio serie recuperabile",
+        "totalCapacity": "Capacità totale"
     },
     "netbird": {
-        "online": "Online Peers",
-        "users": "Users",
-        "login_expired": "Login Expired"
+        "online": "Peer in linea",
+        "users": "Utenti",
+        "login_expired": "Accesso scaduto"
     },
     "netdata": {
         "warnings": "Avvisi",
         "criticals": "Critici"
     },
     "ntfy": {
-        "title": "Title",
-        "priority": "Priority",
-        "lastReceived": "Last Received",
-        "message": "Message",
-        "tags": "Tags",
-        "none": "None",
+        "title": "Titolo",
+        "priority": "Priorità",
+        "lastReceived": "Ultimo ricevuto",
+        "message": "Messaggio",
+        "tags": "Tag",
+        "none": "Nessuno",
         "min": "Min",
-        "low": "Low",
-        "default": "Default",
-        "high": "High",
-        "urgent": "Urgent"
+        "low": "Bassa",
+        "default": "Predefinita",
+        "high": "Alta",
+        "urgent": "Urgente"
     },
     "plantit": {
         "events": "Eventi",
         "plants": "Piante",
-        "photos": "Photos",
+        "photos": "Foto",
         "species": "Specie"
     },
     "gitea": {
         "notifications": "Notifiche",
-        "issues": "Issues",
+        "issues": "Problemi",
         "pulls": "Richieste di Pull",
         "repositories": "Repository"
     },
@@ -1048,13 +1052,13 @@
         "galleries": "Gallerie",
         "performers": "Esecutori",
         "studios": "Studi",
-        "movies": "Movies",
-        "tags": "Tags",
-        "oCount": "O Count"
+        "movies": "Film",
+        "tags": "Tag",
+        "oCount": "Conteggio O"
     },
     "tandoor": {
-        "users": "Users",
-        "recipes": "Recipes",
+        "users": "Utenti",
+        "recipes": "Ricette",
         "keywords": "Parole chiave"
     },
     "homebox": {
@@ -1062,18 +1066,18 @@
         "totalWithWarranty": "Con Garanzia",
         "locations": "Luoghi",
         "labels": "Etichette",
-        "users": "Users",
+        "users": "Utenti",
         "totalValue": "Valore totale"
     },
     "crowdsec": {
-        "alerts": "Alerts",
+        "alerts": "Allarmi",
         "bans": "Bannati"
     },
     "wgeasy": {
-        "connected": "Connected",
-        "enabled": "Enabled",
-        "disabled": "Disabled",
-        "total": "Total"
+        "connected": "Connesso",
+        "enabled": "Abilitato",
+        "disabled": "Disabilitato",
+        "total": "Totale"
     },
     "swagdashboard": {
         "proxied": "Proxato",
@@ -1095,17 +1099,17 @@
     },
     "frigate": {
         "cameras": "Telecamere",
-        "uptime": "Uptime",
-        "version": "Version"
+        "uptime": "Tempo di attività",
+        "version": "Versione"
     },
     "linkwarden": {
         "links": "Collegamenti",
         "collections": "Raccolte",
-        "tags": "Tags"
+        "tags": "Tag"
     },
     "zabbix": {
         "unclassified": "Non classificato",
-        "information": "Information",
+        "information": "Informazioni",
         "warning": "Avviso",
         "average": "Media",
         "high": "Alto",
@@ -1126,78 +1130,79 @@
         "tasksInProgress": "Task In Corso"
     },
     "headscale": {
-        "name": "Name",
-        "address": "Address",
-        "last_seen": "Last Seen",
-        "status": "Status",
-        "online": "Online",
-        "offline": "Offline"
+        "name": "Nome",
+        "address": "Indirizzo",
+        "last_seen": "Ultima visualizzazione",
+        "status": "Stato",
+        "online": "In linea",
+        "offline": "Non in linea"
     },
     "beszel": {
-        "name": "Name",
+        "name": "Nome",
         "systems": "Sistemi",
-        "up": "Up",
-        "down": "Down",
-        "paused": "Paused",
-        "pending": "Pending",
-        "status": "Status",
-        "updated": "Updated",
+        "up": "Attivo",
+        "down": "Non attivo",
+        "paused": "In pausa",
+        "pending": "In attesa",
+        "status": "Stato",
+        "updated": "Aggiornato",
         "cpu": "CPU",
         "memory": "MEM",
         "disk": "Disco",
-        "network": "NET",
-        "temp": "Temp",
-        "load": "Load",
+        "network": "Rete",
+        "temp": "Temp.",
+        "load": "Carico",
         "gpu": "GPU",
-        "uptime": "Uptime",
-        "services": "Services",
-        "updates": "Updates",
-        "battery": "Battery",
-        "agent": "Agent"
+        "uptime": "Tempo di attività",
+        "services": "Servizi",
+        "updates": "Aggiornamenti",
+        "battery": "Batteria",
+        "agent": "Agente"
     },
     "argocd": {
         "apps": "Applicazioni",
         "synced": "Sincronizzato",
         "outOfSync": "Non Sincronizzato",
-        "healthy": "Healthy",
+        "healthy": "Funzionante",
         "degraded": "Degradato",
         "progressing": "Progressione",
-        "missing": "Missing",
+        "missing": "Mancanti",
         "suspended": "Sospeso"
     },
     "spoolman": {
-        "loading": "Loading"
+        "loading": "Caricamento",
+        "noSpools": "Nessuna bobina"
     },
     "gitlab": {
         "groups": "Gruppi",
-        "issues": "Issues",
+        "issues": "Problemi",
         "merges": "Richieste di merge",
         "projects": "Progetti"
     },
     "apcups": {
-        "status": "Status",
-        "load": "Load",
-        "bcharge": "Battery Charge",
-        "timeleft": "Time Left"
+        "status": "Stato",
+        "load": "Carico",
+        "bcharge": "Carica batteria",
+        "timeleft": "Tempo rimanente"
     },
     "karakeep": {
         "bookmarks": "Segnalibri",
         "favorites": "Preferiti",
         "archived": "Archiviato",
-        "highlights": "Highlights",
+        "highlights": "Evidenziazioni",
         "lists": "Liste",
-        "tags": "Tags"
+        "tags": "Tag"
     },
     "slskd": {
-        "slskStatus": "Network",
-        "connected": "Connected",
-        "disconnected": "Disconnected",
+        "slskStatus": "Rete",
+        "connected": "Connesso",
+        "disconnected": "Disconnesso",
         "updateStatus": "Aggiornamento",
-        "update_yes": "Available",
-        "update_no": "Up to Date",
+        "update_yes": "Disponibili",
+        "update_no": "Aggiornato",
         "downloads": "Download",
         "uploads": "Caricamenti",
-        "sharedFiles": "Files"
+        "sharedFiles": "File"
     },
     "jellystat": {
         "songs": "Brani",
@@ -1210,103 +1215,103 @@
         "hostErrors": "Problemi di host"
     },
     "komodo": {
-        "total": "Total",
-        "running": "Running",
-        "stopped": "Stopped",
-        "down": "Down",
-        "unhealthy": "Unhealthy",
-        "unknown": "Unknown",
-        "servers": "Servers",
-        "stacks": "Stacks",
-        "containers": "Containers"
+        "total": "Totale",
+        "running": "In esecuzione",
+        "stopped": "Fermati",
+        "down": "Non attivo",
+        "unhealthy": "Con problemi",
+        "unknown": "Sconosciuto",
+        "servers": "Server",
+        "stacks": "Stack",
+        "containers": "Container"
     },
     "filebrowser": {
-        "available": "Available",
-        "used": "Used",
-        "total": "Total"
+        "available": "Disponibili",
+        "used": "Utilizzato",
+        "total": "Totale"
     },
     "wallos": {
         "activeSubscriptions": "Abbonamenti",
         "thisMonthlyCost": "Questo Mese",
         "nextMonthlyCost": "Mese Prossimo",
-        "previousMonthlyCost": "Prev. Month",
-        "nextRenewingSubscription": ""
+        "previousMonthlyCost": "Mese precedente",
+        "nextRenewingSubscription": "Prossimo pagamento"
     },
     "unraid": {
-        "STARTED": "Started",
-        "STOPPED": "Stopped",
-        "NEW_ARRAY": "New Array",
-        "RECON_DISK": "Reconstructing Disk",
-        "DISABLE_DISK": "Disk Disabled",
-        "SWAP_DSBL": "Swap Disable",
-        "INVALID_EXPANSION": "Invalid Expansion",
-        "PARITY_NOT_BIGGEST": "Parity Not Biggest",
-        "TOO_MANY_MISSING_DISKS": "Too Many Missing Disks",
-        "NEW_DISK_TOO_SMALL": "New Disk Too Small",
-        "NO_DATA_DISKS": "No Data Disks",
-        "notifications": "Notifications",
-        "status": "Status",
+        "STARTED": "Avviato",
+        "STOPPED": "Fermati",
+        "NEW_ARRAY": "Nuovo array",
+        "RECON_DISK": "Ricostruzione disco",
+        "DISABLE_DISK": "Disco disabilitato",
+        "SWAP_DSBL": "Swap disabilitato",
+        "INVALID_EXPANSION": "Espansione non valida",
+        "PARITY_NOT_BIGGEST": "Disco di parità non è il più grande",
+        "TOO_MANY_MISSING_DISKS": "Troppi dischi mancanti",
+        "NEW_DISK_TOO_SMALL": "Nuovo disco troppo piccolo",
+        "NO_DATA_DISKS": "Nessun disco dati",
+        "notifications": "Notifiche",
+        "status": "Stato",
         "cpu": "CPU",
-        "memoryUsed": "Memory Used",
-        "memoryAvailable": "Memory Available",
-        "arrayUsed": "Array Used",
-        "arrayFree": "Array Free",
+        "memoryUsed": "Memoria utilizzata",
+        "memoryAvailable": "Memoria disponibile",
+        "arrayUsed": "Array utilizzato",
+        "arrayFree": "Array libero",
         "poolUsed": "{{pool}} Used",
         "poolFree": "{{pool}} Free"
     },
     "backrest": {
-        "num_plans": "Plans",
-        "num_success_30": "Successes",
-        "num_failure_30": "Failures",
-        "num_success_latest": "Succeeding",
-        "num_failure_latest": "Failing",
-        "bytes_added_30": "Bytes Added"
+        "num_plans": "Piani",
+        "num_success_30": "Riusciti",
+        "num_failure_30": "Non riusciti",
+        "num_success_latest": "In completamento",
+        "num_failure_latest": "Con errori",
+        "bytes_added_30": "Byte aggiunti"
     },
     "yourspotify": {
-        "songs": "Songs",
-        "time": "Time",
-        "artists": "Artists"
+        "songs": "Brani",
+        "time": "Tempo",
+        "artists": "Artisti"
     },
     "arcane": {
-        "containers": "Containers",
-        "images": "Images",
-        "image_updates": "Image Updates",
-        "images_unused": "Unused",
-        "environment_required": "Environment ID Required"
+        "containers": "Container",
+        "images": "Immagini",
+        "image_updates": "Aggiornamenti immagini",
+        "images_unused": "Non utilizzati",
+        "environment_required": "ID ambiente richiesto"
     },
     "dockhand": {
-        "running": "Running",
-        "stopped": "Stopped",
+        "running": "In esecuzione",
+        "stopped": "Fermati",
         "cpu": "CPU",
-        "memory": "Memory",
-        "images": "Images",
-        "volumes": "Volumes",
-        "events_today": "Events Today",
-        "pending_updates": "Pending Updates",
-        "stacks": "Stacks",
-        "paused": "Paused",
-        "total": "Total",
-        "environment_not_found": "Environment Not Found"
+        "memory": "Memoria",
+        "images": "Immagini",
+        "volumes": "Volumi",
+        "events_today": "Eventi di oggi",
+        "pending_updates": "Aggiornamenti in attesa",
+        "stacks": "Stack",
+        "paused": "In pausa",
+        "total": "Totale",
+        "environment_not_found": "Ambiente non trovato"
     },
     "sparkyfitness": {
-        "eaten": "Eaten",
-        "burned": "Burned",
-        "remaining": "Remaining",
-        "steps": "Steps"
+        "eaten": "Consumate",
+        "burned": "Bruciate",
+        "remaining": "Rimanenti",
+        "steps": "Passi"
     },
     "syncthing": {
-        "connected": "Connected",
-        "synced": "Synced",
-        "errors": "Errors",
-        "storage": "Storage"
+        "connected": "Connesso",
+        "synced": "Sincronizzato",
+        "errors": "Errori",
+        "storage": "Archiviazione"
     },
     "sportarr": {
-        "wanted": "Wanted",
-        "queued": "Queued",
-        "leagues": "Leagues"
+        "wanted": "Richiesti",
+        "queued": "In coda",
+        "leagues": "Campionati"
     },
     "feed": {
-        "noItems": "No items"
+        "noItems": "Nessun elemento"
     },
     "hbm": {
         "passed": "Riuscite",
@@ -1337,8 +1342,8 @@
         "friends": "Amici online",
         "yes": "Attivo",
         "no": "No",
-        "online": "Online",
-        "offline": "Offline",
+        "online": "In linea",
+        "offline": "Non in linea",
         "plays": "Gioca a {{game}}",
         "seen": "Ultimo accesso {{when}}",
         "people": "Chi sta giocando",
@@ -1362,8 +1367,8 @@
         "played": "Tempo di gioco",
         "lately": "Ultime 2 settimane",
         "friends": "Amici online",
-        "online": "Online",
-        "offline": "Offline",
+        "online": "In linea",
+        "offline": "Non in linea",
         "plays": "Gioca a {{game}}",
         "seen": "Ultimo accesso {{when}}",
         "people": "Chi sta giocando",
@@ -1462,14 +1467,14 @@
         "friendsOnline": "Amici online",
         "problem_key": "OpenXBL non accetta la chiave. Creane una nuova.",
         "problem_missing": "Questo giocatore non esiste. Controlla il gamertag.",
-        "online": "Online",
+        "online": "In linea",
         "plays": "Gioca a {{game}}",
         "unknown": "Non trovato: {{names}}",
         "minutes": "{{count}} min",
         "recent": "Giocati di recente",
         "hours": "{{count}} h",
         "seen": "Ultimo accesso {{when}}",
-        "offline": "Offline",
+        "offline": "Non in linea",
         "people": "Chi sta giocando",
         "nobody": "Nessuno è online",
         "newKey": "Apri la pagina della chiave",
@@ -1486,7 +1491,7 @@
         "truePoints": "RetroPoints",
         "problem_key": "RetroAchievements non accetta la chiave.",
         "problem_missing": "Questo giocatore non esiste. Controlla il nome.",
-        "online": "Online",
+        "online": "In linea",
         "plays": "Gioca a {{game}}",
         "unknown": "Non trovato: {{names}}",
         "minutes": "{{count}} min",
@@ -1513,7 +1518,7 @@
         "remake": "Annullata",
         "problem_key": "Riot non accetta la chiave. Quella di sviluppo dura 24 ore, quella personale non scade.",
         "problem_missing": "Questo giocatore non esiste. Inserisci il Riot ID con la parte finale: Nome#TAG.",
-        "online": "Online",
+        "online": "In linea",
         "plays": "Gioca a {{game}}",
         "unknown": "Non trovato: {{names}}",
         "minutes": "{{count}} min",
@@ -1535,14 +1540,14 @@
         "problem_key": "Il server nxapi non accetta questo indirizzo.",
         "problem_address": "Questo non è un indirizzo di presenza nxapi. Copia l’indirizzo completo.",
         "problem_missing": "Il server nxapi non conosce questo giocatore. Controlla che l’account sia aggiunto e condivida la presenza.",
-        "online": "Online",
+        "online": "In linea",
         "plays": "Gioca a {{game}}",
         "unknown": "Non trovato: {{names}}",
         "minutes": "{{count}} min",
         "recent": "Giocati di recente",
         "hours": "{{count}} h",
         "seen": "Ultimo accesso {{when}}",
-        "offline": "Offline",
+        "offline": "Non in linea",
         "people": "Amici",
         "nobody": "Nessuno trovato",
         "newKey": "Apri la pagina della chiave",
@@ -1557,7 +1562,7 @@
         "achievements": "Obiettivi",
         "problem_key": "GOG non permette di mostrare questo profilo.",
         "problem_missing": "Questo profilo pubblico non esiste. Controlla il nome e la privacy su GOG.",
-        "online": "Online",
+        "online": "In linea",
         "plays": "Gioca a {{game}}",
         "unknown": "Non trovato: {{names}}",
         "minutes": "{{count}} min",
@@ -1592,19 +1597,47 @@
         "problem_denied": "Dozzle ha rifiutato di fornire l’elenco."
     },
     "rustdesk": {
-        "online": "Online",
-        "offline": "Offline",
+        "online": "In linea",
+        "offline": "Non in linea",
         "devices": "Dispositivi",
-        "relay": "Relay",
+        "relay": "Relè",
         "works": "funziona",
         "silent": "non risponde",
         "list": "Computer",
-        "isOnline": "online",
-        "isOffline": "offline",
+        "isOnline": "in linea",
+        "isOffline": "non in linea",
         "problem_address": "Inserisci l’indirizzo del server ID di RustDesk.",
         "problem_missing": "Inserisci almeno un ID dispositivo.",
         "problem_down": "Il server RustDesk non risponde sulla porta 21115.",
         "problem_denied": "Il server non ha capito la richiesta. Inserisci il suo indirizzo di rete, non localhost.",
         "problem_key": "Il server ha rifiutato."
+    },
+    "ui": {
+        "error": "Errore",
+        "configReason": "Motivo: «{{reason}}» alla riga {{line}}",
+        "checkLogs": "Consulta i registri per i dettagli.",
+        "updateAvailable": "Aggiornamento disponibile",
+        "changeColor": "Cambia colore",
+        "somethingWrong": "Qualcosa è andato storto.",
+        "pingStatus": "Stato ping",
+        "siteMonitorStatus": "Stato monitoraggio del sito",
+        "viewContainerStats": "Mostra le statistiche del container",
+        "viewProxmoxStats": "Mostra le statistiche di Proxmox",
+        "loading": "Caricamento…",
+        "noItemsFound": "Nessun elemento trovato",
+        "itemsUnavailable": "Impossibile trovare gli elementi",
+        "nameAndLabelRequired": "Le proprietà name e label sono obbligatorie",
+        "noDomains": "Nessun dominio trovato",
+        "noBeszelItems": "L’API di Beszel non ha restituito elementi",
+        "noBeszelSystem": "Sistema con ID {{id}} non trovato",
+        "noTorrentData": "Nessun dato torrent restituito",
+        "vehicleNotFound": "Veicolo non trovato",
+        "widgetEvents": "Eventi"
+    },
+    "overseerr": {
+        "pending": "In attesa",
+        "processing": "In elaborazione",
+        "approved": "Approvati",
+        "available": "Disponibili"
     }
 }

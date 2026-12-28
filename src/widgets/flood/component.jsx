@@ -12,7 +12,7 @@ export default function Component({ service }) {
   const { data: torrentData, error: torrentError } = useWidgetAPI(widget, "torrents");
 
   if (torrentError || !torrentData?.torrents) {
-    return <Container service={service} error={torrentError ?? { message: "No torrent data returned" }} />;
+    return <Container service={service} error={torrentError ?? { message: t("ui.noTorrentData") }} />;
   }
 
   if (!torrentData || !torrentData.torrents) {

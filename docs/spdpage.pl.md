@@ -22,7 +22,7 @@ Wbudowane motywy:
 
 Motyw ustawia też swoją tapetę. Potem tapetę, rozmycie, przygaszenie i styl ikon można dowolnie mieszać. Tapetę wgrasz z pliku albo pobierzesz z linku; zapisanie nowej własnej usuwa poprzednią. **Moje style** zapamiętują obecny wygląd pod nazwą i przywracają go jednym kliknięciem; wybrany styl można po zmianie nadpisać.
 
-Ikony w swoich kolorach mają wersję na ciemne i na jasne motywy, więc czarne logo nie ginie na ciemnym tle. Dotyczy to ikon wbudowanych w SPDpage, a nie własnych obrazków i ikon pobranych ze stron.
+Ikony w swoich kolorach mają wersję na ciemne i na jasne motywy, więc czarne logo nie ginie na ciemnym tle. Dla własnych obrazków i ikon pobranych ze stron SPDpage przygotowuje w przeglądarce warianty kontrastowe do wyświetlenia, jeśli to możliwe. Gdy nie można odczytać obrazu, stosuje kontrastowy kontur. Oryginał i zapisany adres ikony pozostają bez zmian.
 
 Wygląd linków ustawisz w **Edytuj > Zakładki**, pod listą grup:
 
@@ -35,7 +35,7 @@ Wygląd linków ustawisz w **Edytuj > Zakładki**, pod listą grup:
 
 Gdy dodajesz skrót lub zakładkę, SPDpage szuka ikony po nazwie, po tytule strony, a w ostateczności bierze obrazek, który strona pokazuje na karcie przeglądarki. Około 4900 ikon aplikacji jest w obrazie, więc działają bez internetu.
 
-Zmiany są tylko podglądem, dopóki nie naciśniesz **Zapisz** przy zmienionym ustawieniu; zamknięcie panelu bez zapisu przywraca poprzedni wygląd. Po zapisaniu zostaje **Cofnij**, które przywraca stan sprzed zapisu. Zapis obowiązuje na wszystkich urządzeniach i wymaga hasła edycji, które wybierasz raz, w tym samym panelu. Jeśli włączone jest logowanie samego Homepage (`HOMEPAGE_AUTH_ENABLED`), wystarcza ono i hasło edycji nie jest potrzebne. **Zmień hasło** jest w kole zębatym > **Język i dostęp**; pyta o obecne hasło i wylogowuje pozostałe przeglądarki. Gdy zapomnisz hasła, usuń `config/spdpage/edit-access.json` i od razu wybierz nowe: do tego czasu może je ustawić każdy, kto otworzy stronę.
+Zmiany są tylko podglądem, dopóki nie naciśniesz **Zapisz** przy zmienionym ustawieniu; zamknięcie panelu bez zapisu przywraca poprzedni wygląd. Po zapisaniu zostaje **Cofnij**, które przywraca stan sprzed zapisu. Zapis obowiązuje na wszystkich urządzeniach i wymaga hasła edycji. Przy pierwszym użyciu panel prosi o jednorazowy kod konfiguracji. Po otwarciu panelu odczytaj go lokalnie na hoście poleceniem `docker exec spdpage cat /app/config/spdpage/setup-code` (podaj nazwę swojego kontenera). Kod nie jest dostępny przez API i po udanej konfiguracji znika. Wpisz kod i wybierz hasło co najmniej ośmioznakowe. Poza Dockerem odczytaj plik `spdpage/setup-code` w katalogu konfiguracji Homepage; istniejące hasła i sesje edycji działają bez zmian. Jeśli włączone jest logowanie samego Homepage (`HOMEPAGE_AUTH_ENABLED`), wystarcza ono i hasło edycji nie jest potrzebne. **Zmień hasło** jest w kole zębatym > **Język i dostęp**; pyta o obecne hasło i wylogowuje pozostałe przeglądarki. Gdy zapomnisz hasła, usuń na serwerze oba pliki `config/spdpage/edit-access.json` i `config/spdpage/setup-code`, odśwież panel konfiguracji i odczytaj nowy kod lokalnie przed wybraniem hasła. Nie udostępniaj kodu. Jeśli nie można utworzyć pliku z kodem lub jest uszkodzony, sprawdź uprawnienia trwałego katalogu konfiguracji, usuń wyłącznie nieprawidłowy plik setup-code i odśwież panel.
 
 **Skalowanie** w kole zębatym > **Układ strony** powiększa lub zmniejsza całą stronę, jak w Windows. W wąskich oknach jest ograniczone, a telefony zachowują własną wielkość. **Zegar** w kole zębatym > **Język i dostęp** ustawia 12 albo 24 godziny dla każdej godziny na stronie.
 
@@ -214,6 +214,8 @@ Przycisk kłódki lub menu opcji notatnika umożliwia ustawienie, zmianę lub us
 
 Wybór motywu w nagłówku strony domownika zmienia wyłącznie motyw tej strony. Wybór jest zapisywany na serwerze i obowiązuje na każdym urządzeniu; osobno wybrana tapeta pozostaje bez zmian. Nie wymaga dostępu do ogólnych ustawień ani edytora. Każdy, kto ma dostęp do strony, może zmienić jej motyw.
 
+W ustawieniach zapisanej strony domownika przycisk **Pobierz instalator skrótu na pulpit Windows** pobiera czytelny plik .cmd prowadzący do tej strony pod używanym adresem SPDpage. Przenieś go do domownika i uruchom na jego koncie w Windows, bez uprawnień administratora. Instalator korzysta z rzeczywistego katalogu pulpitu (również przekierowanego), tworzy skrót .url do domyślnej przeglądarki i pozostawia bez zmian istniejący pasujący skrót lub obcy plik o tej samej nazwie. Użyj adresu osiągalnego z komputera domownika.
+
 ## Kopia zapasowa
 
 **Kopia zapasowa** w kole zębatym robi jeden plik ZIP z plikami YAML, `custom.css`, `custom.js`, motywami, tapetami i Twoimi plikami z `/app/public/icons` i `/app/public/images`. Hasła i klucze API są pomijane, chyba że je zaznaczysz; wtedy są szyfrowane (AES-256-GCM) wybranym hasłem. Przywracanie najpierw pokazuje, co się zmieni, i można je cofnąć. Klucz, którego nie ma w kopii, zostaje z obecnej konfiguracji, jeśli jest w niej ten sam wpis.
@@ -250,6 +252,7 @@ Wszystko jest w `config/spdpage/`:
 
 - `appearance.json`: wygląd i układ
 - `edit-access.json`: skrót hasła edycji
+- `setup-code`: jednorazowy lokalny kod konfiguracji (usuwany po ustawieniu hasła edycji)
 - `alerts.json`: powiadomienia
 - `discovery-settings.json`: ustawienia wykrywania aplikacji
 - `discovery-state.json`: historia wykrywania, decyzje i archiwum odzyskiwania
@@ -320,3 +323,6 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 ### Skanowanie
 
 W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną zakładek. Pierwszy skuteczny skan dopasowuje istniejące linki i pozostawia brakujące odpowiadające aplikacje do zatwierdzenia; następne nowe aplikacje mogą trafiać na zakładki automatycznie. Czyszczenie początkowo jest wyłączone i wymaga jednoznacznego IP upstreamu i potwierdzonego działania monitorowanego hosta o tym samym IP. Pusta, niedostępna lub niejednoznaczna konfiguracja nie jest dowodem usunięcia. Istniejące skonfigurowane połączenia Docker i Portainer uzupełniają aplikację z Caddy tylko przy dokładnym dopasowaniu IP i portu; same nie tworzą zakładek. Nie wymagamy dodatkowych etykiet kontenerów ani nowego dostępu do API. Opcjonalny link SPDpage w powiadomieniach jest przekazywany dopiero po wpisaniu go w ustawieniach Automatyzacji. To zachowawcza implementacja deweloperska, wymagająca sprawdzenia na właściwym eksporcie Caddy. Kopie z hasłem zachowują dane dostępowe z archiwum widgetów; nieszyfrowane nie zawierają zarchiwizowanego YAML.
+
+
+**Lokalna edycja zakładek.** W dowolnym układzie zakładek odblokuj edycję i włącz suwak. Zielony komunikat pozostaje podczas edycji, czerwony po wyłączeniu znika po pięciu sekundach. Zmieniasz i porządkujesz tylko zakładki, bez edycji całego pulpitu. W Ustawieniach osobne okno **Propozycje zakładek i widgetów** pokazuje istniejące trasy Caddy i propozycje widgetów; ma jeden pasek przewijania, zapamiętany rozmiar i nie tworzy ani nie sugeruje zmian DNS. Wybór motywu strony domownika jest na dole tej strony.

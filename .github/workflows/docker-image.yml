@@ -18,7 +18,7 @@ on:
         required: false
         type: string
       digest:
-        description: "Approved sha256 manifest from prior channel (rc/latest only)"
+        description: "Approved sha256 manifest from published RC (latest only)"
         required: false
         type: string
 
@@ -66,6 +66,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm test
+      - run: python3 -m unittest discover -s tests -p test_release_policy.py
 
       - name: Build for validation
         if: github.event_name == 'pull_request'
@@ -77,14 +78,19 @@ jobs:
 
   approved:
     needs: check
-    if: github.repository == 'spdpcbuild-dev/spdpage' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && (github.ref == 'refs/heads/rc' || github.ref == 'refs/heads/latest')
+    if: github.repository == 'spdpcbuild-dev/spdpage' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.ref == 'refs/heads/latest'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: read
+      issues: read
     outputs:
       digest: ${{ steps.source.outputs.digest }}
+      source_sha: ${{ steps.source.outputs.sha }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
@@ -103,15 +109,11 @@ jobs:
         run: |
           [[ "$ITERATION" =~ ^[1-9][0-9]*$ ]]
           [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
-          prior=beta
-          if [[ "$GITHUB_REF_NAME" == latest ]]; then
-            prior=rc
-            gh api "repos/$GITHUB_REPOSITORY/contents/docs/releases/$VERSION.md?ref=$GITHUB_SHA" --jq .size | grep -Eq '^[1-9][0-9]*$'
-          fi
-          for tag in "$prior" "$VERSION-$prior.$ITERATION" "$prior-$GITHUB_SHA"; do
-            actual=$(docker buildx imagetools inspect "$IMAGE:$tag" | awk '/^Digest:/ {print $2}')
-            test "$actual" = "$DIGEST"
-          done
+          test "$GITHUB_REF_NAME" = latest
+          gh api "repos/$GITHUB_REPOSITORY/contents/docs/releases/$VERSION.md?ref=$GITHUB_SHA" --jq .size | grep -Eq '^[1-9][0-9]*$'
+          # Only the existing owner dispatch can publish latest, after at least
+          # 10 days, with exactly the tested RC manifest and source tree.
+          python3 scripts/release-policy.py stable-source --sha "$GITHUB_SHA" --version "$VERSION" --iteration "$ITERATION" --digest "$DIGEST"
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
 
   image:
@@ -145,6 +147,27 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
           NEXT_PUBLIC_VERSION: ${{ needs.check.outputs.version }}
           NEXT_PUBLIC_REVISION: ${{ github.sha }}
+
+      - name: Isolated browser acceptance and performance baseline
+        if: github.ref == 'refs/heads/dev'
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          python3 -m venv "$temp/venv"
+          "$temp/venv/bin/pip" install playwright pyyaml
+          if ! command -v google-chrome && ! command -v chromium; then
+            "$temp/venv/bin/python" -m playwright install --with-deps chromium
+          fi
+          cp -a .next/standalone "$temp/standalone"
+          mkdir -p "$temp/standalone/.next" "$temp/standalone/src"
+          cp -a .next/static "$temp/standalone/.next/"
+          cp -a public "$temp/standalone/"
+          cp -a src/skeleton "$temp/standalone/src/"
+          "$temp/venv/bin/python" scripts/bookmark-switch-smoke.py "$temp/standalone"
+          "$temp/venv/bin/python" scripts/dev-finish-smoke.py "$temp/standalone" --seconds 60 | tee "$temp/metrics.json"
+          { echo '### Synthetic performance baseline'; echo '```json'; cat "$temp/metrics.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
@@ -212,7 +235,12 @@ jobs:
     permissions:
       contents: read
       packages: write
+      issues: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.ref == 'refs/heads/latest'
+        with:
+          persist-credentials: false
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
@@ -228,6 +256,7 @@ jobs:
           VERSION: ${{ needs.check.outputs.version }}
           DIGEST: ${{ needs.image.outputs.digest || needs.approved.outputs.digest }}
           ITERATION: ${{ inputs.iteration }}
+          SOURCE_SHA: ${{ needs.approved.outputs.source_sha }}
         run: |
           [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
           channel=$GITHUB_REF_NAME
@@ -240,7 +269,7 @@ jobs:
             dev)
               [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev$ ]]
               tags=("$VERSION" dev) ;;
-            beta|rc|latest)
+            beta|latest)
               [[ "$ITERATION" =~ ^[1-9][0-9]*$ ]]
               [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
               test "$GITHUB_EVENT_NAME" = workflow_dispatch
@@ -255,7 +284,18 @@ jobs:
                 echo "Version tag already exists"; exit 1
               fi
               grep -Eiq 'not found|manifest unknown' lookup-error
-              tags=("$immutable" "$channel-$GITHUB_SHA" "$channel") ;;
+              source_sha=$GITHUB_SHA
+              if [[ "$channel" = latest ]]; then
+                [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+                source_sha=$SOURCE_SHA
+                # Revalidate under the shared lock; no branch, digest, issue or
+                # RC release changes may bypass the second owner approval gate.
+                checked=$(mktemp)
+                GITHUB_OUTPUT="$checked" python3 scripts/release-policy.py stable-source --sha "$GITHUB_SHA" --version "$VERSION" --iteration "$ITERATION" --digest "$DIGEST"
+                grep -Fxq "sha=$SOURCE_SHA" "$checked"
+                rm -f "$checked"
+              fi
+              tags=("$immutable" "$channel-$source_sha" "$channel") ;;
             *) exit 1 ;;
           esac
           targets=()
@@ -268,7 +308,7 @@ jobs:
           done
 
   release:
-    needs: [check, publish]
+    needs: [check, publish, approved]
     if: ${{ !cancelled() && needs.publish.result == 'success' && github.ref == 'refs/heads/latest' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner }}
     runs-on: ubuntu-24.04
     permissions:
@@ -281,6 +321,55 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.check.outputs.version }}
+          SOURCE_SHA: ${{ needs.approved.outputs.source_sha }}
         run: |
-          gh release create "$VERSION" --target "$GITHUB_SHA" --title "SPDpage $VERSION" \
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh release create "$VERSION" --target "$SOURCE_SHA" --title "SPDpage $VERSION" \
             --notes-file "docs/releases/$VERSION.md" --latest
+
+  beta-record:
+    needs: [check, image, publish]
+    if: ${{ !cancelled() && needs.publish.result == 'success' && github.ref == 'refs/heads/beta' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Record immutable, owner-approved beta evidence only after two-architecture publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+          ITERATION: ${{ inputs.iteration }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: python3 scripts/release-policy.py mark-beta --version "$VERSION" --iteration "$ITERATION" --sha "$GITHUB_SHA" --digest "$DIGEST"
+
+  clear-announcement:
+    needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' && github.ref == 'refs/heads/latest' && github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner }}
+    concurrency: spdpage-publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Remove the RC announcement after stable publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPDPAGE_RC_ANNOUNCE: "yes"
+        run: python3 scripts/release-policy.py announce
+      - name: Refresh the stable project page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run website.yml --ref latest

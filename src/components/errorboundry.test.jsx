@@ -29,7 +29,7 @@ describe("components/errorboundry", () => {
         </ErrorBoundary>,
       );
 
-      expect(screen.getByText("Something went wrong.")).toBeInTheDocument();
+      expect(screen.getByText("ui.somethingWrong")).toBeInTheDocument();
       expect(screen.getByText("Error: boom")).toBeInTheDocument();
     } finally {
       consoleSpy.mockRestore();

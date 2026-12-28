@@ -63,7 +63,7 @@ export default function Version({ disableUpdateCheck = false }) {
               rel="noopener noreferrer"
               className="ml-2 text-xs text-theme-500 dark:text-theme-400 flex flex-row items-center"
             >
-              <MdNewReleases className="mr-1" /> {t("Update Available")}
+              <MdNewReleases className="mr-1" /> {t("ui.updateAvailable")}
             </a>
           )}
     </div>

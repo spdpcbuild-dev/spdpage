@@ -3354,6 +3354,18 @@ html.spdpage .sp-footer {
   overflow-wrap: anywhere;
 }
 /* Only the theme is editable from a family page. */
+.sp-family-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.sp-family-footer .sp-family-theme {
+  align-items: flex-end;
+}
 .sp-family-theme {
   display: flex;
   flex-direction: column;
@@ -4528,4 +4540,136 @@ html.spdpage .sp-wizard:focus-visible,
   border: 1px solid rgb(var(--sp-line));
   border-radius: 8px;
   padding: 5px;
+}
+
+/* Independent discovery proposals: the whole pair of equal columns shares one scroll container. */
+.sp-panel.sp-discovery-proposals {
+  display: flex;
+  flex-direction: column;
+  z-index: 76;
+  width: min(100vw, calc(100vw / var(--sp-scale, 1)));
+  padding: 0;
+  overflow: hidden;
+}
+.sp-panel.sp-discovery-proposals[data-side="none"] {
+  width: min(var(--sp-panel-w, 960px), calc((100vw - 24px) / var(--sp-scale, 1)));
+  overflow: visible;
+}
+.sp-discovery-proposals > .sp-panel-head {
+  flex: none;
+  margin: 0;
+  padding: 10px 14px;
+  gap: 12px;
+  border-bottom: 1px solid rgb(var(--sp-line));
+}
+.sp-discovery-proposals > .sp-panel-head h2 {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.sp-panel.sp-discovery-proposals > .sp-panel-scroll {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sp-discovery-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.sp-discovery-column {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-discovery-column:first-child {
+  border-inline-end: 1px solid rgb(var(--sp-line));
+  padding-inline-end: 12px;
+}
+.sp-discovery-column:last-child {
+  padding-inline-start: 12px;
+}
+.sp-discovery-column .sp-button {
+  max-width: 100%;
+  white-space: normal;
+  padding-block: 6px;
+}
+.sp-discovery-proposals .sp-discovery-widget-proposal {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .sp-discovery-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sp-discovery-column:first-child {
+    border-inline-end: 0;
+    padding-inline-end: 0;
+  }
+  .sp-discovery-column:last-child {
+    padding-inline-start: 0;
+  }
+}
+
+/* Bookmark editing is local to its own panel or dashboard zone. */
+.sp-bookmark-edit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 9px;
+  min-width: 0;
+  grid-column: 1 / -1;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.sp-bookmark-edit-bar > .sp-switch {
+  flex: none;
+  min-height: 32px;
+}
+.sp-bookmark-edit-bar > .sp-switch i {
+  border-color: rgb(var(--sp-edge, 148 163 184));
+  background: rgb(var(--sp-tile, 226 232 240));
+}
+.sp-bookmark-edit-bar > .sp-switch i::after {
+  background: rgb(var(--sp-muted, 71 85 105));
+}
+.sp-bookmark-edit-bar > .sp-switch[aria-checked="true"] i {
+  background: rgb(var(--sp-accent, 22 163 74));
+  border-color: transparent;
+}
+.sp-bookmark-edit-bar > .sp-switch[aria-checked="true"] i::after {
+  background: rgb(var(--sp-solid, 255 255 255));
+}
+.sp-bookmark-edit-bar .sp-bookmark-edit-status {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.sp-bookmark-edit-status[data-state="enabled"] {
+  color: #15803d;
+}
+html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status {
+  color: #fca5a5;
+}
+html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
+  color: #86efac;
+}
+.sp-bookmark-edit-bar > .sp-icon-button {
+  flex: none;
+}
+.sp-bookmark-zone-switch {
+  flex: 1 0 100%;
+  min-width: 0;
+  column-span: all;
+}
+.sp-bookmark-zone-switch > .sp-bookmark-edit-bar {
+  padding: 0;
+}
+.sp-pop-all > .sp-bookmark-edit-bar {
+  flex-shrink: 0;
 }

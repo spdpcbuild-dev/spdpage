@@ -165,7 +165,13 @@ export function EditorProvider({ children }) {
       }
       const beside = to.name === undefined ? null : findEntry(current.services, to.group, to.name);
       const index = beside ? beside.path.at(-1) + (to.after ? 1 : 0) : group.items.length;
-      await run({ action: "place", kind: "services", path: entry.path, parent: group.path, index });
+      await run({
+        action: "place",
+        kind: "services",
+        path: entry.path,
+        parent: group.path,
+        index,
+      });
     },
     [data, load, run],
   );
@@ -202,7 +208,11 @@ export function EditorProvider({ children }) {
     async (language) => {
       const current = await load();
       if (!current) return null;
-      const change = { action: "general", values: { language }, revision: current.revision };
+      const change = {
+        action: "general",
+        values: { language },
+        revision: current.revision,
+      };
       const result = await send("/api/spdpage/config", json("POST", change));
       if (result) setData(result);
       return result;
@@ -218,14 +228,17 @@ export function EditorProvider({ children }) {
 
   const go = useCallback((next) => {
     setError(null);
-    setView(next);
+    setView((current) => ({
+      ...next,
+      bookmarkOnly: next.bookmarkOnly ?? (current.bookmarkOnly && next.page !== "home"),
+    }));
   }, []);
 
   const start = useCallback(
     async (next = { page: "home" }) => {
       setEditing(true);
       setOpen(true);
-      go(next);
+      go({ ...next, bookmarkOnly: false });
       await loadAccess();
       await load();
     },
@@ -253,12 +266,17 @@ export function EditorProvider({ children }) {
       const current = await load();
       const entry = findEntry(current?.bookmarks ?? [], group, name, href);
       if (!entry) return;
-      setEditing(true);
       setOpen(true);
-      go({ page: "bookmark", entry, focusGroup });
+      go({ page: "bookmark", entry, focusGroup, bookmarkOnly: !editing });
     },
-    [access, go, load],
+    [access, editing, go, load],
   );
+
+  const openBookmarks = useCallback(async () => {
+    if (access !== "open" || !(await load())) return;
+    setOpen(true);
+    go({ page: "bookmarks", bookmarkOnly: !editing });
+  }, [access, editing, go, load]);
 
   const openHost = useCallback(
     async (name) => {
@@ -295,6 +313,7 @@ export function EditorProvider({ children }) {
             start,
             stop,
             load,
+            refreshPage,
             run,
             setLanguage,
             moveService,
@@ -303,6 +322,7 @@ export function EditorProvider({ children }) {
             send,
             openService,
             openBookmark,
+            openBookmarks,
             openHost,
             moveHeader,
             openHeader,
@@ -322,6 +342,7 @@ export function EditorProvider({ children }) {
       start,
       stop,
       load,
+      refreshPage,
       run,
       setLanguage,
       moveService,
@@ -330,6 +351,7 @@ export function EditorProvider({ children }) {
       send,
       openService,
       openBookmark,
+      openBookmarks,
       openHost,
       moveHeader,
       openHeader,

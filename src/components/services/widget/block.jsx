@@ -7,7 +7,7 @@ import { BlockHighlightContext } from "./highlight-context";
 
 import { evaluateHighlight, getHighlightClass } from "utils/highlights";
 
-export default function Block({ value, highlightValue, label, field }) {
+export default function Block({ value, highlightValue, label, field, literalLabel = false }) {
   const { t } = useTranslation();
   const highlightConfig = useContext(BlockHighlightContext);
   const { settings } = useContext(SettingsContext);
@@ -36,7 +36,7 @@ export default function Block({ value, highlightValue, label, field }) {
   }, [highlight, highlightConfig]);
 
   const applyToValueOnly = highlight?.valueOnly === true;
-  const translatedLabel = t(label, { returnObjects: true });
+  const translatedLabel = literalLabel ? label : t(label, { returnObjects: true });
 
   return (
     <div

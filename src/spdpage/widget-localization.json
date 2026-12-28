@@ -1,0 +1,1832 @@
+{
+  "options": {
+    "url": [
+      "Address (URL)",
+      "Adres (URL)",
+      "Adresse (URL)",
+      "Dirección (URL)",
+      "Adresse (URL)",
+      "Indirizzo (URL)"
+    ],
+    "key": [
+      "API key or token",
+      "Klucz API lub token",
+      "API-Schlüssel oder Token",
+      "Clave API o token",
+      "Clé API ou jeton",
+      "Chiave API o token"
+    ],
+    "password": [
+      "Password",
+      "Hasło",
+      "Passwort",
+      "Contraseña",
+      "Mot de passe",
+      "Password"
+    ],
+    "username": [
+      "Username",
+      "Nazwa użytkownika",
+      "Benutzername",
+      "Nombre de usuario",
+      "Nom d’utilisateur",
+      "Nome utente"
+    ],
+    "version": [
+      "API version",
+      "Wersja API",
+      "API-Version",
+      "Versión de API",
+      "Version API",
+      "Versione API"
+    ],
+    "friends": [
+      "Friends",
+      "Znajomi",
+      "Freunde",
+      "Amigos",
+      "Amis",
+      "Amici"
+    ],
+    "player": [
+      "Player",
+      "Gracz",
+      "Spieler",
+      "Jugador",
+      "Joueur",
+      "Giocatore"
+    ],
+    "games": [
+      "Games",
+      "Gry",
+      "Spiele",
+      "Juegos",
+      "Jeux",
+      "Giochi"
+    ],
+    "extended": [
+      "Extended view",
+      "Widok rozszerzony",
+      "Erweiterte Ansicht",
+      "Vista ampliada",
+      "Vue étendue",
+      "Vista estesa"
+    ],
+    "refreshInterval": [
+      "Refresh interval",
+      "Interwał odświeżania",
+      "Aktualisierungsintervall",
+      "Intervalo de actualización",
+      "Intervalle d’actualisation",
+      "Intervallo di aggiornamento"
+    ],
+    "enableUser": [
+      "Show user",
+      "Pokaż użytkownika",
+      "Benutzer anzeigen",
+      "Mostrar usuario",
+      "Afficher l’utilisateur",
+      "Mostra utente"
+    ],
+    "showEpisodeNumber": [
+      "Show episode number",
+      "Pokaż numer odcinka",
+      "Folgennummer anzeigen",
+      "Mostrar número de episodio",
+      "Afficher le numéro d’épisode",
+      "Mostra numero episodio"
+    ],
+    "expandOneStreamToTwoRows": [
+      "Expand a single stream to two rows",
+      "Rozwiń jeden strumień do dwóch wierszy",
+      "Einzelnen Stream auf zwei Zeilen erweitern",
+      "Ampliar una transmisión a dos filas",
+      "Déployer un flux sur deux lignes",
+      "Espandi un flusso su due righe"
+    ],
+    "region": [
+      "Region",
+      "Region",
+      "Region",
+      "Región",
+      "Région",
+      "Regione"
+    ],
+    "site": [
+      "Site",
+      "Witryna",
+      "Standort",
+      "Sitio",
+      "Site",
+      "Sito"
+    ],
+    "env": [
+      "Environment",
+      "Środowisko",
+      "Umgebung",
+      "Entorno",
+      "Environnement",
+      "Ambiente"
+    ],
+    "view": [
+      "View",
+      "Widok",
+      "Ansicht",
+      "Vista",
+      "Vue",
+      "Vista"
+    ],
+    "method": [
+      "Request method",
+      "Metoda żądania",
+      "Anfragemethode",
+      "Método de solicitud",
+      "Méthode de requête",
+      "Metodo di richiesta"
+    ],
+    "headers": [
+      "HTTP headers",
+      "Nagłówki HTTP",
+      "HTTP-Header",
+      "Cabeceras HTTP",
+      "En-têtes HTTP",
+      "Intestazioni HTTP"
+    ],
+    "enableLeechProgress": [
+      "Show download progress",
+      "Pokaż postęp pobierania",
+      "Downloadfortschritt anzeigen",
+      "Mostrar progreso de descarga",
+      "Afficher la progression du téléchargement",
+      "Mostra avanzamento download"
+    ],
+    "enableBlocks": [
+      "Show summary blocks",
+      "Pokaż kafle podsumowania",
+      "Übersichtsblöcke anzeigen",
+      "Mostrar bloques de resumen",
+      "Afficher les blocs récapitulatifs",
+      "Mostra blocchi riepilogativi"
+    ],
+    "enableNowPlaying": [
+      "Show what is playing",
+      "Pokaż odtwarzany materiał",
+      "Aktuelle Wiedergabe anzeigen",
+      "Mostrar reproducción actual",
+      "Afficher la lecture en cours",
+      "Mostra riproduzione corrente"
+    ],
+    "enableMediaControl": [
+      "Enable media controls",
+      "Włącz sterowanie odtwarzaniem",
+      "Mediensteuerung aktivieren",
+      "Activar controles multimedia",
+      "Activer les commandes multimédias",
+      "Attiva controlli multimediali"
+    ],
+    "wan": [
+      "WAN interface",
+      "Interfejs WAN",
+      "WAN-Schnittstelle",
+      "Interfaz WAN",
+      "Interface WAN",
+      "Interfaccia WAN"
+    ],
+    "node": [
+      "Node",
+      "Węzeł",
+      "Knoten",
+      "Nodo",
+      "Nœud",
+      "Nodo"
+    ],
+    "enableQueue": [
+      "Show queue",
+      "Pokaż kolejkę",
+      "Warteschlange anzeigen",
+      "Mostrar cola",
+      "Afficher la file d’attente",
+      "Mostra coda"
+    ],
+    "organization": [
+      "Organization",
+      "Organizacja",
+      "Organisation",
+      "Organización",
+      "Organisation",
+      "Organizzazione"
+    ],
+    "project": [
+      "Project",
+      "Projekt",
+      "Projekt",
+      "Proyecto",
+      "Projet",
+      "Progetto"
+    ],
+    "definitionId": [
+      "Definition ID",
+      "ID definicji",
+      "Definitions-ID",
+      "ID de definición",
+      "ID de définition",
+      "ID definizione"
+    ],
+    "branchName": [
+      "Branch",
+      "Gałąź",
+      "Branch",
+      "Rama",
+      "Branche",
+      "Ramo"
+    ],
+    "userEmail": [
+      "Email address",
+      "Adres e-mail",
+      "E-Mail-Adresse",
+      "Correo electrónico",
+      "Adresse e-mail",
+      "Indirizzo e-mail"
+    ],
+    "repositoryId": [
+      "Repository ID",
+      "ID repozytorium",
+      "Repository-ID",
+      "ID del repositorio",
+      "ID du dépôt",
+      "ID repository"
+    ],
+    "clientId": [
+      "Client ID",
+      "ID klienta",
+      "Client-ID",
+      "ID de cliente",
+      "ID client",
+      "ID client"
+    ],
+    "clientSecret": [
+      "Client secret",
+      "Sekret klienta",
+      "Client-Geheimnis",
+      "Secreto del cliente",
+      "Secret client",
+      "Segreto client"
+    ],
+    "systemId": [
+      "System ID",
+      "ID systemu",
+      "System-ID",
+      "ID del sistema",
+      "ID système",
+      "ID sistema"
+    ],
+    "firstDayInWeek": [
+      "First day of week",
+      "Pierwszy dzień tygodnia",
+      "Erster Wochentag",
+      "Primer día de la semana",
+      "Premier jour de la semaine",
+      "Primo giorno della settimana"
+    ],
+    "maxEvents": [
+      "Maximum events",
+      "Maksymalna liczba wydarzeń",
+      "Maximale Ereignisanzahl",
+      "Máximo de eventos",
+      "Nombre maximal d’événements",
+      "Numero massimo di eventi"
+    ],
+    "showTime": [
+      "Show time",
+      "Pokaż godzinę",
+      "Uhrzeit anzeigen",
+      "Mostrar hora",
+      "Afficher l’heure",
+      "Mostra ora"
+    ],
+    "timezone": [
+      "Time zone",
+      "Strefa czasowa",
+      "Zeitzone",
+      "Zona horaria",
+      "Fuseau horaire",
+      "Fuso orario"
+    ],
+    "integrations": [
+      "Integrations",
+      "Integracje",
+      "Integrationen",
+      "Integraciones",
+      "Intégrations",
+      "Integrazioni"
+    ],
+    "previousDays": [
+      "Previous days",
+      "Poprzednie dni",
+      "Vorherige Tage",
+      "Días anteriores",
+      "Jours précédents",
+      "Giorni precedenti"
+    ],
+    "accountid": [
+      "Account ID",
+      "ID konta",
+      "Konto-ID",
+      "ID de cuenta",
+      "ID de compte",
+      "ID account"
+    ],
+    "tunnelid": [
+      "Tunnel ID",
+      "ID tunelu",
+      "Tunnel-ID",
+      "ID del túnel",
+      "ID du tunnel",
+      "ID tunnel"
+    ],
+    "currency": [
+      "Currency",
+      "Waluta",
+      "Währung",
+      "Moneda",
+      "Devise",
+      "Valuta"
+    ],
+    "symbols": [
+      "Symbols",
+      "Symbole",
+      "Symbole",
+      "Símbolos",
+      "Symboles",
+      "Simboli"
+    ],
+    "defaultinterval": [
+      "Default interval",
+      "Domyślny interwał",
+      "Standardintervall",
+      "Intervalo predeterminado",
+      "Intervalle par défaut",
+      "Intervallo predefinito"
+    ],
+    "slugs": [
+      "URL slugs",
+      "Identyfikatory URL",
+      "URL-Kennungen",
+      "Identificadores URL",
+      "Identifiants URL",
+      "Identificatori URL"
+    ],
+    "requestBody": [
+      "Request body",
+      "Treść żądania",
+      "Anfrageinhalt",
+      "Cuerpo de la solicitud",
+      "Corps de la requête",
+      "Corpo della richiesta"
+    ],
+    "display": [
+      "Display",
+      "Wyświetlanie",
+      "Darstellung",
+      "Visualización",
+      "Affichage",
+      "Visualizzazione"
+    ],
+    "mappings": [
+      "Field mappings",
+      "Mapowanie pól",
+      "Feldzuordnungen",
+      "Asignación de campos",
+      "Correspondance des champs",
+      "Mappatura campi"
+    ],
+    "volume": [
+      "Volume",
+      "Wolumen",
+      "Volume",
+      "Volumen",
+      "Volume",
+      "Volume"
+    ],
+    "enableActiveStreams": [
+      "Show active streams",
+      "Pokaż aktywne strumienie",
+      "Aktive Streams anzeigen",
+      "Mostrar transmisiones activas",
+      "Afficher les flux actifs",
+      "Mostra flussi attivi"
+    ],
+    "environment": [
+      "Environment",
+      "Środowisko",
+      "Umgebung",
+      "Entorno",
+      "Environnement",
+      "Ambiente"
+    ],
+    "list": [
+      "List",
+      "Lista",
+      "Liste",
+      "Lista",
+      "Liste",
+      "Elenco"
+    ],
+    "maxItems": [
+      "Maximum items",
+      "Maksymalna liczba elementów",
+      "Maximale Anzahl Einträge",
+      "Máximo de elementos",
+      "Nombre maximal d’éléments",
+      "Numero massimo di elementi"
+    ],
+    "layout": [
+      "Layout",
+      "Układ",
+      "Anordnung",
+      "Diseño",
+      "Disposition",
+      "Disposizione"
+    ],
+    "images": [
+      "Images",
+      "Obrazy",
+      "Bilder",
+      "Imágenes",
+      "Images",
+      "Immagini"
+    ],
+    "authHeader": [
+      "Authentication header",
+      "Nagłówek uwierzytelniania",
+      "Authentifizierungsheader",
+      "Cabecera de autenticación",
+      "En-tête d’authentification",
+      "Intestazione di autenticazione"
+    ],
+    "enableRecentEvents": [
+      "Show recent events",
+      "Pokaż ostatnie zdarzenia",
+      "Letzte Ereignisse anzeigen",
+      "Mostrar eventos recientes",
+      "Afficher les événements récents",
+      "Mostra eventi recenti"
+    ],
+    "serverType": [
+      "Server type",
+      "Typ serwera",
+      "Servertyp",
+      "Tipo de servidor",
+      "Type de serveur",
+      "Tipo di server"
+    ],
+    "gameToken": [
+      "Game token",
+      "Token gry",
+      "Spiel-Token",
+      "Token del juego",
+      "Jeton du jeu",
+      "Token di gioco"
+    ],
+    "user_id": [
+      "User ID",
+      "ID użytkownika",
+      "Benutzer-ID",
+      "ID de usuario",
+      "ID utilisateur",
+      "ID utente"
+    ],
+    "metric": [
+      "Metric",
+      "Metryka",
+      "Metrik",
+      "Métrica",
+      "Métrique",
+      "Metrica"
+    ],
+    "diskUnits": [
+      "Disk units",
+      "Jednostki dysku",
+      "Datenträgereinheiten",
+      "Unidades de disco",
+      "Unités de disque",
+      "Unità del disco"
+    ],
+    "pointsLimit": [
+      "Data points limit",
+      "Limit punktów danych",
+      "Datenpunktlimit",
+      "Límite de puntos de datos",
+      "Limite de points de données",
+      "Limite punti dati"
+    ],
+    "chartMin": [
+      "Chart minimum",
+      "Minimum wykresu",
+      "Diagrammminimum",
+      "Mínimo del gráfico",
+      "Minimum du graphique",
+      "Minimo del grafico"
+    ],
+    "chartMax": [
+      "Chart maximum",
+      "Maksimum wykresu",
+      "Diagrammmaximum",
+      "Máximo del gráfico",
+      "Maximum du graphique",
+      "Massimo del grafico"
+    ],
+    "chart": [
+      "Chart",
+      "Wykres",
+      "Diagramm",
+      "Gráfico",
+      "Graphique",
+      "Grafico"
+    ],
+    "alerts": [
+      "Alerts",
+      "Alerty",
+      "Warnungen",
+      "Alertas",
+      "Alertes",
+      "Avvisi"
+    ],
+    "tuner": [
+      "Tuner",
+      "Tuner",
+      "Tuner",
+      "Sintonizador",
+      "Syntoniseur",
+      "Sintonizzatore"
+    ],
+    "nodeId": [
+      "Node ID",
+      "ID węzła",
+      "Knoten-ID",
+      "ID del nodo",
+      "ID du nœud",
+      "ID nodo"
+    ],
+    "uuid": [
+      "UUID",
+      "UUID",
+      "UUID",
+      "UUID",
+      "UUID",
+      "UUID"
+    ],
+    "custom": [
+      "Custom configuration",
+      "Konfiguracja własna",
+      "Eigene Konfiguration",
+      "Configuración personalizada",
+      "Configuration personnalisée",
+      "Configurazione personalizzata"
+    ],
+    "name": [
+      "Name",
+      "Nazwa",
+      "Name",
+      "Nombre",
+      "Nom",
+      "Nome"
+    ],
+    "src": [
+      "Source address",
+      "Adres źródła",
+      "Quelladresse",
+      "Dirección de origen",
+      "Adresse source",
+      "Indirizzo sorgente"
+    ],
+    "classes": [
+      "CSS classes",
+      "Klasy CSS",
+      "CSS-Klassen",
+      "Clases CSS",
+      "Classes CSS",
+      "Classi CSS"
+    ],
+    "referrerPolicy": [
+      "Referrer policy",
+      "Polityka referera",
+      "Referrer-Richtlinie",
+      "Política de referencia",
+      "Politique de référent",
+      "Criterio referrer"
+    ],
+    "allowPolicy": [
+      "Permissions policy",
+      "Polityka uprawnień",
+      "Berechtigungsrichtlinie",
+      "Política de permisos",
+      "Politique d’autorisations",
+      "Criterio delle autorizzazioni"
+    ],
+    "allowFullscreen": [
+      "Allow fullscreen",
+      "Zezwól na pełny ekran",
+      "Vollbild zulassen",
+      "Permitir pantalla completa",
+      "Autoriser le plein écran",
+      "Consenti schermo intero"
+    ],
+    "loadingStrategy": [
+      "Loading strategy",
+      "Strategia ładowania",
+      "Ladestrategie",
+      "Estrategia de carga",
+      "Stratégie de chargement",
+      "Strategia di caricamento"
+    ],
+    "allowScrolling": [
+      "Allow scrolling",
+      "Zezwól na przewijanie",
+      "Scrollen zulassen",
+      "Permitir desplazamiento",
+      "Autoriser le défilement",
+      "Consenti scorrimento"
+    ],
+    "client": [
+      "Client",
+      "Klient",
+      "Client",
+      "Cliente",
+      "Client",
+      "Client"
+    ],
+    "days": [
+      "Days",
+      "Dni",
+      "Tage",
+      "Días",
+      "Jours",
+      "Giorni"
+    ],
+    "secret": [
+      "Secret",
+      "Sekret",
+      "Geheimnis",
+      "Secreto",
+      "Secret",
+      "Segreto"
+    ],
+    "showSummary": [
+      "Show summary",
+      "Pokaż podsumowanie",
+      "Zusammenfassung anzeigen",
+      "Mostrar resumen",
+      "Afficher le résumé",
+      "Mostra riepilogo"
+    ],
+    "showStacks": [
+      "Show stacks",
+      "Pokaż stosy",
+      "Stacks anzeigen",
+      "Mostrar pilas",
+      "Afficher les piles",
+      "Mostra stack"
+    ],
+    "snapshotHost": [
+      "Snapshot host",
+      "Host migawki",
+      "Snapshot-Host",
+      "Host de instantánea",
+      "Hôte de l’instantané",
+      "Host snapshot"
+    ],
+    "snapshotPath": [
+      "Snapshot path",
+      "Ścieżka migawki",
+      "Snapshot-Pfad",
+      "Ruta de instantánea",
+      "Chemin de l’instantané",
+      "Percorso snapshot"
+    ],
+    "vehicleID": [
+      "Vehicle ID",
+      "ID pojazdu",
+      "Fahrzeug-ID",
+      "ID del vehículo",
+      "ID du véhicule",
+      "ID veicolo"
+    ],
+    "stream": [
+      "Stream",
+      "Strumień",
+      "Stream",
+      "Transmisión",
+      "Flux",
+      "Flusso"
+    ],
+    "user": [
+      "User",
+      "Użytkownik",
+      "Benutzer",
+      "Usuario",
+      "Utilisateur",
+      "Utente"
+    ],
+    "token": [
+      "Access token",
+      "Token dostępu",
+      "Zugriffstoken",
+      "Token de acceso",
+      "Jeton d’accès",
+      "Token di accesso"
+    ],
+    "salt": [
+      "Salt",
+      "Sól",
+      "Salt",
+      "Sal",
+      "Sel",
+      "Sale"
+    ],
+    "profile": [
+      "Profile",
+      "Profil",
+      "Profil",
+      "Perfil",
+      "Profil",
+      "Profilo"
+    ],
+    "topic": [
+      "Topic",
+      "Temat",
+      "Thema",
+      "Tema",
+      "Sujet",
+      "Argomento"
+    ],
+    "interfaceName": [
+      "Interface name",
+      "Nazwa interfejsu",
+      "Schnittstellenname",
+      "Nombre de interfaz",
+      "Nom d’interface",
+      "Nome interfaccia"
+    ],
+    "org": [
+      "Organization",
+      "Organizacja",
+      "Organisation",
+      "Organización",
+      "Organisation",
+      "Organizzazione"
+    ],
+    "kubernetes": [
+      "Kubernetes",
+      "Kubernetes",
+      "Kubernetes",
+      "Kubernetes",
+      "Kubernetes",
+      "Kubernetes"
+    ],
+    "metrics": [
+      "Metrics",
+      "Metryki",
+      "Metriken",
+      "Métricas",
+      "Métriques",
+      "Metriche"
+    ],
+    "datastore": [
+      "Datastore",
+      "Magazyn danych",
+      "Datenspeicher",
+      "Almacén de datos",
+      "Stockage de données",
+      "Archivio dati"
+    ],
+    "enableLeechSize": [
+      "Show download size",
+      "Pokaż rozmiar pobierania",
+      "Downloadgröße anzeigen",
+      "Mostrar tamaño de descarga",
+      "Afficher la taille du téléchargement",
+      "Mostra dimensione download"
+    ],
+    "instance": [
+      "Instance",
+      "Instancja",
+      "Instanz",
+      "Instancia",
+      "Instance",
+      "Istanza"
+    ],
+    "devices": [
+      "Devices",
+      "Urządzenia",
+      "Geräte",
+      "Dispositivos",
+      "Appareils",
+      "Dispositivi"
+    ],
+    "bitratePrecision": [
+      "Bitrate precision",
+      "Dokładność przepływności",
+      "Bitratengenauigkeit",
+      "Precisión de tasa de bits",
+      "Précision du débit",
+      "Precisione bitrate"
+    ],
+    "spoolIds": [
+      "Spool IDs",
+      "ID szpul",
+      "Spulen-IDs",
+      "ID de bobinas",
+      "ID des bobines",
+      "ID bobine"
+    ],
+    "provider": [
+      "Provider",
+      "Dostawca",
+      "Anbieter",
+      "Proveedor",
+      "Fournisseur",
+      "Fornitore"
+    ],
+    "showUSMarketStatus": [
+      "Show US market status",
+      "Pokaż stan rynku USA",
+      "US-Marktstatus anzeigen",
+      "Mostrar estado del mercado de EE. UU.",
+      "Afficher l’état du marché américain",
+      "Mostra stato del mercato USA"
+    ],
+    "watchlist": [
+      "Watchlist",
+      "Lista obserwowanych",
+      "Beobachtungsliste",
+      "Lista de seguimiento",
+      "Liste de suivi",
+      "Lista di osservazione"
+    ],
+    "category": [
+      "Category",
+      "Kategoria",
+      "Kategorie",
+      "Categoría",
+      "Catégorie",
+      "Categoria"
+    ],
+    "deviceid": [
+      "Device ID",
+      "ID urządzenia",
+      "Geräte-ID",
+      "ID del dispositivo",
+      "ID de l’appareil",
+      "ID dispositivo"
+    ],
+    "range": [
+      "Range",
+      "Zakres",
+      "Bereich",
+      "Rango",
+      "Plage",
+      "Intervallo"
+    ],
+    "rpcUrl": [
+      "RPC address",
+      "Adres RPC",
+      "RPC-Adresse",
+      "Dirección RPC",
+      "Adresse RPC",
+      "Indirizzo RPC"
+    ],
+    "enablePools": [
+      "Show pools",
+      "Pokaż pule",
+      "Pools anzeigen",
+      "Mostrar grupos de almacenamiento",
+      "Afficher les pools",
+      "Mostra pool"
+    ],
+    "nasType": [
+      "NAS type",
+      "Typ NAS",
+      "NAS-Typ",
+      "Tipo de NAS",
+      "Type de NAS",
+      "Tipo di NAS"
+    ],
+    "pool1": [
+      "Pool 1",
+      "Pula 1",
+      "Pool 1",
+      "Grupo 1",
+      "Pool 1",
+      "Pool 1"
+    ],
+    "pool2": [
+      "Pool 2",
+      "Pula 2",
+      "Pool 2",
+      "Grupo 2",
+      "Pool 2",
+      "Pool 2"
+    ],
+    "pool3": [
+      "Pool 3",
+      "Pula 3",
+      "Pool 3",
+      "Grupo 3",
+      "Pool 3",
+      "Pool 3"
+    ],
+    "pool4": [
+      "Pool 4",
+      "Pula 4",
+      "Pool 4",
+      "Grupo 4",
+      "Pool 4",
+      "Pool 4"
+    ],
+    "slug": [
+      "URL identifier",
+      "Identyfikator URL",
+      "URL-Kennung",
+      "Identificador URL",
+      "Identifiant URL",
+      "Identificatore URL"
+    ],
+    "maxDays": [
+      "Maximum days",
+      "Maksymalna liczba dni",
+      "Maximale Tage",
+      "Máximo de días",
+      "Nombre maximal de jours",
+      "Numero massimo di giorni"
+    ],
+    "enableTaskList": [
+      "Show task list",
+      "Pokaż listę zadań",
+      "Aufgabenliste anzeigen",
+      "Mostrar lista de tareas",
+      "Afficher la liste des tâches",
+      "Mostra elenco attività"
+    ],
+    "game": [
+      "Game",
+      "Gra",
+      "Spiel",
+      "Juego",
+      "Jeu",
+      "Gioco"
+    ],
+    "threshold": [
+      "Threshold",
+      "Próg",
+      "Schwellenwert",
+      "Umbral",
+      "Seuil",
+      "Soglia"
+    ],
+    "interval": [
+      "Interval",
+      "Interwał",
+      "Intervall",
+      "Intervalo",
+      "Intervalle",
+      "Intervallo"
+    ]
+  },
+  "choices": {
+    "Europe": [
+      "Europe",
+      "Europa",
+      "Europa",
+      "Europa",
+      "Europe",
+      "Europa"
+    ],
+    "America": [
+      "America",
+      "Ameryka",
+      "Amerika",
+      "América",
+      "Amérique",
+      "America"
+    ],
+    "Korea": [
+      "Korea",
+      "Korea",
+      "Korea",
+      "Corea",
+      "Corée",
+      "Corea"
+    ],
+    "Taiwan": [
+      "Taiwan",
+      "Tajwan",
+      "Taiwan",
+      "Taiwán",
+      "Taïwan",
+      "Taiwan"
+    ],
+    "Europe Nordic & East": [
+      "Europe Nordic & East",
+      "Europa Północna i Wschodnia",
+      "Nord- und Osteuropa",
+      "Europa Nórdica y Oriental",
+      "Europe du Nord et de l’Est",
+      "Europa del Nord e dell’Est"
+    ],
+    "Europe West": [
+      "Europe West",
+      "Europa Zachodnia",
+      "Westeuropa",
+      "Europa Occidental",
+      "Europe de l’Ouest",
+      "Europa occidentale"
+    ],
+    "North America": [
+      "North America",
+      "Ameryka Północna",
+      "Nordamerika",
+      "América del Norte",
+      "Amérique du Nord",
+      "America del Nord"
+    ],
+    "Brazil": [
+      "Brazil",
+      "Brazylia",
+      "Brasilien",
+      "Brasil",
+      "Brésil",
+      "Brasile"
+    ],
+    "Latin America North": [
+      "Latin America North",
+      "Ameryka Łacińska Północna",
+      "Nördliches Lateinamerika",
+      "América Latina Norte",
+      "Amérique latine Nord",
+      "America Latina Nord"
+    ],
+    "Latin America South": [
+      "Latin America South",
+      "Ameryka Łacińska Południowa",
+      "Südliches Lateinamerika",
+      "América Latina Sur",
+      "Amérique latine Sud",
+      "America Latina Sud"
+    ],
+    "Türkiye": [
+      "Türkiye",
+      "Turcja",
+      "Türkei",
+      "Turquía",
+      "Türkiye",
+      "Turchia"
+    ],
+    "Russia": [
+      "Russia",
+      "Rosja",
+      "Russland",
+      "Rusia",
+      "Russie",
+      "Russia"
+    ],
+    "Middle East": [
+      "Middle East",
+      "Bliski Wschód",
+      "Naher Osten",
+      "Oriente Medio",
+      "Moyen-Orient",
+      "Medio Oriente"
+    ],
+    "Japan": [
+      "Japan",
+      "Japonia",
+      "Japan",
+      "Japón",
+      "Japon",
+      "Giappone"
+    ],
+    "Oceania": [
+      "Oceania",
+      "Oceania",
+      "Ozeanien",
+      "Oceanía",
+      "Océanie",
+      "Oceania"
+    ],
+    "Southeast Asia": [
+      "Southeast Asia",
+      "Azja Południowo-Wschodnia",
+      "Südostasien",
+      "Sudeste asiático",
+      "Asie du Sud-Est",
+      "Sud-est asiatico"
+    ],
+    "Vietnam": [
+      "Vietnam",
+      "Wietnam",
+      "Vietnam",
+      "Vietnam",
+      "Vietnam",
+      "Vietnam"
+    ],
+    "World of Tanks": [
+      "World of Tanks",
+      "World of Tanks",
+      "World of Tanks",
+      "World of Tanks",
+      "World of Tanks",
+      "World of Tanks"
+    ],
+    "World of Warships": [
+      "World of Warships",
+      "World of Warships",
+      "World of Warships",
+      "World of Warships",
+      "World of Warships",
+      "World of Warships"
+    ],
+    "World of Tanks Blitz": [
+      "World of Tanks Blitz",
+      "World of Tanks Blitz",
+      "World of Tanks Blitz",
+      "World of Tanks Blitz",
+      "World of Tanks Blitz",
+      "World of Tanks Blitz"
+    ],
+    "Asia": [
+      "Asia",
+      "Azja",
+      "Asien",
+      "Asia",
+      "Asie",
+      "Asia"
+    ]
+  },
+  "helps": {
+    "adguard": [
+      "The username and password are the same as used to login to the web interface.",
+      "Użyj tych samych danych logowania, co w interfejsie WWW lub obsługiwanej aplikacji.",
+      "Verwende dieselben Zugangsdaten wie für die Weboberfläche oder unterstützte App.",
+      "Usa las mismas credenciales que para la interfaz web o una aplicación compatible.",
+      "Utilisez les mêmes identifiants que pour l’interface web ou une application compatible.",
+      "Usa le stesse credenziali dell’interfaccia web o dell’app supportata."
+    ],
+    "atsumeru": [
+      "Define same username and password that is used for login from web or supported apps",
+      "Użyj tych samych danych logowania, co w interfejsie WWW lub obsługiwanej aplikacji.",
+      "Verwende dieselben Zugangsdaten wie für die Weboberfläche oder unterstützte App.",
+      "Usa las mismas credenciales que para la interfaz web o una aplicación compatible.",
+      "Utilisez les mêmes identifiants que pour l’interface web ou une application compatible.",
+      "Usa le stesse credenziali dell’interfaccia web o dell’app supportata."
+    ],
+    "homebox": [
+      "Uses the same username and password used to login from the web.",
+      "Użyj tych samych danych logowania, co w interfejsie WWW lub obsługiwanej aplikacji.",
+      "Verwende dieselben Zugangsdaten wie für die Weboberfläche oder unterstützte App.",
+      "Usa las mismas credenciales que para la interfaz web o una aplicación compatible.",
+      "Utilisez les mêmes identifiants que pour l’interface web ou une application compatible.",
+      "Usa le stesse credenziali dell’interfaccia web o dell’app supportata."
+    ],
+    "komga": [
+      "Uses the same username and password used to login from the web.",
+      "Użyj tych samych danych logowania, co w interfejsie WWW lub obsługiwanej aplikacji.",
+      "Verwende dieselben Zugangsdaten wie für die Weboberfläche oder unterstützte App.",
+      "Usa las mismas credenciales que para la interfaz web o una aplicación compatible.",
+      "Utilisez les mêmes identifiants que pour l’interface web ou une application compatible.",
+      "Usa le stesse credenziali dell’interfaccia web o dell’app supportata."
+    ],
+    "transmission": [
+      "Uses the same username and password used to login from the web.",
+      "Użyj tych samych danych logowania, co w interfejsie WWW lub obsługiwanej aplikacji.",
+      "Verwende dieselben Zugangsdaten wie für die Weboberfläche oder unterstützte App.",
+      "Usa las mismas credenciales que para la interfaz web o una aplicación compatible.",
+      "Utilisez les mêmes identifiants que pour l’interface web ou une application compatible.",
+      "Usa le stesse credenziali dell’interfaccia web o dell’app supportata."
+    ],
+    "audiobookshelf": [
+      "You can find your API token by logging into the Audiobookshelf web app as an admin, go to the config → users page, and click on your account.",
+      "Zaloguj się do Audiobookshelf jako administrator, przejdź do Config → Users i kliknij swoje konto, aby znaleźć token API.",
+      "Melde dich als Administrator bei Audiobookshelf an, öffne Config → Users und klicke auf dein Konto, um den API-Token zu finden.",
+      "Inicia sesión como administrador en Audiobookshelf, abre Config → Users y selecciona tu cuenta para encontrar el token API.",
+      "Connectez-vous à Audiobookshelf en tant qu’administrateur, ouvrez Config → Users et cliquez sur votre compte pour trouver le jeton API.",
+      "Accedi ad Audiobookshelf come amministratore, apri Config → Users e fai clic sul tuo account per trovare il token API."
+    ],
+    "authentik": [
+      "You will need to generate an API token for an existing user under Admin Portal > Directory > Tokens & App passwords. Make sure to set Intent to \"API Token\". The account you made the API token for also needs the following Assigned global permissions in Authentik:",
+      "Utwórz token dla istniejącego użytkownika w Admin Portal → Directory → Tokens & App passwords. Wybierz Intent „API Token”. Nadaj kontu wymagane globalne uprawnienia według dokumentacji widgetu.",
+      "Erstelle unter Admin Portal → Directory → Tokens & App passwords einen Token für einen bestehenden Benutzer. Wähle Intent „API Token“. Weise dem Konto die laut Widget-Dokumentation erforderlichen globalen Berechtigungen zu.",
+      "Crea un token para un usuario existente en Admin Portal → Directory → Tokens & App passwords. Selecciona Intent «API Token». Asigna a la cuenta los permisos globales requeridos según la documentación del widget.",
+      "Créez un jeton pour un utilisateur existant dans Admin Portal → Directory → Tokens & App passwords. Choisissez Intent « API Token ». Attribuez au compte les permissions globales requises selon la documentation du widget.",
+      "Crea un token per un utente esistente in Admin Portal → Directory → Tokens & App passwords. Seleziona Intent «API Token». Assegna all’account le autorizzazioni globali richieste dalla documentazione del widget."
+    ],
+    "autobrr": [
+      "Find your API key under Settings > API Keys. Read-only permissions are required for Filters, Releases and Indexers.",
+      "Klucz API znajdziesz w Settings → API Keys. Wymagany jest odczyt filtrów, wydań i indeksatorów (Filters, Releases, Indexers).",
+      "Den API-Schlüssel findest du unter Settings → API Keys. Leseberechtigungen für Filters, Releases und Indexers sind erforderlich.",
+      "Encontrarás la clave API en Settings → API Keys. Se requieren permisos de solo lectura para Filters, Releases e Indexers.",
+      "La clé API se trouve dans Settings → API Keys. Des permissions de lecture sont requises pour Filters, Releases et Indexers.",
+      "Trovi la chiave API in Settings → API Keys. Sono necessari permessi di sola lettura per Filters, Releases e Indexers."
+    ],
+    "azuredevops": [
+      "You will need to generate a personal access token for an existing user, see the azure documentation",
+      "Wygeneruj osobisty token dostępu istniejącego użytkownika, zgodnie z dokumentacją Azure.",
+      "Erstelle gemäß der Azure-Dokumentation einen persönlichen Zugriffstoken für einen bestehenden Benutzer.",
+      "Genera un token de acceso personal para un usuario existente según la documentación de Azure.",
+      "Générez un jeton d’accès personnel pour un utilisateur existant, selon la documentation Azure.",
+      "Genera un token di accesso personale per un utente esistente, seguendo la documentazione Azure."
+    ],
+    "bazarr": [
+      "Find your API key under Settings > General.",
+      "Klucz API znajdziesz w Settings → General.",
+      "Den API-Schlüssel findest du unter Settings → General.",
+      "Encontrarás la clave API en Settings → General.",
+      "La clé API se trouve dans Settings → General.",
+      "Trovi la chiave API in Settings → General."
+    ],
+    "lidarr": [
+      "Find your API key under Settings > General.",
+      "Klucz API znajdziesz w Settings → General.",
+      "Den API-Schlüssel findest du unter Settings → General.",
+      "Encontrarás la clave API en Settings → General.",
+      "La clé API se trouve dans Settings → General.",
+      "Trovi la chiave API in Settings → General."
+    ],
+    "prowlarr": [
+      "Find your API key under Settings > General.",
+      "Klucz API znajdziesz w Settings → General.",
+      "Den API-Schlüssel findest du unter Settings → General.",
+      "Encontrarás la clave API en Settings → General.",
+      "La clé API se trouve dans Settings → General.",
+      "Trovi la chiave API in Settings → General."
+    ],
+    "radarr": [
+      "Find your API key under Settings > General.",
+      "Klucz API znajdziesz w Settings → General.",
+      "Den API-Schlüssel findest du unter Settings → General.",
+      "Encontrarás la clave API en Settings → General.",
+      "La clé API se trouve dans Settings → General.",
+      "Trovi la chiave API in Settings → General."
+    ],
+    "readarr": [
+      "Find your API key under Settings > General.",
+      "Klucz API znajdziesz w Settings → General.",
+      "Den API-Schlüssel findest du unter Settings → General.",
+      "Encontrarás la clave API en Settings → General.",
+      "La clé API se trouve dans Settings → General.",
+      "Trovi la chiave API in Settings → General."
+    ],
+    "sonarr": [
+      "Find your API key under Settings > General.",
+      "Klucz API znajdziesz w Settings → General.",
+      "Den API-Schlüssel findest du unter Settings → General.",
+      "Encontrarás la clave API en Settings → General.",
+      "La clé API se trouve dans Settings → General.",
+      "Trovi la chiave API in Settings → General."
+    ],
+    "sportarr": [
+      "Find your API key under Settings > General.",
+      "Klucz API znajdziesz w Settings → General.",
+      "Den API-Schlüssel findest du unter Settings → General.",
+      "Encontrarás la clave API en Settings → General.",
+      "La clé API se trouve dans Settings → General.",
+      "Trovi la chiave API in Settings → General."
+    ],
+    "booklore": [
+      "The widget authenticates with your Booklore credentials to surface total libraries, books, and reading progress counts for your account.",
+      "Widget loguje się danymi Booklore i pokazuje dla Twojego konta liczbę bibliotek i książek oraz postęp czytania.",
+      "Das Widget meldet sich mit deinen Booklore-Zugangsdaten an und zeigt Bibliotheken, Bücher und Lesefortschritt deines Kontos.",
+      "El widget usa tus credenciales de Booklore y muestra bibliotecas, libros y progreso de lectura de tu cuenta.",
+      "Le widget utilise vos identifiants Booklore et affiche les bibliothèques, les livres et la progression de lecture de votre compte.",
+      "Il widget usa le credenziali Booklore e mostra biblioteche, libri e avanzamento di lettura del tuo account."
+    ],
+    "bookorbit": [
+      "API key authentication requires BookOrbit 3.8.0 or later.",
+      "Uwierzytelnianie kluczem API wymaga BookOrbit 3.8.0 lub nowszego.",
+      "Die API-Schlüssel-Authentifizierung erfordert BookOrbit 3.8.0 oder neuer.",
+      "La autenticación con clave API requiere BookOrbit 3.8.0 o posterior.",
+      "L’authentification par clé API nécessite BookOrbit 3.8.0 ou ultérieur.",
+      "L’autenticazione con chiave API richiede BookOrbit 3.8.0 o successivo."
+    ],
+    "changedetectionio": [
+      "Find your API key under Settings > API.",
+      "Klucz API znajdziesz w Settings → API.",
+      "Den API-Schlüssel findest du unter Settings → API.",
+      "Encontrarás la clave API en Settings → API.",
+      "La clé API se trouve dans Settings → API.",
+      "Trovi la chiave API in Settings → API."
+    ],
+    "cloudflared": [
+      "As of v0.6.10 this widget no longer accepts a Cloudflare global API key (or account email) due to security concerns. Instead, you should setup an API token which only requires the permissions Account.Cloudflare Tunnel:Read.",
+      "Od wersji 0.6.10 widget nie przyjmuje globalnego klucza API Cloudflare ani e-maila konta ze względów bezpieczeństwa. Utwórz token API z uprawnieniem Account.Cloudflare Tunnel:Read.",
+      "Seit Version 0.6.10 akzeptiert das Widget aus Sicherheitsgründen keinen globalen Cloudflare-API-Schlüssel oder Konto-E-Mail. Erstelle einen API-Token mit Account.Cloudflare Tunnel:Read.",
+      "Desde la versión 0.6.10, por seguridad, el widget no acepta claves API globales de Cloudflare ni correo de cuenta. Crea un token API con Account.Cloudflare Tunnel:Read.",
+      "Depuis la version 0.6.10, le widget n’accepte plus la clé API globale Cloudflare ni l’e-mail du compte pour des raisons de sécurité. Créez un jeton API avec Account.Cloudflare Tunnel:Read.",
+      "Dalla versione 0.6.10, per sicurezza, il widget non accetta più la chiave API globale Cloudflare né l’e-mail dell’account. Crea un token API con Account.Cloudflare Tunnel:Read."
+    ],
+    "coinmarketcap": [
+      "Get your API key from your CoinMarketCap Pro Dashboard.",
+      "Pobierz klucz API z panelu CoinMarketCap Pro.",
+      "Hole den API-Schlüssel aus dem CoinMarketCap-Pro-Dashboard.",
+      "Obtén la clave API en el panel de CoinMarketCap Pro.",
+      "Récupérez la clé API dans le tableau de bord CoinMarketCap Pro.",
+      "Ottieni la chiave API dal pannello CoinMarketCap Pro."
+    ],
+    "crowdsec": [
+      "See the crowdsec docs for information about registering a machine, in most instances you can use the default credentials (/etc/crowdsec/localapicredentials.yaml). alerts counts alerts raised by your own engine in the last 24 hours.",
+      "Rejestrację maszyny opisuje dokumentacja CrowdSec. Zwykle wystarczą domyślne dane z /etc/crowdsec/localapicredentials.yaml. Pole alerts liczy alerty własnego silnika z ostatnich 24 godzin.",
+      "Die Registrierung eines Rechners beschreibt die CrowdSec-Dokumentation. Meist reichen die Standarddaten in /etc/crowdsec/localapicredentials.yaml. alerts zählt Warnungen der eigenen Engine der letzten 24 Stunden.",
+      "Consulta la documentación de CrowdSec para registrar un equipo. Normalmente sirven las credenciales de /etc/crowdsec/localapicredentials.yaml. alerts cuenta las alertas del motor propio de las últimas 24 horas.",
+      "La documentation CrowdSec décrit l’enregistrement d’une machine. Les identifiants de /etc/crowdsec/localapicredentials.yaml suffisent souvent. alerts compte les alertes du moteur local des dernières 24 heures.",
+      "Consulta la documentazione CrowdSec per registrare una macchina. Di solito bastano le credenziali in /etc/crowdsec/localapicredentials.yaml. alerts conta gli avvisi del proprio motore delle ultime 24 ore."
+    ],
+    "deluge": [
+      "Uses the same password used to login to the webui, see the deluge FAQ.",
+      "Użyj hasła do interfejsu WWW Deluge; zobacz FAQ Deluge.",
+      "Verwende das Passwort der Deluge-Weboberfläche; siehe Deluge-FAQ.",
+      "Usa la contraseña de la interfaz web de Deluge; consulta sus preguntas frecuentes.",
+      "Utilisez le mot de passe de l’interface web Deluge ; consultez la FAQ Deluge.",
+      "Usa la password dell’interfaccia web di Deluge; consulta le FAQ Deluge."
+    ],
+    "diskstation": [
+      "To access these system metrics you need to connect to the DiskStation (DSM) with an account that is a member of the default Administrators group. In order to keep the security impact as small as possible we can set the account in DSM up to limit the user's permissions inside the Synology system. Set up a strong password for the new user 3. On the Permissions tab check the top box for No Access, effectively prohibiting the user from accessing anything in the shared folders. 5.",
+      "Do metryk DSM wymagane jest konto z domyślnej grupy Administrators. Ogranicz jego uprawnienia, aby zmniejszyć ryzyko: ustaw silne hasło, a na karcie Permissions wybierz No Access dla folderów udostępnianych. Pozostałe kroki sprawdź w dokumentacji widgetu.",
+      "DSM-Metriken erfordern ein Konto in der Standardgruppe Administrators. Begrenze seine Berechtigungen: wähle ein starkes Passwort und unter Permissions No Access für freigegebene Ordner. Weitere Schritte stehen in der Widget-Dokumentation.",
+      "Las métricas DSM requieren una cuenta del grupo predeterminado Administrators. Limita los permisos: usa una contraseña robusta y marca No Access para carpetas compartidas en Permissions. Consulta los pasos restantes en la documentación del widget.",
+      "Les métriques DSM nécessitent un compte du groupe Administrators par défaut. Limitez ses permissions : définissez un mot de passe fort et choisissez No Access aux dossiers partagés sous Permissions. Consultez la documentation du widget pour les autres étapes.",
+      "Le metriche DSM richiedono un account nel gruppo predefinito Administrators. Limita i permessi: imposta una password robusta e seleziona No Access per le cartelle condivise in Permissions. Consulta la documentazione del widget per gli altri passaggi."
+    ],
+    "emby": [
+      "You can create an API key from inside Emby at Settings > Advanced > Api Keys.",
+      "Utwórz klucz API w Emby: Settings → Advanced → Api Keys.",
+      "Erstelle den API-Schlüssel in Emby unter Settings → Advanced → Api Keys.",
+      "Crea la clave API en Emby: Settings → Advanced → Api Keys.",
+      "Créez la clé API dans Emby : Settings → Advanced → Api Keys.",
+      "Crea la chiave API in Emby: Settings → Advanced → Api Keys."
+    ],
+    "filebrowser": [
+      "If you are using Proxy header authentication you have to set authHeader and username.",
+      "Przy uwierzytelnianiu nagłówkiem proxy podaj authHeader i username.",
+      "Bei Authentifizierung über einen Proxy-Header gib authHeader und username an.",
+      "Si usas autenticación por cabecera de proxy, configura authHeader y username.",
+      "Pour l’authentification par en-tête proxy, renseignez authHeader et username.",
+      "Per l’autenticazione tramite intestazione proxy, imposta authHeader e username."
+    ],
+    "fileflows": [
+      "Use the token shown there as the key.",
+      "Użyj pokazanego tam tokenu jako klucza.",
+      "Verwende dort angezeigten Token als Schlüssel.",
+      "Usa el token que se muestra allí como clave.",
+      "Utilisez le jeton affiché comme clé.",
+      "Usa il token mostrato come chiave."
+    ],
+    "firefly": [
+      "Find your API key under Options > Profile > OAuth > Personal Access Tokens.",
+      "Klucz API znajdziesz w Options → Profile → OAuth → Personal Access Tokens.",
+      "Den API-Schlüssel findest du unter Options → Profile → OAuth → Personal Access Tokens.",
+      "Encontrarás la clave API en Options → Profile → OAuth → Personal Access Tokens.",
+      "La clé API se trouve dans Options → Profile → OAuth → Personal Access Tokens.",
+      "Trovi la chiave API in Options → Profile → OAuth → Personal Access Tokens."
+    ],
+    "freshrss": [
+      "Please refer to Enable the API in FreshRSS for the \"API password\" to be entered in the password field.",
+      "W dokumentacji FreshRSS znajdź instrukcję Enable the API. W polu hasła podaj hasło API.",
+      "Siehe Enable the API in der FreshRSS-Dokumentation. Gib das API-Passwort in das Passwortfeld ein.",
+      "Consulta Enable the API en la documentación de FreshRSS. Introduce la contraseña API en el campo de contraseña.",
+      "Consultez Enable the API dans la documentation FreshRSS. Saisissez le mot de passe API dans le champ de mot de passe.",
+      "Consulta Enable the API nella documentazione FreshRSS. Inserisci la password API nel campo password."
+    ],
+    "ghostfolio": [
+      "Authentication requires manually obtaining a Bearer token which can be obtained by make a POST request to the API e.g.",
+      "Wymagany jest token Bearer, uzyskany ręcznie przez żądanie POST do API zgodnie z dokumentacją.",
+      "Ein Bearer-Token ist erforderlich und muss manuell per POST-Anfrage an die API gemäß Dokumentation abgerufen werden.",
+      "Se requiere un token Bearer, obtenido manualmente mediante una solicitud POST a la API según la documentación.",
+      "Un jeton Bearer est requis, obtenu manuellement via une requête POST vers l’API selon la documentation.",
+      "È necessario un token Bearer, ottenuto manualmente con una richiesta POST all’API secondo la documentazione."
+    ],
+    "gitea": [
+      "API token requires notifications, repository and issue permissions. See the gitea documentation for details on generating tokens.",
+      "Token API wymaga uprawnień do powiadomień, repozytoriów i zgłoszeń. Tworzenie tokenu opisuje dokumentacja Gitea.",
+      "Der API-Token benötigt Berechtigungen für Benachrichtigungen, Repositorys und Issues. Die Erstellung beschreibt die Gitea-Dokumentation.",
+      "El token API requiere permisos de notificaciones, repositorios e incidencias. Consulta la documentación de Gitea para generarlo.",
+      "Le jeton API nécessite des permissions sur les notifications, dépôts et tickets. Consultez la documentation Gitea pour le créer.",
+      "Il token API richiede permessi per notifiche, repository e segnalazioni. Consulta la documentazione Gitea per crearlo."
+    ],
+    "gitlab": [
+      "API requires a personal access token with either readapi` or api permission.",
+      "API wymaga osobistego tokenu dostępu z uprawnieniem read_api lub api.",
+      "Die API benötigt einen persönlichen Zugriffstoken mit read_api oder api.",
+      "La API requiere un token de acceso personal con read_api o api.",
+      "L’API nécessite un jeton d’accès personnel avec read_api ou api.",
+      "L’API richiede un token di accesso personale con read_api o api."
+    ],
+    "gluetun": [
+      "Note that to use the api key method, you must add the route GET /v1/publicip/ip to the routes array in your Gluetun config.toml.",
+      "Aby używać klucza API, dodaj trasę GET /v1/publicip/ip do tablicy routes w pliku config.toml Gluetun.",
+      "Zur Nutzung des API-Schlüssels füge die Route GET /v1/publicip/ip zum routes-Array der Gluetun-Datei config.toml hinzu.",
+      "Para usar la clave API, añade la ruta GET /v1/publicip/ip al arreglo routes de config.toml de Gluetun.",
+      "Pour utiliser la clé API, ajoutez GET /v1/publicip/ip au tableau routes du fichier config.toml de Gluetun.",
+      "Per usare la chiave API, aggiungi la rotta GET /v1/publicip/ip all’array routes nel file config.toml di Gluetun."
+    ],
+    "gotify": [
+      "Get a Gotify client token from an existing client or create a new one on your Gotify admin page.",
+      "Użyj tokenu istniejącego klienta Gotify lub utwórz nowego klienta w panelu administracyjnym Gotify.",
+      "Verwende den Token eines bestehenden Gotify-Clients oder erstelle einen neuen Client im Gotify-Adminbereich.",
+      "Usa un token de cliente Gotify existente o crea uno nuevo en el panel de administración.",
+      "Utilisez le jeton d’un client Gotify existant ou créez-en un dans l’administration Gotify.",
+      "Usa il token di un client Gotify esistente o creane uno nel pannello di amministrazione."
+    ],
+    "headscale": [
+      "You will need to generate an API access token from the command line using headscale apikeys create command.",
+      "Utwórz token API poleceniem headscale apikeys create.",
+      "Erstelle einen API-Zugriffstoken mit headscale apikeys create.",
+      "Genera un token de acceso API con headscale apikeys create.",
+      "Créez un jeton d’accès API avec headscale apikeys create.",
+      "Genera un token di accesso API con headscale apikeys create."
+    ],
+    "healthchecks": [
+      "To use the Health Checks widget, you first need to generate an API key. 1. Click on API key (read-only) and then click Create. 3. Copy the API key that is generated for you.",
+      "Najpierw utwórz klucz API: wybierz API key (read-only), kliknij Create i skopiuj wygenerowany klucz.",
+      "Erstelle zuerst einen API-Schlüssel: wähle API key (read-only), klicke Create und kopiere den erzeugten Schlüssel.",
+      "Primero crea la clave API: selecciona API key (read-only), pulsa Create y copia la clave generada.",
+      "Créez d’abord une clé API : choisissez API key (read-only), cliquez sur Create et copiez la clé générée.",
+      "Crea prima una chiave API: seleziona API key (read-only), premi Create e copia la chiave generata."
+    ],
+    "homeassistant": [
+      "You will need to generate a long-lived access token for an existing Home Assistant user in its profile.",
+      "W profilu istniejącego użytkownika Home Assistant wygeneruj długoterminowy token dostępu.",
+      "Erstelle im Profil eines bestehenden Home-Assistant-Benutzers einen langlebigen Zugriffstoken.",
+      "Genera un token de acceso de larga duración en el perfil de un usuario existente de Home Assistant.",
+      "Générez un jeton d’accès de longue durée dans le profil d’un utilisateur Home Assistant existant.",
+      "Genera un token di accesso a lunga durata nel profilo di un utente Home Assistant esistente."
+    ],
+    "immich": [
+      "Find your API key under Account Settings > API Keys. The key should have the server.statistics permission.",
+      "Klucz API znajdziesz w Account Settings → API Keys. Klucz powinien mieć uprawnienie server.statistics.",
+      "Den API-Schlüssel findest du unter Account Settings → API Keys. Er benötigt die Berechtigung server.statistics.",
+      "Encontrarás la clave API en Account Settings → API Keys. Debe tener el permiso server.statistics.",
+      "La clé API se trouve dans Account Settings → API Keys. Elle doit avoir la permission server.statistics.",
+      "Trovi la chiave API in Account Settings → API Keys. Deve avere il permesso server.statistics."
+    ],
+    "jackett": [
+      "If Jackett has an admin password set, you must set the password field for the widget to work.",
+      "Jeśli Jackett ma ustawione hasło administratora, podaj je w polu hasła, aby widget działał.",
+      "Wenn Jackett ein Administratorpasswort hat, trage es ein, damit das Widget funktioniert.",
+      "Si Jackett tiene contraseña de administrador, introdúcela para que funcione el widget.",
+      "Si Jackett a un mot de passe administrateur, renseignez-le pour que le widget fonctionne.",
+      "Se Jackett ha una password amministratore, inseriscila perché il widget funzioni."
+    ],
+    "jellyfin": [
+      "You can create an API key from inside the Jellyfin Administration Dashboard under Advanced > API Keys.",
+      "Utwórz klucz API w panelu administracyjnym Jellyfin: Advanced → API Keys.",
+      "Erstelle den API-Schlüssel im Jellyfin-Administrationsbereich: Advanced → API Keys.",
+      "Crea la clave API en el panel de administración de Jellyfin: Advanced → API Keys.",
+      "Créez la clé API dans l’administration Jellyfin : Advanced → API Keys.",
+      "Crea la chiave API nel pannello amministrativo Jellyfin: Advanced → API Keys."
+    ],
+    "jellystat": [
+      "You can create an API key from inside Jellystat at Settings > API Key.",
+      "Utwórz klucz API w Jellystat: Settings → API Key.",
+      "Erstelle den API-Schlüssel unter Jellystat Settings → API Key.",
+      "Crea la clave API en Jellystat: Settings → API Key.",
+      "Créez la clé API dans Jellystat : Settings → API Key.",
+      "Crea la chiave API in Jellystat: Settings → API Key."
+    ],
+    "karakeep": [
+      "Generate an API key for your user at User Settings > API Keys.",
+      "Wygeneruj klucz API użytkownika w User Settings → API Keys.",
+      "Erstelle einen Benutzer-API-Schlüssel unter User Settings → API Keys.",
+      "Genera una clave API de usuario en User Settings → API Keys.",
+      "Générez une clé API utilisateur dans User Settings → API Keys.",
+      "Genera una chiave API utente in User Settings → API Keys."
+    ],
+    "kavita": [
+      "Uses the same admin role username and password used to login from the web.",
+      "Użyj tych samych danych konta z rolą administratora, których używasz w interfejsie WWW.",
+      "Verwende die Zugangsdaten des Kontos mit Administratorrolle wie in der Weboberfläche.",
+      "Usa las credenciales de una cuenta con rol de administrador, igual que en la interfaz web.",
+      "Utilisez les identifiants d’un compte avec le rôle administrateur, comme pour l’interface web.",
+      "Usa le credenziali di un account con ruolo amministratore, come nell’interfaccia web."
+    ],
+    "komodo": [
+      "The api key and secret can be found in the Komodo settings.",
+      "Klucz API i sekret znajdziesz w ustawieniach Komodo.",
+      "API-Schlüssel und Geheimnis findest du in den Komodo-Einstellungen.",
+      "Encontrarás la clave API y el secreto en los ajustes de Komodo.",
+      "La clé API et le secret se trouvent dans les paramètres Komodo.",
+      "Trovi la chiave API e il segreto nelle impostazioni di Komodo."
+    ],
+    "mealie": [
+      "Generate a user API key under Profile > Manage Your API Tokens > Generate.",
+      "Wygeneruj klucz API użytkownika: Profile → Manage Your API Tokens → Generate.",
+      "Erstelle einen Benutzer-API-Schlüssel: Profile → Manage Your API Tokens → Generate.",
+      "Genera una clave API de usuario: Profile → Manage Your API Tokens → Generate.",
+      "Générez une clé API utilisateur : Profile → Manage Your API Tokens → Generate.",
+      "Genera una chiave API utente: Profile → Manage Your API Tokens → Generate."
+    ],
+    "miniflux": [
+      "Api key is found under Settings > API keys",
+      "Klucz API znajdziesz w Settings → API keys.",
+      "Den API-Schlüssel findest du unter Settings → API keys.",
+      "Encontrarás la clave API en Settings → API keys.",
+      "La clé API se trouve dans Settings → API keys.",
+      "Trovi la chiave API in Settings → API keys."
+    ],
+    "navidrome": [
+      "For detailed information about how to generate the token see http://www.subsonic.org/pages/api.jsp.",
+      "Instrukcja generowania tokenu: http://www.subsonic.org/pages/api.jsp.",
+      "Anleitung zum Erstellen des Tokens: http://www.subsonic.org/pages/api.jsp.",
+      "Instrucciones para generar el token: http://www.subsonic.org/pages/api.jsp.",
+      "Instructions de génération du jeton : http://www.subsonic.org/pages/api.jsp.",
+      "Istruzioni per generare il token: http://www.subsonic.org/pages/api.jsp."
+    ],
+    "netalertx": [
+      "Provide the APITOKEN` (f.k.a. SYNCapitoken) as the key in your config.",
+      "Jako klucz podaj APITOKEN (dawniej SYNCapitoken).",
+      "Gib APITOKEN (früher SYNCapitoken) als Schlüssel an.",
+      "Usa APITOKEN (antes SYNCapitoken) como clave.",
+      "Utilisez APITOKEN (anciennement SYNCapitoken) comme clé.",
+      "Usa APITOKEN (prima SYNCapitoken) come chiave."
+    ],
+    "netbird": [
+      "You will need a personal access token from an account with the Admin role, preferably a service user.",
+      "Użyj osobistego tokenu dostępu z konta z rolą Admin, najlepiej użytkownika usługi.",
+      "Verwende einen persönlichen Zugriffstoken eines Kontos mit der Rolle Admin, möglichst eines Dienstbenutzers.",
+      "Usa un token de acceso personal de una cuenta con rol Admin, preferiblemente de servicio.",
+      "Utilisez un jeton d’accès personnel d’un compte avec le rôle Admin, de préférence un compte de service.",
+      "Usa un token di accesso personale di un account con ruolo Admin, preferibilmente un utente di servizio."
+    ],
+    "nextcloud": [
+      "Use username & password, or the NC-Token key. Information about the token can be found under Settings > System. If both are provided, NC-Token will be used.",
+      "Użyj nazwy użytkownika i hasła lub klucza NC-Token. Informacje o tokenie są w Settings → System. Jeśli podasz oba sposoby, użyty będzie NC-Token.",
+      "Verwende Benutzername und Passwort oder den NC-Token-Schlüssel. Token-Informationen findest du unter Settings → System. Bei beiden Angaben wird NC-Token verwendet.",
+      "Usa usuario y contraseña o la clave NC-Token. La información del token está en Settings → System. Si proporcionas ambos, se usará NC-Token.",
+      "Utilisez le nom d’utilisateur et le mot de passe ou la clé NC-Token. Les informations sont dans Settings → System. Si les deux sont fournis, NC-Token est utilisé.",
+      "Usa nome utente e password oppure la chiave NC-Token. Le informazioni sono in Settings → System. Se fornisci entrambi, verrà usato NC-Token."
+    ],
+    "nextdns": [
+      "Api key is found under Account > API, profile ID is found under Setup > Endpoints > ID",
+      "Klucz API jest w Account → API, a ID profilu w Setup → Endpoints → ID.",
+      "Den API-Schlüssel findest du unter Account → API, die Profil-ID unter Setup → Endpoints → ID.",
+      "La clave API está en Account → API y el ID del perfil en Setup → Endpoints → ID.",
+      "La clé API est dans Account → API et l’identifiant du profil dans Setup → Endpoints → ID.",
+      "La chiave API è in Account → API e l’ID del profilo in Setup → Endpoints → ID."
+    ],
+    "npm": [
+      "Use a \"view-only\" user for the username and password.",
+      "Użyj danych konta tylko do odczytu („view-only”).",
+      "Verwende die Zugangsdaten eines Kontos mit „view-only“-Berechtigung.",
+      "Usa las credenciales de una cuenta de solo lectura («view-only»).",
+      "Utilisez les identifiants d’un compte en lecture seule (« view-only »).",
+      "Usa le credenziali di un account di sola lettura («view-only»)."
+    ],
+    "ntfy": [
+      "For private instances or access-controlled topics, you can authenticate using either a Bearer token (ntfy access token) or Basic auth (username/password).",
+      "Dla prywatnych instancji lub tematów z kontrolą dostępu użyj tokenu Bearer (token dostępu ntfy) albo Basic auth (nazwa użytkownika i hasło).",
+      "Für private Instanzen oder zugriffsbeschränkte Themen verwende Bearer-Token (ntfy-Zugriffstoken) oder Basic Auth (Benutzername und Passwort).",
+      "Para instancias privadas o temas con acceso controlado, usa token Bearer (token de acceso ntfy) o Basic Auth (usuario y contraseña).",
+      "Pour les instances privées ou sujets à accès contrôlé, utilisez un jeton Bearer (jeton d’accès ntfy) ou Basic Auth (utilisateur et mot de passe).",
+      "Per istanze private o argomenti con accesso controllato, usa un token Bearer (token di accesso ntfy) oppure Basic Auth (utente e password)."
+    ],
+    "nzbget": [
+      "This widget uses the same authentication method as your browser when logging in (HTTP Basic Auth), and is often referred to as the ControlUsername and ControlPassword inside of Nzbget documentation.",
+      "Widget używa uwierzytelniania HTTP Basic jak przeglądarka. W dokumentacji NZBGet dane te to ControlUsername i ControlPassword.",
+      "Das Widget verwendet wie der Browser HTTP Basic Auth. In der NZBGet-Dokumentation heißen die Werte ControlUsername und ControlPassword.",
+      "El widget usa autenticación HTTP Basic como el navegador. En la documentación de NZBGet son ControlUsername y ControlPassword.",
+      "Le widget utilise HTTP Basic Auth comme le navigateur. Les paramètres NZBGet sont ControlUsername et ControlPassword.",
+      "Il widget usa HTTP Basic Auth come il browser. Nella documentazione NZBGet i parametri sono ControlUsername e ControlPassword."
+    ],
+    "ombi": [
+      "Find your API key under Settings > Configuration > General.",
+      "Klucz API znajdziesz w Settings → Configuration → General.",
+      "Den API-Schlüssel findest du unter Settings → Configuration → General.",
+      "Encontrarás la clave API en Settings → Configuration → General.",
+      "La clé API se trouve dans Settings → Configuration → General.",
+      "Trovi la chiave API in Settings → Configuration → General."
+    ],
+    "opnsense": [
+      "The API key & secret can be generated via the webui by creating a new user at System/Access/Users. Ensure \"Generate a scrambled password to prevent local database logins for this user\" is checked and then edit the effective privileges selecting only: Finally, create a new API key which will download an apikey.txt file with your key and secret in it. Use the values as the username and password fields, respectively, in your homepage config.",
+      "Utwórz użytkownika w System/Access/Users i zaznacz „Generate a scrambled password to prevent local database logins for this user”. Ogranicz skuteczne uprawnienia zgodnie z dokumentacją widgetu. Utwórz klucz API, który pobierze apikey.txt z kluczem i sekretem. Wpisz je odpowiednio jako nazwę użytkownika i hasło.",
+      "Erstelle einen Benutzer unter System/Access/Users und aktiviere „Generate a scrambled password to prevent local database logins for this user“. Beschränke die Berechtigungen gemäß Widget-Dokumentation. Erstelle einen API-Schlüssel; apikey.txt enthält Schlüssel und Geheimnis. Trage beide als Benutzername bzw. Passwort ein.",
+      "Crea un usuario en System/Access/Users y marca «Generate a scrambled password to prevent local database logins for this user». Limita los permisos efectivos según la documentación del widget. Crea una clave API; apikey.txt contiene la clave y el secreto. Úsalos como usuario y contraseña respectivamente.",
+      "Créez un utilisateur dans System/Access/Users et cochez « Generate a scrambled password to prevent local database logins for this user ». Limitez les permissions effectives selon la documentation du widget. Créez une clé API ; apikey.txt contient la clé et le secret. Renseignez-les comme utilisateur et mot de passe.",
+      "Crea un utente in System/Access/Users e seleziona «Generate a scrambled password to prevent local database logins for this user». Limita i permessi effettivi secondo la documentazione del widget. Crea una chiave API; apikey.txt contiene chiave e segreto. Usali rispettivamente come nome utente e password."
+    ],
+    "paperlessngx": [
+      "Use username & password, or the token key. Information about the token can be found in the Paperless-ngx API documentation. If both are provided, the token will be used.",
+      "Użyj nazwy użytkownika i hasła albo tokenu z dokumentacji API Paperless-ngx. Jeśli podasz oba sposoby, użyty będzie token.",
+      "Verwende Benutzername und Passwort oder den Token aus der Paperless-ngx-API-Dokumentation. Bei beiden Angaben wird der Token verwendet.",
+      "Usa usuario y contraseña o el token descrito en la documentación API de Paperless-ngx. Si proporcionas ambos, se usará el token.",
+      "Utilisez l’utilisateur et le mot de passe ou le jeton décrit dans la documentation API Paperless-ngx. Si les deux sont fournis, le jeton est utilisé.",
+      "Usa nome utente e password oppure il token indicato nella documentazione API Paperless-ngx. Se fornisci entrambi, verrà usato il token."
+    ],
+    "pfsense": [
+      "There are two currently supported authentication modes: 'Local Database' and 'API Key' (v2) / 'API Token' (v1). For 'Local Database', use username and password with the credentials of an admin user. The specifics of using the API key / token depend on the version of the pfSense API, see the config examples below. Do not use both headers and username / password.",
+      "Obsługiwane są „Local Database” z danymi administratora oraz „API Key” (v2) lub „API Token” (v1). Sposób ustawienia klucza lub tokenu zależy od wersji API pfSense; zobacz przykłady konfiguracji. Nie używaj jednocześnie nagłówków i danych użytkownika.",
+      "Unterstützt werden „Local Database“ mit Admin-Zugangsdaten sowie „API Key“ (v2) oder „API Token“ (v1). Die Einrichtung hängt von der pfSense-API-Version ab; siehe Konfigurationsbeispiele. Verwende Header und Benutzername/Passwort nicht gleichzeitig.",
+      "Se admiten «Local Database» con credenciales de administrador y «API Key» (v2) o «API Token» (v1). La configuración depende de la versión API de pfSense; consulta los ejemplos. No uses simultáneamente cabeceras y usuario/contraseña.",
+      "Sont pris en charge « Local Database » avec les identifiants administrateur et « API Key » (v2) ou « API Token » (v1). La configuration dépend de la version API pfSense ; consultez les exemples. N’utilisez pas les en-têtes et utilisateur/mot de passe simultanément.",
+      "Sono supportati «Local Database» con credenziali amministratore e «API Key» (v2) o «API Token» (v1). La configurazione dipende dalla versione API di pfSense; consulta gli esempi. Non usare contemporaneamente intestazioni e utente/password."
+    ],
+    "photoprism": [
+      "Authentication is possible via app passwords or username/password.",
+      "Można używać haseł aplikacji lub nazwy użytkownika i hasła.",
+      "Die Authentifizierung ist mit App-Passwörtern oder Benutzername und Passwort möglich.",
+      "Puedes autenticarte con contraseñas de aplicación o usuario y contraseña.",
+      "L’authentification est possible par mots de passe d’application ou utilisateur et mot de passe.",
+      "Puoi autenticarti con password delle applicazioni o nome utente e password."
+    ],
+    "plantit": [
+      "API key can be created from the REST API.",
+      "Klucz API można utworzyć poprzez REST API.",
+      "Der API-Schlüssel kann über die REST-API erstellt werden.",
+      "La clave API puede crearse mediante la API REST.",
+      "La clé API peut être créée via l’API REST.",
+      "La chiave API può essere creata tramite REST API."
+    ],
+    "portainer": [
+      "In order to generate an API key, please follow the steps outlined here https://docs.portainer.io/api/access.",
+      "Wygeneruj klucz API zgodnie z instrukcją https://docs.portainer.io/api/access.",
+      "Erstelle den API-Schlüssel gemäß https://docs.portainer.io/api/access.",
+      "Genera la clave API según https://docs.portainer.io/api/access.",
+      "Générez la clé API selon https://docs.portainer.io/api/access.",
+      "Genera la chiave API seguendo https://docs.portainer.io/api/access."
+    ],
+    "proxmox": [
+      "See the Proxmox configuration documentation for details on creating API tokens. Use username@pam!Token ID as the username (e.g api@pam!homepage) setting and Secret as the password setting.",
+      "Tworzenie tokenu opisuje dokumentacja konfiguracji Proxmox. Jako nazwę użytkownika podaj username@pam!Token ID (np. api@pam!homepage), a jako hasło Secret.",
+      "Die Proxmox-Konfigurationsdokumentation erklärt die Token-Erstellung. Gib username@pam!Token ID (z. B. api@pam!homepage) als Benutzername und Secret als Passwort an.",
+      "Consulta la documentación de configuración de Proxmox para crear tokens. Usa username@pam!Token ID (por ejemplo, api@pam!homepage) como usuario y Secret como contraseña.",
+      "La documentation de configuration Proxmox explique la création des jetons. Utilisez username@pam!Token ID (p. ex. api@pam!homepage) comme utilisateur et Secret comme mot de passe.",
+      "Consulta la configurazione Proxmox per creare token. Usa username@pam!Token ID (es. api@pam!homepage) come nome utente e Secret come password."
+    ],
+    "proxmoxbackupserver": [
+      "Create a user and an API token similar to the Proxmox VE description. The \"Audit\" role is required for both the user and token (not group).",
+      "Utwórz użytkownika i token API zgodnie z opisem Proxmox VE. Rola Audit jest wymagana dla użytkownika i tokenu, nie dla grupy.",
+      "Erstelle Benutzer und API-Token wie bei Proxmox VE beschrieben. Die Rolle Audit ist für Benutzer und Token erforderlich, nicht für die Gruppe.",
+      "Crea usuario y token API como en Proxmox VE. El rol Audit es obligatorio para el usuario y el token, no para el grupo.",
+      "Créez un utilisateur et un jeton API comme dans Proxmox VE. Le rôle Audit est requis pour l’utilisateur et le jeton, pas pour le groupe.",
+      "Crea un utente e un token API come descritto per Proxmox VE. Il ruolo Audit è richiesto per utente e token, non per il gruppo."
+    ],
+    "qbittorrent": [
+      "Authenticate using the WebUI username and password or the API Key (qBittorrent ≥ v5.2.0). API Key is located in Options > WebUI > Authentication > API Key.",
+      "Użyj nazwy użytkownika i hasła WebUI albo klucza API (qBittorrent ≥ 5.2.0) z Options → WebUI → Authentication → API Key.",
+      "Verwende WebUI-Benutzername und Passwort oder den API-Schlüssel (qBittorrent ≥ 5.2.0) aus Options → WebUI → Authentication → API Key.",
+      "Usa usuario y contraseña WebUI o clave API (qBittorrent ≥ 5.2.0) de Options → WebUI → Authentication → API Key.",
+      "Utilisez les identifiants WebUI ou la clé API (qBittorrent ≥ 5.2.0) dans Options → WebUI → Authentication → API Key.",
+      "Usa nome utente e password WebUI oppure la chiave API (qBittorrent ≥ 5.2.0) da Options → WebUI → Authentication → API Key."
+    ],
+    "qui": [
+      "Generate an API key in qui under Settings → API Keys.",
+      "Wygeneruj klucz API w qui: Settings → API Keys.",
+      "Erstelle in qui unter Settings → API Keys einen API-Schlüssel.",
+      "Genera una clave API en qui: Settings → API Keys.",
+      "Générez une clé API dans qui : Settings → API Keys.",
+      "Genera una chiave API in qui: Settings → API Keys."
+    ],
+    "romm": [
+      "RomM 5.5.0 and later need user credentials or a Client API Token with the roms.read scope.",
+      "RomM 5.5.0 i nowsze wymagają danych użytkownika lub Client API Token z zakresem roms.read.",
+      "RomM 5.5.0 und neuer benötigen Benutzer-Zugangsdaten oder einen Client API Token mit roms.read.",
+      "RomM 5.5.0 y posteriores requieren credenciales de usuario o un Client API Token con alcance roms.read.",
+      "RomM 5.5.0 et ultérieur nécessite des identifiants utilisateur ou un Client API Token avec la portée roms.read.",
+      "RomM 5.5.0 e successivi richiedono credenziali utente o un Client API Token con ambito roms.read."
+    ],
+    "sabnzbd": [
+      "Find your API key under Config > General.",
+      "Klucz API znajdziesz w Config → General.",
+      "Den API-Schlüssel findest du unter Config → General.",
+      "Encontrarás la clave API en Config → General.",
+      "La clé API se trouve dans Config → General.",
+      "Trovi la chiave API in Config → General."
+    ],
+    "seerr": [
+      "Find your API key under Settings > General > API Key.",
+      "Klucz API znajdziesz w Settings → General → API Key.",
+      "Den API-Schlüssel findest du unter Settings → General → API Key.",
+      "Encontrarás la clave API en Settings → General → API Key.",
+      "La clé API se trouve dans Settings → General → API Key.",
+      "Trovi la chiave API in Settings → General → API Key."
+    ],
+    "slskd": [
+      "Generate an API key for slskd with openssl rand -base64 48. Add it to your path/to/config/slskd.yml in web > authentication > apikeys`:",
+      "Wygeneruj klucz API poleceniem openssl rand -base64 48. Dodaj go do pliku slskd.yml w sekcji web → authentication → apikeys.",
+      "Erstelle einen API-Schlüssel mit openssl rand -base64 48. Füge ihn in slskd.yml unter web → authentication → apikeys ein.",
+      "Genera una clave API con openssl rand -base64 48. Añádela a slskd.yml en web → authentication → apikeys.",
+      "Générez une clé API avec openssl rand -base64 48. Ajoutez-la dans slskd.yml sous web → authentication → apikeys.",
+      "Genera una chiave API con openssl rand -base64 48. Aggiungila in slskd.yml sotto web → authentication → apikeys."
+    ],
+    "stash": [
+      "Find your API key from inside Stash at Settings > Security > API Key. Note that the API key is only required if your Stash instance has login credentials.",
+      "Klucz API jest w Stash: Settings → Security → API Key. Jest wymagany tylko dla instancji z danymi logowania.",
+      "Den API-Schlüssel findest du in Stash unter Settings → Security → API Key. Erforderlich ist er nur für Instanzen mit Anmeldedaten.",
+      "La clave API está en Stash: Settings → Security → API Key. Solo se requiere si la instancia tiene credenciales de acceso.",
+      "La clé API se trouve dans Stash : Settings → Security → API Key. Elle n’est requise que si l’instance a des identifiants de connexion.",
+      "La chiave API è in Stash: Settings → Security → API Key. È necessaria solo se l’istanza ha credenziali di accesso."
+    ],
+    "stocks": [
+      "You can sign up for a free api key at finnhub.io.",
+      "Bezpłatny klucz API można uzyskać w finnhub.io.",
+      "Einen kostenlosen API-Schlüssel erhältst du bei finnhub.io.",
+      "Puedes obtener una clave API gratuita en finnhub.io.",
+      "Une clé API gratuite est disponible sur finnhub.io.",
+      "Puoi ottenere una chiave API gratuita su finnhub.io."
+    ],
+    "tailscale": [
+      "You will need to generate an API access token from the keys page on the Tailscale dashboard.",
+      "Wygeneruj token dostępu API na stronie kluczy w panelu Tailscale.",
+      "Erstelle einen API-Zugriffstoken auf der Schlüsselseite des Tailscale-Dashboards.",
+      "Genera un token de acceso API en la página de claves del panel de Tailscale.",
+      "Générez un jeton d’accès API sur la page des clés du tableau de bord Tailscale.",
+      "Genera un token di accesso API nella pagina delle chiavi del pannello Tailscale."
+    ],
+    "tandoor": [
+      "Generate a user API key under Settings > API > Generate. For the token's scope, use read.",
+      "Wygeneruj klucz API użytkownika w Settings → API → Generate. Zakres tokenu: read.",
+      "Erstelle einen Benutzer-API-Schlüssel unter Settings → API → Generate. Token-Berechtigung: read.",
+      "Genera una clave API de usuario en Settings → API → Generate. Alcance del token: read.",
+      "Générez une clé API utilisateur dans Settings → API → Generate. Portée du jeton : read.",
+      "Genera una chiave API utente in Settings → API → Generate. Ambito token: read."
+    ],
+    "tautulli": [
+      "You can find the API key from inside Tautulli at Settings > Web Interface > API.",
+      "Klucz API znajdziesz w Tautulli: Settings → Web Interface → API.",
+      "Den API-Schlüssel findest du in Tautulli unter Settings → Web Interface → API.",
+      "Encontrarás la clave API en Tautulli: Settings → Web Interface → API.",
+      "La clé API se trouve dans Tautulli : Settings → Web Interface → API.",
+      "Trovi la chiave API in Tautulli: Settings → Web Interface → API."
+    ],
+    "traefik": [
+      "If your traefik install requires authentication, include the username and password used to login to the web interface.",
+      "Jeśli Traefik wymaga uwierzytelnienia, podaj nazwę użytkownika i hasło używane do logowania w interfejsie WWW.",
+      "Wenn Traefik Authentifizierung erfordert, gib Benutzername und Passwort der Weboberfläche an.",
+      "Si Traefik requiere autenticación, introduce el usuario y contraseña de la interfaz web.",
+      "Si Traefik nécessite une authentification, renseignez l’utilisateur et le mot de passe de l’interface web.",
+      "Se Traefik richiede autenticazione, inserisci nome utente e password dell’interfaccia web."
+    ],
+    "trilium": [
+      "Find (or create) your ETAPI key under Options > ETAPI > Create new ETAPI token.",
+      "Znajdź lub utwórz klucz ETAPI w Options → ETAPI → Create new ETAPI token.",
+      "Finde oder erstelle den ETAPI-Schlüssel unter Options → ETAPI → Create new ETAPI token.",
+      "Busca o crea la clave ETAPI en Options → ETAPI → Create new ETAPI token.",
+      "Trouvez ou créez la clé ETAPI dans Options → ETAPI → Create new ETAPI token.",
+      "Trova o crea la chiave ETAPI in Options → ETAPI → Create new ETAPI token."
+    ],
+    "truenas": [
+      "To create an API Key, follow the official TrueNAS documentation.",
+      "Utwórz klucz API według oficjalnej dokumentacji TrueNAS.",
+      "Erstelle einen API-Schlüssel gemäß der offiziellen TrueNAS-Dokumentation.",
+      "Crea una clave API siguiendo la documentación oficial de TrueNAS.",
+      "Créez une clé API selon la documentation officielle TrueNAS.",
+      "Crea una chiave API seguendo la documentazione ufficiale TrueNAS."
+    ],
+    "unifi": [
+      "When authenticating you will want to use a local account that has at least read privileges. If you enter e.g. incorrect credentials and receive an \"API Error\", you may need to recreate the container or restart the service to clear the cache.",
+      "Użyj lokalnego konta z co najmniej uprawnieniami odczytu. Po błędnych danych logowania i komunikacie API Error może być potrzebne ponowne utworzenie kontenera lub restart usługi, aby wyczyścić cache.",
+      "Verwende ein lokales Konto mit mindestens Leseberechtigung. Bei falschen Daten und API Error kann ein erneutes Erstellen des Containers oder Neustart des Dienstes nötig sein, um den Cache zu leeren.",
+      "Usa una cuenta local con al menos permisos de lectura. Tras credenciales incorrectas y API Error quizá debas recrear el contenedor o reiniciar el servicio para vaciar la caché.",
+      "Utilisez un compte local avec au moins les droits de lecture. Après des identifiants incorrects et API Error, recréez éventuellement le conteneur ou redémarrez le service pour vider le cache.",
+      "Usa un account locale con almeno permessi di lettura. Dopo credenziali errate e API Error, potrebbe servire ricreare il container o riavviare il servizio per svuotare la cache."
+    ],
+    "unifi_drive": [
+      "Requires a local UniFi account with at least read privileges.",
+      "Wymagane jest lokalne konto UniFi z co najmniej uprawnieniami odczytu.",
+      "Ein lokales UniFi-Konto mit mindestens Leseberechtigung ist erforderlich.",
+      "Se requiere una cuenta UniFi local con al menos permiso de lectura.",
+      "Un compte UniFi local avec au moins les droits de lecture est requis.",
+      "È richiesto un account UniFi locale con almeno permessi di lettura."
+    ],
+    "uptimerobot": [
+      "To generate an API key, select My Settings, and either Monitor-Specific API Key or Read-Only API Key. A Monitor-Specific API Key will provide the following detailed information for the selected monitor: A Read-Only API Key will provide a summary of all monitors in your account:",
+      "W My Settings utwórz Monitor-Specific API Key dla szczegółowych danych wybranego monitora lub Read-Only API Key dla podsumowania wszystkich monitorów konta.",
+      "Erstelle unter My Settings einen Monitor-Specific API Key für Details eines Monitors oder einen Read-Only API Key für die Übersicht aller Monitore des Kontos.",
+      "En My Settings crea un Monitor-Specific API Key para datos detallados de un monitor o un Read-Only API Key para el resumen de todos los monitores.",
+      "Dans My Settings, créez un Monitor-Specific API Key pour les détails d’un moniteur ou un Read-Only API Key pour le récapitulatif de tous les moniteurs du compte.",
+      "In My Settings crea un Monitor-Specific API Key per i dettagli di un monitor oppure un Read-Only API Key per il riepilogo di tutti i monitor dell’account."
+    ],
+    "urbackup": [
+      "Disk Usage shown is the total for all backups, regardless of permissions.",
+      "Zajętość dysku jest sumą wszystkich kopii zapasowych, niezależnie od uprawnień.",
+      "Die angezeigte Datenträgernutzung umfasst alle Sicherungen, unabhängig von Berechtigungen.",
+      "El uso de disco mostrado incluye todas las copias de seguridad, independientemente de los permisos.",
+      "L’utilisation du disque affichée totalise toutes les sauvegardes, indépendamment des permissions.",
+      "L’uso disco mostrato comprende tutti i backup, indipendentemente dai permessi."
+    ],
+    "wallos": [
+      "If you're using more than one currency to record subscriptions then you should also have your \"Fixer API\" key set-up (Settings > Fixer API Key). > Please Note: The monthly cost displayed is the total cost of subscriptions in that month, not the \"monthly\" average cost. Get your API key under Profile > API Key.",
+      "Przy wielu walutach skonfiguruj klucz Fixer API w Settings → Fixer API Key. Miesięczny koszt to suma subskrypcji na dany miesiąc, nie średnia. Klucz API znajdziesz w Profile → API Key.",
+      "Bei mehreren Währungen richte den Fixer-API-Schlüssel unter Settings → Fixer API Key ein. Die Monatskosten sind die Summe der Abos in diesem Monat, kein Durchschnitt. Den API-Schlüssel findest du unter Profile → API Key.",
+      "Si usas varias monedas, configura la clave Fixer API en Settings → Fixer API Key. El coste mensual es la suma de suscripciones de ese mes, no el promedio. La clave API está en Profile → API Key.",
+      "Avec plusieurs devises, configurez la clé Fixer API dans Settings → Fixer API Key. Le coût mensuel est la somme des abonnements du mois, non une moyenne. La clé API se trouve dans Profile → API Key.",
+      "Con più valute, configura la chiave Fixer API in Settings → Fixer API Key. Il costo mensile è la somma degli abbonamenti del mese, non una media. La chiave API è in Profile → API Key."
+    ],
+    "yourspotify": [
+      "Find your API key under Settings > Account > Public token, click Generate if not yet generated, copy key after ?token=.",
+      "W Settings → Account → Public token kliknij Generate, jeśli tokenu jeszcze nie ma, i skopiuj klucz po ?token=.",
+      "Klicke unter Settings → Account → Public token auf Generate, falls kein Token vorliegt, und kopiere den Schlüssel nach ?token=.",
+      "En Settings → Account → Public token pulsa Generate si no existe un token y copia la clave tras ?token=.",
+      "Dans Settings → Account → Public token, cliquez sur Generate si aucun jeton n’existe, puis copiez la clé après ?token=.",
+      "In Settings → Account → Public token premi Generate se non hai un token, poi copia la chiave dopo ?token=."
+    ]
+  }
+}

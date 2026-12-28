@@ -147,19 +147,6 @@ function Content({ settings, weather, ...first }) {
           <main className={classNames("sp-family", !page.details && "sp-family-plain")}>
             <header>
               <h1>{page.name}</h1>
-              <FamilyTheme
-                key={page.slug}
-                page={page}
-                onTheme={(selected) =>
-                  mutate(
-                    (previous) => {
-                      const current = previous?.page ? previous : first;
-                      return { ...current, page: { ...current.page, theme: selected } };
-                    },
-                    { revalidate: false },
-                  )
-                }
-              />
               {page.clock && <Clock />}
               {weather.length > 0 && page.weather && (
                 <div className="sp-family-weather">
@@ -189,6 +176,21 @@ function Content({ settings, weather, ...first }) {
                 </section>
               ))}
             {groups.length === 0 && <p className="sp-family-empty">{text("familyEmpty")}</p>}
+            <footer className="sp-family-footer">
+              <FamilyTheme
+                key={page.slug}
+                page={page}
+                onTheme={(selected) =>
+                  mutate(
+                    (previous) => {
+                      const current = previous?.page ? previous : first;
+                      return { ...current, page: { ...current.page, theme: selected } };
+                    },
+                    { revalidate: false },
+                  )
+                }
+              />
+            </footer>
           </main>
         </div>
       </div>

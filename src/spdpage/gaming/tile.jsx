@@ -134,7 +134,7 @@ export default function GamingTile({
           </ul>
         </>
       )}
-      {data?.keyDays <= 7 && (
+      {Number.isFinite(data?.keyDays) && data.keyDays <= 7 && (
         <p className="gaming-note">
           {t(`${texts}.keyEnds`, { count: data.keyDays })} {newKey}
         </p>

@@ -83,7 +83,7 @@ docker compose up -d
 
 In Portainer: **Stacks > Add stack**, paste the file, use full paths instead of `./config` and `./icons`, then **Deploy the stack**.
 
-**3.** Open `http://192.168.1.10:2233`. At the bottom of the page, the pencil opens the editor and the gear opens the look and the language. The first change asks you to **choose an edit password: do it straight away**, because until then anyone who can open the page can set it.
+**3.** Open `http://192.168.1.10:2233`. At the bottom of the page, the pencil opens the editor and the gear opens the look and the language. The first change asks you to **choose an edit password**. Read the one-time setup code locally on the server with `docker exec spdpage cat /app/config/spdpage/setup-code` (use your container name), then enter the code and your chosen password in the first-use wizard. The code is not returned by the web API, is removed after setup, and is not needed for existing edit passwords or Homepage login.
 
 Without Compose:
 

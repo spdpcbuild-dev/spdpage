@@ -220,7 +220,7 @@
     },
     "tracearr": {
         "no_active": "No hay Streams activos",
-        "streams": "Streams",
+        "streams": "Transmisiones",
         "transcodes": "Transcodificaciones",
         "directplay": "Reproducción Directa",
         "bitrate": "Tasa de Bits"
@@ -264,7 +264,7 @@
         "upload": "Subida",
         "leech": "Descargando",
         "seed": "Semillas",
-        "complete": "Complete"
+        "complete": "Completado"
     },
     "qui": {
         "leech": "Sanguijuela",
@@ -273,7 +273,7 @@
         "upload": "Subir",
         "total": "Total",
         "errored": "Con error",
-        "ratio": "Ratio",
+        "ratio": "Relación",
         "freeSpace": "Libre"
     },
     "qnap": {
@@ -388,7 +388,7 @@
         "expires": "Caduca en",
         "never": "Nunca",
         "user": "Usuario",
-        "hostname": "Hostname",
+        "hostname": "Nombre del equipo",
         "name": "Nombre",
         "client_version": "Versión del cliente",
         "os": "OS",
@@ -475,7 +475,8 @@
         "numActiveSessions": "Sesiones",
         "numConnections": "Conexiones",
         "dataRelayed": "Retransmitido",
-        "transferRate": "Tasa"
+        "transferRate": "Tasa",
+        "bytesProxied": "Retransmitido"
     },
     "mastodon": {
         "user_count": "Usuarios",
@@ -493,7 +494,7 @@
         "status": "Estado",
         "up": "En línea",
         "down": "Fuera de línea",
-        "latency": "Latency"
+        "latency": "Latencia"
     },
     "miniflux": {
         "read": "Leer",
@@ -681,7 +682,7 @@
         "total": "Total"
     },
     "pangolin": {
-        "orgs": "Orgs",
+        "orgs": "Organizaciones",
         "sites": "Sitios",
         "resources": "Recursos",
         "targets": "Destinos",
@@ -767,7 +768,8 @@
         "down": "Sitios inactivos",
         "uptime": "Tiempo activo",
         "incident": "Incidencia",
-        "m": "m"
+        "m": "m",
+        "incidents": "Incidentes"
     },
     "atsumeru": {
         "series": "Series",
@@ -989,7 +991,9 @@
         "domains": "Dominios",
         "mailboxes": "Buzones de correo",
         "mails": "Correos",
-        "storage": "Almacenamiento"
+        "storage": "Almacenamiento",
+        "aliases": "Alias",
+        "quarantined": "En cuarentena"
     },
     "maintainerr": {
         "itemsHandled": "Elementos procesados",
@@ -1166,7 +1170,8 @@
         "suspended": "Suspendido"
     },
     "spoolman": {
-        "loading": "Cargando"
+        "loading": "Cargando",
+        "noSpools": "Sin bobinas"
     },
     "gitlab": {
         "groups": "Grupos",
@@ -1217,7 +1222,7 @@
         "unhealthy": "En mal estado",
         "unknown": "Desconocido",
         "servers": "Servidores",
-        "stacks": "Stacks",
+        "stacks": "Pilas",
         "containers": "Contenedores"
     },
     "filebrowser": {
@@ -1606,5 +1611,33 @@
         "problem_down": "El servidor RustDesk no responde en el puerto 21115.",
         "problem_denied": "El servidor no entendió la pregunta. Escribe su dirección en la red, no localhost.",
         "problem_key": "El servidor lo rechazó."
+    },
+    "ui": {
+        "error": "Error",
+        "configReason": "Motivo: «{{reason}}» en la línea {{line}}",
+        "checkLogs": "Consulta los registros para más detalles.",
+        "updateAvailable": "Actualización disponible",
+        "changeColor": "Cambiar color",
+        "somethingWrong": "Algo ha salido mal.",
+        "pingStatus": "Estado de ping",
+        "siteMonitorStatus": "Estado de supervisión del sitio",
+        "viewContainerStats": "Ver estadísticas del contenedor",
+        "viewProxmoxStats": "Ver estadísticas de Proxmox",
+        "loading": "Cargando…",
+        "noItemsFound": "No se encontraron elementos",
+        "itemsUnavailable": "No se pueden encontrar elementos",
+        "nameAndLabelRequired": "Se requieren las propiedades name y label",
+        "noDomains": "No se encontraron dominios",
+        "noBeszelItems": "La API de Beszel no devolvió elementos",
+        "noBeszelSystem": "No se encontró el sistema con ID {{id}}",
+        "noTorrentData": "No se recibieron datos de torrents",
+        "vehicleNotFound": "Vehículo no encontrado",
+        "widgetEvents": "Eventos"
+    },
+    "overseerr": {
+        "pending": "Pendiente",
+        "processing": "Procesando",
+        "approved": "Aprobado",
+        "available": "Disponible"
     }
 }

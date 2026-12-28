@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { MdBookmarkAdd, MdDns, MdWidgets } from "react-icons/md";
+import { useEffect, useRef, useState } from "react";
+import { MdArrowBack, MdBookmarkAdd, MdWidgets } from "react-icons/md";
 
 import { request } from "../context";
 import { useEditor } from "../editor-context";
@@ -7,15 +7,20 @@ import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
 import { BooleanField, Field, Select } from "./fields";
+import useMovePanel from "./move-panel";
 import Toggle from "./toggle";
 
 const url = "/api/spdpage/discovery";
 export const discoveryPendingKey = [url, "pending-count"];
 
+export const pendingCount = (data) =>
+  (data.pending?.length ?? 0) +
+  (data.widgetProposals ?? (data.notices ?? []).filter(({ proposal }) => Boolean(proposal))).length;
+
 export async function readPendingCount() {
   const result = await request(url);
   if (!result.ok) throw new Error("load");
-  return result.data.pending.length;
+  return pendingCount(result.data);
 }
 
 function ActionSection({ title, count, icon: Icon, children }) {
@@ -36,7 +41,7 @@ const json = (method, body) => ({
   body: JSON.stringify(body),
 });
 
-function WidgetProposal({ proposal, group, groups, run }) {
+function WidgetProposal({ proposal, group, groups, run, busy }) {
   const text = useText();
   const [section, setSection] = useState(group || "");
   const [selection, setSelection] = useState(groups.includes(group) ? group : "");
@@ -87,10 +92,10 @@ function WidgetProposal({ proposal, group, groups, run }) {
           ),
         )}
       <div className="sp-row">
-        <button type="submit" className="sp-button">
+        <button type="submit" className="sp-button" disabled={busy}>
           {text("discoveryAddWidget")}
         </button>
-        <button type="button" className="sp-button" onClick={() => run({ action: "rejectWidget" })}>
+        <button type="button" className="sp-button" disabled={busy} onClick={() => run({ action: "rejectWidget" })}>
           {text("reject")}
         </button>
       </div>
@@ -122,7 +127,7 @@ export default function DiscoveryView({ onPending }) {
   }, []);
 
   useEffect(() => {
-    if (info) onPending?.(info.pending.length);
+    if (info) onPending?.(pendingCount(info));
   }, [info, onPending]);
 
   const run = async (method, body) => {
@@ -136,7 +141,10 @@ export default function DiscoveryView({ onPending }) {
       } else {
         setInfo(response.data);
         setSettings(response.data.settings);
-        if (method === "POST") await editor.load();
+        if (method === "POST") {
+          await editor.refreshPage?.();
+          await editor.load();
+        }
       }
     } catch {
       setMessage("offline");
@@ -186,59 +194,6 @@ export default function DiscoveryView({ onPending }) {
         <p className="sp-alert" id="sp-discovery-source">
           {text("discoveryNoSource")}
         </p>
-      )}
-      {info.pending.length > 0 && (
-        <ActionSection title={text("discoveryPending")} count={info.pending.length} icon={MdBookmarkAdd}>
-          {info.pending.some(({ baseline }) => baseline) && (
-            <button
-              type="button"
-              className="sp-button sp-primary"
-              disabled={busy}
-              onClick={() => action({ action: "addAll" })}
-            >
-              {text("discoveryAddAll")}
-            </button>
-          )}
-          {info.pending.map(({ id, dns, address, metadata, available }) => (
-            <div className="sp-discovery-action-row" key={id}>
-              <div>
-                <b>{dns}</b>
-                <small>
-                  {address ?? text("none")}
-                  {metadata && ` · ${[metadata.host, metadata.stack, metadata.container].filter(Boolean).join(" / ")}`}
-                </small>
-              </div>
-              <button
-                type="button"
-                className="sp-button"
-                disabled={busy || (!available && Boolean(address))}
-                onClick={() => action({ action: "add", id })}
-              >
-                {text("discoveryAdd")}
-              </button>
-            </div>
-          ))}
-        </ActionSection>
-      )}
-      {info.conversions.length > 0 && (
-        <ActionSection title={text("discoveryConversions")} count={info.conversions.length} icon={MdDns}>
-          {info.conversions.map((entry) => (
-            <div key={`${entry.id}-${entry.kind}-${entry.group}-${entry.name}`} className="sp-discovery-action-row">
-              <div>
-                <b>{entry.name}</b>
-                <small>→ {entry.dns}</small>
-              </div>
-              <button
-                type="button"
-                className="sp-button"
-                disabled={busy}
-                onClick={() => action({ action: "convert", ...entry })}
-              >
-                {text("save")}
-              </button>
-            </div>
-          ))}
-        </ActionSection>
       )}
       <form
         onSubmit={(event) => {
@@ -298,7 +253,7 @@ export default function DiscoveryView({ onPending }) {
         </p>
       )}
       {info.notices.length > 0 && <h3>{text("alerts")}</h3>}
-      {info.notices.map(({ id, name, group, proposal, url: bookmarkUrl }) => (
+      {info.notices.map(({ id, name, group, url: bookmarkUrl }) => (
         <div className="sp-help" key={id}>
           <b>
             {text("discoveryAdded")}: {name} · {group}
@@ -315,23 +270,6 @@ export default function DiscoveryView({ onPending }) {
               >
                 {text("discoveryChangeGroup")}
               </button>
-            </div>
-          )}
-          {proposal && (
-            <div className="sp-discovery-widget-proposal">
-              <h4>
-                <MdWidgets aria-hidden="true" />
-                {text("discoveryAddWidget")}
-              </h4>
-              <WidgetProposal
-                key={proposal.url}
-                proposal={proposal}
-                group={info.settings.widgetGroup}
-                groups={(editor.data?.services ?? [])
-                  .filter(({ group: section }) => section)
-                  .map(({ name: section }) => section)}
-                run={(body) => action({ ...body, id })}
-              />
             </div>
           )}
         </div>
@@ -356,5 +294,181 @@ export default function DiscoveryView({ onPending }) {
         </details>
       )}
     </>
+  );
+}
+
+// A separate window, not a second settings page. Only this panel owns its geometry.
+export function DiscoveryProposalWindow({ onClose, onPending }) {
+  const text = useText();
+  const editor = useEditor();
+  const { load } = editor;
+  const panel = useRef(null);
+  const place = useMovePanel(panel, true, "spdpage-proposals");
+  const [info, setInfo] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    panel.current?.focus();
+  }, []);
+  useEffect(() => {
+    if (busy) return undefined;
+    let alive = true;
+    const refresh = async () => {
+      try {
+        const result = await request(url);
+        if (result.status === 401) {
+          if (alive) setInfo(null);
+          await load?.();
+          return;
+        }
+        if (!result.ok) throw new Error("load");
+        if (alive) {
+          setInfo(result.data);
+          setMessage((previous) => (previous === "offline" ? "" : previous));
+        }
+      } catch {
+        if (alive) setMessage("offline");
+      }
+    };
+    void refresh();
+    const timer = setInterval(refresh, 30000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [busy, load]);
+  useEffect(() => {
+    if (info) onPending?.(pendingCount(info));
+  }, [info, onPending]);
+
+  const action = async (body) => {
+    if (busy || !info) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await request(url, json("POST", { ...body, revision: info.revision }));
+      if (!response.ok) {
+        setMessage(response.data?.error === "changed" ? "errChanged" : "errWrite");
+        if (response.status === 401) {
+          setInfo(null);
+          await load?.();
+        }
+      } else {
+        setInfo(response.data);
+        await editor.refreshPage?.();
+        await editor.load();
+      }
+    } catch {
+      setMessage("offline");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const pending = info?.pending ?? [];
+  const widgets = info?.widgetProposals ?? (info?.notices ?? []).filter(({ proposal }) => proposal);
+  const groups = (editor.data?.services ?? []).filter(({ group }) => group).map(({ name }) => name);
+  return (
+    <aside
+      className="sp-panel sp-discovery-proposals"
+      {...place.look}
+      role="dialog"
+      aria-label={text("discoveryProposals")}
+      aria-busy={busy || (!info && !message)}
+      tabIndex={-1}
+      ref={panel}
+      onKeyDown={(event) => {
+        event.stopPropagation();
+        if (event.key === "Escape") onClose();
+      }}
+    >
+      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
+        <button type="button" className="sp-button sp-square" aria-label={text("back")} onClick={onClose}>
+          <MdArrowBack aria-hidden="true" />
+        </button>
+        <h2>{text("discoveryProposals")}</h2>
+      </div>
+      <div className="sp-panel-scroll">
+        {message && (
+          <p role="alert" className="sp-alert">
+            {text(message)}
+          </p>
+        )}
+        {!info && !message && <p role="status">{text("discoveryLoading")}</p>}
+        {info && (
+          <div className="sp-discovery-columns">
+            <div className="sp-discovery-column">
+              <ActionSection title={text("discoveryBookmarkProposals")} count={pending.length} icon={MdBookmarkAdd}>
+                {!pending.length && <p className="sp-hint">{text("discoveryNoProposals")}</p>}
+                {pending.some(({ baseline }) => baseline) && (
+                  <button
+                    type="button"
+                    className="sp-button sp-primary"
+                    disabled={busy || info.configured === false || info.settings?.enabled === false}
+                    onClick={() => action({ action: "addAll" })}
+                  >
+                    {text("discoveryAddAll")}
+                  </button>
+                )}
+                {pending.map(({ id, dns, address, metadata, available }) => (
+                  <div className="sp-discovery-action-row" key={id}>
+                    <div>
+                      <b>{dns}</b>
+                      <small>
+                        {address ?? text("none")}
+                        {metadata &&
+                          ` · ${[metadata.host, metadata.stack, metadata.container].filter(Boolean).join(" / ")}`}
+                      </small>
+                    </div>
+                    <button
+                      type="button"
+                      className="sp-button"
+                      disabled={
+                        busy ||
+                        info.configured === false ||
+                        info.settings?.enabled === false ||
+                        (!available && Boolean(address))
+                      }
+                      onClick={() => action({ action: "add", id })}
+                    >
+                      {text("discoveryAdd")}
+                    </button>
+                  </div>
+                ))}
+              </ActionSection>
+            </div>
+            <div className="sp-discovery-column">
+              <ActionSection title={text("discoveryWidgetProposals")} count={widgets.length} icon={MdWidgets}>
+                {!widgets.length && <p className="sp-hint">{text("discoveryNoProposals")}</p>}
+                {widgets.map(({ id, name, proposal }) => (
+                  <div className="sp-discovery-widget-proposal" key={id}>
+                    <h4>{name}</h4>
+                    <WidgetProposal
+                      key={proposal.url}
+                      proposal={proposal}
+                      group={info.settings.widgetGroup}
+                      groups={groups}
+                      busy={busy}
+                      run={(body) => action({ ...body, id })}
+                    />
+                  </div>
+                ))}
+              </ActionSection>
+            </div>
+          </div>
+        )}
+      </div>
+      {place.floating &&
+        ["l", "r", "b", "lb", "rb"].map((edge) => (
+          <i
+            key={edge}
+            className="sp-stretch"
+            data-edge={edge}
+            title={text("stretch")}
+            aria-hidden="true"
+            onPointerDown={place.resize(edge)}
+          />
+        ))}
+    </aside>
   );
 }

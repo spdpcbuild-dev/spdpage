@@ -186,9 +186,12 @@ export function AppearanceProvider({ initial, children }) {
   );
 
   const enterPassword = useCallback(
-    async (password, create) => {
+    async (password, create, code) => {
       try {
-        const result = await request("/api/spdpage/session", json("POST", { password, create }));
+        const result = await request(
+          "/api/spdpage/session",
+          json("POST", { password, create, ...(create && { code }) }),
+        );
         if (!result.ok) return result.data.result ?? "offline";
         setAccess("open");
         if (latest.current !== stored.current) await save();

@@ -6,6 +6,7 @@ import ServicesGroup from "components/services/group";
 import Tab, { slugifyAndEncode } from "components/tab";
 import Revalidate from "components/toggles/revalidate";
 import Widget from "components/widgets/widget";
+import { useTranslation } from "next-i18next/pages";
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -14,6 +15,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { BiError } from "react-icons/bi";
 import Backdrop from "spdpage/components/backdrop";
 import Bar from "spdpage/components/bar";
+import { BookmarkEditSwitch, useBookmarkEditing } from "spdpage/components/bookmark-controls";
 import { AppVersion, EditButton, SettingsButton } from "spdpage/components/footer";
 import HeaderRow from "spdpage/components/header-row";
 import { useHosts } from "spdpage/components/hosts";
@@ -57,6 +59,7 @@ export const getServerSideProps = withPageAuth(async () => {
 });
 
 function Index({ initialSettings, fallback }) {
+  const { t } = useTranslation();
   const windowFocused = useWindowFocus();
   const [stale, setStale] = useState(false);
   const { data: errorsData } = useSWR("/api/validate");
@@ -98,7 +101,7 @@ function Index({ initialSettings, fallback }) {
           <div className="basis-1/2 bg-theme-500 dark:bg-theme-600 text-theme-600 dark:text-theme-300 m-2 rounded-md font-mono shadow-md border-4 border-transparent">
             <div className="bg-rose-200 text-rose-800 dark:text-rose-200 dark:bg-rose-800 p-2 rounded-md font-bold">
               <BiError className="float-right w-6 h-6" />
-              Error
+              {t("ui.error")}
             </div>
             <div className="p-2 text-theme-100 dark:text-theme-200">
               <pre className="opacity-50 font-bold pb-2">{validateError}</pre>
@@ -132,9 +135,12 @@ function Index({ initialSettings, fallback }) {
               </div>
               <div className="p-2 text-theme-100 dark:text-theme-200">
                 <pre className="opacity-50 font-bold pb-2">
-                  Reason: &quot;{error.reason}&quot; at line {error.mark?.line}
+                  {t("ui.configReason", {
+                    reason: error.reason,
+                    line: error.mark?.line,
+                  })}
                 </pre>
-                <pre className="font-italic">Check logs for details.</pre>
+                <pre className="font-italic">{t("ui.checkLogs")}</pre>
               </div>
             </div>
           ))}
@@ -192,6 +198,7 @@ function Home({ initialSettings }) {
   // What is meant only for a page of the family is not shown here.
   const services = useMemo(() => forMain(everyService), [everyService]);
   const bookmarks = useMemo(() => forMain(everyBookmark), [everyBookmark]);
+  const classicEdit = useBookmarkEditing(!spdpage.active && bookmarks.length > 0, activeTab ?? "classic");
   const { data: allWidgets } = useSWR("/api/widgets");
   // The host panel shows what these two show.
   const drawnElsewhere = [
@@ -289,6 +296,7 @@ function Home({ initialSettings }) {
 
     const serviceGroups = services?.filter(tabGroupFilter).filter(undefinedGroupFilter);
     const bookmarkGroups = bookmarks.filter(tabGroupFilter).filter(undefinedGroupFilter);
+    const firstLayoutBookmark = layoutGroups.find((group) => group.bookmarks);
 
     return (
       <>
@@ -321,28 +329,38 @@ function Home({ initialSettings }) {
         )}
         {!spdpage.active && layoutGroups.length > 0 && (
           <div key="layoutGroups" id="layout-groups" className="flex flex-wrap m-4 sm:m-8 sm:mt-4 items-start mb-2">
-            {layoutGroups.map((group) =>
-              group.services ? (
-                <ServicesGroup
-                  key={group.name}
-                  group={group}
-                  layout={settings.layout?.[group.name]}
-                  maxGroupColumns={settings.fiveColumns ? 5 : settings.maxGroupColumns}
-                  disableCollapse={settings.disableCollapse}
-                  useEqualHeights={settings.useEqualHeights}
-                  groupsInitiallyCollapsed={settings.groupsInitiallyCollapsed}
-                />
-              ) : (
-                <BookmarksGroup
-                  key={group.name}
-                  bookmarks={group}
-                  layout={settings.layout?.[group.name]}
-                  disableCollapse={settings.disableCollapse}
-                  maxGroupColumns={settings.maxBookmarkGroupColumns ?? settings.maxGroupColumns}
-                  groupsInitiallyCollapsed={settings.groupsInitiallyCollapsed}
-                  bookmarksStyle={settings.bookmarksStyle}
-                />
-              ),
+            {layoutGroups.flatMap((group) =>
+              group.services
+                ? [
+                    <ServicesGroup
+                      key={group.name}
+                      group={group}
+                      layout={settings.layout?.[group.name]}
+                      maxGroupColumns={settings.fiveColumns ? 5 : settings.maxGroupColumns}
+                      disableCollapse={settings.disableCollapse}
+                      useEqualHeights={settings.useEqualHeights}
+                      groupsInitiallyCollapsed={settings.groupsInitiallyCollapsed}
+                    />,
+                  ]
+                : [
+                    ...(group === firstLayoutBookmark && classicEdit.allowed
+                      ? [
+                          <div key="classic-bookmark-edit" className="w-full">
+                            <BookmarkEditSwitch edit={classicEdit} />
+                          </div>,
+                        ]
+                      : []),
+                    <BookmarksGroup
+                      key={group.name}
+                      bookmarks={group}
+                      layout={settings.layout?.[group.name]}
+                      disableCollapse={settings.disableCollapse}
+                      maxGroupColumns={settings.maxBookmarkGroupColumns ?? settings.maxGroupColumns}
+                      groupsInitiallyCollapsed={settings.groupsInitiallyCollapsed}
+                      bookmarksStyle={settings.bookmarksStyle}
+                      bookmarkEdit={classicEdit}
+                    />,
+                  ],
             )}
           </div>
         )}
@@ -362,6 +380,11 @@ function Home({ initialSettings }) {
         )}
         {!spdpage.active && bookmarkGroups?.length > 0 && (
           <div key="bookmarks" id="bookmarks" className="flex flex-wrap m-4 sm:m-8 sm:mt-4 items-start mb-2">
+            {!firstLayoutBookmark && classicEdit.allowed && (
+              <div className="w-full">
+                <BookmarkEditSwitch edit={classicEdit} />
+              </div>
+            )}
             {bookmarkGroups.map((group) => (
               <BookmarksGroup
                 key={group.name}
@@ -371,13 +394,14 @@ function Home({ initialSettings }) {
                 maxGroupColumns={settings.maxBookmarkGroupColumns ?? settings.maxGroupColumns}
                 groupsInitiallyCollapsed={settings.groupsInitiallyCollapsed}
                 bookmarksStyle={settings.bookmarksStyle}
+                bookmarkEdit={classicEdit}
               />
             ))}
           </div>
         )}
       </>
     );
-  }, [hosts, spdpage.active, tabs, activeTab, services, bookmarks, settings, initialSettings.layout]);
+  }, [hosts, spdpage.active, tabs, activeTab, services, bookmarks, settings, initialSettings.layout, classicEdit]);
 
   return (
     <>

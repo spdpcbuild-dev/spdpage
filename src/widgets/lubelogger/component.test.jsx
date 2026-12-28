@@ -95,6 +95,6 @@ describe("widgets/lubelogger/component", () => {
     });
 
     expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
-    expect(screen.getByText("Vehicle not found")).toBeInTheDocument();
+    expect(screen.getByText("ui.vehicleNotFound")).toBeInTheDocument();
   });
 });

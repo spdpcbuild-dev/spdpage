@@ -131,7 +131,7 @@ describe("components/services/item", () => {
     expect(screen.getByTestId("ping")).toBeInTheDocument();
     expect(screen.getByTestId("site-monitor")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "View container stats" }));
+    fireEvent.click(screen.getByRole("button", { name: "ui.viewContainerStats" }));
     expect(screen.getByTestId("docker-widget")).toBeInTheDocument();
 
     expect(screen.getAllByTestId("service-widget")).toHaveLength(2);
@@ -180,7 +180,7 @@ describe("components/services/item", () => {
       { settings: { showStats: false, statusStyle: "basic" } },
     );
 
-    const btn = screen.getByRole("button", { name: "View container stats" });
+    const btn = screen.getByRole("button", { name: "ui.viewContainerStats" });
     fireEvent.click(btn);
     expect(screen.getByTestId("docker-widget")).toBeInTheDocument();
 

@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   page:
+    if: github.repository == 'spdpcbuild-dev/spdpage' && github.ref == 'refs/heads/latest'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -43,6 +44,10 @@ jobs:
           node-version: 24
       - run: npm ci && npm run build
         working-directory: website
+      - name: Include verified RC announcement without RC application code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release-policy.py pages --directory website/dist
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

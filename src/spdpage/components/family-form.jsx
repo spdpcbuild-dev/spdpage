@@ -1,11 +1,12 @@
 // Simple pages for the people at home: their list, and one page with the switches of all tiles.
 import { useState } from "react";
-import { MdAdd, MdArrowDownward, MdArrowUpward, MdEdit, MdOpenInNew, MdUpload } from "react-icons/md";
+import { MdAdd, MdArrowDownward, MdArrowUpward, MdDownload, MdEdit, MdOpenInNew, MdUpload } from "react-icons/md";
 import useSWR, { useSWRConfig } from "swr";
 
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import { familyKey, newPage, ordered, pagesOf, slugOf } from "../family";
+import { downloadWindowsShortcut } from "../family-shortcut";
 import useText from "../text";
 
 import { IconField } from "./editor-panel";
@@ -292,6 +293,7 @@ export function FamilyForm({ entry, onFamily, onBack }) {
   const [page, setPage] = useState(entry ?? newPage);
   const [typed, setTyped] = useState(Boolean(entry)); // an address of one's own is never replaced
   const [uploads, setUploads] = useState([]);
+  const [shortcutError, setShortcutError] = useState(false);
   const lists = [...listOf("services", data.services), ...listOf("bookmarks", data.bookmarks)];
   const [read, setRead] = useState(data.revision);
   const [marks, setMarks] = useState(() => marksOf(lists, entry?.slug));
@@ -340,10 +342,29 @@ export function FamilyForm({ entry, onFamily, onBack }) {
   return (
     <form onSubmit={save}>
       {entry && (
-        <a className="sp-button" href={`/${entry.slug}`} target="_blank" rel="noreferrer">
-          <MdOpenInNew />
-          {text("familyOpen")} /{entry.slug}
-        </a>
+        <div className="sp-row">
+          <a className="sp-button" href={`/${entry.slug}`} target="_blank" rel="noreferrer">
+            <MdOpenInNew />
+            {text("familyOpen")} /{entry.slug}
+          </a>
+          <button
+            type="button"
+            className="sp-button"
+            onClick={() => {
+              try {
+                downloadWindowsShortcut(window.location.origin, entry.slug);
+                setShortcutError(false);
+              } catch {
+                setShortcutError(true);
+              }
+            }}
+          >
+            <MdDownload />
+            {text("familyShortcut")}
+          </button>
+          <small>{text("familyShortcutHelp")}</small>
+          {shortcutError && <p role="alert">{text("familyShortcutError")}</p>}
+        </div>
       )}
       <Field
         label={text("name")}

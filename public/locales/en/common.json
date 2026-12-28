@@ -374,14 +374,14 @@
         "namespaces": "Namespaces"
     },
     "suwayomi": {
-      "download": "Downloaded",
-      "nondownload": "Non-Downloaded",
-      "read": "Read",
-      "unread": "Unread",
-      "downloadedread": "Downloaded & Read",
-      "downloadedunread": "Downloaded & Unread",
-      "nondownloadedread": "Non-Downloaded & Read",
-      "nondownloadedunread": "Non-Downloaded & Unread"
+        "download": "Downloaded",
+        "nondownload": "Non-Downloaded",
+        "read": "Read",
+        "unread": "Unread",
+        "downloadedread": "Downloaded & Read",
+        "downloadedunread": "Downloaded & Unread",
+        "nondownloadedread": "Non-Downloaded & Read",
+        "nondownloadedunread": "Non-Downloaded & Unread"
     },
     "tailscale": {
         "address": "Address",
@@ -475,7 +475,8 @@
         "numActiveSessions": "Sessions",
         "numConnections": "Connections",
         "dataRelayed": "Relayed",
-        "transferRate": "Rate"
+        "transferRate": "Rate",
+        "bytesProxied": "Relayed"
     },
     "mastodon": {
         "user_count": "Users",
@@ -767,7 +768,8 @@
         "down": "Sites Down",
         "uptime": "Uptime",
         "incident": "Incident",
-        "m": "m"
+        "m": "m",
+        "incidents": "Incidents"
     },
     "atsumeru": {
         "series": "Series",
@@ -928,7 +930,7 @@
         "ping": "Ping"
     },
     "urbackup": {
-        "ok" : "Ok",
+        "ok": "Ok",
         "errored": "Errors",
         "noRecent": "Out of Date",
         "totalUsed": "Used Storage"
@@ -986,43 +988,45 @@
         "totalfilesize": "Total Size"
     },
     "mailcow": {
-      "domains": "Domains",
-      "mailboxes": "Mailboxes",
-      "mails": "Mails",
-      "storage": "Storage"
+        "domains": "Domains",
+        "mailboxes": "Mailboxes",
+        "mails": "Mails",
+        "storage": "Storage",
+        "aliases": "Aliases",
+        "quarantined": "Quarantined"
     },
     "maintainerr": {
-      "itemsHandled": "Items Handled",
-      "episodesHandled": "Episodes Handled",
-      "moviesHandled": "Movies Handled",
-      "showsHandled": "Shows Handled",
-      "seasonsHandled": "Seasons Handled",
-      "reclaimable": "Reclaimable",
-      "movieReclaimable": "Movie Reclaimable",
-      "showReclaimable": "Show Reclaimable",
-      "totalCapacity": "Total Capacity"
+        "itemsHandled": "Items Handled",
+        "episodesHandled": "Episodes Handled",
+        "moviesHandled": "Movies Handled",
+        "showsHandled": "Shows Handled",
+        "seasonsHandled": "Seasons Handled",
+        "reclaimable": "Reclaimable",
+        "movieReclaimable": "Movie Reclaimable",
+        "showReclaimable": "Show Reclaimable",
+        "totalCapacity": "Total Capacity"
     },
     "netbird": {
-      "online": "Online Peers",
-      "users": "Users",
-      "login_expired": "Login Expired"
+        "online": "Online Peers",
+        "users": "Users",
+        "login_expired": "Login Expired"
     },
     "netdata": {
-      "warnings": "Warnings",
-      "criticals": "Criticals"
+        "warnings": "Warnings",
+        "criticals": "Criticals"
     },
     "ntfy": {
-      "title": "Title",
-      "priority": "Priority",
-      "lastReceived": "Last Received",
-      "message": "Message",
-      "tags": "Tags",
-      "none": "None",
-      "min": "Min",
-      "low": "Low",
-      "default": "Default",
-      "high": "High",
-      "urgent": "Urgent"
+        "title": "Title",
+        "priority": "Priority",
+        "lastReceived": "Last Received",
+        "message": "Message",
+        "tags": "Tags",
+        "none": "None",
+        "min": "Min",
+        "low": "Low",
+        "default": "Default",
+        "high": "High",
+        "urgent": "Urgent"
     },
     "plantit": {
         "events": "Events",
@@ -1031,10 +1035,10 @@
         "species": "Species"
     },
     "gitea": {
-      "notifications": "Notifications",
-      "issues": "Issues",
-      "pulls": "Pull Requests",
-      "repositories": "Repositories"
+        "notifications": "Notifications",
+        "issues": "Issues",
+        "pulls": "Pull Requests",
+        "repositories": "Repositories"
     },
     "stash": {
         "scenes": "Scenes",
@@ -1104,56 +1108,56 @@
         "tags": "Tags"
     },
     "zabbix": {
-      "unclassified": "Not classified",
-      "information": "Information",
-      "warning": "Warning",
-      "average": "Average",
-      "high": "High",
-      "disaster": "Disaster"
+        "unclassified": "Not classified",
+        "information": "Information",
+        "warning": "Warning",
+        "average": "Average",
+        "high": "High",
+        "disaster": "Disaster"
     },
     "lubelogger": {
-      "vehicle": "Vehicle",
-      "vehicles": "Vehicles",
-      "serviceRecords": "Service Records",
-      "reminders": "Reminders",
-      "nextReminder": "Next Reminder",
-      "none": "None"
+        "vehicle": "Vehicle",
+        "vehicles": "Vehicles",
+        "serviceRecords": "Service Records",
+        "reminders": "Reminders",
+        "nextReminder": "Next Reminder",
+        "none": "None"
     },
     "vikunja": {
-      "projects": "Active Projects",
-      "tasks7d": "Tasks Due This Week",
-      "tasksOverdue": "Overdue Tasks",
-      "tasksInProgress": "Tasks In Progress"
+        "projects": "Active Projects",
+        "tasks7d": "Tasks Due This Week",
+        "tasksOverdue": "Overdue Tasks",
+        "tasksInProgress": "Tasks In Progress"
     },
     "headscale": {
-      "name": "Name",
-      "address": "Address",
-      "last_seen": "Last Seen",
-      "status": "Status",
-      "online": "Online",
-      "offline": "Offline"
+        "name": "Name",
+        "address": "Address",
+        "last_seen": "Last Seen",
+        "status": "Status",
+        "online": "Online",
+        "offline": "Offline"
     },
     "beszel": {
-      "name": "Name",
-      "systems": "Systems",
-      "up": "Up",
-      "down": "Down",
-      "paused": "Paused",
-      "pending": "Pending",
-      "status": "Status",
-      "updated": "Updated",
-      "cpu": "CPU",
-      "memory": "MEM",
-      "disk": "Disk",
-      "network": "NET",
-      "temp": "Temp",
-      "load": "Load",
-      "gpu": "GPU",
-      "uptime": "Uptime",
-      "services": "Services",
-      "updates": "Updates",
-      "battery": "Battery",
-      "agent": "Agent"
+        "name": "Name",
+        "systems": "Systems",
+        "up": "Up",
+        "down": "Down",
+        "paused": "Paused",
+        "pending": "Pending",
+        "status": "Status",
+        "updated": "Updated",
+        "cpu": "CPU",
+        "memory": "MEM",
+        "disk": "Disk",
+        "network": "NET",
+        "temp": "Temp",
+        "load": "Load",
+        "gpu": "GPU",
+        "uptime": "Uptime",
+        "services": "Services",
+        "updates": "Updates",
+        "battery": "Battery",
+        "agent": "Agent"
     },
     "argocd": {
         "apps": "Apps",
@@ -1166,7 +1170,8 @@
         "suspended": "Suspended"
     },
     "spoolman": {
-        "loading": "Loading"
+        "loading": "Loading",
+        "noSpools": "No spools"
     },
     "gitlab": {
         "groups": "Groups",
@@ -1177,8 +1182,8 @@
     "apcups": {
         "status": "Status",
         "load": "Load",
-        "bcharge":"Battery Charge",
-        "timeleft":"Time Left"
+        "bcharge": "Battery Charge",
+        "timeleft": "Time Left"
     },
     "karakeep": {
         "bookmarks": "Bookmarks",
@@ -1263,9 +1268,9 @@
         "bytes_added_30": "Bytes Added"
     },
     "yourspotify": {
-      "songs": "Songs",
-      "time":  "Time",
-      "artists": "Artists"
+        "songs": "Songs",
+        "time": "Time",
+        "artists": "Artists"
     },
     "arcane": {
         "containers": "Containers",
@@ -1606,5 +1611,33 @@
         "problem_down": "The RustDesk server does not answer on port 21115.",
         "problem_denied": "The server did not understand the question. Enter its address in the network, not localhost.",
         "problem_key": "The server refused."
+    },
+    "ui": {
+        "error": "Error",
+        "configReason": "Reason: \"{{reason}}\" at line {{line}}",
+        "checkLogs": "Check logs for details.",
+        "updateAvailable": "Update Available",
+        "changeColor": "Change color",
+        "somethingWrong": "Something went wrong.",
+        "pingStatus": "Ping status",
+        "siteMonitorStatus": "Site monitor status",
+        "viewContainerStats": "View container stats",
+        "viewProxmoxStats": "View Proxmox stats",
+        "loading": "Loading...",
+        "noItemsFound": "No items found",
+        "itemsUnavailable": "Unable to find items",
+        "nameAndLabelRequired": "Name and label properties are required",
+        "noDomains": "No domains found",
+        "noBeszelItems": "No items returned from beszel API",
+        "noBeszelSystem": "System with id {{id}} not found",
+        "noTorrentData": "No torrent data returned",
+        "vehicleNotFound": "Vehicle not found",
+        "widgetEvents": "Events"
+    },
+    "overseerr": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "approved": "Approved",
+        "available": "Available"
     }
 }

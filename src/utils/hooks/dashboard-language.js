@@ -15,7 +15,11 @@ export default function useDashboardLanguage(configuredLanguage) {
       if (!i18n?.changeLanguage) return;
       const bundle = i18n.getResourceBundle?.(language, "common");
       // A partial/empty bundle must not be mistaken for a loaded language.
-      if (i18n.getResourceBundle && !bundle?.hbm && /^[a-zA-Z]{2,3}(?:-[a-zA-Z]{2,8})?$/.test(language)) {
+      if (
+        i18n.getResourceBundle &&
+        (!bundle?.hbm || !bundle?.ui) &&
+        /^[a-zA-Z]{2,3}(?:-[a-zA-Z]{2,8})?$/.test(language)
+      ) {
         try {
           const response = await fetch(`/locales/${encodeURIComponent(language)}/common.json`, {
             signal: controller.signal,

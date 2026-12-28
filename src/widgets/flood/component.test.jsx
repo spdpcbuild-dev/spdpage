@@ -35,7 +35,7 @@ describe("widgets/flood/component", () => {
     });
 
     expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
-    expect(screen.getByText("No torrent data returned")).toBeInTheDocument();
+    expect(screen.getByText("ui.noTorrentData")).toBeInTheDocument();
   });
 
   it("renders computed leech/seed counts and up/down rates", () => {

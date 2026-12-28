@@ -35,7 +35,7 @@ export default function Component({ service }) {
 
   if (vehicleID) {
     if (vehicleInfo.length === 0) {
-      error = { message: "Vehicle not found" };
+      error = { message: t("ui.vehicleNotFound") };
       return <Container service={service} error={error} />;
     }
 

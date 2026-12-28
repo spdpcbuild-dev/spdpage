@@ -295,7 +295,7 @@ describe("discovery with YAML files", () => {
 });
 
 describe("discovery safeguards", () => {
-  it("proposes DNS conversion for a direct IP bookmark without creating a duplicate or replacing its note", async () => {
+  it("does not propose DNS conversion or duplicate a direct IP bookmark", async () => {
     const { saveDiscovery, scanDiscovery, discoveryAction } = await import("./discovery");
     writeFileSync(
       configPath("bookmarks.yaml"),
@@ -304,13 +304,26 @@ describe("discovery safeguards", () => {
     saveDiscovery({ enabled: true });
     const first = await scanDiscovery(Date.now(), { force: true, addAll: true });
     expect(first.pending).toEqual([]);
-    expect(first.conversions).toHaveLength(1);
+    expect(first).not.toHaveProperty("conversions");
     expect(first.notices).toEqual([]);
     expect(raw("bookmarks.yaml")).not.toContain("https://photos");
-    await discoveryAction({ action: "convert", ...first.conversions[0], revision: first.revision });
-    expect(raw("bookmarks.yaml")).toContain(`Backup · 127.0.0.1:${port}`);
-    expect(raw("bookmarks.yaml")).toContain("https://photos.example.test");
-    expect((await scanDiscovery(Date.now(), { force: true })).conversions).toEqual([]);
+    const before = raw("bookmarks.yaml");
+    const routeBefore = raw("caddy.json");
+    const record = Object.keys(JSON.parse(raw("spdpage/discovery-state.json")).records)[0];
+    await expect(
+      discoveryAction({
+        action: "convert",
+        id: record,
+        kind: "bookmarks",
+        group: "Manual",
+        name: "Photos",
+        revision: first.revision,
+      }),
+    ).rejects.toThrow();
+    expect(raw("bookmarks.yaml")).toBe(before);
+    expect(raw("bookmarks.yaml")).toContain("comment: Backup");
+    expect(raw("caddy.json")).toBe(routeBefore);
+    expect(await scanDiscovery(Date.now(), { force: true })).not.toHaveProperty("conversions");
   });
 
   it("reports incomplete scans and a monitored host outage without leaking the endpoint in history", async () => {

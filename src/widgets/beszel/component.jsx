@@ -22,11 +22,11 @@ export default function Component({ service: configuredService }) {
   let finalError = systemsError;
 
   if (systems && !systems.items) {
-    finalError = { message: "No items returned from beszel API" };
+    finalError = { message: t("ui.noBeszelItems") };
   } else if (systems && systems.items && systemId) {
     system = systems.items.find((item) => item.id === systemId || item.name === systemId);
     if (!system) {
-      finalError = { message: `System with id ${systemId} not found` };
+      finalError = { message: t("ui.noBeszelSystem", { id: systemId }) };
     }
   }
 
