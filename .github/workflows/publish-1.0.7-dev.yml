@@ -1,0 +1,35 @@
+name: Publish approved 1.0.7-dev prerelease
+on:
+  push:
+    branches: [release-dev-1.0.7]
+    paths: ['.github/workflows/publish-1.0.7-dev.yml']
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'spdpcbuild-dev/spdpage' && github.ref == 'refs/heads/release-dev-1.0.7'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the tested source and manifest, then publish the authorized dev release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: 0192dfe062d9a6293fc1004f2ee4d75558104ecd
+          IMAGE: ghcr.io/spdpcbuild-dev/spdpage
+          DIGEST: sha256:5d37f22faa3e6aecb3b6ec2694d9e5ab3b06c9fe82e4978b4f9305e1e7892d0f
+          RUN: '52387006045'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .head_sha)" = "$SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .conclusion)" = success
+          actual=$(docker buildx imagetools inspect "$IMAGE:1.0.7-dev" | awk '/^Digest:/ {print $2; exit}')
+          test "$actual" = "$DIGEST"
+          gh release create 1.0.7-dev --target "$SHA" --title "SPDpage v1.0.7-dev" --prerelease --latest=false --notes-file .github/dev-release-1.0.7.md
+          gh release view 1.0.7-dev --json url,isPrerelease,isDraft,tagName
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/1.0.7-dev" --jq .object.sha)" = "$SHA"
