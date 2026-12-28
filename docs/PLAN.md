@@ -173,7 +173,7 @@ Stan zapisany 28.12.2026. Przed kontynuacją pobrać aktualny `origin/dev`, spra
 **Kod wdrożony na dev (nie jest to automatycznie potwierdzenie odbioru na NASTY):**
 
 - A15: geometria okien ustawień i edycji; SPDnote z PIN, autozapisem, kolorami, edytorem oraz drugą iteracją desktop/mobile (PR #5/#6); motyw strony domownika zapisany na serwerze per strona (PR #7). Ostatni zweryfikowany obraz kodu PR #7: `1ca32c01fe690130e947c1467f1b8ac933bf0bf0`; 2397/2397 testów, AMD64/ARM64 i publikacja poprawne, szczegóły w statusie powyżej.
-- A18/A19: wykrywanie istniejących DNS z Caddy (plik JSON tylko do odczytu), dodawanie i edycja zakładek, grupy, widgety, powiadomienia i mechanizmy czyszczenia/odzyskiwania; bez sugerowania nowych DNS. Sprawdzić na obu hostach; nie włączać czyszczenia przy niepełnym skanie.
+- A18/A19: wykrywanie Caddy (plik JSON tylko do odczytu), dodawanie i edycja zakładek, grupy, widgety, powiadomienia i mechanizmy czyszczenia/odzyskiwania. Usunięcie propozycji nowych DNS oraz nowy układ i suwak są **wymaganiami oczekującymi**, nie wdrożonym kodem. Sprawdzić na obu hostach; nie włączać czyszczenia przy niepełnym skanie.
 - A20: poprawiona zmiana języka widgetów/HBM w sześciu językach, do pełnego audytu.
 
 **Bieżąca poprawka / otwarte zgłoszenia:**
@@ -195,6 +195,8 @@ Stan zapisany 28.12.2026. Przed kontynuacją pobrać aktualny `origin/dev`, spra
 6. A03/A04: pełna regresja, wydajność, bezpieczeństwo, dokumentacja PL/EN i testy wydania; DEV FINISH najwcześniej 13.01.2027, bez automatycznego awansu na beta.
 
 **Wdrożenie i handoff:** każdorazowo zapisać dokładny SHA, PR, rzeczywiste wyniki CI i odbiór w tym dokumencie, rozdzielając stan kodu od instalacji na urządzeniach. Za każdym razem dostarczyć jeden gotowy blok budowy **i automatycznego odtworzenia** właściwej usługi na NASTY, z istniejącego manifestu, bez kliknięć w Portainerze, zachowując konfigurację i poprzedni obraz do wycofania (sekcja 6). Nie używać redagowanych projekcji manifestów z repozytorium dokumentacji jako plików wdrożeniowych.
+
+**Decyzja właściciela, wieczór 28.12.2026:** na komendę „wdroż SPDpage” kontynuować aż do zamknięcia całego pozostającego uzgodnionego zakresu 1.0.7-dev, a nie tylko najnowszych poprawek. Uwzględnić A18/A19 (w tym pełne nowe wymagania suwaka i okna propozycji, usunięcie propozycji DNS), A08, A10, A15, A16, A17, A14, A20 oraz A03/A04 w kolejności już zapisanej powyżej. Najpierw odczytać bieżący HEAD/PR/Actions oraz uzgodnione testy, nie powtarzać prac już udokumentowanych i potwierdzonych. Wewnątrz realizować etapy bez konieczności ręcznego wdrażania po każdej drobnej zmianie; celem jest pełny spójny blok do odbioru wersji dev oraz lista prób w czacie. Zachować numerację bloków, ustalone warunki i terminy cyklu wydawniczego, bezpieczeństwo i bramki CI; nie wciągać zadań 1.0.8/1.0.9 ani nie awansować automatycznie na beta/latest. Jeśli pełne kryterium wymaga rzeczywistej próby u właściciela, oznaczyć ją jako oczekującą, nie deklarować zaliczenia ani „DEV FINISH” przed spełnieniem bramek. **Obecnie tylko dokumentacja; czekać na komendę, bez zmian kodu/obrazu.**
 
 ### DEV FINISH i lista odbiorowa dla właściciela
 
