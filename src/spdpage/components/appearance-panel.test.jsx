@@ -89,29 +89,34 @@ describe("Settings panel", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("opens a separate proposal window and remembers its own width after resizing", async () => {
-    vi.stubGlobal("PointerEvent", MouseEvent);
-    vi.stubGlobal("innerWidth", 1200);
-    vi.stubGlobal("innerHeight", 850);
+  it("opens proposals inside settings without a second dialog or geometry", async () => {
     show(true, "open", 1);
     const parent = screen.getByRole("dialog", { name: "Settings" });
     fireEvent.click(await screen.findByRole("button", { name: "Bookmark and widget proposals: 1" }));
-    const child = screen.getByRole("dialog", { name: "Bookmark and widget proposals" });
+    const proposals = within(parent).getByRole("region", { name: "Bookmark and widget proposals" });
     expect(parent.dataset.side).toBe("right");
-    expect(child.dataset.side).toBe("none");
-    expect(child.querySelectorAll(".sp-stretch")).toHaveLength(5);
-    fireEvent.pointerDown(child.querySelector('.sp-stretch[data-edge="r"]'), { button: 0, clientX: 900, clientY: 400 });
-    fireEvent.pointerMove(window, { clientX: 850, clientY: 400 });
-    fireEvent.pointerUp(window);
-    const saved = JSON.parse(localStorage.getItem("spdpage-proposals-window"));
-    expect(saved.width).toBeGreaterThan(0);
-    expect(localStorage.getItem("spdpage-settings-side-window")).toBeNull();
-    fireEvent.click(within(child).getByRole("button", { name: "Back" }));
-    expect(screen.queryByRole("dialog", { name: "Bookmark and widget proposals" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Bookmark and widget proposals: 1" }));
-    expect(
-      screen.getByRole("dialog", { name: "Bookmark and widget proposals" }).style.getPropertyValue("--sp-panel-w"),
-    ).toBe(`${saved.width}px`);
+    expect(parent.dataset.page).toBe("discoveryProposals");
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    expect(parent.querySelectorAll(".sp-panel-scroll")).toHaveLength(1);
+    const bookmarks = await within(proposals).findByRole("region", { name: "Bookmark proposals" });
+    const widgets = within(proposals).getByRole("region", { name: "Widget proposals" });
+    expect(bookmarks.compareDocumentPosition(widgets) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(localStorage.getItem("spdpage-proposals-window")).toBeNull();
+    const automation = button("Automation");
+    expect(automation.querySelector("svg").innerHTML).not.toEqual(button("Page settings").querySelector("svg").innerHTML);
+    fireEvent.click(automation);
+    expect(screen.queryByRole("region", { name: "Bookmark and widget proposals" })).toBeNull();
+    expect(parent.dataset.page).toBe("discovery");
+  });
+
+  it("returns from proposals to the settings menu on a phone", async () => {
+    show(false, "open", 1);
+    fireEvent.click(await screen.findByRole("button", { name: "Bookmark and widget proposals: 1" }));
+    expect(await screen.findByRole("region", { name: "Bookmark and widget proposals" })).toBeTruthy();
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    fireEvent.click(button("Back"));
+    expect(await screen.findByRole("button", { name: "Bookmark and widget proposals: 1" })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Bookmark and widget proposals" })).toBeNull();
   });
 
   it("returns to the list on a phone", () => {
