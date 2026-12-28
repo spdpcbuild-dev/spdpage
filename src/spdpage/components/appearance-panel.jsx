@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { createPortal } from "react-dom";
 import {
   MdArrowBack,
+  MdAutorenew,
   MdBackup,
   MdBookmarkAdd,
   MdChevronRight,
@@ -37,7 +38,7 @@ import AlertsView from "./alerts-view";
 import BackupView from "./backup-view";
 import { Card, differs, Pick, Segments, Slider } from "./cards";
 import DiagnosticsView from "./diagnostics-view";
-import DiscoveryView, { discoveryPendingKey, DiscoveryProposalWindow, readPendingCount } from "./discovery-view";
+import DiscoveryView, { discoveryPendingKey, DiscoveryProposals, readPendingCount } from "./discovery-view";
 import { FamilyForm, FamilyList } from "./family-form";
 import { Field } from "./fields";
 import FilesView from "./files-view";
@@ -236,6 +237,7 @@ const configPages = {
   alerts: AlertsView,
   notes: NoteList,
   discovery: DiscoveryView,
+  discoveryProposals: DiscoveryProposals,
   files: FilesView,
   backup: BackupView,
   search: SearchForm,
@@ -251,7 +253,7 @@ const pages = [
   ["families", MdHome],
   ["notes", MdMenuBook],
   ["alerts", MdNotifications],
-  ["discovery", MdTune],
+  ["discovery", MdAutorenew],
   ["discoveryProposals", MdBookmarkAdd],
   ["files", MdDescription],
   ["backup", MdBackup],
@@ -294,17 +296,6 @@ export default function AppearancePanel({ first = null, onClose }) {
   const panel = useRef(null);
   const place = useMovePanel(panel, true, "spdpage-settings-side");
   const [family, setFamily] = useState(null);
-  const [proposalsOpen, setProposalsOpen] = useState(false);
-  const closeProposals = useCallback(() => {
-    setProposalsOpen(false);
-    panel.current?.focus();
-  }, []);
-  useEffect(() => {
-    if (access !== "open") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setProposalsOpen(false);
-    }
-  }, [access]);
   // A theme brings its wallpaper, so both are saved and taken back together.
   const newTheme = differs(appearance, saved, "theme");
   const several = Object.keys(appearance).filter(
@@ -337,13 +328,6 @@ export default function AppearancePanel({ first = null, onClose }) {
   }, [reads, load]);
   const classic = appearance.theme === "classic";
   const show = (id, entry = null) => {
-    if (id === "discoveryProposals") {
-      if (access === "open") {
-        setProposalsOpen(true);
-        void load();
-      }
-      return;
-    }
     setFamily(entry);
     panel.current?.scrollTo?.(0, 0);
     panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
@@ -358,10 +342,10 @@ export default function AppearancePanel({ first = null, onClose }) {
 
   // Escape also works after a pressed button was switched off and the focus went back to the page.
   useEffect(() => {
-    const escape = (event) => event.key === "Escape" && (proposalsOpen ? closeProposals() : onClose());
+    const escape = (event) => event.key === "Escape" && onClose();
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
-  }, [onClose, proposalsOpen, closeProposals]);
+  }, [onClose]);
 
   // Leaving without saving puts the previous look back.
   useEffect(() => discard, [discard]);
@@ -579,7 +563,6 @@ export default function AppearancePanel({ first = null, onClose }) {
             type="button"
             className="sp-button"
             onClick={() => {
-              closeProposals();
               lock();
             }}
           >
@@ -601,140 +584,135 @@ export default function AppearancePanel({ first = null, onClose }) {
   };
 
   return createPortal(
-    <>
-      <aside
-        className="sp-panel sp-settings"
-        data-page={page}
-        {...place.look}
-        role="dialog"
-        aria-label={text("settings")}
-        tabIndex={-1}
-        ref={panel}
-        onKeyDown={(event) => {
-          event.stopPropagation(); // typing here must not open the quick search
-          if (event.key === "Escape") proposalsOpen ? closeProposals() : onClose();
-        }}
-      >
-        <div className="sp-panel-scroll">
-          <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
-            {!wide && page && (
-              <button
-                type="button"
-                className="sp-button sp-square"
-                aria-label={text("back")}
-                onClick={() => show(parents[page] ?? null)}
-              >
-                <MdArrowBack />
-              </button>
-            )}
-            <h2>{!wide && page ? heading : text("settings")}</h2>
-            {wide && place.floating && (
-              <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
-                <MdOutlineViewSidebar />
-              </button>
-            )}
-            <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={onClose}>
-              <MdClose />
+    <aside
+      className="sp-panel sp-settings"
+      data-page={page}
+      {...place.look}
+      role="dialog"
+      aria-label={text("settings")}
+      tabIndex={-1}
+      ref={panel}
+      onKeyDown={(event) => {
+        event.stopPropagation(); // typing here must not open the quick search
+        if (event.key === "Escape") onClose();
+      }}
+    >
+      <div className="sp-panel-scroll">
+        <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
+          {!wide && page && (
+            <button
+              type="button"
+              className="sp-button sp-square"
+              aria-label={text("back")}
+              onClick={() => show(parents[page] ?? null)}
+            >
+              <MdArrowBack />
+            </button>
+          )}
+          <h2>{!wide && page ? heading : text("settings")}</h2>
+          {wide && place.floating && (
+            <button type="button" className="sp-button sp-square" aria-label={text("dockPanel")} onClick={place.dock}>
+              <MdOutlineViewSidebar />
+            </button>
+          )}
+          <button type="button" className="sp-button sp-square" aria-label={text("close")} onClick={onClose}>
+            <MdClose />
+          </button>
+        </div>
+        <div className="sp-settings-body">
+          {(wide || !page) && (
+            <nav aria-label={text("settings")}>
+              {pages.map(([id, Icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-current={(parents[page] ?? page) === id ? "page" : undefined}
+                  aria-label={
+                    id === "discoveryProposals" && waiting > 0 ? `${text(titleOf(id))}: ${waiting}` : undefined
+                  }
+                  disabled={id === "discoveryProposals" && access !== "open"}
+                  onClick={() => show(id)}
+                >
+                  <Icon aria-hidden="true" />
+                  {text(titleOf(id))}
+                  {id === "discoveryProposals" && waiting > 0 && (
+                    <span className="sp-discovery-count sp-discovery-nav-count" title={text("discoveryProposals")}>
+                      {waiting}
+                    </span>
+                  )}
+                  {!wide && <MdChevronRight aria-hidden="true" />}
+                </button>
+              ))}
+            </nav>
+          )}
+          {(page || access === "setup" || access === "locked") && (
+            <div className="sp-settings-page">
+              {(access === "setup" || access === "locked") && <Access />}
+              {wide && (
+                <h3>
+                  {parents[page] && (
+                    <button
+                      type="button"
+                      className="sp-button sp-square"
+                      aria-label={text("back")}
+                      onClick={() => show(parents[page])}
+                    >
+                      <MdArrowBack />
+                    </button>
+                  )}
+                  {heading}
+                </h3>
+              )}
+              {ConfigPage && error && (
+                <p role="alert" className="sp-alert">
+                  {text(error.key)} {error.code === "yaml" && error.detail}
+                </p>
+              )}
+              {ConfigPage && access === "open" && data && (
+                <ConfigPage
+                  key={page}
+                  {...(page === "family" || page === "families"
+                    ? { entry: family, onFamily: (entry) => show("family", entry), onBack: () => show("families") }
+                    : page === "discovery" || page === "discoveryProposals"
+                      ? { onPending: updatePending }
+                      : {})}
+                />
+              )}
+              {page && content[page]}
+            </div>
+          )}
+        </div>
+        <div className="sp-actions" hidden={several < 2 && !status}>
+          <p className="sp-status" role="status">
+            {status ? text(status) : text("unsaved")}
+          </p>
+          <div className="sp-row" hidden={several < 2}>
+            <button
+              type="button"
+              className="sp-button sp-primary"
+              disabled={!dirty || status === "saving"}
+              onClick={save}
+            >
+              {text("saveAll")}
+            </button>
+            <button type="button" className="sp-button" disabled={!dirty || status === "saving"} onClick={discard}>
+              {text("discardAll")}
             </button>
           </div>
-          <div className="sp-settings-body">
-            {(wide || !page) && (
-              <nav aria-label={text("settings")}>
-                {pages.map(([id, Icon]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-current={(parents[page] ?? page) === id ? "page" : undefined}
-                    aria-label={
-                      id === "discoveryProposals" && waiting > 0 ? `${text(titleOf(id))}: ${waiting}` : undefined
-                    }
-                    disabled={id === "discoveryProposals" && access !== "open"}
-                    onClick={() => show(id)}
-                  >
-                    <Icon aria-hidden="true" />
-                    {text(titleOf(id))}
-                    {id === "discoveryProposals" && waiting > 0 && (
-                      <span className="sp-discovery-count sp-discovery-nav-count" title={text("discoveryProposals")}>
-                        {waiting}
-                      </span>
-                    )}
-                    {!wide && <MdChevronRight aria-hidden="true" />}
-                  </button>
-                ))}
-              </nav>
-            )}
-            {(page || access === "setup" || access === "locked") && (
-              <div className="sp-settings-page">
-                {(access === "setup" || access === "locked") && <Access />}
-                {wide && (
-                  <h3>
-                    {parents[page] && (
-                      <button
-                        type="button"
-                        className="sp-button sp-square"
-                        aria-label={text("back")}
-                        onClick={() => show(parents[page])}
-                      >
-                        <MdArrowBack />
-                      </button>
-                    )}
-                    {heading}
-                  </h3>
-                )}
-                {ConfigPage && error && (
-                  <p role="alert" className="sp-alert">
-                    {text(error.key)} {error.code === "yaml" && error.detail}
-                  </p>
-                )}
-                {ConfigPage && access === "open" && data && (
-                  <ConfigPage
-                    key={page}
-                    {...(page === "family" || page === "families"
-                      ? { entry: family, onFamily: (entry) => show("family", entry), onBack: () => show("families") }
-                      : page === "discovery"
-                        ? { onPending: updatePending }
-                        : {})}
-                  />
-                )}
-                {page && content[page]}
-              </div>
-            )}
-          </div>
-          <div className="sp-actions" hidden={several < 2 && !status}>
-            <p className="sp-status" role="status">
-              {status ? text(status) : text("unsaved")}
-            </p>
-            <div className="sp-row" hidden={several < 2}>
-              <button
-                type="button"
-                className="sp-button sp-primary"
-                disabled={!dirty || status === "saving"}
-                onClick={save}
-              >
-                {text("saveAll")}
-              </button>
-              <button type="button" className="sp-button" disabled={!dirty || status === "saving"} onClick={discard}>
-                {text("discardAll")}
-              </button>
-            </div>
-          </div>
         </div>
-        {place.floating &&
-          ["l", "r", "b", "lb", "rb"].map((edge) => (
-            <i
-              key={edge}
-              className="sp-stretch"
-              data-edge={edge}
-              title={text("stretch")}
-              aria-hidden="true"
-              onPointerDown={place.resize(edge)}
-            />
-          ))}
-      </aside>
-      {proposalsOpen && access === "open" && (
-        <DiscoveryProposalWindow onClose={closeProposals} onPending={updatePending} />
-      )}
-    </>,
+      </div>
+      {place.floating &&
+        ["l", "r", "b", "lb", "rb"].map((edge) => (
+          <i
+            key={edge}
+            className="sp-stretch"
+            data-edge={edge}
+            title={text("stretch")}
+            aria-hidden="true"
+            onPointerDown={place.resize(edge)}
+          />
+        ))}
+    </aside>,
     document.body,
   );
 }

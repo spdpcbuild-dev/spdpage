@@ -147,6 +147,10 @@ def main(server, proposals_only=False):
                                                  args=["--no-sandbox"])
                     context = browser.new_context(locale="en-US", viewport={"width": 1440, "height": 900})
                     context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url + "/") else route.abort())
+                    # Fixtures change config outside the UI; avoid the deliberate stale-config reload
+                    # on a fresh page while preserving real reload behaviour within each test case.
+                    context.add_init_script("localStorage.removeItem('hash')")
+
                     page = context.new_page()
                     errors = []
                     page.on("pageerror", lambda err: errors.append(str(err)))
@@ -173,15 +177,25 @@ def main(server, proposals_only=False):
                     # and check the same controls with each supported language on a narrow phone.
                     settings = yaml.safe_load((config / "settings.yaml").read_text())
                     (config / "spdpage" / "appearance.json").write_text(json.dumps(fixtures[0][1]))
-                    for language in ([] if proposals_only else ["pl", "en", "de", "es", "fr", "it"]):
+                    notices = {
+                        "pl": ("Włączono tryb edycji zakładek", "Wyłączono tryb edycji zakładek"),
+                        "en": ("Bookmark editing enabled", "Bookmark editing disabled"),
+                        "de": ("Lesezeichen-Bearbeitung aktiviert", "Lesezeichen-Bearbeitung deaktiviert"),
+                        "es": ("Edición de marcadores activada", "Edición de marcadores desactivada"),
+                        "fr": ("Modification des favoris activée", "Modification des favoris désactivée"),
+                        "it": ("Modifica dei segnalibri attivata", "Modifica dei segnalibri disattivata"),
+                    }
+                    for language in ([] if proposals_only else notices):
                         dump(config / "settings.yaml", {**settings, "language": language})
                         # A fresh tab avoids stale client state when the server language changes.
                         page.close()
                         page = context.new_page()
                         page.on("pageerror", lambda err: errors.append(str(err)))
                         page.set_viewport_size({"width": 320, "height": 844})
-                        page.goto(url, wait_until="load")
+                        page.goto(url, wait_until="networkidle")
                         page.locator("#footer .sp-footer-button").first.wait_for()
+                        page.wait_for_timeout(1200)
+                        page.wait_for_load_state("networkidle")
                         menu_button = page.locator(".sp-menu > button:visible").first
                         bar = page.locator(".sp-bookmark-edit-bar:visible")
                         # On slow hydration the first click can arrive before React attaches.
@@ -197,8 +211,7 @@ def main(server, proposals_only=False):
                         toggle.click()
                         status = bar.get_by_role("status")
                         assert status.get_attribute("data-state") == "enabled"
-                        if language == "pl":
-                            assert status.inner_text() == "Włączono tryb edycji zakładek"
+                        assert status.inner_text() == notices[language][0], (language, status.inner_text())
                         icon = bar.locator("button.sp-icon-button")
                         switch_box, notice_box, action_box = toggle.bounding_box(), status.bounding_box(), icon.bounding_box()
                         assert switch_box["x"] + switch_box["width"] <= notice_box["x"]
@@ -207,24 +220,40 @@ def main(server, proposals_only=False):
                         assert bar.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
                         toggle.click()
                         assert status.get_attribute("data-state") == "disabled"
-                        if language == "pl":
-                            assert status.inner_text() == "Wyłączono tryb edycji zakładek"
+                        assert status.inner_text() == notices[language][1], (language, status.inner_text())
                         assert abs(start["height"] - bar.bounding_box()["height"]) <= 1, (language, start, bar.bounding_box())
                         print(f"PASS narrow toolbar {language}")
                     dump(config / "settings.yaml", settings)
-                    page.set_viewport_size({"width": 1440, "height": 900})
-                    page.goto(url, wait_until="domcontentloaded")
-                    page.get_by_role("button", name="Settings", exact=True).click()
-                    page.get_by_role("button", name="Bookmark and widget proposals", exact=True).click()
-                    proposal = page.get_by_role("dialog", name="Bookmark and widget proposals")
-                    proposal.wait_for()
-                    proposal.get_by_role("region", name="Bookmark proposals").wait_for()
-                    proposal.get_by_role("region", name="Widget proposals").wait_for()
-                    assert proposal.locator(".sp-panel-scroll").count() == 1
-                    assert proposal.locator(".sp-discovery-columns").evaluate("node => getComputedStyle(node).gridTemplateColumns.split(' ').length") == 2
-                    proposal.get_by_role("button", name="Back").click()
-                    proposal.wait_for(state="hidden")
-                    print("PASS independent proposal window and shared scroll")
+                    for width in [1440, 390]:
+                        page.set_viewport_size({"width": width, "height": 900 if width > 800 else 844})
+                        page.goto(url, wait_until="networkidle")
+                        page.locator("#footer .sp-footer-button").first.wait_for()
+                        page.get_by_role("button", name="Settings", exact=True).click()
+                        settings_panel = page.get_by_role("dialog", name="Settings")
+                        settings_panel.get_by_role("button", name="Bookmark and widget proposals", exact=True).click()
+                        proposal = settings_panel.get_by_role("region", name="Bookmark and widget proposals")
+                        proposal.wait_for()
+                        bookmarks = proposal.get_by_role("region", name="Bookmark proposals")
+                        widgets = proposal.get_by_role("region", name="Widget proposals")
+                        bookmarks.wait_for()
+                        widgets.wait_for()
+                        assert page.get_by_role("dialog").count() == 1
+                        assert settings_panel.locator(".sp-panel-scroll").count() == 1
+                        assert proposal.locator(".sp-panel-scroll").count() == 0
+                        assert bookmarks.bounding_box()["y"] < widgets.bounding_box()["y"]
+                        assert abs(bookmarks.bounding_box()["x"] - widgets.bounding_box()["x"]) <= 1
+                        assert proposal.locator(".sp-discovery-column").first.evaluate(
+                            "node => parseFloat(getComputedStyle(node).borderBottomWidth) > 0")
+                        assert proposal.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+                        if width < 800:
+                            settings_panel.get_by_role("button", name="Back", exact=True).click()
+                            settings_panel.get_by_role("button", name="Bookmark and widget proposals", exact=True).wait_for()
+                        else:
+                            settings_panel.get_by_role("button", name="Automation", exact=True).click()
+                        proposal.wait_for(state="hidden")
+                        settings_panel.get_by_role("button", name="Close", exact=True).click()
+                        settings_panel.wait_for(state="hidden")
+                        print(f"PASS proposal settings page, horizontal separator and shared scroll {width}")
                     assert not errors, errors
                     browser.close()
             finally:

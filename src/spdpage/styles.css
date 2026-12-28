@@ -4542,54 +4542,27 @@ html.spdpage .sp-wizard:focus-visible,
   padding: 5px;
 }
 
-/* Independent discovery proposals: the whole pair of equal columns shares one scroll container. */
-.sp-panel.sp-discovery-proposals {
-  display: flex;
-  flex-direction: column;
-  z-index: 76;
-  width: min(100vw, calc(100vw / var(--sp-scale, 1)));
-  padding: 0;
-  overflow: hidden;
-}
-.sp-panel.sp-discovery-proposals[data-side="none"] {
-  width: min(var(--sp-panel-w, 960px), calc((100vw - 24px) / var(--sp-scale, 1)));
-  overflow: visible;
-}
-.sp-discovery-proposals > .sp-panel-head {
-  flex: none;
-  margin: 0;
-  padding: 10px 14px;
-  gap: 12px;
-  border-bottom: 1px solid rgb(var(--sp-line));
-}
-.sp-discovery-proposals > .sp-panel-head h2 {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-.sp-panel.sp-discovery-proposals > .sp-panel-scroll {
-  display: block;
-  flex: 1;
+/* Proposals live in the regular settings page and use its shared scrollbar.
+   Bookmarks precede widgets; the separator is horizontal in every layout. */
+.sp-discovery-proposals {
   min-width: 0;
-  min-height: 0;
-  padding: 14px;
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
 }
 .sp-discovery-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 .sp-discovery-column {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .sp-discovery-column:first-child {
-  border-inline-end: 1px solid rgb(var(--sp-line));
-  padding-inline-end: 12px;
+  border-block-end: 1px solid rgb(var(--sp-line));
+  padding-block-end: 16px;
 }
-.sp-discovery-column:last-child {
-  padding-inline-start: 12px;
+.sp-discovery-column .sp-discovery-action-section {
+  margin: 0;
 }
 .sp-discovery-column .sp-button {
   max-width: 100%;
@@ -4598,18 +4571,6 @@ html.spdpage .sp-wizard:focus-visible,
 }
 .sp-discovery-proposals .sp-discovery-widget-proposal {
   margin: 0;
-}
-@media (max-width: 760px) {
-  .sp-discovery-columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .sp-discovery-column:first-child {
-    border-inline-end: 0;
-    padding-inline-end: 0;
-  }
-  .sp-discovery-column:last-child {
-    padding-inline-start: 0;
-  }
 }
 
 /* Bookmark editing is local to its own panel or dashboard zone. */

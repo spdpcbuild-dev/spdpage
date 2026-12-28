@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { MdArrowBack, MdBookmarkAdd, MdWidgets } from "react-icons/md";
+import { useEffect, useState } from "react";
+import { MdBookmarkAdd, MdWidgets } from "react-icons/md";
 
 import { request } from "../context";
 import { useEditor } from "../editor-context";
@@ -7,7 +7,6 @@ import useText from "../text";
 import widgetOptions from "../widget-options.json";
 
 import { BooleanField, Field, Select } from "./fields";
-import useMovePanel from "./move-panel";
 import Toggle from "./toggle";
 
 const url = "/api/spdpage/discovery";
@@ -297,20 +296,15 @@ export default function DiscoveryView({ onPending }) {
   );
 }
 
-// A separate window, not a second settings page. Only this panel owns its geometry.
-export function DiscoveryProposalWindow({ onClose, onPending }) {
+// A normal settings subpage; its parent owns navigation, sizing and scrolling.
+export function DiscoveryProposals({ onPending }) {
   const text = useText();
   const editor = useEditor();
   const { load } = editor;
-  const panel = useRef(null);
-  const place = useMovePanel(panel, true, "spdpage-proposals");
   const [info, setInfo] = useState(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    panel.current?.focus();
-  }, []);
   useEffect(() => {
     if (busy) return undefined;
     let alive = true;
@@ -369,106 +363,79 @@ export function DiscoveryProposalWindow({ onClose, onPending }) {
   const widgets = info?.widgetProposals ?? (info?.notices ?? []).filter(({ proposal }) => proposal);
   const groups = (editor.data?.services ?? []).filter(({ group }) => group).map(({ name }) => name);
   return (
-    <aside
-      className="sp-panel sp-discovery-proposals"
-      {...place.look}
-      role="dialog"
+    <section
+      className="sp-discovery-proposals"
       aria-label={text("discoveryProposals")}
       aria-busy={busy || (!info && !message)}
-      tabIndex={-1}
-      ref={panel}
-      onKeyDown={(event) => {
-        event.stopPropagation();
-        if (event.key === "Escape") onClose();
-      }}
     >
-      <div className="sp-panel-head sp-grip" title={text("movePanel")} onPointerDown={place.onPointerDown}>
-        <button type="button" className="sp-button sp-square" aria-label={text("back")} onClick={onClose}>
-          <MdArrowBack aria-hidden="true" />
-        </button>
-        <h2>{text("discoveryProposals")}</h2>
-      </div>
-      <div className="sp-panel-scroll">
-        {message && (
-          <p role="alert" className="sp-alert">
-            {text(message)}
-          </p>
-        )}
-        {!info && !message && <p role="status">{text("discoveryLoading")}</p>}
-        {info && (
-          <div className="sp-discovery-columns">
-            <div className="sp-discovery-column">
-              <ActionSection title={text("discoveryBookmarkProposals")} count={pending.length} icon={MdBookmarkAdd}>
-                {!pending.length && <p className="sp-hint">{text("discoveryNoProposals")}</p>}
-                {pending.some(({ baseline }) => baseline) && (
+      {message && (
+        <p role="alert" className="sp-alert">
+          {text(message)}
+        </p>
+      )}
+      {!info && !message && <p role="status">{text("discoveryLoading")}</p>}
+      {info && (
+        <div className="sp-discovery-columns">
+          <div className="sp-discovery-column">
+            <ActionSection title={text("discoveryBookmarkProposals")} count={pending.length} icon={MdBookmarkAdd}>
+              {!pending.length && <p className="sp-hint">{text("discoveryNoProposals")}</p>}
+              {pending.some(({ baseline }) => baseline) && (
+                <button
+                  type="button"
+                  className="sp-button sp-primary"
+                  disabled={busy || info.configured === false || info.settings?.enabled === false}
+                  onClick={() => action({ action: "addAll" })}
+                >
+                  {text("discoveryAddAll")}
+                </button>
+              )}
+              {pending.map(({ id, dns, address, metadata, available }) => (
+                <div className="sp-discovery-action-row" key={id}>
+                  <div>
+                    <b>{dns}</b>
+                    <small>
+                      {address ?? text("none")}
+                      {metadata &&
+                        ` · ${[metadata.host, metadata.stack, metadata.container].filter(Boolean).join(" / ")}`}
+                    </small>
+                  </div>
                   <button
                     type="button"
-                    className="sp-button sp-primary"
-                    disabled={busy || info.configured === false || info.settings?.enabled === false}
-                    onClick={() => action({ action: "addAll" })}
+                    className="sp-button"
+                    disabled={
+                      busy ||
+                      info.configured === false ||
+                      info.settings?.enabled === false ||
+                      (!available && Boolean(address))
+                    }
+                    onClick={() => action({ action: "add", id })}
                   >
-                    {text("discoveryAddAll")}
+                    {text("discoveryAdd")}
                   </button>
-                )}
-                {pending.map(({ id, dns, address, metadata, available }) => (
-                  <div className="sp-discovery-action-row" key={id}>
-                    <div>
-                      <b>{dns}</b>
-                      <small>
-                        {address ?? text("none")}
-                        {metadata &&
-                          ` · ${[metadata.host, metadata.stack, metadata.container].filter(Boolean).join(" / ")}`}
-                      </small>
-                    </div>
-                    <button
-                      type="button"
-                      className="sp-button"
-                      disabled={
-                        busy ||
-                        info.configured === false ||
-                        info.settings?.enabled === false ||
-                        (!available && Boolean(address))
-                      }
-                      onClick={() => action({ action: "add", id })}
-                    >
-                      {text("discoveryAdd")}
-                    </button>
-                  </div>
-                ))}
-              </ActionSection>
-            </div>
-            <div className="sp-discovery-column">
-              <ActionSection title={text("discoveryWidgetProposals")} count={widgets.length} icon={MdWidgets}>
-                {!widgets.length && <p className="sp-hint">{text("discoveryNoProposals")}</p>}
-                {widgets.map(({ id, name, proposal }) => (
-                  <div className="sp-discovery-widget-proposal" key={id}>
-                    <h4>{name}</h4>
-                    <WidgetProposal
-                      key={proposal.url}
-                      proposal={proposal}
-                      group={info.settings.widgetGroup}
-                      groups={groups}
-                      busy={busy}
-                      run={(body) => action({ ...body, id })}
-                    />
-                  </div>
-                ))}
-              </ActionSection>
-            </div>
+                </div>
+              ))}
+            </ActionSection>
           </div>
-        )}
-      </div>
-      {place.floating &&
-        ["l", "r", "b", "lb", "rb"].map((edge) => (
-          <i
-            key={edge}
-            className="sp-stretch"
-            data-edge={edge}
-            title={text("stretch")}
-            aria-hidden="true"
-            onPointerDown={place.resize(edge)}
-          />
-        ))}
-    </aside>
+          <div className="sp-discovery-column">
+            <ActionSection title={text("discoveryWidgetProposals")} count={widgets.length} icon={MdWidgets}>
+              {!widgets.length && <p className="sp-hint">{text("discoveryNoProposals")}</p>}
+              {widgets.map(({ id, name, proposal }) => (
+                <div className="sp-discovery-widget-proposal" key={id}>
+                  <h4>{name}</h4>
+                  <WidgetProposal
+                    key={proposal.url}
+                    proposal={proposal}
+                    group={info.settings.widgetGroup}
+                    groups={groups}
+                    busy={busy}
+                    run={(body) => action({ ...body, id })}
+                  />
+                </div>
+              ))}
+            </ActionSection>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

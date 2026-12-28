@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, expect, it, vi } from "vitest";
 
 import { request } from "../context";
-import DiscoveryView, { DiscoveryProposalWindow } from "./discovery-view";
+import DiscoveryView, { DiscoveryProposals } from "./discovery-view";
 
 vi.mock("../context", () => ({ request: vi.fn() }));
 const editor = vi.hoisted(() => ({ load: vi.fn(), openBookmark: vi.fn(), refreshPage: vi.fn() }));
@@ -42,7 +42,7 @@ async function show(configured, enabled, last, extra = {}, onPending, proposals 
     },
   });
   if (proposals) {
-    render(<DiscoveryProposalWindow onPending={onPending} onClose={vi.fn()} />);
+    render(<DiscoveryProposals onPending={onPending} />);
     return screen.findByRole("region", { name: "discoveryBookmarkProposals" });
   }
   render(<DiscoveryView onPending={onPending} />);
@@ -79,7 +79,7 @@ it("highlights read permission errors without disabling a retry", async () => {
   expect(screen.getByText("discoveryScan").disabled).toBe(false);
 });
 
-it("shows actionable applications in their own proposal window and disables unavailable entries", async () => {
+it("shows actionable applications on their own settings page and disables unavailable entries", async () => {
   const count = vi.fn();
   const pending = [
     { id: "a", dns: "new.local", address: "10.0.0.5:8080", available: true, baseline: true },
@@ -94,7 +94,7 @@ it("shows actionable applications in their own proposal window and disables unav
   const buttons = within(section).getAllByRole("button", { name: "discoveryAdd" });
   expect(buttons[0].disabled).toBe(false);
   expect(buttons[1].disabled).toBe(true);
-  expect(count).toHaveBeenLastCalledWith(2);
+  await waitFor(() => expect(count).toHaveBeenLastCalledWith(2));
 
   const first = await request.mock.results[0].value;
   request.mockResolvedValue({ ok: true, data: { ...first.data, pending: [] } });
@@ -103,7 +103,7 @@ it("shows actionable applications in their own proposal window and disables unav
   const call = request.mock.calls.find(([, options]) => options?.method === "POST");
   expect(JSON.parse(call[1].body)).toMatchObject({ action: "add", id: "a" });
   expect(editor.refreshPage).toHaveBeenCalled();
-  expect(count).toHaveBeenLastCalledWith(0);
+  await waitFor(() => expect(count).toHaveBeenLastCalledWith(0));
 });
 
 it("separates settings and proposal lists, excludes retired DNS and counts active widgets", async () => {
@@ -120,7 +120,7 @@ it("separates settings and proposal lists, excludes retired DNS and counts activ
   expect(screen.queryByRole("region", { name: "discoveryBookmarkProposals" })).toBeNull();
   expect(screen.queryByText("Cockpit")).toBeNull();
   expect(screen.getByText("discoveryAdded: Previously added · Lab")).toBeTruthy();
-  expect(count).toHaveBeenLastCalledWith(2);
+  await waitFor(() => expect(count).toHaveBeenLastCalledWith(2));
   cleanup();
   await show(true, true, undefined, extra, count, true);
   expect(screen.getByRole("region", { name: "discoveryWidgetProposals" })).toBeTruthy();
@@ -128,6 +128,9 @@ it("separates settings and proposal lists, excludes retired DNS and counts activ
   expect(screen.getByText("New service")).toBeTruthy();
   expect(screen.queryByText("Cockpit")).toBeNull();
   expect(screen.queryByText("Previously added")).toBeNull();
-  expect(screen.getByRole("dialog").querySelectorAll(".sp-panel-scroll")).toHaveLength(1);
-  expect(count).toHaveBeenLastCalledWith(2);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByRole("region", { name: "discoveryProposals" }).querySelectorAll(".sp-panel-scroll")).toHaveLength(
+    0,
+  );
+  await waitFor(() => expect(count).toHaveBeenLastCalledWith(2));
 });
