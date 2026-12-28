@@ -34,4 +34,6 @@ Data: 28.12.2026, 23:36 CET. Kod [`134b52803fc7c7b41d9281e84415a416d5a4a645`](ht
 **28.12, 23:08 CET:** właściciel potwierdził po aktualizacji: „SPDpage separatory rowno”. [x] Odbiór wizualny wyrównania separatorów. Pozostałe warunki odbioru odrębne.
 
 
-**28.12.2026, 23:38 CET — odbiór uruchomienia:** właściciel potwierdził, że pobrał stabilny obraz SPDpage 1.0.7 z GHCR i kontener uruchomił się poprawnie na jego środowisku. To potwierdzenie pobrania i startu (nie pełnego odbioru funkcjonalnego). Powiadomienia aktualizatora i pozostali punkty listy nie są jeszcze potwierdzone.
+**28.12.2026, 23:38 CET — odbiór uruchomienia:** właściciel potwierdził, że pobrał stabilny obraz SPDpage 1.0.7 z GHCR i kontener uruchomił się poprawnie na jego środowisku. To potwierdzenie pobrania i startu (nie pełnego odbioru funkcjonalnego). Powiadomienia aktualizatora i pozostałe punkty listy nie są jeszcze potwierdzone.
+
+**28.12, 23:41 CET:** [x] Właściciel potwierdził na żywej stronie, że przełączenie języka zmienia również język interfejsu na screenshotach. Odnotowano osobno sukces Pages; pełne przeklikanie wszystkich wariantów motywów na opublikowanej stronie pozostaje niepotwierdzone.
