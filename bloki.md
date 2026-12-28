@@ -1,6 +1,6 @@
 # Bloki wdrożeniowe SPDpage
 
-Każdy wpis: dokładna wersja, pełny SHA kodu, link do zielonego CI oraz gotowy blok aktualizacji. Bez sekretów i prywatnych ścieżek instalacji w repozytorium. Skrypt zachowuje konfigurację, wolumeny, nazwę kontenera i poprzedni obraz; odtwarza tylko SPDpage, bez Recreate w Portainerze.
+Każdy wpis: dokładna wersja, pełny SHA kodu, link do wyniku CI (z rozróżnieniem testów i publikacji) oraz gotowy blok aktualizacji. Bez sekretów i prywatnych ścieżek instalacji w repozytorium. Skrypt zachowuje konfigurację, wolumeny, nazwę kontenera i poprzedni obraz; odtwarza tylko SPDpage, bez Recreate w Portainerze.
 
 ## 1.0.7-dev — 28.12.2026, 20:48 CET
 
@@ -27,9 +27,30 @@ Po uruchomieniu ocenić funkcje na urządzeniach właściciela zgodnie z checkli
 ## 1.0.7-dev — poprawki odbiorowe — 28.12.2026, 21:37 CET
 
 - Kod: [`8f1ec5d1dac1c8315e80d42b703a35a6f9001e55`](https://github.com/spdpcbuild-dev/spdpage/commit/8f1ec5d1dac1c8315e80d42b703a35a6f9001e55)
-- [CI 52380624613](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52380624613) — **oczekuje na końcowy wynik**. Kod, 18 prób Chromium, 23 testy celowane i 7 testów ustawień zaliczone lokalnie. Bieżące poprawki suwaka oraz podstrony/ikony nie wymagają modyfikacji konfiguracji użytkownika.
+- [CI 52380624613](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52380624613) — **nie uruchamiać tego bloku: publikacja zablokowana przez zmianę HEAD wyłącznie w dokumentacji; zastąpiony blokiem 21:54 CET**. Kod, 18 prób Chromium, 23 testy celowane i 7 testów ustawień zaliczone lokalnie. Bieżące poprawki suwaka oraz podstrony/ikony nie wymagają modyfikacji konfiguracji użytkownika.
 - Poniższy blok ma bramkę CI: `gh run watch --exit-status` musi zakończyć się sukcesem, inaczej skrypt aktualizacji nie uruchomi się. Wymaga działającego GitHub CLI. Nie jest deklaracją ukończonego CI ani wdrożenia na NASTY.
 
 ```bash
 ( set -euo pipefail; SHA=8f1ec5d1dac1c8315e80d42b703a35a6f9001e55; gh run watch 52380624613 -R spdpcbuild-dev/spdpage --exit-status --interval 10; tmp=$(mktemp); trap 'rm -f -- "$tmp"' EXIT; curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"; bash -n "$tmp"; bash "$tmp" "$SHA" )
+```
+
+
+## 1.0.7-dev — poprawki odbiorowe, zweryfikowany build lokalny — 28.12.2026, 21:54 CET
+
+- Kod: [`8f1ec5d1dac1c8315e80d42b703a35a6f9001e55`](https://github.com/spdpcbuild-dev/spdpage/commit/8f1ec5d1dac1c8315e80d42b703a35a6f9001e55).
+- [CI 52380624613](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52380624613) — wynik ogólny **failure**: lint, 2462/2462 testów (650 plików), 11/11 offline polityka wydania, build aplikacji, 18 prób Chromium, trzy 60-sekundowe pomiary, budowa obrazu oraz start amd64 i arm64 **success**. Job publish zablokował się zgodnie z ochroną przed publikacją innego HEAD: bieżący HEAD `02eb200eee8bb642dc722058548ac7af51f30cdb` zawiera wyłącznie późniejsze zmiany dokumentacji.
+- Przetestowany i opublikowany wyłącznie jako staging manifest `sha256:dc548caecc1019a70ce67710be24165aac4cb6a7ede8abf077383120b12ff3a5`, tag `staging-8f1ec5d1dac1c8315e80d42b703a35a6f9001e55-52380624613-1`; oba smoke testy pobrały dokładnie ten digest. Nie został promowany na tagi `dev` / `1.0.7-dev`. Nie jest to zielony wynik całego CI ani potwierdzenie wdrożenia na NASTY.
+- Wykonaj zastępczy blok lokalnej kompilacji dokładnie wskazanego SHA, bez bramki publikacji, która nie dotyczy lokalnej budowy. Zachowane dotychczasowe warunki: istniejący zgodny stack, konfiguracja, wolumeny, nazwa kontenera i poprzedni obraz.
+- Blok jest kumulatywną aktualizacją pełnego obrazu; na istniejącej zgodnej instalacji wystarcza **najnowszy zweryfikowany blok**, także po przerwie między wersjami. Nie uruchamiaj starszych bloków po kolei, chyba że przy konkretnym wydaniu wskazano wymagane migracje lub inne jawne warunki wstępne. Późniejsze wymaganie ukrywania sekcji pozostaje wyłącznie w planie i nie jest częścią tego obrazu.
+
+```bash
+(
+  set -euo pipefail
+  SHA=8f1ec5d1dac1c8315e80d42b703a35a6f9001e55
+  tmp=$(mktemp)
+  trap 'rm -f -- "$tmp"' EXIT
+  curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"
+  bash -n "$tmp"
+  bash "$tmp" "$SHA"
+)
 ```
