@@ -175,10 +175,23 @@ def main(server, proposals_only=False):
                     (config / "spdpage" / "appearance.json").write_text(json.dumps(fixtures[0][1]))
                     for language in ([] if proposals_only else ["pl", "en", "de", "es", "fr", "it"]):
                         dump(config / "settings.yaml", {**settings, "language": language})
+                        # A fresh tab avoids stale client state when the server language changes.
+                        page.close()
+                        page = context.new_page()
+                        page.on("pageerror", lambda err: errors.append(str(err)))
                         page.set_viewport_size({"width": 320, "height": 844})
-                        page.goto(url, wait_until="domcontentloaded")
-                        page.locator(".sp-menu > button:visible").first.click()
+                        page.goto(url, wait_until="load")
+                        page.locator("#footer .sp-footer-button").first.wait_for()
+                        menu_button = page.locator(".sp-menu > button:visible").first
                         bar = page.locator(".sp-bookmark-edit-bar:visible")
+                        # On slow hydration the first click can arrive before React attaches.
+                        for _ in range(10):
+                            if menu_button.get_attribute("aria-expanded") == "false":
+                                menu_button.click()
+                            if bar.is_visible():
+                                break
+                            page.wait_for_timeout(300)
+                        bar.wait_for()
                         toggle = bar.get_by_role("switch")
                         start = bar.bounding_box()
                         toggle.click()
