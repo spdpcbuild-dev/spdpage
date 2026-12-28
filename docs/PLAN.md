@@ -165,6 +165,33 @@ Daty są roboczymi celami, nie deklaracją ukończenia. Rozwój zaczyna się 26 
 
 Wykrywanie z Caddy to największa część tej wersji. Jeśli zostaną zadania do wykonania, przesunąć ukończenie, nie ograniczać zakresu ani testów samodzielnie. Fakt, że pojedynczy blok przeszedł CI, nie oznacza gotowości całej wersji. O ewentualnym przesunięciu A16/A17 do następnego wydania decyduje właściciel.
 
+### Przejęcie prac — 29.12.2026 (wieczór, Claude)
+
+Stan zapisany 28.12.2026. Przed kontynuacją pobrać aktualny `origin/dev`, sprawdzić otwarte PR i rzeczywiste wyniki GitHub Actions. Nie powtarzać zaakceptowanych prac, nie zmieniać zakresu ani kolejności wersji i nie publikować na latest/main.
+
+**Kod wdrożony na dev (nie jest to automatycznie potwierdzenie odbioru na NASTY):**
+
+- A15: geometria okien ustawień i edycji; SPDnote z PIN, autozapisem, kolorami, edytorem oraz drugą iteracją desktop/mobile (PR #5/#6); motyw strony domownika zapisany na serwerze per strona (PR #7). Ostatni zweryfikowany obraz kodu PR #7: `1ca32c01fe690130e947c1467f1b8ac933bf0bf0`; 2397/2397 testów, AMD64/ARM64 i publikacja poprawne, szczegóły w statusie powyżej.
+- A18/A19: wykrywanie Caddy (plik JSON tylko do odczytu), dodawanie i edycja zakładek, propozycje DNS, grupy, widgety, powiadomienia i mechanizmy czyszczenia/odzyskiwania. Sprawdzić na obu hostach; nie włączać czyszczenia przy niepełnym skanie.
+- A20: poprawiona zmiana języka widgetów/HBM w sześciu językach, do pełnego audytu.
+
+**Bieżąca poprawka / otwarte zgłoszenia:**
+
+- [PR #8](https://github.com/spdpcbuild-dev/spdpage/pull/8), commit `4b0363863749afc405090dbc937ac5dd43098b63`: A18/A19, wyróżnienie oczekujących aplikacji. Bursztynowe sekcje z licznikami na początku Automatyzacji, licznik oczekujących przy pozycji menu (tylko dla odblokowanego edytora), rozróżnienie propozycji DNS i widgetów od już dodanych aplikacji; bez zmiany reguł automatyzacji. Lint zmienionych plików i 11/11 testów celowanych zaliczone. [CI PR](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52338013822) w toku w chwili tego zapisu; do scalenia wyłącznie po zielonym CI, następnie zweryfikować publikację i odbiór. Jeśli PR został już scalony po tej notatce, nie dublować kodu.
+- A15: zgłoszone przeniesienie elementu z nagłówka na sam dół strony domownika. W aktualnym kodzie selektor motywu jest w nagłówku; przed implementacją potwierdzić z właścicielem, że chodzi o ten selektor, a nie inny element. Zachować zapis per strona, brak dostępu do ogólnej edycji oraz tapetę. To nie jest poprawka zakończona.
+- Odbiór właściciela: SPDnote na komputerze i telefonie, listy zadań, wklejanie obrazów, PIN, układ mobilnych kafli i limit 10; motywy domowników na różnych urządzeniach; A18/A19 na NASTY i PI-NODE (CaddyUI, propozycje, widgety, brak duplikatów, czyszczenie i odzyskiwanie); przełączanie języka HBM.
+
+**Pozostały kod do wdrożenia w 1.0.7-dev:**
+
+1. A08: odzyskać rozwiązanie z zamkniętego PR #1 w nowym PR, rozwiązać dwa opisane konflikty bez usuwania Automatyzacji/Notatek i bez przywracania `docs/TASKS.md`; diagnostyka PSN i Portainera, raport bez danych prywatnych, status i wiek ostatniej udanej odpowiedzi, awaria/powrót.
+2. A10: bezpieczne pierwsze hasło bez regresji działających instalacji; osobne testy bezpieczeństwa.
+3. A16: jasne/ciemne warianty własnych ikon, zachować oryginał. A17: skrypt tworzenia skrótów do stron domowników bez duplikatów. A15: drobne zgłoszenia po potwierdzeniu zakresu. Zalecany jeden wspólny pakiet A08/A10/A16/A17 + uzgodnione A15, jeden blok wdrożeniowy.
+4. A14: automatyczny awans beta → RC po pięciu dniach bez blokera, pre-release i komunikat; nie promować realnego latest w testach.
+5. A20: pełny audyt wszystkich sześciu języków po zamknięciu zmian GUI.
+6. A03/A04: pełna regresja, wydajność, bezpieczeństwo, dokumentacja PL/EN i testy wydania; DEV FINISH najwcześniej 13.01.2027, bez automatycznego awansu na beta.
+
+**Wdrożenie i handoff:** każdorazowo zapisać dokładny SHA, PR, rzeczywiste wyniki CI i odbiór w tym dokumencie, rozdzielając stan kodu od instalacji na urządzeniach. Za każdym razem dostarczyć jeden gotowy blok budowy **i automatycznego odtworzenia** właściwej usługi na NASTY, z istniejącego manifestu, bez kliknięć w Portainerze, zachowując konfigurację i poprzedni obraz do wycofania (sekcja 6). Nie używać redagowanych projekcji manifestów z repozytorium dokumentacji jako plików wdrożeniowych.
+
 ### DEV FINISH i lista odbiorowa dla właściciela
 
 - Po ukończeniu poszczególnych bloków aktualizować stan zadań i dowody testów; obowiązkową skonsolidowaną listę odbiorową tworzy model zamykający pełną wersję dev, zgodnie z regułą odbiorową w sekcji 2.
