@@ -1,0 +1,89 @@
+name: Capture 1.0.7 feature screenshots from verified runtime
+
+on:
+  push:
+    branches: [website-feature-shots-capture-107]
+permissions:
+  contents: write
+  packages: read
+jobs:
+  capture:
+    if: github.repository == 'spdpcbuild-dev/spdpage' && github.actor == github.repository_owner && github.ref == 'refs/heads/website-feature-shots-capture-107'
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        locale: [en, pl]
+        theme: [aurora, nebula, orbit, glass, sahara]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IMAGE: ghcr.io/spdpcbuild-dev/spdpage@sha256:be2ab29fd570c658a221fce205b7d564f3869e863cfbbbe623a1481df2ac3041
+      SOURCE: 134b52803fc7c7b41d9281e84415a416d5a4a645
+      LOCALE: ${{ matrix.locale }}
+      THEME: ${{ matrix.theme }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract exact verified stable runtime
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          docker pull --platform linux/amd64 "$IMAGE"
+          test "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$SOURCE"
+          test "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.version"}}' "$IMAGE")" = 1.0.7
+          mkdir -p /tmp/spdpage-runtime /tmp/spdpage-shots
+          id=$(docker create "$IMAGE")
+          trap 'docker rm -v "$id" >/dev/null' EXIT
+          docker cp "$id:/app/." /tmp/spdpage-runtime/
+          test -f /tmp/spdpage-runtime/server.js
+      - name: Capture actual synthetic demo using selected theme
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 -m venv /tmp/shots-venv
+          timeout 120 /tmp/shots-venv/bin/pip install --disable-pip-version-check playwright==1.57.0 Pillow PyYAML
+          if ! command -v google-chrome && ! command -v chromium; then
+            timeout 120 /tmp/shots-venv/bin/python -m playwright install --with-deps chromium
+          fi
+          timeout 360 /tmp/shots-venv/bin/python "scripts/feature-themes-$LOCALE.py" /tmp/spdpage-runtime /tmp/spdpage-shots "$LOCALE" 3398 "$THEME"
+      - name: Verify actual files and create unattached Git blob objects
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          /tmp/shots-venv/bin/python - <<'PY'
+          import base64,json,os,pathlib,subprocess
+          from PIL import Image
+          theme=os.environ['THEME'];locale=os.environ['LOCALE'];suffix='-pl' if locale=='pl' else ''
+          features={'editor','proposals-107','settings-organized-107','bookmark-edit-107','notifications-107','section-visibility-107','hosts-all','links-window'}
+          if theme=='nebula': features-={'proposals-107','settings-organized-107','bookmark-edit-107','notifications-107','section-visibility-107','hosts-all'}
+          if theme=='orbit': features.discard('editor')
+          if theme=='aurora': features.discard('links-window')
+          expected={f'{name}-{theme}{suffix}.webp':name for name in features}
+          files={p.name:p for p in pathlib.Path('/tmp/spdpage-shots').glob('*.webp')}
+          assert files.keys()==expected.keys(), (sorted(files),sorted(expected))
+          for name,p in sorted(files.items()):
+              with Image.open(p) as im:
+                  assert im.format=='WEBP'
+                  dimensions=(1440,900) if expected[name]=='hosts-all' else (1440,1000) if expected[name] in ('editor','links-window') else (1600,1000)
+                  assert im.size==dimensions,(name,im.size,dimensions)
+                  im.verify()
+              payload=json.dumps({'content':base64.b64encode(p.read_bytes()).decode(),'encoding':'base64'}).encode()
+              out=subprocess.check_output(['gh','api','-X','POST','repos/spdpcbuild-dev/spdpage/git/blobs','--input','-'],input=payload)
+              print('CAPTURE',name,json.loads(out)['sha'],flush=True)
+          PY
+      - uses: actions/upload-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          name: feature-${{ matrix.theme }}-${{ matrix.locale }}
+          path: /tmp/spdpage-shots/*.webp
+          retention-days: 3
