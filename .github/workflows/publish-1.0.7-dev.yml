@@ -16,6 +16,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
       - name: Verify the tested source and manifest, then publish the authorized dev release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -28,7 +34,8 @@ jobs:
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .head_sha)" = "$SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .conclusion)" = success
-          actual=$(docker buildx imagetools inspect "$IMAGE:1.0.7-dev" | awk '/^Digest:/ {print $2; exit}')
+          actual=$(docker buildx imagetools inspect "$IMAGE:1.0.7-dev" | awk '/^Digest:/ {print $2}')
+          echo "Verified registry digest: $actual"
           test "$actual" = "$DIGEST"
           gh release create 1.0.7-dev --target "$SHA" --title "SPDpage v1.0.7-dev" --prerelease --latest=false --notes-file .github/dev-release-1.0.7.md
           gh release view 1.0.7-dev --json url,isPrerelease,isDraft,tagName
