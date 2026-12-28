@@ -44,11 +44,26 @@ def verify(page, url, switch_case, config, appearance, width):
     switch = bar.get_by_role("switch")
     assert switch.get_attribute("aria-checked") == "false"
     assert bar.locator("[role=status]").count() == 0
+    initial_bar = bar.bounding_box()
+    initial_switch = switch.bounding_box()
+    # The toolbar must not shift between enabled, disabled and expired notices.
+    def verify_geometry():
+        current_bar = bar.bounding_box()
+        current_switch = switch.bounding_box()
+        for key in ("x", "y", "width", "height"):
+            assert abs(initial_bar[key] - current_bar[key]) <= 1, (switch_case, width, key, initial_bar, current_bar)
+            assert abs(initial_switch[key] - current_switch[key]) <= 1, (switch_case, width, key, initial_switch, current_switch)
+        assert bar.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
     switch.focus()
     page.keyboard.press("Space")
     assert switch.get_attribute("aria-checked") == "true"
     status = bar.locator("[role=status]")
     assert status.get_attribute("data-state") == "enabled"
+    verify_geometry()
+    action = bar.locator("button.sp-icon-button")
+    assert action.count() == 1
+    assert status.bounding_box()["x"] >= initial_switch["x"] + initial_switch["width"]
+    assert action.bounding_box()["x"] >= status.bounding_box()["x"] + status.bounding_box()["width"]
     pencil = page.locator(".sp-bookmark-item button[aria-label*='Photos']:visible")
     pencil.wait_for()
     assert not page.locator("#footer .sp-footer-button[aria-pressed='true']").count()
@@ -56,9 +71,11 @@ def verify(page, url, switch_case, config, appearance, width):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1")
     switch.click()
     assert status.get_attribute("data-state") == "disabled"
+    verify_geometry()
     assert not pencil.count()
     if switch_case == "single" and width > 800:
         status.wait_for(state="hidden", timeout=7000)
+        verify_geometry()
     switch.click()
     pencil.click()
     form = page.locator("aside.sp-editor[data-page='bookmark']")
@@ -145,11 +162,43 @@ def main(server, proposals_only=False):
                         ("bottom", {"theme": "nebula", "bookmarks": "bottom", "layout": "columns"}, 1440),
                         ("classic", {"theme": "classic", "bookmarks": "bottom"}, 1440),
                         ("single", {"theme": "nebula", "bookmarks": "above", "linksView": "single", "menuOpens": "drop"}, 390),
+                        ("window", {"theme": "glass", "bookmarks": "above", "linksView": "single", "menuOpens": "window"}, 390),
+                        ("single", {"theme": "nebula", "bookmarks": "above", "linksView": "single", "menuOpens": "drop"}, 320),
                         ("bottom", {"theme": "nebula", "bookmarks": "bottom"}, 390),
                         ("classic", {"theme": "classic", "bookmarks": "bottom"}, 390),
                     ]
                     for case, appearance, width in ([] if proposals_only else fixtures):
                         verify(page, url, case, config, {"hosts": "classic", **appearance}, width)
+                    # Reproduce the reported Polish phone layout, including the disappearing notice,
+                    # and check the same controls with each supported language on a narrow phone.
+                    settings = yaml.safe_load((config / "settings.yaml").read_text())
+                    (config / "spdpage" / "appearance.json").write_text(json.dumps(fixtures[0][1]))
+                    for language in ([] if proposals_only else ["pl", "en", "de", "es", "fr", "it"]):
+                        dump(config / "settings.yaml", {**settings, "language": language})
+                        page.set_viewport_size({"width": 320, "height": 844})
+                        page.goto(url, wait_until="domcontentloaded")
+                        page.locator(".sp-menu > button:visible").first.click()
+                        bar = page.locator(".sp-bookmark-edit-bar:visible")
+                        toggle = bar.get_by_role("switch")
+                        start = bar.bounding_box()
+                        toggle.click()
+                        status = bar.get_by_role("status")
+                        assert status.get_attribute("data-state") == "enabled"
+                        if language == "pl":
+                            assert status.inner_text() == "Włączono tryb edycji zakładek"
+                        icon = bar.locator("button.sp-icon-button")
+                        switch_box, notice_box, action_box = toggle.bounding_box(), status.bounding_box(), icon.bounding_box()
+                        assert switch_box["x"] + switch_box["width"] <= notice_box["x"]
+                        assert notice_box["x"] + notice_box["width"] <= action_box["x"]
+                        assert action_box["x"] + action_box["width"] <= start["x"] + start["width"] + 1
+                        assert bar.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+                        toggle.click()
+                        assert status.get_attribute("data-state") == "disabled"
+                        if language == "pl":
+                            assert status.inner_text() == "Wyłączono tryb edycji zakładek"
+                        assert abs(start["height"] - bar.bounding_box()["height"]) <= 1, (language, start, bar.bounding_box())
+                        print(f"PASS narrow toolbar {language}")
+                    dump(config / "settings.yaml", settings)
                     page.set_viewport_size({"width": 1440, "height": 900})
                     page.goto(url, wait_until="domcontentloaded")
                     page.get_by_role("button", name="Settings", exact=True).click()

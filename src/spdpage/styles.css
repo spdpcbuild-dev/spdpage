@@ -4614,18 +4614,22 @@ html.spdpage .sp-wizard:focus-visible,
 
 /* Bookmark editing is local to its own panel or dashboard zone. */
 .sp-bookmark-edit-bar {
-  display: flex;
-  flex-wrap: wrap;
+  /* Keep the same three slots and row height when the notice or list action disappears. */
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 2px 9px;
+  gap: 6px;
   min-width: 0;
+  min-height: 48px;
   grid-column: 1 / -1;
-  padding: 3px 8px;
+  padding: 2px 8px;
   font-size: 12px;
 }
 .sp-bookmark-edit-bar > .sp-switch {
-  flex: none;
-  min-height: 32px;
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: center;
+  min-height: 44px;
 }
 .sp-bookmark-edit-bar > .sp-switch i {
   border-color: rgb(var(--sp-edge, 148 163 184));
@@ -4642,6 +4646,8 @@ html.spdpage .sp-wizard:focus-visible,
   background: rgb(var(--sp-solid, 255 255 255));
 }
 .sp-bookmark-edit-bar .sp-bookmark-edit-status {
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -4660,7 +4666,9 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
   color: #86efac;
 }
 .sp-bookmark-edit-bar > .sp-icon-button {
-  flex: none;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
 }
 .sp-bookmark-zone-switch {
   flex: 1 0 100%;
@@ -4672,4 +4680,10 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
 }
 .sp-pop-all > .sp-bookmark-edit-bar {
   flex-shrink: 0;
+  padding-inline: 13px;
+}
+.sp-pop-all > .sp-bookmark-edit-bar + .sp-pop-in {
+  margin-block-start: 0;
+  padding-block-start: 6px;
+  mask-image: linear-gradient(transparent, #000 6px calc(100% - 14px), transparent);
 }
