@@ -27,6 +27,8 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 
 ## Co dodaje
 
+- **Automatyczne wykrywanie (1.0.7-dev):** odczytuje eksport aktywnej konfiguracji Caddy wyłącznie w trybie do odczytu, wykrywa istniejące trasy DNS i automatycznie dodaje zakładki; proponuje pasujące widgety. SPDpage nie zapisuje konfiguracji Caddy ani nie tworzy wpisów DNS. Zobacz [konfigurację wykrywania Caddy](docs/spdpage.md#caddy-discovery-development).
+
 - **Motywy** z podglądem na żywo: Nebula, Orbit, Aurora, Glass, Sahara albo oryginalny wygląd. Motyw to folder z kolorami, tapetą i ikonami.
 - **Edytor motywów:** własne kolory, przezroczystość i rogi, od razu widoczne na stronie
 - **Kreator** pierwszego uruchomienia z importem istniejącego Homepage
