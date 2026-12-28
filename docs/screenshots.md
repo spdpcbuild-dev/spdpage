@@ -197,3 +197,8 @@ Each theme is captured on desktop and phone with English and Polish UI. Classic 
 | glass | ![Desktop EN](screenshots/desktop-glass.webp) | ![Desktop PL](screenshots/desktop-glass-pl.webp) | ![Mobile EN](screenshots/mobile-glass.webp) | ![Mobile PL](screenshots/mobile-glass-pl.webp) |
 | sahara | ![Desktop EN](screenshots/desktop-sahara.webp) | ![Desktop PL](screenshots/desktop-sahara-pl.webp) | ![Mobile EN](screenshots/mobile-sahara.webp) | ![Mobile PL](screenshots/mobile-sahara-pl.webp) |
 | classic | ![Desktop EN](screenshots/desktop-classic.webp) | ![Desktop PL](screenshots/desktop-classic-pl.webp) | ![Mobile EN](screenshots/mobile-classic.webp) | ![Mobile PL](screenshots/mobile-classic-pl.webp) |
+
+
+### Feature illustrations on the product page / Ilustracje funkcji na stronie produktu
+
+The product page changes all eight feature illustrations with the selected native theme (Aurora, Nebula, Orbit, Glass or Sahara) and chosen interface language (English or Polish). Every variant is an actual screenshot of stable 1.0.7 with isolated synthetic demo data. The static examples above are representative; on the website, only the currently chosen image is loaded for each feature. / Na stronie produktu osiem ilustracji funkcji zmienia się zgodnie z wybranym natywnym motywem oraz językiem PL/EN. Wszystkie warianty to autentyczne zrzuty stabilnego 1.0.7 na danych demonstracyjnych.

@@ -1,10 +1,31 @@
 // Themes, the search of widgets, copying and the address in the instructions.
 const all = (query, place = document) => [...place.querySelectorAll(query)];
 
+// --- feature screenshot variants
+// Keep one image element and load only the active variant. The HTML has an
+// Aurora default for no-JS browsers. A saved theme is applied by the page head.
+function applyFeatureTheme(theme, images = all("img[data-theme-shots]")) {
+  images.forEach((image) => {
+    let shot;
+    try {
+      shot = JSON.parse(image.dataset.themeShots)[theme];
+    } catch {
+      return;
+    }
+    if (!shot || typeof shot.src !== "string" || !Number.isInteger(shot.width) || !Number.isInteger(shot.height)
+      || shot.width < 1 || shot.height < 1 || typeof shot.alt !== "string") return;
+    const values = { width: String(shot.width), height: String(shot.height), alt: shot.alt, src: shot.src };
+    for (const [name, value] of Object.entries(values)) {
+      if (image.getAttribute(name) !== value) image.setAttribute(name, value);
+    }
+  });
+}
+
 // --- themes
 function wear(theme) {
   document.documentElement.dataset.theme = theme;
   all("[data-theme-id]").forEach((button) => button.setAttribute("aria-pressed", button.dataset.themeId === theme));
+  applyFeatureTheme(theme);
 }
 wear(document.documentElement.dataset.theme);
 all("[data-theme-id]").forEach((button) =>
