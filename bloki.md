@@ -24,17 +24,6 @@ Każdy wpis: dokładna wersja, pełny SHA kodu, link do wyniku CI (z rozróżnie
 Po uruchomieniu ocenić funkcje na urządzeniach właściciela zgodnie z checklistą przekazaną w czacie. Nie oznacza automatycznej promocji na beta/RC/latest ani potwierdzenia rzeczywistego odbioru.
 
 
-## 1.0.7-dev — poprawki odbiorowe — 28.12.2026, 21:37 CET
-
-- Kod: [`8f1ec5d1dac1c8315e80d42b703a35a6f9001e55`](https://github.com/spdpcbuild-dev/spdpage/commit/8f1ec5d1dac1c8315e80d42b703a35a6f9001e55)
-- [CI 52380624613](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52380624613) — **nie uruchamiać tego bloku: publikacja zablokowana przez zmianę HEAD wyłącznie w dokumentacji; zastąpiony blokiem 21:54 CET**. Kod, 18 prób Chromium, 23 testy celowane i 7 testów ustawień zaliczone lokalnie. Bieżące poprawki suwaka oraz podstrony/ikony nie wymagają modyfikacji konfiguracji użytkownika.
-- Poniższy blok ma bramkę CI: `gh run watch --exit-status` musi zakończyć się sukcesem, inaczej skrypt aktualizacji nie uruchomi się. Wymaga działającego GitHub CLI. Nie jest deklaracją ukończonego CI ani wdrożenia na NASTY.
-
-```bash
-( set -euo pipefail; SHA=8f1ec5d1dac1c8315e80d42b703a35a6f9001e55; gh run watch 52380624613 -R spdpcbuild-dev/spdpage --exit-status --interval 10; tmp=$(mktemp); trap 'rm -f -- "$tmp"' EXIT; curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"; bash -n "$tmp"; bash "$tmp" "$SHA" )
-```
-
-
 ## 1.0.7-dev — poprawki odbiorowe, zweryfikowany build lokalny — 28.12.2026, 21:54 CET
 
 - Kod: [`8f1ec5d1dac1c8315e80d42b703a35a6f9001e55`](https://github.com/spdpcbuild-dev/spdpage/commit/8f1ec5d1dac1c8315e80d42b703a35a6f9001e55).
@@ -53,4 +42,14 @@ Po uruchomieniu ocenić funkcje na urządzeniach właściciela zgodnie z checkli
   bash -n "$tmp"
   bash "$tmp" "$SHA"
 )
+```
+
+
+## 1.0.7-dev — pełny kandydat DEV FINISH — 28.12.2026, 22:32 CET
+
+- Kod [`0192dfe062d9a6293fc1004f2ee4d75558104ecd`](https://github.com/spdpcbuild-dev/spdpage/commit/0192dfe062d9a6293fc1004f2ee4d75558104ecd). [CI 52387006045](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52387006045) **success**: lint, 2444/2444 testów, 11/11 polityka wydania, build, rzeczywiste Chromium desktop/mobile, pomiary, AMD64/ARM64 i publikacja zgodnego manifestu `sha256:5d37f22faa3e6aecb3b6ec2694d9e5ab3b06c9fe82e4978b4f9305e1e7892d0f` w dev/1.0.7-dev.
+- Najnowszy blok kumulatywny dla istniejącego NASTY. Zachowuje konfigurację, dane, istniejącą nazwę i mapowania, aktualizuje tylko SPDpage; nie uruchomiono na hoście właściciela. Nie powtarzaj starszych bloków. Odbiór po uruchomieniu według lista_odbiorowa.md, nie jest to zgoda na automatyczny awans do publicznej beta.
+
+```bash
+( set -euo pipefail; SHA=0192dfe062d9a6293fc1004f2ee4d75558104ecd; tmp=$(mktemp); trap 'rm -f -- "$tmp"' EXIT; curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"; bash -n "$tmp"; bash "$tmp" "$SHA" )
 ```
