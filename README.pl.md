@@ -27,7 +27,7 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 
 ## Co dodaje
 
-- **Automatyczne wykrywanie (1.0.7-dev):** odczytuje eksport aktywnej konfiguracji Caddy wyłącznie w trybie do odczytu, wykrywa istniejące trasy DNS i automatycznie dodaje zakładki; proponuje pasujące widgety. SPDpage nie zapisuje konfiguracji Caddy ani nie tworzy wpisów DNS. Zobacz [konfigurację wykrywania Caddy](docs/spdpage.md#caddy-discovery-development), w tym polecenie `setfacl` i test odczytu jako rzeczywisty użytkownik kontenera.
+- **Automatyczne wykrywanie (1.0.7):** odczytuje eksport aktywnej konfiguracji Caddy wyłącznie w trybie do odczytu, wykrywa istniejące trasy DNS i automatycznie dodaje zakładki; proponuje pasujące widgety. SPDpage nie zapisuje konfiguracji Caddy ani nie tworzy wpisów DNS. Zobacz [konfigurację wykrywania Caddy](docs/spdpage.md#caddy-discovery), w tym polecenie `setfacl` i test odczytu jako rzeczywisty użytkownik kontenera.
 
 - **Motywy** z podglądem na żywo: Nebula, Orbit, Aurora, Glass, Sahara albo oryginalny wygląd. Motyw to folder z kolorami, tapetą i ikonami.
 - **Edytor motywów:** własne kolory, przezroczystość i rogi, od razu widoczne na stronie
@@ -108,7 +108,7 @@ docker compose pull && docker compose up -d
 
 W Portainerze: **Stacks**, Twój stack, **Editor**, **Update the stack** z włączonym **Re-pull image**.
 
-`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.6`.
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.7`.
 
 **„No such image”** oznacza, że Docker ma zakaz pobierania: usuń z pliku compose linię `pull_policy: never` albo zmień ją na `pull_policy: always`. Pasuje tylko do obrazu, który budujesz samodzielnie.
 

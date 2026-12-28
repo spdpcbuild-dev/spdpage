@@ -251,7 +251,7 @@ The editor also writes the YAML files, `custom.css` and `custom.js`. Your own th
 
 <!-- end -->
 
-## Caddy discovery (development)
+## Caddy discovery
 
 **Automation requires the SPDpage process to have read access to the JSON file.** The `:ro` mount blocks writes from the container. Grant read access on the host. Choose one of the methods below. Keep the Caddy admin API and socket private.
 
@@ -302,7 +302,7 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 
 ### Scanning
 
-In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. Existing configured Docker and Portainer connections enrich a Caddy application only when the exact IP and port match; they do not discover new bookmarks on their own. No container labels or new API access are required. The optional SPDpage link in notifications is shared only after the owner enters it in Automation settings. This is a conservative development implementation and needs verification with the actual proxy export. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.
+In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. Existing configured Docker and Portainer connections enrich a Caddy application only when the exact IP and port match; they do not discover new bookmarks on their own. No container labels or new API access are required. The optional SPDpage link in notifications is shared only after the owner enters it in Automation settings. Discovery is conservative; verify it with the actual proxy export before enabling cleanup. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.
 
 
 **Local bookmark editing.** In any bookmark layout, unlock editing and use the local switch. Green status stays visible while active; red status disappears after five seconds. Edit or reorder only bookmarks, without entering whole-dashboard editing. In Settings, the separate **Bookmark and widget proposals** subpage offers existing Caddy routes above widget suggestions, with a horizontal divider and the shared settings scrollbar. It never makes or suggests DNS changes. The family theme switch is now at the bottom of the family page.

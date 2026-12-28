@@ -258,7 +258,7 @@ Edytor zapisuje też pliki YAML, `custom.css` i `custom.js`. Własne motywy są 
 
 <!-- end -->
 
-## Wykrywanie z Caddy (wersja deweloperska)
+## Wykrywanie z Caddy
 
 **Automatyzacja wymaga prawa odczytu pliku JSON przez użytkownika procesu SPDpage.** Opcja `:ro` blokuje zapis przez kontener. Uprawnienia do odczytu nadajesz na hoście. Wybierz jeden z poniższych wariantów. Nie udostępniaj pulpitowi administracyjnego API ani gniazda Caddy.
 
@@ -309,7 +309,7 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 
 ### Skanowanie
 
-W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną zakładek. Pierwszy skuteczny skan dopasowuje istniejące linki i pozostawia brakujące odpowiadające aplikacje do zatwierdzenia; następne nowe aplikacje mogą trafiać na zakładki automatycznie. Czyszczenie początkowo jest wyłączone i wymaga jednoznacznego IP upstreamu i potwierdzonego działania monitorowanego hosta o tym samym IP. Pusta, niedostępna lub niejednoznaczna konfiguracja nie jest dowodem usunięcia. Istniejące skonfigurowane połączenia Docker i Portainer uzupełniają aplikację z Caddy tylko przy dokładnym dopasowaniu IP i portu; same nie tworzą zakładek. Nie wymagamy dodatkowych etykiet kontenerów ani nowego dostępu do API. Opcjonalny link SPDpage w powiadomieniach jest przekazywany dopiero po wpisaniu go w ustawieniach Automatyzacji. To zachowawcza implementacja deweloperska, wymagająca sprawdzenia na właściwym eksporcie Caddy. Kopie z hasłem zachowują dane dostępowe z archiwum widgetów; nieszyfrowane nie zawierają zarchiwizowanego YAML.
+W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną zakładek. Pierwszy skuteczny skan dopasowuje istniejące linki i pozostawia brakujące odpowiadające aplikacje do zatwierdzenia; następne nowe aplikacje mogą trafiać na zakładki automatycznie. Czyszczenie początkowo jest wyłączone i wymaga jednoznacznego IP upstreamu i potwierdzonego działania monitorowanego hosta o tym samym IP. Pusta, niedostępna lub niejednoznaczna konfiguracja nie jest dowodem usunięcia. Istniejące skonfigurowane połączenia Docker i Portainer uzupełniają aplikację z Caddy tylko przy dokładnym dopasowaniu IP i portu; same nie tworzą zakładek. Nie wymagamy dodatkowych etykiet kontenerów ani nowego dostępu do API. Opcjonalny link SPDpage w powiadomieniach jest przekazywany dopiero po wpisaniu go w ustawieniach Automatyzacji. Mechanizm działa zachowawczo; sprawdź właściwy eksport Caddy przed włączeniem czyszczenia. Kopie z hasłem zachowują dane dostępowe z archiwum widgetów; nieszyfrowane nie zawierają zarchiwizowanego YAML.
 
 
 **Lokalna edycja zakładek.** W dowolnym układzie zakładek odblokuj edycję i włącz suwak. Zielony komunikat pozostaje podczas edycji, czerwony po wyłączeniu znika po pięciu sekundach. Zmieniasz i porządkujesz tylko zakładki, bez edycji całego pulpitu. W Ustawieniach osobna podstrona **Propozycje zakładek i widgetów** pokazuje istniejące trasy Caddy nad propozycjami widgetów, z poziomym separatorem i wspólnym przewijaniem ustawień. Nie tworzy ani nie sugeruje zmian DNS. Wybór motywu strony domownika jest na dole tej strony.
