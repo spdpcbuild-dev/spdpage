@@ -313,3 +313,37 @@ W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną za
 
 
 **Lokalna edycja zakładek.** W dowolnym układzie zakładek odblokuj edycję i włącz suwak. Zielony komunikat pozostaje podczas edycji, czerwony po wyłączeniu znika po pięciu sekundach. Zmieniasz i porządkujesz tylko zakładki, bez edycji całego pulpitu. W Ustawieniach osobna podstrona **Propozycje zakładek i widgetów** pokazuje istniejące trasy Caddy nad propozycjami widgetów, z poziomym separatorem i wspólnym przewijaniem ustawień. Nie tworzy ani nie sugeruje zmian DNS. Wybór motywu strony domownika jest na dole tej strony.
+
+
+## Nowości 1.0.7 krok po kroku
+
+### Ustawienia i niezależne okna
+
+1. Otwórz **Ustawienia** (koło zębate) na pulpicie. Menu ma cztery grupy: **Wygląd i użytkowanie** (Ustawienia strony, Motyw i tapeta, Układ strony, Język i dostęp, Na telefonie, Strony dla domowników); **Automatyzacja i powiadomienia** (Automatyzacja, Propozycje zakładek i widżetów, Powiadomienia, Ustawienia powiadomień); **Administracja** (Pliki konfiguracji, Kreator i import, Kopia zapasowa, Diagnostyka); **Informacje** (O SPDpage).
+2. Otwórz odpowiednią podstronę. Na komputerze przeciągnij nagłówek panelu, aby go odpiąć lub zadokować przy krawędzi. Rozmiar pływającego okna zmienisz, przeciągając boki, dół lub dolne narożniki. Edytuj i Ustawienia niezależnie zapamiętują rozmiar i pozycję w tej przeglądarce; widok telefonu pozostaje niezależny.
+3. W czystej instalacji odblokuj edycję za pomocą kodu startowego z serwera i ustaw hasło edycji. Nie resetuj istniejącego konta w celu testu; dotychczasowe dane uwierzytelniania zostają zachowane. Zobacz [Pierwsze uruchomienie i import](#pierwsze-uruchomienie-i-import).
+
+### Ukrywanie i przywracanie sekcji pulpitu
+
+1. Odblokuj edycję, otwórz **Edytuj** i wybierz sekcję usług, której widoczność chcesz zmienić.
+2. Włącz **Ukryj na stronie głównej** i zapisz. Sekcja przestaje zajmować miejsce na głównym pulpicie, jednak jej usługi, konfiguracja widgetów i kolejność pozostają zachowane.
+3. Wróć do tego samego edytora sekcji i wyłącz suwak, aby ją przywrócić. Ukrywanie działa niezależnie od zwijania. Nie ukrywa sekcji na stronie domowników.
+
+### Wykrywanie aplikacji i przegląd propozycji
+
+1. Podłącz źródło JSON Caddy tylko do odczytu zgodnie z [Wykrywaniem z Caddy](#wykrywanie-z-caddy). Sprawdź uprawnienia jako rzeczywisty użytkownik kontenera. Nie udostępniaj SPDpage prawa zapisu konfiguracji Caddy ani otwartego portu administracyjnego. Jeżeli pełna konfiguracja zawiera sekrety, wybierz przefiltrowany eksport.
+2. W **Ustawienia → Automatyzacja** włącz skanowanie, określ interwał, domyślną grupę zakładek i sposób obsługi widgetów. Zapisz ustawienia i wybierz **Skanuj teraz**. Pierwszy skuteczny skan pozostawia propozycje do przeglądu; kolejne nowo wykryte istniejące trasy mogą dodawać zakładki automatycznie zgodnie z ustawieniami. Czyszczenie jest domyślnie wyłączone: włącz je dopiero po potwierdzeniu wiarygodności źródła i stanu hostów.
+3. Otwórz **Ustawienia → Propozycje zakładek i widżetów**. Zakładki są u góry, widgety niżej, z jednym przewijaniem i pomarańczowym wyróżnieniem. Zaakceptuj albo odrzuć propozycję; dla widgetu wybierz grupę i wprowadź wymagane dane dostępowe. SPDpage wykrywa istniejące trasy DNS, nie tworzy wpisów DNS i nie zmienia konfiguracji Caddy. Historię skanów i archiwum odzyskiwania sprawdzisz w Automatyzacji.
+4. Aby zmienić jedynie zakładki, odblokuj edycję i włącz lokalny suwak w strefie zakładek. Zielony status pozostaje podczas edycji. Użyj ołówka oraz akcji porządkowania, aby zmienić skrót, jego grupę lub kolejność. Wyłącz suwak: czerwony komunikat po około pięciu sekundach znika. Nie włącza to edycji całego pulpitu. Na telefonie przytrzymaj zakładkę, aby otworzyć jej edytor. Ctrl + lewy przycisk myszy pokazuje prywatny komentarz IP:port z kopiowaniem; Ctrl + prawy przycisk kopiuje adres bezpośrednio. Separatory grup pozostają wyrównane także przy zawijanych nazwach.
+
+### Powiadomienia i osobna konfiguracja
+
+1. Otwórz **Ustawienia → Powiadomienia**. To widok informacyjny: najpierw bieżące problemy hostów i dysków, następnie zdarzenia automatyzacji. Nie ma w nim akcji edycji, zmiany grupy ani zapisu.
+2. Otwórz **Ustawienia → Ustawienia powiadomień**, aby ustawić obsługiwane kanały (ntfy, Discord, Telegram), wybór zdarzeń hostów i automatyzacji oraz progi. Alerty CPU i RAM wymagają włączenia, początkowy próg to 90%. Zapisz zmiany. Dotychczasowe ustawienia kanałów pozostają zachowane; ponowienia dotyczą tylko kanałów, do których wysyłka się nie udała.
+3. W **Ustawienia → Diagnostyka**, po odblokowaniu edycji, skontroluj integracje. Chroniony widok obejmuje kontrolki PSN i Portainera oraz wiek ostatniego poprawnego odczytu. Raport nie zawiera prywatnej konfiguracji. Źródła monitoringu ustawiaj w edycji hostów i dysków; pulpit nie restartuje kontenerów.
+
+### Strony domowników, widgety i wygląd
+
+- **Ustawienia → Strony dla domowników**: wybierz usługi na danej stronie. Każda strona może mieć własną kolejność oraz nadpisania nazw, ikon, opisów i szczegółów widgetów. Jej przełącznik motywu znajduje się w jej stopce. W razie potrzeby pobierz skrót na pulpit Windows.
+- Automatyczna korekta kontrastu własnych ikon i obrazów dotyczy tylko wyświetlania. Nie zmienia źródłowych obrazów ani adresów. Podpisy widgetów korzystają z wybranego języka tam, gdzie są przetłumaczone; ręcznie nadane nazwy pozostają bez zmian. Przy bazowym adresie widgetu zwróć uwagę na przetłumaczoną podpowiedź dotyczącą końcowego ukośnika, jeśli jest widoczna.
+- Zobacz [zrzuty nowych funkcji](https://github.com/spdpcbuild-dev/spdpage/blob/latest/docs/screenshots.md#new-in-spdpage-107--nowości-w-spdpage-107) oraz wcześniejsze rozdziały o kopiach zapasowych, motywach, monitorowaniu hostów i instalacji na telefonie.

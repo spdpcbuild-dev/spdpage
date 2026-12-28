@@ -306,3 +306,37 @@ In Settings → Automation, enable scanning and select a default bookmark group.
 
 
 **Local bookmark editing.** In any bookmark layout, unlock editing and use the local switch. Green status stays visible while active; red status disappears after five seconds. Edit or reorder only bookmarks, without entering whole-dashboard editing. In Settings, the separate **Bookmark and widget proposals** subpage offers existing Caddy routes above widget suggestions, with a horizontal divider and the shared settings scrollbar. It never makes or suggests DNS changes. The family theme switch is now at the bottom of the family page.
+
+
+## Working with the new features in 1.0.7
+
+### Find your settings and resize the panels
+
+1. Open **Settings** (gear) in the dashboard. The menu now has four groups: **Appearance and use** (Page settings, Theme and wallpaper, Page layout, Language and access, On the phone, Pages for the family); **Automation and notifications** (Automation, Bookmark and widget proposals, Notifications, Notification settings); **Administration** (Configuration files, Wizard and import, Backup, Diagnostics); and **Information** (About SPDpage).
+2. Open the required subpage. On desktop, drag the panel header to float it or dock it at an edge. Drag the sides, bottom or lower corners of a floating window to resize it. The Edit and Settings windows remember their own sizes and positions in this browser; the phone layout is independent.
+3. On a clean installation, unlock editing with the first-run setup code from the server and choose the edit password. Do not reset a working installation just to test this; existing credentials stay valid. See [First start and import](#first-start-and-import).
+
+### Hide and restore a dashboard section
+
+1. Unlock editing and open **Edit**. Select the service section whose visibility you want to change.
+2. Turn on **Hide on home page** and save. The section no longer occupies space on the main dashboard; its services, widget configuration and order remain stored.
+3. Return to the same section editor and switch **Hide on home page** off to restore it. This is separate from collapsing a section. Hiding on the home page does not hide the section on a family page.
+
+### Discover applications and review proposals
+
+1. Set up a read-only Caddy JSON source as described in [Caddy discovery](#caddy-discovery). Test access as the actual container user; the application must not receive write access to Caddy or access to the open administration port. The filtered export is preferred where a full Caddy configuration contains secrets.
+2. In **Settings → Automation**, enable scanning, configure the interval, default bookmark group and the behaviour for newly detected widgets. Save and select **Scan now**. On the first successful scan review the initial candidates; subsequent newly discovered existing routes can add bookmarks automatically according to the settings. Cleanup is off by default; only enable it after checking that the source and host checks are reliable.
+3. Open **Settings → Bookmark and widget proposals**. Bookmark proposals are at the top; widget proposals are lower down, with a shared scrollbar and an orange accent. Review and add or reject each proposal; for a widget choose its group and enter any required access details. SPDpage detects existing DNS routes and never creates DNS entries or modifies Caddy. Review history and the recovery archive in Automation when needed.
+4. To change a bookmark only, unlock editing and use the local switch in the bookmark area. The green status stays while the bookmark editor is active; use the pencil to update a link or its group and use the bookmark ordering controls. Turn the switch off: the red notice disappears after about five seconds. This does not enable whole-dashboard editing. Hold a bookmark on mobile to open its editor. Ctrl + left-click displays the private IP/port comment with a copy control; Ctrl + right-click copies the address directly. The responsive group separators remain aligned when titles wrap.
+
+### View alerts and configure notifications separately
+
+1. Open **Settings → Notifications** for the informational view. Current host and disk problems are shown first, then automation events. There are no edit, group-change or save actions in this view.
+2. Open **Settings → Notification settings** to configure your supported channels (ntfy, Discord, Telegram), which host and automation events to send, and thresholds. CPU and RAM alerts start at 90% and are opt-in. Save your changes; existing channel configuration is preserved. Failed deliveries retry only the affected channels.
+3. To inspect an integration, open **Settings → Diagnostics** with editing unlocked. The protected diagnostic view includes PSN/Portainer status and the age of the last successful read; the report omits private configuration. Use the existing host and disk settings for monitoring sources; this dashboard does not restart containers.
+
+### Personal pages, widgets and appearance
+
+- **Settings → Pages for the family**: select services for a family page; each page can have its own ordering and overrides for names, icons, descriptions and widget details. Its theme selector is in that page's footer. Download the Windows desktop shortcut when useful.
+- The custom image/icon contrast adjustment is for display only; original pictures and URLs are unchanged. Widget labels follow the chosen UI language where translated; manually entered names remain yours. When entering a widget base URL, follow the localized trailing-slash hint if shown.
+- For a visual guide, see the [product screenshots](https://github.com/spdpcbuild-dev/spdpage/blob/latest/docs/screenshots.md#new-in-spdpage-107--nowości-w-spdpage-107) and the separate sections above for backups, themes, host monitoring and phone installation.
