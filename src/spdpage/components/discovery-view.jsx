@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MdBookmarkAdd, MdDns, MdWidgets } from "react-icons/md";
 
 import { request } from "../context";
 import { useEditor } from "../editor-context";
@@ -9,6 +10,26 @@ import { BooleanField, Field, Select } from "./fields";
 import Toggle from "./toggle";
 
 const url = "/api/spdpage/discovery";
+export const discoveryPendingKey = [url, "pending-count"];
+
+export async function readPendingCount() {
+  const result = await request(url);
+  if (!result.ok) throw new Error("load");
+  return result.data.pending.length;
+}
+
+function ActionSection({ title, count, icon: Icon, children }) {
+  return (
+    <section className="sp-discovery-action-section" aria-label={title}>
+      <h3>
+        <Icon aria-hidden="true" />
+        <span>{title}</span>
+        <b className="sp-discovery-count">{count}</b>
+      </h3>
+      {children}
+    </section>
+  );
+}
 const json = (method, body) => ({
   method,
   headers: { "Content-Type": "application/json" },
@@ -77,7 +98,7 @@ function WidgetProposal({ proposal, group, groups, run }) {
   );
 }
 
-export default function DiscoveryView() {
+export default function DiscoveryView({ onPending }) {
   const text = useText();
   const editor = useEditor();
   const [settings, setSettings] = useState(null);
@@ -99,6 +120,10 @@ export default function DiscoveryView() {
       alive = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (info) onPending?.(info.pending.length);
+  }, [info, onPending]);
 
   const run = async (method, body) => {
     setBusy(true);
@@ -162,6 +187,59 @@ export default function DiscoveryView() {
           {text("discoveryNoSource")}
         </p>
       )}
+      {info.pending.length > 0 && (
+        <ActionSection title={text("discoveryPending")} count={info.pending.length} icon={MdBookmarkAdd}>
+          {info.pending.some(({ baseline }) => baseline) && (
+            <button
+              type="button"
+              className="sp-button sp-primary"
+              disabled={busy}
+              onClick={() => action({ action: "addAll" })}
+            >
+              {text("discoveryAddAll")}
+            </button>
+          )}
+          {info.pending.map(({ id, dns, address, metadata, available }) => (
+            <div className="sp-discovery-action-row" key={id}>
+              <div>
+                <b>{dns}</b>
+                <small>
+                  {address ?? text("none")}
+                  {metadata && ` · ${[metadata.host, metadata.stack, metadata.container].filter(Boolean).join(" / ")}`}
+                </small>
+              </div>
+              <button
+                type="button"
+                className="sp-button"
+                disabled={busy || (!available && Boolean(address))}
+                onClick={() => action({ action: "add", id })}
+              >
+                {text("discoveryAdd")}
+              </button>
+            </div>
+          ))}
+        </ActionSection>
+      )}
+      {info.conversions.length > 0 && (
+        <ActionSection title={text("discoveryConversions")} count={info.conversions.length} icon={MdDns}>
+          {info.conversions.map((entry) => (
+            <div key={`${entry.id}-${entry.kind}-${entry.group}-${entry.name}`} className="sp-discovery-action-row">
+              <div>
+                <b>{entry.name}</b>
+                <small>→ {entry.dns}</small>
+              </div>
+              <button
+                type="button"
+                className="sp-button"
+                disabled={busy}
+                onClick={() => action({ action: "convert", ...entry })}
+              >
+                {text("save")}
+              </button>
+            </div>
+          ))}
+        </ActionSection>
+      )}
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -219,52 +297,6 @@ export default function DiscoveryView() {
           {summary(info.last)}
         </p>
       )}
-      {info.pending.length > 0 && (
-        <>
-          <h3>{text("discoveryPending")}</h3>
-          {info.pending.some(({ baseline }) => baseline) && (
-            <button type="button" className="sp-button" disabled={busy} onClick={() => action({ action: "addAll" })}>
-              {text("discoveryAddAll")}
-            </button>
-          )}
-          {info.pending.map(({ id, dns, address, metadata, available }) => (
-            <div className="sp-row" key={id}>
-              <span>
-                {dns} · {address ?? text("none")}
-                {metadata && ` · ${[metadata.host, metadata.stack, metadata.container].filter(Boolean).join(" / ")}`}
-              </span>
-              <button
-                type="button"
-                className="sp-button"
-                disabled={busy || (!available && Boolean(address))}
-                onClick={() => action({ action: "add", id })}
-              >
-                {text("discoveryAdd")}
-              </button>
-            </div>
-          ))}
-        </>
-      )}
-      {info.conversions.length > 0 && (
-        <>
-          <h3>{text("discoveryConversions")}</h3>
-          {info.conversions.map((entry) => (
-            <div key={`${entry.id}-${entry.kind}-${entry.group}-${entry.name}`} className="sp-row">
-              <span>
-                {entry.name} → {entry.dns}
-              </span>
-              <button
-                type="button"
-                className="sp-button"
-                disabled={busy}
-                onClick={() => action({ action: "convert", ...entry })}
-              >
-                {text("save")}
-              </button>
-            </div>
-          ))}
-        </>
-      )}
       {info.notices.length > 0 && <h3>{text("alerts")}</h3>}
       {info.notices.map(({ id, name, group, proposal, url: bookmarkUrl }) => (
         <div className="sp-help" key={id}>
@@ -286,15 +318,21 @@ export default function DiscoveryView() {
             </div>
           )}
           {proposal && (
-            <WidgetProposal
-              key={proposal.url}
-              proposal={proposal}
-              group={info.settings.widgetGroup}
-              groups={(editor.data?.services ?? [])
-                .filter(({ group: section }) => section)
-                .map(({ name: section }) => section)}
-              run={(body) => action({ ...body, id })}
-            />
+            <div className="sp-discovery-widget-proposal">
+              <h4>
+                <MdWidgets aria-hidden="true" />
+                {text("discoveryAddWidget")}
+              </h4>
+              <WidgetProposal
+                key={proposal.url}
+                proposal={proposal}
+                group={info.settings.widgetGroup}
+                groups={(editor.data?.services ?? [])
+                  .filter(({ group: section }) => section)
+                  .map(({ name: section }) => section)}
+                run={(body) => action({ ...body, id })}
+              />
+            </div>
           )}
         </div>
       ))}

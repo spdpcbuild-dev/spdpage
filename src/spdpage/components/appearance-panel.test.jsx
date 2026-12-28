@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { SWRConfig } from "swr";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -14,7 +14,11 @@ vi.mock("./alerts-view", () => ({ default: () => <div>Alert preferences</div> })
 
 const button = (name) => screen.getByRole("button", { name });
 
-function show(wide = true, access = "open") {
+function show(wide = true, access = "open", pending = 0) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({ ok: true, json: async () => ({ pending: Array(pending).fill({}) }) }),
+  );
   vi.stubGlobal("matchMedia", () => ({ matches: wide, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
   const appearance = {
     appearance: defaults,
@@ -29,7 +33,7 @@ function show(wide = true, access = "open") {
   render(
     <AppearanceContext.Provider value={appearance}>
       <EditorContext.Provider value={editor}>
-        <SWRConfig value={{ fallback: { "/api/spdpage/pages?edit=1": { pages: [] } } }}>
+        <SWRConfig value={{ provider: () => new Map(), fallback: { "/api/spdpage/pages?edit=1": { pages: [] } } }}>
           <AppearancePanel first={wide ? "families" : null} onClose={vi.fn()} />
         </SWRConfig>
       </EditorContext.Provider>
@@ -62,6 +66,17 @@ describe("Settings panel", () => {
     expect(screen.queryByText("Add a page")).toBeNull();
     fireEvent.click(button("Notifications"));
     expect(screen.queryByText("Alert preferences")).toBeNull();
+  });
+
+  it("shows a pending application count only with edit access", async () => {
+    show(true, "open", 3);
+    const indicator = await screen.findByRole("button", { name: "Automation · Waiting applications: 3" });
+    expect(indicator.querySelector(".sp-discovery-count").textContent).toBe("3");
+    cleanup();
+    show(true, "locked", 3);
+    await waitFor(() => expect(button("Automation")).toBeTruthy());
+    expect(screen.queryByText("3")).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("returns to the list on a phone", () => {
