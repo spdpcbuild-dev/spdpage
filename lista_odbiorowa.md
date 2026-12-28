@@ -30,3 +30,5 @@ Data: 28.12.2026, 22:32 CET. Kod [`0192dfe062d9a6293fc1004f2ee4d75558104ecd`](ht
 **28.12, 22:43:** właściciel potwierdził wygląd menu ustawień na żywo; pozostałe kryteria nie są jeszcze oznaczone jako zaliczone.
 
 **28.12, 23:03:** poprawka separatorów `6bea39b8034f60bbfea471918efb5ceecab2f5ea` — CI success. [ ] Sprawdź poziome wyrównanie separatorów różnych grup, dla zawijanych nagłówków i wariantu ikon; tekst może mieć dwie linie. Sprawdź rozmiary desktop/mobile. Odbiór właściciela oczekuje.
+
+**28.12, 23:08 CET:** właściciel potwierdził po aktualizacji: „SPDpage separatory rowno”. [x] Odbiór wizualny wyrównania separatorów. Pozostałe warunki odbioru odrębne.
