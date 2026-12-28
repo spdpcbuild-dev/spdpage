@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   MdArrowBack,
@@ -22,6 +22,7 @@ import {
   MdTune,
   MdUpload,
 } from "react-icons/md";
+import useSWR from "swr";
 
 import { useAppearance } from "../context";
 import { lookKeys, lookOf, scales } from "../defaults";
@@ -34,7 +35,7 @@ import Access, { PasswordChange } from "./access";
 import AlertsView from "./alerts-view";
 import BackupView from "./backup-view";
 import { Card, differs, Pick, Segments, Slider } from "./cards";
-import DiscoveryView from "./discovery-view";
+import DiscoveryView, { discoveryPendingKey, readPendingCount } from "./discovery-view";
 import { FamilyForm, FamilyList } from "./family-form";
 import { Field } from "./fields";
 import FilesView from "./files-view";
@@ -299,6 +300,21 @@ export default function AppearancePanel({ first = null, onClose }) {
   const page = chosen ?? (wide ? "look" : null);
   const ConfigPage = configPages[page];
   const heading = (page === "family" && family?.name) || (page && text(titleOf(page)));
+  const {
+    data: pendingCount,
+    error: pendingError,
+    mutate: mutatePending,
+  } = useSWR(access === "open" ? discoveryPendingKey : null, readPendingCount, {
+    refreshInterval: 30_000,
+    shouldRetryOnError: false,
+  });
+  const updatePending = useCallback(
+    (count) => {
+      void mutatePending(count, { revalidate: false });
+    },
+    [mutatePending],
+  );
+  const waiting = access === "open" && !pendingError && pendingCount > 0 ? pendingCount : 0;
   const reads = Boolean(ConfigPage) && access === "open";
   useEffect(() => {
     if (reads) load();
@@ -597,10 +613,20 @@ export default function AppearancePanel({ first = null, onClose }) {
                   key={id}
                   type="button"
                   aria-current={(parents[page] ?? page) === id ? "page" : undefined}
+                  aria-label={
+                    id === "discovery" && waiting > 0
+                      ? `${text(titleOf(id))} · ${text("discoveryPending")}: ${waiting}`
+                      : undefined
+                  }
                   onClick={() => show(id)}
                 >
                   <Icon aria-hidden="true" />
                   {text(titleOf(id))}
+                  {id === "discovery" && waiting > 0 && (
+                    <span className="sp-discovery-count sp-discovery-nav-count" title={text("discoveryPending")}>
+                      {waiting}
+                    </span>
+                  )}
                   {!wide && <MdChevronRight aria-hidden="true" />}
                 </button>
               ))}
@@ -634,7 +660,9 @@ export default function AppearancePanel({ first = null, onClose }) {
                   key={page}
                   {...(page === "family" || page === "families"
                     ? { entry: family, onFamily: (entry) => show("family", entry), onBack: () => show("families") }
-                    : {})}
+                    : page === "discovery"
+                      ? { onPending: updatePending }
+                      : {})}
                 />
               )}
               {page && content[page]}

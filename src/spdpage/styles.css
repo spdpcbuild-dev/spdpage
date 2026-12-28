@@ -2928,6 +2928,88 @@ html.spdpage .sp-footer {
   padding-block: 6px;
   white-space: normal;
 }
+/* Actionable discoveries stand out from already-added application notifications. */
+.sp-discovery-action-section,
+.sp-discovery-widget-proposal {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid #d9a64e;
+  border-inline-start-width: 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, rgb(var(--sp-tile)), #d9a64e 12%);
+}
+.sp-discovery-action-section h3,
+.sp-discovery-widget-proposal h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.sp-discovery-action-section h3 > svg,
+.sp-discovery-widget-proposal h4 > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.sp-discovery-action-section h3 > span {
+  flex: 1;
+  min-width: 0;
+}
+.sp-discovery-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 25px;
+  min-height: 25px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #f5c46b;
+  color: #302006;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.sp-discovery-nav-count {
+  margin-inline-start: auto;
+}
+.sp-settings-body > nav .sp-discovery-nav-count + svg {
+  margin-inline-start: 0;
+}
+.sp-discovery-action-section > .sp-button {
+  justify-self: start;
+}
+.sp-discovery-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background: rgb(var(--sp-tile));
+}
+.sp-discovery-action-row > div {
+  display: grid;
+  flex: 1 1 160px;
+  min-width: 0;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.sp-discovery-action-row small {
+  color: rgb(var(--sp-muted));
+  font-size: 13px;
+}
+.sp-discovery-widget-proposal {
+  margin: 12px 0 0;
+}
 .sp-settings[data-page="discovery"] .sp-switch {
   margin-bottom: 6px;
 }
