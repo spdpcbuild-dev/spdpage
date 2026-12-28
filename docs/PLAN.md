@@ -512,3 +512,6 @@ Na końcu każdego etapu danej wersji (DEV, beta, RC) uzupełnij główny lista_
 ### Ustalenie właściciela 28.12.2026, 22:43
 - Właściciel 28.12 potwierdził wygląd nowego menu ustawień na własnej instalacji: „wygląda jak perełka”. To potwierdzenie wyglądu; pozostałe scenariusze odbiorowe nadal wymagają sprawdzenia.
 - Na 31.12.2026 właściciel planuje awans 1.0.7-dev do publicznej bety, po zatwierdzeniu faktycznego odbioru. Zastępuje wcześniejszy orientacyjny termin tego konkretnego etapu DEV; nie znosi odrębnych bramek i decyzji właściciela dla beta/RC/produkcji. Wydanie DEV zostaje pre-release, `latest` bez zmian.
+
+### 28.12.2026, 22:48 — korekta kosmetyczna zakładek
+Właściciel zgłosił nierówną wysokość separatorów grup zakładek przy dłuższych nazwach. Teksty mogą się zawijać, ale separatory i pierwsza pozycja mają być na jednym poziomie w każdym responsywnym rzędzie. Wyrównanie przez subgrid, bez zmiany nazw/typografii i innych widoków. Lokalna geometria w realnym Chromium: 12/12 kombinacji szerokości 1100, 980 (zoom 115%), 900, 720, 460, 340 × normalny/tylko ikony, różnica <1 px. Pełny CI oczekuje. Opis istniejącego pre-release pozostaje bez zmian na życzenie właściciela; obraz dev do aktualizacji po CI.

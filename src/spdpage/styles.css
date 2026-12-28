@@ -310,6 +310,25 @@ html.spdpage #inner_wrapper > div {
   /* Links fade out before the frame, so that they never seem to run over it. */
   mask-image: linear-gradient(transparent, #000 14px calc(100% - 14px), transparent);
 }
+/* Each responsive row shares one header track and one list track. Wrapped titles
+   remain fully visible while separators and beginnings of bookmark lists align. */
+.sp-pop-in > .sp-pop-group {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: start;
+}
+@supports (grid-template-rows: subgrid) {
+  .sp-pop-in > .sp-pop-group {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+.sp-pop-group > .sp-pop-links {
+  min-width: 0;
+  align-content: start;
+}
 .sp-pop.sp-pop-all[data-window="true"] {
   position: fixed;
   inset: 72px max(16px, 2.2vw) auto auto;
@@ -2305,14 +2324,14 @@ html.spdpage .sp-footer {
   bottom: -7px;
 }
 .sp-pop[data-icons="true"],
-.sp-pop-in > [data-icons="true"] {
+.sp-pop-group > .sp-pop-links[data-icons="true"] {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
   align-content: start;
   gap: 4px;
 }
-.sp-pop-in > [data-icons="true"] > h2 {
-  grid-column: 1 / -1;
+.sp-pop-group > .sp-pop-links[data-icons="true"] {
+  padding-top: 4px;
 }
 [data-icons="true"] > .sp-bookmark-item > a {
   justify-content: center;
@@ -3686,3 +3705,4 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
     overflow-y: auto;
   }
 }
+

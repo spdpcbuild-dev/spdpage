@@ -107,12 +107,14 @@ export function LinksMenu({ groups, layout, target, icons, from = "right", class
       <BookmarkEditSwitch edit={edit} />
       <div className="sp-pop-in">
         {menuGroups(groups, appearance?.menuOrder).map((group) => (
-          <div key={group.name} data-icons={icons}>
+          <div key={group.name} className="sp-pop-group">
             <h2>
               {layout?.[group.name]?.icon && <ResolvedIcon icon={layout[group.name].icon} width={18} height={18} />}
               {group.name}
             </h2>
-            <Links group={group} target={target} icons={icons} editing={edit.editing} />
+            <div className="sp-pop-links" data-icons={icons}>
+              <Links group={group} target={target} icons={icons} editing={edit.editing} />
+            </div>
           </div>
         ))}
       </div>
@@ -205,3 +207,4 @@ export function LinksRow({ groups, layout, target, icons, view }) {
     </div>
   );
 }
+
