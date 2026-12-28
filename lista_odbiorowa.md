@@ -2,7 +2,7 @@
 
 Data: 28.12.2026, 22:32 CET. Kod [`0192dfe062d9a6293fc1004f2ee4d75558104ecd`](https://github.com/spdpcbuild-dev/spdpage/commit/{SHA}). [CI 52387006045](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52387006045) — success wszystkich wymaganych zadań (2444/2444, 11/11, Chromium, pomiary, AMD64/ARM64, publikacja). Manifest: sha256:5d37f22faa3e6aecb3b6ec2694d9e5ab3b06c9fe82e4978b4f9305e1e7892d0f. Aktualizacja: [bloki.md](bloki.md).
 
-**Odbiór właściciela oczekuje.** Minimum 10 dni pracy na rzeczywistym 1.0.7-dev po uruchomieniu pełnego zakresu. Nie awansować wersji do publicznej beta bez akceptacji. Testy destrukcyjne, first setup i deprovisioning wyłącznie na kontrolowanej kopii lub osobnej instancji.
+**Odbiór właściciela oczekuje.** Termin planowany awansu DEV do publicznej bety: 31.12.2026, po potwierdzonym odbiorze właściciela. Nie awansować bez akceptacji. Testy destrukcyjne, first setup i deprovisioning wyłącznie na kontrolowanej kopii lub osobnej instancji.
 
 ## Dashboard, wygląd i urządzenia
 - [ ] Po aktualizacji sprawdź wersję i wszystkie dotychczasowe sekcje, widgety, zakładki, konfigurację i konto. Nie pojawiają się duplikaty ani puste luki.
@@ -25,4 +25,6 @@ Data: 28.12.2026, 22:32 CET. Kod [`0192dfe062d9a6293fc1004f2ee4d75558104ecd`](ht
 - [ ] Przełącz PL/EN/DE/FR/ES/IT; sprawdź ustawienia, opcje, formularze i widżety (w szczególności HBM podczas zmiany bez przeładowania). Własne etykiety pozostają niezmienione.
 - [ ] Sprawdź logowanie i istniejące hasło. Osobna czysta instancja: inicjalizacja z lokalnym kodem, zabezpieczona edycja, brak obcej modyfikacji. Nie resetuj istniejącego konta w celu testu.
 - [ ] Kopia i odtworzenie konfiguracji na oddzielnej instancji, bez utraty ustawień i konfiguracji używanych widżetów. Dłuższy test odświeżania, wydajności i stabilności. Zgłoś regresje z krokiem odtworzenia.
-- [ ] Po minimum 10 dniach i zaakceptowaniu wyników: zatwierdź awans do publicznej beta. Proces beta/RC osobno weryfikowany; brak automatycznej publikacji stabilnej.
+- [ ] Po potwierdzonym odbiorze (plan właściciela: 31.12.2026) zatwierdź awans do publicznej beta. Proces beta/RC osobno weryfikowany; brak automatycznej publikacji stabilnej.
+
+**28.12, 22:43:** właściciel potwierdził wygląd menu ustawień na żywo; pozostałe kryteria nie są jeszcze oznaczone jako zaliczone.
