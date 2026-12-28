@@ -27,6 +27,8 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 
 ## What it adds
 
+**New in stable 1.0.7 — Deploy. Discover. Done.** [Explore the feature screenshots](docs/screenshots.md#new-in-spdpage-107--nowości-w-spdpage-107).
+
 - **Automatic discovery (1.0.7):** reads a read-only export of the active Caddy configuration, discovers existing DNS routes and adds bookmarks automatically; proposes matching widgets. SPDpage does not write Caddy configuration or create DNS records. See [Caddy discovery setup](docs/spdpage.md#caddy-discovery), including `setfacl` and a read test as the actual container user.
 
 - **Themes** with a live preview: Nebula, Orbit, Aurora, Glass, Sahara, or the original look. A theme is a folder with colours, wallpaper and icons.

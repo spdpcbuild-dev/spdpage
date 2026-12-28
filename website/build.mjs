@@ -349,7 +349,7 @@ function home(language, groups) {
 <div class="shots">${themes
     .map(
       ([id, name], i) =>
-        `<div class="shot" data-for="${id}"><img src="${up}img/shots/desktop-${id}.webp" alt="${escape(t.shot(name))}" width="1440" height="1000"${i ? ' loading="lazy"' : ""}><img src="${up}img/shots/mobile-${id}.webp" alt="${escape(t.phone(name))}" width="780" height="1688" loading="lazy"></div>`,
+        `<div class="shot" data-for="${id}"><img src="${up}img/shots/desktop-${id}${language === "pl" ? "-pl" : ""}.webp" alt="${escape(t.shot(name))}" width="1440" height="1000"${i ? ' loading="lazy"' : ""}><img src="${up}img/shots/mobile-${id}${language === "pl" ? "-pl" : ""}.webp" alt="${escape(t.phone(name))}" width="780" height="1688" loading="lazy"></div>`,
     )
     .join("")}</div>
 </section>
@@ -433,7 +433,7 @@ function comparePage(count) {
     const c = t.compare;
     return `<article class="doc"><h1>${c.h1}</h1>
 <p class="lede">${c.lede}</p>
-<img class="tile-shot" src="${up}img/shots/editor.webp" alt="${escape(t.show[0].alt)}" ${sizeOf("docs/screenshots/editor.webp")}>
+<img class="tile-shot" src="${up}img/shots/${language === "pl" ? "editor-pl" : "editor"}.webp" alt="${escape(t.show[0].alt)}" ${sizeOf(`docs/screenshots/${language === "pl" ? "editor-pl" : "editor"}.webp`)}>
 <div class="table"><table><thead><tr>${c.head.map((cell) => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${c.rows
       .map(
         ([name, ...cells]) =>
@@ -509,10 +509,11 @@ cpSync(join(root, "public/spdpage/wallpapers"), join(out, "img/wallpapers"), { r
 cpSync(join(root, "public/spdpage/logo.svg"), join(out, "img/logo.svg"));
 for (const card of ["card.jpg", "card.pl.jpg"]) cpSync(join(here, card), join(out, "img", card));
 cpSync(join(root, "src/styles/font/Manrope.woff2"), join(out, "font/Manrope.woff2"));
-for (const name of [
-  ...themes.flatMap(([id]) => [`desktop-${id}`, `mobile-${id}`]),
+for (const name of new Set([
+  ...themes.flatMap(([id]) => [`desktop-${id}`, `mobile-${id}`, `desktop-${id}-pl`, `mobile-${id}-pl`]),
   ...text.en.show.map(({ img }) => img),
-]) {
+  ...text.pl.show.map(({ img }) => img),
+])) {
   cpSync(join(root, `docs/screenshots/${name}.webp`), join(out, `img/shots/${name}.webp`));
 }
 cpSync(join(here, "spd-web-logo.webp"), join(out, "img/spd-web-logo.webp"));
@@ -582,7 +583,7 @@ for (const language of ["en", "pl"]) {
             downloadUrl: `${REPO}/releases/latest`,
             releaseNotes: `${SITE}${language === "pl" ? "pl/" : ""}news/`,
             softwareHelp: `${SITE}${language === "pl" ? "pl/" : ""}manual/`,
-            screenshot: themes.map(([id]) => `${SITE}img/shots/desktop-${id}.webp`),
+            screenshot: themes.map(([id]) => `${SITE}img/shots/desktop-${id}${language === "pl" ? "-pl" : ""}.webp`),
             featureList: [...t.show.map(({ h }) => h), ...t.more.map(([h]) => h)],
             author: { "@id": author["@id"] },
           },

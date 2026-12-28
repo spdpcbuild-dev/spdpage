@@ -12,11 +12,11 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 
 > Przechodzisz z Homepage? Najpierw skopiuj folder `config`. Powrót to zmiana jednej linii.
 
-![SPDpage z motywem Nebula](docs/screenshots/desktop-nebula.webp)
+![SPDpage z motywem Nebula](docs/screenshots/desktop-nebula-pl.webp)
 
 <table>
   <tr>
-    <td width="25%"><img src="docs/screenshots/mobile-orbit.webp" alt="Orbit"><br>Orbit</td>
+    <td width="25%"><img src="docs/screenshots/mobile-orbit-pl.webp" alt="Orbit"><br>Orbit</td>
     <td width="25%"><img src="docs/screenshots/mobile-services.webp" alt="Usługi"><br>Usługi</td>
     <td width="25%"><img src="docs/screenshots/mobile-settings-theme.webp" alt="Ustawienia"><br>Ustawienia</td>
     <td width="25%"><img src="docs/screenshots/mobile-editor-shortcut.webp" alt="Edycja skrótu"><br>Edycja skrótu</td>
@@ -27,7 +27,9 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 
 ## Co dodaje
 
-- **Automatyczne wykrywanie (1.0.7):** odczytuje eksport aktywnej konfiguracji Caddy wyłącznie w trybie do odczytu, wykrywa istniejące trasy DNS i automatycznie dodaje zakładki; proponuje pasujące widgety. SPDpage nie zapisuje konfiguracji Caddy ani nie tworzy wpisów DNS. Zobacz [konfigurację wykrywania Caddy](docs/spdpage.md#caddy-discovery), w tym polecenie `setfacl` i test odczytu jako rzeczywisty użytkownik kontenera.
+**Nowość w stabilnej 1.0.7 — Deploy. Discover. Done.** [Zobacz zrzuty nowych funkcji](docs/screenshots.md#new-in-spdpage-107--nowości-w-spdpage-107).
+
+- **Automatyczne wykrywanie (1.0.7):** odczytuje eksport aktywnej konfiguracji Caddy wyłącznie w trybie do odczytu, wykrywa istniejące trasy DNS i automatycznie dodaje zakładki; proponuje pasujące widgety. SPDpage nie zapisuje konfiguracji Caddy ani nie tworzy wpisów DNS. Zobacz [konfigurację wykrywania Caddy](docs/spdpage.pl.md#wykrywanie-z-caddy), w tym polecenie `setfacl` i test odczytu jako rzeczywisty użytkownik kontenera.
 
 - **Motywy** z podglądem na żywo: Nebula, Orbit, Aurora, Glass, Sahara albo oryginalny wygląd. Motyw to folder z kolorami, tapetą i ikonami.
 - **Edytor motywów:** własne kolory, przezroczystość i rogi, od razu widoczne na stronie

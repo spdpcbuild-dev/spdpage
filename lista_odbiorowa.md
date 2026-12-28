@@ -1,8 +1,8 @@
-# Lista odbiorowa SPDpage 1.0.7-dev
+# Lista odbiorowa SPDpage 1.0.7 — stabilna
 
-Data: 28.12.2026, 22:32 CET. Kod [`0192dfe062d9a6293fc1004f2ee4d75558104ecd`](https://github.com/spdpcbuild-dev/spdpage/commit/{SHA}). [CI 52387006045](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52387006045) — success wszystkich wymaganych zadań (2444/2444, 11/11, Chromium, pomiary, AMD64/ARM64, publikacja). Manifest: sha256:5d37f22faa3e6aecb3b6ec2694d9e5ab3b06c9fe82e4978b4f9305e1e7892d0f. Aktualizacja: [bloki.md](bloki.md).
+Data: 28.12.2026, 23:36 CET. Kod [`134b52803fc7c7b41d9281e84415a416d5a4a645`](https://github.com/spdpcbuild-dev/spdpage/commit/134b52803fc7c7b41d9281e84415a416d5a4a645). [CI 52397850546](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52397850546) — lint, 2444/2444 testów, 11/11 offline polityka wydania, Chromium, pomiary, AMD64/ARM64 oraz publikacja. Manifest: sha256:be2ab29fd570c658a221fce205b7d564f3869e863cfbbbe623a1481df2ac3041. Aktualizacja: [bloki.md](bloki.md).
 
-**Odbiór właściciela oczekuje.** Termin planowany awansu DEV do publicznej bety: 31.12.2026, po potwierdzonym odbiorze właściciela. Nie awansować bez akceptacji. Testy destrukcyjne, first setup i deprovisioning wyłącznie na kontrolowanej kopii lub osobnej instancji.
+**Odbiór właściciela:** wygląd menu i separatory zostały wcześniej potwierdzone. Właściciel wyraźnie zatwierdził wydanie stabilne 1.0.7 bez beta/RC, pozostawiając ewentualne hotfixy po wdrożeniu. Nie oznacza to pełnego wielodniowego testu na jego hoście. Poniższa lista pozostaje do sprawdzenia; testy destrukcyjne, first setup i deprovisioning tylko na kontrolowanej kopii lub osobnej instancji.
 
 ## Dashboard, wygląd i urządzenia
 - [ ] Po aktualizacji sprawdź wersję i wszystkie dotychczasowe sekcje, widgety, zakładki, konfigurację i konto. Nie pojawiają się duplikaty ani puste luki.
@@ -25,7 +25,7 @@ Data: 28.12.2026, 22:32 CET. Kod [`0192dfe062d9a6293fc1004f2ee4d75558104ecd`](ht
 - [ ] Przełącz PL/EN/DE/FR/ES/IT; sprawdź ustawienia, opcje, formularze i widżety (w szczególności HBM podczas zmiany bez przeładowania). Własne etykiety pozostają niezmienione.
 - [ ] Sprawdź logowanie i istniejące hasło. Osobna czysta instancja: inicjalizacja z lokalnym kodem, zabezpieczona edycja, brak obcej modyfikacji. Nie resetuj istniejącego konta w celu testu.
 - [ ] Kopia i odtworzenie konfiguracji na oddzielnej instancji, bez utraty ustawień i konfiguracji używanych widżetów. Dłuższy test odświeżania, wydajności i stabilności. Zgłoś regresje z krokiem odtworzenia.
-- [ ] Po potwierdzonym odbiorze (plan właściciela: 31.12.2026) zatwierdź awans do publicznej beta. Proces beta/RC osobno weryfikowany; brak automatycznej publikacji stabilnej.
+- [ ] Po aktualizacji sprawdź wersję 1.0.7 i zgłaszaj regresje w postaci hotfixów; standardowe bramki kolejnych wydań pozostają bez zmian.
 
 **28.12, 22:43:** właściciel potwierdził wygląd menu ustawień na żywo; pozostałe kryteria nie są jeszcze oznaczone jako zaliczone.
 

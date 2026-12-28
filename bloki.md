@@ -61,3 +61,27 @@ Kod `6bea39b8034f60bbfea471918efb5ceecab2f5ea`, [CI 52392724620](https://github.
 ```bash
 ( set -euo pipefail; SHA=6bea39b8034f60bbfea471918efb5ceecab2f5ea; tmp=$(mktemp); trap 'rm -f -- "$tmp"' EXIT; curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"; bash -n "$tmp"; bash "$tmp" "$SHA" )
 ```
+
+
+## 1.0.7 — wydanie stabilne — 28.12.2026, 23:36 CET
+
+- Kod wydania: [`134b52803fc7c7b41d9281e84415a416d5a4a645`](https://github.com/spdpcbuild-dev/spdpage/commit/134b52803fc7c7b41d9281e84415a416d5a4a645).
+- [CI 52397850546](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52397850546): lint, 2444/2444 testy (650 plików), 11/11 offline polityka wydania, build, rzeczywiste próby Chromium i pomiary, start AMD64/ARM64 i promocja manifestu.
+- Obraz GHCR: `ghcr.io/spdpcbuild-dev/spdpage:1.0.7` lub `latest`; oba mają digest `sha256:be2ab29fd570c658a221fce205b7d564f3869e863cfbbbe623a1481df2ac3041`.
+- W już poprawionym YAML pozostaw istniejące mounty, port, zmienne i nazwę kontenera. Najbardziej powtarzalny wpis obrazu: `image: ghcr.io/spdpcbuild-dev/spdpage@sha256:be2ab29fd570c658a221fce205b7d564f3869e863cfbbbe623a1481df2ac3041`. Przed odtworzeniem wykonaj lokalną kopię konfiguracji.
+- Poniższy skrypt działa na istniejącym stacku Compose/Portainer `spdpage`, gdy YAML wskazuje oficjalny stabilny tag lub powyższy digest. Weryfikuje mounty, porty, zmienne i etykiety obrazu, zachowuje poprzedni obraz i lokalną kopię konfiguracji, pobiera zweryfikowany manifest; odtwarza tylko SPDpage. Nie uruchamiano go na hoście właściciela przez asystenta. Przy niezgodności zatrzymuje się przed odtworzeniem.
+
+```bash
+(
+  set -euo pipefail
+  SHA=134b52803fc7c7b41d9281e84415a416d5a4a645
+  DIGEST=sha256:be2ab29fd570c658a221fce205b7d564f3869e863cfbbbe623a1481df2ac3041
+  tmp=$(mktemp)
+  trap 'rm -f -- "$tmp"' EXIT
+  curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-stable-1.0.7.sh" -o "$tmp"
+  bash -n "$tmp"
+  bash "$tmp" "$SHA" "$DIGEST"
+)
+```
+
+Właściciel zatwierdził jednorazowe pominięcie beta/RC dla 1.0.7; dalszy odbiór i ewentualne hotfixy pozostają po jego stronie. Żadna kolejna wersja nie jest zwolniona ze zwykłych zasad wydań.
