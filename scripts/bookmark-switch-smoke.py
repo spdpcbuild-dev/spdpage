@@ -187,6 +187,7 @@ def main(server, proposals_only=False):
                     }
                     for language in ([] if proposals_only else notices):
                         dump(config / "settings.yaml", {**settings, "language": language})
+                        assert page.request.get(url + "/api/revalidate").ok
                         # A fresh tab avoids stale client state when the server language changes.
                         page.close()
                         page = context.new_page()
@@ -224,6 +225,7 @@ def main(server, proposals_only=False):
                         assert abs(start["height"] - bar.bounding_box()["height"]) <= 1, (language, start, bar.bounding_box())
                         print(f"PASS narrow toolbar {language}")
                     dump(config / "settings.yaml", settings)
+                    assert page.request.get(url + "/api/revalidate").ok
                     for width in [1440, 390]:
                         page.set_viewport_size({"width": width, "height": 900 if width > 800 else 844})
                         page.goto(url, wait_until="networkidle")
