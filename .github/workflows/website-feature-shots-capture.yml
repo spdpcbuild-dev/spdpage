@@ -82,7 +82,7 @@ jobs:
               out=subprocess.check_output(['gh','api','-X','POST','repos/spdpcbuild-dev/spdpage/git/blobs','--input','-'],input=payload)
               print('CAPTURE',name,json.loads(out)['sha'],flush=True)
           PY
-      - uses: actions/upload-artifact@184611a949513b20f61dfa428290541c8711cfdf
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: feature-${{ matrix.theme }}-${{ matrix.locale }}
           path: /tmp/spdpage-shots/*.webp
