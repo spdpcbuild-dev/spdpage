@@ -26,14 +26,16 @@ const folders = [
 ];
 const appearance = "spdpage/appearance.json";
 const alerts = "spdpage/alerts.json";
-const notes = "spdpage/notes.json";
+// Retired embedded notepad: archive existing data unchanged for migration or rollback.
+// This is passive backup compatibility; no note API, viewer, editor, or data deletion.
+const legacyNotes = "spdpage/notes.json";
 const pages = "spdpage/pages.json";
 const discoverySettings = "spdpage/discovery-settings.json";
 const discoveryState = "spdpage/discovery-state.json";
 const isYaml = (name) => name.endsWith(".yaml");
 const allowed = (name) =>
   editable.includes(name) ||
-  [appearance, alerts, notes, pages, discoverySettings, discoveryState].includes(name) ||
+  [appearance, alerts, legacyNotes, pages, discoverySettings, discoveryState].includes(name) ||
   folders.some((folder) => folder.pattern.test(name));
 
 function walk(folder) {
@@ -80,7 +82,7 @@ export async function createBackup(password) {
     });
   const others = [
     appearance,
-    notes,
+    legacyNotes,
     pages,
     discoverySettings,
     ...folders.flatMap((folder) => walk(folder.path)),

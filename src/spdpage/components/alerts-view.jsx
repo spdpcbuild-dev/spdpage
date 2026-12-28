@@ -112,14 +112,6 @@ export default function AlertsView() {
   return (
     <form onSubmit={save}>
       <p className="sp-hint">{text("alertsHelp")}</p>
-      {status?.active.length > 0 && (
-        <div className="sp-help">
-          <b>{text("alertsNow")}</b>
-          {status.active.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-      )}
       <h3>{text("alertsWhen")}</h3>
       <p className="sp-hint">
         {text("metricSources")} {text("alertSources")}

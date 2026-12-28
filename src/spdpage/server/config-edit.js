@@ -39,7 +39,7 @@ const plainFields = {
   widgets: [],
 };
 const MAX_HOSTS = 10;
-const layoutFields = ["icon", "tab", "initiallyCollapsed", "header"];
+const layoutFields = ["icon", "tab", "initiallyCollapsed", "header", "hideOnHome"];
 
 const file = (kind) => `${kind}.yaml`;
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -608,7 +608,7 @@ function editSettings(document, change) {
       const value = change.values?.[key];
       if (value === undefined) return;
       if (value === "" || value === null) current.delete(key);
-      else if (["initiallyCollapsed", "header"].includes(key)) current.set(key, value === true);
+      else if (["initiallyCollapsed", "header", "hideOnHome"].includes(key)) current.set(key, value === true);
       else current.set(key, protect(String(value)));
     });
   }

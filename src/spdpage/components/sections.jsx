@@ -12,7 +12,6 @@ import { BookmarkEditSwitch, useBookmarkEditing } from "./bookmark-controls";
 import useDrag from "./drag";
 import Hosts from "./hosts";
 import { LinksMenu, LinksRow } from "./links";
-import { NOTES, Notes, useChange, useNotes } from "./notes";
 import Toggle from "./toggle";
 
 const storageKey = "spdpage-sections";
@@ -58,8 +57,6 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const { appearance } = useAppearance();
   const [changed, setChanged] = useState({});
   const [menu, setMenu] = useState(false);
-  const notes = useNotes();
-  const changeNotes = useChange();
 
   useEffect(() => {
     try {
@@ -88,36 +85,26 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const area = useRef(null);
   const view = appearance.linksView;
   const below = appearance.bookmarks === "below" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
-  const main = [
+  const ordered = [
     ...groups.filter((group) => group.services),
     ...(appearance.bookmarks === "bottom" ? groups.filter((group) => group.bookmarks?.length) : []),
   ];
-  if (notes?.books?.length) {
-    const place = main.findIndex((group) => group.name === notes.before);
-    main.splice(place < 0 ? main.length : place, 0, {
-      name: NOTES,
-      notes: notes.books,
-    });
-  }
-  const titleOf = (group) => (group.notes ? "SPDnote" : group.name);
+  const main = ordered.filter((group) => !group.services || layoutOf(group.name).hideOnHome !== true);
+  const titleOf = (group) => group.name;
   const inlineEdit = useBookmarkEditing(appearance.bookmarks === "bottom" && main.some((group) => group.bookmarks));
   const firstBookmarkGroup = main.find((group) => group.bookmarks);
 
-  // Notes keep their own place: the section they stand before.
+  // Keep hidden groups in the configured ordering even when a visible tile is moved.
   const dropSection = async (from, to, after) => {
-    const names = main.map((group) => group.name).filter((name) => name !== from);
+    const names = ordered.map((group) => group.name).filter((name) => name !== from);
     names.splice(names.indexOf(to) + (after ? 1 : 0), 0, from);
-    const next = names[names.indexOf(NOTES) + 1] ?? null;
-    if (names.includes(NOTES) && next !== (notes.before ?? null)) await changeNotes({ action: "place", before: next });
-    if (from === NOTES) return;
-    const others = names.filter((name) => name !== NOTES);
-    const place = others.indexOf(from);
-    if (place > 0) await moveSection(from, others[place - 1], true);
-    else if (others.length > 1) await moveSection(from, others[1], false);
+    const place = names.indexOf(from);
+    if (place > 0) await moveSection(from, names[place - 1], true);
+    else if (names.length > 1) await moveSection(from, names[1], false);
   };
   useDrag(area, {
     active: editing && !busy,
-    onTile: (from, to) => to.group !== NOTES && moveService(from, to),
+    onTile: (from, to) => moveService(from, to),
     onSection: dropSection,
   });
   const foldable = main.filter((group) => !fixed(group.name));
@@ -127,7 +114,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
     const layout = layoutOf(group.name);
     const open = isOpen(group.name);
     const links = Boolean(group.bookmarks);
-    const count = (group.notes ?? group.bookmarks)?.length ?? countServices(group);
+    const count = group.bookmarks?.length ?? countServices(group);
     return (
       <section
         key={`${links}-${group.name}`}
@@ -154,7 +141,6 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
         )}
         {open && (
           <div className="sp-section-body">
-            {group.notes && <Notes books={group.notes} notes={notes.notes} />}
             {links ? (
               <BookmarkList
                 groupName={group.name}

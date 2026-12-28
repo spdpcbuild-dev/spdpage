@@ -38,7 +38,6 @@ SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/home
 - **Stan dysków (SMART)** z objawami zbliżającej się awarii, z Beszela albo Scrutiny
 - **Powiadomienia** przez ntfy, Discorda lub Telegrama, gdy host nie odpowiada, jest gorący, kończy się miejsce albo psuje się dysk
 - **Przeciąganie** kafli i sekcji myszą lub palcem
-- [Notatniki](docs/spdpage.pl.md#notatki) z kolorowymi karteczkami, zadaniami i zrzutami ekranu
 - **Formularze zamiast YAML-a** dla pogody (wyszukiwanie miejscowości), zegara, wyszukiwarki i ustawień strony, z linkami do stron, które wydają klucze API
 - **Sześć języków:** polski, angielski, niemiecki, hiszpański, francuski i włoski, do wyboru w ustawieniach
 - **Około 4900 ikon aplikacji** w obrazie, dobieranych automatycznie do nowego skrótu

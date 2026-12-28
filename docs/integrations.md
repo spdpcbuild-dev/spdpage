@@ -132,7 +132,7 @@ The weather widgets come from Homepage; SPDpage adds the search for a town, so n
 
 ## Notifications
 
-**Settings > Notifications** sends a message when a host stops answering, a temperature or a disk passes its limit, SMART reports a drive with signs of failure, and when things are fine again. Everything is off until you switch a channel on. **Send a test** checks it before you save.
+**Settings > Notification settings** sends a message when a host stops answering, a temperature or a disk passes its limit, SMART reports a drive with signs of failure, and when things are fine again. Everything is off until you switch a channel on. **Send a test** checks it before you save.
 
 | Channel                           | What you need                                                                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |

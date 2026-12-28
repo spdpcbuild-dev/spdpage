@@ -283,18 +283,20 @@ function Home({ initialSettings }) {
 
   const servicesAndBookmarksGroups = useMemo(() => {
     const tabGroupFilter = (g) => g && [activeTab, ""].includes(slugifyAndEncode(settings.layout?.[g.name]?.tab));
+    const homeGroupFilter = (g) => !g.services || settings.layout?.[g.name]?.hideOnHome !== true;
     const undefinedGroupFilter = (g) => settings.layout?.[g.name] === undefined;
 
-    const layoutGroups = Object.keys(settings.layout ?? {})
+    const allLayoutGroups = Object.keys(settings.layout ?? {})
       .map((groupName) => services?.find((g) => g.name === groupName) ?? bookmarks?.find((b) => b.name === groupName))
       .filter(tabGroupFilter);
+    const layoutGroups = allLayoutGroups.filter(homeGroupFilter);
 
     if (!settings.layout && JSON.stringify(settings.layout) !== JSON.stringify(initialSettings.layout)) {
       // wait for settings to populate (if different from initial settings), otherwise all the widgets will be requested initially even if we are on a single tab
       return <div />;
     }
 
-    const serviceGroups = services?.filter(tabGroupFilter).filter(undefinedGroupFilter);
+    const serviceGroups = services?.filter(tabGroupFilter).filter(homeGroupFilter).filter(undefinedGroupFilter);
     const bookmarkGroups = bookmarks.filter(tabGroupFilter).filter(undefinedGroupFilter);
     const firstLayoutBookmark = layoutGroups.find((group) => group.bookmarks);
 
@@ -321,7 +323,7 @@ function Home({ initialSettings }) {
         {spdpage.active && (
           <Sections
             key="spdpage-sections"
-            groups={[...layoutGroups, ...(serviceGroups ?? []), ...bookmarkGroups]}
+            groups={[...allLayoutGroups, ...(serviceGroups ?? []), ...bookmarkGroups]}
             bookmarks={bookmarks}
             settings={settings}
             hosts={hosts}

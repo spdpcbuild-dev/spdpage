@@ -14,8 +14,8 @@ import {
   MdHome,
   MdInfoOutline,
   MdLanguage,
-  MdMenuBook,
   MdNotifications,
+  MdNotificationsActive,
   MdOutlineViewSidebar,
   MdPalette,
   MdPhoneIphone,
@@ -44,7 +44,7 @@ import { Field } from "./fields";
 import FilesView from "./files-view";
 import GeneralForm from "./general-form";
 import useMovePanel from "./move-panel";
-import { NoteList } from "./notes";
+import NotificationsView from "./notifications-view";
 import PhoneView from "./phone-view";
 import SearchForm from "./search-form";
 import StartView from "./start-view";
@@ -235,7 +235,7 @@ const configPages = {
   families: FamilyList,
   family: FamilyForm,
   alerts: AlertsView,
-  notes: NoteList,
+  notifications: NotificationsView,
   discovery: DiscoveryView,
   discoveryProposals: DiscoveryProposals,
   files: FilesView,
@@ -245,25 +245,42 @@ const configPages = {
   start: StartView,
 };
 const parents = { search: "layout", theme: "look", family: "families" }; // pages opened from another one, not from the list
-const pages = [
-  ["look", MdPalette],
-  ["layout", MdDashboard],
-  ["access", MdLanguage],
-  ["general", MdTune],
-  ["families", MdHome],
-  ["notes", MdMenuBook],
-  ["alerts", MdNotifications],
-  ["discovery", MdAutorenew],
-  ["discoveryProposals", MdBookmarkAdd],
-  ["files", MdDescription],
-  ["backup", MdBackup],
-  ["phone", MdPhoneIphone],
-  ["start", MdRocketLaunch],
-  ["diagnostics", MdHealthAndSafety],
-  ["about", MdInfoOutline],
+const settingsGroups = [
+  [
+    "settingsAppearanceGroup",
+    [
+      ["general", MdTune],
+      ["look", MdPalette],
+      ["layout", MdDashboard],
+      ["access", MdLanguage],
+      ["phone", MdPhoneIphone],
+      ["families", MdHome],
+    ],
+  ],
+  [
+    "settingsAutomationGroup",
+    [
+      ["discovery", MdAutorenew],
+      ["discoveryProposals", MdBookmarkAdd],
+      ["notifications", MdNotifications],
+      ["alerts", MdNotificationsActive],
+    ],
+  ],
+  [
+    "settingsAdminGroup",
+    [
+      ["files", MdDescription],
+      ["start", MdRocketLaunch],
+      ["backup", MdBackup],
+      ["diagnostics", MdHealthAndSafety],
+    ],
+  ],
+  ["settingsInfoGroup", [["about", MdInfoOutline]]],
 ];
 
 const titles = {
+  alerts: "notificationSettings",
+  notifications: "alerts",
   discoveryProposals: "discoveryProposals",
   search: "searchSettings",
   theme: "ownThemes",
@@ -304,7 +321,7 @@ export default function AppearancePanel({ first = null, onClose }) {
   const wide = useSyncExternalStore(watchWidth, isWide, () => true);
   const [chosen, setPage] = useState(first);
   // A phone starts with the list of pages, a wide screen with the first page beside it.
-  const page = chosen ?? (wide ? "look" : null);
+  const page = chosen ?? (wide ? "general" : null);
   const ConfigPage = configPages[page];
   const heading = (page === "family" && family?.name) || (page && text(titleOf(page)));
   const {
@@ -622,26 +639,31 @@ export default function AppearancePanel({ first = null, onClose }) {
         <div className="sp-settings-body">
           {(wide || !page) && (
             <nav aria-label={text("settings")}>
-              {pages.map(([id, Icon]) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-current={(parents[page] ?? page) === id ? "page" : undefined}
-                  aria-label={
-                    id === "discoveryProposals" && waiting > 0 ? `${text(titleOf(id))}: ${waiting}` : undefined
-                  }
-                  disabled={id === "discoveryProposals" && access !== "open"}
-                  onClick={() => show(id)}
-                >
-                  <Icon aria-hidden="true" />
-                  {text(titleOf(id))}
-                  {id === "discoveryProposals" && waiting > 0 && (
-                    <span className="sp-discovery-count sp-discovery-nav-count" title={text("discoveryProposals")}>
-                      {waiting}
-                    </span>
-                  )}
-                  {!wide && <MdChevronRight aria-hidden="true" />}
-                </button>
+              {settingsGroups.map(([group, entries]) => (
+                <section key={group} className="sp-settings-nav-group" aria-label={text(group)}>
+                  <h3>{text(group)}</h3>
+                  {entries.map(([id, Icon]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-current={(parents[page] ?? page) === id ? "page" : undefined}
+                      aria-label={
+                        id === "discoveryProposals" && waiting > 0 ? `${text(titleOf(id))}: ${waiting}` : undefined
+                      }
+                      disabled={id === "discoveryProposals" && access !== "open"}
+                      onClick={() => show(id)}
+                    >
+                      <Icon aria-hidden="true" />
+                      <span className="sp-settings-nav-label">{text(titleOf(id))}</span>
+                      {id === "discoveryProposals" && waiting > 0 && (
+                        <span className="sp-discovery-count sp-discovery-nav-count" title={text("discoveryProposals")}>
+                          {waiting}
+                        </span>
+                      )}
+                      {!wide && <MdChevronRight aria-hidden="true" />}
+                    </button>
+                  ))}
+                </section>
               ))}
             </nav>
           )}

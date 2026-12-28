@@ -119,7 +119,8 @@ it("separates settings and proposal lists, excludes retired DNS and counts activ
   await show(true, true, undefined, extra, count);
   expect(screen.queryByRole("region", { name: "discoveryBookmarkProposals" })).toBeNull();
   expect(screen.queryByText("Cockpit")).toBeNull();
-  expect(screen.getByText("discoveryAdded: Previously added · Lab")).toBeTruthy();
+  expect(screen.queryByText("discoveryAdded: Previously added · Lab")).toBeNull();
+  expect(screen.queryByText("discoveryChangeGroup")).toBeNull();
   await waitFor(() => expect(count).toHaveBeenLastCalledWith(2));
   cleanup();
   await show(true, true, undefined, extra, count, true);

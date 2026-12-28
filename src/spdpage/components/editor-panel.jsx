@@ -740,19 +740,24 @@ function GroupForm() {
   const [name, setName] = useState(entry.name);
   const [icon, setIcon] = useState(layout.icon ?? "");
   const [folded, setFolded] = useState(layout.initiallyCollapsed === true);
+  const [hidden, setHidden] = useState(layout.hideOnHome === true);
   const back = { page: kind === "bookmarks" ? "bookmarks" : "home" };
 
   const { appearance, change, save } = useAppearance();
-  const lookChanged = icon !== (layout.icon ?? "") || folded !== (layout.initiallyCollapsed === true);
+  const values = {
+    ...(icon !== (layout.icon ?? "") ? { icon } : {}),
+    ...(folded !== (layout.initiallyCollapsed === true) ? { initiallyCollapsed: folded } : {}),
+    ...(kind === "services" && hidden !== (layout.hideOnHome === true) ? { hideOnHome: hidden } : {}),
+  };
+  const lookChanged = Object.keys(values).length > 0;
 
   return (
     <form
       onSubmit={async (event) => {
         event.preventDefault();
         const title = name.trim();
-        const values = lookChanged ? { icon, initiallyCollapsed: folded } : undefined;
         if (title !== entry.name || lookChanged) {
-          if (!(await run({ action: "rename", kind, path: entry.path, name: title, values }))) return;
+          if (!(await run({ action: "rename", kind, path: entry.path, name: title, values: lookChanged ? values : undefined }))) return;
         }
         if (kind === "bookmarks" && title !== entry.name && appearance.menuOrder) {
           change({ menuOrder: renamedInMenu(appearance.menuOrder, entry.name, title) });
@@ -766,6 +771,11 @@ function GroupForm() {
       <Toggle checked={folded} onChange={setFolded}>
         {text("collapsed")}
       </Toggle>
+      {kind === "services" && (
+        <Toggle checked={hidden} onChange={setHidden}>
+          {text("hideOnHome")}
+        </Toggle>
+      )}
       <SaveRow
         busy={busy}
         onDelete={async () => {

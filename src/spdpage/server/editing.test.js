@@ -150,6 +150,29 @@ describe("changing the configuration", () => {
     expect(get("services.yaml")).not.toContain("PLEXKEY");
   });
 
+  it("persists hidden dashboard sections independently of collapse, contents and order", () => {
+    const original = get("services.yaml");
+    const order = displayOrder(edit.overview());
+    expect(edit.overview().layout.Media.hideOnHome).toBeUndefined();
+    change({ action: "rename", kind: "services", path: [0], name: "Media", values: { hideOnHome: true } });
+    expect(edit.overview().layout.Media.hideOnHome).toBe(true);
+    expect(edit.overview().layout.Media.initiallyCollapsed).toBeUndefined();
+    expect(get("settings.yaml")).toContain("hideOnHome: true");
+    expect(get("services.yaml")).toEqual(original);
+    expect(displayOrder(edit.overview())).toEqual(order);
+    change({ action: "rename", kind: "services", path: [0], name: "Films" });
+    expect(edit.overview().layout.Films.hideOnHome).toBe(true);
+    change({
+      action: "rename",
+      kind: "services",
+      path: [0],
+      name: "Films",
+      values: { hideOnHome: false, initiallyCollapsed: true },
+    });
+    expect(edit.overview().layout.Films).toMatchObject({ hideOnHome: false, initiallyCollapsed: true });
+    expect(edit.overview().services[0].items[0].name).toBe("Plex");
+  });
+
   it("gives a section an icon without moving it", () => {
     const names = () => displayOrder(edit.overview());
     change({ action: "addGroup", kind: "services", name: "Last", icon: "mdi-lan" });

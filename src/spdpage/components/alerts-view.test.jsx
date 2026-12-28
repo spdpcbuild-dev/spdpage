@@ -22,11 +22,12 @@ it("edits all event filters with dashboard switches without submitting or cleari
     discord: { on: true, url: "__saved__" },
     telegram: { on: false },
   };
-  request.mockResolvedValue({ ok: true, data: { settings, status: { active: [], problem: {} } } });
+  request.mockResolvedValue({ ok: true, data: { settings, status: { active: ["A host: CPU 99%"], problem: {} } } });
   render(<AlertsView />);
   const cpu = await screen.findByRole("switch", { name: "Wysokie obciążenie CPU" });
   expect(screen.getAllByRole("switch")).toHaveLength(hostEvents.length + discoveryEvents.length + 3);
   expect(cpu.className).toBe("sp-switch");
+  expect(screen.queryByText("A host: CPU 99%")).toBeNull();
   fireEvent.click(cpu);
   fireEvent.change(screen.getByLabelText("Próg CPU (%)"), { target: { value: "82" } });
   fireEvent.click(screen.getByRole("switch", { name: "Dodano zakładkę" }));

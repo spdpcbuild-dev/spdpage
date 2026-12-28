@@ -26,7 +26,6 @@ const errors = {
   tooLarge: "errTooLarge",
   short: "short",
   tooManyHosts: "errTooManyHosts",
-  tooManyNotes: "errTooManyNotes",
   tooManyPages: "errTooManyPages",
   slug: "errSlug",
   slugTaken: "errSlugTaken",

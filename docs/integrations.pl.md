@@ -132,7 +132,7 @@ Same widżety pogody pochodzą z Homepage. SPDpage dodaje wyszukiwanie miejscowo
 
 ## Powiadomienia
 
-**Ustawienia > Powiadomienia** wysyła wiadomość, gdy host przestaje odpowiadać, temperatura lub dysk przekracza próg, SMART zgłasza dysk z objawami awarii oraz gdy wszystko wraca do normy. Dopóki nie włączysz kanału, nic nie jest wysyłane. Przycisk testu sprawdza kanał przed zapisaniem.
+**Ustawienia > Ustawienia powiadomień** wysyła wiadomość, gdy host przestaje odpowiadać, temperatura lub dysk przekracza próg, SMART zgłasza dysk z objawami awarii oraz gdy wszystko wraca do normy. Dopóki nie włączysz kanału, nic nie jest wysyłane. Przycisk testu sprawdza kanał przed zapisaniem.
 
 | Kanał                             | Czego potrzeba                                                                                                                                                 |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |

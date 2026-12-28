@@ -166,6 +166,7 @@ jobs:
           cp -a public "$temp/standalone/"
           cp -a src/skeleton "$temp/standalone/src/"
           "$temp/venv/bin/python" scripts/bookmark-switch-smoke.py "$temp/standalone"
+          "$temp/venv/bin/python" scripts/notifications-settings-smoke.py "$temp/standalone"
           "$temp/venv/bin/python" scripts/dev-finish-smoke.py "$temp/standalone" --seconds 60 | tee "$temp/metrics.json"
           { echo '### Synthetic performance baseline'; echo '```json'; cat "$temp/metrics.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 

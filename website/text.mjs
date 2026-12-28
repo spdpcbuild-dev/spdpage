@@ -20,7 +20,7 @@ export const text = {
       spdpage: {
         title: "SPDpage manual: appearance, hosts, bookmarks and backup",
         about:
-          "How to use SPDpage: themes, editing in the browser, import from Homepage, up to 10 hosts, charts, notes and backup.",
+          "How to use SPDpage: themes, editing in the browser, import from Homepage, up to 10 hosts, charts and backup.",
       },
       integrations: {
         title: "Beszel, Glances, SMART and notifications | SPDpage",
@@ -87,7 +87,6 @@ export const text = {
       ["Pages for the family", "A simple page at its own address, with large tiles and without settings."],
       ["Charts and drive health", "The last 24 hours or live, with signs that a drive is about to fail."],
       ["Backup in one file", "Settings, icons and wallpapers in a ZIP, by hand or on a schedule."],
-      ["Notes", "Lists with boxes to tick, colours and links, on the page itself."],
       ["Six languages", "English, Polish, German, Spanish, French and Italian."],
       ["Your keys stay home", "Passwords and API keys never leave the server for the browser."],
       ["First steps with a wizard", "It opens on an empty page, and it can take over your files from Homepage."],
@@ -213,7 +212,7 @@ export const text = {
       spdpage: {
         title: "Instrukcja SPDpage: wygląd, hosty, zakładki i kopie",
         about:
-          "Jak korzystać z SPDpage: motywy, edycja w przeglądarce, import z Homepage, do 10 hostów, wykresy, notatki i kopie zapasowe.",
+          "Jak korzystać z SPDpage: motywy, edycja w przeglądarce, import z Homepage, do 10 hostów, wykresy i kopie zapasowe.",
       },
       integrations: {
         title: "Beszel, Glances, SMART i powiadomienia | SPDpage",
@@ -279,7 +278,6 @@ export const text = {
       ["Strony dla domowników", "Prosta strona pod własnym adresem, z dużymi kaflami i bez ustawień."],
       ["Wykresy i stan dysków", "Ostatnie 24 godziny albo na żywo, z objawami zbliżającej się awarii."],
       ["Kopia w jednym pliku", "Ustawienia, ikony i tapety w ZIP-ie, ręcznie albo według harmonogramu."],
-      ["Notatki", "Listy z polami do odhaczania, kolory i linki, prosto na stronie."],
       ["Sześć języków", "Polski, angielski, niemiecki, hiszpański, francuski i włoski."],
       ["Klucze zostają w domu", "Hasła i klucze API nigdy nie trafiają z serwera do przeglądarki."],
       ["Kreator na start", "Otwiera się na pustej stronie i umie przejąć Twoje pliki z Homepage."],

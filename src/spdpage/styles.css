@@ -2402,454 +2402,6 @@ html.spdpage .sp-footer {
   margin-top: 14px;
 }
 
-/* Notes */
-.sp-notes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.sp-note-paper {
-  min-width: 0;
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: var(--sp-radius);
-  background: rgb(var(--sp-tile));
-}
-.sp-notes h3 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 16px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.sp-notes p,
-.sp-tick span {
-  font-size: 15px;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.sp-notes a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.sp-notes h4 {
-  margin: 8px 0 2px;
-  font-size: 16px;
-  font-weight: 700;
-}
-.sp-notes h4[data-level="1"] {
-  font-size: 18px;
-}
-.sp-notes hr {
-  margin: 8px 0;
-  border-color: rgb(var(--sp-line));
-}
-.sp-notes code {
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: color-mix(in srgb, currentColor 14%, transparent);
-  font-size: 0.92em;
-}
-.sp-note-item {
-  display: flex;
-  gap: 8px;
-}
-.sp-note-item::before {
-  content: "•";
-}
-[data-colour="yellow"] {
-  --sp-note: 234 179 8;
-}
-[data-colour="green"] {
-  --sp-note: 34 197 94;
-}
-[data-colour="blue"] {
-  --sp-note: 59 130 246;
-}
-[data-colour="red"] {
-  --sp-note: 239 68 68;
-}
-[data-colour="violet"] {
-  --sp-note: 168 85 247;
-}
-.sp-note-paper[data-colour] {
-  border-color: rgb(var(--sp-note) / 0.6);
-  background: linear-gradient(rgb(var(--sp-note) / 0.16), rgb(var(--sp-note) / 0.16)), rgb(var(--sp-tile));
-}
-.sp-note-name {
-  flex: 1;
-  min-width: 0;
-}
-.sp-note-confirm {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 55%;
-  font-size: 13px;
-}
-.sp-book-tile[draggable="true"],
-.sp-book-workspace nav [draggable="true"] {
-  cursor: grab;
-}
-.sp-book-tile[data-destination],
-.sp-book-workspace nav [data-destination] {
-  outline: 2px solid rgb(var(--sp-accent));
-  outline-offset: 1px;
-}
-.sp-book-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.sp-book-tile,
-.sp-book-add {
-  display: flex;
-  align-items: center;
-  min-height: 64px;
-  max-width: 100%;
-  gap: 12px;
-  padding: 10px 16px;
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: var(--sp-radius);
-  background: rgb(var(--sp-tile));
-  text-align: left;
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-.sp-book-tile {
-  flex: 0 1 232px;
-  border-inline-start: 5px solid rgb(var(--sp-note));
-  background: linear-gradient(110deg, rgb(var(--sp-note) / 0.18), transparent), rgb(var(--sp-tile));
-}
-.sp-book-tile svg,
-.sp-book-add svg,
-.sp-notebook > .sp-grip > svg {
-  flex: none;
-  width: 23px;
-  height: 23px;
-  color: rgb(var(--sp-note, var(--sp-accent)));
-}
-.sp-book-add {
-  justify-content: center;
-  border-style: dashed;
-}
-.sp-book-tiles > button:hover,
-.sp-book-workspace nav button:not(.sp-primary):hover {
-  background: rgb(var(--sp-note, var(--sp-accent)) / 0.2);
-}
-.sp-panel.sp-notebook {
-  z-index: 75;
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  isolation: isolate;
-  container-type: inline-size;
-}
-.sp-notebook > .sp-grip {
-  flex: none;
-  margin: 0;
-  padding: 6px 12px;
-  border-bottom: 1px solid rgb(var(--sp-line));
-  border-radius: 15px 15px 0 0;
-  background: linear-gradient(90deg, rgb(var(--sp-note) / 0.22), transparent);
-}
-.sp-notebook > .sp-grip h2 {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 19px;
-}
-.sp-book-workspace {
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 0 0 15px 15px;
-}
-.sp-book-workspace nav {
-  flex: 0 0 min(226px, 26%);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 8px;
-  overflow: auto;
-  background: rgb(var(--sp-note) / 0.055);
-  border-inline-end: 1px solid rgb(var(--sp-line));
-}
-.sp-book-workspace nav button {
-  flex: none;
-  min-height: 32px;
-  font-size: 14px;
-  padding: 4px 8px;
-}
-.sp-book-workspace nav button:not(.sp-primary) {
-  text-align: left;
-  border-radius: 6px;
-  border-inline-start: 4px solid rgb(var(--sp-note));
-  background: rgb(var(--sp-note) / 0.07);
-  overflow-wrap: anywhere;
-}
-.sp-book-workspace nav button[aria-current] {
-  background: rgb(var(--sp-note) / 0.19);
-  box-shadow: inset 0 0 0 1px rgb(var(--sp-note) / 0.45);
-  font-weight: 700;
-}
-.sp-book-page {
-  flex: 1;
-  min-width: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 10px;
-  min-height: 0;
-  scroll-padding: 12px 0 78px;
-  container-type: inline-size;
-}
-.sp-book-page > .sp-notes {
-  min-height: calc(100% - 60px);
-}
-.sp-book-page .sp-note-paper {
-  padding: 10px 12px;
-  background-image: repeating-linear-gradient(transparent 0 23px, rgb(var(--sp-line) / 0.32) 23px 24px);
-}
-.sp-book-page > .sp-notes h3 {
-  gap: 5px;
-  margin: 0 0 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgb(var(--sp-note) / 0.55);
-  font-size: 18px;
-}
-.sp-book-page > .sp-notes h3 button {
-  flex: none;
-}
-.sp-book-page .sp-notes p {
-  line-height: 24px;
-}
-.sp-book-page .sp-save {
-  z-index: 1;
-  bottom: -10px;
-  margin: 12px -10px 0;
-  padding: 10px;
-}
-.sp-book-form .sp-note-tools {
-  margin: 14px 4px;
-}
-.sp-book-page .sp-book-privacy {
-  margin: 12px 0 0;
-}
-.sp-note-images figure {
-  position: relative;
-  margin: 12px 0;
-}
-.sp-note-images img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-.sp-note-images button {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  background: rgb(var(--sp-solid));
-}
-@media (max-width: 760px) {
-  .sp-panel.sp-notebook {
-    inset: 0;
-    width: auto;
-    border: 0;
-  }
-}
-@container (max-width: 620px) {
-  .sp-book-workspace {
-    flex-direction: column;
-  }
-  .sp-book-workspace nav {
-    flex: none;
-    flex-direction: row;
-    padding: 8px;
-    border-inline-end: 0;
-    border-bottom: 1px solid rgb(var(--sp-line));
-  }
-  .sp-book-workspace nav button {
-    max-width: 180px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .sp-book-page .sp-note-paper {
-    padding: 10px;
-  }
-  .sp-book-page {
-    padding: 6px;
-  }
-}
-/* Only the text scrolls. Keep both action rows and the attachment controls in view. */
-.sp-notebook .sp-square {
-  width: 30px;
-  height: 30px;
-  min-height: 30px;
-  border-radius: 6px;
-}
-.sp-notebook .sp-square svg {
-  width: 17px;
-  height: 17px;
-}
-.sp-book-page[data-writing="true"] > .sp-notes {
-  height: 100%;
-  grid-template-rows: minmax(0, 1fr);
-}
-.sp-note-form {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.sp-note-form > :not(.sp-note-body) {
-  flex: none;
-}
-.sp-note-form input,
-.sp-note-form textarea {
-  min-width: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  border: 0;
-  padding: 0;
-}
-.sp-note-form input {
-  flex: 1;
-}
-.sp-note-body {
-  flex: 1;
-  min-height: 24px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 5px;
-  margin: -5px;
-}
-.sp-note-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-}
-.sp-note-line:only-child {
-  min-height: 100%;
-}
-/* The hidden grid cell sizes each text block to its wrapped lines. */
-.sp-note-input {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  align-self: stretch;
-  font-size: 15px;
-  line-height: 24px;
-}
-.sp-note-input::after,
-.sp-note-input textarea {
-  grid-area: 1 / 1;
-  width: 100%;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  resize: none;
-  overflow: hidden;
-}
-.sp-note-input::after {
-  content: attr(data-value) " ";
-  visibility: hidden;
-}
-.sp-note-line[data-done="true"] textarea {
-  color: rgb(var(--sp-muted));
-  text-decoration: line-through;
-}
-.sp-note-form :is(input, textarea):focus {
-  outline: 1px solid rgb(var(--sp-accent) / 0.6);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-.sp-note-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-}
-.sp-note-tools > span {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.sp-note-form .sp-note-tools > [role="group"] {
-  margin-inline-start: auto;
-  gap: 8px;
-  padding: 3px;
-}
-.sp-note-form .sp-note-colour {
-  width: 22px;
-  height: 22px;
-}
-.sp-note-form .sp-note-images {
-  display: flex;
-  gap: 8px;
-  margin-top: 6px;
-}
-.sp-note-form figure {
-  margin: 0;
-  width: min(96px, 30%);
-}
-.sp-note-form figure img {
-  width: 100%;
-  height: 42px;
-  object-fit: cover;
-}
-.sp-note-form figure button {
-  top: 2px;
-  right: 2px;
-}
-.sp-note-form [role="alert"] {
-  color: rgb(var(--sp-ink));
-  font-size: 13px;
-}
-@media (pointer: coarse) {
-  .sp-notebook .sp-square {
-    width: 36px;
-    height: 36px;
-  }
-  .sp-note-input {
-    font-size: 16px;
-  }
-  .sp-note-form .sp-note-colour {
-    width: 28px;
-    height: 28px;
-  }
-}
-.sp-note-colour {
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: 50%;
-  background: rgb(var(--sp-note, var(--sp-tile)));
-}
-.sp-note-colour[aria-pressed="true"] {
-  outline: 3px solid rgb(var(--sp-accent));
-  outline-offset: 2px;
-}
-.sp-tick {
-  display: flex;
-  gap: 4px;
-}
-.sp-notebook :is(.sp-tick, .sp-note-line) .sp-switch {
-  flex: none;
-  min-height: 24px;
-  padding: 2px 0;
-}
-.sp-tick span {
-  min-width: 0;
-  line-height: 24px;
-}
-.sp-tick[data-done="true"] span {
-  color: rgb(var(--sp-muted));
-  text-decoration: line-through;
-}
-
 .sp-spaced {
   margin-bottom: 18px;
 }
@@ -3924,624 +3476,6 @@ html.spdpage .sp-wizard:focus-visible,
   }
 }
 
-/* SPDnote: an independent workspace using the dashboard's own theme tokens. */
-[data-colour="orange"] {
-  --sp-note: 249 115 22;
-}
-.sp-panel.spdnote[data-maximized="true"] {
-  inset: 0 !important;
-  width: calc(100vw / var(--sp-scale, 1)) !important;
-  height: calc(100dvh / var(--sp-scale, 1)) !important;
-  max-width: none;
-  max-height: none;
-  border-radius: 0;
-}
-.spdnote .spdnote-heading {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-bottom: 1px solid rgb(var(--sp-line));
-  background: rgb(var(--sp-note) / 0.12);
-}
-.spdnote-active-book {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 650;
-}
-.spdnote .sp-book-workspace {
-  flex-direction: row;
-}
-.spdnote .sp-book-workspace nav {
-  flex: 0 0 min(180px, 24%);
-  flex-direction: column;
-  border-bottom: 0;
-  padding: 8px;
-  min-width: 0;
-  gap: 5px;
-}
-.spdnote .spdnote-pages {
-  border-inline-end: 0;
-  border-inline-start: 1px solid rgb(var(--sp-line));
-}
-.spdnote .sp-book-workspace nav button {
-  max-width: none;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  min-height: 34px;
-}
-.spdnote .spdnote-books button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.spdnote .spdnote-books button span {
-  min-width: 0;
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-.spdnote .spdnote-books svg {
-  flex: none;
-}
-.spdnote .spdnote-pages button:not(.sp-primary) {
-  border-radius: 0 7px 7px 0;
-  background: rgb(var(--sp-note) / 0.15);
-}
-.spdnote .spdnote-pages button[aria-current] {
-  background: rgb(var(--sp-note) / 0.3);
-}
-.spdnote .spdnote-pages input,
-.spdnote-pin input:not([type="checkbox"]) {
-  width: 100%;
-  min-width: 0;
-  background: rgb(var(--sp-tile));
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: 5px;
-  padding: 6px;
-  color: inherit;
-}
-.spdnote .sp-book-page {
-  padding: 0;
-}
-.spdnote .sp-book-page > .sp-notes {
-  min-height: 100%;
-}
-.spdnote .sp-book-page .sp-note-paper {
-  border: 0;
-  border-radius: 0;
-  background-image: linear-gradient(rgb(var(--sp-note) / 0.13), rgb(var(--sp-note) / 0.13));
-  padding: 12px;
-}
-.spdnote .sp-note-tools {
-  margin: 0 0 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgb(var(--sp-line));
-  gap: 5px;
-}
-.spdnote .spdnote-save-state {
-  font-size: 11px;
-  color: rgb(var(--sp-muted));
-  margin-inline-start: auto;
-}
-.spdnote .sp-book-form,
-.spdnote .sp-access,
-.spdnote .sp-book-page > .sp-hint {
-  padding: 12px;
-}
-.spdnote-pin {
-  display: grid;
-  gap: 12px;
-  max-width: 420px;
-  margin: auto;
-}
-.spdnote-pin-field {
-  display: grid;
-  gap: 5px;
-}
-.spdnote[data-left="false"] .spdnote-books,
-.spdnote[data-right="false"] .spdnote-pages {
-  display: none;
-}
-/* Dashboard: a separate add control never shifts with the notebook grid. */
-.sp-book-grid {
-  display: contents;
-}
-.sp-book-tile > span {
-  min-width: 0;
-}
-.sp-book-grid > button:hover {
-  background: rgb(var(--sp-note, var(--sp-accent)) / 0.2);
-}
-.sp-book-more {
-  display: none;
-}
-@media (max-width: 760px) {
-  .sp-book-tiles {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(44px, 13vw, 58px);
-    align-items: start;
-    gap: 8px;
-  }
-  .sp-book-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-column: 1;
-    gap: 8px;
-    min-width: 0;
-  }
-  .sp-book-grid:not([data-expanded]) > [data-over-limit] {
-    display: none;
-  }
-  .sp-book-tile {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    min-height: 0;
-    width: 100%;
-    padding: 8px;
-    gap: 6px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    text-align: center;
-    font-size: clamp(11px, 3.2vw, 14px);
-    line-height: 1.3;
-  }
-  .sp-book-tile > span {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-  }
-  .sp-book-tile > svg:last-child:not(:first-child) {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 14px;
-    height: 14px;
-  }
-  .sp-book-add {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-    width: 100%;
-    min-height: 44px;
-    aspect-ratio: 1;
-    padding: 0;
-  }
-  .sp-book-more {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: center;
-    min-height: 36px;
-  }
-  .sp-book-tiles > .sp-alert {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-}
-
-/* The workspace uses the same theme as SPDpage, with a quiet paper surface. */
-.spdnote .sp-book-workspace[hidden] {
-  display: none;
-}
-.spdnote .spdnote-center {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.spdnote .spdnote-center > .spdnote-heading {
-  flex: none;
-  min-height: 40px;
-  background: rgb(var(--sp-note) / 0.065);
-}
-.spdnote .spdnote-heading > svg {
-  color: rgb(var(--sp-note));
-  flex: none;
-}
-.spdnote .spdnote-center > .sp-book-page {
-  flex: 1;
-  min-height: 0;
-}
-.spdnote .spdnote-pages {
-  overflow: hidden;
-}
-.spdnote .spdnote-page-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-height: 0;
-  overflow: auto;
-  flex: 1;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-.spdnote .sp-book-page .sp-note-paper {
-  background: linear-gradient(rgb(var(--sp-note) / 0.055), rgb(var(--sp-note) / 0.055)), rgb(var(--sp-solid));
-  min-height: 0;
-  padding: 0;
-}
-.spdnote .sp-note-form {
-  height: 100%;
-  overflow: hidden;
-}
-.spdnote .spdnote-document {
-  order: 2;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
-  padding: 18px 22px 26px;
-  scroll-padding-block-end: 20px;
-}
-.spdnote .spdnote-document h3 {
-  flex: none;
-  font-size: clamp(18px, 3cqw, 27px);
-  line-height: 1.4;
-  margin-bottom: 4px;
-  padding-bottom: 8px;
-}
-.spdnote .spdnote-document h3 input {
-  width: 100%;
-  text-overflow: ellipsis;
-}
-.spdnote .spdnote-date {
-  flex: none;
-  color: rgb(var(--sp-muted));
-  font-size: 11px;
-  margin-bottom: 16px;
-}
-.spdnote .spdnote-note-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-  flex: none;
-  margin: 0 0 8px;
-}
-.spdnote .sp-note-tools {
-  order: 1;
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  align-items: center;
-  margin: 0;
-  padding: 5px 8px;
-  background: rgb(var(--sp-tile));
-}
-.spdnote .sp-note-tools [role="toolbar"] {
-  flex: none;
-  flex-wrap: nowrap;
-  gap: 2px;
-}
-.spdnote .sp-note-tools .sp-square {
-  flex: none;
-}
-.spdnote .spdnote-save-state {
-  order: 3;
-  flex: none;
-  display: block;
-  width: 100%;
-  padding: 6px 12px;
-  border-top: 1px solid rgb(var(--sp-line));
-  color: rgb(var(--sp-muted));
-  text-align: end;
-}
-.spdnote .sp-note-body {
-  flex: 0 0 auto;
-  overflow: visible;
-  padding: 0;
-  margin: 0;
-  min-height: 70px;
-}
-.spdnote .sp-note-form :is(input, textarea):focus {
-  outline: none;
-  box-shadow: none;
-}
-.spdnote .sp-note-form textarea {
-  cursor: text;
-}
-.spdnote .sp-note-form .sp-note-images {
-  flex: none;
-  flex-wrap: wrap;
-  margin-top: 16px;
-}
-.spdnote .sp-note-form figure {
-  width: min(185px, 45%);
-}
-.spdnote .sp-note-form figure img {
-  height: auto;
-  max-height: 180px;
-  object-fit: contain;
-}
-.spdnote .spdnote-empty {
-  display: flex;
-  min-height: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  text-align: center;
-  gap: 8px;
-}
-
-/* Compact view: home -> notebook pages -> note, without duplicated navigation. */
-.spdnote[data-compact] .sp-book-workspace {
-  flex-direction: column;
-  border-radius: 0;
-}
-.spdnote[data-compact] .sp-book-workspace > :is(.spdnote-center, .spdnote-pages) {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-}
-.spdnote-mobile-head {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 54px;
-  padding: 8px 10px;
-  background: rgb(var(--sp-solid));
-  border-bottom: 1px solid rgb(var(--sp-line));
-  flex: none;
-}
-.spdnote-mobile-head > svg {
-  width: 24px;
-  height: 24px;
-  color: rgb(var(--sp-note));
-  flex: none;
-}
-.spdnote-mobile-title {
-  flex: 1;
-  min-width: 0;
-}
-.spdnote-mobile-title strong,
-.spdnote-mobile-title small {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.spdnote-mobile-title strong {
-  font-size: 17px;
-}
-.spdnote-mobile-title small {
-  font-size: 11px;
-  color: rgb(var(--sp-muted));
-}
-.spdnote[data-compact] .sp-square {
-  width: 38px;
-  height: 38px;
-  min-height: 38px;
-  flex: none;
-}
-.spdnote-options {
-  position: absolute;
-  top: 52px;
-  inset-inline-end: 8px;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  padding: 5px;
-  gap: 3px;
-  max-width: calc(100% - 16px);
-  background: rgb(var(--sp-solid));
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: 10px;
-  box-shadow: 0 6px 20px #0005;
-}
-.spdnote-options button {
-  justify-content: flex-start;
-}
-.spdnote-home {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 9px 10px 0;
-  gap: 9px;
-}
-.spdnote-segment {
-  display: flex;
-  padding: 3px;
-  gap: 3px;
-  background: rgb(var(--sp-tile));
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: 10px;
-}
-.spdnote-segment button {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 5px;
-  border-radius: 7px;
-  color: rgb(var(--sp-ink));
-  font-size: 13px;
-}
-.spdnote-segment button[aria-pressed="true"] {
-  background: rgb(var(--sp-accent));
-  color: rgb(var(--sp-on-accent));
-  font-weight: 650;
-}
-.spdnote-search {
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: 7px;
-  color: inherit;
-  background: rgb(var(--sp-tile));
-  width: 100%;
-  padding: 9px;
-  min-height: 38px;
-}
-.spdnote-home-books,
-.spdnote-recent {
-  min-height: 0;
-  overflow: auto;
-  flex: 1;
-  scrollbar-width: thin;
-}
-.spdnote-home-books button {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  width: 100%;
-  text-align: start;
-  border-bottom: 1px solid rgb(var(--sp-line));
-  padding: 15px 9px;
-  min-height: 53px;
-}
-.spdnote-home-books button span {
-  min-width: 0;
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-.spdnote-home-books button svg {
-  color: rgb(var(--sp-note));
-  flex: none;
-  width: 20px;
-  height: 20px;
-}
-.spdnote-recent {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  grid-template-columns: 1fr;
-}
-.spdnote-recent[data-tiles="true"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.spdnote-recent > button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
-  text-align: start;
-  padding: 12px 10px;
-  border-radius: 9px;
-  border: 1px solid rgb(var(--sp-line));
-  border-top: 3px solid rgb(var(--sp-note));
-  background: linear-gradient(rgb(var(--sp-note) / 0.07), rgb(var(--sp-note) / 0.07)), rgb(var(--sp-tile));
-}
-.spdnote-recent > button > :is(small, strong, span) {
-  overflow-wrap: anywhere;
-  max-width: 100%;
-}
-.spdnote-recent > button > small,
-.spdnote-recent > button > span {
-  font-size: 12px;
-  color: rgb(var(--sp-muted));
-}
-.spdnote-recent > button > span {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-}
-.spdnote-mobile-foot {
-  display: flex;
-  justify-content: flex-end;
-  padding: 8px 0 14px;
-  flex: none;
-}
-.spdnote[data-compact] .spdnote-pages {
-  padding: 10px;
-  background: rgb(var(--sp-solid));
-}
-.spdnote[data-compact] .spdnote-add-page {
-  order: 3;
-  align-self: flex-end;
-  margin: 8px 0 4px;
-  border-radius: 16px;
-  min-height: 42px;
-}
-.spdnote[data-compact] .spdnote-page-list {
-  padding: 4px 0;
-  gap: 4px;
-}
-.spdnote[data-compact] .spdnote-page-list button {
-  min-height: 50px;
-  padding: 12px 10px;
-  font-size: 15px;
-}
-.spdnote[data-compact] .spdnote-document {
-  padding: 18px 16px 24px;
-}
-.spdnote[data-compact] .spdnote-document h3 {
-  font-size: 25px;
-}
-.spdnote[data-compact] .sp-note-input {
-  font-size: 16px;
-  line-height: 25px;
-}
-.spdnote[data-compact] .spdnote-note-actions:not([data-expanded]) {
-  display: none;
-}
-.spdnote[data-compact] .sp-note-tools {
-  order: 3;
-  border-top: 1px solid rgb(var(--sp-line));
-  border-bottom: 0;
-  padding: 6px;
-}
-.spdnote[data-compact] .sp-note-form:not([data-writing]) .sp-note-tools {
-  display: none;
-}
-.spdnote[data-compact] .spdnote-save-state {
-  order: 4;
-}
-@media (max-width: 760px) {
-  .sp-panel.spdnote,
-  .sp-panel.spdnote[data-maximized="true"] {
-    inset: calc(var(--spdnote-view-top, 0px) / var(--sp-scale, 1)) 0 auto !important;
-    width: calc(100vw / var(--sp-scale, 1)) !important;
-    height: calc(var(--spdnote-view-height, 100dvh) / var(--sp-scale, 1)) !important;
-    max-height: none;
-    border-radius: 0;
-    overflow: hidden;
-  }
-}
-/* Formatted text stays on the page; focusing the same block reveals its editable source. */
-.spdnote .sp-note-input[data-formatted] .spdnote-rich {
-  grid-area: 1 / 1;
-  z-index: 1;
-  cursor: text;
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.spdnote .sp-note-input[data-formatted]:not(:has(textarea:focus)) textarea {
-  opacity: 0;
-  pointer-events: none;
-}
-.spdnote .sp-note-input[data-formatted]:has(textarea:focus) .spdnote-rich {
-  visibility: hidden;
-  pointer-events: none;
-}
-.spdnote .spdnote-rich p {
-  margin: 0;
-  line-height: inherit;
-  font-size: inherit;
-}
-.spdnote .spdnote-rich h4 {
-  line-height: inherit;
-  margin: 0;
-}
-.spdnote[data-compact] .spdnote-note-actions[data-expanded] {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  background: rgb(var(--sp-solid));
-  border: 1px solid rgb(var(--sp-line));
-  border-radius: 8px;
-  padding: 5px;
-}
-
 /* Proposals live in the regular settings page and use its shared scrollbar.
    Bookmarks precede widgets; the separator is horizontal in every layout. */
 .sp-discovery-proposals {
@@ -4647,4 +3581,108 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
   margin-block-start: 0;
   padding-block-start: 6px;
   mask-image: linear-gradient(transparent, #000 6px calc(100% - 14px), transparent);
+}
+
+/* Group the settings navigation without changing its mobile page transitions. */
+.sp-settings-nav-group {
+  min-width: 0;
+  padding-block: 9px;
+}
+.sp-settings-nav-group + .sp-settings-nav-group {
+  border-top: 1px solid rgb(var(--sp-line));
+}
+.sp-settings-nav-group > h3 {
+  margin: 0 12px 6px;
+  opacity: 0.7;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.sp-settings-nav-label {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.sp-notifications {
+  min-width: 0;
+}
+.sp-notification-section {
+  margin-block: 22px;
+}
+.sp-notification-section + .sp-notification-section {
+  border-top: 1px solid rgb(var(--sp-line));
+  padding-block-start: 22px;
+}
+.sp-notification-section > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sp-notification-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  min-height: 22px;
+  padding-inline: 5px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-notification-list {
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 10px;
+  background: rgb(var(--sp-tile));
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.sp-notification-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  overflow-wrap: anywhere;
+}
+.sp-notification-row + .sp-notification-row {
+  border-top: 1px solid rgb(var(--sp-line));
+}
+.sp-notification-row > svg {
+  color: #d99a2b;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+}
+.sp-notification-row[data-kind="event"] > svg {
+  color: #70b987;
+}
+.sp-notification-row b {
+  font-size: 14px;
+}
+.sp-notification-row p {
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+@media (min-width: 761px) {
+  .sp-settings-body > nav .sp-settings-nav-group button {
+    min-height: 34px;
+    padding-block: 5px;
+    font-size: 14px;
+    gap: 9px;
+  }
+  .sp-settings-body > nav .sp-settings-nav-group svg {
+    width: 17px;
+    height: 17px;
+  }
+  .sp-settings-body > nav:has(.sp-settings-nav-group) {
+    max-height: calc((100dvh - 100px) / var(--sp-scale, 1));
+    overflow-y: auto;
+  }
 }

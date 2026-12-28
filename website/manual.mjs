@@ -100,8 +100,6 @@ const files = {
     "historia wykrywania, decyzje i archiwum odzyskiwania",
   ],
   "alerts-state.json": ["what was already reported", "co już zostało zgłoszone"],
-  "notes.json": ["notebooks and notes", "notatniki i karteczki"],
-  "note-images": ["screenshots in notes", "zrzuty ekranu w notatkach"],
   "pages.json": ["pages for the family", "strony dla domowników"],
   "auto-backup.json": ["when the backup is made by itself", "kiedy kopia robi się sama"],
   "metrics.json": ["readings for the charts", "pomiary do wykresów"],

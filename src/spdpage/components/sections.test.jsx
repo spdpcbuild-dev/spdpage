@@ -45,6 +45,30 @@ describe("Sections", () => {
     expect(screen.queryByText("Links")).toBeNull();
   });
 
+  it("omits a hidden section including its children and mobile fold switch without affecting bookmarks", () => {
+    const settings = {
+      layout: { Network: { hideOnHome: true }, Media: { hideOnHome: false }, Links: { hideOnHome: true } },
+    };
+    const first = show(settings, "bottom");
+    expect(first.container.querySelector('[data-group="Network"]')).toBeNull();
+    expect(screen.queryByText("AdGuard")).toBeNull();
+    expect(screen.queryByRole("switch", { name: "Network" })).toBeNull();
+    expect(screen.getByText("Plex")).toBeTruthy();
+    expect(screen.getByText("GitHub")).toBeTruthy();
+    expect(first.container.querySelectorAll(".sp-section")).toHaveLength(2);
+    first.unmount();
+    show({ layout: { Network: { hideOnHome: false } } });
+    expect(screen.getByText("AdGuard")).toBeTruthy();
+  });
+
+  it("does not allow collapse state in local storage to reveal a hidden section", () => {
+    localStorage.setItem("spdpage-sections", JSON.stringify({ Network: true }));
+    const { container } = show({ layout: { Network: { hideOnHome: true } } });
+    expect(screen.queryByText("AdGuard")).toBeNull();
+    expect(container.querySelector(".sp-switches")).toBeNull();
+    expect(container.querySelectorAll(".sp-section")).toHaveLength(1);
+  });
+
   it("follows initiallyCollapsed and remembers a change", () => {
     const settings = { layout: { Media: { initiallyCollapsed: true } } };
     const first = show(settings);

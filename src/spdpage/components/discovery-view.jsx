@@ -251,28 +251,6 @@ export default function DiscoveryView({ onPending }) {
           {summary(info.last)}
         </p>
       )}
-      {info.notices.length > 0 && <h3>{text("alerts")}</h3>}
-      {info.notices.map(({ id, name, group, url: bookmarkUrl }) => (
-        <div className="sp-help" key={id}>
-          <b>
-            {text("discoveryAdded")}: {name} · {group}
-          </b>
-          {bookmarkUrl && (
-            <div className="sp-row">
-              <button type="button" className="sp-button" onClick={() => editor.openBookmark(group, name, bookmarkUrl)}>
-                {text("edit")}
-              </button>
-              <button
-                type="button"
-                className="sp-button"
-                onClick={() => editor.openBookmark(group, name, bookmarkUrl, true)}
-              >
-                {text("discoveryChangeGroup")}
-              </button>
-            </div>
-          )}
-        </div>
-      ))}
       {info.archive.length > 0 && <h3>{text("discoveryArchive")}</h3>}
       {info.archive.map(({ id, name, archivedAt }) => (
         <div className="sp-row" key={id}>

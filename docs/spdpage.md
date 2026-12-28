@@ -190,17 +190,6 @@ Press the name of a host to see its processor, memory and temperature over the l
 
 Both are described in [Added integrations](integrations.md): [drive health (SMART)](integrations.md#drive-health-smart) and [notifications](integrations.md#notifications) through ntfy, Discord and Telegram.
 
-## Notes
-
-In **Settings → Notes**, create your first notebook. Open any notebook tile on the dashboard to launch **SPDnote**. Existing notes and screenshots remain available.
-
-1. Choose a notebook on the left and a note on the right. Search in the active notebook. On phones, tap a notebook on the dashboard and then a note from the list; Back returns to the pages and then to recent notes / notebooks. The dashboard arranges notebook cards two per row, initially up to ten; expand for more. The add button stays at the first row.
-2. Drag the window header to move it, resize with the edges or corners, or maximize and restore it. The editor saves automatically; switching or closing waits for the save.
-3. Tap the title or anywhere in the note to write; formatting and image controls appear above the keyboard and image selection is also available in note options. Checking an item strikes through its text. Paste or drop a screenshot or use the image button (up to three JPEG attachments, 1 MiB each).
-4. Use the desktop pencil or mobile notebook options to rename or recolour the whole notebook. New names are limited to 30 characters; longer existing names remain stored. Drag notebooks and notes to reorder them. Only empty notebooks can be deleted.
-
-Use the lock button or notebook options to set, change or remove a 4–6 digit PIN and choose the inactivity timeout. Protected notes and screenshots are not returned by the notes API without unlocking. Closing the window or switching notebooks locks it. The PIN does not encrypt disk files or backup archives; administrators with direct file or backup access can read them. Unprotected notebooks are visible to anyone with dashboard access. Keep the existing editing password to protect changes.
-
 ## Pages for the family
 
 **Settings > Pages for the family** makes simple pages at addresses of their own, such as `/home`, with large tiles, a clock, the weather and a search field. Each has its own theme and wallpaper. How to choose what they show is in [Added integrations](integrations.md#pages-for-the-family).
@@ -250,8 +239,6 @@ Everything is kept in `config/spdpage/`:
 - `discovery-settings.json`: application discovery settings
 - `discovery-state.json`: discovery history, decisions and recovery archive
 - `alerts-state.json`: what was already reported
-- `notes.json`: notebooks and notes
-- `note-images/`: screenshots in notes
 - `pages.json`: pages for the family
 - `auto-backup.json`: when the backup is made by itself
 - `metrics.json`: readings for the charts

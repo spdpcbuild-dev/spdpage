@@ -17,16 +17,14 @@ const button = (name) => screen.getByRole("button", { name });
 function show(wide = true, access = "open", pending = 0) {
   vi.stubGlobal(
     "fetch",
-    vi
-      .fn()
-      .mockResolvedValue({
-        ok: true,
-        json: async () => ({
-          pending: Array.from({ length: pending }, (_, id) => ({ id, dns: `service-${id}.local` })),
-          notices: [],
-          settings: { widgetGroup: "Lab" },
-        }),
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        pending: Array.from({ length: pending }, (_, id) => ({ id, dns: `service-${id}.local` })),
+        notices: [],
+        settings: { widgetGroup: "Lab" },
       }),
+    }),
   );
   vi.stubGlobal("matchMedia", () => ({ matches: wide, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
   const appearance = {
@@ -61,20 +59,51 @@ afterEach(() => {
 });
 
 describe("Settings panel", () => {
+  it("uses the approved settings categories and order, without the retired notes module", () => {
+    show();
+    const nav = screen.getByRole("navigation", { name: "Settings" });
+    const sections = within(nav).getAllByRole("region");
+    expect(sections.map((section) => section.getAttribute("aria-label"))).toEqual([
+      "Appearance and use",
+      "Automation and notifications",
+      "Administration",
+      "Information",
+    ]);
+    expect(
+      sections.map((section) =>
+        within(section)
+          .getAllByRole("button")
+          .map((button) => button.textContent.trim()),
+      ),
+    ).toEqual([
+      [
+        "Page settings",
+        "Theme and wallpaper",
+        "Page layout",
+        "Language and access",
+        "On the phone",
+        "Pages for the family",
+      ],
+      ["Automation", "Bookmark and widget proposals", "Notifications", "Notification settings"],
+      ["Configuration files", "Wizard and import", "Backup", "Diagnostics"],
+      ["About SPDpage"],
+    ]);
+  });
+
   it("keeps the family form and notifications inside settings", () => {
     show();
     fireEvent.click(button("Add a page"));
     expect(screen.getByRole("heading", { name: "Add a page" })).toBeTruthy();
     fireEvent.click(button("Back"));
     expect(button("Add a page")).toBeTruthy();
-    fireEvent.click(button("Notifications"));
+    fireEvent.click(button("Notification settings"));
     expect(screen.getByText("Alert preferences")).toBeTruthy();
   });
 
   it("keeps both pages behind edit access", () => {
     show(true, "locked");
     expect(screen.queryByText("Add a page")).toBeNull();
-    fireEvent.click(button("Notifications"));
+    fireEvent.click(button("Notification settings"));
     expect(screen.queryByText("Alert preferences")).toBeNull();
   });
 
@@ -103,7 +132,9 @@ describe("Settings panel", () => {
     expect(bookmarks.compareDocumentPosition(widgets) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(localStorage.getItem("spdpage-proposals-window")).toBeNull();
     const automation = button("Automation");
-    expect(automation.querySelector("svg").innerHTML).not.toEqual(button("Page settings").querySelector("svg").innerHTML);
+    expect(automation.querySelector("svg").innerHTML).not.toEqual(
+      button("Page settings").querySelector("svg").innerHTML,
+    );
     fireEvent.click(automation);
     expect(screen.queryByRole("region", { name: "Bookmark and widget proposals" })).toBeNull();
     expect(parent.dataset.page).toBe("discovery");
