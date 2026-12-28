@@ -515,3 +515,5 @@ Na końcu każdego etapu danej wersji (DEV, beta, RC) uzupełnij główny lista_
 
 ### 28.12.2026, 22:48 — korekta kosmetyczna zakładek
 Właściciel zgłosił nierówną wysokość separatorów grup zakładek przy dłuższych nazwach. Teksty mogą się zawijać, ale separatory i pierwsza pozycja mają być na jednym poziomie w każdym responsywnym rzędzie. Wyrównanie przez subgrid, bez zmiany nazw/typografii i innych widoków. Lokalna geometria w realnym Chromium: 12/12 kombinacji szerokości 1100, 980 (zoom 115%), 900, 720, 460, 340 × normalny/tylko ikony, różnica <1 px. Pełny CI oczekuje. Opis istniejącego pre-release pozostaje bez zmian na życzenie właściciela; obraz dev do aktualizacji po CI.
+
+28.12, 23:03 CET: poprawka `6bea39b8034f60bbfea471918efb5ceecab2f5ea` CI 52392724620 success, smoke AMD64/ARM64, obraz dev opublikowany `sha256:8ea0ed8523af3f4a0eea0fc1880afe14155d6b119db84bfc1ce4a162f9e660a2`, opis release bez zmian. Blok w bloki.md, lista odbiorowa uzupełniona. Odbiór na hoście oczekuje.

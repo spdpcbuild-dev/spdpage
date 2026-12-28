@@ -53,3 +53,11 @@ Po uruchomieniu ocenić funkcje na urządzeniach właściciela zgodnie z checkli
 ```bash
 ( set -euo pipefail; SHA=0192dfe062d9a6293fc1004f2ee4d75558104ecd; tmp=$(mktemp); trap 'rm -f -- "$tmp"' EXIT; curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"; bash -n "$tmp"; bash "$tmp" "$SHA" )
 ```
+
+## 1.0.7-dev — separatory — 28.12.2026, 23:03 CET
+
+Kod `6bea39b8034f60bbfea471918efb5ceecab2f5ea`, [CI 52392724620](https://github.com/spdpcbuild-dev/spdpage/actions/runs/52392724620) success, oba obrazy i smoke AMD64/ARM64. Digest sha256:8ea0ed8523af3f4a0eea0fc1880afe14155d6b119db84bfc1ce4a162f9e660a2. Obraz `ghcr.io/spdpcbuild-dev/spdpage:1.0.7-dev`. Opis release niezmieniony. Najnowszy kumulatywny blok, nie powtarzać poprzednich.
+
+```bash
+( set -euo pipefail; SHA=6bea39b8034f60bbfea471918efb5ceecab2f5ea; tmp=$(mktemp); trap 'rm -f -- "$tmp"' EXIT; curl -fsSL "https://raw.githubusercontent.com/spdpcbuild-dev/spdpage/$SHA/scripts/deploy-local-dev.sh" -o "$tmp"; bash -n "$tmp"; bash "$tmp" "$SHA" )
+```

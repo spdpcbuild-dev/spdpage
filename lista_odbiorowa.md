@@ -28,3 +28,5 @@ Data: 28.12.2026, 22:32 CET. Kod [`0192dfe062d9a6293fc1004f2ee4d75558104ecd`](ht
 - [ ] Po potwierdzonym odbiorze (plan właściciela: 31.12.2026) zatwierdź awans do publicznej beta. Proces beta/RC osobno weryfikowany; brak automatycznej publikacji stabilnej.
 
 **28.12, 22:43:** właściciel potwierdził wygląd menu ustawień na żywo; pozostałe kryteria nie są jeszcze oznaczone jako zaliczone.
+
+**28.12, 23:03:** poprawka separatorów `6bea39b8034f60bbfea471918efb5ceecab2f5ea` — CI success. [ ] Sprawdź poziome wyrównanie separatorów różnych grup, dla zawijanych nagłówków i wariantu ikon; tekst może mieć dwie linie. Sprawdź rozmiary desktop/mobile. Odbiór właściciela oczekuje.
