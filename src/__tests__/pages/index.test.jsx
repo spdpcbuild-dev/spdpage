@@ -97,12 +97,19 @@ vi.mock("next/head", () => ({ default: ({ children }) => children }));
 vi.mock("next/script", () => ({ default: () => null }));
 vi.mock("next/router", () => ({ useRouter: () => router }));
 
-vi.mock("next-i18next/pages", () => ({
-  useTranslation: () => ({
-    i18n,
-    t: (k) => k,
-  }),
-}));
+vi.mock("next-i18next/pages", async () => {
+  const { default: english } = await import("../../../public/locales/en/common.json");
+  const validationLabels = ["ui.error", "ui.configReason", "ui.checkLogs"];
+  return {
+    useTranslation: () => ({
+      i18n,
+      t: (key, values = {}) =>
+        validationLabels.includes(key)
+          ? english.ui[key.slice(3)].replace(/\{\{(\w+)\}\}/g, (_, name) => String(values[name] ?? ""))
+          : key,
+    }),
+  };
+});
 
 vi.mock("next-i18next/pages/serverSideTranslations", () => ({
   serverSideTranslations,
