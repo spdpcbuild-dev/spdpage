@@ -30,7 +30,7 @@ export const en = {
   discoveryNotifyUrlHelp:
     "Optional. Enter a URL only if you agree to share it with the configured notification channels.",
   discovery: "Automation",
-  comment: "Private comment",
+  comment: "IP address and port",
   copyAddress: "Copy address",
   editBookmarks: "Edit bookmarks",
   discoveryNoSource:
@@ -777,7 +777,7 @@ export const pl = {
   discoveryNotifyUrlHelp:
     "Opcjonalnie. Podaj adres tylko wtedy, gdy zgadzasz się na przekazanie go do skonfigurowanych kanałów.",
   discovery: "Automatyzacja",
-  comment: "Komentarz prywatny",
+  comment: "Adres IP i port",
   copyAddress: "Kopiuj adres",
   editBookmarks: "Edytuj zakładki",
   discoveryNoSource:

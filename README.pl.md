@@ -110,7 +110,7 @@ docker compose pull && docker compose up -d
 
 W Portainerze: **Stacks**, Twój stack, **Editor**, **Update the stack** z włączonym **Re-pull image**.
 
-`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.7`.
+`latest` to zawsze najnowsza wersja. Żeby zostać przy jednej, podaj jej numer, np. `ghcr.io/spdpcbuild-dev/spdpage:1.0.8`.
 
 **„No such image”** oznacza, że Docker ma zakaz pobierania: usuń z pliku compose linię `pull_policy: never` albo zmień ją na `pull_policy: always`. Pasuje tylko do obrazu, który budujesz samodzielnie.
 
