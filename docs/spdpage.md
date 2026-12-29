@@ -120,6 +120,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 - Changes go to the same YAML files Homepage uses. Comments stay; spacing may be tidied up.
 - Saved passwords and API keys are never sent to the browser. `{{HOMEPAGE_VAR_...}}` stays as it is.
 - **Undo last change** steps back through the last 50 saves. Earlier versions, keys included, are kept in `config/spdpage/history/`, readable only by the container's user.
+- The field **IP address and port** of a bookmark or a shortcut (before 29 December 2026 “Private comment”) is seen only with editing unlocked. In YAML it is still `comment`, so saved values stay.
 - **Page settings**, in the gear beside **Configuration files** and **Backup**, covers the options of `settings.yaml`: name, language, how links open, folding sections and more.
 - **Header widgets** has a form for each kind, such as weather and clock. For weather, type the town and pick it from the list; the names come from Open-Meteo, so SPDpage needs internet for that search. Weather from Open-Meteo needs no key. Where a key is needed, the form links to the page that gives it.
 - Each header widget stands on the left, in the middle or on the right of its row, in the order you choose. In `widgets.yaml` this is `side: left`, `center` or `right`.
@@ -304,9 +305,7 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 
 In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. Existing configured Docker and Portainer connections enrich a Caddy application only when the exact IP and port match; they do not discover new bookmarks on their own. No container labels or new API access are required. The optional SPDpage link in notifications is shared only after the owner enters it in Automation settings. Discovery is conservative; verify it with the actual proxy export before enabling cleanup. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.
 
-
 **Local bookmark editing.** In any bookmark layout, unlock editing and use the local switch. Green status stays visible while active; red status disappears after five seconds. Edit or reorder only bookmarks, without entering whole-dashboard editing. In Settings, the separate **Bookmark and widget proposals** subpage offers existing Caddy routes above widget suggestions, with a horizontal divider and the shared settings scrollbar. It never makes or suggests DNS changes. The family theme switch is now at the bottom of the family page.
-
 
 ## Working with the new features in 1.0.7
 

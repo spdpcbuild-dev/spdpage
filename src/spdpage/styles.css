@@ -2764,6 +2764,48 @@ html.spdpage .sp-footer {
   > .sp-save {
   position: static;
 }
+/* The editor of a file takes all the room the panel has, and grows and shrinks with it. */
+.sp-settings[data-page="files"] .sp-settings-body {
+  flex: 1 1 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+  min-height: 460px; /* in a lower window the panel scrolls instead of squeezing the editor */
+  padding-bottom: 18px;
+}
+.sp-settings[data-page="files"] {
+  padding-bottom: 0;
+}
+.sp-settings[data-page="files"] .sp-settings-body > nav {
+  position: static;
+  align-self: stretch;
+  overflow-y: auto;
+}
+.sp-settings[data-page="files"] .sp-settings-page,
+.sp-settings[data-page="files"] .sp-settings-page > form,
+.sp-settings[data-page="files"] .sp-field:has(> textarea) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sp-settings[data-page="files"] .sp-settings-page > form,
+.sp-settings[data-page="files"] .sp-field:has(> textarea) {
+  flex: 1;
+  margin-bottom: 0;
+}
+.sp-settings[data-page="files"] .sp-field > textarea {
+  flex: 1;
+  min-height: 120px;
+  resize: none;
+}
+.sp-settings[data-page="files"] .sp-save {
+  bottom: 0;
+  flex: none;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+}
+.sp-settings-page > .sp-links + .sp-button {
+  margin-top: 12px;
+}
 .sp-settings .sp-actions {
   bottom: 0;
   margin: auto -18px 0;
@@ -3705,4 +3747,3 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
     overflow-y: auto;
   }
 }
-

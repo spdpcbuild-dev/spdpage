@@ -127,6 +127,7 @@ Wszystko o zakładkach jest w **Edytuj > Zakładki**: dodajesz link lub grupę, 
 - Zmiany trafiają do tych samych plików YAML, których używa Homepage. Komentarze zostają, odstępy mogą zostać wyrównane.
 - Zapisane hasła i klucze API nigdy nie są wysyłane do przeglądarki. `{{HOMEPAGE_VAR_...}}` zostaje bez zmian.
 - **Cofnij ostatnią zmianę** cofa się przez ostatnie 50 zapisów. Wcześniejsze wersje, razem z kluczami, są w `config/spdpage/history/`, a odczyta je tylko użytkownik kontenera.
+- Pole **Adres IP i port** przy zakładce i skrócie (do 29 grudnia 2026 „Komentarz prywatny”) widać tylko z odblokowaną edycją. W YAML-u nadal nazywa się `comment`, więc zapisane wartości zostają.
 - **Ustawienia strony**, w kole zębatym obok **Plików konfiguracji** i **Kopii zapasowej**, obejmują opcje z `settings.yaml`: nazwę, język, sposób otwierania linków, zwijanie sekcji i inne.
 - **Widgety nagłówka** mają formularz dla każdego rodzaju, np. pogody i zegara. Przy pogodzie wpisz miasto i wybierz je z listy; nazwy pochodzą z Open-Meteo, więc do tego szukania potrzebny jest internet. Pogoda z Open-Meteo nie wymaga klucza. Gdy klucz jest potrzebny, formularz prowadzi do strony, która go wydaje.
 - Każdy widget nagłówka stoi po lewej, na środku albo po prawej stronie wiersza, w wybranej kolejności. W `widgets.yaml` to `side: left`, `center` lub `right`.
@@ -311,9 +312,7 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 
 W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną zakładek. Pierwszy skuteczny skan dopasowuje istniejące linki i pozostawia brakujące odpowiadające aplikacje do zatwierdzenia; następne nowe aplikacje mogą trafiać na zakładki automatycznie. Czyszczenie początkowo jest wyłączone i wymaga jednoznacznego IP upstreamu i potwierdzonego działania monitorowanego hosta o tym samym IP. Pusta, niedostępna lub niejednoznaczna konfiguracja nie jest dowodem usunięcia. Istniejące skonfigurowane połączenia Docker i Portainer uzupełniają aplikację z Caddy tylko przy dokładnym dopasowaniu IP i portu; same nie tworzą zakładek. Nie wymagamy dodatkowych etykiet kontenerów ani nowego dostępu do API. Opcjonalny link SPDpage w powiadomieniach jest przekazywany dopiero po wpisaniu go w ustawieniach Automatyzacji. Mechanizm działa zachowawczo; sprawdź właściwy eksport Caddy przed włączeniem czyszczenia. Kopie z hasłem zachowują dane dostępowe z archiwum widgetów; nieszyfrowane nie zawierają zarchiwizowanego YAML.
 
-
 **Lokalna edycja zakładek.** W dowolnym układzie zakładek odblokuj edycję i włącz suwak. Zielony komunikat pozostaje podczas edycji, czerwony po wyłączeniu znika po pięciu sekundach. Zmieniasz i porządkujesz tylko zakładki, bez edycji całego pulpitu. W Ustawieniach osobna podstrona **Propozycje zakładek i widgetów** pokazuje istniejące trasy Caddy nad propozycjami widgetów, z poziomym separatorem i wspólnym przewijaniem ustawień. Nie tworzy ani nie sugeruje zmian DNS. Wybór motywu strony domownika jest na dole tej strony.
-
 
 ## Nowości 1.0.7 krok po kroku
 
