@@ -93,7 +93,7 @@ with tempfile.TemporaryDirectory(prefix="spdpage-settings-smoke-") as work:
                 panel.wait_for()
                 expected = [
                     ["Ustawienia strony", "Motyw i tapeta", "Układ strony", "Język i dostęp", "Na telefonie", "Strony dla domowników"],
-                    ["Automatyzacja", "Propozycje zakładek i widżetów", "Powiadomienia", "Ustawienia powiadomień"],
+                    ["Automatyzacja", "Propozycje zakładek i widżetów", "Powiadomienia", "Ustawienia powiadomień", "Aktualizacje aplikacji"],
                     ["Pliki konfiguracji", "Kreator i import", "Kopia zapasowa", "Diagnostyka"],
                     ["O SPDpage"],
                 ]
