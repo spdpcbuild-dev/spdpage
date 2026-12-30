@@ -578,7 +578,8 @@ export const text = {
   newsLess: "Disminuyó en",
   newsFree: "libres",
   updates: "Versiones más recientes de las aplicaciones",
-  updatesHint: "Una señal en la tarjeta. SPDpage solo informa, no actualiza nada",
+  updatesHint:
+    "Una señal en la tarjeta, según lo que Dozzle dice de los contenedores. Hace falta una tarjeta de Dozzle. SPDpage no actualiza nada",
   newerVersion: "Versión más reciente",
   versionNow: "Ahora",
   searchWeb: "Internet",

@@ -579,7 +579,8 @@ export const text = {
   newsLess: "Diminué de",
   newsFree: "libres",
   updates: "Versions plus récentes des applications",
-  updatesHint: "Un signe sur la tuile. SPDpage informe seulement et ne met rien à jour",
+  updatesHint:
+    "Un signe sur la tuile, d’après ce que Dozzle dit des conteneurs. Il faut une tuile Dozzle. SPDpage ne met rien à jour",
   newerVersion: "Version plus récente",
   versionNow: "Maintenant",
   searchWeb: "Internet",

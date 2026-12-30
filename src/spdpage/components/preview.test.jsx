@@ -32,7 +32,7 @@ vi.mock("swr", () => ({
         days: [[0, 3]],
         breaks: [[0, 12 * minute]],
       },
-      update: { from: "1.0", to: "1.1", changes: ["Faster"], link: "https://example.com/" },
+      update: { from: "1.0", to: "1.1", link: "https://example.com/" },
     },
   }),
 }));
@@ -81,7 +81,7 @@ it("opens by a click beside the links and closes with Escape or a press elsewher
   expect(window_.textContent).toContain("newsBreak 12 min");
   expect(widgets.at(-1).extended).toBe(true);
   // A press inside keeps it; it is not a click on the tile either.
-  fireEvent.pointerDown(screen.getByText("Faster"));
+  fireEvent.pointerDown(screen.getByText("versionNow: 1.0"));
   fireEvent.keyDown(document, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "preview: Films" }));

@@ -575,7 +575,8 @@ export const en = {
   newsLess: "Shrank by",
   newsFree: "free",
   updates: "Newer versions of applications",
-  updatesHint: "A mark on the tile. SPDpage only tells, it updates nothing",
+  updatesHint:
+    "A mark on the tile, from what Dozzle says of the containers. It needs a Dozzle tile. SPDpage updates nothing",
   newerVersion: "Newer version",
   versionNow: "Now",
   searchWeb: "Web",
@@ -1399,7 +1400,8 @@ export const pl = {
   newsLess: "Ubyło",
   newsFree: "wolne",
   updates: "Nowsze wersje aplikacji",
-  updatesHint: "Znaczek na kaflu. SPDpage tylko informuje, niczego nie aktualizuje",
+  updatesHint:
+    "Znaczek na kaflu, według tego, co o kontenerach mówi Dozzle. Potrzebny jest kafel Dozzle. SPDpage niczego nie aktualizuje",
   newerVersion: "Nowsza wersja",
   versionNow: "Teraz",
   searchWeb: "Internet",

@@ -575,7 +575,8 @@ export const text = {
   newsLess: "Diminuito di",
   newsFree: "liberi",
   updates: "Versioni più recenti delle applicazioni",
-  updatesHint: "Un segno sul riquadro. SPDpage informa soltanto, non aggiorna nulla",
+  updatesHint:
+    "Un segno sul riquadro, secondo ciò che Dozzle dice dei container. Serve un riquadro Dozzle. SPDpage non aggiorna nulla",
   newerVersion: "Versione più recente",
   versionNow: "Adesso",
   searchWeb: "Internet",

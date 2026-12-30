@@ -58,13 +58,6 @@ function Newer({ update }) {
           {text("versionNow")}: {update.from}
         </p>
       )}
-      {update.changes?.length > 0 && (
-        <ul className="sp-preview-changes">
-          {update.changes.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      )}
       {update.link && (
         <a href={update.link} target="_blank" rel="noreferrer">
           {text("whatsNew")}

@@ -580,7 +580,8 @@ export const text = {
   newsLess: "Abgenommen um",
   newsFree: "frei",
   updates: "Neuere Versionen der Anwendungen",
-  updatesHint: "Ein Zeichen auf der Kachel. SPDpage informiert nur und aktualisiert nichts",
+  updatesHint:
+    "Ein Zeichen auf der Kachel, nach den Angaben von Dozzle zu den Containern. Dafür braucht es eine Dozzle-Kachel. SPDpage aktualisiert nichts",
   newerVersion: "Neuere Version",
   versionNow: "Jetzt",
   searchWeb: "Internet",

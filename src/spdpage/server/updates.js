@@ -1,60 +1,32 @@
-// Newer versions of the applications with a widget. Only what an application says of itself, or what Dozzle says of its
-// container, counts; nothing is guessed. Asked every six hours, kept in config/spdpage/updates.json.
+// Newer versions of the applications with a widget, as Dozzle tells them of their containers. Nothing is guessed: a tile
+// whose container is not certain has no mark. Kept in config/spdpage/updates.json.
 import { join } from "path";
 
-import { json } from "spdpage/extended/ask";
-import { HOUR, MINUTE } from "spdpage/gaming/reader";
+import { MINUTE } from "spdpage/gaming/reader";
 import { shared } from "spdpage/server/shared";
 import { DATA_DIR, readChoices, readJson, writeAtomic } from "spdpage/server/store";
 import { tilesWithWidgets } from "spdpage/server/tiles";
 import { readDozzle } from "widgets/dozzle/client";
 
 const FILE = join(DATA_DIR, "updates.json");
-const EVERY = 6 * HOUR;
-const LINES = 6;
+// The reader lets Dozzle ask the registries once an hour; this only notices sooner that a container was updated.
+const EVERY = 10 * MINUTE;
 
-const withKey = ({ key }) => ({ headers: { "X-Api-Key": key ?? "" } });
-const releases = (name) => `https://github.com/${name}/releases`;
-const strings = (value) => (Array.isArray(value) ? value.filter((line) => typeof line === "string" && line) : []);
-
-// Sonarr and its family list the latest versions with what changed in them.
-const family = (version, repository) => async (widget) => {
-  const list = await json(widget, `/api/${version}/update`, withKey(widget));
-  if (!Array.isArray(list)) return null;
-  const place = list.findIndex(({ installed }) => installed);
-  const [latest] = list;
-  if (!latest?.installable) return null;
-  const newer = list.slice(0, place < 0 ? 1 : place);
-  return {
-    from: list[place]?.version ?? null,
-    to: latest.version ?? null,
-    changes: newer.flatMap(({ changes }) => [...strings(changes?.new), ...strings(changes?.fixed)]).slice(0, LINES),
-    link: releases(repository),
-  };
+// Where the changes of an application are described
+const repositories = {
+  sonarr: "Sonarr/Sonarr",
+  radarr: "Radarr/Radarr",
+  lidarr: "Lidarr/Lidarr",
+  prowlarr: "Prowlarr/Prowlarr",
+  seerr: "seerr-team/seerr",
+  portainer: "portainer/portainer",
+  dozzle: "amir20/dozzle",
+  immich: "immich-app/immich",
+  uptimekuma: "louislam/uptime-kuma",
 };
-
-const seerr = async (widget) => {
-  const { updateAvailable, version } = (await json(widget, "/api/v1/status", withKey(widget))) ?? {};
-  return updateAvailable ? { from: version ?? null, to: null, link: releases("seerr-team/seerr") } : null;
-};
-
-export const askers = {
-  sonarr: family("v3", "Sonarr/Sonarr"),
-  radarr: family("v3", "Radarr/Radarr"),
-  lidarr: family("v1", "Lidarr/Lidarr"),
-  prowlarr: family("v1", "Prowlarr/Prowlarr"),
-  seerr,
-  overseerr: seerr,
-  jellyseerr: seerr,
-  async portainer(widget) {
-    const answer = (await json(widget, "/api/system/version", withKey(widget))) ?? {};
-    if (!answer.UpdateAvailable) return null;
-    return {
-      from: answer.ServerVersion ?? null,
-      to: answer.LatestVersion || null,
-      link: releases("portainer/portainer"),
-    };
-  },
+const linkOf = ({ widgets }) => {
+  const known = widgets.find(({ type }) => Object.hasOwn(repositories, type));
+  return known && `https://github.com/${repositories[known.type]}/releases`;
 };
 
 const plain = (name) =>
@@ -81,39 +53,20 @@ export function containerOf(tile, containers) {
 
 const state = () => shared("updates", () => ({ found: readJson(FILE)?.found ?? {}, asked: 0, busy: false }));
 
+const keyOf = ({ group, name }) => JSON.stringify([group, name]);
+
+// Null when a Dozzle did not answer or is still asking the registries.
 export async function findUpdates(tiles) {
-  const found = new Map();
-  const failed = new Set();
-  const keyOf = ({ group, name }) => JSON.stringify([group, name]);
-  await Promise.all(
-    tiles.map(async (tile) => {
-      const widget = tile.widgets.find(({ type }) => Object.hasOwn(askers, type));
-      if (!widget) return;
-      try {
-        found.set(keyOf(tile), await askers[widget.type](widget));
-      } catch {
-        failed.add(keyOf(tile)); // the tile itself says when an application does not answer
-      }
-    }),
-  );
   const watchers = tiles.flatMap(({ widgets }) => widgets.filter(({ type }) => type === "dozzle"));
-  const lists = await Promise.all(
-    watchers.map((widget) =>
-      readDozzle(widget, Infinity).then(
-        (answer) => (answer.numbers.updates === null ? null : answer),
-        () => null,
-      ),
-    ),
-  );
-  if (lists.includes(null)) tiles.forEach((tile) => failed.add(keyOf(tile)));
-  const containers = lists.filter(Boolean).flatMap(({ containers: all }) => all);
-  tiles
-    .filter((tile) => !found.get(keyOf(tile)))
-    .forEach((tile) => {
-      const container = containerOf(tile, containers);
-      if (container?.newer) found.set(keyOf(tile), { from: container.from, to: container.to });
-    });
-  return { found: new Map([...found].filter(([, update]) => update)), failed };
+  const lists = await Promise.all(watchers.map((widget) => readDozzle(widget, Infinity).catch(() => null)));
+  if (lists.some((list) => !list || list.numbers.updates === null)) return null;
+  const containers = lists.flatMap((list) => list.containers);
+  return tiles.flatMap((tile) => {
+    const container = containerOf(tile, containers);
+    if (!container?.newer) return [];
+    const link = linkOf(tile);
+    return [[keyOf(tile), { from: container.from, to: container.to, ...(link && { link }) }]];
+  });
 }
 
 export async function checkUpdates(now = Date.now()) {
@@ -122,20 +75,17 @@ export async function checkUpdates(now = Date.now()) {
   data.busy = true;
   data.asked = now;
   try {
-    const { found, failed } = await findUpdates(await tilesWithWidgets());
-    const before = data.found;
-    const kept = Object.entries(before).filter(([key]) => failed.has(key) && !found.has(key));
-    data.found = Object.fromEntries([
-      ...kept,
-      ...[...found].map(([key, update]) => {
-        const old = before[key];
-        const same = old && old.to === (update.to ?? null) && old.from === (update.from ?? null);
-        return [key, { from: null, to: null, ...update, since: same ? old.since : now }];
+    const found = await findUpdates(await tilesWithWidgets());
+    if (!found) return;
+    const before = JSON.stringify(data.found);
+    data.found = Object.fromEntries(
+      found.map(([key, update]) => {
+        const old = data.found[key];
+        const same = old && old.to === update.to && old.from === update.from;
+        return [key, { ...update, since: same ? old.since : now }];
       }),
-    ]);
-    // Dozzle asks the registries for a while; when something did not answer, it is asked again sooner.
-    if (failed.size) data.asked = now - EVERY + 10 * MINUTE;
-    writeAtomic(FILE, JSON.stringify({ found: data.found }));
+    );
+    if (JSON.stringify(data.found) !== before) writeAtomic(FILE, JSON.stringify({ found: data.found }));
   } finally {
     data.busy = false;
   }

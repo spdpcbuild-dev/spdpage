@@ -324,7 +324,7 @@ Prace otwarte 30 grudnia 2026 na gałęzi dev, od wydanego 1.0.7 razem z jego po
 - [x] **Podgląd kafla** (A26): wyłączony, po kliknięciu lub po najechaniu, w szerokości kafla, dopasowany do ekranu, z przewijaniem.
 - [x] **Ctrl+K do wszystkiego** (A27), przesunięte z 1.1.2: aplikacje, zakładki, hosty i ustawienia.
 - [x] **Od ostatniej wizyty** (A28): druga strona centrum powiadomień, przesuwana palcem, nigdy jako „Wymaga uwagi”.
-- [x] **Nowsze wersje aplikacji** (A29): tylko aplikacje z widgetem, z ich własnej informacji lub z Dozzle. Bez zgadywania i bez aktualizowania.
+- [x] **Nowsze wersje aplikacji** (A29): tylko aplikacje z widgetem i tylko z Dozzle (decyzja właściciela z 30 grudnia 2026). Bez zgadywania i bez aktualizowania.
 - [ ] Zamknięcie: sześć języków, strony widgetów EN i PL ze zrzutami, notatki wydania, telefon i komputer, pełny lint i testy.
 
 Widgety SPDorchestrator i śledzenia przesyłek nie mają ustalonej wersji i nie wchodzą do 1.0.8 bez decyzji właściciela.

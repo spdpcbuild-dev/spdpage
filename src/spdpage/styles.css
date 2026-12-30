@@ -799,13 +799,6 @@ html.spdpage #inner_wrapper > div {
   color: rgb(var(--sp-accent));
   font-weight: 600;
 }
-.sp-preview-changes {
-  padding-left: 18px;
-  list-style: disc;
-  color: rgb(var(--sp-muted));
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
 .sp-preview-breaks li {
   display: flex;
   justify-content: space-between;

@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from "fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { createServer } from "http";
 import { tmpdir } from "os";
 import { join } from "path";
@@ -49,6 +49,7 @@ afterEach(async () => {
     server.close(done);
     server.closeAllConnections();
   });
+  vi.doUnmock("widgets/dozzle/client");
   vi.unstubAllEnvs();
   delete globalThis.__spdpage;
   rmSync(folder, { recursive: true, force: true });
@@ -89,45 +90,49 @@ describe("news", () => {
 });
 
 describe("newer versions", () => {
-  it("takes only what the applications say", async () => {
-    answers["/sonarr/api/v3/update"] = [
-      { version: "4.2", installable: true, changes: { new: ["Faster"], fixed: ["Lists"] } },
-      { version: "4.1", changes: { new: ["Earlier"] } },
-      { version: "4.0", installed: true, changes: { new: ["Known"] } },
-    ];
-    answers["/radarr/api/v3/update"] = [{ version: "5.0", installed: true, installable: false }];
-    answers["/seerr/api/v1/status"] = { version: "3.0", updateAvailable: false };
-    answers["/portainer/api/system/version"] = { UpdateAvailable: true, LatestVersion: "2.40", ServerVersion: "2.39" };
+  it("takes only what Dozzle says of the containers", async () => {
+    const container = (name, newer = true) => ({ name, image: `x/${name}:1`, newer, from: "4.0", to: "4.2" });
+    let list = [container("sonarr"), container("radarr", false), container("stranger")];
+    const readDozzle = vi.fn(async () => list && { numbers: { updates: 1 }, containers: list });
+    vi.doMock("widgets/dozzle/client", () => ({ readDozzle }));
+    const services = JSON.parse(readFileSync(join(folder, "services.yaml"), "utf8"));
     const { checkUpdates, publicUpdates } = await import("./updates");
+    // Without a Dozzle tile there is nothing to tell.
     await checkUpdates(start);
-    expect(publicUpdates()).toEqual({
+    expect(publicUpdates()).toEqual({});
+    expect(readDozzle).not.toHaveBeenCalled();
+
+    services[0].Media.push({ Logs: { widget: { type: "dozzle", url: base } } });
+    writeFileSync(join(folder, "services.yaml"), JSON.stringify(services));
+    await checkUpdates(start + 10 * MINUTE);
+    const known = {
       '["Media","sonarr"]': {
         from: "4.0",
         to: "4.2",
-        changes: ["Faster", "Lists", "Earlier"],
         link: "https://github.com/Sonarr/Sonarr/releases",
-        since: start,
+        since: start + 10 * MINUTE,
       },
-      '["Media","portainer"]': {
-        from: "2.39",
-        to: "2.40",
-        link: "https://github.com/portainer/portainer/releases",
-        since: start,
-      },
-    });
-    // The time it was first seen stays; an application that does not answer keeps what is known.
-    delete answers["/sonarr/api/v3/update"];
-    await checkUpdates(start + 7 * HOUR);
-    expect(publicUpdates()['["Media","sonarr"]'].since).toBe(start);
-    expect(publicUpdates()['["Media","portainer"]'].since).toBe(start);
+    };
+    expect(publicUpdates()).toEqual(known);
+    // What is known stays when Dozzle does not answer, and so does the time it was first seen.
+    list = null;
+    await checkUpdates(start + 20 * MINUTE);
+    expect(publicUpdates()).toEqual(known);
+    list = [container("sonarr")];
+    await checkUpdates(start + 30 * MINUTE);
+    expect(publicUpdates()).toEqual(known);
     const { newsSince } = await import("./news");
-    expect(await newsSince(start - 1, [], start + 8 * HOUR)).toContainEqual({
+    expect(await newsSince(start, [], start + HOUR)).toContainEqual({
       kind: "updates",
       group: "Media",
       name: "sonarr",
       version: "4.2",
     });
     writeFileSync(join(folder, "spdpage", "appearance.json"), '{"updates":"hide"}');
+    expect(publicUpdates()).toEqual({});
+    writeFileSync(join(folder, "spdpage", "appearance.json"), "{}");
+    list = [container("sonarr", false)];
+    await checkUpdates(start + 40 * MINUTE);
     expect(publicUpdates()).toEqual({});
   });
 
