@@ -1,6 +1,7 @@
 // Work that goes on without an open page: once a minute the hosts are read for the charts and notifications,
 // and a backup is made when it is due.
 import { checkAlerts } from "spdpage/server/alerts";
+import { watchHosts } from "spdpage/server/attention";
 import { checkBackup } from "spdpage/server/auto-backup";
 import { scanDiscovery } from "spdpage/server/discovery";
 import { readHosts } from "spdpage/server/hosts";
@@ -24,6 +25,7 @@ export async function round(now = Date.now()) {
   const hosts = await attempt("Reading the hosts", readHosts);
   if (hosts) {
     await attempt("Saving the readings", () => record(hosts, now));
+    await attempt("Problems of hosts", () => watchHosts(hosts, now));
     await attempt("Notifications", () => checkAlerts(hosts, now));
   }
   await attempt("Automatic backup", () => checkBackup(now));

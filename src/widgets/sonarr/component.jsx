@@ -76,7 +76,7 @@ function MonitoredComponent({ service }) {
       widget={widget}
       answers={answers}
       lastSuccess={lastSuccess}
-      attention={[details.data?.some(isStuck) && { kind: "wait", text: "attentionStuck" }]}
+      attention={[details.data?.some(isStuck) && { about: "downloads", text: "attentionStuck" }]}
     >
       {(ready) =>
         ready ? (

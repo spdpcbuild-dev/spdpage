@@ -2,7 +2,7 @@ import { useTranslation } from "next-i18next/pages";
 import WidgetHealth from "spdpage/components/widget-health";
 import GamingTile from "spdpage/gaming/tile";
 
-import { reasonOf, useWidgetAttention } from "spdpage/attention";
+import { CHECK, useWidgetAttention } from "spdpage/attention";
 import { widgetState } from "spdpage/diagnostics";
 import { useReadTimes, useWidgetMonitor } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
@@ -27,7 +27,7 @@ function MonitoredComponent({ configuredService }) {
   const service = withWidgetFields(configuredService, DEFAULT_FIELDS);
   const { record, lastSuccess, revision } = useReadTimes(["summary"]);
   const { data, error, isLoading } = useWidgetAPI(service.widget, "summary", undefined, {
-    refreshInterval: 60000,
+    refreshInterval: CHECK,
     onSuccess: record("summary", validSummary),
     diagnosticRevision: revision,
   });
@@ -40,7 +40,7 @@ function MonitoredComponent({ configuredService }) {
     loading: data === undefined && isLoading !== false,
   });
   useWidgetMonitor("PSN", state, lastSuccess);
-  useWidgetAttention(service.widget, [reasonOf(state)]);
+  useWidgetAttention(service.widget, state);
   const number = (value) => (Number.isFinite(value) ? t("common.number", { value }) : "-");
   const values = data?.player && {
     level: number(data.trophies?.level),

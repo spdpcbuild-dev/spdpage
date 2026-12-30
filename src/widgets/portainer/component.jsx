@@ -2,7 +2,7 @@ import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import WidgetHealth from "spdpage/components/widget-health";
 
-import { reasonOf, useWidgetAttention } from "spdpage/attention";
+import { CHECK, useWidgetAttention } from "spdpage/attention";
 import { portainerState, widgetState } from "spdpage/diagnostics";
 import { useReadTimes, useWidgetMonitor } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
@@ -24,22 +24,22 @@ function MonitoredComponent({ configuredService }) {
     widget,
     widget.kubernetes ? "" : "docker/containers",
     { all: 1 },
-    { onSuccess: record("containers", Array.isArray), diagnosticRevision: revision, refreshInterval: 60_000 },
+    { onSuccess: record("containers", Array.isArray), diagnosticRevision: revision, refreshInterval: CHECK },
   );
   const applications = useWidgetAPI(widget, widget.kubernetes ? "kubernetes/applications" : "", undefined, {
     onSuccess: record("applications", Number.isFinite),
     diagnosticRevision: revision,
-    refreshInterval: 60_000,
+    refreshInterval: CHECK,
   });
   const services = useWidgetAPI(widget, widget.kubernetes ? "kubernetes/services" : "", undefined, {
     onSuccess: record("services", Number.isFinite),
     diagnosticRevision: revision,
-    refreshInterval: 60_000,
+    refreshInterval: CHECK,
   });
   const namespaces = useWidgetAPI(widget, widget.kubernetes ? "kubernetes/namespaces" : "", undefined, {
     onSuccess: record("namespaces", Number.isFinite),
     diagnosticRevision: revision,
-    refreshInterval: 60_000,
+    refreshInterval: CHECK,
   });
   const counts = [applications, services, namespaces].map((answer) => answer.data);
   const dockerError =
@@ -56,7 +56,7 @@ function MonitoredComponent({ configuredService }) {
         loading: containers.data === undefined && containers.isLoading !== false,
       });
   useWidgetMonitor("Portainer", state, lastSuccess);
-  useWidgetAttention(widget, [reasonOf(state)]);
+  useWidgetAttention(widget, state);
   const ready = state === "ok";
   const failed = state === "auth" || state === "down";
   const values = widget.kubernetes

@@ -1,5 +1,8 @@
 import { useTranslation } from "next-i18next/pages";
+import { useAppearance } from "spdpage/context";
 import useSWR from "swr";
+
+import { CHECK, useAttention } from "spdpage/attention";
 
 const WARNING_CLASS = "text-orange-400/50 dark:text-orange-400/80";
 
@@ -17,13 +20,22 @@ const STATE_LABELS = {
 // states that mean something is wrong rather than merely not started
 const WARNING_STATES = new Set(["dead", "exited", "not found", "restarting"]);
 
-export default function Status({ service, style }) {
+export default function Status({ service, style, groupName }) {
   const { t } = useTranslation();
 
-  const { data: response, error } = useSWR(`/api/docker/statuses?server=${encodeURIComponent(service.server || "")}`);
+  const { active } = useAppearance();
+  const { data: response, error } = useSWR(
+    `/api/docker/statuses?server=${encodeURIComponent(service.server || "")}`,
+    active ? { refreshInterval: CHECK } : undefined,
+  );
   const statusError = error ?? response?.error;
   const { statuses } = response ?? {};
   const data = statuses ? (statuses[service.container] ?? { status: "not found" }) : undefined;
+
+  // Docker that gives no answer at all says nothing about this container.
+  useAttention("docker", groupName, service.name, Boolean(data) && !statusError, [
+    (WARNING_STATES.has(data?.status) || data?.health === "unhealthy") && { about: "apps", text: "attentionContainer" },
+  ]);
 
   let statusLabel = t("docker.unknown");
   let backgroundClass = "px-1.5 py-0.5 bg-theme-500/10 dark:bg-theme-900/50";

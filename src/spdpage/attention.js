@@ -1,6 +1,15 @@
-// What needs a look: tiles, hosts and disks report it here and the mark beside the page name lists it.
+// What needs a look: tiles and hosts report it here and the mark beside the page name lists it. A short break is not
+// reported at all, and what was cleared from the list stays away until it is over and happens again.
 // It stays in the browser; the diagnostic report does not contain it.
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+
+const MINUTE = 60_000;
+const DAY = 1440 * MINUTE;
+export const CHECK = 5 * MINUTE; // how often the applications are asked whether they work
+const UNSEEN = 2 * CHECK; // a longer break in watching does not count as time of a problem
+const storageKey = "spdpage-attention";
+// These have to last; the others do not go away by themselves, so they are shown at once.
+const lasting = ["apps", "widgets", "downloads", "offline", "cpu", "ram", "temperature"];
 
 const reported = new Map();
 const listeners = new Set();
@@ -8,90 +17,175 @@ const none = [];
 let snapshot = none;
 
 function publish() {
-  snapshot = [...reported.values()].flat();
+  snapshot = [...reported.values()];
   listeners.forEach((notify) => notify());
 }
 const subscribe = (notify) => {
   listeners.add(notify);
   return () => listeners.delete(notify);
 };
-export const useReported = () =>
-  useSyncExternalStore(
-    subscribe,
-    () => snapshot,
-    () => none,
-  );
 
-// A reason is { kind: "bad" | "wait", text: key of a text, value: anything to put after it }.
-export function useAttention(group, name, reasons) {
-  const list = JSON.stringify(reasons.filter(Boolean));
+// "settled" says that the answer is known, so that the absence of a reason means that all is well.
+// A reason is { about: kind from the settings, text: key of a text, value: anything to put after it }.
+export function useAttention(source, group, name, settled, reasons) {
+  const list = settled ? JSON.stringify(reasons.filter(Boolean)) : null;
   useEffect(() => {
-    const own = JSON.parse(list);
-    if (!name || !own.length) return undefined;
+    if (!name || list === null) return undefined;
     const id = Symbol(name);
-    reported.set(
-      id,
-      own.map((reason) => ({ ...reason, group, name })),
-    );
+    const key = JSON.stringify([source, group ?? "", name]);
+    reported.set(id, {
+      key,
+      facts: JSON.parse(list).map((reason) => ({ ...reason, id: `${key}${reason.text}`, group, name })),
+    });
     publish();
     return () => {
       reported.delete(id);
       publish();
     };
-  }, [group, name, list]);
+  }, [source, group, name, list]);
 }
-
-const states = { auth: "bad", down: "bad", expiry: "wait" };
-export const reasonOf = (state) => states[state] && { kind: states[state], text: `diag_${state}` };
 
 // A widget that hides its errors stays quiet here too.
-export function useWidgetAttention(widget, reasons) {
-  useAttention(widget.service_group, widget.service_name, widget.hide_errors ? none : reasons);
+export function useWidgetAttention(widget, state, reasons = none) {
+  const failed = ["auth", "down", "expiry"].includes(state) && { about: "widgets", text: `diag_${state}` };
+  useAttention(
+    "widget",
+    widget.service_group,
+    widget.service_name,
+    state !== "pending" && state !== "empty",
+    widget.hide_errors ? none : [failed, ...(state === "ok" ? reasons : none)],
+  );
 }
 
-const full = ({ used, total }) => (total > 0 ? (used / total) * 100 : 0);
+const said = {
+  offline: () => ({ text: "offlineHost" }),
+  cpu: ({ value }) => ({ text: "alertOn_cpu", value: `${value}%` }),
+  ram: ({ value }) => ({ text: "alertOn_ram", value: `${value}%` }),
+  temperature: ({ value }) => ({ text: "temperature", value: `${value}°C` }),
+  disk: ({ disk, value }) => ({ text: "attentionDisk", value: `${disk} ${value}%` }),
+  smart: ({ disk, failing }) => ({ text: failing ? "drive_fail" : "drive_warn", value: disk }),
+};
 
-export function hostReasons(hosts) {
-  return (hosts ?? []).flatMap((host) => {
-    const about = (kind, text, value) => ({ kind, text, value, host: host.name });
-    if (!host.online) return [about("bad", "offlineHost")];
-    return [
-      host.temperature >= host.warnTemperature && about("wait", "temperature", `${Math.round(host.temperature)}°C`),
-      ...(host.disks ?? [])
-        .filter((disk) => full(disk) >= host.warnDisk)
-        .map((disk) => about("wait", "attentionDisk", `${disk.name} ${Math.round(full(disk))}%`)),
-      ...(host.smart?.drives ?? [])
-        .filter(({ level }) => level === "warn" || level === "fail")
-        .map((drive) =>
-          about(drive.level === "fail" ? "bad" : "wait", `drive_${drive.level}`, drive.model || drive.name),
-        ),
-    ].filter(Boolean);
+export function hostReports(hosts) {
+  return (hosts ?? [])
+    .filter(({ problems }) => problems)
+    .map(({ name, online, problems }) => {
+      const key = JSON.stringify(["host", name]);
+      return {
+        // Of a host that is off only that is known; what was cleared about its disks stays cleared.
+        key: online ? key : `${key}offlineHost`,
+        facts: problems.map((problem) => {
+          const words = said[problem.event](problem);
+          const which = problem.disk ?? "";
+          return {
+            ...words,
+            about: problem.event,
+            id: `${key}${words.text}${which}`,
+            host: name,
+            minutes: problem.minutes,
+          };
+        }),
+      };
+    });
+}
+
+// What is remembered of each problem: time it lasted while watched, when it was last seen, and whether it was cleared.
+// Of a number, such as waiting requests, the cleared number is kept: one more is news.
+export function remember(ledger, reports, now) {
+  const next = Object.fromEntries(Object.entries(ledger).filter(([, { seen }]) => now - seen < 30 * DAY));
+  const facts = reports.flatMap((report) => report.facts);
+  const present = new Set(facts.map(({ id }) => id));
+  Object.keys(next)
+    .filter((id) => !present.has(id) && reports.some(({ key }) => id.startsWith(key)))
+    .forEach((id) => delete next[id]);
+  facts.forEach(({ id, value }) => {
+    const { time = 0, seen = now, cleared } = next[id] ?? {};
+    const gap = now - seen;
+    next[id] = { time: gap > DAY ? 0 : time + (gap > 0 && gap <= UNSEEN ? gap : 0), seen: now };
+    if (cleared !== undefined) next[id].cleared = typeof value === "number" ? Math.min(cleared, value) : cleared;
   });
+  return next;
 }
 
-// One row for each tile or host, the worst first; the same words twice are said once.
-export function rowsOf(reasons) {
+export function due(ledger, reports, { about, after }) {
+  return reports
+    .flatMap(({ facts }) => facts)
+    .filter((fact) => {
+      const { time = 0, cleared } = ledger[fact.id] ?? {};
+      if (!about.includes(fact.about)) return false;
+      if (cleared !== undefined && !(typeof fact.value === "number" && fact.value > cleared)) return false;
+      return !lasting.includes(fact.about) || (fact.minutes ?? time / MINUTE) >= after;
+    });
+}
+
+// One row for each tile or host; the same words twice are said once.
+export function rowsOf(facts) {
   const rows = new Map();
-  reasons.forEach(({ host, group, name, kind, text, value }) => {
+  facts.forEach(({ id: fact, host, group, name, text, value }) => {
     const id = JSON.stringify(host === undefined ? [group, name] : [host]);
-    const row = rows.get(id) ?? { id, host, group, name: host ?? name, kind, reasons: [] };
-    if (kind === "bad") row.kind = "bad";
+    const row = rows.get(id) ?? { id, host, group, name: host ?? name, reasons: [], facts: [] };
+    row.facts.push(fact);
     if (!row.reasons.some((other) => other.text === text && other.value === value)) row.reasons.push({ text, value });
     rows.set(id, row);
   });
-  return [...rows.values()].sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "bad" ? -1 : 1));
+  return [...rows.values()];
 }
 
-const abouts = { attentionStuck: "downloads", ext_pending: "requests" };
-const aboutOf = ({ host, text }) => (host === undefined ? (abouts[text] ?? "apps") : "hosts");
+let kept = {}; // for a browser that gives no storage
+function read() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) ?? {};
+  } catch {
+    return kept;
+  }
+}
+function write(ledger) {
+  kept = ledger;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(ledger));
+  } catch {
+    // it is then remembered until the page is closed
+  }
+  return ledger;
+}
 
-// "watched" are the kinds chosen in the settings.
-export function useAttentionRows(hosts, watched) {
-  const tiles = useReported();
-  return useMemo(
-    () => rowsOf([...hostReasons(hosts), ...tiles].filter((reason) => watched.includes(aboutOf(reason)))),
-    [hosts, tiles, watched],
+export function useAttentionRows(hosts, about, after) {
+  const tiles = useSyncExternalStore(
+    subscribe,
+    () => snapshot,
+    () => none,
   );
+  // The hosts come every few seconds, mostly with the same problems.
+  const ofHosts = JSON.stringify(hostReports(hosts));
+  const reports = useMemo(() => [...JSON.parse(ofHosts), ...tiles], [ofHosts, tiles]);
+  const [ledger, setLedger] = useState({});
+
+  useEffect(() => {
+    const note = () => setLedger(write(remember(read(), reports, Date.now())));
+    note();
+    const timer = setInterval(note, MINUTE);
+    const other = ({ key }) => key === storageKey && setLedger(read()); // cleared in another tab
+    window.addEventListener("storage", other);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("storage", other);
+    };
+  }, [reports]);
+
+  const rows = useMemo(() => rowsOf(due(ledger, reports, { about, after })), [ledger, reports, about, after]);
+  const clear = useCallback(
+    (chosen) => {
+      const ids = new Set(chosen.flatMap(({ facts }) => facts));
+      const values = new Map(reports.flatMap(({ facts }) => facts.map(({ id, value }) => [id, value])));
+      const next = Object.entries(read()).map(([id, entry]) => {
+        const value = values.get(id);
+        return [id, ids.has(id) ? { ...entry, cleared: typeof value === "number" ? value : 0 } : entry];
+      });
+      setLedger(write(Object.fromEntries(next)));
+    },
+    [reports],
+  );
+  return { rows, clear };
 }
 
 // Hosts under the button "Other hosts" have to be unfolded before they can be shown.

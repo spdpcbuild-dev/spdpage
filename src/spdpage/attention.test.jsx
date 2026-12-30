@@ -1,106 +1,139 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { hostReasons, rowsOf, useWidgetAttention } from "./attention";
+import { due, hostReports, remember, rowsOf, useWidgetAttention } from "./attention";
 import Attention from "./components/attention";
-import { normalizeAppearance } from "./defaults";
+import { attentionKinds, normalizeAppearance } from "./defaults";
 
-const look = vi.hoisted(() => ({ attentionAbout: ["apps", "hosts", "downloads", "requests"] }));
+const MINUTE = 60_000;
+const look = vi.hoisted(() => ({}));
 vi.mock("./text", () => ({ default: () => Object.assign((key) => key, { language: "en" }) }));
 vi.mock("./context", () => ({ useAppearance: () => ({ active: true, appearance: look }) }));
-afterEach(cleanup);
-
-const host = (more) => ({
-  name: "A",
-  online: true,
-  temperature: 40,
-  warnTemperature: 90,
-  warnDisk: 85,
-  disks: [],
-  ...more,
+beforeEach(() => {
+  vi.useFakeTimers();
+  Object.assign(look, { attentionAbout: attentionKinds, attentionAfter: 30 });
 });
-function Tile({ name, reasons, quiet }) {
-  useWidgetAttention({ service_group: "G", service_name: name, hide_errors: quiet }, reasons);
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  vi.useRealTimers();
+});
+
+function Tile({ name, state, reasons, quiet }) {
+  useWidgetAttention({ service_group: "G", service_name: name, hide_errors: quiet }, state, reasons);
   return null;
 }
+const page = (tiles, hosts) => (
+  <>
+    {tiles.map((tile) => (
+      <Tile key={tile.name} {...tile} />
+    ))}
+    <Attention hosts={hosts} />
+  </>
+);
+const mark = () => screen.queryByRole("button", { name: /^attention:/ });
+const wait = (minutes) => act(() => vi.advanceTimersByTime(minutes * MINUTE));
+const requests = (value) => ({
+  name: "Seerr",
+  state: "ok",
+  reasons: [{ about: "requests", text: "ext_pending", value }],
+});
 
 describe("what needs attention", () => {
-  it("finds problems of hosts and nothing on healthy ones", () => {
-    expect(hostReasons([host()])).toEqual([]);
-    expect(hostReasons(undefined)).toEqual([]);
-    expect(hostReasons([host({ online: false, disks: [{ name: "D", used: 9, total: 9 }] })])).toEqual([
-      { kind: "bad", text: "offlineHost", value: undefined, host: "A" },
-    ]);
-    const list = hostReasons([
-      host({
-        temperature: 91.4,
-        disks: [{ name: "Films", used: 86, total: 100 }, { name: "Empty" }],
-        smart: {
-          drives: [
-            { level: "fail", name: "sda" },
-            { level: "ok", name: "sdb" },
-          ],
-        },
-      }),
-    ]);
-    expect(list.map(({ kind, text, value }) => [kind, text, value])).toEqual([
-      ["wait", "temperature", "91°C"],
-      ["wait", "attentionDisk", "Films 86%"],
-      ["bad", "drive_fail", "sda"],
-    ]);
+  it("stays quiet about a short break and counts afresh after it", () => {
+    const { rerender } = render(page([{ name: "PSN", state: "down" }]));
+    wait(20);
+    expect(mark()).toBeNull();
+    rerender(page([{ name: "PSN", state: "ok" }]));
+    rerender(page([{ name: "PSN", state: "down" }]));
+    wait(20);
+    expect(mark()).toBeNull();
+    wait(11);
+    expect(mark()).toBeTruthy();
+    rerender(page([{ name: "PSN", state: "ok" }]));
+    expect(mark()).toBeNull();
   });
 
-  it("puts reasons of one tile in one row, the worst first", () => {
+  it("does not count time when nobody watched, nor take loading for the end", () => {
+    const report = { key: "a", facts: [{ id: "ab", about: "apps" }] };
+    let ledger = remember({}, [report], 0);
+    ledger = remember(ledger, [report], 5 * MINUTE);
+    ledger = remember(ledger, [report], 300 * MINUTE);
+    expect(ledger.ab.time).toBe(5 * MINUTE);
+    expect(remember(ledger, [], 301 * MINUTE)).toEqual(ledger);
+    expect(remember(ledger, [{ key: "a", facts: [] }], 301 * MINUTE)).toEqual({});
+  });
+
+  it("unfolds the shade, clears one or all and brings a cleared problem back only when it happens again", () => {
+    const hosts = [{ name: "A", online: true, problems: [{ event: "disk", disk: "Films", value: 93, minutes: 0 }] }];
+    const { rerender } = render(page([requests(2)], hosts));
+    expect(screen.queryByText("Seerr")).toBeNull();
+    fireEvent.click(mark());
+    expect(screen.getByText("attentionDisk: Films 93%")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "attentionClearOne: A" }));
+    expect(screen.queryByText("A")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "attentionClear" }));
+    expect(mark()).toBeNull();
+    // the same after a while, also with a fuller disk
+    hosts[0].problems[0].value = 94;
+    rerender(page([requests(2)], [...hosts]));
+    wait(60);
+    expect(mark()).toBeNull();
+    // one more request is news
+    rerender(page([requests(3)], hosts));
+    expect(mark().getAttribute("aria-label")).toBe("attention: 1");
+    // over and again
+    rerender(page([], [{ ...hosts[0], problems: [] }]));
+    rerender(page([], hosts));
+    expect(mark()).toBeTruthy();
+  });
+
+  it("keeps cleared warnings of a host that is off for now", () => {
+    const disk = { name: "A", online: true, problems: [{ event: "disk", disk: "D", value: 90, minutes: 0 }] };
+    const ledger = remember({}, hostReports([disk]), 0);
+    const [id] = Object.keys(ledger);
+    ledger[id].cleared = 0;
+    const off = hostReports([{ name: "A", online: false, problems: [{ event: "offline", minutes: 40 }] }]);
+    const later = remember(ledger, off, MINUTE);
+    expect(later[id].cleared).toBe(0);
+    expect(due(later, off, { about: ["offline"], after: 30 })).toHaveLength(1);
+    expect(due(later, off, { about: ["offline"], after: 60 })).toHaveLength(0);
+    expect(hostReports([{ name: "A", online: true }])).toEqual([]);
+  });
+
+  it("puts reasons of one tile in one row and respects tiles that hide errors", () => {
+    const fact = { group: "G", name: "Plex", text: "diag_down" };
     const rows = rowsOf([
-      { group: "G", name: "Seerr", kind: "wait", text: "ext_pending", value: 2 },
-      { group: "G", name: "Plex", kind: "bad", text: "diag_down" },
-      { group: "G", name: "Plex", kind: "bad", text: "diag_down" },
-      { group: "H", name: "Plex", kind: "wait", text: "diag_expiry" },
+      { ...fact, id: "1" },
+      { ...fact, id: "2" },
+      { ...fact, id: "3", group: "H" },
     ]);
-    expect(rows.map(({ group, name, reasons }) => [group, name, reasons.length])).toEqual([
-      ["G", "Plex", 1],
-      ["G", "Seerr", 1],
-      ["H", "Plex", 1],
+    expect(rows.map(({ group, reasons, facts }) => [group, reasons.length, facts])).toEqual([
+      ["G", 1, ["1", "2"]],
+      ["H", 1, ["3"]],
     ]);
-  });
-
-  it("shows only the mark until it is pressed and goes away with the last problem", () => {
-    const down = [{ kind: "bad", text: "diag_down" }];
-    const page = (reasons, quiet) => (
-      <>
-        <Tile name="Sonarr" reasons={reasons} quiet={quiet} />
-        <Attention hosts={[]} />
-      </>
-    );
-    const { rerender } = render(page(down));
-    const mark = screen.getByRole("button", { name: "attention: 1" });
-    expect(screen.queryByText("Sonarr")).toBeNull();
-    fireEvent.click(mark);
-    expect(screen.getByText("Sonarr")).toBeTruthy();
-    expect(screen.getByText("diag_down")).toBeTruthy();
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.queryByText("Sonarr")).toBeNull();
-    act(() => rerender(page(down, true)));
-    expect(screen.queryByRole("button")).toBeNull();
-    act(() => rerender(page(down)));
-    expect(screen.getByRole("button")).toBeTruthy();
-    act(() => rerender(page([])));
-    expect(screen.queryByRole("button")).toBeNull();
+    render(page([{ name: "Plex", state: "down", quiet: true }]));
+    wait(60);
+    expect(mark()).toBeNull();
   });
 
   it("keeps to the kinds chosen in the settings", () => {
-    look.attentionAbout = ["requests"];
-    render(
-      <>
-        <Tile name="Sonarr" reasons={[{ kind: "wait", text: "attentionStuck" }]} />
-        <Tile name="Seerr" reasons={[{ kind: "wait", text: "ext_pending", value: 3 }]} />
-        <Attention hosts={[host({ online: false })]} />
-      </>,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "attention: 1" }));
-    expect(screen.getByText("ext_pending: 3")).toBeTruthy();
-    expect(normalizeAppearance({ attentionAbout: ["hosts", "x"] }).attentionAbout).toEqual(["hosts"]);
-    expect(normalizeAppearance({ attentionAbout: "x" }).attentionAbout).toHaveLength(4);
+    look.attentionAbout = ["cpu"];
+    const problems = [
+      { event: "cpu", value: 97, minutes: 31 },
+      { event: "ram", value: 97, minutes: 31 },
+    ];
+    render(page([requests(1)], [{ name: "A", online: true, problems }]));
+    fireEvent.click(mark());
+    expect(screen.getByText("alertOn_cpu: 97%")).toBeTruthy();
+    expect(screen.queryByText("alertOn_ram: 97%")).toBeNull();
+    expect(screen.queryByText("Seerr")).toBeNull();
+    const saved = (attentionAbout) => normalizeAppearance({ attentionAbout }).attentionAbout;
+    expect(saved(["disk", "x"])).toEqual(["disk"]);
+    expect(saved("x")).not.toContain("cpu");
+    expect(saved(["hosts", "apps"])).toEqual(["apps", "widgets", "offline", "temperature", "disk", "smart"]);
+    expect(normalizeAppearance({ attentionAfter: "60" }).attentionAfter).toBe(60);
+    expect(normalizeAppearance({ attentionAfter: 7 }).attentionAfter).toBe(30);
   });
 });

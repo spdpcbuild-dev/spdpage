@@ -1,4 +1,4 @@
-import { MdChevronRight, MdError, MdInfoOutline, MdWarning } from "react-icons/md";
+import { MdDeleteOutline, MdInfoOutline, MdWarning } from "react-icons/md";
 
 import { showPlace, useAttentionRows } from "../attention";
 import { useAppearance } from "../context";
@@ -6,10 +6,12 @@ import useText from "../text";
 
 import { useMenu } from "./links";
 
-// An icon with words that glow softly while something needs a look. What it is stands in a list, unfolded by a click.
+// An icon with words that glow softly while something needs a look. A click unfolds a shade with the notifications, as
+// on a phone: each can be opened or cleared, and the bin at the bottom clears them all.
 export default function Attention({ hosts }) {
   const text = useText();
-  const rows = useAttentionRows(hosts, useAppearance().appearance.attentionAbout);
+  const { attentionAbout, attentionAfter } = useAppearance().appearance;
+  const { rows, clear } = useAttentionRows(hosts, attentionAbout, attentionAfter);
   const { menu, setMenu, area } = useMenu();
   if (!rows.length) return null;
   const open = menu !== null;
@@ -17,7 +19,7 @@ export default function Attention({ hosts }) {
     <div className="sp-attention" ref={area}>
       <button
         type="button"
-        data-kind={rows[0].kind}
+        className="sp-attention-mark"
         aria-expanded={open}
         aria-label={`${text("attention")}: ${rows.length}`}
         onClick={() => setMenu(open ? null : "*")}
@@ -26,20 +28,19 @@ export default function Attention({ hosts }) {
         <span>{text("attention")}</span>
       </button>
       {open && (
-        <ul className="sp-pop" aria-label={text("attention")}>
-          {rows.map((row) => {
-            const Icon = row.kind === "bad" ? MdError : MdWarning;
-            return (
+        <div className="sp-pop sp-shade" role="group" aria-label={text("attention")}>
+          <ul>
+            {rows.map((row) => (
               <li key={row.id}>
                 <button
                   type="button"
-                  data-kind={row.kind}
+                  className="sp-shade-open"
                   onClick={() => {
                     setMenu(null);
                     showPlace(row);
                   }}
                 >
-                  <Icon aria-hidden="true" />
+                  <MdWarning aria-hidden="true" />
                   <span>
                     <b>{row.name || text("hostLocal")}</b>
                     {row.reasons.map(({ text: key, value }) => (
@@ -49,12 +50,31 @@ export default function Attention({ hosts }) {
                       </small>
                     ))}
                   </span>
-                  <MdChevronRight aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="sp-shade-clear"
+                  aria-label={`${text("attentionClearOne")}: ${row.name || text("hostLocal")}`}
+                  onClick={() => clear([row])}
+                >
+                  <MdDeleteOutline aria-hidden="true" />
                 </button>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="sp-shade-all"
+            aria-label={text("attentionClear")}
+            data-tip={text("attentionClear")}
+            onClick={() => {
+              clear(rows);
+              setMenu(null);
+            }}
+          >
+            <MdDeleteOutline aria-hidden="true" />
+          </button>
+        </div>
       )}
     </div>
   );

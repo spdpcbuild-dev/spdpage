@@ -41,7 +41,7 @@ function MonitoredComponent({ configuredService }) {
       widget={widget}
       answers={answers}
       lastSuccess={lastSuccess}
-      attention={[stats.data?.pending > 0 && { kind: "wait", text: "ext_pending", value: stats.data.pending }]}
+      attention={[stats.data?.pending > 0 && { about: "requests", text: "ext_pending", value: stats.data.pending }]}
     >
       {(ready) => {
         const values = ready

@@ -48,7 +48,14 @@ for (const path of ["gaming", "extended/rows.jsx", "defaults.js", "own-theme.js"
   copy(`src/spdpage/${path}`);
 }
 if (wanted.includes("psn")) {
-  for (const path of ["components/widget-health.jsx", "diagnostics.js", "widget-monitor.js", "text.js", "languages"]) {
+  for (const path of [
+    "attention.js",
+    "components/widget-health.jsx",
+    "diagnostics.js",
+    "widget-monitor.js",
+    "text.js",
+    "languages",
+  ]) {
     copy(`src/spdpage/${path}`);
   }
 }

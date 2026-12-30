@@ -125,7 +125,7 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
                 onClick={() => (statsOpen ? closeStats() : setStatsOpen(true))}
                 className="shrink-0 flex items-center justify-center cursor-pointer service-tag service-container-stats"
               >
-                <Status service={service} style={statusStyle} />
+                <Status service={service} groupName={groupName} style={statusStyle} />
                 <span className="sr-only">{t("ui.viewContainerStats")}</span>
               </button>
             )}

@@ -1,17 +1,19 @@
 import { useTranslation } from "next-i18next/pages";
 import useSWR from "swr";
+import { useAppearance } from "spdpage/context";
 
-import { useAttention } from "spdpage/attention";
+import { CHECK, useAttention } from "spdpage/attention";
 
 export default function SiteMonitor({ groupName, serviceName, style, byLink = false }) {
   const { t } = useTranslation();
   const query = new URLSearchParams({ groupName, serviceName, ...(byLink && { link: "1" }) });
+  const { active } = useAppearance(); // SPDpage asks less often, for a dashboard that stays open all day
   const { data, error } = useSWR(`/api/siteMonitor?${query.toString()}`, {
-    refreshInterval: byLink ? 60000 : 30000,
+    refreshInterval: active ? CHECK : 30000,
   });
 
-  useAttention(groupName, serviceName, [
-    (error || data?.error || data?.status > 403) && { kind: "bad", text: "diag_down" },
+  useAttention("site", groupName, serviceName, Boolean(data || error), [
+    (error || data?.error || data?.status > 403) && { about: "apps", text: "diag_down" },
   ]);
 
   let colorClass = "text-black/20 dark:text-white/40 opacity-20";

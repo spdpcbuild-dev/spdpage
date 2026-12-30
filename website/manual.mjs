@@ -85,7 +85,7 @@ const places = [
   ["edit", "hostsTitle", ["hostsEvery", "hostsEvery", "hostsEveryHint"], ["diskSpace", "diskSpace", "", "space_"]],
 ];
 // Kept in the same file, but not a setting with a list of choices; the manual describes them in its own words.
-const others = ["headerRow", "attentionAbout", "menuOrder", "linksKept", "styles", "style"];
+const others = ["headerRow", "attentionAbout", "attentionAfter", "menuOrder", "linksKept", "styles", "style"];
 
 const files = {
   "appearance.json": ["the look and the layout", "wygląd i układ"],

@@ -21,11 +21,11 @@ describe("components/services/status", () => {
 
     render(<Status service={{ container: "c", server: "s" }} />);
 
-    expect(useSWR).toHaveBeenCalledWith("/api/docker/statuses?server=s");
+    expect(useSWR).toHaveBeenCalledWith("/api/docker/statuses?server=s", undefined);
     expect(screen.getByText("docker.unknown")).toBeInTheDocument();
 
     render(<Status service={{ container: "c" }} />);
-    expect(useSWR).toHaveBeenCalledWith("/api/docker/statuses?server=");
+    expect(useSWR).toHaveBeenCalledWith("/api/docker/statuses?server=", undefined);
   });
 
   it("renders error when SWR fails", () => {

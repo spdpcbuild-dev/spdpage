@@ -20,7 +20,8 @@ export const defaults = {
   headerRow: "split",
   status: "dot",
   attention: "show",
-  attentionAbout: ["apps", "hosts", "downloads", "requests"],
+  attentionAbout: ["apps", "widgets", "downloads", "requests", "offline", "temperature", "disk", "smart"],
+  attentionAfter: 30, // minutes a problem has to last
   tiles: "fill",
   linksView: "small",
   linksAlign: "left",
@@ -53,7 +54,19 @@ const choices = {
 };
 
 // What the mark "Needs attention" can watch.
-export const attentionKinds = defaults.attentionAbout;
+export const attentionKinds = [
+  "apps",
+  "widgets",
+  "downloads",
+  "requests",
+  "offline",
+  "cpu",
+  "ram",
+  "temperature",
+  "disk",
+  "smart",
+];
+export const attentionTimes = [5, 15, 30, 60, 180, 720]; // minutes
 
 const wallpaperPattern = /^(theme|config|none|builtin:[a-z0-9-]{1,40}|upload:[a-f0-9]{16}\.(jpg|png|webp))$/;
 export const idPattern = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -109,8 +122,13 @@ export function normalizeAppearance(input, base = defaults) {
   if (typeof source.style === "string") result.style = source.style.trim().slice(0, 40);
   if (scales.includes(Number(source.scale))) result.scale = Number(source.scale);
   if (source.menuOrder !== undefined) result.menuOrder = normalizeMenuOrder(source.menuOrder);
+  if (attentionTimes.includes(Number(source.attentionAfter))) result.attentionAfter = Number(source.attentionAfter);
   if (Array.isArray(source.attentionAbout)) {
-    result.attentionAbout = attentionKinds.filter((kind) => source.attentionAbout.includes(kind));
+    // The first 1.0.8-dev had one kind for all about hosts, and widgets together with applications.
+    const chosen = source.attentionAbout.includes("hosts")
+      ? [...source.attentionAbout, "widgets", "offline", "temperature", "disk", "smart"]
+      : source.attentionAbout;
+    result.attentionAbout = attentionKinds.filter((kind) => chosen.includes(kind));
   }
   if (source.linksKept !== undefined) result.linksKept = nameList(source.linksKept);
   if (typeof source.theme === "string" && idPattern.test(source.theme)) result.theme = source.theme;

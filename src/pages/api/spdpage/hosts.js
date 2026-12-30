@@ -1,3 +1,4 @@
+import { withProblems } from "spdpage/server/attention";
 import { readHosts } from "spdpage/server/hosts";
 import { withLive } from "spdpage/server/live";
 import { withAuth } from "utils/auth";
@@ -8,7 +9,7 @@ const logger = createLogger("spdpage");
 async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   try {
-    const hosts = await readHosts();
+    const hosts = withProblems(await readHosts());
     const every = Number(req.query?.every);
     return res.json({
       hosts: every >= 1 && every <= 10 ? await withLive(hosts, every, [req.query.chart ?? []].flat()) : hosts,

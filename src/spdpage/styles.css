@@ -427,7 +427,7 @@ html.spdpage #inner_wrapper > div {
   align-items: center;
   cursor: pointer;
 }
-.sp-attention > button {
+.sp-attention-mark {
   gap: 6px;
   min-height: 44px;
   padding-inline: 6px;
@@ -440,16 +440,11 @@ html.spdpage #inner_wrapper > div {
   width: 22px;
   height: 22px;
 }
-.sp-attention [data-kind="wait"] > svg:first-child {
+.sp-attention-mark > svg,
+.sp-shade-open > svg {
   color: #f59e0b;
 }
-.sp-attention [data-kind="bad"] > svg:first-child {
-  color: #ef4444;
-}
-.sp-attention > button[data-kind="bad"] {
-  --glow: 239 68 68;
-}
-.sp-attention > button[aria-expanded="false"] > span {
+.sp-attention-mark[aria-expanded="false"] > span {
   animation: sp-glow 3s ease-in-out infinite;
 }
 @keyframes sp-glow {
@@ -460,36 +455,104 @@ html.spdpage #inner_wrapper > div {
   0%,
   100% {
     opacity: 1;
-    text-shadow: 0 0 14px rgb(var(--glow, 245 158 11));
+    text-shadow: 0 0 14px #f59e0b;
   }
 }
-.sp-attention .sp-pop {
-  width: min(340px, calc(92vw / var(--sp-scale, 1)));
-}
-.sp-attention li button {
-  gap: 12px;
-  width: 100%;
-  min-height: 48px;
-  padding: 8px 10px;
-  border-radius: 10px;
+.sp-attention .sp-shade {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(92vw / var(--sp-scale, 1)));
+  overflow: visible;
+  border-radius: 24px;
   color: rgb(var(--sp-ink));
+  transform-origin: top;
+  animation: sp-shade 0.18s ease-out;
+}
+@keyframes sp-shade {
+  from {
+    opacity: 0;
+    transform: scaleY(0.85);
+  }
+}
+/* Cards lie close to each other; only the first and the last one are fully rounded */
+.sp-shade ul {
+  display: grid;
+  gap: 3px;
+  overflow: auto;
+  border-radius: 18px;
+}
+.sp-shade li {
+  display: flex;
+  background: rgb(var(--sp-ink) / 0.08);
+  border-radius: 5px;
+}
+.sp-shade-open {
+  flex: 1;
+  gap: 14px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 10px 4px 10px 16px;
   text-align: left;
 }
-.sp-attention li button:hover {
-  background: color-mix(in srgb, currentColor 10%, transparent);
-}
-.sp-attention li span {
+.sp-shade-open > span {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.sp-attention li small {
+.sp-shade-open small {
   display: block;
   font-size: 13px;
   opacity: 0.85;
 }
-.sp-attention li svg:last-child {
+.sp-shade-clear {
+  justify-content: center;
+  width: 44px;
   opacity: 0.6;
+}
+.sp-attention .sp-shade-clear svg {
+  width: 18px;
+  height: 18px;
+}
+:is(.sp-shade-open, .sp-shade-clear, .sp-shade-all):hover {
+  background: rgb(var(--sp-ink) / 0.08);
+  opacity: 1;
+}
+.sp-shade-all {
+  position: relative;
+  align-self: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+.sp-shade-all::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 6px);
+  padding: 6px 12px;
+  background: rgb(var(--sp-ink));
+  border-radius: 8px;
+  color: rgb(var(--sp-solid));
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.sp-shade-all:focus-visible::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .sp-shade-all:hover::after {
+    opacity: 1;
+  }
+}
+.sp-watched h4 {
+  margin: 10px 0 2px;
+  font-size: 14px;
+  font-weight: 700;
 }
 /* The tile or host chosen from that list */
 .sp-host.sp-found,
@@ -1469,7 +1532,7 @@ html:not(.spdpage) {
   .sp-attention {
     position: static;
   }
-  .sp-attention > button {
+  .sp-attention-mark {
     gap: 4px;
     font-size: 13px;
   }
@@ -1602,7 +1665,8 @@ html:not(.spdpage) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sp-attention > button > span {
+  .sp-attention-mark > span,
+  .sp-attention .sp-shade {
     animation: none !important;
   }
   .sp-section h2 button > svg {
