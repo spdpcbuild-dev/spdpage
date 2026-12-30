@@ -71,7 +71,7 @@ The data in the pictures is made up.
 | [Pages for the family](../integrations.md#pages-for-the-family) | a simple page at its own address, with large tiles you choose  |
 | [Weather by town](../integrations.md#weather-by-town)           | no coordinates and no key                                      |
 
-**Extended look** is a widget of Homepage with more in it. It is one line, `extended: true`, or **Look of the tile** in the form of the shortcut. The original Homepage ignores that line, so the same files work in both.
+**Extended look** is a widget of Homepage with more in it. It is one line, `extended: true`, or **Extended** in the form of the shortcut. The original Homepage ignores that line, so the same files work in both.
 
 Pictures come through the server, so the keys never reach the browser. Titles and photos are seen by everybody who can open the page.
 
@@ -113,7 +113,7 @@ The same steps for every widget below:
 2. Open a section and choose a shortcut, or press **Add shortcut**.
 3. Enter the name and the address. **Find an icon** picks the icon by itself.
 4. In **Widget** choose the one you need. Its fields appear below, with a hint where to get the key and a link to that page.
-5. Under **Values to show** choose up to four numbers. With none chosen, the widget shows its usual ones.
+5. Under **Values to show** switch on the numbers you want to see. The tile shows all of them, without a limit; at first the usual ones of the widget are on.
 6. Press **Save**.
 
 **When it does not work:** the address has to be reachable from the container of SPDpage, so use the address of the server in the network, not `localhost`. Keys stay on the server; a saved key is shown only as **Saved** and can be replaced, not read. **Undo last change** in the pencil takes back every change of tiles.

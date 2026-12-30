@@ -122,7 +122,7 @@ describe("widgets/qui/component", () => {
     expectBlockValue(container, "qui.errored", "0");
   });
 
-  it("caps configured fields at four blocks", () => {
+  it("shows every chosen field", () => {
     useWidgetAPI.mockReturnValue({ data: perInstanceData, error: undefined });
 
     const service = {
@@ -130,9 +130,9 @@ describe("widgets/qui/component", () => {
     };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
-    expect(screen.queryByText("qui.leech")).toBeNull();
-    expect(screen.queryByText("qui.seed")).toBeNull();
+    expect(container.querySelectorAll(".service-block")).toHaveLength(6);
+    expect(screen.getByText("qui.leech")).toBeInTheDocument();
+    expect(screen.getByText("qui.seed")).toBeInTheDocument();
   });
 
   it("omits ratio/freeSpace in aggregated mode where serverState is absent", () => {

@@ -25,7 +25,7 @@ PlayStation Network: who is online and what they play, trophies, PlayStation Plu
           player: OnlineID # optional, another player instead of the owner of the key
           friends: Name1, Name2 # optional, or all: every friend who is online
           games: 3 # optional, 0 to 10
-          fields: ["level", "platinum", "trophies", "plus"] # optional, up to four
+          fields: ["level", "platinum", "trophies", "plus"] # optional
 ```
 
 | Field      | Meaning                                     | By default |

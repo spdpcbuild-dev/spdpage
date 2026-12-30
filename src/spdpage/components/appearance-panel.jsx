@@ -519,13 +519,15 @@ export default function AppearancePanel({ first = null, onClose }) {
           onChange={(layout) => change({ layout })}
         />
       </Card>
-      <Card label={text("tiles")} sets={["tiles"]} hint={text("tilesHint")}>
-        <Segments
-          value={appearance.tiles}
-          options={["fill", "even"].map((id) => [id, text(`tiles_${id}`)])}
-          onChange={(tiles) => change({ tiles })}
-        />
-      </Card>
+      {appearance.layout === "rows" && (
+        <Card label={text("tiles")} sets={["tiles"]} hint={text("tilesHint")}>
+          <Segments
+            value={appearance.tiles}
+            options={["fill", "even"].map((id) => [id, text(`tiles_${id}`)])}
+            onChange={(tiles) => change({ tiles })}
+          />
+        </Card>
+      )}
       <Card label={text("preview")} sets={["preview"]} hint={text("previewHint")}>
         <Segments
           value={appearance.preview}

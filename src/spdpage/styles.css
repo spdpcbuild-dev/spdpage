@@ -695,7 +695,7 @@ html.spdpage #inner_wrapper > div {
   font-weight: 600;
 }
 /* Beside the mark of the widget, whose row is empty on the right */
-.sp-newer-mark:has(~ .sp-health) {
+.sp-newer-mark:has(~ .sp-health:not([data-state="ok"])) {
   position: relative;
   z-index: 1;
   height: 22px;
@@ -703,13 +703,28 @@ html.spdpage #inner_wrapper > div {
   top: 4px;
 }
 
-/* The page shows the beginning of the first list; the window of the tile shows it all */
 .sp-short {
   cursor: pointer;
 }
-.sp-short .sp-extended ul:has(> li) ~ *,
-.sp-short .sp-extended ul > li:nth-child(n + 3) {
-  display: none;
+/* A good state stands beside the dot, so that all tiles have their numbers at the same height */
+html.spdpage .service-card > .sp-health[data-state="ok"] {
+  position: absolute;
+  top: 9px;
+  right: 30px;
+  z-index: 11;
+  padding: 0;
+}
+html.spdpage .service-card > .sp-health[data-state="ok"] > span {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding: 4px 8px;
+  border: 1px solid rgb(var(--sp-line));
+  background: rgb(var(--sp-solid, 15 23 32));
+  white-space: nowrap;
+}
+html.spdpage .service-card:has(> .sp-health[data-state="ok"]) .service-title {
+  padding-right: 50px;
 }
 .sp-preview-open {
   position: absolute;
@@ -1226,15 +1241,12 @@ html.spdpage #tabs {
 }
 html[data-sp-layout="columns"].spdpage .sp-sections {
   display: block;
-  columns: 330px;
+  columns: 330px var(--sp-columns, auto);
   column-gap: 14px;
 }
 html[data-sp-layout="columns"].spdpage .sp-section {
   break-inside: avoid;
   margin-bottom: 14px;
-}
-html[data-sp-layout="columns"].spdpage .sp-tiles {
-  grid-template-columns: minmax(0, 1fr);
 }
 html.spdpage .sp-section .bookmark-list {
   display: grid;
@@ -1420,7 +1432,23 @@ html.spdpage .service-block {
 html.spdpage .service-container {
   flex-wrap: wrap;
 }
+/* The columns are counted in grid.js */
+html.spdpage .service-container[style*="grid"] {
+  grid-auto-flow: dense;
+  gap: 6px;
+  padding: 3px;
+}
+/* Labels of one or two lines take the same room, so the lists of game tiles begin at the same height */
+html.spdpage .gaming .service-container[style*="grid"] {
+  grid-auto-rows: minmax(68px, auto);
+}
+html.spdpage .service-container[style*="grid"] > .service-block {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
 html.spdpage .service-block-value {
+  white-space: nowrap;
   font-size: 16px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -2072,6 +2100,13 @@ html.spdpage .service:has(.sp-calendar) {
 }
 html.spdpage .sp-section:has(.sp-calendar) {
   flex-basis: 100%;
+}
+/* A tile with many numbers is not only taller but also twice as wide */
+@media (min-width: 900px) {
+  html[data-sp-layout="rows"].spdpage .sp-tiles > li:has(.service-block:nth-child(9)) {
+    flex: 2 1 550px;
+    grid-column: span 2;
+  }
 }
 .sp-calendar {
   display: grid;

@@ -218,18 +218,15 @@ describe("Battle.net", () => {
     expect(data.people.unknown).toEqual(["Gone#1", "Alt-Realm"]);
   });
 
-  it("puts known numbers in the place of those of another game", () => {
-    const numbers = { paragon: 500, rift: null, elites: 2500, monsters: 400000, heroes: 2, season: null, acts: "2/5" };
-    expect(numbersFor("d3", ["level", "achievements", "paragon", "elites"], numbers)).toEqual([
-      "paragon",
-      "elites",
-      "monsters",
-      "heroes",
-    ]);
-    expect(numbersFor("d3", ["season", "elites"], numbers)).toEqual(["elites", "paragon"]);
+  it("shows every chosen number of the game, and none of another one", () => {
+    const all = ["paragon", "rift", "elites", "monsters", "heroes", "season", "acts"];
+    expect(numbersFor("d3", all)).toEqual(all);
+    expect(numbersFor("d3", ["level", "achievements", "paragon", "elites"])).toEqual(["paragon", "elites"]);
+    expect(numbersFor("d3", ["level"])).toEqual(["paragon", "elites", "monsters", "heroes"]);
     expect(numbersFor("d3", ["season"])).toEqual(["season"]);
-    expect(numbersFor("d3", undefined, numbers)).toEqual(["paragon", "elites", "monsters", "heroes"]);
-    expect(numbersFor(undefined, [])).toHaveLength(4);
+    expect(numbersFor("d3", undefined)).toEqual(["paragon", "elites", "monsters", "heroes"]);
+    expect(numbersFor(undefined, undefined)).toHaveLength(4);
+    expect(numbersFor("d3", [])).toEqual([]);
   });
 
   it("signs in once and never puts the secret into an address", async () => {

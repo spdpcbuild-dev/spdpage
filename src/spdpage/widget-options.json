@@ -33,7 +33,7 @@
         "example": "tcp://your.acpupsd.host:3551"
       }
     ],
-    "fields": []
+    "fields": ["status", "load", "bcharge", "timeleft"]
   },
   "arcane": {
     "title": "Arcane",
@@ -418,7 +418,7 @@
         "secret": true
       }
     ],
-    "fields": [],
+    "fields": ["libraries", "books", "reading", "finished"],
     "help": "The widget authenticates with your Booklore credentials to surface total libraries, books, and reading progress counts for your account."
   },
   "bookorbit": {
@@ -582,7 +582,7 @@
         "example": "http://server.host.or.ip:port"
       }
     ],
-    "fields": []
+    "fields": ["shows", "recordings", "scheduled", "passes"]
   },
   "checkmk": {
     "title": "Checkmk",
@@ -610,7 +610,7 @@
         "secret": true
       }
     ],
-    "fields": [],
+    "fields": ["serviceErrors", "hostErrors"],
     "link": "https://docs.checkmk.com/latest/en/rest_api.html?lquery=api#bearerauth"
   },
   "cloudflared": {
@@ -806,7 +806,7 @@
         "example": "http://your.develancacheui_backend.host:port"
       }
     ],
-    "fields": []
+    "fields": ["cachehitbytes", "cachemissbytes"]
   },
   "diskstation": {
     "title": "Synology Disk Station",
@@ -1418,7 +1418,7 @@
         "example": "123456"
       }
     ],
-    "fields": ["events", "issues", "merges", "projects"],
+    "fields": ["groups", "issues", "merges", "projects"],
     "help": "API requires a personal access token with either readapi` or api permission.",
     "link": "https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token"
   },
@@ -4013,7 +4013,7 @@
         "example": "http://syncthing.host.or.ip:22070"
       }
     ],
-    "fields": ["numActiveSessions", "numConnections", "bytesProxied"]
+    "fields": ["numActiveSessions", "numConnections", "dataRelayed", "transferRate"]
   },
   "suwayomi": {
     "title": "Suwayomi",

@@ -69,7 +69,7 @@ describe("widgets/arcane/component", () => {
     expect(screen.getByText("arcane.image_updates")).toBeInTheDocument();
   });
 
-  it("renders only the first four custom fields without mutating the input", () => {
+  it("renders all custom fields without mutating the input", () => {
     useWidgetAPI.mockImplementation(() => ({ data: undefined, error: undefined }));
 
     const service = {
@@ -77,14 +77,14 @@ describe("widgets/arcane/component", () => {
     };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
-    // The helper caps the copied fields used for rendering and leaves the configured service unchanged.
+    // The helper copies the fields used for rendering and leaves the configured service unchanged.
     expect(service.widget.fields).toEqual(["running", "stopped", "total", "images", "images_unused"]);
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(5);
     expect(screen.getByText("docker.running")).toBeInTheDocument();
     expect(screen.getByText("dockhand.stopped")).toBeInTheDocument();
     expect(screen.getByText("dockhand.total")).toBeInTheDocument();
     expect(screen.getByText("arcane.images")).toBeInTheDocument();
-    expect(screen.queryByText("arcane.images_unused")).toBeNull();
+    expect(screen.getByText("arcane.images_unused")).toBeInTheDocument();
   });
 
   it("renders error UI when any widget call fails", () => {

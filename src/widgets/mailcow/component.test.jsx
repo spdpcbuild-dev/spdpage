@@ -26,10 +26,10 @@ describe("widgets/mailcow/component", () => {
       },
     );
 
-    expect(container.querySelectorAll(".service-block")).toHaveLength(3);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
     expect(screen.getByText("mailcow.mailboxes")).toBeInTheDocument();
-    expect(screen.getByText("mailcow.aliases")).toBeInTheDocument();
-    expect(screen.getByText("mailcow.quarantined")).toBeInTheDocument();
+    expect(screen.getByText("mailcow.domains")).toBeInTheDocument();
+    expect(screen.getByText("mailcow.storage")).toBeInTheDocument();
   });
 
   it("shows a helpful error when the API returns no domains", () => {

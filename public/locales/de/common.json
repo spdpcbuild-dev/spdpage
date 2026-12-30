@@ -764,6 +764,7 @@
         "storage": "Speicher"
     },
     "uptimekuma": {
+        "noIncident": "Keiner",
         "up": "Online",
         "down": "Offline",
         "uptime": "Betriebszeit",

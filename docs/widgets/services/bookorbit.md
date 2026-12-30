@@ -25,6 +25,6 @@ widget:
 
 ## Fields
 
-Allowed fields: `["books", "authors", "series", "storage", "reading", "finished"]` (maximum of 4).
+Allowed fields: `["books", "authors", "series", "storage", "reading", "finished"]`.
 
 Default fields: `["books", "authors", "reading", "finished"]`.

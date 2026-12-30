@@ -9,6 +9,9 @@ export default function Component({ service }) {
 
   const { widget } = service;
 
+  // Without a choice of fields an incident is shown only while there is one.
+  const asked = widget.fields?.includes("incident");
+
   const { data: statusData, error: statusError } = useWidgetAPI(widget, "status_page");
   const { data: heartbeatData, error: heartbeatError } = useWidgetAPI(widget, "heartbeat");
 
@@ -22,7 +25,7 @@ export default function Component({ service }) {
         <Block label="uptimekuma.up" />
         <Block label="uptimekuma.down" />
         <Block label="uptimekuma.uptime" />
-        <Block label="uptimekuma.incidents" />
+        {asked && <Block label="uptimekuma.incident" />}
       </Container>
     );
   }
@@ -51,10 +54,14 @@ export default function Component({ service }) {
       <Block label="uptimekuma.up" value={t("common.number", { value: sitesUp })} />
       <Block label="uptimekuma.down" value={t("common.number", { value: sitesDown })} />
       <Block label="uptimekuma.uptime" value={t("common.percent", { value: uptime })} highlightValue={Number(uptime)} />
-      {incidentTime && (
+      {(asked || incidentTime !== null) && (
         <Block
           label="uptimekuma.incident"
-          value={t("common.number", { value: Math.round(incidentTime) }) + t("uptimekuma.m")}
+          value={
+            incidentTime === null
+              ? t("uptimekuma.noIncident")
+              : t("common.number", { value: Math.round(incidentTime) }) + t("uptimekuma.m")
+          }
         />
       )}
     </Container>

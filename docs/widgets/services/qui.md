@@ -23,7 +23,7 @@ widget:
 
 ## Fields
 
-Allowed fields: `["leech", "download", "seed", "upload", "total", "errored", "ratio", "freeSpace"]` (maximum of 4).
+Allowed fields: `["leech", "download", "seed", "upload", "total", "errored", "ratio", "freeSpace"]`.
 
 Default fields: `["leech", "download", "seed", "upload"]`.
 

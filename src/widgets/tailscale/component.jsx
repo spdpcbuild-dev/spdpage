@@ -93,7 +93,7 @@ export default function Component({ service: configuredService }) {
       <Block label="tailscale.name" value={name} />
       <Block label="tailscale.client_version" value={clientVersionString} />
       <Block label="tailscale.os" value={os} />
-      <Block label="tailscale.created" value={created} />
+      <Block label="tailscale.created" value={created && t("common.date", { value: created, dateStyle: "medium" })} />
       <Block label="tailscale.authorized" value={getBooleanAsString(authorized)} />
       <Block label="tailscale.is_external" value={getBooleanAsString(isExternal)} />
       <Block label="tailscale.update_available" value={getBooleanAsString(updateAvailable)} />

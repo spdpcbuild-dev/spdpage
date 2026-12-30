@@ -764,6 +764,7 @@
         "storage": "Stockage"
     },
     "uptimekuma": {
+        "noIncident": "Aucun",
         "up": "Sites actifs",
         "down": "Sites inactifs",
         "uptime": "Disponibilité",

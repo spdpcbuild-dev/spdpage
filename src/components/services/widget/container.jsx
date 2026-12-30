@@ -4,6 +4,7 @@ import { SettingsContext } from "utils/contexts/settings";
 import Error from "./error";
 import { BlockHighlightContext } from "./highlight-context";
 
+import useGrid from "spdpage/grid";
 import { buildHighlightConfig } from "utils/highlights";
 
 const ALIASED_WIDGETS = {
@@ -13,8 +14,12 @@ const ALIASED_WIDGETS = {
   overseerr: "seerr",
 };
 
+// Names that were in the documentation of Homepage, though the tiles have the fields under others.
+const RENAMED = { "gitlab.events": "gitlab.groups", "strelaysrv.bytesProxied": "strelaysrv.dataRelayed" };
+
 export default function Container({ error = false, children, service }) {
   const { settings } = useContext(SettingsContext);
+  const grid = useGrid();
 
   const highlightConfig = useMemo(
     () => buildHighlightConfig(settings?.blockHighlights, service?.widget?.highlight, service?.widget?.type),
@@ -47,6 +52,7 @@ export default function Container({ error = false, children, service }) {
         if (!field.includes(".")) {
           fullField = `${type}.${field}`;
         }
+        fullField = RENAMED[fullField] ?? fullField;
         let matches = fullField === (child?.props?.field || child?.props?.label);
         // check if the field is an 'alias'
         if (matches) {
@@ -61,7 +67,14 @@ export default function Container({ error = false, children, service }) {
       }),
     );
   }
-  const content = <div className="relative flex flex-row w-full service-container">{visibleChildren}</div>;
+  visibleChildren = visibleChildren.filter(Boolean);
+  // More than four numbers go on in the next line.
+  const many = visibleChildren.length > 4 ? " flex-wrap *:basis-1/5" : "";
+  const content = (
+    <div ref={grid} className={`relative flex flex-row w-full service-container${many}`}>
+      {visibleChildren}
+    </div>
+  );
 
   if (!highlightConfig) {
     return content;

@@ -130,8 +130,6 @@ export default async function suwayomiProxyHandler(req, res) {
 
   if (!widget.fields || widget.fields.length === 0) {
     widget.fields = ["download", "nondownload", "read", "unread"];
-  } else if (widget.fields.length > 4) {
-    widget.fields = widget.fields.slice(0, 4);
   }
 
   const url = new URL(formatApiCall(widgets[widget.type].api, { endpoint, ...widget }));

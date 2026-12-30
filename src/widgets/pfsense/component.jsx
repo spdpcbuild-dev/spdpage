@@ -16,8 +16,8 @@ export default function Component({ service }) {
     version === 1 ? "interface" : "interfacev2",
   );
 
-  const showWanIP = widget.fields?.filter((f) => f !== "wanIP").length <= 4 && widget.fields?.includes("wanIP");
-  const showDiskUsage = widget.fields?.filter((f) => f !== "disk").length <= 4 && widget.fields?.includes("disk");
+  const showWanIP = widget.fields?.includes("wanIP");
+  const showDiskUsage = widget.fields?.includes("disk");
 
   if (systemError || interfaceError) {
     const finalError = systemError ?? interfaceError;

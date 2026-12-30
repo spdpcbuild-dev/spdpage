@@ -122,8 +122,8 @@ describe("widgets/tailscale/component", () => {
     });
   });
 
-  describe("fields truncation", () => {
-    it("truncates to 4 fields when more than 4 are specified", () => {
+  describe("number of fields", () => {
+    it("shows every chosen field", () => {
       useWidgetAPI.mockReturnValue({ data: fullData, error: undefined });
 
       const { container } = renderWithProviders(
@@ -133,14 +133,14 @@ describe("widgets/tailscale/component", () => {
         { settings: { hideErrors: false } },
       );
 
-      expect(container.querySelectorAll(".service-block")).toHaveLength(4);
-      expect(findServiceBlockByLabel(container, "tailscale.hostname")).toBeFalsy();
+      expect(container.querySelectorAll(".service-block")).toHaveLength(5);
+      expect(findServiceBlockByLabel(container, "tailscale.hostname")).toBeTruthy();
     });
 
-    it("defaults to address, last_seen, expires when fields is empty", () => {
+    it("defaults to address, last_seen, expires when nothing was chosen", () => {
       useWidgetAPI.mockReturnValue({ data: fullData, error: undefined });
 
-      const { container } = renderWithProviders(<Component service={{ widget: { type: "tailscale", fields: [] } }} />, {
+      const { container } = renderWithProviders(<Component service={{ widget: { type: "tailscale" } }} />, {
         settings: { hideErrors: false },
       });
 

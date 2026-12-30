@@ -17,9 +17,10 @@ export default function Component({ service }) {
   if (!resultData) {
     return (
       <Container service={service}>
+        <Block label="mailcow.domains" />
         <Block label="mailcow.mailboxes" />
-        <Block label="mailcow.aliases" />
-        <Block label="mailcow.quarantined" />
+        <Block label="mailcow.mails" />
+        <Block label="mailcow.storage" />
       </Container>
     );
   }

@@ -29,11 +29,14 @@ export const FIELDS = {
   sc2: ["league", "matches", "seasonMatches", "points"],
 };
 
-// Numbers of another game and those the player does not have stay empty for ever, so known ones take their place.
-export function numbersFor(game, chosen, numbers = {}) {
+// What a tile shows before anything is chosen
+export const USUAL = { ...FIELDS, d3: ["paragon", "elites", "monsters", "heroes"] };
+
+// Every chosen number of this game stands on the tile, also one that the player does not have yet. Those of another game
+// are left out; when nothing else was chosen, the usual ones are shown.
+export function numbersFor(game, chosen) {
+  if (chosen?.length === 0) return [];
   const own = FIELDS[game] ?? FIELDS.wow;
-  const known = own.filter((name) => numbers[name] !== null && numbers[name] !== undefined);
-  const picked = (chosen ?? []).filter((name) => own.includes(name));
-  const best = known.length > 0 ? picked.filter((name) => known.includes(name)) : picked;
-  return [...new Set([...best, ...known, ...picked, ...own])].slice(0, Math.min(chosen?.length || 4, 4));
+  const picked = own.filter((name) => chosen?.includes(name));
+  return picked.length > 0 ? picked : (USUAL[game] ?? USUAL.wow);
 }

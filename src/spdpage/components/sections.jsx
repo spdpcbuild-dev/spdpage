@@ -217,7 +217,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
           </div>
         </div>
       )}
-      <div id="services" className="sp-sections">
+      <div id="services" className="sp-sections" style={{ "--sp-columns": Math.max(1, main.length) }}>
         {main.flatMap((group) =>
           group === firstBookmarkGroup && inlineEdit.allowed
             ? [

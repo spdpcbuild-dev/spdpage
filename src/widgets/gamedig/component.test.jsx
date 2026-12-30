@@ -30,7 +30,7 @@ describe("widgets/gamedig/component", () => {
     expect(screen.queryByText("gamedig.status")).toBeNull();
   });
 
-  it("caps fields at 4 and renders online values", () => {
+  it("shows every chosen field with online values", () => {
     useWidgetAPI.mockReturnValue({
       data: {
         online: true,
@@ -55,12 +55,12 @@ describe("widgets/gamedig/component", () => {
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expect(service.widget.fields).toEqual(["status", "name", "map", "currentPlayers", "ping"]);
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(5);
 
     expectBlockValue(container, "gamedig.status", "gamedig.online");
     expectBlockValue(container, "gamedig.name", "Server1");
     expectBlockValue(container, "gamedig.map", "MapA");
     expectBlockValue(container, "gamedig.currentPlayers", "5 / 10");
-    expect(screen.queryByText("gamedig.ping")).toBeNull();
+    expect(screen.getByText("gamedig.ping")).toBeInTheDocument();
   });
 });

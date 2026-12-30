@@ -169,7 +169,7 @@
     "flood": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Pobieranie",
+        "leech": "Pobierane",
         "seed": "Udostępnianie"
     },
     "freshrss": {
@@ -256,18 +256,18 @@
     "transmission": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Pobieranie",
+        "leech": "Pobierane",
         "seed": "Udostępnianie"
     },
     "qbittorrent": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Pobieranie",
+        "leech": "Pobierane",
         "seed": "Udostępnianie",
         "complete": "Ukończone"
     },
     "qui": {
-        "leech": "Pobieranie",
+        "leech": "Pobierane",
         "download": "Pobieranie",
         "seed": "Udostępnianie",
         "upload": "Wysyłanie",
@@ -287,7 +287,7 @@
     "deluge": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Pobieranie",
+        "leech": "Pobierane",
         "seed": "Udostępnianie"
     },
     "develancacheui": {
@@ -297,7 +297,7 @@
     "downloadstation": {
         "download": "Pobieranie",
         "upload": "Wysyłanie",
-        "leech": "Pobieranie",
+        "leech": "Pobierane",
         "seed": "Udostępnianie"
     },
     "sonarr": {
@@ -399,12 +399,12 @@
         "tags": "Tagi",
         "last_seen": "Ostatnio dostępny",
         "now": "Teraz",
-        "years": "{{number}}rok/lat",
-        "weeks": "{{number}}tygodni",
-        "days": "{{number}}dni",
-        "hours": "{{number}}godzin",
-        "minutes": "{{number}}miesięcy",
-        "seconds": "{{number}}sekund",
+        "years": "{{number}} rok/lat",
+        "weeks": "{{number}} tyg.",
+        "days": "{{number}} dni",
+        "hours": "{{number}} godz.",
+        "minutes": "{{number}} min",
+        "seconds": "{{number}} s",
         "ago": "{{value}} temu",
         "true": "Tak",
         "false": "Nie"
@@ -764,6 +764,7 @@
         "storage": "Pamięć"
     },
     "uptimekuma": {
+        "noIncident": "Brak",
         "up": "Działające",
         "down": "Niedziałające",
         "uptime": "Czas działania",
@@ -862,8 +863,8 @@
     "audiobookshelf": {
         "podcasts": "Podcasty",
         "books": "Książki",
-        "podcastsDuration": "Czas trwania",
-        "booksDuration": "Czas trwania"
+        "podcastsDuration": "Czas podcastów",
+        "booksDuration": "Czas książek"
     },
     "homeassistant": {
         "people_home": "Dom ludzi",

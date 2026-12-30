@@ -15,7 +15,7 @@ The interface to monitor is defined by updating the `wan` parameter. It should b
 
 Load is returned instead of cpu utilization. This is a limitation in the pfSense API due to the complexity of this calculation. This may become available in future versions.
 
-Allowed fields: `["load", "memory", "temp", "wanStatus", "wanIP", "disk"]` (maximum of 4)
+Allowed fields: `["load", "memory", "temp", "wanStatus", "wanIP", "disk"]`
 
 For version 2:
 

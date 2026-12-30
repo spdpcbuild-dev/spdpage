@@ -23,11 +23,24 @@ describe("widgets/uptimekuma/component", () => {
       settings: { hideErrors: false },
     });
 
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(3);
     expect(screen.getByText("uptimekuma.up")).toBeInTheDocument();
     expect(screen.getByText("uptimekuma.down")).toBeInTheDocument();
     expect(screen.getByText("uptimekuma.uptime")).toBeInTheDocument();
-    expect(screen.getByText("uptimekuma.incidents")).toBeInTheDocument();
+  });
+
+  it("says that there is no incident when the field was chosen", () => {
+    useWidgetAPI.mockImplementation((widget, endpoint) =>
+      endpoint === "status_page"
+        ? { data: { incident: null }, error: undefined }
+        : { data: { heartbeatList: { a: [{ status: 1 }] }, uptimeList: { a: 1 } }, error: undefined },
+    );
+
+    renderWithProviders(<Component service={{ widget: { type: "uptimekuma", fields: ["up", "incident"] } }} />);
+
+    expect(screen.getByText("uptimekuma.incident")).toBeInTheDocument();
+    expect(screen.getByText("uptimekuma.noIncident")).toBeInTheDocument();
+    expect(screen.queryByText("uptimekuma.down")).toBeNull();
   });
 
   it("computes site up/down and uptime percent when loaded (no incident)", () => {

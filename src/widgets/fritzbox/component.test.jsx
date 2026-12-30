@@ -31,7 +31,7 @@ describe("widgets/fritzbox/component", () => {
     expect(screen.queryByText("fritzbox.externalIPAddress")).toBeNull();
   });
 
-  it("caps widget.fields at 4 entries", () => {
+  it("shows every chosen field", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
 
     const service = {
@@ -51,12 +51,12 @@ describe("widgets/fritzbox/component", () => {
       "externalIPAddress",
       "externalIPv6Prefix",
     ]);
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(6);
     expect(screen.getByText("fritzbox.down")).toBeInTheDocument();
     expect(screen.getByText("fritzbox.up")).toBeInTheDocument();
     expect(screen.getByText("fritzbox.received")).toBeInTheDocument();
     expect(screen.getByText("fritzbox.sent")).toBeInTheDocument();
-    expect(screen.queryByText("fritzbox.externalIPAddress")).toBeNull();
+    expect(screen.getByText("fritzbox.externalIPAddress")).toBeInTheDocument();
   });
 
   it("renders computed values when loaded", () => {

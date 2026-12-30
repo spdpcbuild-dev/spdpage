@@ -7,7 +7,7 @@ Learn more about [Pangolin](https://github.com/fosrl/pangolin).
 
 This widget shows sites (online/total), resources (healthy/total), targets (healthy/total), and traffic statistics for a Pangolin organization. A resource is considered healthy if at least one of its targets is healthy, or if it has no targets.
 
-Allowed fields: `["sites", "resources", "targets", "traffic", "in", "out"]` (maximum of 4).
+Allowed fields: `["sites", "resources", "targets", "traffic", "in", "out"]`.
 
 ```yaml
 widget:

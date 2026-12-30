@@ -13,21 +13,9 @@ export default function Component({ service }) {
 
   // Support for deprecated fields (cpuload, memoryusage)
   const [showCpuLoad, showMemoryUsage] = useMemo(() => {
-    // Default values if fields is not set
-    if (!widget.fields) return [false, false];
-
-    // Allows for backwards compatibility with existing values of fields
-    if (widget.fields.length <= 4) return [true, true];
-
-    // If all fields are enabled, drop cpuload and memoryusage
-    if (widget.fields.length === 6) return [false, false];
-
-    const hasCpuLoad = widget.fields?.includes("cpuload");
-    const hasMemoryUsage = widget.fields?.includes("memoryusage");
-
-    // If (for some reason) 5 fields are set, drop memoryusage
-    if (hasCpuLoad && hasMemoryUsage) return [true, false];
-    return [!hasCpuLoad, !hasMemoryUsage];
+    // Only when they are asked for
+    const asked = widget.fields ?? [];
+    return [asked.includes("cpuload"), asked.includes("memoryusage")];
   }, [widget.fields]);
 
   if (nextcloudError) {

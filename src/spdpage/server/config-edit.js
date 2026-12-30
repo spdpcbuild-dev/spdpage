@@ -342,10 +342,11 @@ function compose(kind, entry, previous, title) {
   if (kind === "services" && entry.widget?.type) {
     const { type, values, fields, extra } = entry.widget;
     const kinds = Object.fromEntries((options[type]?.options ?? []).map((option) => [option.name, option.kind]));
+    kinds.extended = "boolean";
     data.widget = {
       type,
       ...encode(fill(values, decode(isObject(known.widget) ? known.widget : {}), kinds)),
-      ...(Array.isArray(fields) && fields.length ? { fields: fields.map(String) } : {}),
+      ...(Array.isArray(fields) ? { fields: fields.map(String) } : {}),
       ...parseExtra(extra),
     };
   }

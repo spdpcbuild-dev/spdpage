@@ -23,7 +23,7 @@ World of Tanks, World of Warships and World of Tanks Blitz: battles, victories, 
           player: Nickname
           friends: Name1, Name2 # optional
           games: 3 # optional, 0 to 10
-          fields: ["battles", "wins", "damage", "rating"] # optional, up to four
+          fields: ["battles", "wins", "damage", "rating"] # optional
 ```
 
 | Field      | Meaning                                                                               | By default |

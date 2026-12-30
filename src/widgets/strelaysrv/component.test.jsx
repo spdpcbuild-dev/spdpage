@@ -23,10 +23,10 @@ describe("widgets/strelaysrv/component", () => {
       settings: { hideErrors: false },
     });
 
-    expect(container.querySelectorAll(".service-block")).toHaveLength(3);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
     expect(screen.getByText("strelaysrv.numActiveSessions")).toBeInTheDocument();
     expect(screen.getByText("strelaysrv.numConnections")).toBeInTheDocument();
-    expect(screen.getByText("strelaysrv.bytesProxied")).toBeInTheDocument();
+    expect(screen.getByText("strelaysrv.dataRelayed")).toBeInTheDocument();
   });
 
   it("renders metrics when loaded", () => {

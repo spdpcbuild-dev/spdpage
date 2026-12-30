@@ -764,6 +764,7 @@
         "storage": "Almacenamiento"
     },
     "uptimekuma": {
+        "noIncident": "Ninguno",
         "up": "Sitios activos",
         "down": "Sitios inactivos",
         "uptime": "Tiempo activo",

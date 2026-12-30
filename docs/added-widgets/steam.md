@@ -25,7 +25,7 @@ Who is online on Steam and what they play, level, number of games, time played a
           player: https://steamcommunity.com/id/name # or the SteamID
           friends: all # optional: all friends online, or names after commas
           games: 3 # optional, 0 to 10
-          fields: ["level", "games", "played", "lately"] # optional, up to four
+          fields: ["level", "games", "played", "lately"] # optional
 ```
 
 | Field      | Meaning                                     | By default |

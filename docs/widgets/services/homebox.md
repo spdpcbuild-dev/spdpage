@@ -11,8 +11,6 @@ The `totalValue` field will attempt to format using the currency you have config
 
 Allowed fields: `["items", "totalWithWarranty", "locations", "labels", "users", "totalValue"]`.
 
-If more than 4 fields are provided, only the first 4 are displayed.
-
 ```yaml
 widget:
   type: homebox

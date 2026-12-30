@@ -15,7 +15,7 @@ homepage_widget:
   cidr: <homepage subnet>
 ```
 
-Allowed fields: `["slskStatus", "updateStatus", "downloads", "uploads", "sharedFiles"]` (maximum of 4).
+Allowed fields: `["slskStatus", "updateStatus", "downloads", "uploads", "sharedFiles"]`.
 
 ```yaml
 widget:

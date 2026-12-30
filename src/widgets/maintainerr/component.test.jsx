@@ -92,7 +92,7 @@ describe("widgets/maintainerr/component", () => {
     expectBlockValue(container, "maintainerr.totalCapacity", 2_000_000_000);
   });
 
-  it("limits configured fields to the first four", () => {
+  it("shows every chosen field", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
 
     const service = {
@@ -105,9 +105,9 @@ describe("widgets/maintainerr/component", () => {
       settings: { hideErrors: false },
     });
 
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(5);
     expect(screen.getByText("maintainerr.showsHandled")).toBeInTheDocument();
-    expect(screen.queryByText("maintainerr.seasonsHandled")).toBeNull();
+    expect(screen.getByText("maintainerr.seasonsHandled")).toBeInTheDocument();
   });
 
   it("renders zero for missing metrics", () => {

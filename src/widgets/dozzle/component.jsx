@@ -3,6 +3,7 @@ import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 import { Rows } from "spdpage/extended/rows";
 
+import { useBasic } from "spdpage/extended/full";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 
@@ -12,6 +13,7 @@ const kinds = { unhealthy: "bad", restarting: "bad", dead: "bad", paused: "wait"
 
 export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
+  const basic = useBasic();
   const service = withWidgetFields(configuredService, DEFAULT_FIELDS);
   const { data, error } = useWidgetAPI(service.widget, "summary", undefined, { refreshInterval: 30000 });
   if (error) return <Container service={service} error={error} />;
@@ -24,7 +26,7 @@ export default function Component({ service: configuredService }) {
   }
 
   const number = (value) => (Number.isFinite(value) ? t("common.number", { value }) : "-");
-  const lists = data?.troubled && (service.widget.list ?? "all") !== "none";
+  const lists = !basic && data?.troubled && (service.widget.list ?? "all") !== "none";
   const place = (item) => (data.several ? item.host : null);
   const short = (image) =>
     String(image ?? "")

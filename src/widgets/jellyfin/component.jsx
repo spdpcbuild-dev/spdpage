@@ -252,7 +252,7 @@ export default function Component({ service: configuredService }) {
     return <Container service={service} error={sessionsError ?? countError} />;
   }
 
-  const enableBlocks = service.widget?.enableBlocks;
+  const enableBlocks = service.widget?.enableBlocks || configuredService.widget?.fields?.length > 0;
   const enableMediaControl = service.widget?.enableMediaControl !== false; // default is true
   const enableUser = !!service.widget?.enableUser; // default is false
   const expandOneStreamToTwoRows = service.widget?.expandOneStreamToTwoRows !== false; // default is true

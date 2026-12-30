@@ -211,7 +211,9 @@ export function usePreview({ service, groupName, on, target }) {
   const [open, setOpen] = useState(null); // "click" or "hover"
   const card = useRef(null);
   const timer = useRef(null);
-  const mode = on && active && !editing && service.widgets?.length > 0 ? appearance.preview : "off";
+  // Without the window there is nowhere else to show the rest, so the tile keeps everything.
+  const basic = on && active && service.widgets?.length > 0 && appearance.preview !== "off";
+  const mode = basic && !editing ? appearance.preview : "off";
   const close = useCallback(() => setOpen(null), []);
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -223,9 +225,10 @@ export function usePreview({ service, groupName, on, target }) {
     return () => window.removeEventListener(PREVIEW, show);
   }, [mode, groupName, service.name]);
 
-  if (mode === "off") return { card: { ref: card }, short: false, parts: null };
+  if (mode === "off") return { card: { ref: card }, short: false, basic, parts: null };
   return {
     short: true,
+    basic,
     card: {
       ref: card,
       onClick: (event) => {

@@ -15,21 +15,19 @@ describe("utils/widget-fields", () => {
     expect(service).toEqual({ name: "Example", widget: { type: "example" } });
   });
 
-  it("treats an explicitly empty fields list as unset", () => {
+  it("keeps an explicitly empty fields list", () => {
     const service = { widget: { type: "example", fields: [] } };
 
-    const normalizedService = withWidgetFields(service, ["one", "two"]);
-
-    expect(normalizedService.widget.fields).toEqual(["one", "two"]);
+    expect(withWidgetFields(service, ["one", "two"]).widget.fields).toEqual([]);
   });
 
-  it("copies and limits configured fields", () => {
-    const service = { widget: { type: "example", fields: ["one", "two", "three"] } };
+  it("copies all configured fields, however many there are", () => {
+    const service = { widget: { type: "example", fields: ["one", "two", "three", "four", "five"] } };
 
-    const normalizedService = withWidgetFields(service, ["default"], 2);
+    const normalizedService = withWidgetFields(service, ["default"]);
 
-    expect(normalizedService.widget.fields).toEqual(["one", "two"]);
+    expect(normalizedService.widget.fields).toEqual(["one", "two", "three", "four", "five"]);
     expect(normalizedService.widget.fields).not.toBe(service.widget.fields);
-    expect(service.widget.fields).toEqual(["one", "two", "three"]);
+    expect(service.widget.fields).toHaveLength(5);
   });
 });

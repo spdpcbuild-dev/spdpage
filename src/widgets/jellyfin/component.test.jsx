@@ -90,7 +90,7 @@ describe("widgets/jellyfin/component", () => {
     expect(screen.getByText(/01:00/)).toBeInTheDocument();
   });
 
-  it("renders the optional albums field and caps configured fields at four", () => {
+  it("renders the optional albums field beside all the others", () => {
     useWidgetAPI
       .mockReturnValueOnce({ data: [], error: undefined, mutate: vi.fn() }) // sessions
       .mockReturnValueOnce({
@@ -112,6 +112,6 @@ describe("widgets/jellyfin/component", () => {
     expect(service.widget.fields).toEqual(["movies", "series", "episodes", "albums", "songs"]);
     expect(screen.getByText("jellyfin.albums")).toBeInTheDocument();
     expect(screen.getByText("5")).toBeInTheDocument();
-    expect(screen.queryByText("jellyfin.songs")).not.toBeInTheDocument();
+    expect(screen.getByText("jellyfin.songs")).toBeInTheDocument();
   });
 });

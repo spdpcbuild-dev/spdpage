@@ -9,8 +9,6 @@ Find your API key from inside Stash at `Settings > Security > API Key`. Note tha
 
 Allowed fields: `["scenes", "scenesPlayed", "playCount", "playDuration", "sceneSize", "sceneDuration", "images", "imageSize", "galleries", "performers", "studios", "movies", "tags", "oCount"]`.
 
-If more than 4 fields are provided, only the first 4 are displayed.
-
 ```yaml
 widget:
   type: stash

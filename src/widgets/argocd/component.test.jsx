@@ -19,14 +19,14 @@ describe("widgets/argocd/component", () => {
     vi.clearAllMocks();
   });
 
-  it("defaults and truncates widget.fields to 4 and renders placeholders while loading", () => {
+  it("keeps all chosen fields and renders placeholders while loading", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
 
-    const service = { widget: { type: "argocd", fields: ["apps", "synced", "outOfSync", "healthy", "extra"] } };
+    const service = { widget: { type: "argocd", fields: ["apps", "synced", "outOfSync", "healthy", "degraded"] } };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
-    expect(service.widget.fields).toEqual(["apps", "synced", "outOfSync", "healthy", "extra"]);
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(service.widget.fields).toEqual(["apps", "synced", "outOfSync", "healthy", "degraded"]);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(5);
     expect(screen.getByText("argocd.apps")).toBeInTheDocument();
     expect(screen.getByText("argocd.synced")).toBeInTheDocument();
     expect(screen.getByText("argocd.outOfSync")).toBeInTheDocument();

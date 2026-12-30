@@ -1,12 +1,10 @@
-export default function withWidgetFields(service, defaultFields, maxFields = 4) {
-  const configuredFields = service.widget.fields;
-  const fields = (configuredFields?.length ? configuredFields : defaultFields).slice(0, maxFields);
-
+// The fields chosen for a widget, or its usual ones when nothing was chosen. An empty list means that no field is wanted.
+export default function withWidgetFields(service, defaultFields) {
   return {
     ...service,
     widget: {
       ...service.widget,
-      fields,
+      fields: [...(service.widget.fields ?? defaultFields)],
     },
   };
 }

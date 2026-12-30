@@ -531,7 +531,7 @@ export function cleanServiceGroups(groups) {
           if (systemId) widget.systemId = systemId;
         }
 
-        if (String(extended) === "true") widget.extended = true;
+        if (extended !== undefined) widget.extended = String(extended) === "true";
 
         if (type === "dozzle") {
           if (list) widget.list = list;

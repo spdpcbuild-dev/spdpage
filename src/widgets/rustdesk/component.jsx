@@ -3,6 +3,7 @@ import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 import { Rows } from "spdpage/extended/rows";
 
+import { useBasic } from "spdpage/extended/full";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 
@@ -10,6 +11,7 @@ const FIELDS = ["online", "offline", "devices", "relay"];
 
 export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
+  const basic = useBasic();
   const service = withWidgetFields(configuredService, FIELDS);
   const { data, error } = useWidgetAPI(service.widget, "summary", undefined, { refreshInterval: 20000 });
   if (error) return <Container service={service} error={error} />;
@@ -31,7 +33,7 @@ export default function Component({ service: configuredService }) {
           <Block key={field} label={`rustdesk.${field}`} value={values?.[field]} />
         ))}
       </Container>
-      {data && (
+      {!basic && data && (
         <Rows
           title={t("rustdesk.list")}
           rows={data.list.map((item) => ({

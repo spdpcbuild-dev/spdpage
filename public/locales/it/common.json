@@ -764,6 +764,7 @@
         "storage": "Archiviazione"
     },
     "uptimekuma": {
+        "noIncident": "Nessuno",
         "up": "Siti On",
         "down": "Siti Down",
         "uptime": "Tempo di attività",

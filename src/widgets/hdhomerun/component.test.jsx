@@ -34,7 +34,7 @@ describe("widgets/hdhomerun/component", () => {
     expect(screen.getAllByText("-")).toHaveLength(2);
   });
 
-  it("caps widget.fields at 4 and filters blocks accordingly", () => {
+  it("shows every chosen field and only those", () => {
     useWidgetAPI
       .mockReturnValueOnce({
         data: [{ HD: 1 }, { HD: 0 }, { HD: 1 }],
@@ -59,12 +59,12 @@ describe("widgets/hdhomerun/component", () => {
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expect(service.widget.fields).toEqual(["channels", "hd", "tunerCount", "channelNumber", "signalStrength"]);
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(5);
     expect(screen.getByText("hdhomerun.channels")).toBeInTheDocument();
     expect(screen.getByText("hdhomerun.hd")).toBeInTheDocument();
     expect(screen.getByText("hdhomerun.tunerCount")).toBeInTheDocument();
     expect(screen.getByText("hdhomerun.channelNumber")).toBeInTheDocument();
-    expect(screen.queryByText("hdhomerun.signalStrength")).toBeNull();
+    expect(screen.getByText("hdhomerun.signalStrength")).toBeInTheDocument();
 
     expectBlockValue(container, "hdhomerun.channels", 3);
     expectBlockValue(container, "hdhomerun.hd", 2);

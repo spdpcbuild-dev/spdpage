@@ -14,3 +14,21 @@ export const extendedTypes = [
   "jellyseerr",
 ];
 export const hasExtended = (type) => extendedTypes.includes(type);
+
+// Widgets of SPDpage with lists of their own. They are extended until this is switched off.
+const withLists = [
+  "battlenet",
+  "dozzle",
+  "gog",
+  "nintendo",
+  "psn",
+  "retroachievements",
+  "riot",
+  "rustdesk",
+  "steam",
+  "wargaming",
+  "xbox",
+];
+export const hasLists = (type) => withLists.includes(type);
+export const isExtended = ({ type, extended }) =>
+  extended === undefined || extended === "" ? hasLists(type) : String(extended) === "true";

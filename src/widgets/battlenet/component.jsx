@@ -63,7 +63,7 @@ export default function Component({ service: configuredService }) {
   const { widget } = configuredService;
   const service = {
     ...configuredService,
-    widget: { ...widget, fields: numbersFor(data?.game, widget.fields, data?.numbers) },
+    widget: { ...widget, fields: numbersFor(data?.game, widget.fields) },
   };
   if (error) return <Container service={service} error={error} />;
 

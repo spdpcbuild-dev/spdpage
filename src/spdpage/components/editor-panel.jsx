@@ -18,6 +18,7 @@ import {
 import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
+import { hasExtended, hasLists, isExtended } from "../extended/kinds";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
@@ -29,14 +30,13 @@ import { sectionIcons, suggestIcons } from "../section-icons";
 import useText from "../text";
 import { widgetChoiceLabel, widgetFieldLabel, widgetHelpText, widgetOptionLabel } from "../widget-localization";
 import widgetOptions from "../widget-options.json";
+import { fieldsOf, shownOf } from "../widget-shown";
 
 import Access from "./access";
 import { BooleanField, Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
 import useMovePanel from "./move-panel";
 import SortForm from "./sort-form";
 import Toggle from "./toggle";
-
-import { FIELDS, playerOf } from "widgets/battlenet/player";
 
 const json = (method, body) => ({
   method,
@@ -477,9 +477,17 @@ function WidgetFields({ widget, onChange }) {
   const { t } = useTranslation();
   const known = widgetOptions[widget.type];
   const added = integrations[widget.type];
-  const names = (known?.options ?? []).filter((option) => option.kind !== "yaml");
-  const others = Object.keys(widget.values).filter((name) => !names.some((option) => option.name === name));
+  const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && name !== "extended");
+  const others = Object.keys(widget.values).filter(
+    (name) => name !== "extended" && !names.some((option) => option.name === name),
+  );
   const set = (name, value) => onChange({ ...widget, values: { ...widget.values, [name]: value } });
+  const { appearance } = useAppearance();
+  const offered = known && widget.fields !== undefined ? fieldsOf(widget, known) : [];
+  const shown = known ? shownOf(widget, known).filter((name) => offered.includes(name)) : [];
+  const extended = isExtended({ type: widget.type, extended: widget.values.extended });
+  const windowed = appearance.preview !== "off";
+  const more = hasExtended(widget.type) || hasLists(widget.type);
   const examples = (known?.options ?? []).filter((option) => option.kind === "yaml").map((option) => option.name);
 
   return (
@@ -510,16 +518,6 @@ function WidgetFields({ widget, onChange }) {
             <SecretField key={option.name} label={label} value={value} onChange={(next) => set(option.name, next)} />
           );
         }
-        if (option.name === "extended")
-          return (
-            <Toggle
-              key={option.name}
-              checked={value === "true"}
-              onChange={(next) => set(option.name, next ? "true" : "")}
-            >
-              {text("look_more")}
-            </Toggle>
-          );
         if (option.kind === "boolean")
           return (
             <BooleanField key={option.name} label={label} value={value} onChange={(next) => set(option.name, next)} />
@@ -551,19 +549,32 @@ function WidgetFields({ widget, onChange }) {
           />
         );
       })}
-      {known?.fields.length > 0 && widget.fields !== undefined && (
+      {more && (
+        <div>
+          <Toggle
+            checked={extended}
+            onChange={(next) => set("extended", next ? "true" : hasLists(widget.type) ? "false" : "")}
+          >
+            {text("look_more")}
+          </Toggle>
+          <p className="sp-hint">{text(extended || !windowed ? "look_moreOn" : "look_moreOff")}</p>
+        </div>
+      )}
+      {offered.length > 0 && (
         <fieldset>
           <legend>{text("fields")}</legend>
           <p className="sp-hint">{text("fieldsHelp")}</p>
           <div className="sp-checks">
-            {fieldsOf(widget, known).map((name) => (
+            {offered.map((name) => (
               <Toggle
                 key={name}
-                checked={(widget.fields ?? []).includes(name)}
-                onChange={(next) => {
-                  const current = widget.fields ?? [];
-                  onChange({ ...widget, fields: next ? [...current, name] : current.filter((item) => item !== name) });
-                }}
+                checked={shown.includes(name)}
+                onChange={(next) =>
+                  onChange({
+                    ...widget,
+                    fields: offered.filter((other) => (other === name ? next : shown.includes(other))),
+                  })
+                }
               >
                 {widgetFieldLabel(t, widget.type, name, widget.values)}
               </Toggle>
@@ -572,7 +583,7 @@ function WidgetFields({ widget, onChange }) {
         </fieldset>
       )}
       <TextArea
-        label={text("more")}
+        label={text("moreWidget")}
         value={widget.extra}
         help={examples.map((name) => widgetOptionLabel(name, text.language)).join(", ")}
         onChange={(extra) => onChange({ ...widget, extra })}
@@ -593,11 +604,7 @@ function WidgetFields({ widget, onChange }) {
   );
 }
 
-// Battle.net has other numbers in each game, so the form offers those of the player written above.
-const fieldsOf = ({ type, values }, known) =>
-  (type === "battlenet" && FIELDS[playerOf(values.player)?.game]) || known.fields;
-
-const emptyWidget = { type: "", values: {}, fields: [], extra: "" };
+const emptyWidget = { type: "", values: {}, fields: null, extra: "" };
 
 function EntryForm({ kind, groupLabel, fields }) {
   const text = useText();
@@ -716,7 +723,7 @@ function EntryForm({ kind, groupLabel, fields }) {
           onChange={set("siteMonitor")}
         />
       )}
-      <TextArea label={text("more")} value={extra} onChange={setExtra} />
+      <TextArea label={text(kind === "services" ? "moreTile" : "more")} value={extra} onChange={setExtra} />
       <SaveRow
         busy={busy}
         onDelete={
@@ -757,7 +764,16 @@ function GroupForm() {
         event.preventDefault();
         const title = name.trim();
         if (title !== entry.name || lookChanged) {
-          if (!(await run({ action: "rename", kind, path: entry.path, name: title, values: lookChanged ? values : undefined }))) return;
+          if (
+            !(await run({
+              action: "rename",
+              kind,
+              path: entry.path,
+              name: title,
+              values: lookChanged ? values : undefined,
+            }))
+          )
+            return;
         }
         if (kind === "bookmarks" && title !== entry.name && appearance.menuOrder) {
           change({ menuOrder: renamedInMenu(appearance.menuOrder, entry.name, title) });

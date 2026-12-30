@@ -4,6 +4,8 @@ import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 import { useState } from "react";
 
+import { useBasic } from "../extended/full";
+
 function Picture({ src, name, round }) {
   const [broken, setBroken] = useState(null);
   return src && broken !== src ? (
@@ -70,6 +72,7 @@ export default function GamingTile({
 }) {
   const { t } = useTranslation();
   const hours = useHours(texts);
+  const basic = useBasic();
   const pictures = data?.games?.some(({ image }) => image);
   const newKey = (
     <a href={keyPage} target="_blank" rel="noreferrer">
@@ -97,25 +100,9 @@ export default function GamingTile({
           <Block key={field} label={`${texts}.${field}`} value={values?.[field]} />
         ))}
       </Container>
-      {children}
-      {data?.people && (
-        <>
-          <h4>{t(`${texts}.${peopleTitle}`)}</h4>
-          {data.people.list.length > 0 ? (
-            <ul>
-              {data.people.list.map((person) => (
-                <Person key={person.id ?? person.name} person={person} texts={texts} />
-              ))}
-            </ul>
-          ) : (
-            <p className="gaming-nobody">{t(`${texts}.nobody`)}</p>
-          )}
-          {data.people.unknown.length > 0 && (
-            <p className="gaming-note">{t(`${texts}.unknown`, { names: data.people.unknown.join(", ") })}</p>
-          )}
-        </>
-      )}
-      {data?.games.length > 0 && (
+      {/* What every network has comes first, so the lines of tiles beside each other agree */}
+      {!basic && children}
+      {!basic && data?.games.length > 0 && (
         <>
           <h4>{t(`${texts}.${gamesTitle}`)}</h4>
           <ul>
@@ -132,6 +119,23 @@ export default function GamingTile({
               </li>
             ))}
           </ul>
+        </>
+      )}
+      {!basic && data?.people && (
+        <>
+          <h4>{t(`${texts}.${peopleTitle}`)}</h4>
+          {data.people.list.length > 0 ? (
+            <ul>
+              {data.people.list.map((person) => (
+                <Person key={person.id ?? person.name} person={person} texts={texts} />
+              ))}
+            </ul>
+          ) : (
+            <p className="gaming-nobody">{t(`${texts}.nobody`)}</p>
+          )}
+          {data.people.unknown.length > 0 && (
+            <p className="gaming-note">{t(`${texts}.unknown`, { names: data.people.unknown.join(", ") })}</p>
+          )}
         </>
       )}
       {Number.isFinite(data?.keyDays) && data.keyDays <= 7 && (

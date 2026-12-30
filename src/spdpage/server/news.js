@@ -1,5 +1,6 @@
 // What happened since a visit: breaks that are over, films and episodes that came, disks that filled up and newer
-// versions. Breaks of hosts and sizes of disks are kept in config/spdpage/news.json for 30 days.
+// versions. Sizes of disks are kept in config/spdpage/news.json for 30 days. Breaks of hosts are not told here: when the
+// program that watches the hosts stops for a while, they look the same.
 import { join } from "path";
 
 import { json, keep } from "spdpage/extended/ask";
@@ -17,9 +18,9 @@ const SHORT = 2 * MINUTE; // a break shorter than this is no news
 const state = () =>
   shared("news", () => {
     const saved = readJson(FILE);
-    return { disks: saved?.disks ?? {}, breaks: saved?.breaks ?? [], down: saved?.down ?? {} };
+    return { disks: saved?.disks ?? {} };
   });
-const save = ({ disks, breaks, down }) => writeAtomic(FILE, JSON.stringify({ disks, breaks, down }));
+const save = ({ disks }) => writeAtomic(FILE, JSON.stringify({ disks }));
 
 const nameOf = (host) => host.name || "SPDpage";
 
@@ -45,27 +46,10 @@ export function recordDisks(hosts, now = Date.now()) {
   save(data);
 }
 
-export function watchHostBreaks(hosts, now = Date.now()) {
-  const data = state();
-  let changed = false;
-  hosts.forEach((host) => {
-    const name = nameOf(host);
-    if (!host.online && !data.down[name]) data.down[name] = now;
-    else if (host.online && data.down[name]) {
-      data.breaks.push([name, data.down[name], now]);
-      delete data.down[name];
-    } else return;
-    changed = true;
-  });
-  if (!changed) return;
-  data.breaks = data.breaks.filter(([, , to]) => to > now - KEEP);
-  save(data);
-}
-
 const together = (list) => {
   const groups = Map.groupBy(
     list.filter(({ from, to }) => to - from >= SHORT),
-    ({ host, group, name }) => JSON.stringify([host, group, name]),
+    ({ group, name }) => JSON.stringify([group, name]),
   );
   return [...groups.values()].map((all) => ({
     kind: "breaks",
@@ -123,12 +107,7 @@ export async function newsSince(since, hosts, now = Date.now()) {
     const tiles = await tilesWithWidgets();
     news.push(...(await Promise.all(tiles.map((tile) => arrived(tile, from).catch(() => [])))).flat());
   }
-  if (about.includes("breaks")) {
-    const ofHosts = state()
-      .breaks.filter(([, , to]) => to > from)
-      .map(([host, start, to]) => ({ host, from: start, to }));
-    news.push(...together([...breaksSince(from), ...ofHosts]));
-  }
+  if (about.includes("breaks")) news.push(...together(breaksSince(from)));
   if (about.includes("disks")) news.push(...diskNews(hosts ?? [], from));
   if (about.includes("updates")) {
     Object.entries(publicUpdates())

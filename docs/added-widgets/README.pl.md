@@ -71,7 +71,7 @@ Dane na zrzutach są zmyślone.
 | [Powiadomienia](../integrations.pl.md#powiadomienia)                   | ntfy, Discord lub Telegram, o hostach, temperaturach i dyskach |
 | [Strony dla domowników](../integrations.pl.md#strony-dla-domowników)   | prosta strona pod własnym adresem, z dużymi kaflami do wyboru  |
 
-**Rozszerzony wygląd** to widget z Homepage, który pokazuje więcej. Włącza go jedna linia, `extended: true`, albo **Wygląd kafla** w formularzu skrótu. Oryginalny Homepage pomija tę linię, więc te same pliki działają w obu.
+**Rozszerzony wygląd** to widget z Homepage, który pokazuje więcej. Włącza go jedna linia, `extended: true`, albo **Rozszerzony** w formularzu skrótu. Oryginalny Homepage pomija tę linię, więc te same pliki działają w obu.
 
 Obrazki przechodzą przez serwer, więc klucze nigdy nie trafiają do przeglądarki. Tytuły i zdjęcia widzi każdy, kto może otworzyć stronę.
 
@@ -113,7 +113,7 @@ Te same kroki dla każdego widgetu poniżej:
 2. Otwórz sekcję i wybierz skrót albo naciśnij **Dodaj skrót**.
 3. Wpisz nazwę i adres. **Dobierz ikonę** znajdzie ikonę sama.
 4. W polu **Widget** wybierz ten, którego potrzebujesz. Pod spodem pojawią się jego pola, podpowiedź, skąd wziąć klucz, i link do tej strony.
-5. W **Pokazywane dane** zaznacz do czterech liczb. Gdy nic nie zaznaczysz, widget pokaże swoje zwykłe.
+5. W **Pokazywane dane** włącz liczby, które chcesz widzieć. Kafel pokazuje wszystkie włączone, bez limitu; na początku włączone są zwykłe dla danego widgetu.
 6. Naciśnij **Zapisz**.
 
 **Gdy nie działa:** adres musi być osiągalny z kontenera SPDpage, więc wpisz adres serwera w sieci, a nie `localhost`. Klucze zostają na serwerze; zapisany klucz widać tylko jako **Zapisane** i można go zmienić, ale nie odczytać. **Cofnij ostatnią zmianę** pod ołówkiem cofa każdą zmianę kafli.

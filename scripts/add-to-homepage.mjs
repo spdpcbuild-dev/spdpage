@@ -44,7 +44,15 @@ function edit(path, place, added, { before = false } = {}) {
 const widgets = wanted.filter((name) => name !== "extended");
 const extended = wanted.includes("extended");
 
-for (const path of ["gaming", "extended/rows.jsx", "defaults.js", "own-theme.js", "menu-order.js", "server/store.js"]) {
+for (const path of [
+  "gaming",
+  "extended/rows.jsx",
+  "extended/full.js",
+  "defaults.js",
+  "own-theme.js",
+  "menu-order.js",
+  "server/store.js",
+]) {
   copy(`src/spdpage/${path}`);
 }
 if (wanted.includes("psn")) {

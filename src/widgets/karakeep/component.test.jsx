@@ -32,14 +32,14 @@ describe("widgets/karakeep/component", () => {
     expect(screen.queryByText("karakeep.tags")).toBeNull();
   });
 
-  it("caps widget.fields at 4 entries", () => {
+  it("shows every chosen field", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
 
     const service = { widget: { type: "karakeep", fields: ["tags", "lists", "bookmarks", "favorites", "archived"] } };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expect(service.widget.fields).toEqual(["tags", "lists", "bookmarks", "favorites", "archived"]);
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(5);
     expect(screen.getByText("karakeep.tags")).toBeInTheDocument();
     expect(screen.getByText("karakeep.lists")).toBeInTheDocument();
   });

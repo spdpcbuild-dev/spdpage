@@ -141,7 +141,7 @@ describe("widgets/ntfy/component", () => {
     expectBlockValue(container, "ntfy.priority", "ntfy.urgent");
   });
 
-  it("caps visible blocks at 4 when more than 4 fields are configured", () => {
+  it("shows every chosen field", () => {
     useWidgetAPI.mockImplementation(() => ({
       data: {
         title: "Alert",
@@ -164,7 +164,7 @@ describe("widgets/ntfy/component", () => {
 
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
-    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(5);
   });
 
   it("falls back to default priority label when priority is out of range", () => {

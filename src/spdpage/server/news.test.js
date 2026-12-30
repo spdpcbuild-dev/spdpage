@@ -56,8 +56,8 @@ afterEach(async () => {
 });
 
 describe("news", () => {
-  it("tells what came, how disks changed and which breaks are over", async () => {
-    const { newsSince, recordDisks, watchHostBreaks } = await import("./news");
+  it("tells what came and how disks changed, but not that a host could not be read", async () => {
+    const { newsSince, recordDisks } = await import("./news");
     answers["/sonarr/api/v3/history/since"] = [
       { eventType: "grabbed", episodeId: 9 },
       { eventType: "downloadFolderImported", episodeId: 1 },
@@ -65,22 +65,11 @@ describe("news", () => {
       { eventType: "downloadFolderImported", episodeId: 2 },
     ];
     recordDisks([host(500)], start);
-    watchHostBreaks([host(500, false)], start + 5 * MINUTE);
-    watchHostBreaks([host(500)], start + 17 * MINUTE);
-    // A restart of a minute is no news.
-    watchHostBreaks([host(500, false)], start + 30 * MINUTE);
-    watchHostBreaks([host(500)], start + 31 * MINUTE);
+    // Beszel deployed anew: for a few minutes nothing is known of the host.
+    recordDisks([host(500, false)], start + 5 * MINUTE);
     const news = await newsSince(start, [host(540)], start + 8 * HOUR);
     expect(news).toEqual([
       { kind: "downloads", group: "Media", name: "sonarr", what: "episodes", count: 2 },
-      {
-        kind: "breaks",
-        host: "Server",
-        from: start + 5 * MINUTE,
-        to: start + 17 * MINUTE,
-        count: 1,
-        minutes: 12,
-      },
       { kind: "disks", host: "Server", disk: "Films", more: 40 * GB, free: 460 * GB },
     ]);
     expect(await newsSince(start, [host(502)], start + 8 * HOUR)).not.toContainEqual(

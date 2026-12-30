@@ -20,7 +20,8 @@ export default function Component({ service }) {
       <Container service={service}>
         <Block label="strelaysrv.numActiveSessions" />
         <Block label="strelaysrv.numConnections" />
-        <Block label="strelaysrv.bytesProxied" />
+        <Block label="strelaysrv.dataRelayed" />
+        <Block label="strelaysrv.transferRate" />
       </Container>
     );
   }
