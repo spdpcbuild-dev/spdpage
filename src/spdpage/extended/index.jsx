@@ -3,6 +3,8 @@ import { useTranslation } from "next-i18next/pages";
 
 import useText from "../text";
 
+import { useFull } from "./full";
+import { hasExtended } from "./kinds";
 import { Library, Requests } from "./library-view";
 import { Rows } from "./rows";
 import { addressOf, Problem, useExtended } from "./use-extended";
@@ -73,6 +75,7 @@ const FOREVER = 8_640_000; // what qBittorrent says when it does not know
 function Downloads({ widget }) {
   const text = useText();
   const { t } = useTranslation();
+  const full = useFull();
   const { data } = useWidgetAPI(widget, "torrents");
   if (!Array.isArray(data)) return null;
   const active = data.filter(({ state }) => downloading.test(state)).sort((a, b) => b.dlspeed - a.dlspeed);
@@ -86,7 +89,7 @@ function Downloads({ widget }) {
       <Rows
         title={text("ext_downloads")}
         empty={text("ext_noDownloads")}
-        rows={[...active, ...queued].slice(0, 6).map((item) => ({
+        rows={[...active, ...queued].slice(0, full ? 200 : 6).map((item) => ({
           id: item.hash ?? item.name,
           name: item.name,
           note: [
@@ -104,7 +107,7 @@ function Downloads({ widget }) {
       />
       <Rows
         title={text("ext_done")}
-        rows={done.slice(0, 3).map((item) => ({
+        rows={done.slice(0, full ? 20 : 3).map((item) => ({
           id: item.hash ?? item.name,
           name: item.name,
           note: t("common.relativeDate", { value: item.completion_on * 1000 }),
@@ -180,7 +183,7 @@ const views = {
   jellyseerr: Requests,
 };
 
-export const hasExtended = (type) => Object.hasOwn(views, type);
+export { hasExtended };
 
 // What the extended look already shows is switched off in the widget above it.
 export const plainWidget = (widget) =>

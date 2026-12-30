@@ -4,7 +4,7 @@ import { createNetwork, mark } from "spdpage/gaming/reader";
 
 const network = createNetwork();
 export const { forget } = network;
-export const ITEMS = 6;
+export { ITEMS } from "./amounts";
 
 const ask = async (widget, path, { headers, body } = {}) =>
   askLocal(`${baseOf(widget.url)}${path}`, {

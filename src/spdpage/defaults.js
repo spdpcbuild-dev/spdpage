@@ -20,6 +20,16 @@ export const defaults = {
   headerRow: "split",
   status: "dot",
   attention: "show",
+  preview: "click",
+  uptime: "show",
+  // As a new monitor of Uptime Kuma has them, in seconds
+  uptimeEvery: 60,
+  uptimeRetries: 0,
+  uptimeRetryEvery: 60,
+  uptimeTimeout: 48,
+  news: "show",
+  newsAbout: ["downloads", "breaks", "disks", "updates"],
+  updates: "show",
   attentionAbout: ["apps", "widgets", "downloads", "requests", "offline", "temperature", "disk", "smart"],
   tiles: "fill",
   linksView: "small",
@@ -42,6 +52,10 @@ const choices = {
   diskSpace: ["used", "free"],
   status: ["hide", "dot", "time"],
   attention: ["show", "hide"],
+  preview: ["off", "click", "hover"], // the whole tile, when the one on the page is short
+  uptime: ["show", "hide"],
+  news: ["show", "hide"],
+  updates: ["show", "hide"],
   tiles: ["fill", "even"],
   linksView: ["small", "large", "single"],
   linksAlign: ["left", "center", "right"],
@@ -65,6 +79,17 @@ export const attentionKinds = [
   "disk",
   "smart",
 ];
+
+// What "Since the last visit" can tell.
+export const newsKinds = ["downloads", "breaks", "disks", "updates"];
+
+// Numbers about availability: the least and the most.
+export const uptimeLimits = {
+  uptimeEvery: [20, 3600],
+  uptimeRetries: [0, 10],
+  uptimeRetryEvery: [20, 3600],
+  uptimeTimeout: [1, 120],
+};
 
 const wallpaperPattern = /^(theme|config|none|builtin:[a-z0-9-]{1,40}|upload:[a-f0-9]{16}\.(jpg|png|webp))$/;
 export const idPattern = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -116,6 +141,10 @@ export function normalizeAppearance(input, base = defaults) {
     dim: clamp(source.dim ?? base.dim, 80, base.dim),
     hostsEvery: clamp(source.hostsEvery ?? base.hostsEvery, 10, base.hostsEvery),
   };
+  Object.entries(uptimeLimits).forEach(([key, [least, most]]) => {
+    result[key] = Math.max(least, clamp(source[key] ?? base[key], most, base[key]));
+  });
+  if (Array.isArray(source.newsAbout)) result.newsAbout = newsKinds.filter((kind) => source.newsAbout.includes(kind));
   if (source.styles !== undefined) result.styles = normalizeStyles(source.styles);
   if (typeof source.style === "string") result.style = source.style.trim().slice(0, 40);
   if (scales.includes(Number(source.scale))) result.scale = Number(source.scale);

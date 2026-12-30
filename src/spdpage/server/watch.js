@@ -6,7 +6,10 @@ import { checkBackup } from "spdpage/server/auto-backup";
 import { scanDiscovery } from "spdpage/server/discovery";
 import { readHosts } from "spdpage/server/hosts";
 import { record } from "spdpage/server/metrics";
+import { recordDisks, watchHostBreaks } from "spdpage/server/news";
 import { shared } from "spdpage/server/shared";
+import { checkUpdates } from "spdpage/server/updates";
+import { startUptime } from "spdpage/server/uptime";
 import createLogger from "utils/logger";
 
 const logger = createLogger("spdpage");
@@ -26,13 +29,17 @@ export async function round(now = Date.now()) {
   if (hosts) {
     await attempt("Saving the readings", () => record(hosts, now));
     await attempt("Problems of hosts", () => watchHosts(hosts, now));
+    await attempt("Sizes of the disks", () => recordDisks(hosts, now));
+    await attempt("Breaks of hosts", () => watchHostBreaks(hosts, now));
     await attempt("Notifications", () => checkAlerts(hosts, now));
   }
+  await attempt("Newer versions", () => checkUpdates(now));
   await attempt("Automatic backup", () => checkBackup(now));
   await attempt("Application discovery", () => scanDiscovery(now, { hosts }));
 }
 
 export function startWatch() {
+  startUptime();
   const watch = shared("watch", () => ({ timer: null, busy: false }));
   if (watch.timer) return;
   const run = async () => {

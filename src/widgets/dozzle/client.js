@@ -76,7 +76,7 @@ const order = ["unhealthy", "restarting", "dead", "paused", "stopped"];
 
 const pending = new Map();
 
-export async function readDozzle(widget) {
+export async function readDozzle(widget, rows = ROWS) {
   const read = reader(widget);
   const containers = (await read.containers()) ?? [];
   // Asking registries takes long, so the tile does not wait for it; the number comes with one of the next readings.
@@ -102,6 +102,10 @@ export async function readDozzle(widget) {
     .map((container) => ({ ...row(container), reason: reasonOf(container), since: container.finishedAt ?? null }))
     .filter(({ reason }) => reason)
     .sort((a, b) => order.indexOf(a.reason) - order.indexOf(b.reason) || a.name.localeCompare(b.name));
+  const versions = (container) => ({
+    from: outdated.get(container.id).currentVersion ?? null,
+    to: outdated.get(container.id).latestVersion ?? null,
+  });
   const fresh = present.filter(({ id: container }) => outdated.has(container));
   const busy = running
     .map((container) => ({ ...row(container), stats: latest(container.stats) }))
@@ -118,12 +122,15 @@ export async function readDozzle(widget) {
       total: present.length,
     },
     several: new Set(present.map(({ host }) => host)).size > 1,
-    troubled: troubled.slice(0, ROWS),
-    updates: fresh.slice(0, ROWS).map((container) => ({
-      ...row(container),
-      from: outdated.get(container.id).currentVersion ?? null,
-      to: outdated.get(container.id).latestVersion ?? null,
-    })),
+    troubled: troubled.slice(0, rows),
+    updates: fresh.slice(0, rows).map((container) => ({ ...row(container), ...versions(container) })),
+    // All of them, for who looks for newer versions of the applications on the page.
+    ...(rows === Infinity && {
+      containers: present.map((container) => {
+        const newer = outdated.has(container.id);
+        return { ...row(container), newer, ...(newer && versions(container)) };
+      }),
+    }),
     busy,
   };
 }

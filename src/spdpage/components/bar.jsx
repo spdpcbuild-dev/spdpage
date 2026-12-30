@@ -53,7 +53,7 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
             <MdSearch />
           </button>
         )}
-        {appearance.attention === "show" && <Attention hosts={hosts} />}
+        {(appearance.attention === "show" || appearance.news === "show") && <Attention hosts={hosts} />}
         {groups.length > 0 && view !== "large" && (
           <LinksMenu
             groups={groups}

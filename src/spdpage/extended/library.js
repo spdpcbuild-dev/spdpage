@@ -5,6 +5,7 @@ import { isStuck } from "./stuck";
 import { checked } from "spdpage/gaming/local";
 import { DAY, MINUTE, ReaderError, SECOND } from "spdpage/gaming/reader";
 
+const MANY = 50; // the page shows fewer, the window of the tile all of them
 const keyOf = (widget) => ({ "X-Api-Key": widget.key ?? "" });
 
 // "1.02:03:04" or "02:03:04", as .NET writes it
@@ -63,7 +64,7 @@ const collection = ({ version, include, queue: queueName, upcoming, days, pictur
         };
       });
       return {
-        downloads: list.sort((a, b) => states.indexOf(a.state) - states.indexOf(b.state)).slice(0, ITEMS),
+        downloads: list.sort((a, b) => states.indexOf(a.state) - states.indexOf(b.state)).slice(0, MANY),
         upcoming: (Array.isArray(calendar) ? calendar : [])
           .map((item) => ({ id: item.id, ready: Boolean(item.hasFile), ...upcoming(item, start) }))
           .filter(({ when }) => when)

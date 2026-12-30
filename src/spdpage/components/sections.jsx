@@ -40,6 +40,7 @@ function Tiles({ group, depth = 0 }) {
               key={[service.container, service.app, service.name].filter(Boolean).join("-")}
               service={service}
               groupName={group.name}
+              extras
             />
           ))}
         </ul>

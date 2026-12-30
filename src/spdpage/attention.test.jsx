@@ -2,22 +2,33 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { due, hostReports, remember, rowsOf, useWidgetAttention } from "./attention";
+import { due, hostReports, remember, rowsOf, useAttention, useWidgetAttention } from "./attention";
 import Attention from "./components/attention";
-import { attentionKinds, normalizeAppearance } from "./defaults";
+import { attentionKinds, newsKinds, normalizeAppearance } from "./defaults";
 
 const MINUTE = 60_000;
 const look = vi.hoisted(() => ({}));
+const told = vi.hoisted(() => ({}));
+vi.mock("swr", () => ({ default: (key) => ({ data: key?.includes("/news?") ? told : undefined }) }));
 vi.mock("./text", () => ({ default: () => Object.assign((key) => key, { language: "en" }) }));
 vi.mock("./context", () => ({ useAppearance: () => ({ active: true, appearance: look, alertMinutes: 30 }) }));
 beforeEach(() => {
   vi.useFakeTimers();
-  Object.assign(look, { attentionAbout: attentionKinds });
+  Object.assign(look, { attention: "show", attentionAbout: attentionKinds, news: "hide", newsAbout: newsKinds });
+  told.news = undefined;
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
 });
 afterEach(() => {
   cleanup();
   localStorage.clear();
   vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
 function Tile({ name, state, reasons, quiet }) {
@@ -52,6 +63,49 @@ describe("what needs attention", () => {
     wait(11);
     expect(mark()).toBeTruthy();
     rerender(page([{ name: "PSN", state: "ok" }]));
+    expect(mark()).toBeNull();
+  });
+
+  it("shows news since the last visit apart from what needs attention", () => {
+    look.news = "show";
+    localStorage.setItem("spdpage-visit", JSON.stringify({ seen: Date.now() - 300 * MINUTE }));
+    told.news = [
+      { kind: "downloads", group: "G", name: "Sonarr", what: "episodes", count: 3 },
+      { kind: "updates", group: "G", name: "Radarr", version: "5.2" },
+    ];
+    const { rerender } = render(page([]));
+    // News alone is quiet and has no pages to choose from.
+    expect(mark()).toBeNull();
+    const quiet = screen.getByRole("button", { name: "news: 2" });
+    expect(quiet.dataset.quiet).toBe("true");
+    fireEvent.click(quiet);
+    expect(screen.queryAllByRole("tab")).toHaveLength(0);
+    expect(screen.getByText("news_episodes: 3")).toBeTruthy();
+    fireEvent.click(quiet);
+
+    Element.prototype.scrollTo = vi.fn();
+    window.matchMedia = () => ({ matches: true });
+    rerender(page([requests(1)]));
+    fireEvent.click(mark());
+    expect(screen.getAllByRole("tab").map(({ ariaSelected }) => ariaSelected)).toEqual(["true", "false"]);
+    fireEvent.click(screen.getByRole("tab", { name: /^news/ }));
+    // The bin clears only the page in view.
+    fireEvent.click(screen.getByRole("button", { name: "attentionClear" }));
+    expect(screen.queryByText("newerVersion 5.2")).toBeNull();
+    expect(screen.getByText("Seerr")).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem("spdpage-visit")).cleared).toHaveLength(2);
+  });
+
+  it("clears the same trouble from every source at once", () => {
+    const Two = () => {
+      useAttention("site", "G", "App", true, [{ about: "apps", text: "diag_down" }]);
+      useAttention("uptime", "G", "App", true, [{ about: "apps", text: "diag_down", minutes: 40 }]);
+      return <Attention />;
+    };
+    render(<Two />);
+    fireEvent.click(mark());
+    fireEvent.click(screen.getByRole("button", { name: "attentionClear" }));
+    wait(60);
     expect(mark()).toBeNull();
   });
 

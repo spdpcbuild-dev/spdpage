@@ -9,6 +9,9 @@ import { SettingsContext } from "utils/contexts/settings";
 import ResolvedIcon from "./resolvedicon";
 import { getStoredProvider, searchProviders } from "./widgets/search/search";
 
+import useText from "spdpage/text";
+import { matches, useSearchPlaces } from "spdpage/search-places";
+
 const MOBILE_BUTTON_POSITIONS = {
   "top-left": "top-4 left-4",
   "top-right": "top-4 right-4",
@@ -26,8 +29,30 @@ function parseUrl(searchString) {
   }
 }
 
+// Groups of SPDpage in the order they are shown
+const groupOf = {
+  url: "url",
+  service: "service",
+  host: "host",
+  settings: "settings",
+  search: "web",
+  searchSuggestion: "web",
+};
+const groups = ["url", "service", "bookmark", "host", "settings", "web"];
+const groupNames = {
+  url: "searchWeb",
+  service: "attentionApps",
+  bookmark: "bookmarks",
+  host: "hosts",
+  settings: "settings",
+  web: "searchWeb",
+};
+const grouping = ({ type }) => groupOf[type] ?? "bookmark";
+const MOST = 8; // hosts and settings at once
+
 function getSearchResults({
   hideVisitURL,
+  places,
   searchDescriptions,
   searchProvider,
   searchString,
@@ -40,7 +65,10 @@ function getSearchResults({
 
   const results = servicesAndBookmarks.flatMap((result) => {
     const abbr = result.abbr?.toLowerCase();
-    const nameMatch = result.name.toLowerCase().includes(searchString) || abbr?.includes(searchString);
+    const nameMatch =
+      result.name.toLowerCase().includes(searchString) ||
+      abbr?.includes(searchString) ||
+      (places && matches(result.name, searchString) > 0);
     const descriptionMatch = searchDescriptions && result.description?.toLowerCase().includes(searchString);
 
     if (!nameMatch && !descriptionMatch) return [];
@@ -48,6 +76,16 @@ function getSearchResults({
   });
 
   results.sort((a, b) => b.priority - a.priority);
+
+  if (places) {
+    results.push(
+      ...places
+        .map((place) => ({ ...place, priority: matches(place.name, searchString) }))
+        .filter(({ priority }) => priority)
+        .sort((a, b) => b.priority - a.priority)
+        .slice(0, MOST),
+    );
+  }
 
   if (searchProvider) {
     results.push({
@@ -75,11 +113,20 @@ function getSearchResults({
     });
   }
 
-  return results;
+  return places ? results.sort((a, b) => groups.indexOf(grouping(a)) - groups.indexOf(grouping(b))) : results;
 }
 
-export default function QuickLaunch({ servicesAndBookmarks, searchString, setSearchString, isOpen, setSearching }) {
+export default function QuickLaunch({
+  servicesAndBookmarks,
+  searchString,
+  setSearchString,
+  isOpen,
+  setSearching,
+  hosts,
+}) {
   const { t } = useTranslation();
+  const text = useText();
+  const places = useSearchPlaces(hosts); // null outside the look of SPDpage
   const placeholder = usePlaceholder("Search", "searchHint");
 
   const { settings } = useContext(SettingsContext);
@@ -126,6 +173,10 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
 
   function openCurrentItem(newWindow, index = activeItemIndex) {
     const result = results[index];
+    if (result.run) {
+      result.run();
+      return;
+    }
     window.open(
       result.href,
       newWindow ? "_blank" : (result.target ?? searchProvider?.target ?? settings.target ?? "_blank"),
@@ -229,6 +280,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
 
   const results = getSearchResults({
     hideVisitURL,
+    places,
     searchDescriptions,
     searchProvider,
     searchString,
@@ -293,6 +345,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
           <div className="flex min-h-full min-w-full items-start justify-center text-center">
             <dialog
               open
+              data-spdpage={places ? true : undefined}
               className="mt-[10%] mx-auto min-w-[90%] max-w-[90%] md:min-w-[40%] md:max-w-[40%] rounded-md p-0 block font-medium text-theme-700 dark:text-theme-200 dark:hover:text-theme-300 shadow-md shadow-theme-900/10 dark:shadow-theme-900/20 bg-theme-50 dark:bg-theme-800"
             >
               <input
@@ -312,10 +365,14 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
               {results.length > 0 && (
                 <ul className="max-h-[60vh] overflow-y-auto m-2">
                   {results.map((r, i) => (
-                    <li key={[r.name, r.container, r.app, r.href].filter((s) => s).join("-")}>
+                    <li key={[r.key, r.name, r.container, r.app, r.href].filter((s) => s).join("-")}>
+                      {places && grouping(r) !== (results[i - 1] && grouping(results[i - 1])) && (
+                        <h3>{text(groupNames[grouping(r)])}</h3>
+                      )}
                       <button
                         type="button"
                         data-index={i}
+                        data-active={i === activeItemIndex}
                         onMouseEnter={handleItemHover}
                         onClick={handleItemClick}
                         onKeyDown={handleItemKeyDown}
@@ -325,6 +382,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
                         )}
                       >
                         <div className="flex flex-row items-center mr-4 pointer-events-none">
+                          {r.Icon && <r.Icon className="w-5 h-5 mr-4 shrink-0" aria-hidden="true" />}
                           {(r.icon || r.abbr) && (
                             <div className="w-5 text-xs mr-4">
                               {r.icon && <ResolvedIcon icon={r.icon} />}
@@ -350,14 +408,17 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
                             )}
                           </div>
                         </div>
-                        <div className="text-xs text-theme-600 font-bold pointer-events-none">
-                          {t(`quicklaunch.${r.type ? r.type.toLowerCase() : "bookmark"}`)}
-                        </div>
+                        {!places && (
+                          <div className="text-xs text-theme-600 font-bold pointer-events-none">
+                            {t(`quicklaunch.${r.type ? r.type.toLowerCase() : "bookmark"}`)}
+                          </div>
+                        )}
                       </button>
                     </li>
                   ))}
                 </ul>
               )}
+              {places && results.length > 0 && <p>{text("searchKeys")}</p>}
             </dialog>
           </div>
         </div>

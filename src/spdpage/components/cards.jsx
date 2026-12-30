@@ -1,4 +1,6 @@
 // The parts that the pages of the settings are made of.
+import { useState } from "react";
+
 import { useAppearance } from "../context";
 import useText from "../text";
 
@@ -38,6 +40,33 @@ export function Card({ label, hint, wide, sets = [], undoes = sets, form, childr
       </div>
       <div className="sp-control">{children}</div>
     </div>
+  );
+}
+
+// A number typed by hand: what is out of range is only a mark on the field and changes nothing.
+export function NumberField({ label, value, min, max, unit, onChange }) {
+  const [typed, setTyped] = useState(null);
+  const shown = typed ?? String(value);
+  const valid = (text) => /^\d+$/.test(text) && Number(text) >= min && Number(text) <= max;
+  return (
+    <label className="sp-number">
+      <span>{label}</span>
+      <input
+        type="number"
+        inputMode="numeric"
+        min={min}
+        max={max}
+        aria-label={label}
+        aria-invalid={!valid(shown)}
+        value={shown}
+        onBlur={() => setTyped(null)}
+        onChange={({ target }) => {
+          setTyped(target.value);
+          if (valid(target.value)) onChange(Number(target.value));
+        }}
+      />
+      <span>{unit}</span>
+    </label>
   );
 }
 

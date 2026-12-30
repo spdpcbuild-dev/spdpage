@@ -2,6 +2,8 @@ import classNames from "classnames";
 import ResolvedIcon from "components/resolvedicon";
 import { useTranslation } from "next-i18next/pages";
 import { useContext, useState } from "react";
+import { usePreview } from "spdpage/components/preview";
+import { TileState } from "spdpage/components/uptime";
 import { useAppearance } from "spdpage/context";
 import { SettingsContext } from "utils/contexts/settings";
 import Docker from "widgets/docker/component";
@@ -15,7 +17,9 @@ import SiteMonitor from "./site-monitor";
 import Status from "./status";
 import Widget from "./widget";
 
-export default function Item({ service, groupName, useEqualHeights, displayName }) {
+import { useTileState } from "spdpage/uptime";
+
+export default function Item({ service, groupName, useEqualHeights, displayName, extras = false }) {
   const { t } = useTranslation();
   const hasLink = service.href && service.href !== "#";
   const { settings } = useContext(SettingsContext);
@@ -29,6 +33,8 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
     active &&
     !(service.ping || service.siteMonitor || service.container || service.app || service.proxmoxNode) &&
     /^https?:\/\//i.test(service.href ?? "");
+  const { uptime, update } = useTileState(groupName, service.name, extras && service.widgets.length > 0);
+  const preview = usePreview({ service, groupName, on: extras, target: settings.target });
   const cardStyle =
     settings.cardStyle === "hairline"
       ? "shadow-xs inset-ring inset-ring-black/5 dark:inset-ring-white/5 hover:inset-ring-black/10 dark:hover:inset-ring-white/10"
@@ -50,7 +56,9 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
   return (
     <li key={service.name} id={service.id} className="service" data-name={service.name || ""}>
       <div
+        {...preview.card}
         className={classNames(
+          preview.short && "sp-short",
           settings.cardBlur !== undefined && `backdrop-blur${settings.cardBlur.length ? "-" : ""}${settings.cardBlur}`,
           useEqualHeights && "h-[calc(100%-0.5rem)]",
           cardStyle,
@@ -201,6 +209,8 @@ export default function Item({ service, groupName, useEqualHeights, displayName 
           </div>
         )}
 
+        <TileState group={groupName} name={service.name} uptime={uptime} update={update} />
+        {preview.parts}
         {service.widgets.map((widget) => (
           <Widget widget={widget} service={service} key={widget.index} />
         ))}

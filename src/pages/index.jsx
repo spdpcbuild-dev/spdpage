@@ -466,6 +466,7 @@ function Home({ initialSettings }) {
             setSearchString={setSearchString}
             isOpen={searching}
             setSearching={setSearching}
+            hosts={hosts}
           />
         )}
         {spdpage.available && (

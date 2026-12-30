@@ -1,5 +1,6 @@
 import { readers } from "spdpage/extended/readers";
 import { ReaderError } from "spdpage/gaming/reader";
+import { readChoices } from "spdpage/server/store";
 import { withAuth } from "utils/auth";
 import getServiceWidget from "utils/config/service-helpers";
 import createLogger from "utils/logger";
@@ -13,7 +14,7 @@ async function handler(req, res) {
   const { group, service, index, image } = req.query;
   const widget = await getServiceWidget(group, service, index);
   const reader = widget && Object.hasOwn(readers, widget.type) ? readers[widget.type] : null;
-  if (!reader || String(widget.extended) !== "true") return res.status(404).end();
+  if (!reader || (String(widget.extended) !== "true" && readChoices().preview === "off")) return res.status(404).end();
   try {
     if (image === undefined) {
       res.setHeader("Cache-Control", "no-store");

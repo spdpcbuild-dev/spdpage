@@ -76,6 +76,8 @@ The names and choices as they stand in the program, with the name of each in `ap
 - **Sections** (`layout`). One under another, or side by side. Choices: Rows `rows`, Columns `columns`. At first: Rows.
 - **Tiles in a section** (`tiles`). Whether the tiles stretch to the edge. Choices: Fill the full width `fill`, Equal width `even`. At first: Fill the full width.
 - **Status marks on tiles** (`status`). Green: the application answers, red: it does not, grey: it cannot be checked. Choices: Hide `hide`, Dot `dot`, Response time `time`. At first: Dot.
+- **Tile preview** (`preview`). The whole tile with its history, in a window of its width. On a phone it opens with a tap. Choices: Off `off`, On click `click`, On pointing `hover`. At first: On click.
+- **Availability** (`uptime`). Squares on tiles with a widget: each is one check. The server also checks while the page is closed. Choices: Show `show`, Hide `hide`. At first: Show.
 - **Search** (`searchPlace`). In one place only: beside the page name or in the row below it. Choices: Header widgets `row`, Beside the page name `name`, None `off`. At first: Header widgets.
 - **Search size** (`searchSize`). Icon only, or a field with the shortcut and the icon of your search engine. Choices: Icon `icon`, Small field `short`, Large field `large`, Full width `fill`. At first: Full width.
 - **Hosts** (`hosts`). Panel with charts, or the widgets of the original Homepage. Choices: Panel `panel`, Classic `classic`. At first: Panel.
@@ -87,6 +89,8 @@ The names and choices as they stand in the program, with the name of each in `ap
 ### Gear > Notification settings
 
 - **Needs attention** (`attention`). A glowing mark at the top of the page when a tile, host or disk has a problem; a click unfolds the list. Choices: Show `show`, Hide `hide`. At first: Show.
+- **Since the last visit** (`news`). What happened while you were away, on the second page of the notifications. Choices: Show `show`, Hide `hide`. At first: Show.
+- **Newer versions of applications** (`updates`). A mark on the tile. SPDpage only tells, it updates nothing. Choices: Show `show`, Hide `hide`. At first: Show.
 
 ### Edit > Bookmarks
 
@@ -131,6 +135,11 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 - A **Link** in the header (Homepage's `logo` widget) has a name, an address and an icon chosen like that of a shortcut. For a website its own picture is taken.
 - Many service widgets show where their API key comes from.
 - **Needs attention:** when something is wrong, an orange icon with softly glowing words appears at the top of the page, between the search and the bookmarks button. A click unfolds a shade like the one on a phone: a click on an entry takes you to the tile or host, the small bin beside it clears it, and the bin at the bottom clears all. A cleared entry comes back only when the problem ends and happens again, or when more requests wait; this is remembered in the browser. Applications and hosts are listed only after they have failed without a break for the time set in **Gear > Notification settings**: any number from 1 to 60 minutes, 15 at first. The same time is used for external notifications. Hosts are watched all the time, applications while the page is open, every 5 minutes. Disks, SMART and requests are shown at once. In **Gear > Notification settings** you also choose **Notification categories** (`attentionAbout`): shortcuts and containers, widgets, blocked downloads, requests, and for hosts separately: no answer, CPU, RAM, temperature, disk space and SMART. The CPU and RAM limits are those of the notifications. Tiles in folded sections are not read, so they are not on the list. Pages for the family do not have it.
+- **Availability on tiles:** each tile with a widget has a row of squares, one for each check: green works, red does not answer, yellow tries again, grey has no data. The server asks also while the page is closed, at first every 60 seconds with one try, as Uptime Kuma does. An application is asked at its own check (`siteMonitor` or `ping`), otherwise at its link, and when this container does not know that name, at the address of the widget. An answer up to 403 counts as working. In **Gear > Page layout** you can hide the squares, which also stops the checks, and set the interval (`uptimeEvery`, 20–3600 s), the tries before a failure (`uptimeRetries`, 0–10), the time between them (`uptimeRetryEvery`, 20–3600 s) and how long to wait for an answer (`uptimeTimeout`, 1–120 s).
+- **Tile preview:** the tile shows the beginning of its list, and its window shows all of it: availability of the last day and week, the numbers, whole lists, a newer version and recent breaks. The window is as wide as the tile, fits the screen and scrolls. In **Gear > Page layout** choose whether it opens on click, on pointing or not at all. Without it, extended tiles show their lists as before. A click on the name still opens the application.
+- **Newer versions:** a mark on the tile and what is new in its window. SPDpage asks every six hours and updates nothing. Sonarr, Radarr, Lidarr, Prowlarr, Seerr and Portainer tell it themselves. For other applications it takes what Dozzle says of their container, when there is a Dozzle tile and the container is certain: the one named in the shortcut, or the only one of the same name or kind.
+- **Since the last visit:** new episodes, films and albums, breaks of at least 2 minutes that are over, disks that changed by at least 0.5% and newer versions. It stands on a second page of the notifications, moved with a finger or with the names above, and never counts as needing attention. A visit ends after 30 minutes without the page in view; each browser remembers its own. **Gear > Notification settings** has the switch and the categories (`newsAbout`).
+- **Ctrl+K** finds applications, bookmarks, hosts and settings, with or without accents. Enter on a setting opens its page and marks it.
 - Tiles of Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer, Sonarr, Radarr, Lidarr and Seerr have a second look: **Look of the tile** > **Extended: lists and pictures**. What each one shows is in the [list of added widgets](added-widgets/README.md).
 - Services found through Docker labels or Kubernetes are not in the files, so they are edited where they are defined.
 
@@ -248,6 +257,9 @@ Everything is kept in `config/spdpage/`:
 - `pages.json`: pages for the family
 - `auto-backup.json`: when the backup is made by itself
 - `metrics.json`: readings for the charts
+- `uptime.json`: availability of applications and their breaks
+- `updates.json`: newer versions that were found
+- `news.json`: breaks of hosts and sizes of disks
 - `icons/`: pictures of linked pages and those from an import
 - `wallpapers/`: your own wallpapers
 - `backups/`: backups made by themselves

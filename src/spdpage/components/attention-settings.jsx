@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { request, useAppearance } from "../context";
-import { attentionKinds } from "../defaults";
+import { attentionKinds, newsKinds } from "../defaults";
 import useText from "../text";
 
 import { Card, Segments } from "./cards";
@@ -77,18 +77,15 @@ export default function AttentionSettings() {
   const text = useText();
   const { appearance, change } = useAppearance();
   if (appearance.theme === "classic") return <Delay />;
-  const { attention, attentionAbout: chosen } = appearance;
+  const { attention, attentionAbout: chosen, news, newsAbout, updates } = appearance;
+  const showHide = ["show", "hide"].map((id) => [id, text(`attention_${id}`)]);
   const toggle = (kind, next) =>
     change({ attentionAbout: attentionKinds.filter((id) => (id === kind ? next : chosen.includes(id))) });
   return (
     <>
       <Delay />
       <Card label={text("attention")} sets={["attention"]} hint={text("attentionHint")}>
-        <Segments
-          value={attention}
-          options={["show", "hide"].map((id) => [id, text(`attention_${id}`)])}
-          onChange={(next) => change({ attention: next })}
-        />
+        <Segments value={attention} options={showHide} onChange={(next) => change({ attention: next })} />
       </Card>
       {attention === "show" && (
         <>
@@ -106,6 +103,29 @@ export default function AttentionSettings() {
           </Card>
         </>
       )}
+      <Card label={text("news")} sets={["news"]} hint={text("newsHint")}>
+        <Segments value={news} options={showHide} onChange={(next) => change({ news: next })} />
+      </Card>
+      {news === "show" && (
+        <Card label={text("newsAbout")} sets={["newsAbout"]} wide>
+          <div className="sp-watched">
+            {newsKinds.map((kind) => (
+              <Toggle
+                key={kind}
+                checked={newsAbout.includes(kind)}
+                onChange={(next) =>
+                  change({ newsAbout: newsKinds.filter((id) => (id === kind ? next : newsAbout.includes(id))) })
+                }
+              >
+                {text(`newsAbout_${kind}`)}
+              </Toggle>
+            ))}
+          </div>
+        </Card>
+      )}
+      <Card label={text("updates")} sets={["updates"]} hint={text("updatesHint")}>
+        <Segments value={updates} options={showHide} onChange={(next) => change({ updates: next })} />
+      </Card>
     </>
   );
 }

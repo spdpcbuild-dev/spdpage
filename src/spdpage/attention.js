@@ -175,7 +175,12 @@ export function useAttentionRows(hosts, about, after) {
   const rows = useMemo(() => rowsOf(due(ledger, reports, { about, after })), [ledger, reports, about, after]);
   const clear = useCallback(
     (chosen) => {
-      const ids = new Set(chosen.flatMap(({ facts }) => facts));
+      // The same trouble can come from two sources, one of them a little later.
+      const known = reports.flatMap(({ facts }) => facts);
+      const same = ({ host, group, name, text }) => JSON.stringify([host, group, name, text]);
+      const listed = new Set(chosen.flatMap(({ facts }) => facts));
+      const words = new Set(known.filter(({ id }) => listed.has(id)).map(same));
+      const ids = new Set([...listed, ...known.filter((fact) => words.has(same(fact))).map(({ id }) => id)]);
       const values = new Map(reports.flatMap(({ facts }) => facts.map(({ id, value }) => [id, value])));
       const next = Object.entries(read()).map(([id, entry]) => {
         const value = values.get(id);

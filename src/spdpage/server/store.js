@@ -14,7 +14,7 @@ import { join } from "path";
 
 import { defaults, idPattern, normalizeAppearance } from "spdpage/defaults";
 import { normalizeOwn, ownFromCss } from "spdpage/own-theme";
-import { CONF_DIR } from "utils/config/config";
+import { CONF_DIR, getSettings } from "utils/config/config";
 import createLogger from "utils/logger";
 
 const logger = createLogger("spdpage");
@@ -123,6 +123,17 @@ export function configWallpaper(settings) {
   const background = settings?.background;
   const image = background && typeof background === "object" ? background.image : background;
   return typeof image === "string" && image ? image : null;
+}
+
+// Only the choices, for work that repeats every few seconds.
+export function readChoices() {
+  let preset;
+  try {
+    preset = getSettings()?.spdpage;
+  } catch {
+    // a damaged settings.yaml is reported elsewhere
+  }
+  return normalizeAppearance(readJson(APPEARANCE_FILE), normalizeAppearance(preset, defaults));
 }
 
 export function readAppearance(settings) {

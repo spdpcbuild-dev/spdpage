@@ -67,7 +67,7 @@ Wszystkie daty dotyczą 2027 roku.
 | 1.0.9  | Kreator i Portainer                | 13.04             | 23.04 | 28.04 | 08.05               | 49 dni         |
 | 1.1.0  | Jeden widok, koniec klasycznego    | 08.06             | 18.06 | 23.06 | 03.07               | 56 dni         |
 | 1.1.1  | Hosty i powiadomienia              | 27.07             | 06.08 | 11.08 | 21.08               | 49 dni         |
-| 1.1.2  | Kopie, szukanie i motywy           | 31.08             | 10.09 | 15.09 | 25.09               | 35 dni         |
+| 1.1.2  | Kopie i motywy                     | 31.08             | 10.09 | 15.09 | 25.09               | 35 dni         |
 | 1.1.3  | Dom i sieć na kaflach              | 05.10             | 15.10 | 20.10 | 30.10               | 35 dni         |
 | 1.2.0  | Konta domowników                   | 23.11             | 03.12 | 08.12 | 18.12               | 49 dni         |
 
@@ -320,6 +320,11 @@ Prace otwarte 30 grudnia 2026 na gałęzi dev, od wydanego 1.0.7 razem z jego po
 - [x] **Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr** (A22), na dev od 30 grudnia 2026: co się pobiera, co nadchodzi, prośby. Ten sam adres i klucz, przełącznik **Wygląd kafla** jak przy Plex. Sprawdzone na danych próbnych, odbiór na prawdziwych aplikacjach u właściciela.
 - [x] **Kontrolka stanu na kolejnych widgetach** (A23), na dev od 30 grudnia 2026: na czterech kaflach z A22, tą samą zasadą co PSN i Portainer. Na stronach domowników kontrolki się nie pokazują.
 - [x] **Wymaga uwagi** (A24), na dev od 30 grudnia 2026: pomarańczowa ikona „i” z gasnącym i rozświetlającym się napisem między wyszukiwarką a przyciskiem zakładek, na telefonie w prawym górnym rogu. Po kliknięciu zasobnik jak w Androidzie, z małym koszem przy pozycji i koszem do wyczyszczenia całości na środku dołu. Aplikacje i hosty dopiero po czasie wpisanym w minutach (1–60, na początku 15), wspólnym z powiadomieniami zewnętrznymi, sprawdzanie aplikacji co 5 minut. Osobne kategorie: skróty i kontenery, widgety, pobierania, prośby, a dla hostów każdy pomiar z osobna. Ustawienia są w Ustawieniach powiadomień.
+- [x] **Dostępność na kaflach** (A25), zakres dołożony przez właściciela 30 grudnia 2026: kwadraciki tylko na kaflach z widgetem, sprawdzanie na serwerze, domyślnie jak w Uptime Kuma (60 s, bez ponowień), z wyłącznikiem. Historia z doby i 7 dni.
+- [x] **Podgląd kafla** (A26): wyłączony, po kliknięciu lub po najechaniu, w szerokości kafla, dopasowany do ekranu, z przewijaniem.
+- [x] **Ctrl+K do wszystkiego** (A27), przesunięte z 1.1.2: aplikacje, zakładki, hosty i ustawienia.
+- [x] **Od ostatniej wizyty** (A28): druga strona centrum powiadomień, przesuwana palcem, nigdy jako „Wymaga uwagi”.
+- [x] **Nowsze wersje aplikacji** (A29): tylko aplikacje z widgetem, z ich własnej informacji lub z Dozzle. Bez zgadywania i bez aktualizowania.
 - [ ] Zamknięcie: sześć języków, strony widgetów EN i PL ze zrzutami, notatki wydania, telefon i komputer, pełny lint i testy.
 
 Widgety SPDorchestrator i śledzenia przesyłek nie mają ustalonej wersji i nie wchodzą do 1.0.8 bez decyzji właściciela.
@@ -350,10 +355,9 @@ Widgety SPDorchestrator i śledzenia przesyłek nie mają ustalonej wersji i nie
 - Wysyłać tylko przy zmianie potwierdzonego stanu, nie przy każdym odczycie. Deduplikacja i trwały stan po restarcie, ograniczenie częstotliwości, agregacja alertów zależnych od niedostępnego hosta, cisza nocna, kontrolowane ponawianie dostarczenia. Zachować istniejące ustawienia i test powiadomień. Nie zwiększać niepotrzebnie liczby zapytań API.
 - Odbiór: pojedynczy timeout bez alertu, trwała awaria i powrót po jednym alercie, błąd autoryzacji widgetu przy działającej aplikacji, awaria hosta bez lawiny alertów, restart bez duplikatów, cisza nocna, wyłączona kategoria i sześć języków.
 
-### 1.1.2 • Kopie, szukanie i motywy
+### 1.1.2 • Kopie i motywy
 
 - Automatyczna kopia konfiguracji także poza ten dysk.
-- Ctrl+K szuka w skrótach, hostach, notatkach i ustawieniach.
 - Eksport i import własnego motywu jednym plikiem.
 
 ### 1.1.3 • Dom i sieć na kaflach
@@ -471,6 +475,11 @@ Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplec
 | A22 | 1.0.8         | gotowe | interfejs | Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr. Na dev, odbiór u właściciela                                                                                                                                                                                                                                               |
 | A23 | 1.0.8         | gotowe | oba       | Kontrolka stanu na kaflach z A22                                                                                                                                                                                                                                                                                             |
 | A24 | 1.0.8         | gotowe | oba       | Znak „Wymaga uwagi” z listą i ustawieniami w powiadomieniach                                                                                                                                                                                                                                                                 |
+| A25 | 1.0.8         | gotowe | zaplecze  | Dostępność aplikacji: sprawdzanie na serwerze, kwadraciki, historia                                                                                                                                                                                                                                                          |
+| A26 | 1.0.8         | gotowe | interfejs | Podgląd kafla                                                                                                                                                                                                                                                                                                                |
+| A27 | 1.0.8         | gotowe | interfejs | Ctrl+K: aplikacje, zakładki, hosty, ustawienia                                                                                                                                                                                                                                                                               |
+| A28 | 1.0.8         | gotowe | oba       | Od ostatniej wizyty w centrum powiadomień                                                                                                                                                                                                                                                                                    |
+| A29 | 1.0.8         | gotowe | oba       | Nowsze wersje aplikacji z widgetem                                                                                                                                                                                                                                                                                           |
 | A09 | 1.0.9         | plan   | oba       | Portainer jako źródło: zaplecze. Podgląd propozycji i kreator: interfejs                                                                                                                                                                                                                                                     |
 | A06 | 1.1.0         | plan   | zaplecze  | Granice modułów i zderzenia z kodem Homepage                                                                                                                                                                                                                                                                                 |
 | A07 | bez wersji    | plan   | zaplecze  | Demo na GitHub Pages                                                                                                                                                                                                                                                                                                         |

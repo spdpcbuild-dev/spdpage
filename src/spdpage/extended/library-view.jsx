@@ -4,6 +4,8 @@ import { useTranslation } from "next-i18next/pages";
 import useClock from "../clock";
 import useText from "../text";
 
+import { ITEMS } from "./amounts";
+import { useFull } from "./full";
 import { Rows } from "./rows";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
@@ -21,6 +23,7 @@ export function Library({ widget }) {
   const text = useText();
   const { t } = useTranslation();
   const hours = useClock();
+  const full = useFull();
   const data = useExtended(widget, 15_000);
   if (!data) return null;
   if (data.problem) return <Problem reason={data.problem} />;
@@ -35,7 +38,7 @@ export function Library({ widget }) {
         title={text("ext_downloads")}
         empty={text("ext_noDownloads")}
         shape={shape}
-        rows={data.downloads.map((item) => ({
+        rows={(full ? data.downloads : data.downloads.slice(0, ITEMS)).map((item) => ({
           ...picture(item),
           dot: item.state === "stuck" && "bad",
           note:

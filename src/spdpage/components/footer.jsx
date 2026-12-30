@@ -64,7 +64,13 @@ export function SettingsButton() {
       >
         <MdSettings />
       </button>
-      {open && <AppearancePanel first={typeof open === "string" ? open : null} onClose={() => setOpen(false)} />}
+      {open && (
+        <AppearancePanel
+          key={String(open)}
+          first={typeof open === "string" ? open : null}
+          onClose={() => setOpen(false)}
+        />
+      )}
     </>
   );
 }

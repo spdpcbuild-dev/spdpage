@@ -1,0 +1,123 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import { usePreview } from "./preview";
+
+const look = vi.hoisted(() => ({ preview: "click", uptime: "show", updates: "show" }));
+const editor = vi.hoisted(() => ({ editing: false }));
+const widgets = vi.hoisted(() => []);
+vi.mock("../text", () => ({ default: () => Object.assign((key) => key, { language: "en" }) }));
+vi.mock("../context", () => ({ useAppearance: () => ({ active: true, appearance: look }) }));
+vi.mock("../editor-context", () => ({ useEditor: () => editor }));
+vi.mock("components/resolvedicon", () => ({ default: () => null }));
+vi.mock("components/services/widget", () => ({
+  default: function Widget({ widget }) {
+    widgets.push(widget);
+    return <p>whole {widget.type}</p>;
+  },
+}));
+const minute = 60_000;
+vi.mock("swr", () => ({
+  default: () => ({
+    data: {
+      uptime: {
+        beats: [
+          [0, 1, 5],
+          [minute, 0, null],
+        ],
+        day: 99.2,
+        week: null,
+        hours: [[0, 1]],
+        days: [[0, 3]],
+        breaks: [[0, 12 * minute]],
+      },
+      update: { from: "1.0", to: "1.1", changes: ["Faster"], link: "https://example.com/" },
+    },
+  }),
+}));
+
+function Tile() {
+  const service = { name: "Films", href: "http://films/", widgets: [{ index: 0, type: "radarr" }] };
+  const { card, parts, short } = usePreview({ service, groupName: "Media", on: true });
+  return (
+    <div data-testid="card" data-short={short} {...card}>
+      <a href="#films">Films</a>
+      <span>words</span>
+      {parts}
+    </div>
+  );
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+  Object.assign(look, { preview: "click" });
+  editor.editing = false;
+  widgets.length = 0;
+});
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+it("opens by a click beside the links and closes with Escape or a press elsewhere", () => {
+  render(<Tile />);
+  fireEvent.click(screen.getByText("Films"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(screen.getByText("words"));
+  const window_ = screen.getByRole("dialog", { name: "Films" });
+  expect(window_.textContent).toContain("whole radarr");
+  expect(window_.textContent).toContain("uptime_down");
+  expect(window_.textContent).toContain("99.2%");
+  expect(window_.textContent).toContain("newerVersion 1.1");
+  expect(window_.textContent).toContain("newsBreak 12 min");
+  expect(widgets.at(-1).extended).toBe(true);
+  // A press inside keeps it; it is not a click on the tile either.
+  fireEvent.pointerDown(screen.getByText("Faster"));
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "preview: Films" }));
+  fireEvent.pointerDown(document.body);
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("opens by pointing only after a moment, and not for a finger", () => {
+  look.preview = "hover";
+  render(<Tile />);
+  const card = screen.getByTestId("card");
+  const enter = (pointerType) => {
+    const event = new MouseEvent("pointerover", { bubbles: true });
+    Object.defineProperty(event, "pointerType", { value: pointerType });
+    fireEvent(card, event);
+  };
+  enter("touch");
+  act(() => vi.advanceTimersByTime(1000));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  enter("mouse");
+  act(() => vi.advanceTimersByTime(300));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  act(() => vi.advanceTimersByTime(300));
+  expect(screen.getByRole("dialog")).toBeTruthy();
+  fireEvent.pointerMove(document.body);
+  act(() => vi.advanceTimersByTime(400));
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("leaves the tile alone when it is switched off or the page is edited", () => {
+  look.preview = "off";
+  const { rerender } = render(<Tile />);
+  expect(screen.getByTestId("card").dataset.short).toBe("false");
+  look.preview = "click";
+  editor.editing = true;
+  rerender(<Tile />);
+  fireEvent.click(screen.getByText("words"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+});

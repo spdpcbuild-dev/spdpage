@@ -27,7 +27,7 @@ import {
 import useSWR from "swr";
 
 import { useAppearance } from "../context";
-import { lookKeys, lookOf, scales } from "../defaults";
+import { lookKeys, lookOf, scales, uptimeLimits } from "../defaults";
 import { useEditor } from "../editor-context";
 import { languageOptions } from "../forms";
 import useText from "../text";
@@ -37,7 +37,7 @@ import Access, { PasswordChange } from "./access";
 import AlertsView from "./alerts-view";
 import AttentionSettings from "./attention-settings";
 import BackupView from "./backup-view";
-import { Card, differs, Pick, Segments, Slider } from "./cards";
+import { Card, differs, NumberField, Pick, Segments, Slider } from "./cards";
 import DiagnosticsView from "./diagnostics-view";
 import DiscoveryView, { discoveryPendingKey, DiscoveryProposals, readPendingCount } from "./discovery-view";
 import { FamilyForm, FamilyList } from "./family-form";
@@ -522,6 +522,37 @@ export default function AppearancePanel({ first = null, onClose }) {
           onChange={(tiles) => change({ tiles })}
         />
       </Card>
+      <Card label={text("preview")} sets={["preview"]} hint={text("previewHint")}>
+        <Segments
+          value={appearance.preview}
+          options={["off", "click", "hover"].map((id) => [id, text(`preview_${id}`)])}
+          onChange={(preview) => change({ preview })}
+        />
+      </Card>
+      <Card label={text("availability")} sets={["uptime"]} hint={text("availabilityHint")}>
+        <Segments
+          value={appearance.uptime}
+          options={["show", "hide"].map((id) => [id, text(`attention_${id}`)])}
+          onChange={(uptime) => change({ uptime })}
+        />
+      </Card>
+      {appearance.uptime === "show" && (
+        <Card label={text("availabilityChecks")} sets={Object.keys(uptimeLimits)} hint={text("availabilityChecksHint")}>
+          <div className="sp-numbers">
+            {Object.entries(uptimeLimits).map(([name, [min, max]]) => (
+              <NumberField
+                key={name}
+                label={text(name)}
+                value={appearance[name]}
+                min={min}
+                max={max}
+                unit={name === "uptimeRetries" ? "" : "s"}
+                onChange={(value) => change({ [name]: value })}
+              />
+            ))}
+          </div>
+        </Card>
+      )}
       <Card label={text("status")} sets={["status"]} hint={text("statusHint")}>
         <Segments
           value={appearance.status}

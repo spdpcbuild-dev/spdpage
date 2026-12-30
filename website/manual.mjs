@@ -70,6 +70,8 @@ const places = [
   ["gear", "page_look", ["dim", "dim", "dimHint"], ["icons", "icons", "iconsHint", ""]],
   ["gear", "page_layout", ["scale", "scale", "scaleHint"], ["layout", "layout", "layoutHint", ""]],
   ["gear", "page_layout", ["tiles", "tiles", "tilesHint", "tiles_"], ["status", "status", "statusHint", "status_"]],
+  ["gear", "page_layout", ["preview", "preview", "previewHint", "preview_"]],
+  ["gear", "page_layout", ["uptime", "availability", "availabilityHint", "attention_"]],
   ["gear", "page_layout", ["searchPlace", "searchTop", "searchHintPlace", "place_"]],
   [
     "gear",
@@ -79,13 +81,27 @@ const places = [
   ],
   ["gear", "page_access", ["clock", "clock", "clockHint", "clock_"]],
   ["gear", "notificationSettings", ["attention", "attention", "attentionHint", "attention_"]],
+  ["gear", "notificationSettings", ["news", "news", "newsHint", "attention_"]],
+  ["gear", "notificationSettings", ["updates", "updates", "updatesHint", "attention_"]],
   ["edit", "bookmarks", ["bookmarks", "places", "", "links_"], ["linksView", "linksView", "", "links_"]],
   ["edit", "bookmarks", ["linksAlign", "linksAlign", "", "side_"], ["menuOpens", "menuOpens", "", "menuOpens_"]],
   ["edit", "hostsTitle", ["hostCharts", "chartView", "", { day: "lastDay", live: "chartLive" }]],
   ["edit", "hostsTitle", ["hostsEvery", "hostsEvery", "hostsEveryHint"], ["diskSpace", "diskSpace", "", "space_"]],
 ];
 // Kept in the same file, but not a setting with a list of choices; the manual describes them in its own words.
-const others = ["headerRow", "attentionAbout", "menuOrder", "linksKept", "styles", "style"];
+const others = [
+  "headerRow",
+  "attentionAbout",
+  "newsAbout",
+  "uptimeEvery",
+  "uptimeRetries",
+  "uptimeRetryEvery",
+  "uptimeTimeout",
+  "menuOrder",
+  "linksKept",
+  "styles",
+  "style",
+];
 
 const files = {
   "appearance.json": ["the look and the layout", "wygląd i układ"],
@@ -104,6 +120,9 @@ const files = {
   "pages.json": ["pages for the family", "strony dla domowników"],
   "auto-backup.json": ["when the backup is made by itself", "kiedy kopia robi się sama"],
   "metrics.json": ["readings for the charts", "pomiary do wykresów"],
+  "uptime.json": ["availability of applications and their breaks", "dostępność aplikacji i ich przerwy"],
+  "updates.json": ["newer versions that were found", "znalezione nowsze wersje"],
+  "news.json": ["breaks of hosts and sizes of disks", "przerwy hostów i zajętość dysków"],
   icons: ["pictures of linked pages and those from an import", "obrazki stron z linków i te z importu"],
   wallpapers: ["your own wallpapers", "własne tapety"],
   backups: ["backups made by themselves", "kopie zrobione automatycznie"],
