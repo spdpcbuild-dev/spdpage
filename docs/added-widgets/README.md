@@ -11,7 +11,7 @@ The data in the pictures is made up.
 
 **Groups:** [Game platforms](#game-platforms) · [Media and photos](#media-and-photos) · [Network and remote access](#network-and-remote-access) · [Servers, containers and backups](#servers-containers-and-backups) · [Hosts and disks](#hosts-and-disks) · [The page itself](#the-page-itself)
 
-**A–Z:** [Battle.net](battlenet.md) · [Beszel hosts](../integrations.md#beszel-hosts) · [Dozzle](dozzle.md) · [Drive health (SMART)](../integrations.md#drive-health-smart) · [Glances hosts](../integrations.md#glances-hosts) · [GOG](gog.md) · [HBM](hbm.md) · [Immich](immich.md) · [Jellyfin / Emby](jellyfin.md) · [League of Legends](riot.md) · [NetMap](netmap.md) · [Nintendo Switch](nintendo.md) · [Notifications](../integrations.md#notifications) · [Pages for the family](../integrations.md#pages-for-the-family) · [PlayStation Network](psn.md) · [Plex](plex.md) · [Portainer](portainer.md) · [qBittorrent](qbittorrent.md) · [RetroAchievements](retroachievements.md) · [RustDesk](rustdesk.md) · [Steam](steam.md) · [Wargaming](wargaming.md) · [Weather by town](../integrations.md#weather-by-town) · [Xbox](xbox.md)
+**A–Z:** [Battle.net](battlenet.md) · [Beszel hosts](../integrations.md#beszel-hosts) · [Dozzle](dozzle.md) · [Drive health (SMART)](../integrations.md#drive-health-smart) · [Glances hosts](../integrations.md#glances-hosts) · [GOG](gog.md) · [HBM](hbm.md) · [Immich](immich.md) · [Jellyfin / Emby](jellyfin.md) · [League of Legends](riot.md) · [Lidarr](lidarr.md) · [NetMap](netmap.md) · [Nintendo Switch](nintendo.md) · [Notifications](../integrations.md#notifications) · [Pages for the family](../integrations.md#pages-for-the-family) · [PlayStation Network](psn.md) · [Plex](plex.md) · [Portainer](portainer.md) · [qBittorrent](qbittorrent.md) · [Radarr](radarr.md) · [RetroAchievements](retroachievements.md) · [RustDesk](rustdesk.md) · [Seerr](seerr.md) · [Sonarr](sonarr.md) · [Steam](steam.md) · [Wargaming](wargaming.md) · [Weather by town](../integrations.md#weather-by-town) · [Xbox](xbox.md)
 
 ## Game platforms
 
@@ -35,6 +35,10 @@ The data in the pictures is made up.
 | [Jellyfin / Emby](jellyfin.md) | extended look | what is playing with posters and progress, titles added lately | API key | partly                                   |
 | [Plex](plex.md)                | extended look | what is playing with posters and progress, titles added lately | token   | partly                                   |
 | [qBittorrent](qbittorrent.md)  | extended look | downloads with progress, waiting and finished ones             | login   | partly                                   |
+| [Sonarr](sonarr.md)            | extended look | downloads and episodes of the next days, with posters          | API key | partly                                   |
+| [Radarr](radarr.md)            | extended look | downloads and coming films, with posters                       | API key | partly                                   |
+| [Lidarr](lidarr.md)            | extended look | downloads and coming albums, with covers                       | API key | partly                                   |
+| [Seerr](seerr.md)              | extended look | requests waiting for approval and the latest ones              | API key | partly                                   |
 
 ## Network and remote access
 
@@ -87,6 +91,8 @@ Pictures come through the server, so the keys never reach the browser. Titles an
 | [![Immich](images/immich.webp)](immich.md) | [![Jellyfin / Emby](images/jellyfin.webp)](jellyfin.md)   |
 | ------------------------------------------ | --------------------------------------------------------- |
 | [![Plex](images/plex.webp)](plex.md)       | [![qBittorrent](images/qbittorrent.webp)](qbittorrent.md) |
+| [![Sonarr](images/sonarr.webp)](sonarr.md) | [![Radarr](images/radarr.webp)](radarr.md)                |
+| [![Lidarr](images/lidarr.webp)](lidarr.md) | [![Seerr](images/seerr.webp)](seerr.md)                   |
 
 ### Network and remote access
 
@@ -136,7 +142,7 @@ cd ../homepage
 docker build -t homepage:widgets .
 ```
 
-`extended` stands for the extended look of Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer. Then put `image: homepage:widgets` into your compose file; the configuration stays where it was. The script was checked with the source of Homepage 2.11.0. In a fork that changed the same places it stops and names the file.
+`extended` stands for the extended look of Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer, Sonarr, Radarr, Lidarr and Seerr. Then put `image: homepage:widgets` into your compose file; the configuration stays where it was. The script was checked with the source of Homepage 2.11.0. In a fork that changed the same places it stops and names the file.
 
 There is no form there, so the configuration is written by hand, as in the examples. The code is under [GPL-3.0](../../LICENSE), like Homepage: a fork that you publish has to stay under it and say where the code comes from.
 

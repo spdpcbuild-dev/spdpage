@@ -24,6 +24,8 @@ export function useReadTimes(endpoints) {
   return {
     record,
     revision,
+    // Settings of one question, so its accepted answers are noted.
+    watch: (endpoint, accepted) => ({ onSuccess: record(endpoint, accepted), diagnosticRevision: revision }),
     lastSuccess: answers.length && answers.every(Number.isFinite) ? Math.min(...answers) : null,
   };
 }

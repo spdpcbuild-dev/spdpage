@@ -133,7 +133,7 @@ Wszystko o zakładkach jest w **Edytuj > Zakładki**: dodajesz link lub grupę, 
 - Każdy widget nagłówka stoi po lewej, na środku albo po prawej stronie wiersza, w wybranej kolejności. W `widgets.yaml` to `side: left`, `center` lub `right`.
 - **Link** w nagłówku (w Homepage widget `logo`) ma nazwę, adres i ikonę wybieraną tak jak przy skrócie. Dla strony internetowej brany jest jej własny obrazek.
 - Wiele widgetów pokazuje, skąd wziąć klucz API.
-- Kafle Plex, Jellyfin, Emby, qBittorrent, Immich i Portainer mają drugi wygląd: **Wygląd kafla** > **Rozszerzony: listy i obrazki**. Co pokazuje każdy z nich, opisuje [spis dodanych widgetów](added-widgets/README.pl.md).
+- Kafle Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer, Sonarr, Radarr, Lidarr i Seerr mają drugi wygląd: **Wygląd kafla** > **Rozszerzony: listy i obrazki**. Co pokazuje każdy z nich, opisuje [spis dodanych widgetów](added-widgets/README.pl.md).
 - Usług znalezionych przez etykiety Dockera lub Kubernetes nie ma w plikach, więc zmieniasz je tam, gdzie są zdefiniowane.
 
 ## Hosty
@@ -339,7 +339,7 @@ W Ustawienia → Automatyzacja włącz skanowanie i wybierz grupę domyślną za
 
 1. Otwórz **Ustawienia → Powiadomienia**. To widok informacyjny: najpierw bieżące problemy hostów i dysków, następnie zdarzenia automatyzacji. Nie ma w nim akcji edycji, zmiany grupy ani zapisu.
 2. Otwórz **Ustawienia → Ustawienia powiadomień**, aby ustawić obsługiwane kanały (ntfy, Discord, Telegram), wybór zdarzeń hostów i automatyzacji oraz progi. Alerty CPU i RAM wymagają włączenia, początkowy próg to 90%. Zapisz zmiany. Dotychczasowe ustawienia kanałów pozostają zachowane; ponowienia dotyczą tylko kanałów, do których wysyłka się nie udała.
-3. W **Ustawienia → Diagnostyka**, po odblokowaniu edycji, skontroluj integracje. Chroniony widok obejmuje kontrolki PSN i Portainera oraz wiek ostatniego poprawnego odczytu. Raport nie zawiera prywatnej konfiguracji. Źródła monitoringu ustawiaj w edycji hostów i dysków; pulpit nie restartuje kontenerów.
+3. W **Ustawienia → Diagnostyka**, po odblokowaniu edycji, skontroluj integracje. Chroniony widok obejmuje kontrolki PSN, Portainera, Sonarr, Radarr, Lidarr i Seerr oraz wiek ostatniego poprawnego odczytu. Raport nie zawiera prywatnej konfiguracji. Źródła monitoringu ustawiaj w edycji hostów i dysków; pulpit nie restartuje kontenerów.
 
 ### Strony domowników, widgety i wygląd
 

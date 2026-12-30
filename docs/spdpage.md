@@ -126,7 +126,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 - Each header widget stands on the left, in the middle or on the right of its row, in the order you choose. In `widgets.yaml` this is `side: left`, `center` or `right`.
 - A **Link** in the header (Homepage's `logo` widget) has a name, an address and an icon chosen like that of a shortcut. For a website its own picture is taken.
 - Many service widgets show where their API key comes from.
-- Tiles of Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer have a second look: **Look of the tile** > **Extended: lists and pictures**. What each one shows is in the [list of added widgets](added-widgets/README.md).
+- Tiles of Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer, Sonarr, Radarr, Lidarr and Seerr have a second look: **Look of the tile** > **Extended: lists and pictures**. What each one shows is in the [list of added widgets](added-widgets/README.md).
 - Services found through Docker labels or Kubernetes are not in the files, so they are edited where they are defined.
 
 ## Hosts
@@ -332,7 +332,7 @@ In Settings → Automation, enable scanning and select a default bookmark group.
 
 1. Open **Settings → Notifications** for the informational view. Current host and disk problems are shown first, then automation events. There are no edit, group-change or save actions in this view.
 2. Open **Settings → Notification settings** to configure your supported channels (ntfy, Discord, Telegram), which host and automation events to send, and thresholds. CPU and RAM alerts start at 90% and are opt-in. Save your changes; existing channel configuration is preserved. Failed deliveries retry only the affected channels.
-3. To inspect an integration, open **Settings → Diagnostics** with editing unlocked. The protected diagnostic view includes PSN/Portainer status and the age of the last successful read; the report omits private configuration. Use the existing host and disk settings for monitoring sources; this dashboard does not restart containers.
+3. To inspect an integration, open **Settings → Diagnostics** with editing unlocked. The protected diagnostic view includes the status of PSN, Portainer, Sonarr, Radarr, Lidarr and Seerr and the age of the last successful read; the report omits private configuration. Use the existing host and disk settings for monitoring sources; this dashboard does not restart containers.
 
 ### Personal pages, widgets and appearance
 

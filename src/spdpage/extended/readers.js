@@ -1,28 +1,12 @@
 // What the extended look of a tile adds to a widget of Homepage: what is played, posters, photos of the day.
 // The widget itself, its address and its key stay as they are. Everything here only reads.
-import { askLocal, baseOf, checked, jsonOf } from "spdpage/gaming/local";
-import { createNetwork, HOUR, mark, MINUTE, SECOND } from "spdpage/gaming/reader";
 
-const network = createNetwork();
-export const { forget } = network;
-const ITEMS = 6;
+import { episode, forget, image, ITEMS, json, keep, share, two, words } from "./ask";
+import { lidarr, radarr, seerr, sonarr } from "./library";
 
-const ask = async (widget, path, { headers, body } = {}) =>
-  askLocal(`${baseOf(widget.url)}${path}`, {
-    headers: { Accept: "application/json", ...headers, ...(body && { "Content-Type": "application/json" }) },
-    ...(body && { method: "POST", body: JSON.stringify(body) }),
-  });
-const json = async (...parameters) => jsonOf(await ask(...parameters));
-const image = async (...parameters) => checked(await ask(...parameters));
+import { HOUR, MINUTE, SECOND } from "spdpage/gaming/reader";
 
-const keep = (widget, name, life, work) =>
-  network.remember(`${mark(`${widget.url}|${widget.key}`)}:${name}`, life, work);
-
-const two = (number) => String(number).padStart(2, "0");
-const episode = (season, number) =>
-  Number.isFinite(season) && Number.isFinite(number) ? `S${two(season)}E${two(number)}` : null;
-const words = (...parts) => parts.filter(Boolean).join(" · ") || null;
-const share = (part, whole) => (whole > 0 ? Math.min(100, (100 * (part ?? 0)) / whole) : null);
+export { forget };
 
 // --- Plex
 const plexHeaders = (widget) => ({ "X-Plex-Token": widget.key ?? "" });
@@ -251,4 +235,16 @@ const portainer = {
   },
 };
 
-export const readers = { plex, jellyfin, emby: jellyfin, immich, portainer };
+export const readers = {
+  plex,
+  jellyfin,
+  emby: jellyfin,
+  immich,
+  portainer,
+  sonarr,
+  radarr,
+  lidarr,
+  seerr,
+  overseerr: seerr, // earlier names of Seerr
+  jellyseerr: seerr,
+};

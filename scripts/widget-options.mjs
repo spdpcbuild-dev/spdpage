@@ -7,6 +7,8 @@ import { parseDocument } from "yaml";
 const docs = "docs/widgets/services";
 const secret = /(key|pass|token|secret)/i;
 const result = {};
+// Widgets with an extended look; the option belongs to SPDpage, so the documentation does not have it.
+const extended = "plex jellyfin emby immich qbittorrent portainer sonarr radarr lidarr seerr".split(" ");
 
 for (const file of readdirSync(docs).filter((name) => name.endsWith(".md") && name !== "index.md")) {
   const text = readFileSync(`${docs}/${file}`, "utf8");
@@ -66,6 +68,7 @@ for (const file of readdirSync(docs).filter((name) => name.endsWith(".md") && na
           note: note || undefined,
         };
       });
+    if (extended.includes(type)) options.push({ name: "extended", kind: "boolean", example: "true", optional: true });
     result[type] = { title, page: file.slice(0, -3), options, fields, help: help || undefined, link };
   }
 }

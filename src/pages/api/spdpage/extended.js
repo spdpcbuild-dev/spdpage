@@ -22,7 +22,7 @@ async function handler(req, res) {
     if (typeof image !== "string" || !reader.images?.test(image)) return res.status(400).end();
     const answer = await reader.image(widget, image);
     const type = String(answer.headers["content-type"] ?? "");
-    if (!/^image\/(jpeg|png|webp|gif|avif)\b/.test(type)) return res.status(404).end();
+    if (!/^image\/(jpe?g|png|webp|gif|avif)\b/.test(type)) return res.status(404).end();
     if (answer.body.length > MAX_IMAGE) return res.status(413).end();
     res.setHeader("Content-Type", type);
     res.setHeader("X-Content-Type-Options", "nosniff");

@@ -32,7 +32,7 @@ describe("widgets/lidarr/component", () => {
     expect(screen.getByText("lidarr.artists")).toBeInTheDocument();
   });
 
-  it("renders error UI when any endpoint errors", () => {
+  it("says calmly that data did not come when any endpoint errors", () => {
     useWidgetAPI
       .mockReturnValueOnce({ data: undefined, error: undefined })
       .mockReturnValueOnce({ data: undefined, error: { message: "nope" } })
@@ -42,8 +42,8 @@ describe("widgets/lidarr/component", () => {
       settings: { hideErrors: false },
     });
 
-    expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
-    expect(screen.getByText("nope")).toBeInTheDocument();
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    expect(screen.queryByText("nope")).toBeNull();
   });
 
   it("renders wanted/queued/artist counts when loaded", () => {

@@ -1,6 +1,6 @@
 # SPDpage • plan, wydania i zadania
 
-Stan na 30 grudnia 2026. Stabilna jest 1.0.7, na dev trwają prace nad [1.0.8](#108--mikrotik-i-rozszerzone-kafle). **To jedyny obowiązujący dokument o planach, terminach, zadaniach i wydaniach.** Zastąpił osobne pliki HANDOVER, PLAN-1.0.7, RELEASE-PROCESS, ROADMAP, TASKS i WDROZENIE-1.0.7. Zmiany planu wpisujemy tutaj, bez tworzenia kolejnych plików. [Audyt 1.0.6](AUDIT-1.0.6.md) to zapis pomiaru z jednego dnia, a nie plan.
+Stan na 30 grudnia 2026. Stabilna jest 1.0.7, na dev trwają prace nad [1.0.8](#108--rozszerzone-kafle). **To jedyny obowiązujący dokument o planach, terminach, zadaniach i wydaniach.** Zastąpił osobne pliki HANDOVER, PLAN-1.0.7, RELEASE-PROCESS, ROADMAP, TASKS i WDROZENIE-1.0.7. Zmiany planu wpisujemy tutaj, bez tworzenia kolejnych plików. [Audyt 1.0.6](AUDIT-1.0.6.md) to zapis pomiaru z jednego dnia, a nie plan.
 
 1. [Zasady](#1-zasady)
 2. [Cykl życia i droga wersji](#2-cykl-życia-i-droga-wersji)
@@ -63,7 +63,7 @@ Wszystkie daty dotyczą 2027 roku.
 | Wersja | Temat                              | dev u właściciela | beta  | RC    | latest najwcześniej | Od poprzedniej |
 | ------ | ---------------------------------- | ----------------- | ----- | ----- | ------------------- | -------------- |
 | 1.0.7  | Wykrywanie aplikacji i diagnostyka | bez bety i RC     |       |       | wydane 28.12.2026   |                |
-| 1.0.8  | MikroTik i rozszerzone kafle       | 23.02             | 05.03 | 10.03 | 20.03               | 41 dni         |
+| 1.0.8  | Rozszerzone kafle                  | 23.02             | 05.03 | 10.03 | 20.03               | 41 dni         |
 | 1.0.9  | Kreator i Portainer                | 13.04             | 23.04 | 28.04 | 08.05               | 49 dni         |
 | 1.1.0  | Jeden widok, koniec klasycznego    | 08.06             | 18.06 | 23.06 | 03.07               | 56 dni         |
 | 1.1.1  | Hosty i powiadomienia              | 27.07             | 06.08 | 11.08 | 21.08               | 49 dni         |
@@ -73,7 +73,7 @@ Wszystkie daty dotyczą 2027 roku.
 
 ## 4. Wersja 1.0.7
 
-**Wydana 28 grudnia 2026, poprawiona 29 grudnia.** Ten rozdział to historia prac i opis, jak działa wykrywanie. Bieżące prace są w [1.0.8](#108--mikrotik-i-rozszerzone-kafle).
+**Wydana 28 grudnia 2026, poprawiona 29 grudnia.** Ten rozdział to historia prac i opis, jak działa wykrywanie. Bieżące prace są w [1.0.8](#108--rozszerzone-kafle).
 
 Temat: wykrywanie aplikacji z Caddy i diagnostyka. Pełna wersja trafia do właściciela najwcześniej 13 stycznia 2027 i od jej uruchomienia liczymy 10 dni.
 
@@ -312,17 +312,16 @@ Zlecenie właściciela z 26 grudnia 2026. Rozwiązanie uniwersalne. Dwa hosty Do
 
 ## 5. Kolejne wersje
 
-### 1.0.8 • MikroTik i rozszerzone kafle
+### 1.0.8 • Rozszerzone kafle
 
 Prace otwarte 30 grudnia 2026 na gałęzi dev, od wydanego 1.0.7 razem z jego poprawkami.
 
 - [x] **Obraz dev tylko z GitHuba** (A21). Opis w [obrazie dev](#obraz-dev).
-- [ ] **MikroTik** (A11), tylko odczyt, w zwykłym i rozszerzonym wyglądzie. Zwykły widget `mikrotik` z Homepage już działa: procesor, pamięć, czas pracy i liczba dzierżaw DHCP. Dochodzi rozszerzony wygląd: model, wersja RouterOS, temperatura, WAN, klienci Wi-Fi i DHCP, każde pole tylko wtedy, gdy router je podaje.
-- [ ] **Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr** (A22): co nadchodzi, co się pobiera, prośby. Ten sam adres i klucz, przełącznik **Wygląd kafla** jak przy Plex.
-- [ ] **Kontrolka stanu na kolejnych widgetach** (A23): na MikroTiku i czterech kaflach z A22, tą samą zasadą co PSN i Portainer.
+- [x] **Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr** (A22), na dev od 30 grudnia 2026: co się pobiera, co nadchodzi, prośby. Ten sam adres i klucz, przełącznik **Wygląd kafla** jak przy Plex. Sprawdzone na danych próbnych, odbiór na prawdziwych aplikacjach u właściciela.
+- [x] **Kontrolka stanu na kolejnych widgetach** (A23), na dev od 30 grudnia 2026: na czterech kaflach z A22, tą samą zasadą co PSN i Portainer. Na stronach domowników kontrolki się nie pokazują.
 - [ ] Zamknięcie: sześć języków, strony widgetów EN i PL ze zrzutami, notatki wydania, telefon i komputer, pełny lint i testy.
 
-Do decyzji właściciela: skąd brać dane MikroTika. Propozycja to REST API routera (RouterOS 7, konto tylko do odczytu), bo nie wymaga dodatkowej aplikacji. Druga możliwość to MikroTik Manager.
+Propozycja do decyzji właściciela: pasek **Wymaga uwagi** na górze strony głównej. Zbiera kafle z błędem, hosty i dyski z ostrzeżeniem, zablokowane pobierania i prośby czekające na zgodę. Znika, gdy wszystko działa.
 
 Widgety SPDorchestrator i śledzenia przesyłek nie mają ustalonej wersji i nie wchodzą do 1.0.8 bez decyzji właściciela.
 
@@ -379,8 +378,6 @@ Widgety SPDorchestrator i śledzenia przesyłek nie mają ustalonej wersji i nie
 - Traefik i Nginx Proxy Manager jako kolejne źródła wykrywania, szablony, tryb kiosk, kolory sekcji.
 
 ### Uzgodnienia do późniejszych wersji
-
-**MikroTik (1.0.8).** Najpierw wersja API i dostępne pola na zanonimizowanej próbce: model, RouterOS, czas pracy, procesor, pamięć, temperatura, WAN, DHCP, Wi-Fi. Nieobsługiwane pola ukryć. Sprawdzić pełną i częściową odpowiedź, brak dostępu, przekroczenie czasu, powrót i telefon.
 
 **Portainer jako źródło (1.0.9).** Rozszerza wykrywanie z 1.0.7, bez drugiego mechanizmu. Odczyt na serwerze, klucz nie trafia do przeglądarki. Proponowany format jednego wyniku:
 
@@ -471,10 +468,9 @@ Dwa tory: **interfejs** (wygląd, kafle, widgety, instrukcja, strona) i **zaplec
 | A18 | 1.0.7         | wydane | zaplecze  | Źródło JSON tylko do odczytu i mechanizmy automatyzacji na dev. Otwarty odbiór na dwóch hostach.                                                                                                                                                                                                                             |
 | A19 | 1.0.7         | wydane | interfejs | Edycja zakładek, komentarze pod Ctrl + lewym przyciskiem, filtry powiadomień i widgety na dev. Wyróżnienie oczekujących aplikacji/propozycji w Automatyzacji i licznik w menu. Otwarty odbiór na urządzeniach.                                                                                                               |
 | A20 | 1.0.7         | wydane | oba       | Poprawka synchronizacji języka i HBM zrealizowana w pakiecie A15/A20; test sześciu języków. Otwarty odbiór na pulpicie właściciela i pełny audyt interfejsu/widgetów.                                                                                                                                                        |
-| A11 | 1.0.8         | plan   | interfejs | MikroTik, rozszerzony wygląd. Czeka na decyzję o źródle danych                                                                                                                                                                                                                                                               |
 | A21 | 1.0.8         | gotowe | zaplecze  | Obraz dev tylko z GitHuba, usunięte skrypty lokalnej budowy                                                                                                                                                                                                                                                                  |
-| A22 | 1.0.8         | plan   | interfejs | Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr                                                                                                                                                                                                                                                                             |
-| A23 | 1.0.8         | plan   | oba       | Kontrolka stanu na MikroTiku i kaflach z A22                                                                                                                                                                                                                                                                                 |
+| A22 | 1.0.8         | gotowe | interfejs | Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr. Na dev, odbiór u właściciela                                                                                                                                                                                                                                               |
+| A23 | 1.0.8         | gotowe | oba       | Kontrolka stanu na kaflach z A22                                                                                                                                                                                                                                                                                             |
 | A09 | 1.0.9         | plan   | oba       | Portainer jako źródło: zaplecze. Podgląd propozycji i kreator: interfejs                                                                                                                                                                                                                                                     |
 | A06 | 1.1.0         | plan   | zaplecze  | Granice modułów i zderzenia z kodem Homepage                                                                                                                                                                                                                                                                                 |
 | A07 | bez wersji    | plan   | zaplecze  | Demo na GitHub Pages                                                                                                                                                                                                                                                                                                         |

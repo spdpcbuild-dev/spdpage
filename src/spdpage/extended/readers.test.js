@@ -163,4 +163,130 @@ describe("extended tiles", () => {
     ]);
     expect(data.stoppedStacks).toEqual([{ id: 2, name: "old" }]);
   });
+
+  it("puts a season of Sonarr into one download and shows what is coming", async () => {
+    const show = { title: "Show", images: [{ coverType: "poster", url: "/base/MediaCover/5/poster.jpg?lastWrite=1" }] };
+    const entry = (id, number, more) => ({
+      id,
+      downloadId: "A",
+      size: 100,
+      sizeleft: 40,
+      timeleft: "00:10:05",
+      status: "downloading",
+      series: show,
+      episode: { seasonNumber: 1, episodeNumber: number, title: "Part" },
+      ...more,
+    });
+    const url = await serve(({ url: path }) =>
+      path.startsWith("/api/v3/queue")
+        ? { records: [entry(1, 2), entry(2, 1), entry(3, 9, { downloadId: "B", trackedDownloadStatus: "warning" })] }
+        : [
+            {
+              id: 8,
+              title: "Later",
+              seasonNumber: 2,
+              episodeNumber: 3,
+              airDateUtc: "2030-01-02T20:00:00Z",
+              series: show,
+            },
+          ],
+    );
+    const widget = { type: "sonarr", url, key: "k" };
+    const data = await readers.sonarr.read(widget);
+    expect(data.downloads).toEqual([
+      { id: 3, name: "Show", about: "S01E09 · Part", image: "5/poster.jpg", state: "stuck", progress: 60, left: null },
+      {
+        id: 1,
+        name: "Show",
+        about: "S01E01–S01E02",
+        image: "5/poster.jpg",
+        state: "downloading",
+        progress: 60,
+        left: 605,
+      },
+    ]);
+    expect(data.upcoming).toMatchObject([
+      { name: "Show", about: "S02E03 · Later", image: "5/poster.jpg", clock: true, ready: false },
+    ]);
+    expect(seen.every(({ headers, url: path }) => headers["x-api-key"] === "k" && !path.includes("apikey"))).toBe(true);
+    await readers.sonarr.image(widget, "5/poster.jpg");
+    expect(seen.at(-1).url).toBe("/api/v3/mediacover/5/poster-250.jpg");
+    expect(readers.sonarr.images.test("5/poster.jpg")).toBe(true);
+    for (const bad of ["../5/poster.jpg", "5/fanart.jpg", "5/poster.jpg?x"])
+      expect(readers.sonarr.images.test(bad)).toBe(false);
+  });
+
+  it("takes the nearest coming date of a film and survives without a calendar", async () => {
+    let calendar = [
+      { id: 1, title: "Film", inCinemas: "2001-01-01T00:00:00Z", digitalRelease: "2090-02-01T00:00:00Z" },
+      { id: 2, title: "Past", inCinemas: "2001-01-01T00:00:00Z" },
+    ];
+    const url = await serve(({ url: path }) => (path.startsWith("/api/v3/queue") ? { records: [] } : calendar));
+    const widget = { type: "radarr", url, key: "k" };
+    expect((await readers.radarr.read(widget)).upcoming).toMatchObject([{ id: 1, release: "digital" }]);
+    forget();
+    calendar = 500;
+    expect(await readers.radarr.read(widget)).toEqual({ downloads: [], upcoming: [] });
+  });
+
+  it("shows albums of Lidarr with their covers", async () => {
+    const images = [{ coverType: "cover", url: "/MediaCover/Albums/7/cover.png" }];
+    const url = await serve(({ url: path }) =>
+      path.startsWith("/api/v1/queue")
+        ? {
+            records: [
+              { id: 1, title: "x", status: "queued", artist: { artistName: "Band" }, album: { title: "LP", images } },
+            ],
+          }
+        : [{ id: 7, title: "Next", releaseDate: "2090-01-01T00:00:00Z", artist: { artistName: "Band" }, images }],
+    );
+    const widget = { type: "lidarr", url, key: "k" };
+    const data = await readers.lidarr.read(widget);
+    expect(data.downloads).toMatchObject([{ name: "Band", about: "LP", image: "7/cover.png", state: "queued" }]);
+    expect(data.upcoming).toMatchObject([{ name: "Band", about: "Next", ready: false }]);
+    await readers.lidarr.image(widget, "7/cover.png");
+    expect(seen.at(-1).url).toBe("/api/v1/mediacover/album/7/cover-250.png");
+  });
+
+  it("lists requests of Seerr with titles, states and those who asked", async () => {
+    const request = (id, status, media, more) => ({
+      id,
+      status,
+      type: "movie",
+      media: { tmdbId: id, status: media },
+      requestedBy: { displayName: "Ann", email: "private" },
+      ...more,
+    });
+    const url = await serve(({ url: path }) => {
+      if (path.includes("filter=pending")) return { pageInfo: { results: 9 }, results: [request(1, 1, 2)] };
+      if (path.startsWith("/api/v1/request"))
+        return {
+          results: [
+            request(1, 1, 2),
+            request(2, 2, 3),
+            request(3, 5, 5),
+            request(4, 3, 1),
+            request(5, 2, 4, { type: "tv", seasons: [{ seasonNumber: 2 }, { seasonNumber: 1 }] }),
+          ],
+        };
+      if (path === "/api/v1/tv/5") return { name: "Show", firstAirDate: "2020-01-01", posterPath: "/abcdef.jpg" };
+      return path === "/api/v1/movie/4" ? 404 : { title: `Film ${path.at(-1)}`, releaseDate: "1999-01-01" };
+    });
+    const widget = { type: "seerr", url, key: "k" };
+    const data = await readers.seerr.read(widget);
+    expect(data.waiting).toBe(9);
+    expect(data.pending).toMatchObject([{ id: 1, name: "Film 1", about: "1999", who: "Ann" }]);
+    expect(data.recent.map(({ id, state }) => [id, state])).toEqual([
+      [2, "working"],
+      [3, "available"],
+      [4, "declined"],
+      [5, "partly"],
+    ]);
+    expect(data.recent[2].name).toBeNull();
+    expect(data.recent[3]).toMatchObject({ name: "Show", about: "2020 · S1, 2", image: "abcdef.jpg" });
+    expect(JSON.stringify(data)).not.toContain("private");
+    await readers.seerr.image(widget, "abcdef.jpg");
+    expect(seen.at(-1).url).toBe("/imageproxy/tmdb/t/p/w154/abcdef.jpg");
+    expect(readers.jellyseerr).toBe(readers.seerr);
+  });
 });

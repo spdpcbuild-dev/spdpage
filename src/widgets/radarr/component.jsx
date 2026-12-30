@@ -1,9 +1,11 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
+import Watched from "spdpage/components/watched";
 
 import QueueEntry from "../../components/widgets/queue/queueEntry";
 
+import { useReadTimes } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function getProgress(sizeLeft, size) {
@@ -34,50 +36,59 @@ function getActivity(status, trackedDownloadState) {
   return formatDownloadState(downloadState);
 }
 
+const withCount = (data) => Number.isFinite(data?.totalCount);
+const withMovies = (data) => Array.isArray(data?.all);
+
 export default function Component({ service }) {
+  return <MonitoredComponent key={JSON.stringify(service.widget)} service={service} />;
+}
+
+function MonitoredComponent({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
 
-  const { data: moviesData, error: moviesError } = useWidgetAPI(widget, "movie");
-  const { data: queuedData, error: queuedError } = useWidgetAPI(widget, "queue/status");
-  const { data: queueDetailsData, error: queueDetailsError } = useWidgetAPI(widget, "queue/details");
+  const { watch, lastSuccess } = useReadTimes(["movie", "queue/status", "queue/details"]);
 
-  if (moviesError || queuedError || queueDetailsError) {
-    const finalError = moviesError ?? queuedError ?? queueDetailsError;
-    return <Container service={service} error={finalError} />;
-  }
-
-  if (!moviesData || !queuedData || !queueDetailsData) {
-    return (
-      <Container service={service}>
-        <Block label="radarr.wanted" />
-        <Block label="radarr.missing" />
-        <Block label="radarr.queued" />
-        <Block label="radarr.movies" />
-      </Container>
-    );
-  }
-
-  const enableQueue = widget?.enableQueue && Array.isArray(queueDetailsData) && queueDetailsData.length > 0;
+  const movies = useWidgetAPI(widget, "movie", undefined, watch("movie", withMovies));
+  const queued = useWidgetAPI(widget, "queue/status", undefined, watch("queue/status", withCount));
+  const details = useWidgetAPI(widget, "queue/details", undefined, watch("queue/details", Array.isArray));
+  const answers = [
+    [movies, withMovies],
+    [queued, withCount],
+    [details, Array.isArray],
+  ];
 
   return (
-    <>
-      <Container service={service}>
-        <Block label="radarr.wanted" value={t("common.number", { value: moviesData.wanted })} />
-        <Block label="radarr.missing" value={t("common.number", { value: moviesData.missing })} />
-        <Block label="radarr.queued" value={t("common.number", { value: queuedData.totalCount })} />
-        <Block label="radarr.movies" value={t("common.number", { value: moviesData.have })} />
-      </Container>
-      {enableQueue &&
-        queueDetailsData.map((queueEntry) => (
-          <QueueEntry
-            progress={getProgress(queueEntry.sizeLeft, queueEntry.size)}
-            timeLeft={queueEntry.timeLeft}
-            title={moviesData.all.find((entry) => entry.id === queueEntry.movieId)?.title ?? t("radarr.unknown")}
-            activity={getActivity(queueEntry.status, queueEntry.trackedDownloadState)}
-            key={`${queueEntry.movieId}-${queueEntry.sizeLeft}`}
-          />
-        ))}
-    </>
+    <Watched type="Radarr" widget={widget} answers={answers} lastSuccess={lastSuccess}>
+      {(ready) =>
+        ready ? (
+          <>
+            <Container service={service}>
+              <Block label="radarr.wanted" value={t("common.number", { value: movies.data.wanted })} />
+              <Block label="radarr.missing" value={t("common.number", { value: movies.data.missing })} />
+              <Block label="radarr.queued" value={t("common.number", { value: queued.data.totalCount })} />
+              <Block label="radarr.movies" value={t("common.number", { value: movies.data.have })} />
+            </Container>
+            {widget.enableQueue &&
+              details.data.map((queueEntry) => (
+                <QueueEntry
+                  progress={getProgress(queueEntry.sizeLeft, queueEntry.size)}
+                  timeLeft={queueEntry.timeLeft}
+                  title={movies.data.all.find((entry) => entry.id === queueEntry.movieId)?.title ?? t("radarr.unknown")}
+                  activity={getActivity(queueEntry.status, queueEntry.trackedDownloadState)}
+                  key={`${queueEntry.movieId}-${queueEntry.sizeLeft}`}
+                />
+              ))}
+          </>
+        ) : (
+          <Container service={service}>
+            <Block label="radarr.wanted" />
+            <Block label="radarr.missing" />
+            <Block label="radarr.queued" />
+            <Block label="radarr.movies" />
+          </Container>
+        )
+      }
+    </Watched>
   );
 }

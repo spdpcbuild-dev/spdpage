@@ -115,7 +115,7 @@ describe("widgets/seerr/component", () => {
     expect(screen.queryByText("seerr.completed")).toBeNull();
   });
 
-  it("renders error UI when issues are enabled and issue/count errors", () => {
+  it("says calmly that data did not come when issues are enabled and issue/count errors", () => {
     useWidgetAPI
       .mockReturnValueOnce({ data: { pending: 0, approved: 0, available: 0 }, error: undefined })
       .mockReturnValueOnce({ data: undefined, error: { message: "nope" } });
@@ -124,7 +124,7 @@ describe("widgets/seerr/component", () => {
       settings: { hideErrors: false },
     });
 
-    expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
-    expect(screen.getByText("nope")).toBeInTheDocument();
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    expect(screen.queryByText("nope")).toBeNull();
   });
 });

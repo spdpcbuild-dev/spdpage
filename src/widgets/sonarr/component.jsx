@@ -1,9 +1,11 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
+import Watched from "spdpage/components/watched";
 
 import QueueEntry from "../../components/widgets/queue/queueEntry";
 
+import { useReadTimes } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function getProgress(sizeLeft, size) {
@@ -44,49 +46,58 @@ function getTitle(queueEntry, seriesData) {
   return title;
 }
 
+const withRecords = (data) => Number.isFinite(data?.totalRecords);
+
 export default function Component({ service }) {
+  return <MonitoredComponent key={JSON.stringify(service.widget)} service={service} />;
+}
+
+function MonitoredComponent({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
 
-  const { data: wantedData, error: wantedError } = useWidgetAPI(widget, "wanted/missing");
-  const { data: queuedData, error: queuedError } = useWidgetAPI(widget, "queue");
-  const { data: seriesData, error: seriesError } = useWidgetAPI(widget, "series");
-  const { data: queueDetailsData, error: queueDetailsError } = useWidgetAPI(widget, "queue/details");
+  const { watch, lastSuccess } = useReadTimes(["wanted/missing", "queue", "series", "queue/details"]);
 
-  if (wantedError || queuedError || seriesError || queueDetailsError) {
-    const finalError = wantedError ?? queuedError ?? seriesError ?? queueDetailsError;
-    return <Container service={service} error={finalError} />;
-  }
-
-  if (!wantedData || !queuedData || !seriesData || !queueDetailsData) {
-    return (
-      <Container service={service}>
-        <Block label="sonarr.wanted" />
-        <Block label="sonarr.queued" />
-        <Block label="sonarr.series" />
-      </Container>
-    );
-  }
-
-  const enableQueue = widget?.enableQueue && Array.isArray(queueDetailsData) && queueDetailsData.length > 0;
+  const wanted = useWidgetAPI(widget, "wanted/missing", undefined, watch("wanted/missing", withRecords));
+  const queued = useWidgetAPI(widget, "queue", undefined, watch("queue", withRecords));
+  const series = useWidgetAPI(widget, "series", undefined, watch("series", Array.isArray));
+  const details = useWidgetAPI(widget, "queue/details", undefined, watch("queue/details", Array.isArray));
+  const answers = [
+    [wanted, withRecords],
+    [queued, withRecords],
+    [series, Array.isArray],
+    [details, Array.isArray],
+  ];
 
   return (
-    <>
-      <Container service={service}>
-        <Block label="sonarr.wanted" value={t("common.number", { value: wantedData.totalRecords })} />
-        <Block label="sonarr.queued" value={t("common.number", { value: queuedData.totalRecords })} />
-        <Block label="sonarr.series" value={t("common.number", { value: seriesData.length })} />
-      </Container>
-      {enableQueue &&
-        queueDetailsData.map((queueEntry) => (
-          <QueueEntry
-            progress={getProgress(queueEntry.sizeLeft, queueEntry.size)}
-            timeLeft={queueEntry.timeLeft}
-            title={getTitle(queueEntry, seriesData) ?? t("sonarr.unknown")}
-            activity={getActivity(queueEntry.status, queueEntry.trackedDownloadState)}
-            key={`${queueEntry.seriesId}-${queueEntry.episodeId}`}
-          />
-        ))}
-    </>
+    <Watched type="Sonarr" widget={widget} answers={answers} lastSuccess={lastSuccess}>
+      {(ready) =>
+        ready ? (
+          <>
+            <Container service={service}>
+              <Block label="sonarr.wanted" value={t("common.number", { value: wanted.data.totalRecords })} />
+              <Block label="sonarr.queued" value={t("common.number", { value: queued.data.totalRecords })} />
+              <Block label="sonarr.series" value={t("common.number", { value: series.data.length })} />
+            </Container>
+            {widget.enableQueue &&
+              details.data.map((queueEntry) => (
+                <QueueEntry
+                  progress={getProgress(queueEntry.sizeLeft, queueEntry.size)}
+                  timeLeft={queueEntry.timeLeft}
+                  title={getTitle(queueEntry, series.data) ?? t("sonarr.unknown")}
+                  activity={getActivity(queueEntry.status, queueEntry.trackedDownloadState)}
+                  key={`${queueEntry.seriesId}-${queueEntry.episodeId}`}
+                />
+              ))}
+          </>
+        ) : (
+          <Container service={service}>
+            <Block label="sonarr.wanted" />
+            <Block label="sonarr.queued" />
+            <Block label="sonarr.series" />
+          </Container>
+        )
+      }
+    </Watched>
   );
 }

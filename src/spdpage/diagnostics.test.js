@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { diagnosticReport, portainerState, widgetState } from "./diagnostics";
+import { answersState, diagnosticReport, portainerState, widgetState } from "./diagnostics";
 
 describe("widget diagnostics", () => {
   it("only warns for a known expiry", () => {
@@ -22,6 +22,30 @@ describe("widget diagnostics", () => {
     expect(portainerState([1, undefined, 0])).toBe("pending");
     expect(portainerState([1, { status: 403 }, 0])).toBe("auth");
     expect(portainerState([1, 0, { message: "private" }])).toBe("down");
+  });
+
+  it("puts the answers of one tile together", () => {
+    const list = Array.isArray;
+    expect(
+      answersState([
+        [{ data: [] }, list],
+        [{ data: undefined }, list],
+      ]),
+    ).toBe("pending");
+    expect(
+      answersState([
+        [{ data: [] }, list],
+        [{ data: undefined, isLoading: false }, list],
+      ]),
+    ).toBe("empty");
+    expect(
+      answersState([
+        [{ data: [] }, list],
+        [{ data: {} }, list],
+      ]),
+    ).toBe("down");
+    expect(answersState([[{ data: [], error: { status: 401 } }, list]])).toBe("auth");
+    expect(answersState([[{ data: [] }, list]])).toBe("ok");
   });
 
   it("omits raw errors, URLs, names and backup timestamps", () => {

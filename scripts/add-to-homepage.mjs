@@ -3,7 +3,8 @@
 //   node scripts/add-to-homepage.mjs <folder of the other Homepage> [widgets, none = all]
 //   node scripts/add-to-homepage.mjs ../homepage steam dozzle extended
 //
-// "extended" stands for the extended tiles of Plex, Jellyfin, Emby, qBittorrent, Immich and Portainer.
+// "extended" stands for the extended tiles of Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer,
+// Sonarr, Radarr, Lidarr and Seerr.
 // Made for Homepage 2.11.0. It can be run again; what is already there is not added twice.
 import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -43,8 +44,13 @@ function edit(path, place, added, { before = false } = {}) {
 const widgets = wanted.filter((name) => name !== "extended");
 const extended = wanted.includes("extended");
 
-for (const path of ["gaming", "extended/rows.jsx", "defaults.js", "menu-order.js", "server/store.js"]) {
+for (const path of ["gaming", "extended/rows.jsx", "defaults.js", "own-theme.js", "menu-order.js", "server/store.js"]) {
   copy(`src/spdpage/${path}`);
+}
+if (wanted.includes("psn")) {
+  for (const path of ["components/widget-health.jsx", "diagnostics.js", "widget-monitor.js", "text.js", "languages"]) {
+    copy(`src/spdpage/${path}`);
+  }
 }
 edit("src/pages/_app.jsx", 'import "styles/theme.css";\n', 'import "spdpage/gaming/tiles.css";\n');
 
@@ -78,7 +84,14 @@ if (wanted.includes("dozzle")) {
   edit(helpers, set, '        if (type === "dozzle" && list) widget.list = list;\n', { before: true });
 }
 if (extended) {
-  for (const path of ["spdpage/extended", "spdpage/text.js", "spdpage/languages", "pages/api/spdpage/extended.js"]) {
+  for (const path of [
+    "spdpage/extended",
+    "spdpage/text.js",
+    "spdpage/languages",
+    "spdpage/clock.js",
+    "spdpage/context.jsx",
+    "pages/api/spdpage/extended.js",
+  ]) {
     copy(`src/${path}`);
   }
   edit(helpers, listed, "\n          // extended tiles\n          extended,\n");

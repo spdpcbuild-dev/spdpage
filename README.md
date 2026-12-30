@@ -221,7 +221,7 @@ If Glances runs in Docker, mount the machine's file system into it (`-v /:/rootf
 
 ## Planned
 
-- MikroTik Manager widget
+- first-run wizard with an example, applications found through Portainer
 
 The [Homepage documentation](https://gethomepage.dev/) covers everything SPDpage takes over unchanged.
 

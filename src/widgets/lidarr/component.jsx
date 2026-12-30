@@ -1,38 +1,51 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
+import Watched from "spdpage/components/watched";
 
+import { useReadTimes } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
+const withRecords = (data) => Number.isFinite(data?.totalRecords);
+const withCount = (data) => Number.isFinite(data?.totalCount);
+
 export default function Component({ service }) {
+  return <MonitoredComponent key={JSON.stringify(service.widget)} service={service} />;
+}
+
+function MonitoredComponent({ service }) {
   const { t } = useTranslation();
 
   const { widget } = service;
 
-  const { data: artistsData, error: artistsError } = useWidgetAPI(widget, "artist");
-  const { data: wantedData, error: wantedError } = useWidgetAPI(widget, "wanted/missing");
-  const { data: queueData, error: queueError } = useWidgetAPI(widget, "queue/status");
+  const { watch, lastSuccess } = useReadTimes(["artist", "wanted/missing", "queue/status"]);
 
-  if (artistsError || wantedError || queueError) {
-    const finalError = artistsError ?? wantedError ?? queueError;
-    return <Container service={service} error={finalError} />;
-  }
-
-  if (!artistsData || !wantedData || !queueData) {
-    return (
-      <Container service={service}>
-        <Block label="lidarr.wanted" />
-        <Block label="lidarr.queued" />
-        <Block label="lidarr.artists" />
-      </Container>
-    );
-  }
+  const artists = useWidgetAPI(widget, "artist", undefined, watch("artist", Array.isArray));
+  const wanted = useWidgetAPI(widget, "wanted/missing", undefined, watch("wanted/missing", withRecords));
+  const queued = useWidgetAPI(widget, "queue/status", undefined, watch("queue/status", withCount));
+  const answers = [
+    [artists, Array.isArray],
+    [wanted, withRecords],
+    [queued, withCount],
+  ];
 
   return (
-    <Container service={service}>
-      <Block label="lidarr.wanted" value={t("common.number", { value: wantedData.totalRecords })} />
-      <Block label="lidarr.queued" value={t("common.number", { value: queueData.totalCount })} />
-      <Block label="lidarr.artists" value={t("common.number", { value: artistsData.length })} />
-    </Container>
+    <Watched type="Lidarr" widget={widget} answers={answers} lastSuccess={lastSuccess}>
+      {(ready) =>
+        ready ? (
+          <Container service={service}>
+            <Block label="lidarr.wanted" value={t("common.number", { value: wanted.data.totalRecords })} />
+            <Block label="lidarr.queued" value={t("common.number", { value: queued.data.totalCount })} />
+            <Block label="lidarr.artists" value={t("common.number", { value: artists.data.length })} />
+          </Container>
+        ) : (
+          <Container service={service}>
+            <Block label="lidarr.wanted" />
+            <Block label="lidarr.queued" />
+            <Block label="lidarr.artists" />
+          </Container>
+        )
+      }
+    </Watched>
   );
 }

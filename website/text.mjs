@@ -69,7 +69,7 @@ export const text = {
       },
       {
         h: "Discover automatically. Make it yours.",
-        p: "Mount a read-only export of your existing Caddy routes. Approve the initial scan; new routes can then become bookmarks automatically while SPDpage suggests matching widgets. It never writes to Caddy. See the <a href=\"manual/#caddy-discovery\">setup guide</a>.",
+        p: 'Mount a read-only export of your existing Caddy routes. Approve the initial scan; new routes can then become bookmarks automatically while SPDpage suggests matching widgets. It never writes to Caddy. See the <a href="manual/#caddy-discovery">setup guide</a>.',
         img: "proposals-107",
         alt: "Actual SPDpage 1.0.7 bookmark and widget proposals with synthetic demo data",
         at: "right",
@@ -119,8 +119,14 @@ export const text = {
     ],
     moreH: "Also in it",
     more: [
-      ["New in 1.0.7: organized settings", "Clear groups for appearance, automation, notifications and administration; separate notification settings and the live notification view."],
-      ["Hide sections without losing them", "Switch off a service section on the dashboard and restore it from settings, without deleting the widgets."],
+      [
+        "New in 1.0.7: organized settings",
+        "Clear groups for appearance, automation, notifications and administration; separate notification settings and the live notification view.",
+      ],
+      [
+        "Hide sections without losing them",
+        "Switch off a service section on the dashboard and restore it from settings, without deleting the widgets.",
+      ],
       ["Pages for the family", "A simple page at its own address, with large tiles and without settings."],
       ["Charts and drive health", "The last 24 hours or live, with signs that a drive is about to fail."],
       ["Backup in one file", "Settings, icons and wallpapers in a ZIP, by hand or on a schedule."],
@@ -297,7 +303,7 @@ export const text = {
       },
       {
         h: "Wykrywa automatycznie. Ty decydujesz.",
-        p: "Podłącz eksport istniejących tras Caddy tylko do odczytu. Zatwierdź pierwszy skan; kolejne trasy mogą automatycznie trafiać do zakładek wraz z propozycjami widgetów. SPDpage nie zmienia konfiguracji Caddy. Zobacz <a href=\"manual/#wykrywanie-z-caddy\">instrukcję konfiguracji</a>.",
+        p: 'Podłącz eksport istniejących tras Caddy tylko do odczytu. Zatwierdź pierwszy skan; kolejne trasy mogą automatycznie trafiać do zakładek wraz z propozycjami widgetów. SPDpage nie zmienia konfiguracji Caddy. Zobacz <a href="manual/#wykrywanie-z-caddy">instrukcję konfiguracji</a>.',
         img: "proposals-107-pl",
         alt: "Rzeczywiste propozycje zakładek i widgetów SPDpage 1.0.7 na danych demonstracyjnych",
         at: "right",
@@ -339,7 +345,7 @@ export const text = {
       },
       {
         h: "Zakładki, które nie przeszkadzają",
-        p: "Jeden przycisk otwiera wszystkie linki, w grupach i w Twojej kolejności. Okno można przesuwać i rozciągać." ,
+        p: "Jeden przycisk otwiera wszystkie linki, w grupach i w Twojej kolejności. Okno można przesuwać i rozciągać.",
         img: "links-window-pl",
         alt: "Menu zakładek otwarte w oknie",
         at: "right",
@@ -347,8 +353,14 @@ export const text = {
     ],
     moreH: "Jest tu też",
     more: [
-      ["Nowość 1.0.7: uporządkowane ustawienia", "Czytelne grupy wyglądu, automatyzacji, powiadomień i administracji; osobne ustawienia kanałów oraz informacyjny widok powiadomień."],
-      ["Ukrywanie sekcji bez ich usuwania", "Wyłącz widoczność sekcji usług i przywróć ją z ustawień, nie tracąc widgetów ani konfiguracji."],
+      [
+        "Nowość 1.0.7: uporządkowane ustawienia",
+        "Czytelne grupy wyglądu, automatyzacji, powiadomień i administracji; osobne ustawienia kanałów oraz informacyjny widok powiadomień.",
+      ],
+      [
+        "Ukrywanie sekcji bez ich usuwania",
+        "Wyłącz widoczność sekcji usług i przywróć ją z ustawień, nie tracąc widgetów ani konfiguracji.",
+      ],
       ["Strony dla domowników", "Prosta strona pod własnym adresem, z dużymi kaflami i bez ustawień."],
       ["Wykresy i stan dysków", "Ostatnie 24 godziny albo na żywo, z objawami zbliżającej się awarii."],
       ["Kopia w jednym pliku", "Ustawienia, ikony i tapety w ZIP-ie, ręcznie albo według harmonogramu."],
@@ -486,6 +498,10 @@ export const alsoCalled = {
   jellyfin: "emby film movie serial tv",
   plex: "film movie serial tv tautulli",
   qbittorrent: "torrent download pobieranie",
+  sonarr: "series serial tv arr servarr",
+  radarr: "film movie filmy arr servarr",
+  lidarr: "music muzyka albums albumy arr servarr",
+  seerr: "overseerr jellyseerr requests prosby film serial",
   netmap: "lan network siec devices urzadzenia",
   rustdesk: "remote desktop zdalny pulpit teamviewer anydesk",
   dozzle: "docker logs logi containers kontenery updates aktualizacje",

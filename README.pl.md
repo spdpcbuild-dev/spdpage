@@ -221,7 +221,7 @@ Jeśli Glances działa w Dockerze, podłącz do niego system plików maszyny (`-
 
 ## Plany
 
-- widżet MikroTik Manager
+- kreator pierwszego uruchomienia z przykładem, aplikacje wykrywane przez Portainera
 
 Wszystko, co SPDpage przejmuje bez zmian, opisuje [dokumentacja Homepage](https://gethomepage.dev/) (po angielsku).
 

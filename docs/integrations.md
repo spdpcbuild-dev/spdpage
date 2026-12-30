@@ -14,7 +14,7 @@ What SPDpage connects to beyond the widgets of Homepage. Homepage's own widgets 
 
 ## Widgets
 
-<a id="battlenet"></a><a id="gog"></a><a id="riot"></a><a id="nintendo"></a><a id="psn"></a><a id="retroachievements"></a><a id="steam"></a><a id="wargaming"></a><a id="xbox"></a><a id="immich"></a><a id="jellyfin"></a><a id="plex"></a><a id="qbittorrent"></a><a id="netmap"></a><a id="rustdesk"></a><a id="dozzle"></a><a id="hbm"></a><a id="portainer"></a><a id="extended-tiles"></a>Widgets have pages of their own, with pictures: **[added widgets and integrations](added-widgets/README.md)**.
+<a id="battlenet"></a><a id="gog"></a><a id="riot"></a><a id="nintendo"></a><a id="psn"></a><a id="retroachievements"></a><a id="steam"></a><a id="wargaming"></a><a id="xbox"></a><a id="immich"></a><a id="jellyfin"></a><a id="plex"></a><a id="qbittorrent"></a><a id="sonarr"></a><a id="radarr"></a><a id="lidarr"></a><a id="seerr"></a><a id="netmap"></a><a id="rustdesk"></a><a id="dozzle"></a><a id="hbm"></a><a id="portainer"></a><a id="extended-tiles"></a>Widgets have pages of their own, with pictures: **[added widgets and integrations](added-widgets/README.md)**.
 
 ## Pages for the family
 

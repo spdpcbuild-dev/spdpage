@@ -1,30 +1,13 @@
 // The extended look of tiles whose widget comes from Homepage. The widget stays as it is, this stands under it.
 import { useTranslation } from "next-i18next/pages";
-import useSWR from "swr";
 
 import useText from "../text";
 
+import { Library, Requests } from "./library-view";
 import { Rows } from "./rows";
+import { addressOf, Problem, useExtended } from "./use-extended";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
-
-const addressOf = (widget, image) =>
-  `/api/spdpage/extended?${new URLSearchParams({
-    group: widget.service_group,
-    service: widget.service_name,
-    index: widget.index,
-    ...(image && { image }),
-  })}`;
-
-function useExtended(widget, refreshInterval) {
-  const { data, error } = useSWR(addressOf(widget), { refreshInterval });
-  return error ? { problem: "down" } : data;
-}
-
-function Problem({ reason }) {
-  const text = useText();
-  return <p className="gaming-note">{text(`ext_${reason === "key" ? "key" : "down"}`)}</p>;
-}
 
 function Media({ widget }) {
   const text = useText();
@@ -189,6 +172,12 @@ const views = {
   immich: Photos,
   qbittorrent: Downloads,
   portainer: Environments,
+  sonarr: Library,
+  radarr: Library,
+  lidarr: Library,
+  seerr: Requests,
+  overseerr: Requests,
+  jellyseerr: Requests,
 };
 
 export const hasExtended = (type) => Object.hasOwn(views, type);
@@ -196,7 +185,7 @@ export const hasExtended = (type) => Object.hasOwn(views, type);
 // What the extended look already shows is switched off in the widget above it.
 export const plainWidget = (widget) =>
   widget.extended && hasExtended(widget.type)
-    ? { ...widget, enableNowPlaying: false, enableLeechProgress: false, enableBlocks: true }
+    ? { ...widget, enableNowPlaying: false, enableLeechProgress: false, enableQueue: false, enableBlocks: true }
     : widget;
 
 export default function Extended({ widget }) {

@@ -39,7 +39,7 @@ export default function WidgetHealth({ state, lastSuccess, message = false }) {
   const label = text(`diag_${state}`);
   return (
     <div
-      className="relative flex flex-wrap items-center justify-start gap-1 px-2 py-1 text-xs"
+      className="sp-health relative flex flex-wrap items-center justify-start gap-1 px-2 py-1 text-xs"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           event.stopPropagation();

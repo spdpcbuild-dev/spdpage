@@ -234,6 +234,12 @@
 .sp-dot-mark[data-kind="bad"] {
   background: #ef4444;
 }
+/* On the corner of a picture, so names stay in one line */
+.gaming ul[data-shape] .sp-dot-mark {
+  align-self: flex-start;
+  margin: -3px -3px 0 -17px;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.45);
+}
 .gaming-words a:hover {
   text-decoration: underline;
 }

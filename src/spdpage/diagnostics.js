@@ -17,6 +17,18 @@ export function portainerState(counts, error, loading = counts.includes(undefine
   });
 }
 
+// Of several questions of one tile; each comes with a check that accepts its answer.
+export function answersState(answers) {
+  const wrong = answers.some(([{ data }, accepted]) => data != null && !accepted(data));
+  return widgetState({
+    error: answers.map(([{ error }]) => error).find(Boolean) ?? wrong,
+    ready: answers.every(([{ data }, accepted]) => data != null && accepted(data)),
+    loading: answers.some(([{ data, isLoading }]) => data === undefined && isLoading !== false),
+  });
+}
+
+export const monitored = ["PSN", "Portainer", "Sonarr", "Radarr", "Lidarr", "Seerr"];
+
 export function diagnosticReport(info, widgets) {
   return {
     version: info.version,
@@ -28,7 +40,7 @@ export function diagnosticReport(info, widgets) {
     widgets: widgets
       .filter(
         ({ type, state }) =>
-          ["PSN", "Portainer"].includes(type) && ["pending", "empty", "ok", "expiry", "auth", "down"].includes(state),
+          monitored.includes(type) && ["pending", "empty", "ok", "expiry", "auth", "down"].includes(state),
       )
       .map(({ type, state }) => ({ type, state })),
   };
