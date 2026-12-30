@@ -34,6 +34,8 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
             ))}
         </div>
         <span className="sp-spacer" />
+        {/* Before the search field, so that neither it nor the bookmarks move when the mark comes, goes or changes its words */}
+        {(appearance.attention === "show" || appearance.news === "show") && <Attention hosts={hosts} />}
         {onSearch && ["short", "large", "fill"].includes(search) && (
           <button
             type="button"
@@ -53,7 +55,6 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
             <MdSearch />
           </button>
         )}
-        {(appearance.attention === "show" || appearance.news === "show") && <Attention hosts={hosts} />}
         {groups.length > 0 && view !== "large" && (
           <LinksMenu
             groups={groups}

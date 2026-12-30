@@ -427,6 +427,10 @@ html.spdpage #inner_wrapper > div {
   align-items: center;
   cursor: pointer;
 }
+/* The icon stands at the fixed end, the words before it: their length does not move it */
+.sp-attention .sp-attention-mark {
+  flex-direction: row-reverse;
+}
 .sp-attention-mark {
   gap: 6px;
   min-height: 44px;
@@ -484,6 +488,12 @@ html.spdpage #inner_wrapper > div {
   color: rgb(var(--sp-ink));
   transform-origin: top;
   animation: sp-shade 0.18s ease-out;
+}
+@media (min-width: 901px) {
+  .sp-attention .sp-shade[data-to-right="true"] {
+    right: auto;
+    left: 0;
+  }
 }
 @keyframes sp-shade {
   from {
@@ -1904,6 +1914,15 @@ html:not(.spdpage) {
   }
   .sp-title h1 {
     max-width: 100%;
+  }
+  /* As tall as the mark, so that the page does not jump when the mark comes or goes */
+  .sp-title {
+    justify-content: center;
+    min-height: 44px;
+  }
+  /* Beside a short search field there is room only for the icon */
+  .sp-bar:has(> .sp-search[data-size="short"]) .sp-attention-mark > span {
+    display: none;
   }
   .sp-spacer {
     display: none;

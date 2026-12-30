@@ -134,6 +134,7 @@ export default function Attention({ hosts }) {
   const words = useNewsWords();
   const { menu, setMenu, area } = useMenu();
   const [page, setPage] = useState(0);
+  const [toRight, setToRight] = useState(false);
   const total = rows.length + news.length;
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -214,13 +215,17 @@ export default function Attention({ hosts }) {
         data-quiet={!rows.length}
         aria-expanded={open}
         aria-label={`${label}: ${pages[0].count}`}
-        onClick={() => setMenu(open ? null : "*")}
+        onClick={({ currentTarget }) => {
+          // The shade unfolds to the left, unless there is too little room before the mark.
+          setToRight(currentTarget.getBoundingClientRect().right < window.innerWidth / 2);
+          setMenu(open ? null : "*");
+        }}
       >
         <MdInfoOutline aria-hidden="true" />
         <span>{label}</span>
       </button>
       {open && (
-        <div className="sp-pop sp-shade" role="group" aria-label={label}>
+        <div className="sp-pop sp-shade" data-to-right={toRight} role="group" aria-label={label}>
           {pages.length > 1 ? <Pages pages={pages} page={shown} onPage={setPage} /> : pages[0].list}
           <button
             type="button"
