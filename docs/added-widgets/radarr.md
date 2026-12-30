@@ -10,12 +10,12 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
 
 ## What it shows
 
-| Part               | What it shows                                                                                                                          |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Numbers (`fields`) | `wanted`, `missing`, `queued`, `movies`                                                                                                |
-| Downloading        | up to six: poster, year, progress, time left; a red dot marks a download that needs a look. Refreshed every 15 seconds                 |
-| Coming soon        | up to six films of the next 60 days with their nearest date: in cinemas, digital release or on disc                                    |
-| Status mark        | green when the data comes, red when the key is refused or the application does not answer; press it to see the age of the last reading |
+| Part               | What it shows                                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Numbers (`fields`) | `wanted`, `missing`, `queued`, `movies`                                                                                                       |
+| Downloading        | up to six: poster, year, progress, time left; a red dot marks a download that needs a look. Refreshed every 15 seconds                        |
+| Coming soon        | up to six films of the next 60 days with their nearest date: in cinemas, digital release or on disc                                           |
+| Status mark        | none while the data comes; it appears when the key is refused or the application does not answer; press it to see the age of the last reading |
 
 ## In SPDpage
 

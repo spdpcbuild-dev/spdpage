@@ -10,12 +10,12 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
 
 ## What it shows
 
-| Part                 | What it shows                                                                                                                          |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Numbers (`fields`)   | `pending`, `approved`, `available`, `completed`, `processing`, `issues`                                                                |
-| Waiting for approval | up to six requests: poster, title, year, seasons, who asked and when                                                                   |
-| Latest requests      | up to six with their state: in progress, partly available, available, declined or failed. Refreshed every minute                       |
-| Status mark          | green when the data comes, red when the key is refused or the application does not answer; press it to see the age of the last reading |
+| Part                 | What it shows                                                                                                                                 |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Numbers (`fields`)   | `pending`, `approved`, `available`, `completed`, `processing`, `issues`                                                                       |
+| Waiting for approval | up to six requests: poster, title, year, seasons, who asked and when                                                                          |
+| Latest requests      | up to six with their state: in progress, partly available, available, declined or failed. Refreshed every minute                              |
+| Status mark          | none while the data comes; it appears when the key is refused or the application does not answer; press it to see the age of the last reading |
 
 ## In SPDpage
 

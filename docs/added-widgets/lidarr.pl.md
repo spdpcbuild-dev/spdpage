@@ -10,12 +10,12 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
 
 ## Co pokazuje
 
-| Część             | Co pokazuje                                                                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Liczby (`fields`) | `wanted` (poszukiwane), `queued` (w kolejce), `artists` (artyści)                                                                            |
-| Pobierane         | do sześciu: okładka, artysta, album, postęp, pozostały czas; czerwona kropka oznacza pobieranie, które wymaga uwagi. Odświeżane co 15 sekund |
-| Nadchodzi         | do sześciu albumów z najbliższych 60 dni z dniem premiery                                                                                    |
-| Kontrolka stanu   | zielona, gdy dane przychodzą, czerwona, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu  |
+| Część             | Co pokazuje                                                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Liczby (`fields`) | `wanted` (poszukiwane), `queued` (w kolejce), `artists` (artyści)                                                                                  |
+| Pobierane         | do sześciu: okładka, artysta, album, postęp, pozostały czas; czerwona kropka oznacza pobieranie, które wymaga uwagi. Odświeżane co 15 sekund       |
+| Nadchodzi         | do sześciu albumów z najbliższych 60 dni z dniem premiery                                                                                          |
+| Kontrolka stanu   | niewidoczna, gdy dane przychodzą; pojawia się, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu |
 
 ## W SPDpage
 

@@ -15,7 +15,7 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
 | Liczby (`fields`) | `wanted` (poszukiwane), `queued` (w kolejce), `series` (seriale)                                                                                                                         |
 | Pobierane         | do sześciu: plakat, odcinek, postęp, pozostały czas; cały sezon to jeden wiersz. Czerwona kropka oznacza pobieranie, które wymaga uwagi, np. zablokowany import. Odświeżane co 15 sekund |
 | Nadchodzi         | do sześciu odcinków z najbliższych 14 dni, z dniem i godziną oraz informacją, czy są już pobrane                                                                                         |
-| Kontrolka stanu   | zielona, gdy dane przychodzą, czerwona, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu                                              |
+| Kontrolka stanu   | niewidoczna, gdy dane przychodzą; pojawia się, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu                                       |
 
 ## W SPDpage
 

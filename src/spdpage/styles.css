@@ -695,7 +695,7 @@ html.spdpage #inner_wrapper > div {
   font-weight: 600;
 }
 /* Beside the mark of the widget, whose row is empty on the right */
-.sp-newer-mark:has(~ .sp-health:not([data-state="ok"])) {
+.sp-newer-mark:has(~ .sp-health) {
   position: relative;
   z-index: 1;
   height: 22px;
@@ -705,26 +705,6 @@ html.spdpage #inner_wrapper > div {
 
 .sp-short {
   cursor: pointer;
-}
-/* A good state stands beside the dot, so that all tiles have their numbers at the same height */
-html.spdpage .service-card > .sp-health[data-state="ok"] {
-  position: absolute;
-  top: 9px;
-  right: 30px;
-  z-index: 11;
-  padding: 0;
-}
-html.spdpage .service-card > .sp-health[data-state="ok"] > span {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  padding: 4px 8px;
-  border: 1px solid rgb(var(--sp-line));
-  background: rgb(var(--sp-solid, 15 23 32));
-  white-space: nowrap;
-}
-html.spdpage .service-card:has(> .sp-health[data-state="ok"]) .service-title {
-  padding-right: 50px;
 }
 .sp-preview-open {
   position: absolute;

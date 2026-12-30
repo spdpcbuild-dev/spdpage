@@ -10,12 +10,12 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
 
 ## Co pokazuje
 
-| Część             | Co pokazuje                                                                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Liczby (`fields`) | `wanted` (poszukiwane), `missing` (brakujące), `queued` (w kolejce), `movies` (filmy)                                                       |
-| Pobierane         | do sześciu: plakat, rok, postęp, pozostały czas; czerwona kropka oznacza pobieranie, które wymaga uwagi. Odświeżane co 15 sekund            |
-| Nadchodzi         | do sześciu filmów z najbliższych 60 dni z najbliższą datą: w kinach, premiera cyfrowa albo na płycie                                        |
-| Kontrolka stanu   | zielona, gdy dane przychodzą, czerwona, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu |
+| Część             | Co pokazuje                                                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Liczby (`fields`) | `wanted` (poszukiwane), `missing` (brakujące), `queued` (w kolejce), `movies` (filmy)                                                              |
+| Pobierane         | do sześciu: plakat, rok, postęp, pozostały czas; czerwona kropka oznacza pobieranie, które wymaga uwagi. Odświeżane co 15 sekund                   |
+| Nadchodzi         | do sześciu filmów z najbliższych 60 dni z najbliższą datą: w kinach, premiera cyfrowa albo na płycie                                               |
+| Kontrolka stanu   | niewidoczna, gdy dane przychodzą; pojawia się, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu |
 
 ## W SPDpage
 

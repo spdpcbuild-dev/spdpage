@@ -15,7 +15,7 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
 | Liczby (`fields`) | `pending` (oczekujące), `approved` (zaakceptowane), `available` (dostępne), `completed` (ukończone), `processing` (w trakcie), `issues` (zgłoszenia); do czterech |
 | Czekają na zgodę  | do sześciu próśb: plakat, tytuł, rok, sezony, kto prosi i od kiedy                                                                                                |
 | Ostatnie prośby   | do sześciu ze stanem: w toku, częściowo dostępne, dostępne, odrzucone albo nieudane. Odświeżane co minutę                                                         |
-| Kontrolka stanu   | zielona, gdy dane przychodzą, czerwona, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu                       |
+| Kontrolka stanu   | niewidoczna, gdy dane przychodzą; pojawia się, gdy klucz jest odrzucony albo aplikacja nie odpowiada; po naciśnięciu widać wiek ostatniego odczytu                |
 
 ## W SPDpage
 

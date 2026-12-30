@@ -37,9 +37,10 @@ export default function WidgetHealth({ state, lastSuccess, message = false }) {
   const [open, setOpen] = useState(false);
   const [Icon, color] = looks[state] ?? looks.empty;
   const label = text(`diag_${state}`);
+  // A widget that works, or has only begun to read, needs no mark; Settings > Diagnostics tells of all of them.
+  if (state === "ok" || state === "pending") return null;
   return (
     <div
-      data-state={state}
       className="sp-health relative flex flex-wrap items-center justify-start gap-1 px-2 py-1 text-xs"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
