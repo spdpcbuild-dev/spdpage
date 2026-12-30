@@ -36,8 +36,9 @@ export const settingsPlaces = {
   notifications: ["alerts", []],
   alerts: [
     "notificationSettings",
-    ["alertMinutes", "attention", "attentionAbout", "news", "newsAbout", "updates", "alertsOutside"],
+    ["alertMinutes", "attention", "attentionAbout", "news", "newsAbout", "alertsOutside"],
   ],
+  updates: ["updates", ["updatesShow", "dozzleLink", "updatesOf"]],
   files: ["files", []],
   start: ["start", []],
   backup: ["backup", []],

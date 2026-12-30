@@ -91,7 +91,15 @@ describe("news", () => {
 
 describe("newer versions", () => {
   it("takes only what Dozzle says of the containers", async () => {
-    const container = (name, newer = true) => ({ name, image: `x/${name}:1`, newer, from: "4.0", to: "4.2" });
+    const container = (name, newer = true) => ({
+      name,
+      image: `x/${name}:1`,
+      newer,
+      from: "4.0",
+      to: "4.2",
+      id: `id-${name}`,
+      host: "a",
+    });
     let list = [container("sonarr"), container("radarr", false), container("stranger")];
     const readDozzle = vi.fn(async () => list && { numbers: { updates: 1 }, containers: list });
     vi.doMock("widgets/dozzle/client", () => ({ readDozzle }));
@@ -102,7 +110,7 @@ describe("newer versions", () => {
     expect(publicUpdates()).toEqual({});
     expect(readDozzle).not.toHaveBeenCalled();
 
-    services[0].Media.push({ Logs: { widget: { type: "dozzle", url: base } } });
+    services[0].Media.push({ Logs: { href: "https://logs.example.com/", widget: { type: "dozzle", url: base } } });
     writeFileSync(join(folder, "services.yaml"), JSON.stringify(services));
     await checkUpdates(start + 10 * MINUTE);
     const known = {
@@ -110,6 +118,7 @@ describe("newer versions", () => {
         from: "4.0",
         to: "4.2",
         link: "https://github.com/Sonarr/Sonarr/releases",
+        open: "https://logs.example.com/container/id-sonarr",
         since: start + 10 * MINUTE,
       },
     };
@@ -127,12 +136,33 @@ describe("newer versions", () => {
       group: "Media",
       name: "sonarr",
       version: "4.2",
+      open: "https://logs.example.com/container/id-sonarr",
     });
+    // An address of one's own comes first; it is only in the configuration.
+    writeFileSync(join(folder, "spdpage", "appearance.json"), '{"dozzleLink":"HTTPS://dozzle.example.com/"}');
+    expect(publicUpdates()['["Media","sonarr"]'].open).toBe("HTTPS://dozzle.example.com/container/id-sonarr");
     writeFileSync(join(folder, "spdpage", "appearance.json"), '{"updates":"hide"}');
     expect(publicUpdates()).toEqual({});
     writeFileSync(join(folder, "spdpage", "appearance.json"), "{}");
+    // The page of the settings sees every tile, also one without a certain container.
+    list = [container("sonarr"), container("tv")];
+    writeFileSync(
+      join(folder, "spdpage", "appearance.json"),
+      JSON.stringify({ updatesOf: { '["Media","radarr"]': "tv" } }),
+    );
+    const { updatesOverview } = await import("./updates");
+    const seen = await updatesOverview();
+    expect(seen).toMatchObject({ state: "ok", containers: ["sonarr", "tv"] });
+    expect(seen.tiles.map(({ name, own, update }) => [name, own, update?.to])).toEqual([
+      ["sonarr", "sonarr", "4.2"],
+      ["radarr", null, "4.2"],
+      ["seerr", null, undefined],
+      ["portainer", null, undefined],
+      ["Logs", null, undefined],
+    ]);
+    writeFileSync(join(folder, "spdpage", "appearance.json"), "{}");
     list = [container("sonarr", false)];
-    await checkUpdates(start + 40 * MINUTE);
+    await checkUpdates(start + 40 * MINUTE, true);
     expect(publicUpdates()).toEqual({});
   });
 
@@ -149,6 +179,16 @@ describe("newer versions", () => {
     expect(of({ name: "Films", widgets: [{ type: "radarr" }] })).toBeUndefined();
     expect(of({ name: "Films", container: "films-2" })).toBe("films-2");
     expect(of({ name: "AdGuard" })).toBe("ad-guard");
+    // Chosen by hand
+    const twins = [
+      { name: "db", host: "a" },
+      { name: "db", host: "b" },
+    ];
+    const chosen = (list, choice) => containerOf({ name: "Films", widgets: [] }, list, choice);
+    expect(chosen(containers, "films-1")?.name).toBe("films-1");
+    expect(chosen(containers, "-")).toBeUndefined();
+    expect(chosen(twins, "db (b)")?.host).toBe("b");
+    expect(chosen(twins, "db")).toBeUndefined();
     expect(of({ name: "Series", container: "other", widgets: [{ type: "sonarr" }] })).toBeUndefined();
   });
 });

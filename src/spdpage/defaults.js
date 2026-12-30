@@ -30,6 +30,8 @@ export const defaults = {
   news: "show",
   newsAbout: ["downloads", "breaks", "disks", "updates"],
   updates: "show",
+  dozzleLink: "", // where a newer version leads; empty means the link of the Dozzle tile
+  updatesOf: {}, // the container of a tile chosen by hand: "[group, name]" and its name, or "-" for none
   attentionAbout: ["apps", "widgets", "downloads", "requests", "offline", "temperature", "disk", "smart"],
   tiles: "fill",
   linksView: "small",
@@ -131,6 +133,17 @@ function normalizeStyles(value) {
     .slice(0, 30);
 }
 
+function normalizeUpdatesOf(value) {
+  const entries = Object.entries(value && typeof value === "object" ? value : {});
+  return Object.fromEntries(
+    entries
+      .filter(([key, name]) => key.length < 500 && typeof name === "string" && name && name.length < 300)
+      .slice(0, 500),
+  );
+}
+
+export const webAddress = /^https?:\/\/[^\s/]\S{0,300}$/i;
+
 // Unknown keys are dropped and bad values fall back, so a hand-edited file can never break the page.
 export function normalizeAppearance(input, base = defaults) {
   const given = input && typeof input === "object" ? input : {};
@@ -144,6 +157,9 @@ export function normalizeAppearance(input, base = defaults) {
   Object.entries(uptimeLimits).forEach(([key, [least, most]]) => {
     result[key] = Math.max(least, clamp(source[key] ?? base[key], most, base[key]));
   });
+  const dozzle = typeof source.dozzleLink === "string" ? source.dozzleLink.trim() : null;
+  if (dozzle === "" || webAddress.test(dozzle ?? "")) result.dozzleLink = dozzle.replace(/\/+$/, "");
+  if (source.updatesOf !== undefined) result.updatesOf = normalizeUpdatesOf(source.updatesOf);
   if (Array.isArray(source.newsAbout)) result.newsAbout = newsKinds.filter((kind) => source.newsAbout.includes(kind));
   if (source.styles !== undefined) result.styles = normalizeStyles(source.styles);
   if (typeof source.style === "string") result.style = source.style.trim().slice(0, 40);

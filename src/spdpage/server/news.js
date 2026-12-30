@@ -133,9 +133,9 @@ export async function newsSince(since, hosts, now = Date.now()) {
   if (about.includes("updates")) {
     Object.entries(publicUpdates())
       .filter(([, update]) => update.since > from)
-      .forEach(([key, { to }]) => {
+      .forEach(([key, { to, open }]) => {
         const [group, name] = JSON.parse(key);
-        news.push({ kind: "updates", group, name, version: to });
+        news.push({ kind: "updates", group, name, version: to, ...(open && { open }) });
       });
   }
   return news;

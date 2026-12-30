@@ -53,4 +53,15 @@ describe("normalizeAppearance", () => {
     expect(normalizeAppearance({ style: ` ${"a".repeat(50)}` }).style).toBe("a".repeat(40));
     expect(normalizeAppearance({ style: 5 }, { ...defaults, style: "Mine" }).style).toBe("Mine");
   });
+
+  it("takes only an address of the web for Dozzle and clean choices of containers", () => {
+    const of = (dozzleLink) =>
+      normalizeAppearance({ dozzleLink }, { ...defaults, dozzleLink: "http://old" }).dozzleLink;
+    expect(defaults.dozzleLink).toBe("");
+    expect(of(" https://dozzle.example.com/ ")).toBe("https://dozzle.example.com");
+    expect(of("")).toBe("");
+    expect(["javascript:alert(1)", "dozzle", 5].map(of)).toEqual(["http://old", "http://old", "http://old"]);
+    expect(normalizeAppearance({ updatesOf: { a: "x", b: 5, c: "" } }).updatesOf).toEqual({ a: "x" });
+    expect(normalizeAppearance({ updatesOf: "x" }).updatesOf).toEqual({});
+  });
 });

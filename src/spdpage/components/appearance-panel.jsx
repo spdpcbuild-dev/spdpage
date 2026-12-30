@@ -21,6 +21,7 @@ import {
   MdPhoneIphone,
   MdRocketLaunch,
   MdSave,
+  MdSystemUpdateAlt,
   MdTune,
   MdUpload,
 } from "react-icons/md";
@@ -50,6 +51,7 @@ import PhoneView from "./phone-view";
 import SearchForm from "./search-form";
 import StartView from "./start-view";
 import ThemeForm from "./theme-form";
+import UpdatesView from "./updates-view";
 
 const WIDE = "(min-width: 761px)";
 const isWide = () => window.matchMedia(WIDE).matches;
@@ -265,6 +267,7 @@ const settingsGroups = [
       ["discoveryProposals", MdBookmarkAdd],
       ["notifications", MdNotifications],
       ["alerts", MdNotificationsActive],
+      ["updates", MdSystemUpdateAlt],
     ],
   ],
   [
@@ -286,6 +289,7 @@ const titles = {
   search: "searchSettings",
   theme: "ownThemes",
   start: "start",
+  updates: "updates",
   families: "familyPages",
   family: "addFamily",
 };
@@ -628,6 +632,7 @@ export default function AppearancePanel({ first = null, onClose }) {
     layout: layoutPage,
     access: accessPage,
     phone: <PhoneView />,
+    updates: <UpdatesView />,
     diagnostics: access === "open" && <DiagnosticsView />,
     about: <AboutView />,
   };

@@ -792,12 +792,36 @@ html.spdpage #inner_wrapper > div {
   text-align: right;
 }
 .sp-preview-body section a {
+  margin-right: 20px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 32px;
   color: rgb(var(--sp-accent));
   font-weight: 600;
+}
+a.sp-newer-mark:hover {
+  background: rgb(var(--sp-accent) / 0.32);
+}
+.sp-updates-of {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.sp-updates-of li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 12px;
+}
+.sp-updates-of li > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.sp-updates-of .sp-newer-mark {
+  margin: 0;
 }
 .sp-preview-breaks li {
   display: flex;

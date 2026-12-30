@@ -10,7 +10,7 @@ function handler(req, res) {
   if (typeof group === "string" && typeof name === "string") {
     return res.json({ uptime: uptimeOf(group, name), update: publicUpdates()[JSON.stringify([group, name])] ?? null });
   }
-  const updates = Object.fromEntries(Object.entries(publicUpdates()).map(([key, { to }]) => [key, { to }]));
+  const updates = Object.fromEntries(Object.entries(publicUpdates()).map(([key, { to, open }]) => [key, { to, open }]));
   return res.json({ tiles: publicUptime(), updates });
 }
 

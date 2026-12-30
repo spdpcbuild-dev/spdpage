@@ -189,6 +189,10 @@ export default function Attention({ hosts }) {
                 lines={[line]}
                 onOpen={() => {
                   close();
+                  if (item.open) {
+                    window.open(item.open, "_blank", "noreferrer");
+                    return;
+                  }
                   showPlace(item);
                   if (item.kind === "updates") window.dispatchEvent(new CustomEvent(PREVIEW, { detail: item }));
                 }}

@@ -34,13 +34,19 @@ export function Squares({ items, label, wide = false }) {
   );
 }
 
-export function NewerMark({ to }) {
+// It only tells. A click opens the container in Dozzle, where it can be updated.
+export function NewerMark({ to, open }) {
   const text = useText();
+  const Part = open ? "a" : "span";
   return (
-    <span className="sp-newer-mark" title={to ? `${text("newerVersion")}: ${to}` : undefined}>
+    <Part
+      className="sp-newer-mark"
+      title={[text("newerVersion"), to, open && text("openDozzle")].filter(Boolean).join(" · ")}
+      {...(open && { href: open, target: "_blank", rel: "noreferrer" })}
+    >
       <MdArrowUpward aria-hidden="true" />
       {text("newerVersion")}
-    </span>
+    </Part>
   );
 }
 
@@ -58,7 +64,7 @@ export function TileState({ group, name, uptime, update }) {
           <span title={text("uptimeDay")}>{day}</span>
         </div>
       )}
-      {update && <NewerMark to={update.to} />}
+      {update && <NewerMark {...update} />}
     </>
   );
 }

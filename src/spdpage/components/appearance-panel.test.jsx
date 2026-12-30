@@ -85,7 +85,7 @@ describe("Settings panel", () => {
         "On the phone",
         "Pages for the family",
       ],
-      ["Automation", "Bookmark and widget proposals", "Notifications", "Notification settings"],
+      ["Automation", "Bookmark and widget proposals", "Notifications", "Notification settings", "Application updates"],
       ["Configuration files", "Wizard and import", "Backup", "Diagnostics"],
       ["About SPDpage"],
     ]);

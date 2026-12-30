@@ -77,7 +77,7 @@ export default function AttentionSettings() {
   const text = useText();
   const { appearance, change } = useAppearance();
   if (appearance.theme === "classic") return <Delay />;
-  const { attention, attentionAbout: chosen, news, newsAbout, updates } = appearance;
+  const { attention, attentionAbout: chosen, news, newsAbout } = appearance;
   const showHide = ["show", "hide"].map((id) => [id, text(`attention_${id}`)]);
   const toggle = (kind, next) =>
     change({ attentionAbout: attentionKinds.filter((id) => (id === kind ? next : chosen.includes(id))) });
@@ -123,9 +123,6 @@ export default function AttentionSettings() {
           </div>
         </Card>
       )}
-      <Card label={text("updates")} sets={["updates"]} hint={text("updatesHint")}>
-        <Segments value={updates} options={showHide} onChange={(next) => change({ updates: next })} />
-      </Card>
     </>
   );
 }

@@ -58,6 +58,12 @@ function Newer({ update }) {
           {text("versionNow")}: {update.from}
         </p>
       )}
+      {update.open && (
+        <a href={update.open} target="_blank" rel="noreferrer">
+          {text("openDozzle")}
+          <MdOpenInNew aria-hidden="true" />
+        </a>
+      )}
       {update.link && (
         <a href={update.link} target="_blank" rel="noreferrer">
           {text("whatsNew")}
