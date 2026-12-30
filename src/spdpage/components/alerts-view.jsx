@@ -73,7 +73,7 @@ export default function AlertsView() {
     event.preventDefault();
     setBusy(true);
     try {
-      const result = await request(url, json("PUT", settings));
+      const result = await request(url, json("PUT", { ...settings, minutes: undefined }));
       if (result.ok) {
         setSettings(result.data.settings);
         setMessage("alertsSaved");
@@ -110,9 +110,10 @@ export default function AlertsView() {
     </Toggle>
   );
   return (
-    <form onSubmit={save}>
+    <form className="sp-alerts" onSubmit={save}>
+      <h3>{text("alertsOutside")}</h3>
       <p className="sp-hint">{text("alertsHelp")}</p>
-      <h3>{text("alertsWhen")}</h3>
+      <h4>{text("alertsWhen")}</h4>
       <p className="sp-hint">
         {text("metricSources")} {text("alertSources")}
       </p>
@@ -132,19 +133,10 @@ export default function AlertsView() {
           )}
         </div>
       ))}
-      <Field
-        label={text("alertMinutes")}
-        help={text("alertMinutesHelp")}
-        type="number"
-        min="1"
-        max="60"
-        value={settings.minutes}
-        onChange={(minutes) => setSettings({ ...settings, minutes })}
-      />
-      <h3>{text("discovery")}</h3>
+      <h4>{text("discovery")}</h4>
       <p className="sp-hint">{text("alertDiscoveryHelp")}</p>
       {discoveryEvents.map(switchEvent)}
-      <h3>{text("alertsWhere")}</h3>
+      <h4>{text("alertsWhere")}</h4>
       {channels.map(({ id, name, link, fields, optional }) => (
         <fieldset key={id} className="sp-channel">
           <Toggle checked={settings[id].on} disabled={busy} onChange={(next) => set(id, "on", next)}>

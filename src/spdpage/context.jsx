@@ -60,6 +60,8 @@ export function AppearanceProvider({ initial, children }) {
   const [uploads, setUploads] = useState(initial?.uploads ?? []);
   const [access, setAccess] = useState(null);
   const [status, setStatus] = useState(null);
+  // How long a problem lasts before it is reported; kept with the notifications, see server/alerts.js.
+  const [alertMinutes, setAlertMinutes] = useState(initial?.alertMinutes ?? 15);
   const [saved, setSaved] = useState(initial?.appearance);
   const [previous, setPrevious] = useState({}); // what the last saving of each setting replaced
   const latest = useRef(initial?.appearance);
@@ -255,6 +257,8 @@ export function AppearanceProvider({ initial, children }) {
         ? {
             available: true,
             active,
+            alertMinutes,
+            setAlertMinutes,
             appearance,
             theme,
             themes,
@@ -281,6 +285,7 @@ export function AppearanceProvider({ initial, children }) {
           }
         : inactive,
     [
+      alertMinutes,
       active,
       appearance,
       theme,

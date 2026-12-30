@@ -458,9 +458,26 @@ html.spdpage #inner_wrapper > div {
     text-shadow: 0 0 14px #f59e0b;
   }
 }
+.sp-minutes {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+}
+.sp-minutes input {
+  flex: 1;
+  min-width: 0;
+}
+.sp-alerts h4 {
+  margin: 18px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
 .sp-attention .sp-shade {
   display: flex;
   flex-direction: column;
+  right: 0;
+  left: auto;
   width: min(380px, calc(92vw / var(--sp-scale, 1)));
   overflow: visible;
   border-radius: 24px;
@@ -1584,9 +1601,29 @@ html:not(.spdpage) {
   }
   :is(.sp-search[data-size="large"], .sp-search[data-size="fill"]) {
     order: 9;
-    flex-basis: 100%;
+    flex: 1 1 0;
+    min-width: 0;
     margin: 0;
     max-width: none;
+  }
+  /* A long search field takes the second line together with the bookmarks; the first one keeps what needs attention */
+  .sp-bar {
+    position: relative;
+  }
+  .sp-bar:has(> .sp-search:is([data-size="large"], [data-size="fill"])) {
+    &::after {
+      content: "";
+      order: 8;
+      flex-basis: 100%;
+    }
+    & > .sp-menu {
+      position: static;
+      order: 10;
+    }
+    & > .sp-menu > .sp-pop-all {
+      position: absolute;
+      top: calc(100% + 4px);
+    }
   }
   .sp-bar h1 {
     font-size: 17px;
@@ -3438,7 +3475,7 @@ html.spdpage .sp-family .service-icon {
 }
 
 /* Theme editor, phone and import, in the settings */
-.sp-control input:is([type="text"], [type="url"]) {
+.sp-control input:is([type="text"], [type="url"], [type="number"]) {
   flex: 1;
   min-width: 0;
   min-height: 40px;

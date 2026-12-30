@@ -26,7 +26,7 @@ export const defaults = {
     ]),
   ),
   thresholds,
-  minutes: 3,
+  minutes: 15, // also for the mark on the page
   ntfy: { on: false, url: "https://ntfy.sh", topic: "", token: "" },
   discord: { on: false, url: "" },
   telegram: { on: false, token: "", chat: "" },

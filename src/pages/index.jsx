@@ -32,6 +32,7 @@ import { ThemeContext } from "utils/contexts/theme";
 
 import { forMain } from "spdpage/family";
 import { rightByDefault } from "spdpage/header-sides";
+import { readAlerts } from "spdpage/server/alerts";
 import { isFirstRun } from "spdpage/server/start";
 import { readAppearance } from "spdpage/server/store";
 import { withPageAuth } from "utils/auth";
@@ -55,7 +56,13 @@ const SignOut = dynamic(() => import("components/toggles/signout"), {
 export const getServerSideProps = withPageAuth(async () => {
   const data = await getDashboardData();
   // Read on every load, outside the cached dashboard data, so a saved look shows at once on every device.
-  return { props: { ...data, spdpage: readAppearance(data.initialSettings), firstRun: isFirstRun() } };
+  return {
+    props: {
+      ...data,
+      spdpage: { ...readAppearance(data.initialSettings), alertMinutes: readAlerts().minutes },
+      firstRun: isFirstRun(),
+    },
+  };
 });
 
 function Index({ initialSettings, fallback }) {

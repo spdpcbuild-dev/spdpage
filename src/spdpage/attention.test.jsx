@@ -9,10 +9,10 @@ import { attentionKinds, normalizeAppearance } from "./defaults";
 const MINUTE = 60_000;
 const look = vi.hoisted(() => ({}));
 vi.mock("./text", () => ({ default: () => Object.assign((key) => key, { language: "en" }) }));
-vi.mock("./context", () => ({ useAppearance: () => ({ active: true, appearance: look }) }));
+vi.mock("./context", () => ({ useAppearance: () => ({ active: true, appearance: look, alertMinutes: 30 }) }));
 beforeEach(() => {
   vi.useFakeTimers();
-  Object.assign(look, { attentionAbout: attentionKinds, attentionAfter: 30 });
+  Object.assign(look, { attentionAbout: attentionKinds });
 });
 afterEach(() => {
   cleanup();
@@ -133,7 +133,5 @@ describe("what needs attention", () => {
     expect(saved(["disk", "x"])).toEqual(["disk"]);
     expect(saved("x")).not.toContain("cpu");
     expect(saved(["hosts", "apps"])).toEqual(["apps", "widgets", "offline", "temperature", "disk", "smart"]);
-    expect(normalizeAppearance({ attentionAfter: "60" }).attentionAfter).toBe(60);
-    expect(normalizeAppearance({ attentionAfter: 7 }).attentionAfter).toBe(30);
   });
 });

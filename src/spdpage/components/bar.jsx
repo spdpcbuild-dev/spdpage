@@ -33,7 +33,6 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
               </p>
             ))}
         </div>
-        {appearance.attention === "show" && <Attention hosts={hosts} />}
         <span className="sp-spacer" />
         {onSearch && ["short", "large", "fill"].includes(search) && (
           <button
@@ -54,6 +53,7 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
             <MdSearch />
           </button>
         )}
+        {appearance.attention === "show" && <Attention hosts={hosts} />}
         {groups.length > 0 && view !== "large" && (
           <LinksMenu
             groups={groups}

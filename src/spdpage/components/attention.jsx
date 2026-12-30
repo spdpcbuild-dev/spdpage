@@ -10,8 +10,8 @@ import { useMenu } from "./links";
 // on a phone: each can be opened or cleared, and the bin at the bottom clears them all.
 export default function Attention({ hosts }) {
   const text = useText();
-  const { attentionAbout, attentionAfter } = useAppearance().appearance;
-  const { rows, clear } = useAttentionRows(hosts, attentionAbout, attentionAfter);
+  const { appearance, alertMinutes } = useAppearance();
+  const { rows, clear } = useAttentionRows(hosts, appearance.attentionAbout, alertMinutes);
   const { menu, setMenu, area } = useMenu();
   if (!rows.length) return null;
   const open = menu !== null;
