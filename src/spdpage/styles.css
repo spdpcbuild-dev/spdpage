@@ -417,6 +417,86 @@ html.spdpage #inner_wrapper > div {
   position: relative;
   flex: none;
 }
+/* Something needs a look: words that glow and fade beside the page name, and the list under them */
+.sp-attention {
+  position: relative;
+  flex: none;
+}
+.sp-attention button {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.sp-attention > button {
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: rgb(var(--sp-ink));
+  font-size: 15px;
+  font-weight: 700;
+}
+.sp-attention svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.sp-attention [data-kind="wait"] > svg:first-child {
+  color: #f59e0b;
+}
+.sp-attention [data-kind="bad"] > svg:first-child {
+  color: #ef4444;
+}
+.sp-attention > button[data-kind="bad"] {
+  --glow: 239 68 68;
+}
+.sp-attention > button[aria-expanded="false"] > span {
+  animation: sp-glow 3s ease-in-out infinite;
+}
+@keyframes sp-glow {
+  50% {
+    opacity: 0.35;
+    text-shadow: none;
+  }
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 14px rgb(var(--glow, 245 158 11));
+  }
+}
+.sp-attention .sp-pop {
+  width: min(340px, calc(92vw / var(--sp-scale, 1)));
+}
+.sp-attention li button {
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: rgb(var(--sp-ink));
+  text-align: left;
+}
+.sp-attention li button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.sp-attention li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-attention li small {
+  display: block;
+  font-size: 13px;
+  opacity: 0.85;
+}
+.sp-attention li svg:last-child {
+  opacity: 0.6;
+}
+/* The tile or host chosen from that list */
+.sp-host.sp-found,
+.sp-found > .service-card {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
 .sp-narrow-only {
   display: none;
 }
@@ -1386,6 +1466,19 @@ html:not(.spdpage) {
   .sp-narrow-only {
     display: block;
   }
+  .sp-attention {
+    position: static;
+  }
+  .sp-attention > button {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .sp-attention .sp-pop {
+    top: 58px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
   .sp-bar .sp-button {
     width: 44px;
     padding: 0;
@@ -1509,6 +1602,9 @@ html:not(.spdpage) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sp-attention > button > span {
+    animation: none !important;
+  }
   .sp-section h2 button > svg {
     transition: none !important;
   }

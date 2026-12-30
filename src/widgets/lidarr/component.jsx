@@ -3,7 +3,7 @@ import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 import Watched from "spdpage/components/watched";
 
-import { useReadTimes } from "spdpage/widget-monitor";
+import { SELDOM, useReadTimes } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 const withRecords = (data) => Number.isFinite(data?.totalRecords);
@@ -20,7 +20,7 @@ function MonitoredComponent({ service }) {
 
   const { watch, lastSuccess } = useReadTimes(["artist", "wanted/missing", "queue/status"]);
 
-  const artists = useWidgetAPI(widget, "artist", undefined, watch("artist", Array.isArray));
+  const artists = useWidgetAPI(widget, "artist", undefined, watch("artist", Array.isArray, SELDOM));
   const wanted = useWidgetAPI(widget, "wanted/missing", undefined, watch("wanted/missing", withRecords));
   const queued = useWidgetAPI(widget, "queue/status", undefined, watch("queue/status", withCount));
   const answers = [
@@ -30,7 +30,13 @@ function MonitoredComponent({ service }) {
   ];
 
   return (
-    <Watched type="Lidarr" widget={widget} answers={answers} lastSuccess={lastSuccess}>
+    <Watched
+      type="Lidarr"
+      widget={widget}
+      answers={answers}
+      lastSuccess={lastSuccess}
+      attention={[(queued.data?.errors || queued.data?.warnings) && { kind: "wait", text: "attentionStuck" }]}
+    >
       {(ready) =>
         ready ? (
           <Container service={service}>

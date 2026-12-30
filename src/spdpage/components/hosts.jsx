@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { FaMemory, FaRegClock, FaThermometerHalf } from "react-icons/fa";
 import { FiCpu } from "react-icons/fi";
 import {
@@ -12,6 +12,7 @@ import {
 } from "react-icons/md";
 import useSWR from "swr";
 
+import { UNFOLD } from "../attention";
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import useText from "../text";
@@ -169,6 +170,11 @@ export default function Hosts({ hosts }) {
   const language = text.language;
   const [unfolded, setUnfolded] = useState(false);
   const open = useCharted();
+  useEffect(() => {
+    const unfold = () => setUnfolded(true);
+    window.addEventListener(UNFOLD, unfold);
+    return () => window.removeEventListener(UNFOLD, unfold);
+  }, []);
   if (!hosts?.length) return null;
 
   const folded = hosts.filter((host) => host.folded);
@@ -179,7 +185,7 @@ export default function Hosts({ hosts }) {
         const memoryFree = host.memoryTotal ? host.memoryTotal - host.memoryUsed : null;
         const round = (value) => (value === null || value === undefined ? "–" : `${Math.round(value)}%`);
         return (
-          <article key={host.id} className="sp-host">
+          <article key={host.id} className="sp-host" data-host={host.name ?? ""}>
             <h2>
               <button
                 type="button"

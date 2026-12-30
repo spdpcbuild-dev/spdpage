@@ -91,6 +91,10 @@ Nazwy i możliwości dokładnie takie jak w programie, z nazwą każdego ustawie
 
 - **Zegar** (`clock`). Dla każdej godziny na stronie: zegara, wykresów, kalendarza i kopii. Do wyboru: Automatycznie `auto`, 24 godziny `24`, 12 godzin `12`. Na początku: Automatycznie.
 
+### Koło zębate > Ustawienia powiadomień
+
+- **Wymaga uwagi** (`attention`). Świecący znak przy nazwie strony, gdy kafel, host lub dysk ma problem; kliknięcie rozwija listę. Do wyboru: Pokaż `show`, Ukryj `hide`. Na początku: Pokaż.
+
 ### Edytuj > Zakładki
 
 - **Gdzie pokazać linki** (`bookmarks`). Do wyboru: Nad hostami, jako przyciski `above`, Pod hostami, jako przyciski `below`, Klasycznie, na samym dole `bottom`. Na początku: Nad hostami, jako przyciski.
@@ -133,6 +137,7 @@ Wszystko o zakładkach jest w **Edytuj > Zakładki**: dodajesz link lub grupę, 
 - Każdy widget nagłówka stoi po lewej, na środku albo po prawej stronie wiersza, w wybranej kolejności. W `widgets.yaml` to `side: left`, `center` lub `right`.
 - **Link** w nagłówku (w Homepage widget `logo`) ma nazwę, adres i ikonę wybieraną tak jak przy skrócie. Dla strony internetowej brany jest jej własny obrazek.
 - Wiele widgetów pokazuje, skąd wziąć klucz API.
+- **Wymaga uwagi:** gdy coś jest nie tak, obok nazwy strony pojawia się ikona z łagodnie świecącym napisem; kliknięcie rozwija listę, a kliknięcie pozycji prowadzi do kafla lub hosta. Pilnuje aplikacji i widgetów, które nie odpowiadają, hostów, temperatur i dysków, zablokowanych pobierań w Sonarr, Radarr i Lidarr oraz próśb w Seerr, które czekają na zgodę. Kafle w zwiniętych sekcjach nie są odczytywane, więc nie ma ich na liście. Czego pilnuje (`attentionAbout`) i czy się pokazuje: **Koło zębate > Ustawienia powiadomień**. Strony dla domowników go nie mają.
 - Kafle Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer, Sonarr, Radarr, Lidarr i Seerr mają drugi wygląd: **Wygląd kafla** > **Rozszerzony: listy i obrazki**. Co pokazuje każdy z nich, opisuje [spis dodanych widgetów](added-widgets/README.pl.md).
 - Usług znalezionych przez etykiety Dockera lub Kubernetes nie ma w plikach, więc zmieniasz je tam, gdzie są zdefiniowane.
 

@@ -1,12 +1,18 @@
 import { useTranslation } from "next-i18next/pages";
 import useSWR from "swr";
 
+import { useAttention } from "spdpage/attention";
+
 export default function SiteMonitor({ groupName, serviceName, style, byLink = false }) {
   const { t } = useTranslation();
   const query = new URLSearchParams({ groupName, serviceName, ...(byLink && { link: "1" }) });
   const { data, error } = useSWR(`/api/siteMonitor?${query.toString()}`, {
     refreshInterval: byLink ? 60000 : 30000,
   });
+
+  useAttention(groupName, serviceName, [
+    (error || data?.error || data?.status > 403) && { kind: "bad", text: "diag_down" },
+  ]);
 
   let colorClass = "text-black/20 dark:text-white/40 opacity-20";
   let backgroundClass = "bg-theme-500/10 dark:bg-theme-900/50 px-1.5 py-0.5";

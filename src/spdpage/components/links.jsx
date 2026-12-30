@@ -51,7 +51,7 @@ function Links({ group, target, icons, editing }) {
 }
 
 // One open list at a time; a click elsewhere, Escape or following a link folds it.
-function useMenu(stays = false) {
+export function useMenu(stays = false) {
   const [menu, setMenu] = useState(null);
   const area = useRef(null);
   useEffect(() => {
@@ -207,4 +207,3 @@ export function LinksRow({ groups, layout, target, icons, view }) {
     </div>
   );
 }
-

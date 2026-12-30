@@ -36,7 +36,13 @@ function MonitoredComponent({ configuredService }) {
   }
 
   return (
-    <Watched type="Seerr" widget={widget} answers={answers} lastSuccess={lastSuccess}>
+    <Watched
+      type="Seerr"
+      widget={widget}
+      answers={answers}
+      lastSuccess={lastSuccess}
+      attention={[stats.data?.pending > 0 && { kind: "wait", text: "ext_pending", value: stats.data.pending }]}
+    >
       {(ready) => {
         const values = ready
           ? { ...stats.data, issues: isIssueEnabled ? `${issues.data.open} / ${issues.data.total}` : undefined }

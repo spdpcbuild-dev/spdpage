@@ -3,12 +3,13 @@ import { MdSearch } from "react-icons/md";
 import { useAppearance } from "../context";
 import useText from "../text";
 
+import Attention from "./attention";
 import { LinksMenu, LinksRow } from "./links";
 import { Keys, Provider } from "./search-parts";
 
 const plain = (text) => String(text).replace(/[’`´]/g, "'").trim().toLowerCase();
 
-export default function Bar({ title, greetings = [], bookmarks, settings, onSearch, searchWidget }) {
+export default function Bar({ title, greetings = [], bookmarks, settings, onSearch, searchWidget, hosts }) {
   const text = useText();
   const { active, appearance } = useAppearance();
   const view = appearance?.linksView;
@@ -32,6 +33,7 @@ export default function Bar({ title, greetings = [], bookmarks, settings, onSear
               </p>
             ))}
         </div>
+        {appearance.attention === "show" && <Attention hosts={hosts} />}
         <span className="sp-spacer" />
         {onSearch && ["short", "large", "fill"].includes(search) && (
           <button

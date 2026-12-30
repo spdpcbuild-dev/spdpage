@@ -19,6 +19,8 @@ export const defaults = {
   searchSize: "fill",
   headerRow: "split",
   status: "dot",
+  attention: "show",
+  attentionAbout: ["apps", "hosts", "downloads", "requests"],
   tiles: "fill",
   linksView: "small",
   linksAlign: "left",
@@ -39,6 +41,7 @@ const choices = {
   hostCharts: ["day", "live"],
   diskSpace: ["used", "free"],
   status: ["hide", "dot", "time"],
+  attention: ["show", "hide"],
   tiles: ["fill", "even"],
   linksView: ["small", "large", "single"],
   linksAlign: ["left", "center", "right"],
@@ -48,6 +51,9 @@ const choices = {
   searchSize: ["icon", "short", "large", "fill"],
   headerRow: ["split", "left", "center", "right"],
 };
+
+// What the mark "Needs attention" can watch.
+export const attentionKinds = defaults.attentionAbout;
 
 const wallpaperPattern = /^(theme|config|none|builtin:[a-z0-9-]{1,40}|upload:[a-f0-9]{16}\.(jpg|png|webp))$/;
 export const idPattern = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -103,6 +109,9 @@ export function normalizeAppearance(input, base = defaults) {
   if (typeof source.style === "string") result.style = source.style.trim().slice(0, 40);
   if (scales.includes(Number(source.scale))) result.scale = Number(source.scale);
   if (source.menuOrder !== undefined) result.menuOrder = normalizeMenuOrder(source.menuOrder);
+  if (Array.isArray(source.attentionAbout)) {
+    result.attentionAbout = attentionKinds.filter((kind) => source.attentionAbout.includes(kind));
+  }
   if (source.linksKept !== undefined) result.linksKept = nameList(source.linksKept);
   if (typeof source.theme === "string" && idPattern.test(source.theme)) result.theme = source.theme;
   if (typeof source.wallpaper === "string" && wallpaperPattern.test(source.wallpaper)) {

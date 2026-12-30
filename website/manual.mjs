@@ -78,13 +78,14 @@ const places = [
     ["hosts", "hosts", "hostsHint", ""],
   ],
   ["gear", "page_access", ["clock", "clock", "clockHint", "clock_"]],
+  ["gear", "notificationSettings", ["attention", "attention", "attentionHint", "attention_"]],
   ["edit", "bookmarks", ["bookmarks", "places", "", "links_"], ["linksView", "linksView", "", "links_"]],
   ["edit", "bookmarks", ["linksAlign", "linksAlign", "", "side_"], ["menuOpens", "menuOpens", "", "menuOpens_"]],
   ["edit", "hostsTitle", ["hostCharts", "chartView", "", { day: "lastDay", live: "chartLive" }]],
   ["edit", "hostsTitle", ["hostsEvery", "hostsEvery", "hostsEveryHint"], ["diskSpace", "diskSpace", "", "space_"]],
 ];
 // Kept in the same file, but not a setting with a list of choices; the manual describes them in its own words.
-const others = ["headerRow", "menuOrder", "linksKept", "styles", "style"];
+const others = ["headerRow", "attentionAbout", "menuOrder", "linksKept", "styles", "style"];
 
 const files = {
   "appearance.json": ["the look and the layout", "wygląd i układ"],
@@ -187,7 +188,8 @@ function makeParts(language) {
     settings: [...pages].map(([title, items]) => `### ${title}\n\n${items.map(line).join("\n")}`).join("\n\n"),
     files: [
       ...Object.entries(files).map(
-        ([name, about]) => `- ${code(name.includes(".") || name === "setup-code" ? name : `${name}/`)}: ${about[language === "pl" ? 1 : 0]}`,
+        ([name, about]) =>
+          `- ${code(name.includes(".") || name === "setup-code" ? name : `${name}/`)}: ${about[language === "pl" ? 1 : 0]}`,
       ),
       "",
       word.also,

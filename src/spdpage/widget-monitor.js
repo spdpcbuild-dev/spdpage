@@ -1,4 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
+const MINUTE = 60_000;
+export const SELDOM = 10 * MINUTE; // for long lists, which say little about the state of an application
 const mounted = new Map();
 const listeners = new Set();
 const empty = [];
@@ -25,7 +27,11 @@ export function useReadTimes(endpoints) {
     record,
     revision,
     // Settings of one question, so its accepted answers are noted.
-    watch: (endpoint, accepted) => ({ onSuccess: record(endpoint, accepted), diagnosticRevision: revision }),
+    watch: (endpoint, accepted, every = MINUTE) => ({
+      onSuccess: record(endpoint, accepted),
+      diagnosticRevision: revision,
+      refreshInterval: (data) => (accepted(data) ? every : MINUTE),
+    }),
     lastSuccess: answers.length && answers.every(Number.isFinite) ? Math.min(...answers) : null,
   };
 }

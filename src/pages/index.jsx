@@ -467,6 +467,7 @@ function Home({ initialSettings }) {
             greetings={allWidgets?.filter((widget) => widget.type === "greeting").map((widget) => widget.options?.text)}
             bookmarks={bookmarks}
             settings={settings}
+            hosts={hosts}
             onSearch={quicklaunchDisabled ? undefined : () => setSearching(true)}
             searchWidget={widgets?.find((widget) => widget.type === "search")}
           />

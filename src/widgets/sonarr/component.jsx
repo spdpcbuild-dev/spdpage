@@ -5,7 +5,8 @@ import Watched from "spdpage/components/watched";
 
 import QueueEntry from "../../components/widgets/queue/queueEntry";
 
-import { useReadTimes } from "spdpage/widget-monitor";
+import { isStuck } from "spdpage/extended/stuck";
+import { SELDOM, useReadTimes } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 function getProgress(sizeLeft, size) {
@@ -60,7 +61,7 @@ function MonitoredComponent({ service }) {
 
   const wanted = useWidgetAPI(widget, "wanted/missing", undefined, watch("wanted/missing", withRecords));
   const queued = useWidgetAPI(widget, "queue", undefined, watch("queue", withRecords));
-  const series = useWidgetAPI(widget, "series", undefined, watch("series", Array.isArray));
+  const series = useWidgetAPI(widget, "series", undefined, watch("series", Array.isArray, SELDOM));
   const details = useWidgetAPI(widget, "queue/details", undefined, watch("queue/details", Array.isArray));
   const answers = [
     [wanted, withRecords],
@@ -70,7 +71,13 @@ function MonitoredComponent({ service }) {
   ];
 
   return (
-    <Watched type="Sonarr" widget={widget} answers={answers} lastSuccess={lastSuccess}>
+    <Watched
+      type="Sonarr"
+      widget={widget}
+      answers={answers}
+      lastSuccess={lastSuccess}
+      attention={[details.data?.some(isStuck) && { kind: "wait", text: "attentionStuck" }]}
+    >
       {(ready) =>
         ready ? (
           <>

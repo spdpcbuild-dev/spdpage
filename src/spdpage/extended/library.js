@@ -1,5 +1,6 @@
 // Sonarr, Radarr, Lidarr and Seerr: what is downloading, what is coming and who asked for what. Only reads.
 import { episode, image, ITEMS, json, keep, share, words } from "./ask";
+import { isStuck } from "./stuck";
 
 import { checked } from "spdpage/gaming/local";
 import { DAY, MINUTE, ReaderError, SECOND } from "spdpage/gaming/reader";
@@ -14,14 +15,9 @@ export function secondsOf(value) {
   return ((days * 24 + hours) * 60 + minutes) * 60 + seconds;
 }
 
-function stateOf({ status, trackedDownloadState: tracked, trackedDownloadStatus: health }) {
-  const now = String(status ?? "").toLowerCase();
-  if (
-    ["warning", "error"].includes(String(health ?? "").toLowerCase()) ||
-    ["failed", "warning", "downloadclientunavailable"].includes(now) ||
-    ["importBlocked", "failedPending", "failed"].includes(tracked)
-  )
-    return "stuck";
+function stateOf(entry) {
+  if (isStuck(entry)) return "stuck";
+  const now = String(entry.status ?? "").toLowerCase();
   if (now === "completed") return "importing";
   return now === "downloading" ? "downloading" : "queued";
 }

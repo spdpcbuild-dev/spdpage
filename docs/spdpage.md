@@ -84,6 +84,10 @@ The names and choices as they stand in the program, with the name of each in `ap
 
 - **Clock** (`clock`). For every time on the page: the clock, charts, calendar and copies. Choices: Automatic `auto`, 24 hours `24`, 12 hours `12`. At first: Automatic.
 
+### Gear > Notification settings
+
+- **Needs attention** (`attention`). A glowing mark beside the page name when a tile, host or disk has a problem; a click unfolds the list. Choices: Show `show`, Hide `hide`. At first: Show.
+
 ### Edit > Bookmarks
 
 - **Where links are shown** (`bookmarks`). Choices: Above the hosts, as buttons `above`, Below the hosts, as buttons `below`, Classic, at the bottom of the page `bottom`. At first: Above the hosts, as buttons.
@@ -126,6 +130,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 - Each header widget stands on the left, in the middle or on the right of its row, in the order you choose. In `widgets.yaml` this is `side: left`, `center` or `right`.
 - A **Link** in the header (Homepage's `logo` widget) has a name, an address and an icon chosen like that of a shortcut. For a website its own picture is taken.
 - Many service widgets show where their API key comes from.
+- **Needs attention:** when something is wrong, an icon with softly glowing words appears beside the page name; a click unfolds the list, and a click on an entry takes you to the tile or host. It watches applications and widgets that do not answer, hosts, temperatures and disks, blocked downloads in Sonarr, Radarr and Lidarr, and requests in Seerr that wait for approval. Tiles in folded sections are not read, so they are not on the list. What it watches (`attentionAbout`) and whether it is shown: **Gear > Notification settings**. Pages for the family do not have it.
 - Tiles of Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer, Sonarr, Radarr, Lidarr and Seerr have a second look: **Look of the tile** > **Extended: lists and pictures**. What each one shows is in the [list of added widgets](added-widgets/README.md).
 - Services found through Docker labels or Kubernetes are not in the files, so they are edited where they are defined.
 

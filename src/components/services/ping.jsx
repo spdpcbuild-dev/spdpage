@@ -1,11 +1,15 @@
 import { useTranslation } from "next-i18next/pages";
 import useSWR from "swr";
 
+import { useAttention } from "spdpage/attention";
+
 export default function Ping({ groupName, serviceName, style }) {
   const { t } = useTranslation();
   const { data, error } = useSWR(`/api/ping?${new URLSearchParams({ groupName, serviceName }).toString()}`, {
     refreshInterval: 30000,
   });
+
+  useAttention(groupName, serviceName, [(error || (data && !data.alive)) && { kind: "bad", text: "diag_down" }]);
 
   let colorClass = "text-black/20 dark:text-white/40 opacity-20";
   let backgroundClass = "bg-theme-500/10 dark:bg-theme-900/50 px-1.5 py-0.5";

@@ -30,6 +30,7 @@ function show(wide = true, access = "open", pending = 0) {
   const appearance = {
     appearance: defaults,
     saved: defaults,
+    previous: {},
     themes: [],
     uploads: [],
     loadAccess: vi.fn(),

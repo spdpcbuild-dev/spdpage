@@ -35,6 +35,7 @@ import useText from "../text";
 import AboutView from "./about-view";
 import Access, { PasswordChange } from "./access";
 import AlertsView from "./alerts-view";
+import AttentionSettings from "./attention-settings";
 import BackupView from "./backup-view";
 import { Card, differs, Pick, Segments, Slider } from "./cards";
 import DiagnosticsView from "./diagnostics-view";
@@ -690,6 +691,7 @@ export default function AppearancePanel({ first = null, onClose }) {
                   {text(error.key)} {error.code === "yaml" && error.detail}
                 </p>
               )}
+              {page === "alerts" && access === "open" && <AttentionSettings />}
               {ConfigPage && access === "open" && data && (
                 <ConfigPage
                   key={page}
