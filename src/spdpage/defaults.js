@@ -19,6 +19,7 @@ export const defaults = {
   searchSize: "fill",
   headerRow: "split",
   status: "dot",
+  apiState: "problems",
   attention: "show",
   preview: "click",
   uptime: "show",
@@ -53,6 +54,7 @@ const choices = {
   hostCharts: ["day", "live"],
   diskSpace: ["used", "free"],
   status: ["hide", "dot", "time"],
+  apiState: ["problems", "always", "never"], // the mark that tells whether a widget gets its data
   attention: ["show", "hide"],
   preview: ["off", "click", "hover"], // the whole tile, when the one on the page is short
   uptime: ["show", "hide"],

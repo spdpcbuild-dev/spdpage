@@ -129,6 +129,12 @@ export const text = {
   layoutHint: "L’une sous l’autre ou côte à côte",
   tilesHint: "Si les tuiles s’étendent jusqu’au bord",
   statusHint: "Vert : l’application répond, rouge : non, gris : impossible à vérifier",
+  apiState: "Indicateur de données du widget",
+  apiStateHint:
+    "Si un widget reçoit ses données de l’application : clé et API. Pour Portainer, Sonarr, Radarr, Lidarr, Seerr et PlayStation",
+  apiState_problems: "Seulement en cas de problème",
+  apiState_always: "Toujours",
+  apiState_never: "Jamais",
   searchHintPlace: "À un seul endroit : à côté du nom de la page ou dans la ligne en dessous",
   searchSettingsHint: "Moteur, suggestions et ouverture des résultats",
   hostsHint: "Panneau avec graphiques ou widgets du Homepage d’origine",

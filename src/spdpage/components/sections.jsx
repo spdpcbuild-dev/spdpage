@@ -4,6 +4,7 @@ import Item from "components/services/item";
 import { useEffect, useRef, useState } from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
+import useColumns from "../columns";
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import useText from "../text";
@@ -84,6 +85,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
     (changed[name] ?? !(layoutOf(name).initiallyCollapsed ?? settings.groupsInitiallyCollapsed ?? false));
 
   const area = useRef(null);
+  const columns = useColumns(appearance.layout === "columns");
   const view = appearance.linksView;
   const below = appearance.bookmarks === "below" ? bookmarks.filter((group) => group.bookmarks?.length) : [];
   const ordered = [
@@ -217,7 +219,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
           </div>
         </div>
       )}
-      <div id="services" className="sp-sections" style={{ "--sp-columns": Math.max(1, main.length) }}>
+      <div id="services" className="sp-sections" ref={columns}>
         {main.flatMap((group) =>
           group === firstBookmarkGroup && inlineEdit.allowed
             ? [

@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import WidgetHealth from "./components/widget-health";
+import { AppearanceContext } from "./context";
 import { useReadTimes, useWidgetMonitor, useWidgetSnapshot } from "./widget-monitor";
 vi.mock("./text", () => ({ default: () => Object.assign((key) => key, { language: "en" }) }));
 afterEach(() => {
@@ -55,5 +56,23 @@ describe("diagnostic widget read lifecycle", () => {
     expect(screen.getByText("diagNever")).toBeTruthy();
     fireEvent.keyDown(button, { key: "Escape" });
     expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+  it("shows the mark only with a problem, always or never, as chosen", () => {
+    const shown = (apiState, state, message = false) => {
+      const { container } = render(
+        <AppearanceContext.Provider value={{ appearance: { apiState } }}>
+          <WidgetHealth state={state} lastSuccess={1} message={message} />
+        </AppearanceContext.Provider>,
+      );
+      const found = { mark: Boolean(container.querySelector("button")), words: container.textContent };
+      cleanup();
+      return found;
+    };
+    expect(shown("problems", "ok")).toEqual({ mark: false, words: "" });
+    expect(shown("problems", "expiry").mark).toBe(true);
+    expect(shown("always", "ok").mark).toBe(true);
+    expect(shown("never", "expiry")).toEqual({ mark: false, words: "" });
+    // The tile has no numbers then, so the words stay.
+    expect(shown("never", "down", true)).toEqual({ mark: false, words: "diag_down" });
   });
 });

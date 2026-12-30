@@ -58,6 +58,7 @@ for (const path of [
 if (wanted.includes("psn")) {
   for (const path of [
     "attention.js",
+    "context.jsx",
     "components/widget-health.jsx",
     "diagnostics.js",
     "widget-monitor.js",

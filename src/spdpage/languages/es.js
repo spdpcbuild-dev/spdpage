@@ -128,6 +128,12 @@ export const text = {
   layoutHint: "Una debajo de otra o una al lado de otra",
   tilesHint: "Si los mosaicos llegan hasta el borde",
   statusHint: "Verde: la aplicación responde, rojo: no, gris: no se puede comprobar",
+  apiState: "Indicador de datos del widget",
+  apiStateHint:
+    "Si un widget recibe sus datos de la aplicación: clave y API. Lo tienen Portainer, Sonarr, Radarr, Lidarr, Seerr y PlayStation",
+  apiState_problems: "Solo si hay un problema",
+  apiState_always: "Siempre",
+  apiState_never: "Nunca",
   searchHintPlace: "En un solo lugar: junto al nombre de la página o en la fila de debajo",
   searchSettingsHint: "Buscador, sugerencias y dónde se abren los resultados",
   hostsHint: "Panel con gráficos o los widgets del Homepage original",

@@ -566,6 +566,13 @@ export default function AppearancePanel({ first = null, onClose }) {
           onChange={(status) => change({ status })}
         />
       </Card>
+      <Card label={text("apiState")} sets={["apiState"]} hint={text("apiStateHint")}>
+        <Segments
+          value={appearance.apiState}
+          options={["problems", "always", "never"].map((id) => [id, text(`apiState_${id}`)])}
+          onChange={(apiState) => change({ apiState })}
+        />
+      </Card>
       <Card label={text("searchTop")} sets={["searchPlace"]} hint={text("searchHintPlace")}>
         <Segments
           value={appearance.searchPlace}

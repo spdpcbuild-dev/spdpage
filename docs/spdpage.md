@@ -76,6 +76,7 @@ The names and choices as they stand in the program, with the name of each in `ap
 - **Sections** (`layout`). One under another, or side by side. Choices: Rows `rows`, Columns `columns`. At first: Rows.
 - **Tiles in a section** (`tiles`). Whether the tiles stretch to the edge. Choices: Fill the full width `fill`, Equal width `even`. At first: Fill the full width.
 - **Status marks on tiles** (`status`). Green: the application answers, red: it does not, grey: it cannot be checked. Choices: Hide `hide`, Dot `dot`, Response time `time`. At first: Dot.
+- **Widget data mark** (`apiState`). Whether a widget gets its data from the application: key and API. Shown by Portainer, Sonarr, Radarr, Lidarr, Seerr and PlayStation. Choices: Only with a problem `problems`, Always `always`, Never `never`. At first: Only with a problem.
 - **Tile preview** (`preview`). The whole tile with its history, in a window of its width. On a phone it opens with a tap. Choices: Off `off`, On click `click`, On pointing `hover`. At first: On click.
 - **Availability** (`uptime`). Squares on tiles with a widget: each is one check. The server also checks while the page is closed. Choices: Show `show`, Hide `hide`. At first: Show.
 - **Search** (`searchPlace`). In one place only: beside the page name or in the row below it. Choices: Header widgets `row`, Beside the page name `name`, None `off`. At first: Header widgets.

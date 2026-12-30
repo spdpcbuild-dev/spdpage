@@ -22,6 +22,7 @@ export const settingsPlaces = {
       "availability",
       "availabilityChecks",
       "status",
+      "apiState",
       "searchTop",
       "searchSize",
       "hosts",

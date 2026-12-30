@@ -70,6 +70,7 @@ const places = [
   ["gear", "page_look", ["dim", "dim", "dimHint"], ["icons", "icons", "iconsHint", ""]],
   ["gear", "page_layout", ["scale", "scale", "scaleHint"], ["layout", "layout", "layoutHint", ""]],
   ["gear", "page_layout", ["tiles", "tiles", "tilesHint", "tiles_"], ["status", "status", "statusHint", "status_"]],
+  ["gear", "page_layout", ["apiState", "apiState", "apiStateHint", "apiState_"]],
   ["gear", "page_layout", ["preview", "preview", "previewHint", "preview_"]],
   ["gear", "page_layout", ["uptime", "availability", "availabilityHint", "attention_"]],
   ["gear", "page_layout", ["searchPlace", "searchTop", "searchHintPlace", "place_"]],

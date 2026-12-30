@@ -132,6 +132,12 @@ export const text = {
   layoutHint: "Untereinander oder nebeneinander",
   tilesHint: "Ob die Kacheln bis zum Rand reichen",
   statusHint: "Grün: Die Anwendung antwortet, rot: nicht, grau: nicht prüfbar",
+  apiState: "Datenanzeige des Widgets",
+  apiStateHint:
+    "Ob ein Widget seine Daten von der Anwendung erhält: Schlüssel und API. Bei Portainer, Sonarr, Radarr, Lidarr, Seerr und PlayStation",
+  apiState_problems: "Nur bei Problemen",
+  apiState_always: "Immer",
+  apiState_never: "Nie",
   searchHintPlace: "Nur an einer Stelle: neben dem Seitennamen oder in der Zeile darunter",
   searchSettingsHint: "Suchmaschine, Vorschläge und wo Ergebnisse öffnen",
   hostsHint: "Übersicht mit Diagrammen oder die Widgets des ursprünglichen Homepage",

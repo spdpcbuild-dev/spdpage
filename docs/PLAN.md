@@ -63,7 +63,7 @@ Wszystkie daty dotyczą 2027 roku.
 | Wersja | Temat                              | dev u właściciela | beta  | RC    | latest najwcześniej | Od poprzedniej |
 | ------ | ---------------------------------- | ----------------- | ----- | ----- | ------------------- | -------------- |
 | 1.0.7  | Wykrywanie aplikacji i diagnostyka | bez bety i RC     |       |       | wydane 28.12.2026   |                |
-| 1.0.8  | Rozszerzone kafle                  | 23.02             | 05.03 | 10.03 | 20.03               | 41 dni         |
+| 1.0.8  | Rozszerzone kafle                  | od 30.12.2026     | 03.01 | 08.01 | 18.01               | 21 dni         |
 | 1.0.9  | Kreator i Portainer                | 13.04             | 23.04 | 28.04 | 08.05               | 49 dni         |
 | 1.1.0  | Jeden widok, koniec klasycznego    | 08.06             | 18.06 | 23.06 | 03.07               | 56 dni         |
 | 1.1.1  | Pulpit, hosty i powiadomienia      | 27.07             | 06.08 | 11.08 | 21.08               | 49 dni         |
@@ -315,6 +315,8 @@ Zlecenie właściciela z 26 grudnia 2026. Rozwiązanie uniwersalne. Dwa hosty Do
 ### 1.0.8 • Rozszerzone kafle
 
 Prace otwarte 30 grudnia 2026 na gałęzi dev, od wydanego 1.0.7 razem z jego poprawkami.
+
+**Awans na betę (właściciel, 30 grudnia 2026):** tylko w tej wersji 4 dni bez uwag od wdrożenia ostatniej poprawki u właściciela zamiast 10 dni. Kolejna poprawka zaczyna te 4 dni od nowa. Najwcześniej 3 stycznia 2027 i zawsze po słowie właściciela. Nic nowego już tu nie wchodzi.
 
 - [x] **Obraz dev tylko z GitHuba** (A21). Opis w [obrazie dev](#obraz-dev).
 - [x] **Rozszerzone kafle Sonarr, Radarr, Lidarr i Seerr** (A22), na dev od 30 grudnia 2026: co się pobiera, co nadchodzi, prośby. Ten sam adres i klucz, przełącznik **Wygląd kafla** jak przy Plex. Sprawdzone na danych próbnych, odbiór na prawdziwych aplikacjach u właściciela.

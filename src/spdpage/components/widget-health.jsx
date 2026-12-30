@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MdCheckCircle, MdError, MdHelpOutline, MdInfoOutline, MdWarning } from "react-icons/md";
 
+import { useAppearance } from "../context";
 import useText from "../text";
 const looks = {
   pending: [MdInfoOutline, "text-sky-600 dark:text-sky-300"],
@@ -34,13 +35,25 @@ export function ReadAge({ lastSuccess }) {
 }
 export default function WidgetHealth({ state, lastSuccess, message = false }) {
   const text = useText();
+  const { appearance } = useAppearance();
+  const show = appearance?.apiState ?? "problems";
   const [open, setOpen] = useState(false);
   const [Icon, color] = looks[state] ?? looks.empty;
   const label = text(`diag_${state}`);
   // A widget that works, or has only begun to read, needs no mark; Settings > Diagnostics tells of all of them.
-  if (state === "ok" || state === "pending") return null;
+  if (show !== "always" && (state === "ok" || state === "pending")) return null;
+  // Without the mark the words stay when there are no numbers, so that the tile is never empty without a reason.
+  if (show === "never")
+    return (
+      message && (
+        <p className="sp-health px-2 py-1 text-xs" role="status">
+          {label}
+        </p>
+      )
+    );
   return (
     <div
+      data-quiet={!message}
       className="sp-health relative flex flex-wrap items-center justify-start gap-1 px-2 py-1 text-xs"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {

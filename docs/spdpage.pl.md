@@ -83,6 +83,7 @@ Nazwy i możliwości dokładnie takie jak w programie, z nazwą każdego ustawie
 - **Sekcje** (`layout`). Poziome: jedna pod drugą, na całą szerokość. Pionowe: kolumny obok siebie. Do wyboru: Poziome `rows`, Pionowe `columns`. Na początku: Poziome.
 - **Kafle w sekcji** (`tiles`). Czy kafle rozciągają się do krawędzi. Do wyboru: Wypełnij całą szerokość `fill`, Równa szerokość `even`. Na początku: Wypełnij całą szerokość.
 - **Znaczniki działania na kaflach** (`status`). Zielony: aplikacja odpowiada, czerwony: nie, szary: nie da się sprawdzić. Do wyboru: Ukryj `hide`, Kropka `dot`, Czas odpowiedzi `time`. Na początku: Kropka.
+- **Znacznik danych widgetu** (`apiState`). Czy widget dostaje dane z aplikacji: klucz i API. Mają go Portainer, Sonarr, Radarr, Lidarr, Seerr i PlayStation. Do wyboru: Tylko przy problemie `problems`, Zawsze `always`, Nigdy `never`. Na początku: Tylko przy problemie.
 - **Podgląd kafla** (`preview`). Cały kafel z historią, w oknie o jego szerokości. Na telefonie otwiera się dotknięciem. Do wyboru: Wyłączony `off`, Po kliknięciu `click`, Po najechaniu `hover`. Na początku: Po kliknięciu.
 - **Dostępność** (`uptime`). Kwadraciki na kaflach z widgetem: każdy to jedno sprawdzenie. Serwer sprawdza też przy zamkniętej stronie. Do wyboru: Pokaż `show`, Ukryj `hide`. Na początku: Pokaż.
 - **Wyszukiwarka** (`searchPlace`). Tylko w jednym miejscu: obok nazwy strony albo w pasku pod nią. Do wyboru: Widgety nagłówka `row`, Obok nazwy strony `name`, Brak `off`. Na początku: Widgety nagłówka.
