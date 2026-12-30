@@ -1,5 +1,7 @@
 # Bloki wdrożeniowe SPDpage
 
+**Historia, nie używać.** Od 30 grudnia 2026 każdy obraz, także dev, buduje GitHub: [obraz dev](docs/PLAN.md#obraz-dev). Skrypty, o których mowa niżej, są tylko w dawnych commitach.
+
 Każdy wpis: dokładna wersja, pełny SHA kodu, link do wyniku CI (z rozróżnieniem testów i publikacji) oraz gotowy blok aktualizacji. Bez sekretów i prywatnych ścieżek instalacji w repozytorium. Skrypt zachowuje konfigurację, wolumeny, nazwę kontenera i poprzedni obraz; odtwarza tylko SPDpage, bez Recreate w Portainerze.
 
 ## 1.0.7-dev — 28.12.2026, 20:48 CET

@@ -27,7 +27,9 @@ SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/hom
 
 ## What it adds
 
-- **Automatic discovery (1.0.7-dev):** reads a read-only export of the active Caddy configuration, discovers existing DNS routes and adds bookmarks automatically; proposes matching widgets. SPDpage does not write Caddy configuration or create DNS records. See [Caddy discovery setup](docs/spdpage.md#caddy-discovery-development), including `setfacl` and a read test as the actual container user.
+**New in stable 1.0.7 — Deploy. Discover. Done.** [Explore the feature screenshots](docs/screenshots.md#new-in-spdpage-107--nowości-w-spdpage-107).
+
+- **Automatic discovery (1.0.7):** reads a read-only export of the active Caddy configuration, discovers existing DNS routes and adds bookmarks automatically; proposes matching widgets. SPDpage does not write Caddy configuration or create DNS records. See [Caddy discovery setup](docs/spdpage.md#caddy-discovery), including `setfacl` and a read test as the actual container user.
 
 - **Themes** with a live preview: Nebula, Orbit, Aurora, Glass, Sahara, or the original look. A theme is a folder with colours, wallpaper and icons.
 - **Theme editor:** your own colours, transparency and corners, seen on the page at once
@@ -108,7 +110,7 @@ docker compose pull && docker compose up -d
 
 In Portainer: **Stacks**, your stack, **Editor**, **Update the stack** with **Re-pull image** switched on.
 
-`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.6`.
+`latest` is the newest version. To stay on one, use its number, such as `ghcr.io/spdpcbuild-dev/spdpage:1.0.7`.
 
 **"No such image"** means that Docker was told not to download: remove `pull_policy: never` from the compose file, or change it to `pull_policy: always`. It is only right for an image you build yourself.
 

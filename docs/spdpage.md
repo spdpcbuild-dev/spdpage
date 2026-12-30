@@ -120,6 +120,7 @@ Everything about bookmarks is in **Edit > Bookmarks**: add a link or a group, ta
 - Changes go to the same YAML files Homepage uses. Comments stay; spacing may be tidied up.
 - Saved passwords and API keys are never sent to the browser. `{{HOMEPAGE_VAR_...}}` stays as it is.
 - **Undo last change** steps back through the last 50 saves. Earlier versions, keys included, are kept in `config/spdpage/history/`, readable only by the container's user.
+- The field **IP address and port** of a bookmark or a shortcut (before 29 December 2026 “Private comment”) is seen only with editing unlocked. In YAML it is still `comment`, so saved values stay.
 - **Page settings**, in the gear beside **Configuration files** and **Backup**, covers the options of `settings.yaml`: name, language, how links open, folding sections and more.
 - **Header widgets** has a form for each kind, such as weather and clock. For weather, type the town and pick it from the list; the names come from Open-Meteo, so SPDpage needs internet for that search. Weather from Open-Meteo needs no key. Where a key is needed, the form links to the page that gives it.
 - Each header widget stands on the left, in the middle or on the right of its row, in the order you choose. In `widgets.yaml` this is `side: left`, `center` or `right`.
@@ -251,7 +252,7 @@ The editor also writes the YAML files, `custom.css` and `custom.js`. Your own th
 
 <!-- end -->
 
-## Caddy discovery (development)
+## Caddy discovery
 
 **Automation requires the SPDpage process to have read access to the JSON file.** The `:ro` mount blocks writes from the container. Grant read access on the host. Choose one of the methods below. Keep the Caddy admin API and socket private.
 
@@ -302,7 +303,39 @@ node scripts/caddy-export.mjs --input /srv/example/active.json --dir /srv/exampl
 
 ### Scanning
 
-In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. Existing configured Docker and Portainer connections enrich a Caddy application only when the exact IP and port match; they do not discover new bookmarks on their own. No container labels or new API access are required. The optional SPDpage link in notifications is shared only after the owner enters it in Automation settings. This is a conservative development implementation and needs verification with the actual proxy export. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.
-
+In Settings → Automation, enable scanning and select a default bookmark group. The first successful scan matches existing links and stages missing responsive applications for approval; later new applications can be added automatically. Cleanup is off by default and requires an unambiguous upstream IP and a healthy monitored host with that exact address. An empty, unreadable or ambiguous snapshot is not proof of removal. Existing configured Docker and Portainer connections enrich a Caddy application only when the exact IP and port match; they do not discover new bookmarks on their own. No container labels or new API access are required. The optional SPDpage link in notifications is shared only after the owner enters it in Automation settings. Discovery is conservative; verify it with the actual proxy export before enabling cleanup. Backups with an encryption password preserve archived widget credentials; unencrypted backups omit archived YAML.
 
 **Local bookmark editing.** In any bookmark layout, unlock editing and use the local switch. Green status stays visible while active; red status disappears after five seconds. Edit or reorder only bookmarks, without entering whole-dashboard editing. In Settings, the separate **Bookmark and widget proposals** subpage offers existing Caddy routes above widget suggestions, with a horizontal divider and the shared settings scrollbar. It never makes or suggests DNS changes. The family theme switch is now at the bottom of the family page.
+
+## Working with the new features in 1.0.7
+
+### Find your settings and resize the panels
+
+1. Open **Settings** (gear) in the dashboard. The menu now has four groups: **Appearance and use** (Page settings, Theme and wallpaper, Page layout, Language and access, On the phone, Pages for the family); **Automation and notifications** (Automation, Bookmark and widget proposals, Notifications, Notification settings); **Administration** (Configuration files, Wizard and import, Backup, Diagnostics); and **Information** (About SPDpage).
+2. Open the required subpage. On desktop, drag the panel header to float it or dock it at an edge. Drag the sides, bottom or lower corners of a floating window to resize it. The Edit and Settings windows remember their own sizes and positions in this browser; the phone layout is independent.
+3. On a clean installation, unlock editing with the first-run setup code from the server and choose the edit password. Do not reset a working installation just to test this; existing credentials stay valid. See [First start and import](#first-start-and-import).
+
+### Hide and restore a dashboard section
+
+1. Unlock editing and open **Edit**. Select the service section whose visibility you want to change.
+2. Turn on **Hide on home page** and save. The section no longer occupies space on the main dashboard; its services, widget configuration and order remain stored.
+3. Return to the same section editor and switch **Hide on home page** off to restore it. This is separate from collapsing a section. Hiding on the home page does not hide the section on a family page.
+
+### Discover applications and review proposals
+
+1. Set up a read-only Caddy JSON source as described in [Caddy discovery](#caddy-discovery). Test access as the actual container user; the application must not receive write access to Caddy or access to the open administration port. The filtered export is preferred where a full Caddy configuration contains secrets.
+2. In **Settings → Automation**, enable scanning, configure the interval, default bookmark group and the behaviour for newly detected widgets. Save and select **Scan now**. On the first successful scan review the initial candidates; subsequent newly discovered existing routes can add bookmarks automatically according to the settings. Cleanup is off by default; only enable it after checking that the source and host checks are reliable.
+3. Open **Settings → Bookmark and widget proposals**. Bookmark proposals are at the top; widget proposals are lower down, with a shared scrollbar and an orange accent. Review and add or reject each proposal; for a widget choose its group and enter any required access details. SPDpage detects existing DNS routes and never creates DNS entries or modifies Caddy. Review history and the recovery archive in Automation when needed.
+4. To change a bookmark only, unlock editing and use the local switch in the bookmark area. The green status stays while the bookmark editor is active; use the pencil to update a link or its group and use the bookmark ordering controls. Turn the switch off: the red notice disappears after about five seconds. This does not enable whole-dashboard editing. Hold a bookmark on mobile to open its editor. Ctrl + left-click displays the private IP/port comment with a copy control; Ctrl + right-click copies the address directly. The responsive group separators remain aligned when titles wrap.
+
+### View alerts and configure notifications separately
+
+1. Open **Settings → Notifications** for the informational view. Current host and disk problems are shown first, then automation events. There are no edit, group-change or save actions in this view.
+2. Open **Settings → Notification settings** to configure your supported channels (ntfy, Discord, Telegram), which host and automation events to send, and thresholds. CPU and RAM alerts start at 90% and are opt-in. Save your changes; existing channel configuration is preserved. Failed deliveries retry only the affected channels.
+3. To inspect an integration, open **Settings → Diagnostics** with editing unlocked. The protected diagnostic view includes PSN/Portainer status and the age of the last successful read; the report omits private configuration. Use the existing host and disk settings for monitoring sources; this dashboard does not restart containers.
+
+### Personal pages, widgets and appearance
+
+- **Settings → Pages for the family**: select services for a family page; each page can have its own ordering and overrides for names, icons, descriptions and widget details. Its theme selector is in that page's footer. Download the Windows desktop shortcut when useful.
+- The custom image/icon contrast adjustment is for display only; original pictures and URLs are unchanged. Widget labels follow the chosen UI language where translated; manually entered names remain yours. When entering a widget base URL, follow the localized trailing-slash hint if shown.
+- For a visual guide, see the [product screenshots](https://github.com/spdpcbuild-dev/spdpage/blob/latest/docs/screenshots.md#new-in-spdpage-107--nowości-w-spdpage-107) and the separate sections above for backups, themes, host monitoring and phone installation.

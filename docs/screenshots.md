@@ -170,3 +170,35 @@ Taken from a demo of version 1.0.4. All machines, services, titles and numbers a
     <td width="100%"><img src="screenshots/languages.webp" alt="German, French and Polish; English, Spanish and Italian are there too"><br>German, French and Polish; English, Spanish and Italian are there too</td>
   </tr>
 </table>
+
+
+## New in SPDpage 1.0.7 / Nowości w SPDpage 1.0.7
+
+Actual screenshots from the built 1.0.7 source with isolated synthetic demo data, not a real homelab. / Rzeczywiste zrzuty z wersji 1.0.7 wykonane na odizolowanych danych demonstracyjnych.
+
+| Feature / Funkcja | English UI | Polski interfejs |
+| --- | --- | --- |
+| Caddy bookmark and widget proposals / Propozycje zakładek i widgetów | ![Discovery proposals](screenshots/proposals-107.webp) | ![Polski interfejs](screenshots/proposals-107-pl.webp) |
+| Organized settings / Uporządkowane ustawienia | ![Organized settings](screenshots/settings-organized-107.webp) | ![Polski interfejs](screenshots/settings-organized-107-pl.webp) |
+| Local bookmark editing / Lokalna edycja zakładek | ![Bookmark editing](screenshots/bookmark-edit-107.webp) | ![Polski interfejs](screenshots/bookmark-edit-107-pl.webp) |
+| Read-only notifications / Informacyjny widok powiadomień | ![Notifications](screenshots/notifications-107.webp) | ![Polski interfejs](screenshots/notifications-107-pl.webp) |
+| Section visibility / Widoczność sekcji | ![Section visibility](screenshots/section-visibility-107.webp) | ![Polski interfejs](screenshots/section-visibility-107-pl.webp) |
+
+
+## Themes in 1.0.7 / Motywy w 1.0.7
+
+Each theme is captured on desktop and phone with English and Polish UI. Classic is the original Homepage look, not an additional native SPDpage theme.
+
+| Theme / Motyw | Desktop EN | Desktop PL | Mobile EN | Mobile PL |
+| --- | --- | --- | --- | --- |
+| aurora | ![Desktop EN](screenshots/desktop-aurora.webp) | ![Desktop PL](screenshots/desktop-aurora-pl.webp) | ![Mobile EN](screenshots/mobile-aurora.webp) | ![Mobile PL](screenshots/mobile-aurora-pl.webp) |
+| nebula | ![Desktop EN](screenshots/desktop-nebula.webp) | ![Desktop PL](screenshots/desktop-nebula-pl.webp) | ![Mobile EN](screenshots/mobile-nebula.webp) | ![Mobile PL](screenshots/mobile-nebula-pl.webp) |
+| orbit | ![Desktop EN](screenshots/desktop-orbit.webp) | ![Desktop PL](screenshots/desktop-orbit-pl.webp) | ![Mobile EN](screenshots/mobile-orbit.webp) | ![Mobile PL](screenshots/mobile-orbit-pl.webp) |
+| glass | ![Desktop EN](screenshots/desktop-glass.webp) | ![Desktop PL](screenshots/desktop-glass-pl.webp) | ![Mobile EN](screenshots/mobile-glass.webp) | ![Mobile PL](screenshots/mobile-glass-pl.webp) |
+| sahara | ![Desktop EN](screenshots/desktop-sahara.webp) | ![Desktop PL](screenshots/desktop-sahara-pl.webp) | ![Mobile EN](screenshots/mobile-sahara.webp) | ![Mobile PL](screenshots/mobile-sahara-pl.webp) |
+| classic | ![Desktop EN](screenshots/desktop-classic.webp) | ![Desktop PL](screenshots/desktop-classic-pl.webp) | ![Mobile EN](screenshots/mobile-classic.webp) | ![Mobile PL](screenshots/mobile-classic-pl.webp) |
+
+
+### Feature illustrations on the product page / Ilustracje funkcji na stronie produktu
+
+The product page changes all eight feature illustrations with the selected native theme (Aurora, Nebula, Orbit, Glass or Sahara) and chosen interface language (English or Polish). Every variant is an actual screenshot of stable 1.0.7 with isolated synthetic demo data. The static examples above are representative; on the website, only the currently chosen image is loaded for each feature. / Na stronie produktu osiem ilustracji funkcji zmienia się zgodnie z wybranym natywnym motywem oraz językiem PL/EN. Wszystkie warianty to autentyczne zrzuty stabilnego 1.0.7 na danych demonstracyjnych.

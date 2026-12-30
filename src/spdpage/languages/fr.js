@@ -25,7 +25,7 @@ export const text = {
   discoveryNotifyUrlHelp:
     "Facultatif. Indiquez une URL uniquement si vous acceptez de la partager avec les canaux configurés.",
   discovery: "Automatisation",
-  comment: "Commentaire privé",
+  comment: "Adresse IP et port",
   copyAddress: "Copier l’adresse",
   editBookmarks: "Modifier les favoris",
   discoveryNoSource:

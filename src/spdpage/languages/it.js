@@ -24,7 +24,7 @@ export const text = {
   discoveryNotifyUrl: "Link SPDpage per le notifiche",
   discoveryNotifyUrlHelp: "Facoltativo. Inserisci un URL solo se accetti di condividerlo con i canali configurati.",
   discovery: "Automazione",
-  comment: "Commento privato",
+  comment: "Indirizzo IP e porta",
   copyAddress: "Copia indirizzo",
   editBookmarks: "Modifica segnalibri",
   discoveryNoSource:

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 
 import { filled } from "./manual.mjs";
+import { featureVariantName, featureVariants } from "./feature-shots.mjs";
 import { highlights, notesOf, released } from "./notes.mjs";
 import { alsoCalled, analytics, text, verification } from "./text.mjs";
 
@@ -62,6 +63,13 @@ function sizeOf(path) {
     sizes.set(path, `width="${size[0]}" height="${size[1]}"`);
   }
   return sizes.get(path);
+}
+// A single lazy image with a theme-to-authentic-screenshot map. It has a real
+// default source and dimensions for browsers without JavaScript.
+function featureImage(up, image, alt, extra = "") {
+  const variants = featureVariants(image, alt, themes, up, sizeOf);
+  const initial = variants[themes[0][0]];
+  return `<img ${extra}src="${escape(initial.src)}" alt="${escape(initial.alt)}" width="${initial.width}" height="${initial.height}" data-theme-shots="${escape(JSON.stringify(variants))}" loading="lazy">`;
 }
 // The day a source was last changed, for the map of the site. Unknown without the history of the repository.
 function changed(...files) {
@@ -349,7 +357,7 @@ function home(language, groups) {
 <div class="shots">${themes
     .map(
       ([id, name], i) =>
-        `<div class="shot" data-for="${id}"><img src="${up}img/shots/desktop-${id}.webp" alt="${escape(t.shot(name))}" width="1440" height="1000"${i ? ' loading="lazy"' : ""}><img src="${up}img/shots/mobile-${id}.webp" alt="${escape(t.phone(name))}" width="780" height="1688" loading="lazy"></div>`,
+        `<div class="shot" data-for="${id}"><img src="${up}img/shots/desktop-${id}${language === "pl" ? "-pl" : ""}.webp" alt="${escape(t.shot(name))}" width="1440" height="1000"${i ? ' loading="lazy"' : ""}><img src="${up}img/shots/mobile-${id}${language === "pl" ? "-pl" : ""}.webp" alt="${escape(t.phone(name))}" width="780" height="1688" loading="lazy"></div>`,
     )
     .join("")}</div>
 </section>
@@ -388,7 +396,7 @@ function home(language, groups) {
 ${t.show
   .map(
     ({ h, p, img, alt, at }, i) =>
-      `<section class="show" data-side="${i % 2 ? "left" : "right"}"><div><h2>${h}</h2><p>${p}</p></div><div class="crop" data-at="${at}"><img src="${up}img/shots/${img}.webp" alt="${escape(alt)}" ${sizeOf(`docs/screenshots/${img}.webp`)} loading="lazy"></div></section>`,
+      `<section class="show" data-side="${i % 2 ? "left" : "right"}"><div><h2>${h}</h2><p>${p}</p></div><div class="crop" data-at="${at}">${featureImage(up, img, alt)}</div></section>`,
   )
   .join("\n")}
 ${latest(language, base, t)}<section class="more"><h2>${t.moreH}</h2><dl>${t.more.map(([h, p]) => `<div><dt>${h}</dt><dd>${p}</dd></div>`).join("")}</dl></section>
@@ -433,7 +441,7 @@ function comparePage(count) {
     const c = t.compare;
     return `<article class="doc"><h1>${c.h1}</h1>
 <p class="lede">${c.lede}</p>
-<img class="tile-shot" src="${up}img/shots/editor.webp" alt="${escape(t.show[0].alt)}" ${sizeOf("docs/screenshots/editor.webp")}>
+${featureImage(up, t.show[0].img, t.show[0].alt, 'class="tile-shot" ')}
 <div class="table"><table><thead><tr>${c.head.map((cell) => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${c.rows
       .map(
         ([name, ...cells]) =>
@@ -509,10 +517,11 @@ cpSync(join(root, "public/spdpage/wallpapers"), join(out, "img/wallpapers"), { r
 cpSync(join(root, "public/spdpage/logo.svg"), join(out, "img/logo.svg"));
 for (const card of ["card.jpg", "card.pl.jpg"]) cpSync(join(here, card), join(out, "img", card));
 cpSync(join(root, "src/styles/font/Manrope.woff2"), join(out, "font/Manrope.woff2"));
-for (const name of [
-  ...themes.flatMap(([id]) => [`desktop-${id}`, `mobile-${id}`]),
-  ...text.en.show.map(({ img }) => img),
-]) {
+for (const name of new Set([
+  ...themes.flatMap(([id]) => [`desktop-${id}`, `mobile-${id}`, `desktop-${id}-pl`, `mobile-${id}-pl`]),
+  ...text.en.show.flatMap(({ img }) => themes.map(([id]) => featureVariantName(img, id))),
+  ...text.pl.show.flatMap(({ img }) => themes.map(([id]) => featureVariantName(img, id))),
+])) {
   cpSync(join(root, `docs/screenshots/${name}.webp`), join(out, `img/shots/${name}.webp`));
 }
 cpSync(join(here, "spd-web-logo.webp"), join(out, "img/spd-web-logo.webp"));
@@ -582,7 +591,7 @@ for (const language of ["en", "pl"]) {
             downloadUrl: `${REPO}/releases/latest`,
             releaseNotes: `${SITE}${language === "pl" ? "pl/" : ""}news/`,
             softwareHelp: `${SITE}${language === "pl" ? "pl/" : ""}manual/`,
-            screenshot: themes.map(([id]) => `${SITE}img/shots/desktop-${id}.webp`),
+            screenshot: themes.map(([id]) => `${SITE}img/shots/desktop-${id}${language === "pl" ? "-pl" : ""}.webp`),
             featureList: [...t.show.map(({ h }) => h), ...t.more.map(([h]) => h)],
             author: { "@id": author["@id"] },
           },
