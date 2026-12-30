@@ -129,6 +129,7 @@ vi.mock("utils/config/config", () => ({
   getSettings,
 }));
 
+vi.mock("spdpage/server/alerts", () => ({ readAlerts: () => ({ minutes: 15 }) }));
 vi.mock("spdpage/server/store", () => ({ readAppearance: () => null }));
 vi.mock("spdpage/server/start", () => ({ isFirstRun: () => false }));
 
