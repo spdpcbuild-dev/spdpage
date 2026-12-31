@@ -19,6 +19,14 @@ vi.mock("../../components/widgets/queue/queueEntry", () => ({
 
 import Component from "./component";
 
+import { useAttentionRows } from "spdpage/attention";
+
+const about = ["downloads"];
+function Shade() {
+  const { rows } = useAttentionRows(null, about, 0);
+  return <output>{JSON.stringify(rows.map(({ name, reasons }) => [name, reasons]))}</output>;
+}
+
 describe("widgets/radarr/component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -36,6 +44,35 @@ describe("widgets/radarr/component", () => {
     expect(screen.getByText("radarr.missing")).toBeInTheDocument();
     expect(screen.getByText("radarr.queued")).toBeInTheDocument();
     expect(screen.getByText("radarr.movies")).toBeInTheDocument();
+  });
+
+  it("names the download in the notification, and leaves out one that only waits for connections", () => {
+    const blocked = { status: "completed", trackedDownloadState: "importBlocked", release: "Film.2026", reason: "Why" };
+    const waiting = {
+      status: "warning",
+      errorMessage: "The download is stalled with no connections",
+      release: "Other",
+    };
+    const data = { movie: { all: [] }, "queue/status": { totalCount: 1 } };
+    useWidgetAPI.mockImplementation((_widget, endpoint) => ({ data: data[endpoint] }));
+    const service = { widget: { type: "radarr", service_group: "Media", service_name: "Radarr" } };
+    const page = () => (
+      <>
+        <Component service={service} />
+        <Shade />
+      </>
+    );
+
+    data["queue/details"] = [waiting];
+    const first = renderWithProviders(page(), { settings: {} });
+    expect(first.container.querySelector("output")).toHaveTextContent("[]");
+    first.unmount();
+
+    data["queue/details"] = [waiting, blocked];
+    const second = renderWithProviders(page(), { settings: {} });
+    expect(second.container.querySelector("output")).toHaveTextContent(
+      '[["Radarr",[{"text":"attentionStuck","value":"Film.2026: Why"}]]]',
+    );
   });
 
   it("renders counts and queue entries when enabled", () => {

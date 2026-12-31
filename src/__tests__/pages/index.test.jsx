@@ -385,6 +385,22 @@ describe("pages/index Index routing + SWR branches", () => {
     expect(document.querySelector(".animate-spin")).toBeTruthy();
   });
 
+  it("notices a new version also when another tab has noticed it first", async () => {
+    state.validateData = [];
+    state.hashData = { hash: "old-hash" };
+    localStorage.setItem("hash", "old-hash");
+    const fetchSpy = vi.fn(async () => ({ ok: false }));
+    fetch = fetchSpy;
+
+    await renderIndex({ initialSettings: { title: "Homepage", layout: {} }, settings: { layout: {} } });
+    act(() => state.hashConfig.onSuccess({ hash: "old-hash" }));
+    expect(fetchSpy).not.toHaveBeenCalledWith("/api/revalidate");
+    localStorage.setItem("hash", "new-hash"); // the other tab
+    act(() => state.hashConfig.onSuccess({ hash: "new-hash" }));
+
+    expect(fetchSpy).toHaveBeenCalledWith("/api/revalidate");
+  });
+
   it("mutates the hash when the window regains focus", async () => {
     state.validateData = [];
     state.hashData = { hash: "h" };

@@ -11,7 +11,7 @@ import dynamic from "next/dynamic";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import Script from "next/script";
-import { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { BiError } from "react-icons/bi";
 import Backdrop from "spdpage/components/backdrop";
 import Bar from "spdpage/components/bar";
@@ -70,13 +70,17 @@ function Index({ initialSettings, fallback }) {
   const { t } = useTranslation();
   const windowFocused = useWindowFocus();
   const [stale, setStale] = useState(false);
+  const seenHash = useRef(null);
   const { data: errorsData } = useSWR("/api/validate");
   const { error: validateError } = errorsData || {};
 
   const handleHashData = useCallback((hashData) => {
     if (typeof window === "undefined" || !hashData?.hash) return;
 
-    const previousHash = localStorage.getItem("hash");
+    // The storage is shared by all tabs. A tab that compared only with it would stay on the old version for good
+    // when another tab noticed the change first, so each tab also remembers what it saw itself.
+    const previousHash = seenHash.current ?? localStorage.getItem("hash");
+    seenHash.current = hashData.hash;
 
     if (!previousHash) {
       localStorage.setItem("hash", hashData.hash);
