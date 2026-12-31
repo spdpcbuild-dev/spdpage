@@ -140,6 +140,36 @@ describe("extended tiles", () => {
     expect(JSON.parse(seen.at(-1).body)).toEqual({ size: 30 });
   });
 
+  it("shows the newest albums of all music libraries of Plex apart from films", async () => {
+    const album = (id, addedAt) => ({
+      ratingKey: id,
+      type: "album",
+      title: `Album ${id}`,
+      parentTitle: "Band",
+      year: 2001,
+      thumb: `/library/metadata/${id}/thumb/1`,
+      parentThumb: "/library/metadata/9/thumb/1",
+      addedAt,
+    });
+    const url = await serve(({ url: path }) => {
+      if (path === "/library/sections")
+        return { MediaContainer: { Directory: ["movie", "artist", "artist"].map((type, key) => ({ type, key })) } };
+      if (path.startsWith("/library/sections/1/")) return { MediaContainer: { Metadata: [album("1", 5)] } };
+      if (path.startsWith("/library/sections/2/")) return { MediaContainer: { Metadata: [album("2", 8)] } };
+      if (path.startsWith("/library/recentlyAdded"))
+        return { MediaContainer: { Metadata: [album("2", 8), { ratingKey: "7", type: "movie", title: "Film" }] } };
+      return { MediaContainer: {} };
+    });
+    const read = (showAlbums) => readers.plex.read({ type: "plex", url, key: "k", showAlbums });
+    const data = await read(4);
+    expect(data.albums.map(({ name }) => name)).toEqual(["Album 2", "Album 1"]);
+    expect(data.albums[0]).toMatchObject({ about: "Band · 2001", image: "/library/metadata/2/thumb/1" });
+    expect(data.recent.map(({ name }) => name)).toEqual(["Film"]);
+    expect(seen.some(({ url: path }) => path.startsWith("/library/sections/0/"))).toBe(false);
+    forget();
+    expect(await read()).toMatchObject({ albums: [], recent: [{ about: "Album 2" }, { name: "Film" }] });
+  });
+
   it("asks Plex for as many titles as were chosen, and never for fewer than the window needs", async () => {
     const url = await serve(() => ({ MediaContainer: {} }));
     const size = async (showCount) => {

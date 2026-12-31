@@ -333,6 +333,7 @@ export function cleanServiceGroups(groups) {
           // extended tiles of SPDpage
           extended,
           showCount,
+          showAlbums,
 
           // deluge, qbittorrent
           enableLeechProgress,
@@ -536,6 +537,7 @@ export function cleanServiceGroups(groups) {
         if (extended !== undefined) widget.extended = String(extended) === "true";
         if (showCount !== undefined && ["plex", "jellyfin", "emby", "immich"].includes(type))
           widget.showCount = showCount;
+        if (showAlbums !== undefined && type === "plex") widget.showAlbums = showAlbums;
 
         if (type === "dozzle") {
           if (list) widget.list = list;

@@ -28,17 +28,43 @@ const plexName = (item) => ({
   image: item.grandparentThumb ?? item.parentThumb ?? item.thumb ?? null,
 });
 
+const addedOf = ({ addedAt }) => (addedAt ? new Date(addedAt * SECOND).toISOString() : null);
+
 // The window of a tile shows at least the usual number, also when the tile itself was told to show fewer.
-const wantedOf = (widget) => Math.max(ITEMS, countOf(widget, MOST) ?? 0);
+const wantedOf = (widget, name) => Math.max(ITEMS, countOf(widget, MOST, name) ?? 0);
+
+// The newest albums of all music libraries. Asked for only when the owner wants to see them.
+const ALBUM = 9; // the number of this kind in Plex
+const music = ["artist", "album", "track"];
+async function plexAlbums(widget, count) {
+  const container = await json(widget, "/library/sections", { headers: plexHeaders(widget) });
+  const libraries = (container.MediaContainer?.Directory ?? []).filter(({ type }) => type === "artist");
+  const newest = `type=${ALBUM}&sort=addedAt:desc&X-Plex-Container-Start=0&X-Plex-Container-Size=${count}`;
+  const found = await Promise.all(
+    libraries.map(({ key }) => plexList(widget, `/library/sections/${encodeURIComponent(key)}/all?${newest}`)),
+  );
+  return found
+    .flat()
+    .sort((a, b) => (b.addedAt ?? 0) - (a.addedAt ?? 0))
+    .slice(0, count);
+}
 
 const plex = {
   async read(widget) {
     const count = wantedOf(widget);
-    const [playing, recent] = await Promise.all([
+    // Albums with a list of their own are not repeated among films and series, so more has to be read there.
+    const apart = countOf(widget, MOST, "showAlbums") !== null;
+    const read = apart ? 100 : count;
+    const albumCount = wantedOf(widget, "showAlbums");
+    const [playing, recent, albums] = await Promise.all([
       keep(widget, "playing", 10 * SECOND, () => plexList(widget, "/status/sessions")),
-      keep(widget, `recent:${count}`, 10 * MINUTE, () =>
-        plexList(widget, `/library/recentlyAdded?X-Plex-Container-Start=0&X-Plex-Container-Size=${count}`),
+      keep(widget, `recent:${read}`, 10 * MINUTE, () =>
+        plexList(widget, `/library/recentlyAdded?X-Plex-Container-Start=0&X-Plex-Container-Size=${read}`),
       ),
+      // Without them the rest of the tile still has something to show.
+      apart
+        ? keep(widget, `albums:${albumCount}`, 10 * MINUTE, () => plexAlbums(widget, albumCount)).catch(() => [])
+        : [],
     ]);
     return {
       playing: playing.map((item) => ({
@@ -50,10 +76,16 @@ const plex = {
         progress: share(item.viewOffset, item.duration),
         left: item.duration > 0 ? Math.max(0, (item.duration - (item.viewOffset ?? 0)) / MINUTE) : null,
       })),
-      recent: recent.slice(0, count).map((item) => ({
+      recent: recent
+        .filter(({ type }) => !apart || !music.includes(type))
+        .slice(0, count)
+        .map((item) => ({ id: item.ratingKey, ...plexName(item), when: addedOf(item) })),
+      albums: albums.map((item) => ({
         id: item.ratingKey,
-        ...plexName(item),
-        when: item.addedAt ? new Date(item.addedAt * SECOND).toISOString() : null,
+        name: item.title,
+        about: words(item.parentTitle, item.year),
+        image: item.thumb ?? item.parentThumb ?? null,
+        when: addedOf(item),
       })),
     };
   },

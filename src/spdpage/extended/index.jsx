@@ -45,6 +45,14 @@ function Media({ widget }) {
           note: item.when && t("common.relativeDate", { value: item.when }),
         }))}
       />
+      <Rows
+        title={text("ext_albums")}
+        shape="cover"
+        rows={(data.albums ?? []).slice(0, full ? MOST : (countOf(widget, MOST, "showAlbums") ?? 0)).map((item) => ({
+          ...image(item),
+          note: item.when && t("common.relativeDate", { value: item.when }),
+        }))}
+      />
     </>
   );
 }

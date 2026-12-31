@@ -113,12 +113,12 @@ if (extended) {
   edit(
     helpers,
     listed,
-    "\n          // extended tiles\n          extended,\n          showCount,\n          downloadsBy,\n",
+    "\n          // extended tiles\n          extended,\n          showCount,\n          showAlbums,\n          downloadsBy,\n",
   );
   edit(
     helpers,
     set,
-    '        if (String(extended) === "true") widget.extended = true;\n        if (showCount) widget.showCount = showCount;\n        if (downloadsBy) widget.downloadsBy = downloadsBy;\n',
+    '        if (String(extended) === "true") widget.extended = true;\n        if (showCount) widget.showCount = showCount;\n        if (showAlbums) widget.showAlbums = showAlbums;\n        if (downloadsBy) widget.downloadsBy = downloadsBy;\n',
     { before: true },
   );
   const view = "src/components/services/widget.jsx";

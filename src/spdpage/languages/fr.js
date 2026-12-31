@@ -423,6 +423,9 @@ export const text = {
   downloadsBy_speed: "Vitesse de téléchargement",
   downloadsBy_progress: "% téléchargé",
   countRecent: "Nombre d’ajouts récents à afficher",
+  countAlbums: "Nombre d’albums récents à afficher",
+  countNone: "aucun",
+  countAlbumsHelp: "Les albums de musique ont leur propre liste, sous les films et séries. Vide : sans cette liste.",
   countPhotos: "Nombre de photos et vidéos affichées à la fois",
   countAuto: "automatique",
   countPhotosHelp:
@@ -432,6 +435,7 @@ export const text = {
   ext_paused: "en pause",
   ext_converted: "transcodage",
   ext_recent: "Ajouts récents",
+  ext_albums: "Albums ajoutés récemment",
   ext_downloads: "Téléchargements",
   ext_noDownloads: "Aucun téléchargement",
   ext_queued: "en attente",

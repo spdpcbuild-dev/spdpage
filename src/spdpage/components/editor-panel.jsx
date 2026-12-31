@@ -478,7 +478,7 @@ function WidgetFields({ widget, onChange }) {
   const { t } = useTranslation();
   const known = widgetOptions[widget.type];
   const added = integrations[widget.type];
-  const own = ["extended", "showCount", "downloadsBy"]; // these have their place below
+  const own = ["extended", "showCount", "showAlbums", "downloadsBy"]; // these have their place below
   const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && !own.includes(name));
   const others = Object.keys(widget.values).filter(
     (name) => !own.includes(name) && !names.some((option) => option.name === name),
@@ -580,6 +580,18 @@ function WidgetFields({ widget, onChange }) {
           placeholder={widget.type === "immich" ? text("countAuto") : String(ITEMS)}
           help={widget.type === "immich" ? text("countPhotosHelp") : undefined}
           onChange={(next) => set("showCount", next)}
+        />
+      )}
+      {extended && widget.type === "plex" && (
+        <Field
+          label={text("countAlbums")}
+          type="number"
+          min={1}
+          max={MOST}
+          value={widget.values.showAlbums ?? ""}
+          placeholder={text("countNone")}
+          help={text("countAlbumsHelp")}
+          onChange={(next) => set("showAlbums", next)}
         />
       )}
       {offered.length > 0 && (
