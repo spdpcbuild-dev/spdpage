@@ -15,9 +15,11 @@ import {
   MdUndo,
 } from "react-icons/md";
 
+import useBack from "../back";
 import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
+import { depthOf, upFrom } from "../editor-levels";
 import { countOf, isOff, MOST } from "../extended/amounts";
 import { hasCount, hasExtended, hasLists, isExtended, plexCounts } from "../extended/kinds";
 import { headerForms, optionName, say } from "../forms";
@@ -108,22 +110,27 @@ function LinkGroup({ item }) {
   );
 }
 
+// What was unfolded and what was opened there, seen again after coming back.
+const holds = (path, within) => Boolean(within) && path.every((step, place) => within[place] === step);
+const wasLeft = (item, view) =>
+  view.item === item.name && holds(item.path.slice(0, -1), view.within) && view.within.length === item.path.length - 1;
+
 function Entries({ kind, items, page }) {
   const text = useText();
-  const { go } = useEditor();
+  const { view, go } = useEditor();
   if (!items.length) return <p className="sp-hint">{text("empty")}</p>;
   return (
     <ul className="sp-list">
       {items.map((item, index) => (
         <li key={item.path.join("-")}>
           {item.group ? (
-            <details>
+            <details open={holds(item.path, view.within) || undefined}>
               <summary>{item.name}</summary>
               <Entries kind={kind} items={item.items} page={page} />
               <AddEntry kind={kind} parent={item.path} page={page} />
             </details>
           ) : (
-            <div className="sp-list-row">
+            <div className="sp-list-row" data-left={wasLeft(item, view) || undefined}>
               <button type="button" className="sp-list-main" onClick={() => go({ page, entry: item })}>
                 {item.title || item.name}
                 {item.title && item.main?.label && item.main.label !== item.title ? ` · ${item.main.label}` : ""}
@@ -196,8 +203,14 @@ function Groups({ kind, page }) {
   };
 
   return groups.map((group, index) => (
-    <details key={group.name} className="sp-group" open={view.group === group.name || undefined}>
-      <summary>
+    <details key={group.name} className="sp-group" open={view.group === group.name}>
+      <summary
+        onClick={(event) => {
+          // One section at a time is unfolded, and going back folds it.
+          event.preventDefault();
+          go({ page: view.page, group: view.group === group.name ? undefined : group.name });
+        }}
+      >
         {data.layout[group.name]?.icon && (
           <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
         )}
@@ -686,8 +699,9 @@ function EntryForm({ kind, groupLabel, fields }) {
     };
     if (!(await run(change))) return;
     if (kind === "bookmarks" && entry && parent !== entry.path.slice(0, -1).join(".")) keep(name.trim());
-    const [, group] = groupChoices(data[kind]).find(([path]) => path === parent) ?? [];
-    go({ page: kind === "bookmarks" ? "bookmarks" : "home", group });
+    // Back to the section where it is now, which may be another one than before.
+    const place = { page: kind === "bookmarks" ? "bookmark" : "service", parent: toPath(parent) };
+    go({ ...upFrom(place, data), item: name.trim() });
   };
 
   return (
@@ -776,7 +790,7 @@ function EntryForm({ kind, groupLabel, fields }) {
           entry &&
           (async () => {
             if (await run({ action: "delete", kind, path: entry.path })) {
-              go({ page: kind === "bookmarks" ? "bookmarks" : "home" });
+              go({ ...upFrom(view, data), item: undefined });
             }
           })
         }
@@ -1708,29 +1722,48 @@ const pages = {
   bookmark: [
     "addBookmark",
     () => <EntryForm kind="bookmarks" groupLabel="group" fields={["href", "abbr", "description", "comment"]} />,
-    "bookmarks",
   ],
   group: ["editSection", GroupForm],
   hosts: ["hostsTitle", HostList],
-  host: ["addHost", HostForm, "hosts"],
-  menu: ["menuSettings", MenuSettings, "bookmarks"],
+  host: ["addHost", HostForm],
+  menu: ["menuSettings", MenuSettings],
   widgets: ["headerWidgets", HeaderList],
-  header: ["addWidget", HeaderForm, "widgets"],
+  header: ["addWidget", HeaderForm],
 };
 
 export default function EditorPanel() {
   const text = useText();
-  const { view, data, error, access, go, load, close, stop, open } = useEditor();
+  const { view, data, error, access, editing, go, load, close, stop, open } = useEditor();
   const { appearance } = useAppearance();
   const panel = useRef(null);
-  const [title, Page, parentPage] = pages[view.page];
+  const [title, Page] = pages[view.page];
   const place = useMovePanel(panel, open);
-  const back = parentPage ?? (view.kind === "bookmarks" || view.sorting ? "bookmarks" : "home");
+  // The arrow leaves a list at once; the back button folds its open section first.
+  const up = upFrom({ ...view, group: undefined }, data);
+  const leave = () => {
+    const next = upFrom(view, data);
+    if (!open) stop();
+    else if (next) go(next);
+    else close();
+  };
+  useBack((editing ? 1 : 0) + (open ? depthOf(view, data) : 0), leave);
 
+  const seen = useRef(null);
   useEffect(() => {
+    const section = panel.current?.querySelector("details.sp-group[open] > summary");
+    const folding = open && seen.current === view.page && !view.item && !view.focusGroup;
+    seen.current = open ? view.page : null;
+    if (folding) {
+      // Only a section was unfolded or folded, so the list stays where it is.
+      section?.scrollIntoView?.({ block: "nearest" });
+      return;
+    }
     if (open && !view.focusGroup) panel.current?.focus();
     panel.current?.scrollTo?.(0, 0);
     panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
+    const left = panel.current?.querySelector("[data-left]");
+    if (left) left.scrollIntoView?.({ block: "center" });
+    else section?.scrollIntoView?.({ block: "nearest" });
     if (view.focusGroup) panel.current?.querySelector("[data-focus-group]")?.focus();
   }, [open, view]);
 
@@ -1768,7 +1801,7 @@ export default function EditorPanel() {
             type="button"
             className="sp-button sp-square"
             aria-label={text("back")}
-            onClick={() => (view.bookmarkOnly && back === "home" ? close() : go({ page: back }))}
+            onClick={() => (up ? go(up) : close())}
           >
             <MdArrowBack />
           </button>

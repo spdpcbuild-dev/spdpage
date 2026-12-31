@@ -95,7 +95,7 @@ vi.mock("next/dynamic", () => ({
 }));
 vi.mock("next/head", () => ({ default: ({ children }) => children }));
 vi.mock("next/script", () => ({ default: () => null }));
-vi.mock("next/router", () => ({ useRouter: () => router }));
+vi.mock("next/router", () => ({ default: { ready: () => {} }, useRouter: () => router }));
 
 vi.mock("next-i18next/pages", async () => {
   const { default: english } = await import("../../../public/locales/en/common.json");

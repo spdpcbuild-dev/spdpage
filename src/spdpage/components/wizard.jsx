@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MdAdd, MdCheck, MdClose } from "react-icons/md";
 
+import useBack from "../back";
 import { request, useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import { languageOptions } from "../forms";
@@ -148,6 +149,10 @@ function Steps({ onLanguage, onClose }) {
     onClose();
   };
   const waiting = busy || working || status === "saving";
+  useBack(Math.max(0, place) + 1, () => {
+    if (place < 1) leave();
+    else if (!waiting) go(-1);
+  });
 
   return createPortal(
     <div className="sp-wizard-back">

@@ -2572,6 +2572,17 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   border: 1px dashed rgb(var(--sp-accent));
   cursor: pointer;
 }
+/* The entry one has just come back from */
+.sp-list-row[data-left] {
+  border-radius: 8px;
+  animation: sp-left 2.4s ease-out;
+}
+@keyframes sp-left {
+  0%,
+  40% {
+    background: rgb(var(--sp-accent) / 0.25);
+  }
+}
 .sp-counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));

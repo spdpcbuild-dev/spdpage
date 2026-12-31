@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MdClose, MdLink } from "react-icons/md";
 
+import useBack from "../back";
 import { useAppearance } from "../context";
 import { menuGroups } from "../menu-order";
 import useText from "../text";
@@ -54,6 +55,7 @@ function Links({ group, target, icons, editing }) {
 export function useMenu(stays = false) {
   const [menu, setMenu] = useState(null);
   const area = useRef(null);
+  useBack(menu === null ? 0 : 1, () => setMenu(null));
   useEffect(() => {
     if (menu === null) return undefined;
     const outside = (event) => {

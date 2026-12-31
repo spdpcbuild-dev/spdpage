@@ -30,6 +30,7 @@ import { SettingsContext } from "utils/contexts/settings";
 import { TabContext } from "utils/contexts/tab";
 import { ThemeContext } from "utils/contexts/theme";
 
+import useBack from "spdpage/back";
 import { forMain } from "spdpage/family";
 import { rightByDefault } from "spdpage/header-sides";
 import { readAlerts } from "spdpage/server/alerts";
@@ -233,6 +234,11 @@ function Home({ initialSettings }) {
   const headerStyle = settings?.headerStyle || "underlined";
   const quicklaunchDisabled = settings?.quicklaunch?.disabled === true;
   const openSearch = useCallback(() => setSearching(true), []);
+  const closeSearch = useCallback(() => {
+    setSearchString("");
+    setSearching(false);
+  }, []);
+  useBack(searching ? 1 : 0, closeSearch);
   useSearchKeys(spdpage.active, quicklaunchDisabled ? null : openSearch);
 
   useEffect(() => {

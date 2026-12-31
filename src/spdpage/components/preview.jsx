@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { createPortal } from "react-dom";
 import { MdClose, MdOpenInNew, MdUnfoldMore } from "react-icons/md";
 
+import useBack from "../back";
 import useClock from "../clock";
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
@@ -215,6 +216,7 @@ export function usePreview({ service, groupName, on, target }) {
   const basic = on && active && service.widgets?.length > 0 && appearance.preview !== "off";
   const mode = basic && !editing ? appearance.preview : "off";
   const close = useCallback(() => setOpen(null), []);
+  useBack(open === "click" && mode !== "off" ? 1 : 0, close);
 
   useEffect(() => () => clearTimeout(timer.current), []);
   // The notifications lead here for what is new in an application.

@@ -27,6 +27,7 @@ import {
 } from "react-icons/md";
 import useSWR from "swr";
 
+import useBack from "../back";
 import { useAppearance } from "../context";
 import { lookKeys, lookOf, scales, uptimeLimits } from "../defaults";
 import { useEditor } from "../editor-context";
@@ -358,6 +359,11 @@ export default function AppearancePanel({ first = null, onClose }) {
     go({ page: "home" }); // takes away an error of the page before
     setPage(id);
   };
+
+  // On a phone the list of pages is a level of its own; beside it on a wide screen only the pages inside a page are.
+  const above = parents[page] ?? null;
+  const levels = (above ? 1 : 0) + (!wide && page ? 1 : 0);
+  useBack(1 + levels, () => (levels > 0 ? show(above) : onClose()));
 
   useEffect(() => {
     loadAccess();
