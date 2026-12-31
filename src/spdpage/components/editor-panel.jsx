@@ -18,7 +18,8 @@ import {
 import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
-import { hasExtended, hasLists, isExtended } from "../extended/kinds";
+import { ITEMS, MOST, PHOTOS } from "../extended/amounts";
+import { hasCount, hasExtended, hasLists, isExtended } from "../extended/kinds";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
@@ -477,9 +478,10 @@ function WidgetFields({ widget, onChange }) {
   const { t } = useTranslation();
   const known = widgetOptions[widget.type];
   const added = integrations[widget.type];
-  const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && name !== "extended");
+  const own = ["extended", "showCount", "downloadsBy"]; // these have their place below
+  const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && !own.includes(name));
   const others = Object.keys(widget.values).filter(
-    (name) => name !== "extended" && !names.some((option) => option.name === name),
+    (name) => !own.includes(name) && !names.some((option) => option.name === name),
   );
   const set = (name, value) => onChange({ ...widget, values: { ...widget.values, [name]: value } });
   const { appearance } = useAppearance();
@@ -559,6 +561,26 @@ function WidgetFields({ widget, onChange }) {
           </Toggle>
           <p className="sp-hint">{text(extended || !windowed ? "look_moreOn" : "look_moreOff")}</p>
         </div>
+      )}
+      {widget.type === "qbittorrent" && (
+        <Select
+          label={text("downloadsBy")}
+          value={widget.values.downloadsBy === "progress" ? "progress" : "speed"}
+          options={["speed", "progress"].map((id) => [id, text(`downloadsBy_${id}`)])}
+          onChange={(next) => set("downloadsBy", next)}
+        />
+      )}
+      {extended && hasCount(widget.type) && (
+        <Field
+          label={text(widget.type === "immich" ? "countPhotos" : "countRecent")}
+          type="number"
+          min={1}
+          max={widget.type === "immich" ? PHOTOS : MOST}
+          value={widget.values.showCount ?? ""}
+          placeholder={widget.type === "immich" ? text("countAuto") : String(ITEMS)}
+          help={widget.type === "immich" ? text("countPhotosHelp") : undefined}
+          onChange={(next) => set("showCount", next)}
+        />
       )}
       {offered.length > 0 && (
         <fieldset>

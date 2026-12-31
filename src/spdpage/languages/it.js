@@ -416,6 +416,13 @@ export const text = {
   look_moreOn: "Il riquadro mostra numeri, elenchi e immagini.",
   look_moreOff:
     "La pagina mostra i numeri. Elenchi e immagini si aprono nell’anteprima, passando il puntatore o con un clic.",
+  downloadsBy: "Ordine dei download, dal più alto",
+  downloadsBy_speed: "Velocità di download",
+  downloadsBy_progress: "% scaricato",
+  countRecent: "Quanti aggiunti di recente mostrare",
+  countPhotos: "Quante foto e video mostrare insieme",
+  countAuto: "automatico",
+  countPhotosHelp: "Vuoto: quante ne entrano nell’altezza del riquadro. Le foto riempiono sempre lo spazio libero.",
   ext_playing: "In riproduzione",
   ext_nothing: "Nessuna riproduzione",
   ext_paused: "in pausa",

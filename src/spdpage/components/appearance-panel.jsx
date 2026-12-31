@@ -309,6 +309,7 @@ export default function AppearancePanel({ first = null, onClose }) {
     saved,
     change,
     save,
+    forgetStatus,
     discard,
     loadAccess,
     lock,
@@ -353,6 +354,7 @@ export default function AppearancePanel({ first = null, onClose }) {
     setFamily(entry);
     panel.current?.scrollTo?.(0, 0);
     panel.current?.querySelector(".sp-panel-scroll")?.scrollTo?.(0, 0);
+    forgetStatus();
     go({ page: "home" }); // takes away an error of the page before
     setPage(id);
   };

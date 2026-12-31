@@ -343,6 +343,7 @@ function compose(kind, entry, previous, title) {
     const { type, values, fields, extra } = entry.widget;
     const kinds = Object.fromEntries((options[type]?.options ?? []).map((option) => [option.name, option.kind]));
     kinds.extended = "boolean";
+    kinds.showCount = "number";
     data.widget = {
       type,
       ...encode(fill(values, decode(isObject(known.widget) ? known.widget : {}), kinds)),

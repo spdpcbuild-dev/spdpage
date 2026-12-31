@@ -4,17 +4,17 @@
 
 ![Immich](images/immich.webp)
 
-Six photos taken on this day in earlier years, with the year on each. On a day without any, six random ones.
+Photos taken on this day in earlier years, with the year on each. On a day without any, random photos and films. The gallery fills the free space of the tile by itself.
 
 This is the extended look of a [widget of Homepage](https://gethomepage.dev/widgets/services/immich/): the address, the key and the numbers stay the same.
 
 ## What it shows
 
-| Part               | What it shows                                         |
-| ------------------ | ----------------------------------------------------- |
-| Numbers (`fields`) | `users`, `photos`, `videos`, `storage`                |
-| On this day        | six photos from earlier years, one of each year first |
-| Random photos      | six, on a day without memories                        |
+| Part               | What it shows                                                       |
+| ------------------ | ------------------------------------------------------------------- |
+| Numbers (`fields`) | `users`, `photos`, `videos`, `storage`                              |
+| On this day        | photos from earlier years, one of each year first                   |
+| Random photos      | photos and films, on a day without memories; a film has a play mark |
 
 ## In SPDpage
 
@@ -31,7 +31,10 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           key: YOUR_KEY
           version: 2
           extended: true
+          showCount: 12 # optional, at most 30
 ```
+
+**How many photos and videos to show at once** in the form (`showCount`) sets how many the tile shows. Left empty, the tile shows as many as fit.
 
 **Remember:** the photos belong to the owner of the key and are seen by everybody who opens the page.
 

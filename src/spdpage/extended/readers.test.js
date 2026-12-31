@@ -131,6 +131,25 @@ describe("extended tiles", () => {
     await expect(read()).rejects.toMatchObject({ reason: "key" });
   });
 
+  it("marks films among random photos of Immich", async () => {
+    const url = await serve(({ url: path }) =>
+      path.startsWith("/api/memories") ? [] : [{ id: "v", type: "VIDEO", localDateTime: "2020-05-05T10:00:00Z" }],
+    );
+    const { photos } = await readers.immich.read({ type: "immich", url, key: "k" });
+    expect(photos).toEqual([{ id: "v", image: "v", year: 2020, film: true }]);
+    expect(JSON.parse(seen.at(-1).body)).toEqual({ size: 30 });
+  });
+
+  it("asks Plex for as many titles as were chosen, and never for fewer than the window needs", async () => {
+    const url = await serve(() => ({ MediaContainer: {} }));
+    const size = async (showCount) => {
+      forget();
+      await readers.plex.read({ type: "plex", url, key: "k", showCount });
+      return seen.findLast(({ url: path }) => path.includes("recentlyAdded")).url.match(/Size=(\d+)/)[1];
+    };
+    expect([await size(12), await size(2), await size(), await size(500)]).toEqual(["12", "6", "6", "20"]);
+  });
+
   it("shows every environment of Portainer", async () => {
     const url = await serve(({ url: path }) => {
       if (path.startsWith("/api/endpoints?"))

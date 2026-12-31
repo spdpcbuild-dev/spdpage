@@ -1,6 +1,8 @@
 // Rows with a picture, two lines of words and a bar, shared by the extended tiles.
 import { useState } from "react";
 
+import { List } from "../gaming/list";
+
 export function Picture({ src, name }) {
   const [broken, setBroken] = useState(null);
   return src && broken !== src ? (
@@ -17,10 +19,14 @@ export function Rows({ title, rows, shape, empty }) {
     <>
       <h4>{title}</h4>
       {rows.length === 0 && <p className="gaming-nobody">{empty}</p>}
-      <ul data-shape={shape}>
+      <List count={rows.length} data-shape={shape}>
         {rows.map((row) => (
           <li key={row.id} title={[row.name, row.about].filter(Boolean).join(" · ")}>
-            {shape && <Picture src={row.image} name={row.name} />}
+            {shape && (
+              <span className="sp-picture">
+                <Picture src={row.image} name={row.name} />
+              </span>
+            )}
             {row.dot && <span className="sp-dot-mark" data-kind={row.dot} aria-hidden="true" />}
             <span className="gaming-words">
               <b>{row.href ? <a href={row.href}>{row.name}</a> : row.name}</b>
@@ -40,7 +46,7 @@ export function Rows({ title, rows, shape, empty }) {
             {row.detail && <small>{row.detail}</small>}
           </li>
         ))}
-      </ul>
+      </List>
     </>
   );
 }

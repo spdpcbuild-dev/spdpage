@@ -1,6 +1,7 @@
 // What the extended look of a tile adds to a widget of Homepage: what is played, posters, photos of the day.
 // The widget itself, its address and its key stay as they are. Everything here only reads.
 
+import { countOf, MOST, PHOTOS } from "./amounts";
 import { episode, forget, image, ITEMS, json, keep, share, two, words } from "./ask";
 import { lidarr, radarr, seerr, sonarr } from "./library";
 
@@ -27,12 +28,16 @@ const plexName = (item) => ({
   image: item.grandparentThumb ?? item.parentThumb ?? item.thumb ?? null,
 });
 
+// The window of a tile shows at least the usual number, also when the tile itself was told to show fewer.
+const wantedOf = (widget) => Math.max(ITEMS, countOf(widget, MOST) ?? 0);
+
 const plex = {
   async read(widget) {
+    const count = wantedOf(widget);
     const [playing, recent] = await Promise.all([
       keep(widget, "playing", 10 * SECOND, () => plexList(widget, "/status/sessions")),
-      keep(widget, "recent", 10 * MINUTE, () =>
-        plexList(widget, `/library/recentlyAdded?X-Plex-Container-Start=0&X-Plex-Container-Size=${ITEMS}`),
+      keep(widget, `recent:${count}`, 10 * MINUTE, () =>
+        plexList(widget, `/library/recentlyAdded?X-Plex-Container-Start=0&X-Plex-Container-Size=${count}`),
       ),
     ]);
     return {
@@ -45,7 +50,7 @@ const plex = {
         progress: share(item.viewOffset, item.duration),
         left: item.duration > 0 ? Math.max(0, (item.duration - (item.viewOffset ?? 0)) / MINUTE) : null,
       })),
-      recent: recent.slice(0, ITEMS).map((item) => ({
+      recent: recent.slice(0, count).map((item) => ({
         id: item.ratingKey,
         ...plexName(item),
         when: item.addedAt ? new Date(item.addedAt * SECOND).toISOString() : null,
@@ -87,18 +92,19 @@ const mediaName = (item) => ({
 
 const jellyfin = {
   async read(widget) {
+    const count = wantedOf(widget);
     const wanted = new URLSearchParams({
       SortBy: "DateCreated",
       SortOrder: "Descending",
       Recursive: "true",
       IncludeItemTypes: "Movie,Episode",
       Fields: "DateCreated",
-      Limit: ITEMS,
+      Limit: count,
     });
     const [sessions, recent] = await Promise.all([
       keep(widget, "playing", 10 * SECOND, () => media(widget, "/Sessions")),
       // A list that the server refuses to a key does not hide what is played.
-      keep(widget, "recent", 10 * MINUTE, () => media(widget, `/Items?${wanted}`)).catch(() => null),
+      keep(widget, `recent:${count}`, 10 * MINUTE, () => media(widget, `/Items?${wanted}`)).catch(() => null),
     ]);
     return {
       playing: (Array.isArray(sessions) ? sessions : [])
@@ -135,6 +141,8 @@ const photos = (widget, path, body) =>
   json(widget, `/api${path}`, { headers: { "x-api-key": widget.key ?? "" }, body });
 const day = (date) => [date.getFullYear(), two(date.getMonth() + 1), two(date.getDate())].join("-");
 
+const film = (type) => (type === "VIDEO" ? { film: true } : {});
+
 const immich = {
   async read(widget) {
     const today = day(new Date());
@@ -148,16 +156,18 @@ const immich = {
         .sort((a, b) => b.data.year - a.data.year);
       // One photo of each year first, then more of them.
       const longest = Math.max(0, ...found.map(({ assets }) => assets.length));
-      const mixed = Array.from({ length: Math.min(longest, ITEMS) }, (_, index) =>
+      const mixed = Array.from({ length: Math.min(longest, PHOTOS) }, (_, index) =>
         found.filter(({ assets }) => assets[index]).map(({ assets, data }) => ({ ...assets[index], year: data.year })),
       ).flat();
-      if (mixed.length > 0) return { photos: mixed.slice(0, ITEMS).map(({ id, year }) => ({ id, image: id, year })) };
-      const some = await photos(widget, "/search/random", { size: ITEMS, type: "IMAGE" });
+      if (mixed.length > 0)
+        return { photos: mixed.slice(0, PHOTOS).map(({ id, year, type }) => ({ id, image: id, year, ...film(type) })) };
+      const some = await photos(widget, "/search/random", { size: PHOTOS });
       const list = Array.isArray(some) ? some : (some?.assets?.items ?? []);
       return {
-        photos: list.slice(0, ITEMS).map(({ id, localDateTime, fileCreatedAt }) => ({
+        photos: list.slice(0, PHOTOS).map(({ id, localDateTime, fileCreatedAt, type }) => ({
           id,
           image: id,
+          ...film(type),
           year: new Date(localDateTime ?? fileCreatedAt ?? NaN).getFullYear() || null,
         })),
         random: true,

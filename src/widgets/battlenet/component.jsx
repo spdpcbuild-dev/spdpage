@@ -1,5 +1,6 @@
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
+import { pictureColumns, useWidth } from "spdpage/gaming/list";
 import GamingTile from "spdpage/gaming/tile";
 
 import { FIELDS, numbersFor } from "./player";
@@ -11,9 +12,15 @@ const CLASSES = ["barbarian", "crusader", "demon-hunter", "monk", "necromancer",
 export const KEY_PAGE = "https://develop.battle.net/access/clients";
 
 function Pictures({ list, kind }) {
+  const [area, width] = useWidth();
   return (
     list.length > 0 && (
-      <div className="gaming-gear" data-kind={kind}>
+      <div
+        className="gaming-gear"
+        data-kind={kind}
+        ref={area}
+        style={width > 0 ? { "--sp-columns": pictureColumns(list.length, width) } : undefined}
+      >
         {list.map(({ name, color, image }, i) => (
           <span key={`${name}-${i}`} title={name} data-color={color}>
             {image ? (

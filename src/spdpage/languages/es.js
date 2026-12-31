@@ -419,6 +419,13 @@ export const text = {
   look_moreOn: "El mosaico muestra números, listas e imágenes.",
   look_moreOff:
     "La página muestra los números. Las listas e imágenes se abren en la vista previa, al señalar o hacer clic.",
+  downloadsBy: "Orden de las descargas, de mayor a menor",
+  downloadsBy_speed: "Velocidad de descarga",
+  downloadsBy_progress: "% descargado",
+  countRecent: "Cuántos añadidos recientemente mostrar",
+  countPhotos: "Cuántas fotos y vídeos mostrar a la vez",
+  countAuto: "automático",
+  countPhotosHelp: "Vacío: tantas como quepan en la altura del recuadro. Las fotos siempre llenan el espacio libre.",
   ext_playing: "Reproduciendo",
   ext_nothing: "No se reproduce nada",
   ext_paused: "en pausa",

@@ -31,7 +31,10 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           username: nazwa
           password: haslo
           extended: true
+          downloadsBy: progress # opcjonalnie, na początku speed
 ```
+
+Pole **Kolejność pobieranych, najwyższe u góry** w formularzu (`downloadsBy`) ustawia na górze pobierania najszybsze (`speed`) albo najbardziej ukończone (`progress`). Oba malejąco.
 
 ## W oryginalnym Homepage
 

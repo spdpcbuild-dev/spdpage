@@ -14,24 +14,43 @@ export function columnsFor(count, needed, width) {
   return 1;
 }
 
+// The numbers of the last line take all of it: the places that are left go to the last ones.
+function withoutHoles(spans, columns) {
+  const rest = spans.reduce((sum, span) => sum + span, 0) % columns;
+  if (!rest) return spans;
+  const line = spans.some((span) => span > 1) ? 1 : rest;
+  const free = columns - rest;
+  return spans.map((span, place) => {
+    const at = place - (spans.length - line);
+    if (at < 0) return span;
+    return Math.min(columns, span + Math.floor(free / line) + (at >= line - (free % line) ? 1 : 0));
+  });
+}
+
 // Two columns or more for the few long ones, so that a single address does not make all the others wide.
-export function placesFor(widths, width) {
+export function placesFor(widths, width, { four = false } = {}) {
   const sorted = [...widths].sort((a, b) => a - b);
   const most = sorted.at(-1);
   const middle = sorted[Math.floor((sorted.length - 1) * 0.7)];
   // Small differences keep the columns equal; only a much longer value stands out.
   const usual = widths.length > 4 && most > middle * 1.4 ? middle : most;
   const columns = columnsFor(widths.length, usual, width);
+  // As wide as the four numbers of a tile that stands beside, though the last line then has wider ones.
+  if (four && widths.length > 4 && columns < 4 && 4 * most + 3 * GAP <= width)
+    return {
+      columns: 4,
+      spans: withoutHoles(
+        widths.map(() => 1),
+        4,
+      ),
+    };
   const one = (width - (columns - 1) * GAP) / columns;
   const spans = widths.map((needed) => Math.min(columns, Math.ceil((needed + GAP) / (one + GAP) - 0.001)));
-  const rest = spans.reduce((sum, span) => sum + span, 0) % columns;
-  // A single number in the last line takes all of it.
-  if (rest === 1 && columns > 1 && spans.at(-1) === 1) spans[spans.length - 1] = columns;
-  return { columns, spans };
+  return { columns, spans: withoutHoles(spans, columns) };
 }
 
 // The numbers of all tiles stand in equal columns. Without this, as in the classic look, they stay in a plain row.
-export default function useGrid() {
+export default function useGrid(options) {
   const { active } = useAppearance();
   const area = useRef(null);
 
@@ -46,7 +65,7 @@ export default function useGrid() {
       style.gridTemplateColumns = `repeat(${blocks.length}, min-content)`;
       blocks.forEach((block) => (block.style.gridColumn = ""));
       const widths = blocks.map((block) => block.offsetWidth);
-      const { columns, spans } = placesFor(widths, current.clientWidth - GAP);
+      const { columns, spans } = placesFor(widths, current.clientWidth - GAP, options);
       style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
       blocks.forEach((block, place) => (block.style.gridColumn = spans[place] > 1 ? `span ${spans[place]}` : ""));
     };

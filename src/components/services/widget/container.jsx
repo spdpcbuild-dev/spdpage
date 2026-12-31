@@ -19,7 +19,7 @@ const RENAMED = { "gitlab.events": "gitlab.groups", "strelaysrv.bytesProxied": "
 
 export default function Container({ error = false, children, service }) {
   const { settings } = useContext(SettingsContext);
-  const grid = useGrid();
+  const grid = useGrid({ four: ["jellyfin", "emby"].includes(service?.widget?.type) }); // like Plex
 
   const highlightConfig = useMemo(
     () => buildHighlightConfig(settings?.blockHighlights, service?.widget?.highlight, service?.widget?.type),

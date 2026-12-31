@@ -13,6 +13,7 @@ vi.mock("next-i18next/pages", () => ({ useTranslation: () => ({ i18n: { language
 vi.mock("./alerts-view", () => ({ default: () => <div>Alert preferences</div> }));
 
 const button = (name) => screen.getByRole("button", { name });
+const forgetStatus = vi.fn();
 
 function show(wide = true, access = "open", pending = 0) {
   vi.stubGlobal(
@@ -35,6 +36,7 @@ function show(wide = true, access = "open", pending = 0) {
     uploads: [],
     loadAccess: vi.fn(),
     discard: vi.fn(),
+    forgetStatus,
     access,
   };
   const editor = { go: vi.fn(), load: vi.fn(), data: { services: [], bookmarks: [], revision: 1 } };

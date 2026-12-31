@@ -6,6 +6,8 @@ import { useState } from "react";
 
 import { useBasic } from "../extended/full";
 
+import { List } from "./list";
+
 function Picture({ src, name, round }) {
   const [broken, setBroken] = useState(null);
   return src && broken !== src ? (
@@ -105,10 +107,14 @@ export default function GamingTile({
       {!basic && data?.games.length > 0 && (
         <>
           <h4>{t(`${texts}.${gamesTitle}`)}</h4>
-          <ul>
+          <List count={data.games.length}>
             {data.games.map((game) => (
               <li key={`${game.name}-${game.last}`} className="gaming-game" title={game.name}>
-                {pictures && <Picture src={game.image} />}
+                {pictures && (
+                  <span className="sp-picture">
+                    <Picture src={game.image} name={game.name} />
+                  </span>
+                )}
                 <span className="gaming-words">
                   <b>{game.name}</b>
                   {(game.note ?? game.last) && (
@@ -118,18 +124,18 @@ export default function GamingTile({
                 {(game.detail || game.minutes > 0) && <small>{game.detail ?? hours(game.minutes)}</small>}
               </li>
             ))}
-          </ul>
+          </List>
         </>
       )}
       {!basic && data?.people && (
         <>
           <h4>{t(`${texts}.${peopleTitle}`)}</h4>
           {data.people.list.length > 0 ? (
-            <ul>
+            <List count={data.people.list.length}>
               {data.people.list.map((person) => (
                 <Person key={person.id ?? person.name} person={person} texts={texts} />
               ))}
-            </ul>
+            </List>
           ) : (
             <p className="gaming-nobody">{t(`${texts}.nobody`)}</p>
           )}

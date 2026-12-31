@@ -110,8 +110,17 @@ if (extended) {
   ]) {
     copy(`src/${path}`);
   }
-  edit(helpers, listed, "\n          // extended tiles\n          extended,\n");
-  edit(helpers, set, '        if (String(extended) === "true") widget.extended = true;\n', { before: true });
+  edit(
+    helpers,
+    listed,
+    "\n          // extended tiles\n          extended,\n          showCount,\n          downloadsBy,\n",
+  );
+  edit(
+    helpers,
+    set,
+    '        if (String(extended) === "true") widget.extended = true;\n        if (showCount) widget.showCount = showCount;\n        if (downloadsBy) widget.downloadsBy = downloadsBy;\n',
+    { before: true },
+  );
   const view = "src/components/services/widget.jsx";
   edit(
     view,

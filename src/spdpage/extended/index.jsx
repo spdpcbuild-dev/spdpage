@@ -1,9 +1,13 @@
 // The extended look of tiles whose widget comes from Homepage. The widget stays as it is, this stands under it.
 import { useTranslation } from "next-i18next/pages";
+import { useLayoutEffect, useRef, useState } from "react";
+import { MdPlayArrow } from "react-icons/md";
 
 import useText from "../text";
 
+import { countOf, ITEMS, MOST, PHOTOS } from "./amounts";
 import { useFull } from "./full";
+import { fitting, heightFor, rowsFor } from "./gallery";
 import { hasExtended } from "./kinds";
 import { Library, Requests } from "./library-view";
 import { Rows } from "./rows";
@@ -14,6 +18,7 @@ import useWidgetAPI from "utils/proxy/use-widget-api";
 function Media({ widget }) {
   const text = useText();
   const { t } = useTranslation();
+  const full = useFull();
   const data = useExtended(widget, 15_000);
   if (!data) return null;
   if (data.problem) return <Problem reason={data.problem} />;
@@ -35,7 +40,7 @@ function Media({ widget }) {
       <Rows
         title={text("ext_recent")}
         shape="poster"
-        rows={data.recent.map((item) => ({
+        rows={data.recent.slice(0, full ? MOST : (countOf(widget, MOST) ?? ITEMS)).map((item) => ({
           ...image(item),
           note: item.when && t("common.relativeDate", { value: item.when }),
         }))}
@@ -44,8 +49,40 @@ function Media({ widget }) {
   );
 }
 
+// The photos fill all the height that the tile has, for example beside a higher one. They never make it higher
+// themselves: only the least height counts there.
+function Gallery({ photos, count, children }) {
+  const area = useRef(null);
+  const [{ width, height }, setSize] = useState({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    const { current } = area;
+    const measure = () => setSize({ width: current.clientWidth, height: current.clientHeight });
+    measure();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const watcher = new ResizeObserver(measure);
+    watcher.observe(current);
+    return () => watcher.disconnect();
+  }, []);
+  const least = heightFor(Math.min(photos.length, count ?? 2 * fitting(width, 0)), width);
+  const shown = photos.slice(0, count ?? fitting(width, Math.max(height, least)));
+  let from = 0;
+  return (
+    <div className="sp-photos" ref={area} style={{ minHeight: least }}>
+      <div>
+        {width > 0 &&
+          rowsFor(shown.length, width, Math.max(height, least)).map((size) => {
+            const row = shown.slice(from, from + size);
+            from += size;
+            return <div key={row[0].id}>{row.map(children)}</div>;
+          })}
+      </div>
+    </div>
+  );
+}
+
 function Photos({ widget }) {
   const text = useText();
+  const full = useFull();
   const data = useExtended(widget, 3_600_000);
   if (!data) return null;
   if (data.problem) return <p className="gaming-note">{text(data.problem === "key" ? "ext_photoKey" : "ext_down")}</p>;
@@ -54,15 +91,16 @@ function Photos({ widget }) {
   return (
     <>
       <h4>{text(data.random ? "ext_random" : "ext_today")}</h4>
-      <div className="sp-photos">
-        {data.photos.map(({ id, image, year }) => (
+      <Gallery photos={data.photos} count={full ? PHOTOS : countOf(widget, PHOTOS)}>
+        {({ id, image, year, film }) => (
           <figure key={id}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={addressOf(widget, image)} alt={String(year ?? "")} loading="lazy" />
             {year && <figcaption title={data.random ? undefined : `${now - year}`}>{year}</figcaption>}
+            {film && <MdPlayArrow aria-hidden="true" />}
           </figure>
-        ))}
-      </div>
+        )}
+      </Gallery>
     </>
   );
 }
@@ -71,6 +109,16 @@ const downloading = /^(downloading|forcedDL|metaDL|forcedMetaDL|stalledDL|checki
 const waiting = /^(queuedDL|pausedDL|stoppedDL)$/;
 const FOREVER = 8_640_000; // what qBittorrent says when it does not know
 
+// The highest first: by speed, where those that wait stand last, or by how much is already downloaded.
+export function inOrder(torrents, by) {
+  const bySpeed = (a, b) => b.dlspeed - a.dlspeed;
+  const byProgress = (a, b) => b.progress - a.progress;
+  const all = torrents.filter(({ state }) => downloading.test(state) || waiting.test(state));
+  if (by === "progress") return all.sort((a, b) => byProgress(a, b) || bySpeed(a, b));
+  const waits = ({ state }) => Number(waiting.test(state));
+  return all.sort((a, b) => waits(a) - waits(b) || bySpeed(a, b) || byProgress(a, b));
+}
+
 // The list is the one the widget reads anyway, so this asks nothing more.
 function Downloads({ widget }) {
   const text = useText();
@@ -78,8 +126,7 @@ function Downloads({ widget }) {
   const full = useFull();
   const { data } = useWidgetAPI(widget, "torrents");
   if (!Array.isArray(data)) return null;
-  const active = data.filter(({ state }) => downloading.test(state)).sort((a, b) => b.dlspeed - a.dlspeed);
-  const queued = data.filter(({ state }) => waiting.test(state));
+  const list = inOrder(data, widget.downloadsBy);
   const done = data
     .filter(({ progress, completion_on: at }) => progress === 1 && at > 0)
     .sort((a, b) => b.completion_on - a.completion_on);
@@ -89,7 +136,7 @@ function Downloads({ widget }) {
       <Rows
         title={text("ext_downloads")}
         empty={text("ext_noDownloads")}
-        rows={[...active, ...queued].slice(0, full ? 200 : 6).map((item) => ({
+        rows={list.slice(0, full ? 200 : 6).map((item) => ({
           id: item.hash ?? item.name,
           name: item.name,
           note: [

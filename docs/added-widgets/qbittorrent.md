@@ -31,7 +31,10 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           username: name
           password: password
           extended: true
+          downloadsBy: progress # optional, speed at first
 ```
+
+**Order of downloads, highest first** in the form (`downloadsBy`) puts the fastest downloads first (`speed`) or the most complete ones (`progress`). Both go from the highest to the lowest.
 
 ## In the original Homepage
 

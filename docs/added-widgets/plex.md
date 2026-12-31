@@ -14,7 +14,7 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
 | ------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | Numbers (`fields`) | `streams`, `albums`, `movies`, `tv`                                                                               |
 | Now playing        | poster, title, episode, person, device, pause, transcoding, progress and minutes left; refreshed every 15 seconds |
-| Recently added     | six titles with posters and the time they were added                                                              |
+| Recently added     | titles with posters and the time they were added; six, or as many as you set                                      |
 
 ## In SPDpage
 
@@ -30,7 +30,10 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           url: http://192.168.1.10:32400
           key: YOUR_TOKEN
           extended: true
+          showCount: 8 # optional, 6 at first, at most 20
 ```
+
+**How many recently added to show** in the form (`showCount`) sets how many titles stand under Recently added, films and series together.
 
 ## In the original Homepage
 

@@ -4,17 +4,17 @@
 
 ![Immich](images/immich.pl.webp)
 
-Sześć zdjęć zrobionych tego dnia w poprzednich latach, z rokiem na każdym. W dniu bez takich zdjęć sześć losowych.
+Zdjęcia zrobione tego dnia w poprzednich latach, z rokiem na każdym. W dniu bez takich zdjęć losowe zdjęcia i filmy. Galeria sama wypełnia wolne miejsce na kaflu.
 
 To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/services/immich/): adres, klucz i liczby zostają te same.
 
 ## Co pokazuje
 
-| Część             | Co pokazuje                                                      |
-| ----------------- | ---------------------------------------------------------------- |
-| Liczby (`fields`) | `users`, `photos`, `videos`, `storage`                           |
-| Tego dnia         | sześć zdjęć z poprzednich lat, najpierw po jednym z każdego roku |
-| Losowe zdjęcia    | sześć, w dniu bez wspomnień                                      |
+| Część             | Co pokazuje                                                     |
+| ----------------- | --------------------------------------------------------------- |
+| Liczby (`fields`) | `users`, `photos`, `videos`, `storage`                          |
+| Tego dnia         | zdjęcia z poprzednich lat, najpierw po jednym z każdego roku    |
+| Losowe zdjęcia    | zdjęcia i filmy, w dniu bez wspomnień; film ma znak odtwarzania |
 
 ## W SPDpage
 
@@ -31,7 +31,10 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           key: TWOJ_KLUCZ
           version: 2
           extended: true
+          showCount: 12 # opcjonalnie, najwyżej 30
 ```
+
+Pole **Ile zdjęć i filmów pokazywać naraz** w formularzu (`showCount`) ustala, ile ich pokazuje kafel. Puste oznacza tyle, ile się zmieści.
 
 **Pamiętaj:** zdjęcia należą do właściciela klucza i widzi je każdy, kto otworzy stronę.
 

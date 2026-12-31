@@ -14,7 +14,7 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
 | ----------------- | -------------------------------------------------------------------------------------------------------------------- |
 | Liczby (`fields`) | `streams` (odtwarzane), `albums`, `movies`, `tv`                                                                     |
 | Teraz odtwarzane  | plakat, tytuł, odcinek, osoba, urządzenie, pauza, transkodowanie, postęp i pozostałe minuty; odświeżane co 15 sekund |
-| Ostatnio dodane   | sześć tytułów z plakatami i czasem dodania                                                                           |
+| Ostatnio dodane   | tytuły z plakatami i czasem dodania; sześć albo tyle, ile ustawisz                                                   |
 
 ## W SPDpage
 
@@ -30,7 +30,10 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           url: http://192.168.1.10:32400
           key: TWOJ_TOKEN
           extended: true
+          showCount: 8 # opcjonalnie, na początku 6, najwyżej 20
 ```
+
+Pole **Ile ostatnio dodanych pokazywać** w formularzu (`showCount`) ustala, ile tytułów jest w Ostatnio dodanych, filmy i seriale razem.
 
 ## W oryginalnym Homepage
 

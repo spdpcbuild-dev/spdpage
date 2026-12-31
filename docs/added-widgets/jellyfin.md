@@ -14,7 +14,7 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
 | ------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | Numbers (`fields`) | `movies`, `series`, `episodes`, `songs`                                                                           |
 | Now playing        | poster, title, episode, person, device, pause, transcoding, progress and minutes left; refreshed every 15 seconds |
-| Recently added     | six films and episodes with posters and the time they were added                                                  |
+| Recently added     | films and episodes with posters and the time they were added; six, or as many as you set                          |
 
 ## In SPDpage
 
@@ -31,7 +31,10 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           key: YOUR_KEY
           version: 2 # Jellyfin 10.12 and newer
           extended: true
+          showCount: 8 # optional, 6 at first, at most 20
 ```
+
+**How many recently added to show** in the form (`showCount`) sets how many titles stand under Recently added, films and series together.
 
 ## In the original Homepage
 

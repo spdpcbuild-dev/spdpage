@@ -332,9 +332,11 @@ export function cleanServiceGroups(groups) {
 
           // extended tiles of SPDpage
           extended,
+          showCount,
 
           // deluge, qbittorrent
           enableLeechProgress,
+          downloadsBy,
           enableLeechSize,
 
           // diskstation
@@ -532,6 +534,8 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
+        if (showCount !== undefined && ["plex", "jellyfin", "emby", "immich"].includes(type))
+          widget.showCount = showCount;
 
         if (type === "dozzle") {
           if (list) widget.list = list;
@@ -587,6 +591,7 @@ export function cleanServiceGroups(groups) {
           if (refreshInterval) widget.refreshInterval = refreshInterval;
         }
         if (["deluge", "qbittorrent"].includes(type)) {
+          if (type === "qbittorrent" && downloadsBy) widget.downloadsBy = downloadsBy;
           if (enableLeechProgress !== undefined) widget.enableLeechProgress = JSON.parse(enableLeechProgress);
           if (enableLeechSize !== undefined) widget.enableLeechSize = JSON.parse(enableLeechSize);
         }

@@ -19,3 +19,17 @@ it("gives a long value more columns and leaves the others as they are", () => {
   expect(placesFor([90, 90, 90], 335)).toEqual({ columns: 3, spans: [1, 1, 1] });
   expect(placesFor([130, 130, 130], 335)).toEqual({ columns: 2, spans: [1, 1, 2] });
 });
+
+it("keeps the width of four columns where a tile like Plex may stand beside", () => {
+  expect(placesFor([70, 70, 70, 75, 70], 430)).toEqual({ columns: 3, spans: [1, 1, 1, 1, 2] });
+  expect(placesFor([70, 70, 70, 75, 70], 430, { four: true })).toEqual({ columns: 4, spans: [1, 1, 1, 1, 4] });
+  expect(placesFor([90, 90, 90, 90, 90], 335, { four: true }).columns).toBe(3);
+  expect(placesFor([70, 70, 70], 430, { four: true }).columns).toBe(3);
+});
+
+it("leaves no hole in the last line", () => {
+  const same = (count) => Array(count).fill(80);
+  expect(placesFor(same(7), 430)).toEqual({ columns: 4, spans: [1, 1, 1, 1, 1, 1, 2] });
+  expect(placesFor([...same(4), 100, ...same(5)], 430).spans.slice(-2)).toEqual([2, 2]);
+  expect(placesFor(same(9), 590)).toEqual({ columns: 5, spans: [1, 1, 1, 1, 1, 1, 1, 1, 2] });
+});

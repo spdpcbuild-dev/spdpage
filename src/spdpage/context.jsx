@@ -154,6 +154,8 @@ export function AppearanceProvider({ initial, children }) {
     [keep, show],
   );
   const save = useCallback(() => store(), [store]);
+  // The word that something was saved belongs to the page of the settings where it happened.
+  const forgetStatus = useCallback(() => setStatus((now) => (now === "saved" ? null : now)), []);
   const saveOnly = useCallback((names) => store(names), [store]);
 
   // Brings back and saves what these settings were before their last saving.
@@ -276,6 +278,7 @@ export function AppearanceProvider({ initial, children }) {
             discardOnly,
             change,
             save,
+            forgetStatus,
             discard,
             loadAccess,
             enterPassword,
@@ -303,6 +306,7 @@ export function AppearanceProvider({ initial, children }) {
       discardOnly,
       change,
       save,
+      forgetStatus,
       discard,
       loadAccess,
       enterPassword,

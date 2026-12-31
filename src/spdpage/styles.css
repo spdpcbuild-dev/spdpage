@@ -157,6 +157,14 @@ html.spdpage #inner_wrapper > div {
   white-space: nowrap;
   cursor: pointer;
 }
+
+/* On a narrow phone a long label takes two lines instead of leaving the panel. */
+@media (max-width: 420px) {
+  .sp-settings .sp-button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
 .sp-button:hover {
   background: rgb(var(--sp-tile-hover));
 }
@@ -3292,18 +3300,18 @@ html.spdpage .sp-footer {
 }
 .sp-settings .sp-control > .sp-segments {
   display: grid;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-columns: 1fr; /* never narrower than the longest word */
   grid-auto-flow: column;
   width: 100%;
 }
 .sp-settings .sp-control > .sp-segments:has(> :nth-child(5)) {
   grid-auto-flow: row;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
 }
 .sp-settings .sp-control > .sp-segments button {
   padding: 4px 5px;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .sp-settings .sp-control select,
 .sp-settings .sp-field select {
@@ -3349,11 +3357,16 @@ html.spdpage .sp-footer {
   color: rgb(var(--sp-solid));
   font-weight: 600;
 }
-.sp-settings:is([data-page="alerts"], [data-page="family"]) .sp-settings-page > form > .sp-save {
+.sp-settings:is([data-page="alerts"], [data-page="family"], [data-page="general"], [data-page="search"])
+  .sp-settings-page
+  > form
+  > .sp-save {
   bottom: 0;
   margin: 18px 0 0;
 }
-.sp-settings:is([data-page="alerts"], [data-page="family"]):has(.sp-actions:not([hidden]))
+.sp-settings:is([data-page="alerts"], [data-page="family"], [data-page="general"], [data-page="search"]):has(
+    .sp-actions:not([hidden])
+  )
   .sp-settings-page
   > form
   > .sp-save {
@@ -3909,9 +3922,11 @@ html.spdpage .sp-family .service-icon {
 }
 .sp-phone p {
   overflow-wrap: anywhere;
+  text-align: center;
 }
 .sp-qr {
   flex: none;
+  margin-inline: auto;
   width: 190px;
   height: 190px;
   border-radius: 10px;
