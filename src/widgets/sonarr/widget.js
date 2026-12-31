@@ -1,3 +1,4 @@
+import { reasonOf } from "spdpage/extended/stuck";
 import { asJson } from "utils/proxy/api-helpers";
 import genericProxyHandler from "utils/proxy/handlers/generic";
 
@@ -36,6 +37,9 @@ const widget = {
             episodeTitle: entry.episode?.title ?? entry.title,
             episodeId: entry.episodeId ?? entry.id,
             status: entry.status,
+            errorMessage: entry.errorMessage,
+            reason: reasonOf(entry),
+            release: entry.title,
           }))
           .sort((a, b) => {
             const downloadingA = (a.status ?? a.trackedDownloadState) === "downloading";

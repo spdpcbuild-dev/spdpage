@@ -9,6 +9,23 @@ describe("sonarr widget config", () => {
     expectWidgetConfigShape(widget);
   });
 
+  it("keeps why a download needs a look", () => {
+    const [entry] = widget.mappings["queue/details"].map(
+      Buffer.from(
+        JSON.stringify([
+          {
+            episodeId: 1,
+            title: "Release",
+            status: "completed",
+            trackedDownloadStatus: "warning",
+            statusMessages: [{ title: "file.mkv", messages: ["No files found are eligible for import"] }],
+          },
+        ]),
+      ),
+    );
+    expect(entry).toMatchObject({ release: "Release", reason: "No files found are eligible for import" });
+  });
+
   it("sorts active downloads ahead of queued downloads", () => {
     const queue = widget.mappings["queue/details"].map(
       Buffer.from(

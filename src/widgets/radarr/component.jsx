@@ -5,7 +5,7 @@ import Watched from "spdpage/components/watched";
 
 import QueueEntry from "../../components/widgets/queue/queueEntry";
 
-import { isStuck } from "spdpage/extended/stuck";
+import { stuckAttention } from "spdpage/extended/stuck";
 import { SELDOM, useReadTimes } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
@@ -65,7 +65,7 @@ function MonitoredComponent({ service }) {
       widget={widget}
       answers={answers}
       lastSuccess={lastSuccess}
-      attention={[details.data?.some(isStuck) && { about: "downloads", text: "attentionStuck" }]}
+      attention={[stuckAttention(details.data)]}
     >
       {(ready) =>
         ready ? (
