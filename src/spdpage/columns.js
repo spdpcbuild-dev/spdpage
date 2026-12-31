@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 const GAP = 14;
 const COLUMN = 330; // the least width of a usual section
@@ -54,9 +54,16 @@ export const sectionsOf = (area) => [...area.children].filter(isSection);
 // Sections side by side fill the free places from the top, so that a short one leaves no hole under it.
 // Keep the row spans while the data refreshes; a transient one-pixel grid can move the page's scroll position.
 export default function useColumns(on) {
-  const [current, setArea] = useState(null);
+  const area = useRef(null);
+  // A ref owns the mutable DOM node; state only tracks attachment changes.
+  const [attached, setAttached] = useState(null);
+  const setArea = useCallback((element) => {
+    area.current = element;
+    setAttached(element);
+  }, []);
   useLayoutEffect(() => {
-    if (!on || !current || typeof ResizeObserver === "undefined") return undefined;
+    const { current } = area;
+    if (!on || !attached || !current || typeof ResizeObserver === "undefined") return undefined;
     let observed = new Set();
     let frame = null;
     const fit = () => {
@@ -125,6 +132,6 @@ export default function useColumns(on) {
         if (isSection(child)) child.style.gridColumnEnd = "";
       });
     };
-  }, [on, current]);
+  }, [on, attached]);
   return setArea;
 }

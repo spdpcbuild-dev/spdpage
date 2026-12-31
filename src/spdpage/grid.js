@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import { useAppearance } from "./context";
 
@@ -84,11 +84,18 @@ function naturalWidths(current, blocks, width) {
 // polling the host or widget data must not dismantle its layout.
 export default function useGrid(options) {
   const { active } = useAppearance();
-  const [current, setArea] = useState(null);
+  const area = useRef(null);
+  // A ref owns the mutable DOM node; state only tracks attachment changes.
+  const [attached, setAttached] = useState(null);
+  const setArea = useCallback((element) => {
+    area.current = element;
+    setAttached(element);
+  }, []);
   const four = Boolean(options?.four);
 
   useLayoutEffect(() => {
-    if (!active || !current) return undefined;
+    const { current } = area;
+    if (!active || !attached || !current) return undefined;
     let room = 1;
     let lastWidth = 0;
     let frame = null;
@@ -153,7 +160,7 @@ export default function useGrid(options) {
       current.style.removeProperty("--sp-grown");
       [...current.children].forEach((block) => (block.style.gridColumn = ""));
     };
-  }, [active, current, four]);
+  }, [active, attached, four]);
 
   return setArea;
 }
