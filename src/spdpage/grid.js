@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useState } from "react";
 
 import { useAppearance } from "./context";
 
@@ -49,51 +49,111 @@ export function placesFor(widths, width, { four = false } = {}) {
   return { columns, spans: withoutHoles(spans, columns) };
 }
 
-// The numbers of all tiles stand in equal columns. Without this, as in the classic look, they stay in a plain row.
+// Measure intrinsic widths without temporarily collapsing or expanding the visible dashboard.
+function naturalWidths(current, blocks, width) {
+  const probe = current.cloneNode(true);
+  probe.removeAttribute("id");
+  probe.querySelectorAll("[id]").forEach((item) => item.removeAttribute("id"));
+  probe.setAttribute("aria-hidden", "true");
+  probe.setAttribute("inert", "");
+  Object.assign(probe.style, {
+    position: "absolute",
+    inset: "0 auto auto 0",
+    width: `${width}px`,
+    height: "auto",
+    minHeight: "0",
+    margin: "0",
+    overflow: "hidden",
+    visibility: "hidden",
+    pointerEvents: "none",
+    contain: "layout paint",
+    display: "grid",
+    gridTemplateColumns: `repeat(${blocks.length}, min-content)`,
+  });
+  probe.style.setProperty("--sp-grown", "1");
+  [...probe.children].forEach((block) => (block.style.gridColumn = ""));
+  current.parentElement.append(probe);
+  try {
+    return [...probe.children].map((block) => block.offsetWidth);
+  } finally {
+    probe.remove();
+  }
+}
+
+// The numbers of all tiles stand in equal columns. Keep one observer per mounted container;
+// polling the host or widget data must not dismantle its layout.
 export default function useGrid(options) {
   const { active } = useAppearance();
-  const area = useRef(null);
+  const [current, setArea] = useState(null);
+  const four = Boolean(options?.four);
 
   useLayoutEffect(() => {
-    const { current } = area;
     if (!active || !current) return undefined;
-    let room = 1; // how many times wider the boxes are than their words
-    // In a section with a height of its own the numbers grow with their boxes.
+    let room = 1;
+    let lastWidth = 0;
+    let frame = null;
+    let needsFit = false;
     const grow = () => {
       if (!current.closest("[data-sized]")) {
-        current.style.removeProperty("--sp-grown");
+        if (current.style.getPropertyValue("--sp-grown")) current.style.removeProperty("--sp-grown");
         return;
       }
       const high = current.firstElementChild?.offsetHeight ?? 0;
-      current.style.setProperty("--sp-grown", Math.max(1, Math.min(1.8, high / 62, room)).toFixed(2));
+      const grown = Math.max(1, Math.min(1.8, high / 62, room)).toFixed(2);
+      if (current.style.getPropertyValue("--sp-grown") !== grown) current.style.setProperty("--sp-grown", grown);
     };
     const fit = () => {
       const blocks = [...current.children];
-      if (!blocks.length || !blocks.every((block) => block.classList.contains("service-block"))) return;
-      const { style } = current;
-      style.setProperty("--sp-grown", 1); // the columns do not depend on how big the numbers are now
-      style.display = "grid";
-      style.gridTemplateColumns = `repeat(${blocks.length}, min-content)`;
-      blocks.forEach((block) => (block.style.gridColumn = ""));
-      const widths = blocks.map((block) => block.offsetWidth);
-      const { columns, spans } = placesFor(widths, current.clientWidth - GAP, options);
-      style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
-      blocks.forEach((block, place) => (block.style.gridColumn = spans[place] > 1 ? `span ${spans[place]}` : ""));
+      const width = current.clientWidth;
+      if (
+        !width ||
+        !current.parentElement ||
+        !blocks.length ||
+        !blocks.every((block) => block.classList.contains("service-block"))
+      ) return;
+      lastWidth = width;
+      const widths = naturalWidths(current, blocks, width);
+      const { columns, spans } = placesFor(widths, width - GAP, { four });
+      const template = `repeat(${columns}, minmax(0, 1fr))`;
+      if (current.style.display !== "grid") current.style.display = "grid";
+      if (current.style.gridTemplateColumns !== template) current.style.gridTemplateColumns = template;
+      blocks.forEach((block, place) => {
+        const column = spans[place] > 1 ? `span ${spans[place]}` : "";
+        if (block.style.gridColumn !== column) block.style.gridColumn = column;
+      });
       room = Math.min(...blocks.map((block, place) => block.offsetWidth / Math.max(1, widths[place])));
+      grow();
+    };
+    const schedule = (full = false) => {
+      needsFit ||= full;
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        const remeasure = needsFit || current.clientWidth !== lastWidth;
+        needsFit = false;
+        if (remeasure) fit();
+        else grow();
+      });
     };
     fit();
-    if (typeof ResizeObserver === "undefined") return undefined;
-    let last = current.clientWidth;
-    grow();
-    const watcher = new ResizeObserver(() => {
-      grow();
-      if (current.clientWidth === last) return;
-      last = current.clientWidth;
-      fit();
-    });
-    watcher.observe(current);
-    return () => watcher.disconnect();
-  });
+    const watcher = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => schedule()) : null;
+    watcher?.observe(current);
+    // Values, translations and visible fields may really change the required width.
+    // Ignore style mutations from fit itself.
+    const changes = typeof MutationObserver !== "undefined" ? new MutationObserver(() => schedule(true)) : null;
+    changes?.observe(current, { childList: true, subtree: true, characterData: true });
+    const section = current.closest(".sp-section");
+    if (section) changes?.observe(section, { attributes: true, attributeFilter: ["data-sized"] });
+    return () => {
+      watcher?.disconnect();
+      changes?.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
+      current.style.display = "";
+      current.style.gridTemplateColumns = "";
+      current.style.removeProperty("--sp-grown");
+      [...current.children].forEach((block) => (block.style.gridColumn = ""));
+    };
+  }, [active, current, four]);
 
-  return area;
+  return setArea;
 }

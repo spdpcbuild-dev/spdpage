@@ -51,7 +51,8 @@ export function List({ count, usual, children, ...rest }) {
     const { current } = area;
     const measure = () =>
       setSize((last) => {
-        const next = { width: current.clientWidth, height: current.clientHeight, row: 0 };
+        const next = { width: current.clientWidth, height: measured ? current.clientHeight : 0, row: 0 };
+        if (!measured) return last.width === next.width && last.height === 0 && last.row === 0 ? last : next;
         // The words decide how low a row can be. The highest one seen at this width stays, so nothing jumps.
         const poster = current.dataset.shape === "poster" ? 60 : 36;
         const words = [...current.querySelectorAll(".gaming-words")].map((item) => item.offsetHeight);

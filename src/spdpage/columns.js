@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useState } from "react";
 
 const GAP = 14;
 const COLUMN = 330; // the least width of a usual section
@@ -52,18 +52,27 @@ export const wantedParts = (sections) =>
 export const sectionsOf = (area) => [...area.children].filter(isSection);
 
 // Sections side by side fill the free places from the top, so that a short one leaves no hole under it.
-// Called again with an event "sp-fit", for example while a section is being stretched.
+// Keep the row spans while the data refreshes; a transient one-pixel grid can move the page's scroll position.
 export default function useColumns(on) {
-  const area = useRef(null);
+  const [current, setArea] = useState(null);
   useLayoutEffect(() => {
-    const { current } = area;
     if (!on || !current || typeof ResizeObserver === "undefined") return undefined;
-    const children = [...current.children];
-    const sections = sectionsOf(current);
-    current.style.gridAutoRows = "1px";
+    let observed = new Set();
+    let frame = null;
     const fit = () => {
-      if (current.clientWidth > 0) {
-        const { tracks, parts } = partsFor(wantedParts(sections), current.clientWidth);
+      const children = [...current.children];
+      const sections = sectionsOf(current);
+      const next = new Set(children);
+      observed.forEach((child) => {
+        if (!next.has(child)) watcher.unobserve(child);
+      });
+      next.forEach((child) => {
+        if (!observed.has(child)) watcher.observe(child);
+      });
+      observed = next;
+      const width = current.clientWidth;
+      if (width > 0) {
+        const { tracks, parts } = partsFor(wantedParts(sections), width);
         const columns = `repeat(${tracks}, minmax(0, 1fr))`;
         if (current.style.gridTemplateColumns !== columns) current.style.gridTemplateColumns = columns;
         sections.forEach((section, place) => {
@@ -76,21 +85,46 @@ export default function useColumns(on) {
         const rows = `span ${heights[place] + GAP}`;
         if (child.style.gridRowEnd !== rows) child.style.gridRowEnd = rows;
       });
+      // Only switch to one-pixel tracks after the real spans are in place.
+      if (current.style.gridAutoRows !== "1px") current.style.gridAutoRows = "1px";
     };
+    const schedule = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        fit();
+      });
+    };
+    const watcher = new ResizeObserver(schedule);
+    watcher.observe(current);
     fit();
-    const watcher = new ResizeObserver(fit);
-    [current, ...children].forEach((element) => watcher.observe(element));
+    const changes = typeof MutationObserver !== "undefined"
+      ? new MutationObserver((records) => {
+          // A new/removed section or calendar changes the column allocation.
+          // Ordinary nested text/data changes are covered by the resize observer.
+          if (records.some(({ target, type, addedNodes, removedNodes }) =>
+            target === current ||
+            (type === "attributes" && target.parentElement === current) ||
+            [...addedNodes, ...removedNodes].some((node) =>
+              node.nodeType === 1 && (node.matches(".sp-calendar") || node.querySelector(".sp-calendar")),
+            ),
+          )) fit();
+        })
+      : null;
+    changes?.observe(current, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-width"] });
     current.addEventListener("sp-fit", fit);
     return () => {
       watcher.disconnect();
+      changes?.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
       current.removeEventListener("sp-fit", fit);
       current.style.gridAutoRows = "";
       current.style.gridTemplateColumns = "";
-      children.forEach((child) => {
+      [...current.children].forEach((child) => {
         child.style.gridRowEnd = "";
         if (isSection(child)) child.style.gridColumnEnd = "";
       });
     };
-  });
-  return area;
+  }, [on, current]);
+  return setArea;
 }
