@@ -1264,9 +1264,11 @@ html.spdpage .sp-section[data-sized] .service-card {
   display: flex;
   flex-direction: column;
 }
-/* Lists and photos come first; what they leave makes the numbers bigger */
+/* Lists and photos come first; what they leave makes the numbers bigger, up to 130px for a line.
+   The lines stay together at the top and the rest of the tile is empty. */
 html.spdpage .sp-section[data-sized] .service-container[style*="grid"] {
   flex: 1 0 auto;
+  max-height: calc(var(--sp-lines, 1) * 136px);
   grid-auto-rows: auto;
 }
 html.spdpage .sp-section[data-sized] .gaming > .service-container[style*="grid"],
@@ -1275,9 +1277,6 @@ html.spdpage
   .service-card:has(> .gaming > :is([data-fill], .sp-photos))
   > .service-container[style*="grid"] {
   flex-grow: 0.01;
-}
-html.spdpage .sp-section[data-sized] .service-container[style*="grid"] > .service-block {
-  max-height: 130px;
 }
 html.spdpage .sp-section[data-sized] .service-block-value {
   font-size: calc(16px * var(--sp-grown, 1));

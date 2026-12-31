@@ -128,6 +128,9 @@ export default function useGrid(options) {
         const column = spans[place] > 1 ? `span ${spans[place]}` : "";
         if (block.style.gridColumn !== column) block.style.gridColumn = column;
       });
+      // How many lines there are decides how high the numbers may grow in a section with a height of its own.
+      const lines = String(getComputedStyle(current).gridTemplateRows.split(" ").length);
+      if (current.style.getPropertyValue("--sp-lines") !== lines) current.style.setProperty("--sp-lines", lines);
       room = Math.min(...blocks.map((block, place) => block.offsetWidth / Math.max(1, widths[place])));
       grow();
     };
@@ -158,6 +161,7 @@ export default function useGrid(options) {
       current.style.display = "";
       current.style.gridTemplateColumns = "";
       current.style.removeProperty("--sp-grown");
+      current.style.removeProperty("--sp-lines");
       [...current.children].forEach((block) => (block.style.gridColumn = ""));
     };
   }, [active, attached, four]);
