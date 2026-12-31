@@ -150,6 +150,18 @@ describe("changing the configuration", () => {
     expect(get("services.yaml")).not.toContain("PLEXKEY");
   });
 
+  it("keeps the size of a section, and forgets it", () => {
+    const size = (values) => change({ action: "layout", name: "Media", values });
+    size({ height: 640 });
+    size({ width: 4 });
+    expect(edit.overview().layout.Media).toMatchObject({ height: 640, width: 4 });
+    expect(get("settings.yaml")).toContain("height: 640");
+    for (const height of ["640", -1, 0, 1.5, 99999]) expect(() => size({ height })).toThrow();
+    size({ height: null });
+    expect(edit.overview().layout.Media).not.toHaveProperty("height");
+    expect(edit.overview().layout.Media.width).toBe(4);
+  });
+
   it("persists hidden dashboard sections independently of collapse, contents and order", () => {
     const original = get("services.yaml");
     const order = displayOrder(edit.overview());

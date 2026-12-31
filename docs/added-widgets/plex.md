@@ -10,12 +10,11 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
 
 ## What it shows
 
-| Part                  | What it shows                                                                                                     |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Numbers (`fields`)    | `streams`, `albums`, `movies`, `tv`                                                                               |
-| Now playing           | poster, title, episode, person, device, pause, transcoding, progress and minutes left; refreshed every 15 seconds |
-| Recently added        | titles with posters and the time they were added; six, or as many as you set                                      |
-| Recently added albums | music albums with covers, when you set how many                                                                   |
+| Part                                 | What it shows                                                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Numbers (`fields`)                   | `streams`, `albums`, `movies`, `tv`                                                                               |
+| Now playing                          | poster, title, episode, person, device, pause, transcoding, progress and minutes left; refreshed every 15 seconds |
+| Recently added films, series, albums | titles with posters or covers and the time they were added; a series is one row with its newest episode           |
 
 ## In SPDpage
 
@@ -31,13 +30,12 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           url: http://192.168.1.10:32400
           key: YOUR_TOKEN
           extended: true
-          showCount: 8 # optional, 6 at first, at most 10
-          showAlbums: 6 # optional, music albums, at most 10
+          showMovies: 4 # optional: films, series and albums added lately; 0 switches a list off, at most 10
+          showSeries: 2
+          showAlbums: 0
 ```
 
-**How many recently added to show** in the form (`showCount`) sets how many titles stand under Recently added, films and series together.
-
-**How many recently added albums to show** (`showAlbums`) adds a list of music albums under films and series, at most 10. **None** means no such list.
+**Recently added: how many to show** in the form has its own number for films (`showMovies`), series (`showSeries`) and albums (`showAlbums`): **Automatically**, **None**, or 2 to 10. Automatically shows two rows of each kind, and more when the tile has room.
 
 ## In the original Homepage
 

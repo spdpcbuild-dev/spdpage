@@ -6,7 +6,7 @@ import { MdPlayArrow } from "react-icons/md";
 import useText from "../text";
 
 import { countOf, ITEMS, MOST, PHOTOS } from "./amounts";
-import { useFull } from "./full";
+import { useFull, useSized } from "./full";
 import { fitting, heightFor, rowsFor } from "./gallery";
 import { hasExtended } from "./kinds";
 import { Library, Requests } from "./library-view";
@@ -14,6 +14,12 @@ import { Rows } from "./rows";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
+
+const added = [
+  { name: "movies", option: "showMovies", title: "ext_newMovies", shape: "poster", usual: 2 },
+  { name: "series", option: "showSeries", title: "ext_newSeries", shape: "poster", usual: 2 },
+  { name: "albums", option: "showAlbums", title: "ext_newAlbums", shape: "cover", usual: 2 },
+];
 
 function Media({ widget }) {
   const text = useText();
@@ -23,6 +29,19 @@ function Media({ widget }) {
   if (!data) return null;
   if (data.problem) return <Problem reason={data.problem} />;
   const image = (item) => ({ ...item, image: item.image && addressOf(widget, item.image) });
+  // Without a chosen number a list shows a few rows, and more of them when the tile has room.
+  const lists = data.added
+    ? added.map((list) => ({ ...list, rows: data.added[list.name] ?? [], count: countOf(widget, MOST, list.option) }))
+    : [
+        {
+          name: "recent",
+          title: "ext_recent",
+          shape: "poster",
+          rows: data.recent,
+          count: countOf(widget, MOST),
+          usual: ITEMS,
+        },
+      ];
   return (
     <>
       <Rows
@@ -37,22 +56,18 @@ function Media({ widget }) {
           detail: item.left !== null && `${Math.ceil(item.left)} min`,
         }))}
       />
-      <Rows
-        title={text("ext_recent")}
-        shape="poster"
-        rows={data.recent.slice(0, full ? MOST : (countOf(widget, MOST) ?? ITEMS)).map((item) => ({
-          ...image(item),
-          note: item.when && t("common.relativeDate", { value: item.when }),
-        }))}
-      />
-      <Rows
-        title={text("ext_albums")}
-        shape="cover"
-        rows={(data.albums ?? []).slice(0, full ? MOST : (countOf(widget, MOST, "showAlbums") ?? 0)).map((item) => ({
-          ...image(item),
-          note: item.when && t("common.relativeDate", { value: item.when }),
-        }))}
-      />
+      {lists.map(({ name, title, shape, rows, count, usual }) => (
+        <Rows
+          key={name}
+          title={text(title)}
+          shape={shape}
+          usual={full || count ? undefined : usual}
+          rows={rows.slice(0, full ? MOST : (count ?? MOST)).map((item) => ({
+            ...image(item),
+            note: item.when && t("common.relativeDate", { value: item.when }),
+          }))}
+        />
+      ))}
     </>
   );
 }
@@ -71,7 +86,9 @@ function Gallery({ photos, count, children }) {
     watcher.observe(current);
     return () => watcher.disconnect();
   }, []);
-  const least = heightFor(Math.min(photos.length, count ?? 2 * fitting(width, 0)), width);
+  // In a section with a height of its own the photos fit what is there, even one row of them.
+  const sized = useSized();
+  const least = sized ? 90 : heightFor(Math.min(photos.length, count ?? 2 * fitting(width, 0)), width);
   const shown = photos.slice(0, count ?? fitting(width, Math.max(height, least)));
   let from = 0;
   return (
@@ -144,7 +161,8 @@ function Downloads({ widget }) {
       <Rows
         title={text("ext_downloads")}
         empty={text("ext_noDownloads")}
-        rows={list.slice(0, full ? 200 : 6).map((item) => ({
+        usual={full ? undefined : 6}
+        rows={list.slice(0, full ? 200 : 20).map((item) => ({
           id: item.hash ?? item.name,
           name: item.name,
           note: [

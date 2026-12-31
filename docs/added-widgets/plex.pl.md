@@ -10,12 +10,11 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
 
 ## Co pokazuje
 
-| Część                  | Co pokazuje                                                                                                          |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Liczby (`fields`)      | `streams` (odtwarzane), `albums`, `movies`, `tv`                                                                     |
-| Teraz odtwarzane       | plakat, tytuł, odcinek, osoba, urządzenie, pauza, transkodowanie, postęp i pozostałe minuty; odświeżane co 15 sekund |
-| Ostatnio dodane        | tytuły z plakatami i czasem dodania; sześć albo tyle, ile ustawisz                                                   |
-| Ostatnio dodane albumy | albumy muzyczne z okładkami, gdy ustawisz ich liczbę                                                                 |
+| Część                                  | Co pokazuje                                                                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Liczby (`fields`)                      | `streams` (odtwarzane), `albums`, `movies`, `tv`                                                                     |
+| Teraz odtwarzane                       | plakat, tytuł, odcinek, osoba, urządzenie, pauza, transkodowanie, postęp i pozostałe minuty; odświeżane co 15 sekund |
+| Ostatnio dodane filmy, seriale, albumy | tytuły z plakatami lub okładkami i czasem dodania; serial to jeden wiersz z najnowszym odcinkiem                     |
 
 ## W SPDpage
 
@@ -31,13 +30,12 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           url: http://192.168.1.10:32400
           key: TWOJ_TOKEN
           extended: true
-          showCount: 8 # opcjonalnie, na początku 6, najwyżej 10
-          showAlbums: 6 # opcjonalnie, albumy muzyczne, najwyżej 10
+          showMovies: 4 # opcjonalnie: ostatnio dodane filmy, seriale i albumy; 0 wyłącza listę, najwyżej 10
+          showSeries: 2
+          showAlbums: 0
 ```
 
-Pole **Ile ostatnio dodanych pokazywać** w formularzu (`showCount`) ustala, ile tytułów jest w Ostatnio dodanych, filmy i seriale razem.
-
-Pole **Ile ostatnio dodanych albumów pokazywać** (`showAlbums`) dodaje listę albumów muzycznych pod filmami i serialami, najwyżej 10. **Brak** oznacza kafel bez tej listy.
+**Ostatnio dodane: ile pokazywać** w formularzu ma osobną liczbę dla filmów (`showMovies`), seriali (`showSeries`) i albumów (`showAlbums`): **Automatycznie**, **Brak** albo od 2 do 10. Automatycznie pokazuje po dwa wiersze, a gdy na kaflu jest miejsce, więcej.
 
 ## W oryginalnym Homepage
 

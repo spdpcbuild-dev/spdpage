@@ -16,7 +16,8 @@ export const extendedTypes = [
 export const hasExtended = (type) => extendedTypes.includes(type);
 
 // Those with a number of rows or photos to choose.
-const counted = ["plex", "jellyfin", "emby", "immich"];
+const counted = ["jellyfin", "emby", "immich"];
+export const plexCounts = ["showMovies", "showSeries", "showAlbums"];
 export const hasCount = (type) => counted.includes(type);
 
 // Widgets of SPDpage with lists of their own. They are extended until this is switched off.

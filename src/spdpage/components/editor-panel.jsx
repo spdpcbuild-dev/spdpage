@@ -18,8 +18,8 @@ import {
 import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
-import { countOf, ITEMS, MOST } from "../extended/amounts";
-import { hasCount, hasExtended, hasLists, isExtended } from "../extended/kinds";
+import { countOf, isOff, MOST } from "../extended/amounts";
+import { hasCount, hasExtended, hasLists, isExtended, plexCounts } from "../extended/kinds";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
@@ -484,7 +484,7 @@ function WidgetFields({ widget, onChange }) {
   const { t } = useTranslation();
   const known = widgetOptions[widget.type];
   const added = integrations[widget.type];
-  const own = ["extended", "showCount", "showAlbums", "downloadsBy"]; // these have their place below
+  const own = ["extended", "showCount", ...plexCounts, "downloadsBy"]; // these have their place below
   const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && !own.includes(name));
   const others = Object.keys(widget.values).filter(
     (name) => !own.includes(name) && !names.some((option) => option.name === name),
@@ -579,23 +579,32 @@ function WidgetFields({ widget, onChange }) {
       {extended && hasCount(widget.type) && (
         <Select
           label={text(widget.type === "immich" ? "countPhotos" : "countRecent")}
-          help={widget.type === "immich" ? text("countPhotosHelp") : undefined}
-          value={String(countOf(widget.values, MOST) ?? (widget.type === "immich" ? "" : ITEMS))}
-          options={[
-            ...(widget.type === "immich" ? [["", text("countAuto")]] : []),
-            ...countsWith(countOf(widget.values, MOST)),
-          ]}
+          help={text("countAutoHelp")}
+          value={String(countOf(widget.values, MOST) ?? "")}
+          options={[["", text("countAuto")], ...countsWith(countOf(widget.values, MOST))]}
           onChange={(next) => set("showCount", next)}
         />
       )}
       {extended && widget.type === "plex" && (
-        <Select
-          label={text("countAlbums")}
-          help={text("countAlbumsHelp")}
-          value={String(countOf(widget.values, MOST, "showAlbums") ?? "")}
-          options={[["", text("countNone")], ...countsWith(countOf(widget.values, MOST, "showAlbums"))]}
-          onChange={(next) => set("showAlbums", next)}
-        />
+        <fieldset>
+          <legend>{text("countPlex")}</legend>
+          <p className="sp-hint">{text("countAutoHelp")}</p>
+          <div className="sp-counts">
+            {plexCounts.map((name) => (
+              <Select
+                key={name}
+                label={text(name)}
+                value={isOff(widget.values[name]) ? "0" : String(countOf(widget.values, MOST, name) ?? "")}
+                options={[
+                  ["", text("countAuto")],
+                  ["0", text("countNone")],
+                  ...countsWith(countOf(widget.values, MOST, name)),
+                ]}
+                onChange={(next) => set(name, next)}
+              />
+            ))}
+          </div>
+        </fieldset>
       )}
       {offered.length > 0 && (
         <fieldset>

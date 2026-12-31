@@ -333,6 +333,8 @@ export function cleanServiceGroups(groups) {
           // extended tiles of SPDpage
           extended,
           showCount,
+          showMovies,
+          showSeries,
           showAlbums,
 
           // deluge, qbittorrent
@@ -535,9 +537,12 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
-        if (showCount !== undefined && ["plex", "jellyfin", "emby", "immich"].includes(type))
-          widget.showCount = showCount;
-        if (showAlbums !== undefined && type === "plex") widget.showAlbums = showAlbums;
+        if (showCount !== undefined && ["jellyfin", "emby", "immich"].includes(type)) widget.showCount = showCount;
+        if (type === "plex") {
+          if (showMovies !== undefined) widget.showMovies = showMovies;
+          if (showSeries !== undefined) widget.showSeries = showSeries;
+          if (showAlbums !== undefined) widget.showAlbums = showAlbums;
+        }
 
         if (type === "dozzle") {
           if (list) widget.list = list;

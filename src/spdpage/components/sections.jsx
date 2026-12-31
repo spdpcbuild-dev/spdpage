@@ -7,12 +7,14 @@ import { MdKeyboardArrowDown } from "react-icons/md";
 import useColumns from "../columns";
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
+import { SizedContext } from "../extended/full";
 import useText from "../text";
 
 import { BookmarkEditSwitch, useBookmarkEditing } from "./bookmark-controls";
 import useDrag from "./drag";
 import Hosts from "./hosts";
 import { LinksMenu, LinksRow } from "./links";
+import SectionEdge from "./section-edge";
 import Toggle from "./toggle";
 
 const storageKey = "spdpage-sections";
@@ -53,9 +55,23 @@ function Tiles({ group, depth = 0 }) {
   );
 }
 
+// On a phone tiles stand one under another, so a height chosen on a bigger screen would only make them short.
+function useRoomy() {
+  const [roomy, setRoomy] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia?.("(min-width: 761px)");
+    if (!query) return undefined;
+    const read = () => setRoomy(query.matches);
+    read();
+    query.addEventListener?.("change", read);
+    return () => query.removeEventListener?.("change", read);
+  }, []);
+  return roomy;
+}
+
 export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const text = useText();
-  const { editing, busy, moveService, moveSection } = useEditor();
+  const { editing, busy, moveService, moveSection, sizeSection } = useEditor();
   const { appearance } = useAppearance();
   const [changed, setChanged] = useState({});
   const [menu, setMenu] = useState(false);
@@ -113,18 +129,39 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   const foldable = main.filter((group) => !fixed(group.name));
   const allOpen = foldable.every((group) => isOpen(group.name));
 
+  const roomy = useRoomy();
+  const side = appearance.layout === "columns";
+  const key = side ? "width" : "height";
+  // A size stands here from the first move of the edge until the saved one comes back with the page.
+  const [trial, setTrial] = useState({});
+  const keepSize = async (name, value) => {
+    const without = ({ [name]: gone, ...rest }) => rest;
+    if (value === undefined) {
+      setTrial(without);
+      return;
+    }
+    setTrial((last) => ({ ...last, [name]: value }));
+    await sizeSection(name, { [key]: value });
+    setTrial(without);
+  };
+
   const section = (group) => {
     const layout = layoutOf(group.name);
     const open = isOpen(group.name);
     const links = Boolean(group.bookmarks);
     const count = group.bookmarks?.length ?? countServices(group);
+    const own = links || !roomy || !open ? null : group.name in trial ? trial[group.name] : layout[key];
+    const size = Number(own) > 0 ? Number(own) : null;
+    const sized = !side && size !== null;
     return (
       <section
         key={`${links}-${group.name}`}
         className={`sp-section ${links ? "bookmark-group" : "services-group"}`}
-        style={{ "--sp-count": Math.min(count, 12) }}
+        style={{ "--sp-count": Math.min(count, 12), minHeight: sized ? size : undefined }}
         data-open={open}
         data-group={links ? undefined : group.name}
+        data-sized={sized || undefined}
+        data-width={(side && size) || undefined}
         data-small={count < 4}
       >
         {layout.header !== false && (
@@ -153,9 +190,21 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
                 bookmarksStyle={settings.bookmarksStyle}
               />
             ) : (
-              group.services && <Tiles group={group} />
+              group.services && (
+                <SizedContext.Provider value={sized}>
+                  <Tiles group={group} />
+                </SizedContext.Provider>
+              )
             )}
           </div>
+        )}
+        {editing && roomy && open && !links && (
+          <SectionEdge
+            side={side}
+            name={titleOf(group)}
+            onStart={(value) => setTrial((last) => ({ ...last, [group.name]: value }))}
+            onSize={(value) => keepSize(group.name, value)}
+          />
         )}
       </section>
     );

@@ -7,3 +7,6 @@ export function countOf(widget, most, name = "showCount") {
   const count = Math.floor(Number(widget[name]));
   return count > 0 ? Math.min(count, most) : null;
 }
+
+// Switched off by the owner, unlike a number that was never chosen.
+export const isOff = (value) => String(value) === "0";

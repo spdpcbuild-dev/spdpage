@@ -13,40 +13,42 @@ export function Picture({ src, name }) {
   );
 }
 
-export function Rows({ title, rows, shape, empty }) {
+export function Rows({ title, rows, shape, empty, usual }) {
   if (!rows.length && !empty) return null;
   return (
     <>
       <h4>{title}</h4>
       {rows.length === 0 && <p className="gaming-nobody">{empty}</p>}
-      <List count={rows.length} data-shape={shape}>
-        {rows.map((row) => (
-          <li key={row.id} title={[row.name, row.about].filter(Boolean).join(" · ")}>
-            {shape && (
-              <span className="sp-picture">
-                <Picture src={row.image} name={row.name} />
-              </span>
-            )}
-            {row.dot && <span className="sp-dot-mark" data-kind={row.dot} aria-hidden="true" />}
-            <span className="gaming-words">
-              <b>{row.href ? <a href={row.href}>{row.name}</a> : row.name}</b>
-              {row.about && <small>{row.about}</small>}
-              {row.note && <small>{row.note}</small>}
-              {Number.isFinite(row.progress) && (
-                <span
-                  className="sp-progress"
-                  role="progressbar"
-                  aria-label={row.name}
-                  aria-valuenow={Math.round(row.progress)}
-                >
-                  <span style={{ width: `${row.progress}%` }} />
+      {rows.length > 0 && (
+        <List count={rows.length} usual={usual} data-shape={shape}>
+          {rows.map((row) => (
+            <li key={row.id} title={[row.name, row.about].filter(Boolean).join(" · ")}>
+              {shape && (
+                <span className="sp-picture">
+                  <Picture src={row.image} name={row.name} />
                 </span>
               )}
-            </span>
-            {row.detail && <small>{row.detail}</small>}
-          </li>
-        ))}
-      </List>
+              {row.dot && <span className="sp-dot-mark" data-kind={row.dot} aria-hidden="true" />}
+              <span className="gaming-words">
+                <b>{row.href ? <a href={row.href}>{row.name}</a> : row.name}</b>
+                {row.about && <small>{row.about}</small>}
+                {row.note && <small>{row.note}</small>}
+                {Number.isFinite(row.progress) && (
+                  <span
+                    className="sp-progress"
+                    role="progressbar"
+                    aria-label={row.name}
+                    aria-valuenow={Math.round(row.progress)}
+                  >
+                    <span style={{ width: `${row.progress}%` }} />
+                  </span>
+                )}
+              </span>
+              {row.detail && <small>{row.detail}</small>}
+            </li>
+          ))}
+        </List>
+      )}
     </>
   );
 }

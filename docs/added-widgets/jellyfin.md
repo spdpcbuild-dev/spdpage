@@ -34,7 +34,7 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           showCount: 8 # optional, 6 at first, at most 10
 ```
 
-**How many recently added to show** in the form (`showCount`) sets how many titles stand under Recently added, films and series together.
+**How many recently added to show** in the form (`showCount`) sets how many titles stand under Recently added, films and series together. Automatically shows six, and more when the tile has room.
 
 ## In the original Homepage
 

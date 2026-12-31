@@ -188,6 +188,15 @@ export function EditorProvider({ children }) {
     [data, load, run],
   );
 
+  // The size of a section; null for the automatic one.
+  const sizeSection = useCallback(
+    async (name, values) => {
+      if (!(data ?? (await load()))) return;
+      await run({ action: "layout", name, values });
+    },
+    [data, load, run],
+  );
+
   // A header widget dropped beside another one, or into an empty place.
   const moveHeader = useCallback(
     async (index, { side, beside, after }) => {
@@ -317,6 +326,7 @@ export function EditorProvider({ children }) {
             setLanguage,
             moveService,
             moveSection,
+            sizeSection,
             undo,
             send,
             openService,
@@ -346,6 +356,7 @@ export function EditorProvider({ children }) {
       setLanguage,
       moveService,
       moveSection,
+      sizeSection,
       undo,
       send,
       openService,

@@ -1247,6 +1247,91 @@ html.spdpage #tabs {
 .sp-tiles .service {
   min-width: 0;
 }
+/* A height chosen by the owner: tiles take all of it, and a low one shows fewer rows. It never cuts the numbers off. */
+.sp-section[data-sized] {
+  display: flex;
+  flex-direction: column;
+}
+.sp-section[data-sized] > .sp-section-body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+.sp-section[data-sized] .sp-tiles {
+  flex: 1 0 auto;
+}
+html.spdpage .sp-section[data-sized] .service-card {
+  display: flex;
+  flex-direction: column;
+}
+/* Lists and photos come first; what they leave makes the numbers bigger */
+html.spdpage .sp-section[data-sized] .service-container[style*="grid"] {
+  flex: 1 0 auto;
+  grid-auto-rows: auto;
+}
+html.spdpage .sp-section[data-sized] .gaming > .service-container[style*="grid"],
+html.spdpage
+  .sp-section[data-sized]
+  .service-card:has(> .gaming > :is([data-fill], .sp-photos))
+  > .service-container[style*="grid"] {
+  flex-grow: 0.01;
+}
+html.spdpage .sp-section[data-sized] .service-container[style*="grid"] > .service-block {
+  max-height: 130px;
+}
+html.spdpage .sp-section[data-sized] .service-block-value {
+  font-size: calc(16px * var(--sp-grown, 1));
+  line-height: 1.3;
+}
+/* A section with a width of its own leaves no hole beside its last tile */
+html[data-sp-layout="columns"].spdpage .sp-section[data-width] .sp-tiles {
+  display: flex;
+  flex-wrap: wrap;
+}
+html[data-sp-layout="columns"].spdpage .sp-section[data-width] .sp-tiles > li {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+/* The edge that changes the size of a section while the page is edited */
+.sp-edge {
+  position: absolute;
+  z-index: 6;
+  inset: auto 0 -8px;
+  height: 16px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.sp-edge[data-side="true"] {
+  inset: 0 -8px 0 auto;
+  width: 16px;
+  height: auto;
+  cursor: ew-resize;
+}
+.sp-edge::before {
+  content: "";
+  position: absolute;
+  inset: 5px calc(50% - 36px);
+  border-radius: 3px;
+  background: rgb(var(--sp-accent));
+}
+.sp-edge[data-side="true"]::before {
+  inset: calc(50% - 36px) 5px;
+}
+.sp-edge:is(:hover, :focus-visible)::before,
+html[data-sp-sizing] .sp-edge:focus::before {
+  inset-inline: 12px;
+}
+.sp-edge[data-side="true"]:is(:hover, :focus-visible)::before,
+html[data-sp-sizing] .sp-edge[data-side="true"]:focus::before {
+  inset: 12px 5px;
+}
+html[data-sp-sizing] * {
+  cursor: ns-resize !important;
+  user-select: none;
+}
+html[data-sp-sizing="side"] * {
+  cursor: ew-resize !important;
+}
 /* Side by side: each section goes to the first free place from the top, as high as columns.js measured it */
 html[data-sp-layout="columns"].spdpage .sp-sections {
   display: grid;
@@ -2486,6 +2571,11 @@ html.spdpage .sp-section:has(.sp-calendar) {
 body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   border: 1px dashed rgb(var(--sp-accent));
   cursor: pointer;
+}
+.sp-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0 10px;
 }
 .sp-editor h3 {
   margin: 22px 0 8px;

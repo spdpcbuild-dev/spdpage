@@ -57,10 +57,21 @@ export default function useGrid(options) {
   useLayoutEffect(() => {
     const { current } = area;
     if (!active || !current) return undefined;
+    let room = 1; // how many times wider the boxes are than their words
+    // In a section with a height of its own the numbers grow with their boxes.
+    const grow = () => {
+      if (!current.closest("[data-sized]")) {
+        current.style.removeProperty("--sp-grown");
+        return;
+      }
+      const high = current.firstElementChild?.offsetHeight ?? 0;
+      current.style.setProperty("--sp-grown", Math.max(1, Math.min(1.8, high / 62, room)).toFixed(2));
+    };
     const fit = () => {
       const blocks = [...current.children];
       if (!blocks.length || !blocks.every((block) => block.classList.contains("service-block"))) return;
       const { style } = current;
+      style.setProperty("--sp-grown", 1); // the columns do not depend on how big the numbers are now
       style.display = "grid";
       style.gridTemplateColumns = `repeat(${blocks.length}, min-content)`;
       blocks.forEach((block) => (block.style.gridColumn = ""));
@@ -68,11 +79,14 @@ export default function useGrid(options) {
       const { columns, spans } = placesFor(widths, current.clientWidth - GAP, options);
       style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
       blocks.forEach((block, place) => (block.style.gridColumn = spans[place] > 1 ? `span ${spans[place]}` : ""));
+      room = Math.min(...blocks.map((block, place) => block.offsetWidth / Math.max(1, widths[place])));
     };
     fit();
     if (typeof ResizeObserver === "undefined") return undefined;
     let last = current.clientWidth;
+    grow();
     const watcher = new ResizeObserver(() => {
+      grow();
       if (current.clientWidth === last) return;
       last = current.clientWidth;
       fit();

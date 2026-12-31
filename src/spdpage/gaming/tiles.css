@@ -252,6 +252,11 @@
   flex: var(--sp-lines, 1) 0 auto;
   max-height: calc(var(--sp-lines, 1) * var(--sp-tallest, 84px));
 }
+/* Its height does not depend on the rows it shows, because they are counted from that height */
+.service-card > .gaming > [data-measured] {
+  flex: var(--sp-lines, 1) 0 0px;
+  overflow: hidden;
+}
 /* People have small pictures, so their rows stay together */
 .service-card > .gaming > [data-fill]:has(> .gaming-person) {
   max-height: calc(var(--sp-lines, 1) * 60px);

@@ -1,8 +1,8 @@
 // What the extended look of a tile adds to a widget of Homepage: what is played, posters, photos of the day.
 // The widget itself, its address and its key stay as they are. Everything here only reads.
 
-import { countOf, MOST, PHOTOS } from "./amounts";
-import { episode, forget, image, ITEMS, json, keep, share, two, words } from "./ask";
+import { isOff, MOST, PHOTOS } from "./amounts";
+import { episode, forget, image, json, keep, share, two, words } from "./ask";
 import { lidarr, radarr, seerr, sonarr } from "./library";
 
 import { HOUR, MINUTE, SECOND } from "spdpage/gaming/reader";
@@ -28,44 +28,57 @@ const plexName = (item) => ({
   image: item.grandparentThumb ?? item.parentThumb ?? item.thumb ?? null,
 });
 
-const addedOf = ({ addedAt }) => (addedAt ? new Date(addedAt * SECOND).toISOString() : null);
+// What was added lately, each kind with a list and a number of its own. The numbers are those of Plex.
+const kinds = [
+  { name: "movies", option: "showMovies", library: "movie", type: 1, read: MOST },
+  // Many episodes of one series can come at once; they are one row, so more has to be read.
+  { name: "series", option: "showSeries", library: "show", type: 4, read: 100 },
+  { name: "albums", option: "showAlbums", library: "artist", type: 9, read: MOST },
+];
+const newest = (item) =>
+  item.type === "album"
+    ? { name: item.title, about: words(item.parentTitle, item.year), image: item.thumb ?? item.parentThumb ?? null }
+    : plexName(item);
 
-// The window of a tile shows at least the usual number, also when the tile itself was told to show fewer.
-const wantedOf = (widget, name) => Math.max(ITEMS, countOf(widget, MOST, name) ?? 0);
-
-// The newest albums of all music libraries. Asked for only when the owner wants to see them.
-const ALBUM = 9; // the number of this kind in Plex
-const music = ["artist", "album", "track"];
-async function plexAlbums(widget, count) {
-  const container = await json(widget, "/library/sections", { headers: plexHeaders(widget) });
-  const libraries = (container.MediaContainer?.Directory ?? []).filter(({ type }) => type === "artist");
-  const newest = `type=${ALBUM}&sort=addedAt:desc&X-Plex-Container-Start=0&X-Plex-Container-Size=${count}`;
+async function plexNewest(widget, libraries, { library, type, read }) {
+  const query = `type=${type}&sort=addedAt:desc&X-Plex-Container-Start=0&X-Plex-Container-Size=${read}`;
   const found = await Promise.all(
-    libraries.map(({ key }) => plexList(widget, `/library/sections/${encodeURIComponent(key)}/all?${newest}`)),
+    libraries
+      .filter((one) => one.type === library)
+      .map(({ key }) => plexList(widget, `/library/sections/${encodeURIComponent(key)}/all?${query}`)),
   );
+  const seen = new Set();
   return found
     .flat()
     .sort((a, b) => (b.addedAt ?? 0) - (a.addedAt ?? 0))
-    .slice(0, count);
+    .filter((item) => {
+      const one = item.grandparentRatingKey ?? item.ratingKey;
+      if (seen.has(one)) return false;
+      return seen.add(one);
+    })
+    .slice(0, MOST);
 }
 
 const plex = {
   async read(widget) {
-    const count = wantedOf(widget);
-    // Albums with a list of their own are not repeated among films and series, so more has to be read there.
-    const apart = countOf(widget, MOST, "showAlbums") !== null;
-    const read = apart ? 100 : count;
-    const albumCount = wantedOf(widget, "showAlbums");
-    const [playing, recent, albums] = await Promise.all([
+    const [playing, libraries] = await Promise.all([
       keep(widget, "playing", 10 * SECOND, () => plexList(widget, "/status/sessions")),
-      keep(widget, `recent:${read}`, 10 * MINUTE, () =>
-        plexList(widget, `/library/recentlyAdded?X-Plex-Container-Start=0&X-Plex-Container-Size=${read}`),
+      keep(
+        widget,
+        "libraries",
+        HOUR,
+        async () =>
+          (await json(widget, "/library/sections", { headers: plexHeaders(widget) })).MediaContainer?.Directory ?? [],
       ),
-      // Without them the rest of the tile still has something to show.
-      apart
-        ? keep(widget, `albums:${albumCount}`, 10 * MINUTE, () => plexAlbums(widget, albumCount)).catch(() => [])
-        : [],
     ]);
+    // One list that fails does not hide the others.
+    const added = await Promise.all(
+      kinds.map((kind) =>
+        isOff(widget[kind.option])
+          ? []
+          : keep(widget, `new:${kind.name}`, 10 * MINUTE, () => plexNewest(widget, libraries, kind)).catch(() => []),
+      ),
+    );
     return {
       playing: playing.map((item) => ({
         id: item.sessionKey ?? item.ratingKey,
@@ -76,17 +89,16 @@ const plex = {
         progress: share(item.viewOffset, item.duration),
         left: item.duration > 0 ? Math.max(0, (item.duration - (item.viewOffset ?? 0)) / MINUTE) : null,
       })),
-      recent: recent
-        .filter(({ type }) => !apart || !music.includes(type))
-        .slice(0, count)
-        .map((item) => ({ id: item.ratingKey, ...plexName(item), when: addedOf(item) })),
-      albums: albums.map((item) => ({
-        id: item.ratingKey,
-        name: item.title,
-        about: words(item.parentTitle, item.year),
-        image: item.thumb ?? item.parentThumb ?? null,
-        when: addedOf(item),
-      })),
+      added: Object.fromEntries(
+        kinds.map(({ name }, place) => [
+          name,
+          added[place].map((item) => ({
+            id: item.ratingKey,
+            ...newest(item),
+            when: item.addedAt ? new Date(item.addedAt * SECOND).toISOString() : null,
+          })),
+        ]),
+      ),
     };
   },
   image: (widget, path) =>
@@ -124,19 +136,18 @@ const mediaName = (item) => ({
 
 const jellyfin = {
   async read(widget) {
-    const count = wantedOf(widget);
     const wanted = new URLSearchParams({
       SortBy: "DateCreated",
       SortOrder: "Descending",
       Recursive: "true",
       IncludeItemTypes: "Movie,Episode",
       Fields: "DateCreated",
-      Limit: count,
+      Limit: MOST,
     });
     const [sessions, recent] = await Promise.all([
       keep(widget, "playing", 10 * SECOND, () => media(widget, "/Sessions")),
       // A list that the server refuses to a key does not hide what is played.
-      keep(widget, `recent:${count}`, 10 * MINUTE, () => media(widget, `/Items?${wanted}`)).catch(() => null),
+      keep(widget, "recent", 10 * MINUTE, () => media(widget, `/Items?${wanted}`)).catch(() => null),
     ]);
     return {
       playing: (Array.isArray(sessions) ? sessions : [])

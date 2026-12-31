@@ -34,7 +34,7 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           showCount: 8 # opcjonalnie, na początku 6, najwyżej 10
 ```
 
-Pole **Ile ostatnio dodanych pokazywać** w formularzu (`showCount`) ustala, ile tytułów jest w Ostatnio dodanych, filmy i seriale razem.
+Pole **Ile ostatnio dodanych pokazywać** w formularzu (`showCount`) ustala, ile tytułów jest w Ostatnio dodanych, filmy i seriale razem. Automatycznie pokazuje sześć, a gdy na kaflu jest miejsce, więcej.
 
 ## W oryginalnym Homepage
 

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 
-import { listColumns, pictureColumns } from "./list";
+import { linesFor, listColumns, pictureColumns } from "./list";
 
 it("chooses columns that leave the fewest holes", () => {
   expect(listColumns(4, 890)).toBe(2);
@@ -17,4 +17,11 @@ it("keeps small pictures readable, in even lines", () => {
   expect(pictureColumns(6, 380)).toBe(6);
   expect(pictureColumns(13, 380)).toBe(7);
   expect(pictureColumns(11, 880)).toBe(11);
+});
+
+it("shows as many lines as fit, never fewer than asked for", () => {
+  expect(linesFor(300, 70, 2, 10)).toBe(4);
+  expect(linesFor(60, 70, 1, 10)).toBe(1);
+  expect(linesFor(5000, 70, 2, 10)).toBe(10);
+  expect(linesFor(0, 0, 2, 10)).toBe(2); // not measured yet
 });

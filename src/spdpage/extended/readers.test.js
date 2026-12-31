@@ -74,7 +74,7 @@ describe("extended tiles", () => {
         left: 45,
       },
     ]);
-    expect(data.recent).toMatchObject([{ name: "Film", about: "1999" }]);
+    expect(data.added).toEqual({ movies: [], series: [], albums: [] });
     expect(
       seen.every(({ headers, url: path }) => headers["x-plex-token"] === "secret" && !path.includes("secret")),
     ).toBe(true);
@@ -140,44 +140,34 @@ describe("extended tiles", () => {
     expect(JSON.parse(seen.at(-1).body)).toEqual({ size: 30 });
   });
 
-  it("shows the newest albums of all music libraries of Plex apart from films", async () => {
-    const album = (id, addedAt) => ({
-      ratingKey: id,
-      type: "album",
-      title: `Album ${id}`,
-      parentTitle: "Band",
-      year: 2001,
-      thumb: `/library/metadata/${id}/thumb/1`,
-      parentThumb: "/library/metadata/9/thumb/1",
-      addedAt,
-    });
+  it("shows new films, series and albums of Plex apart, each from all its libraries", async () => {
+    const item = (type, id, addedAt, more) => ({ ratingKey: id, type, title: `${type} ${id}`, addedAt, ...more });
+    const album = { parentTitle: "Band", year: 2001, thumb: "/library/metadata/2/thumb/1", parentThumb: "/band" };
+    const episode = { grandparentRatingKey: "s", grandparentTitle: "Show", parentIndex: 1 };
+    const lists = {
+      0: [item("movie", "7", 3, { year: 1999 })],
+      1: [item("album", "1", 5, album)],
+      2: [item("album", "2", 8, album)],
+      3: [item("episode", "9", 9, { ...episode, index: 2 }), item("episode", "8", 8, { ...episode, index: 1 })],
+    };
     const url = await serve(({ url: path }) => {
       if (path === "/library/sections")
-        return { MediaContainer: { Directory: ["movie", "artist", "artist"].map((type, key) => ({ type, key })) } };
-      if (path.startsWith("/library/sections/1/")) return { MediaContainer: { Metadata: [album("1", 5)] } };
-      if (path.startsWith("/library/sections/2/")) return { MediaContainer: { Metadata: [album("2", 8)] } };
-      if (path.startsWith("/library/recentlyAdded"))
-        return { MediaContainer: { Metadata: [album("2", 8), { ratingKey: "7", type: "movie", title: "Film" }] } };
-      return { MediaContainer: {} };
+        return {
+          MediaContainer: { Directory: ["movie", "artist", "artist", "show"].map((type, key) => ({ type, key })) },
+        };
+      return { MediaContainer: { Metadata: lists[path.match(/sections\/(\d)\/all/)?.[1]] ?? [] } };
     });
-    const read = (showAlbums) => readers.plex.read({ type: "plex", url, key: "k", showAlbums });
-    const data = await read(4);
-    expect(data.albums.map(({ name }) => name)).toEqual(["Album 2", "Album 1"]);
-    expect(data.albums[0]).toMatchObject({ about: "Band · 2001", image: "/library/metadata/2/thumb/1" });
-    expect(data.recent.map(({ name }) => name)).toEqual(["Film"]);
-    expect(seen.some(({ url: path }) => path.startsWith("/library/sections/0/"))).toBe(false);
+    const read = (more) => readers.plex.read({ type: "plex", url, key: "k", ...more });
+    const { added } = await read();
+    expect(added.movies).toMatchObject([{ name: "movie 7", about: "1999" }]);
+    expect(added.series).toMatchObject([{ name: "Show", about: "S01E02 · episode 9" }]); // one row for a series
+    expect(added.albums.map(({ name }) => name)).toEqual(["album 2", "album 1"]);
+    expect(added.albums[0]).toMatchObject({ about: "Band · 2001", image: "/library/metadata/2/thumb/1" });
+    expect(seen.find(({ url: path }) => path.includes("sections/1/")).url).toContain("type=9&sort=addedAt:desc");
     forget();
-    expect(await read()).toMatchObject({ albums: [], recent: [{ about: "Album 2" }, { name: "Film" }] });
-  });
-
-  it("asks Plex for as many titles as were chosen, and never for fewer than the window needs", async () => {
-    const url = await serve(() => ({ MediaContainer: {} }));
-    const size = async (showCount) => {
-      forget();
-      await readers.plex.read({ type: "plex", url, key: "k", showCount });
-      return seen.findLast(({ url: path }) => path.includes("recentlyAdded")).url.match(/Size=(\d+)/)[1];
-    };
-    expect([await size(8), await size(2), await size(), await size(500)]).toEqual(["8", "6", "6", "10"]);
+    seen.length = 0;
+    expect((await read({ showMovies: 0, showAlbums: "0" })).added).toMatchObject({ movies: [], albums: [] });
+    expect(seen.filter(({ url: path }) => /sections\/[012]\//.test(path))).toEqual([]);
   });
 
   it("shows every environment of Portainer", async () => {

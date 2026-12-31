@@ -1,5 +1,6 @@
 import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
+import { plexCounts } from "spdpage/extended/kinds";
 import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
@@ -40,6 +41,8 @@ const plainFields = {
 };
 const MAX_HOSTS = 10;
 const layoutFields = ["icon", "tab", "initiallyCollapsed", "header", "hideOnHome"];
+// The size of a section on the page: pixels when sections stand one under another, thirds of a column side by side.
+const sizes = { height: 4000, width: 60 };
 
 const file = (kind) => `${kind}.yaml`;
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -231,7 +234,7 @@ export function overview() {
       const values = pair.value?.toJSON?.() ?? {};
       result.order.push(name);
       result.layout[name] = Object.fromEntries(
-        layoutFields
+        [...layoutFields, ...Object.keys(sizes)]
           .filter((key) => isObject(values) && scalar(values[key]) && key in values)
           .map((key) => [key, values[key]]),
       );
@@ -344,7 +347,7 @@ function compose(kind, entry, previous, title) {
     const kinds = Object.fromEntries((options[type]?.options ?? []).map((option) => [option.name, option.kind]));
     kinds.extended = "boolean";
     kinds.showCount = "number";
-    kinds.showAlbums = "number";
+    plexCounts.forEach((name) => (kinds[name] = "number"));
     data.widget = {
       type,
       ...encode(fill(values, decode(isObject(known.widget) ? known.widget : {}), kinds)),
@@ -613,6 +616,13 @@ function editSettings(document, change) {
       if (value === "" || value === null) current.delete(key);
       else if (["initiallyCollapsed", "header", "hideOnHome"].includes(key)) current.set(key, value === true);
       else current.set(key, protect(String(value)));
+    });
+    Object.entries(sizes).forEach(([key, most]) => {
+      const value = change.values?.[key];
+      if (value === undefined) return;
+      if (value === null) current.delete(key);
+      else if (Number.isInteger(value) && value > 0 && value <= most) current.set(key, value);
+      else throw new EditError("shape");
     });
   }
   if (change.action === "order") {
