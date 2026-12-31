@@ -31,10 +31,10 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           key: TWOJ_KLUCZ
           version: 2
           extended: true
-          showCount: 12 # opcjonalnie, najwyżej 30
+          showCount: 8 # opcjonalnie, najwyżej 10
 ```
 
-Pole **Ile zdjęć i filmów pokazywać naraz** w formularzu (`showCount`) ustala, ile ich pokazuje kafel. Puste oznacza tyle, ile się zmieści.
+Pole **Ile zdjęć i filmów pokazywać naraz** w formularzu (`showCount`) ustala, ile ich pokazuje kafel. **Automatycznie** pokazuje tyle, ile się zmieści.
 
 **Pamiętaj:** zdjęcia należą do właściciela klucza i widzi je każdy, kto otworzy stronę.
 

@@ -18,7 +18,7 @@ import {
 import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
-import { ITEMS, MOST, PHOTOS } from "../extended/amounts";
+import { countOf, ITEMS, MOST } from "../extended/amounts";
 import { hasCount, hasExtended, hasLists, isExtended } from "../extended/kinds";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
@@ -473,6 +473,12 @@ function widgetBaseUrl(type, option) {
   );
 }
 
+// Every second number; another one written by hand stays on the list, so that the form shows the truth.
+const countsWith = (now) =>
+  Array.from({ length: MOST }, (_, index) => index + 1)
+    .filter((count) => count % 2 === 0 || count === now)
+    .map((count) => [String(count), String(count)]);
+
 function WidgetFields({ widget, onChange }) {
   const text = useText();
   const { t } = useTranslation();
@@ -571,26 +577,23 @@ function WidgetFields({ widget, onChange }) {
         />
       )}
       {extended && hasCount(widget.type) && (
-        <Field
+        <Select
           label={text(widget.type === "immich" ? "countPhotos" : "countRecent")}
-          type="number"
-          min={1}
-          max={widget.type === "immich" ? PHOTOS : MOST}
-          value={widget.values.showCount ?? ""}
-          placeholder={widget.type === "immich" ? text("countAuto") : String(ITEMS)}
           help={widget.type === "immich" ? text("countPhotosHelp") : undefined}
+          value={String(countOf(widget.values, MOST) ?? (widget.type === "immich" ? "" : ITEMS))}
+          options={[
+            ...(widget.type === "immich" ? [["", text("countAuto")]] : []),
+            ...countsWith(countOf(widget.values, MOST)),
+          ]}
           onChange={(next) => set("showCount", next)}
         />
       )}
       {extended && widget.type === "plex" && (
-        <Field
+        <Select
           label={text("countAlbums")}
-          type="number"
-          min={1}
-          max={MOST}
-          value={widget.values.showAlbums ?? ""}
-          placeholder={text("countNone")}
           help={text("countAlbumsHelp")}
+          value={String(countOf(widget.values, MOST, "showAlbums") ?? "")}
+          options={[["", text("countNone")], ...countsWith(countOf(widget.values, MOST, "showAlbums"))]}
           onChange={(next) => set("showAlbums", next)}
         />
       )}

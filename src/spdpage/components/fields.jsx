@@ -62,7 +62,7 @@ export function Choice({ label, value, options, onChange }) {
   );
 }
 
-export function Select({ label, value, options, disabled, onChange, focusGroup }) {
+export function Select({ label, help, value, options, disabled, onChange, focusGroup }) {
   const id = useId();
   return (
     <div className="sp-field">
@@ -72,6 +72,7 @@ export function Select({ label, value, options, disabled, onChange, focusGroup }
         data-focus-group={focusGroup || undefined}
         value={value}
         disabled={disabled}
+        aria-describedby={help ? `${id}-help` : undefined}
         onChange={(event) => onChange(event.target.value)}
       >
         {options.map(([key, name]) => (
@@ -80,6 +81,11 @@ export function Select({ label, value, options, disabled, onChange, focusGroup }
           </option>
         ))}
       </select>
+      {help && (
+        <p className="sp-hint" id={`${id}-help`}>
+          {help}
+        </p>
+      )}
     </div>
   );
 }

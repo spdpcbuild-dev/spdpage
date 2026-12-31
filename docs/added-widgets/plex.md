@@ -31,13 +31,13 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           url: http://192.168.1.10:32400
           key: YOUR_TOKEN
           extended: true
-          showCount: 8 # optional, 6 at first, at most 20
-          showAlbums: 6 # optional, music albums, at most 20
+          showCount: 8 # optional, 6 at first, at most 10
+          showAlbums: 6 # optional, music albums, at most 10
 ```
 
 **How many recently added to show** in the form (`showCount`) sets how many titles stand under Recently added, films and series together.
 
-**How many recently added albums to show** (`showAlbums`) adds a list of music albums under films and series, at most 20. Left empty, there is no such list.
+**How many recently added albums to show** (`showAlbums`) adds a list of music albums under films and series, at most 10. **None** means no such list.
 
 ## In the original Homepage
 

@@ -99,7 +99,7 @@ function Photos({ widget }) {
   return (
     <>
       <h4>{text(data.random ? "ext_random" : "ext_today")}</h4>
-      <Gallery photos={data.photos} count={full ? PHOTOS : countOf(widget, PHOTOS)}>
+      <Gallery photos={data.photos} count={full ? PHOTOS : countOf(widget, MOST)}>
         {({ id, image, year, film }) => (
           <figure key={id}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -31,10 +31,10 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
           key: YOUR_KEY
           version: 2
           extended: true
-          showCount: 12 # optional, at most 30
+          showCount: 8 # optional, at most 10
 ```
 
-**How many photos and videos to show at once** in the form (`showCount`) sets how many the tile shows. Left empty, the tile shows as many as fit.
+**How many photos and videos to show at once** in the form (`showCount`) sets how many the tile shows. **Automatically** shows as many as fit.
 
 **Remember:** the photos belong to the owner of the key and are seen by everybody who opens the page.
 

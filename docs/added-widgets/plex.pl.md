@@ -31,13 +31,13 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           url: http://192.168.1.10:32400
           key: TWOJ_TOKEN
           extended: true
-          showCount: 8 # opcjonalnie, na początku 6, najwyżej 20
-          showAlbums: 6 # opcjonalnie, albumy muzyczne, najwyżej 20
+          showCount: 8 # opcjonalnie, na początku 6, najwyżej 10
+          showAlbums: 6 # opcjonalnie, albumy muzyczne, najwyżej 10
 ```
 
 Pole **Ile ostatnio dodanych pokazywać** w formularzu (`showCount`) ustala, ile tytułów jest w Ostatnio dodanych, filmy i seriale razem.
 
-Pole **Ile ostatnio dodanych albumów pokazywać** (`showAlbums`) dodaje listę albumów muzycznych pod filmami i serialami, najwyżej 20. Puste oznacza brak tej listy.
+Pole **Ile ostatnio dodanych albumów pokazywać** (`showAlbums`) dodaje listę albumów muzycznych pod filmami i serialami, najwyżej 10. **Brak** oznacza kafel bez tej listy.
 
 ## W oryginalnym Homepage
 

@@ -31,7 +31,7 @@ To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/serv
           key: TWOJ_KLUCZ
           version: 2 # Jellyfin 10.12 i nowsze
           extended: true
-          showCount: 8 # opcjonalnie, na początku 6, najwyżej 20
+          showCount: 8 # opcjonalnie, na początku 6, najwyżej 10
 ```
 
 Pole **Ile ostatnio dodanych pokazywać** w formularzu (`showCount`) ustala, ile tytułów jest w Ostatnio dodanych, filmy i seriale razem.

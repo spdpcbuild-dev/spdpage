@@ -424,11 +424,13 @@ export const text = {
   downloadsBy_progress: "% descargado",
   countRecent: "Cuántos añadidos recientemente mostrar",
   countAlbums: "Cuántos álbumes añadidos recientemente mostrar",
-  countNone: "ninguno",
-  countAlbumsHelp: "Los álbumes de música tienen su propia lista, debajo de películas y series. Vacío: sin esa lista.",
+  countNone: "Ninguno",
+  countAlbumsHelp:
+    "Los álbumes de música tienen su propia lista, debajo de películas y series. Ninguno: sin esa lista.",
   countPhotos: "Cuántas fotos y vídeos mostrar a la vez",
-  countAuto: "automático",
-  countPhotosHelp: "Vacío: tantas como quepan en la altura del recuadro. Las fotos siempre llenan el espacio libre.",
+  countAuto: "Automático",
+  countPhotosHelp:
+    "Automático: tantas como quepan en la altura del recuadro. Las fotos siempre llenan el espacio libre.",
   ext_playing: "Reproduciendo",
   ext_nothing: "No se reproduce nada",
   ext_paused: "en pausa",

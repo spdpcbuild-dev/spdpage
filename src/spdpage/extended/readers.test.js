@@ -177,7 +177,7 @@ describe("extended tiles", () => {
       await readers.plex.read({ type: "plex", url, key: "k", showCount });
       return seen.findLast(({ url: path }) => path.includes("recentlyAdded")).url.match(/Size=(\d+)/)[1];
     };
-    expect([await size(12), await size(2), await size(), await size(500)]).toEqual(["12", "6", "6", "20"]);
+    expect([await size(8), await size(2), await size(), await size(500)]).toEqual(["8", "6", "6", "10"]);
   });
 
   it("shows every environment of Portainer", async () => {

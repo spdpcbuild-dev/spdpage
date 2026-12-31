@@ -21,6 +21,6 @@ it("takes as many photos as fill the place", () => {
 
 it("reads the number chosen for a tile", () => {
   expect(countOf({ showCount: "4" }, 20)).toBe(4);
-  expect(countOf({ showCount: 99 }, 20)).toBe(20);
+  expect(countOf({ showCount: 99 }, 10)).toBe(10);
   for (const showCount of [undefined, "", "0", "-2", "many", null]) expect(countOf({ showCount }, 20)).toBe(null);
 });
