@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 import useBack from "./back";
 
-const later = (time = 60) =>
+const later = (time = 200) =>
   act(
     () =>
       new Promise((resolve) => {
@@ -77,4 +77,21 @@ it("keeps a level that does not want to close", async () => {
   await later();
   await pressBack();
   expect(window.history.state.spDepth).toBe(1);
+});
+
+it("does not stop an address that is being opened as a menu closes", async () => {
+  const go = vi.spyOn(window.history, "go");
+  const { rerender } = render(<Level depth={1} leave={() => {}} />);
+  await later();
+  window.dispatchEvent(new Event("beforeunload"));
+  rerender(<Level depth={0} leave={() => {}} />);
+  await later();
+  expect(go).not.toHaveBeenCalled();
+
+  // Back on the page, the entry goes away.
+  window.dispatchEvent(new Event("pageshow"));
+  await later();
+  expect(go).toHaveBeenCalledWith(-1);
+  expect(window.history.state.spDepth).toBe(0);
+  go.mockRestore();
 });

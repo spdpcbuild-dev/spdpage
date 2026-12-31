@@ -88,7 +88,8 @@ def verify(page, url, switch_case, config, appearance, width):
     listing = page.locator("aside.sp-editor[data-page='bookmarks']")
     listing.wait_for()
     if switch_case == "single" and width > 800:
-        listing.locator("details.sp-group > summary").filter(has_text="Media").click()
+        # Going back from a bookmark shows its section unfolded.
+        assert listing.locator("details.sp-group[open] > summary").filter(has_text="Media").count() == 1
         assert listing.get_by_role("button", name="Move down: Photos").count() == 1
         listing.get_by_role("button", name="Move down: Photos").click()
         # Real write to synthetic YAML only; do not reorder services.

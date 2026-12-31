@@ -9,6 +9,7 @@ let opened = 0;
 let held = 0; // levels that have an entry now
 let place = null; // the address they belong to; a tab of the page has another one
 let leaving = false; // entries are being taken away by this file, not by the person
+let away = null; // the page is being left for another address
 let waiting = null;
 let started = false;
 
@@ -17,9 +18,9 @@ const stamp = () => {
   if (depthOf() !== held) window.history.replaceState({ ...window.history.state, spDepth: held }, "");
 };
 
-function match() {
+function match(late = false) {
   waiting = null;
-  if (leaving) return;
+  if (leaving || away) return;
   const wanted = [...layers.values()].reduce((sum, { depth }) => sum + depth, 0);
   if (wanted === held) return;
   stamp();
@@ -31,10 +32,16 @@ function match() {
     }
     return;
   }
-  const away = held - wanted;
+  // A link in a menu closes the menu and opens its address. Going back at that moment would stop the address from
+  // opening, so there is time to see whether the page is being left.
+  if (!late) {
+    waiting = setTimeout(match, 100, true);
+    return;
+  }
+  const levels = held - wanted;
   held = wanted;
   leaving = true;
-  window.history.go(-away);
+  window.history.go(-levels);
   // Should the browser not answer, the next change tries again.
   setTimeout(() => {
     if (!leaving) return;
@@ -46,6 +53,18 @@ function match() {
 // Several changes at once, such as one panel that takes the place of another, count together.
 function plan() {
   waiting ??= setTimeout(match, 0);
+}
+
+// The address may turn out to be a download or another application, and then the page stays.
+function left() {
+  clearTimeout(away);
+  away = setTimeout(stayed, 5000);
+}
+
+function stayed() {
+  clearTimeout(away);
+  away = null;
+  plan();
 }
 
 function popped() {
@@ -75,6 +94,8 @@ function start() {
   held = depthOf() ?? 0;
   place = window.location.href;
   window.addEventListener("popstate", popped);
+  window.addEventListener("beforeunload", left);
+  window.addEventListener("pageshow", stayed);
   Router.ready(() => {
     // The same page stays, so it is not read again.
     Router.beforePopState?.(({ as }) => depthOf() === undefined || as !== Router.asPath);
