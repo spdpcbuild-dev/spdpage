@@ -9,6 +9,7 @@ export const usual = {
   argocd: ["apps", "synced", "outOfSync", "healthy"],
   backrest: ["num_success_latest", "num_failure_latest", "num_failure_30", "bytes_added_30"],
   bookorbit: ["books", "authors", "reading", "finished"],
+  dispatcharr: ["channels", "streams"],
   dockhand: ["running", "total", "cpu", "memory"],
   dozzle: ["running", "stopped", "unhealthy", "updates"],
   duplicati: ["jobs", "errors", "lastBackup", "nextRun"],
