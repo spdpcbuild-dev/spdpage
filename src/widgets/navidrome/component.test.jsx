@@ -32,7 +32,7 @@ describe("widgets/navidrome/component", () => {
     expect(screen.getByText("nope")).toBeInTheDocument();
   });
 
-  it("renders now playing entries when present", () => {
+  it("renders now playing entries without exposing account names", () => {
     useWidgetAPI.mockReturnValue({
       data: {
         "subsonic-response": {
@@ -48,6 +48,7 @@ describe("widgets/navidrome/component", () => {
 
     renderWithProviders(<Component service={{ widget: { type: "navidrome" } }} />, { settings: { hideErrors: false } });
 
-    expect(screen.getByText("Artist - Song — Album (user)")).toBeInTheDocument();
+    expect(screen.getByText("Artist - Song — Album")).toBeInTheDocument();
+    expect(screen.queryByText(/\(user\)/)).not.toBeInTheDocument();
   });
 });
