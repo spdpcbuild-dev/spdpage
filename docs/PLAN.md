@@ -381,6 +381,15 @@ Widgety SPDorchestrator i śledzenia przesyłek nie mają ustalonej wersji i nie
 - Każdy domownik loguje się i widzi swoją stronę, a właściciel całość. Projekt do akceptacji przed 1.1.3.
 - Zapamiętanie sesji, wylogowanie urządzeń, opcjonalne 2FA i logowanie przez GitHub dla właściciela.
 
+### 1.2.2 • Disk usage alerts per mount point / Progi zajętości dla punktów montowania
+
+- [ ] **EN — Planned for 1.2.2, no release date yet.** In the host editor, allow an optional disk usage threshold (%) for each monitored mount point. Use the host’s existing `warnDisk` value when the field is empty or cleared. Keep existing configurations working. Identify each mount by host and path, so renaming a display label does not change its threshold.
+  - Use the same threshold for the dashboard and alerts. Track alerts and recoveries independently for each mount. Include the host, mount point, usage and applicable threshold in the alert. Keep the existing delay, recovery and notification settings.
+  - Test two mounts on one host with limits of 80% for `/` and 95% for `/mnt/media`. At 90% usage on both, only `/` should trigger an alert. Verify independent recovery, persistence after restart, fallback to the host threshold and isolation between hosts with identical paths.
+- [ ] **PL — Planowane na 1.2.2, termin wydania otwarty.** W edytorze hosta umożliwić ustawienie osobnego progu zajętości (%) dla każdego monitorowanego punktu montowania. Puste lub wyczyszczone pole oznacza dziedziczenie progu hosta `warnDisk`. Zachować zgodność z dotychczasową konfiguracją. Powiązać próg z hostem i ścieżką, aby zmiana wyświetlanej nazwy nie wpływała na ustawienie.
+  - Stosować ten sam próg na pulpicie i w powiadomieniach. Śledzić alarmy i powroty do normy osobno dla każdego punktu montowania. W alercie podawać host, punkt montowania, zajętość i obowiązujący próg. Zachować obecne zasady opóźniania, odwoływania i wysyłania alertów.
+  - Sprawdzić dwa punkty montowania na jednym hoście z progami 80% dla `/` i 95% dla `/mnt/media`. Przy zajętości obu na poziomie 90% alarm powinien dotyczyć tylko `/`. Sprawdzić niezależne powroty do normy, trwałość po restarcie, przywracanie progu hosta i rozdzielenie identycznych ścieżek na różnych hostach.
+
 ### Później, bez daty
 
 - [ ] **Universal parcel tracking widget / Uniwersalny widget śledzenia przesyłek (29.12.2026; version to be agreed / wersja do ustalenia).**
