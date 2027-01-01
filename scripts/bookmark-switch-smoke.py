@@ -89,7 +89,18 @@ def verify(page, url, switch_case, config, appearance, width):
     listing.wait_for()
     if switch_case == "single" and width > 800:
         # Going back from a bookmark shows its section unfolded.
-        assert listing.locator("details.sp-group[open] > summary").filter(has_text="Media").count() == 1
+        group = listing.locator(".sp-group[data-open='true']").filter(has_text="Media")
+        assert group.count() == 1
+        header = group.locator(".sp-group-head")
+        assert header.get_by_role("button", name="Media", exact=True).get_attribute("aria-expanded") == "true"
+        assert header.get_by_role("button", name="Name and icon: Media").count() == 1
+        head_box = header.bounding_box()
+        order_box = header.locator(".sp-group-order").bounding_box()
+        if head_box["width"] > 370:
+            assert abs(head_box["x"] + head_box["width"] / 2 - order_box["x"] - order_box["width"] / 2) <= 2
+        assert header.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+        assert header.evaluate("node => parseFloat(getComputedStyle(node).borderBottomWidth) > 0")
+        assert header.locator(".sp-group-edit").evaluate("node => parseFloat(getComputedStyle(node).borderTopWidth) == 0")
         assert listing.get_by_role("button", name="Move down: Photos").count() == 1
         listing.get_by_role("button", name="Move down: Photos").click()
         # Real write to synthetic YAML only; do not reorder services.

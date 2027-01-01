@@ -418,11 +418,11 @@ try:
 
         editor()
         save("mobile-editor")
-        page.locator(".sp-group summary").nth(1).click()
+        page.locator(".sp-group .sp-group-name").nth(1).click()
         open_entry("Plex")
         save("mobile-editor-shortcut")
         editor()
-        page.locator(".sp-group summary").nth(2).click()
+        page.locator(".sp-group .sp-group-name").nth(2).click()
         open_entry("Nextcloud")
         page.locator(".sp-editor form select").nth(1).select_option("tailscale")
         page.wait_for_timeout(400)
