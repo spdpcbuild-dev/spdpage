@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 
+import { useChartPolicy } from "../chart-policy";
 import useClock from "../clock";
 import { useAppearance } from "../context";
 import useText from "../text";
@@ -186,8 +187,9 @@ function Row({ host, points, step, now, span, gap }) {
 
 function Day({ host }) {
   const text = useText();
+  const policy = useChartPolicy(undefined, 60_000);
   const { data } = useSWR(`/api/spdpage/metrics?${new URLSearchParams({ host: host.name })}`, {
-    refreshInterval: 60_000,
+    refreshInterval: policy.refresh,
   });
   if (!data) return null;
   const { points = [], step = 1 } = data;

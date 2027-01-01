@@ -113,7 +113,7 @@ Nazwy i możliwości dokładnie takie jak w programie, z nazwą każdego ustawie
 ### Edytuj > Hosty i dyski
 
 - **Wykresy** (`hostCharts`). Do wyboru: Ostatnie 24 godziny `day`, Na żywo `live`. Na początku: Ostatnie 24 godziny.
-- **Odświeżanie odczytów** (`hostsEvery`). Dla wszystkich hostów: procesor, pamięć, temperatura, obciążenie i wykresy na żywo. Im krócej, tym więcej pracy mają maszyny, gdy strona jest otwarta. Od 1 s do 10 s. Na początku: Zwykłe (Beszel raz na minutę).
+- **Odświeżanie odczytów** (`hostsEvery`). Dotyczy wszystkich wykresów SPDpage oraz odczytów hostów. Historia zależy od źródła danych. Krótszy interwał zwiększa obciążenie. Od 1 s do 10 s. Na początku: Zwykłe (Beszel raz na minutę).
 - **Miejsce na dyskach** (`diskSpace`). Do wyboru: Zajęte z całości `used`, Wolne z całości `free`. Na początku: Zajęte z całości.
 
 <!-- end -->
