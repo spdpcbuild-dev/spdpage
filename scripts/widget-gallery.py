@@ -29,6 +29,7 @@ parser.add_argument("--batch", choices=("1", "2", "3", "4"), default="1", help="
 selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
 selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
+selection.add_argument("--settings-widget", choices=("netdata",), help="Capture a real Netdata configuration editor in batch 4")
 parser.add_argument("--upstream", action="store_true", help="Capture unmodified Homepage compact widgets")
 parser.add_argument("--components", action="store_true", help="Run selected genuine components in the lightweight Vite harness")
 parser.add_argument("--icon-root", type=Path, help="SPDpage packed icon directory for offline upstream comparison")
@@ -188,8 +189,10 @@ if args.upstream:
     # The pinned Homepage has no HBM service widget; do not synthesize a counterpart.
     types = {name: item for name, item in types.items() if item.get("upstream", True)}
 
-if args.widget or args.mobile_widget:
-    types = {name: item for name, item in types.items() if item["type"] == (args.widget or args.mobile_widget)}
+if args.settings_widget and (not args.components or args.upstream or args.batch != "4"):
+    parser.error("--settings-widget requires --components --batch 4 and SPDpage")
+if args.widget or args.mobile_widget or args.settings_widget:
+    types = {name: item for name, item in types.items() if item["type"] == (args.widget or args.mobile_widget or args.settings_widget)}
     if len(types) != 1:
         parser.error("--widget or --mobile-widget must name one available type in the selected batch")
 
@@ -310,7 +313,7 @@ def main():
                         config_settings.update(language=language, theme=mode)
                         write("settings.yaml", config_settings)
                         (config / "spdpage" / "appearance.json").write_text(json.dumps({"theme": theme, "status": "hide"}))
-                        scene.update(language=language, mode=mode, theme=theme)
+                        scene.update(language=language, mode=mode, theme=theme, settings=args.settings_widget)
                         context = browser.new_context(viewport={"width": 390 if args.mobile_widget else 1440, "height": 844 if args.mobile_widget else 1000}, color_scheme=mode,
                                                       reduced_motion="reduce", locale="pl-PL" if language == "pl" else "en-GB",
                                                       timezone_id="UTC")
@@ -330,7 +333,12 @@ def main():
                                 page.wait_for_function("(name) => [...document.querySelectorAll('li.service')].some((el) => el.dataset.name === name && [...el.querySelectorAll('.service-block-value')].some((value) => value.textContent.trim() !== '-'))", arg=name, timeout=20_000)
                                 assert card.locator(".sp-extended").count() == 0
                             else:
-                                card.locator(".sp-extended").get_by_text(item["expected"][language == "pl"], exact=False).first.wait_for(timeout=20_000)
+                                heading = (["Available metrics", "Dostępne metryki"] if args.settings_widget else item["expected"])[language == "pl"]
+                                card.locator(".sp-extended").get_by_text(heading, exact=False).first.wait_for(timeout=20_000)
+                                if args.settings_widget:
+                                    card.locator(".sp-netdata-category").first.wait_for(timeout=20_000)
+                                    card.locator(".sp-netdata-metric-option").first.wait_for(timeout=20_000)
+                                    assert card.locator('option[value="cpu"]').count() == 1
                             card.scroll_into_view_if_needed()
                             page.mouse.move(0, 0)
                             page.wait_for_timeout(300)
@@ -340,6 +348,8 @@ def main():
                             im = Image.open(BytesIO(png)).convert("RGB")
                             im.save(output, quality=91, method=6)
                             assert im.width > 0 and im.height > 0
+                            if args.settings_widget:
+                                assert im.height > 400, "Editor content is not included in the capture frame"
                             assert all(bad not in card.inner_text() for bad in ("NaN", "undefined"))
                             summaries.append({"file": output.name, "size": list(im.size),
                                               "text": card.inner_text(), "theme": page.locator("html").get_attribute("class")})
@@ -355,6 +365,8 @@ def main():
                 expected_routes |= {(name, "extended") for name, item in types.items() if "extended" in item}
                 expected_routes |= {(name, endpoint) for name, item in types.items() for endpoint in item.get("detail_proxy", {})}
                 expected_routes |= {(name, "netdata/" + endpoint) for name, item in types.items() for endpoint in item.get("netdata", {}) if not endpoint.startswith("catalog/")}
+                if args.settings_widget:
+                    expected_routes = {("Netdata", "netdata/hosts"), ("Netdata", "netdata/catalog/@local")}
             missing = expected_routes - seen
             if missing:
                 raise RuntimeError(f"Fixture was never requested: {missing}")
@@ -366,7 +378,7 @@ def main():
                 proc.kill()
             log.close()
             (out / "capture.json").write_text(json.dumps({"captures": summaries, "routes": sorted(seen),
-                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "batch": args.batch, "mobile_widget": args.mobile_widget, "widget": args.widget}, ensure_ascii=False, indent=2))
+                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "batch": args.batch, "mobile_widget": args.mobile_widget, "widget": args.widget, "settings_widget": args.settings_widget}, ensure_ascii=False, indent=2))
     print(f"Captured {len(summaries)} widget pictures in {out}")
 
 

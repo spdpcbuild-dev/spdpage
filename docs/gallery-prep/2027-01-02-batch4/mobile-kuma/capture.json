@@ -1,0 +1,63 @@
+{
+  "captures": [
+    {
+      "file": "uptimekuma-en-dark.webp",
+      "size": [
+        370,
+        872
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident\nDemo infrastructure\nDemo web service\nUp\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n100 %\nCurrent response\n10 ms\nAverage response (history)\n9 ms\nLatency chart · 12 ms\n\nCertificate expiry: 24 days · Valid\n\ngroup: demo\nDemo file service\nDown\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n96 %\nCurrent response\n—\nAverage response (history)\n15 ms\nLatency chart · 16 ms\nActive incidents\nDemo incident\n1/1/27, 8:00:00 AM\n\nInvestigating sample service\n\nActive maintenance\n\nNo active maintenance",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "uptimekuma-en-light.webp",
+      "size": [
+        370,
+        872
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident\nDemo infrastructure\nDemo web service\nUp\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n100 %\nCurrent response\n10 ms\nAverage response (history)\n9 ms\nLatency chart · 12 ms\n\nCertificate expiry: 24 days · Valid\n\ngroup: demo\nDemo file service\nDown\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n96 %\nCurrent response\n—\nAverage response (history)\n15 ms\nLatency chart · 16 ms\nActive incidents\nDemo incident\n1/1/27, 8:00:00 AM\n\nInvestigating sample service\n\nActive maintenance\n\nNo active maintenance",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "uptimekuma-pl-dark.webp",
+      "size": [
+        370,
+        962
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent\nDemo infrastructure\nDemo web service\nDziała\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n100 %\nBieżący czas odpowiedzi\n10 ms\nŚredni czas odpowiedzi (historia)\n9 ms\nWykres opóźnień · 12 ms\n\nWażność certyfikatu: 24 dni · Ważny\n\ngroup: demo\nDemo file service\nNie działa\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n96 %\nBieżący czas odpowiedzi\n—\nŚredni czas odpowiedzi (historia)\n15 ms\nWykres opóźnień · 16 ms\nAktywne incydenty\nDemo incident\n1.01.2027, 08:00:00\n\nInvestigating sample service\n\nAktywne prace serwisowe\n\nBrak aktywnych prac serwisowych",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "uptimekuma-pl-light.webp",
+      "size": [
+        370,
+        962
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent\nDemo infrastructure\nDemo web service\nDziała\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n100 %\nBieżący czas odpowiedzi\n10 ms\nŚredni czas odpowiedzi (historia)\n9 ms\nWykres opóźnień · 12 ms\n\nWażność certyfikatu: 24 dni · Ważny\n\ngroup: demo\nDemo file service\nNie działa\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n96 %\nBieżący czas odpowiedzi\n—\nŚredni czas odpowiedzi (historia)\n15 ms\nWykres opóźnień · 16 ms\nAktywne incydenty\nDemo incident\n1.01.2027, 08:00:00\n\nInvestigating sample service\n\nAktywne prace serwisowe\n\nBrak aktywnych prac serwisowych",
+      "theme": "spdpage theme-slate scheme-light light"
+    }
+  ],
+  "routes": [
+    [
+      "Uptime Kuma",
+      "extended"
+    ],
+    [
+      "Uptime Kuma",
+      "heartbeat"
+    ],
+    [
+      "Uptime Kuma",
+      "status_page"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "batch": "4",
+  "mobile_widget": "uptimekuma",
+  "widget": null,
+  "settings_widget": null
+}

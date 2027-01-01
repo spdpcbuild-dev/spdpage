@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import i18next from "i18next";
 import { initReactI18next, I18nextProvider } from "react-i18next";
@@ -42,6 +42,7 @@ import OpenDTU from "widgets/opendtu/component";
 import Spoolman from "widgets/spoolman/component";
 
 
+import NetdataEditor from "spdpage/extended/netdata-editor";
 import NetdataDetails from "spdpage/extended/netdata-view";
 import Kuma from "spdpage/extended/kuma-view";
 import NetworkDetails from "spdpage/extended/network-view";
@@ -69,7 +70,7 @@ const detail = { netdata: NetdataDetails, uptimekuma: Kuma, adguard: NetworkDeta
 globalThis.React = React;
 
 async function setup() {
-  const { groups, types, language, mode, theme } = await fetch("/gallery-fixture").then((r) => r.json());
+  const { groups, types, language, mode, theme, settings } = await fetch("/gallery-fixture").then((r) => r.json());
   const common = await fetch(`/locales/${language}/common.json`).then((r) => r.json());
   await i18next.use(initReactI18next).init({
     lng: language, fallbackLng: "en", defaultNS: "common", resources: { [language]: { common } },
@@ -86,8 +87,13 @@ async function setup() {
   document.head.append(stylesheet);
   const css = document.createElement("style");
   // Only arrange the native cards in a centered, fixed-width capture surface.
-  css.textContent = "html,body{background:rgb(var(--sp-base));height:auto}#services{padding:24px;max-width:1392px;margin:auto}.fixture-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}@media(max-width:700px){#services{padding:10px}.fixture-group{grid-template-columns:1fr}}";
+  css.textContent = ".sp-panel.sp-gallery-settings{position:static;width:auto;inset:auto;overflow:visible;box-shadow:none;border:0}html,body{background:rgb(var(--sp-base));height:auto}#services{padding:24px;max-width:1392px;margin:auto}.fixture-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}@media(max-width:700px){#services{padding:10px}.fixture-group{grid-template-columns:1fr}}";
   document.head.append(css);
+
+  function NativeEditor({ widget }) {
+    const [values, setValues] = useState(widget);
+    return <div className="sp-panel sp-extended sp-gallery-settings"><NetdataEditor identity={widget} values={values} set={(key, value) => setValues((previous) => ({...previous, [key]: value}))} /></div>;
+  }
 
   function Card({ name, widgetData, group }) {
     const widget = { type: widgetData.type, service_name: name, service_group: group, index: 0,
@@ -105,7 +111,7 @@ async function setup() {
             <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">{language === "pl" ? "Dane testowe" : "Fixture data"}</p>
           </div>
         </div>
-        {widget.type === "hbm" ? <MetricHistoryProvider widget={widget}>
+        {settings === "netdata" && widget.type === "netdata" ? <NativeEditor widget={widget} /> : widget.type === "hbm" ? <MetricHistoryProvider widget={widget}>
           <Compact service={{ name, widget }} />
           <div className="gaming sp-extended"><MetricHistory widget={widget} /></div>
         </MetricHistoryProvider> : <>
