@@ -1,0 +1,584 @@
+{
+  "captures": [
+    {
+      "file": "fritzbox-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nSTATUS\n1d\nUPTIME\n32.0 MB/s\nDOWN\n2.2 MB/s\nUP",
+      "chart_points": 0
+    },
+    {
+      "file": "syncthing-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing\n\nFixture data\n\n4 / 4\nCONNECTED\n98%\nSYNCED\n0\nERRORS\n64 GiB\nSTORAGE",
+      "chart_points": 0
+    },
+    {
+      "file": "argocd-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Argo CD\n\nFixture data\n\n8\nAPPS\n7\nSYNCED\n1\nOUT OF SYNC\n8\nHEALTHY",
+      "chart_points": 0
+    },
+    {
+      "file": "watchtower-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Watchtower\n\nFixture data\n\n12\nSCANNED\n2\nUPDATED\n0\nFAILED",
+      "chart_points": 0
+    },
+    {
+      "file": "zabbix-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Zabbix\n\nFixture data\n\n2\nWARNING\n2\nAVERAGE\n1\nHIGH\n0\nDISASTER",
+      "chart_points": 0
+    },
+    {
+      "file": "downloadstation-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Download Station\n\nFixture data\n\n1\nLEECH\n12 MB/s\nDOWNLOAD\n3\nSEED\n2 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "sabnzbd-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "SABnzbd\n\nFixture data\n\n19 MB/s\nRATE\n2\nQUEUE\n00:01:30\nTIME LEFT",
+      "chart_points": 0
+    },
+    {
+      "file": "bookorbit-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "BookOrbit\n\nFixture data\n\n1,285\nBOOKS\n578\nAUTHORS\n134\nSERIES\n6.2 GiB\nSTORAGE",
+      "chart_points": 0
+    },
+    {
+      "file": "fritzbox-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nSTATUS\n1d\nUPTIME\n32.0 MB/s\nDOWN\n2.2 MB/s\nUP",
+      "chart_points": 0
+    },
+    {
+      "file": "syncthing-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing\n\nFixture data\n\n4 / 4\nCONNECTED\n98%\nSYNCED\n0\nERRORS\n64 GiB\nSTORAGE",
+      "chart_points": 0
+    },
+    {
+      "file": "argocd-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Argo CD\n\nFixture data\n\n8\nAPPS\n7\nSYNCED\n1\nOUT OF SYNC\n8\nHEALTHY",
+      "chart_points": 0
+    },
+    {
+      "file": "watchtower-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Watchtower\n\nFixture data\n\n12\nSCANNED\n2\nUPDATED\n0\nFAILED",
+      "chart_points": 0
+    },
+    {
+      "file": "zabbix-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Zabbix\n\nFixture data\n\n2\nWARNING\n2\nAVERAGE\n1\nHIGH\n0\nDISASTER",
+      "chart_points": 0
+    },
+    {
+      "file": "downloadstation-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Download Station\n\nFixture data\n\n1\nLEECH\n12 MB/s\nDOWNLOAD\n3\nSEED\n2 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "sabnzbd-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "SABnzbd\n\nFixture data\n\n19 MB/s\nRATE\n2\nQUEUE\n00:01:30\nTIME LEFT",
+      "chart_points": 0
+    },
+    {
+      "file": "bookorbit-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "BookOrbit\n\nFixture data\n\n1,285\nBOOKS\n578\nAUTHORS\n134\nSERIES\n6.2 GiB\nSTORAGE",
+      "chart_points": 0
+    },
+    {
+      "file": "fritzbox-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nSTATUS\n1d\nCZAS DZIAŁANIA\n32,0 MB/s\nNIE DZIAŁA\n2,2 MB/s\nDZIAŁA",
+      "chart_points": 0
+    },
+    {
+      "file": "syncthing-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing\n\nDane testowe\n\n4 / 4\nPOŁĄCZONYCH\n98%\nZSYNCHRONIZOWANE\n0\nBŁĘDY\n64 GiB\nPAMIĘĆ",
+      "chart_points": 0
+    },
+    {
+      "file": "argocd-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Argo CD\n\nDane testowe\n\n8\nAPLIKACJE\n7\nSYNCHRONIZOWANE\n1\nBEZ SYNCHRONIZACJI\n8\nZDROWE",
+      "chart_points": 0
+    },
+    {
+      "file": "watchtower-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Watchtower\n\nDane testowe\n\n12\nZESKANOWANE\n2\nZAKTUALIZOWANE\n0\nNIEPOWODZENIE",
+      "chart_points": 0
+    },
+    {
+      "file": "zabbix-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Zabbix\n\nDane testowe\n\n2\nOSTRZEŻENIE\n2\nŚREDNIA\n1\nWYSOKIE\n0\nKATASTROFA",
+      "chart_points": 0
+    },
+    {
+      "file": "downloadstation-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Download Station\n\nDane testowe\n\n1\nLEECH\n12 MB/s\nPOBIERANIE\n3\nSEED\n2 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "sabnzbd-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "SABnzbd\n\nDane testowe\n\n19 MB/s\nSZYBKOŚĆ\n2\nKOLEJKA\n00:01:30\nPOZOSTAŁO",
+      "chart_points": 0
+    },
+    {
+      "file": "bookorbit-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "BookOrbit\n\nDane testowe\n\n1285\nKSIĄŻKI\n578\nAUTORZY\n134\nSERIE\n6,2 GiB\nPAMIĘĆ",
+      "chart_points": 0
+    },
+    {
+      "file": "fritzbox-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nSTATUS\n1d\nCZAS DZIAŁANIA\n32,0 MB/s\nNIE DZIAŁA\n2,2 MB/s\nDZIAŁA",
+      "chart_points": 0
+    },
+    {
+      "file": "syncthing-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing\n\nDane testowe\n\n4 / 4\nPOŁĄCZONYCH\n98%\nZSYNCHRONIZOWANE\n0\nBŁĘDY\n64 GiB\nPAMIĘĆ",
+      "chart_points": 0
+    },
+    {
+      "file": "argocd-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Argo CD\n\nDane testowe\n\n8\nAPLIKACJE\n7\nSYNCHRONIZOWANE\n1\nBEZ SYNCHRONIZACJI\n8\nZDROWE",
+      "chart_points": 0
+    },
+    {
+      "file": "watchtower-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Watchtower\n\nDane testowe\n\n12\nZESKANOWANE\n2\nZAKTUALIZOWANE\n0\nNIEPOWODZENIE",
+      "chart_points": 0
+    },
+    {
+      "file": "zabbix-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Zabbix\n\nDane testowe\n\n2\nOSTRZEŻENIE\n2\nŚREDNIA\n1\nWYSOKIE\n0\nKATASTROFA",
+      "chart_points": 0
+    },
+    {
+      "file": "downloadstation-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Download Station\n\nDane testowe\n\n1\nLEECH\n12 MB/s\nPOBIERANIE\n3\nSEED\n2 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "sabnzbd-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "SABnzbd\n\nDane testowe\n\n19 MB/s\nSZYBKOŚĆ\n2\nKOLEJKA\n00:01:30\nPOZOSTAŁO",
+      "chart_points": 0
+    },
+    {
+      "file": "bookorbit-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "BookOrbit\n\nDane testowe\n\n1285\nKSIĄŻKI\n578\nAUTORZY\n134\nSERIE\n6,2 GiB\nPAMIĘĆ",
+      "chart_points": 0
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Zabbix",
+      "trigger"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": true,
+  "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0"
+}
