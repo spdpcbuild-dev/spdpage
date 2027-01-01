@@ -49,7 +49,7 @@ const sessions = new Map();
 export function clearNetworkExtraSessions() {
   sessions.clear();
 }
-async function authenticated(widget, kind, login, read) {
+export async function authenticated(widget, kind, login, read) {
   const cacheKey = mark(JSON.stringify([kind, widget.url, widget.key, widget.username, widget.password]));
   async function getSession() {
     const known = sessions.get(cacheKey);

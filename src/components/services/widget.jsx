@@ -36,6 +36,8 @@ export default function Widget({ widget, service }) {
         widget.env,
         widget.environment,
         widget.instance,
+        widget.category,
+        widget.tuner,
         widget.site,
         widget.version,
         widget.volume,

@@ -3,7 +3,9 @@ import path from "path";
 
 import Docker from "dockerode";
 
+import { opsTypes } from "spdpage/extended/ops-settings";
 import { privateFields } from "spdpage/discovery-private";
+import { knowledgeSelected, knowledgeTypes } from "spdpage/extended/knowledge-settings";
 import { hasMetricHistory, selectedMetrics } from "spdpage/extended/metric-history";
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import getDockerArguments from "utils/config/docker";
@@ -334,6 +336,7 @@ export function cleanServiceGroups(groups) {
           // extended tiles of SPDpage
           extended,
           metricHistory,
+          knowledgeDetails,
           opsDetails,
           opsLimit,
           showCount,
@@ -377,6 +380,20 @@ export function cleanServiceGroups(groups) {
           kumaUrl,
 
           // Network extended widget options
+          networkTailDevice,
+          networkTailRoutes,
+          networkVpnStatus,
+          networkVpnLocation,
+          networkVpnPorts,
+          networkTunnelSummary,
+          networkTunnelConnections,
+          networkAlertSummary,
+          networkAlertScenarios,
+          networkNextdnsStatus,
+          networkNextdnsProtocols,
+          networkNextdnsTypes,
+          networkNextdnsEncryption,
+          networkNextdnsDnssec,
           networkDnsSummary,
           networkDnsTypes,
           networkDnsHistory,
@@ -605,10 +622,12 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
-        if (["grafana", "dockhand", "komodo", "whatsupdocker", "uptimerobot"].includes(type)) {
+        if (opsTypes.includes(type)) {
           if (typeof opsDetails === "string") widget.opsDetails = opsDetails;
           if (opsLimit !== undefined) widget.opsLimit = opsLimit;
         }
+        if (knowledgeTypes.includes(type) && typeof knowledgeDetails === "string")
+          widget.knowledgeDetails = knowledgeSelected(type, knowledgeDetails).join(",") || "none";
         if (hasMetricHistory(type) && typeof metricHistory === "string")
           widget.metricHistory = selectedMetrics(type, metricHistory, method).join(",") || "none";
         if (
@@ -712,9 +731,28 @@ export function cleanServiceGroups(groups) {
             "npm",
             "netbird",
             "headscale",
+            "tailscale",
+            "gluetun",
+            "cloudflared",
+            "crowdsec",
+            "nextdns",
           ].includes(type)
         ) {
           const options = {
+            networkTailDevice,
+            networkTailRoutes,
+            networkVpnStatus,
+            networkVpnLocation,
+            networkVpnPorts,
+            networkTunnelSummary,
+            networkTunnelConnections,
+            networkAlertSummary,
+            networkAlertScenarios,
+            networkNextdnsStatus,
+            networkNextdnsProtocols,
+            networkNextdnsTypes,
+            networkNextdnsEncryption,
+            networkNextdnsDnssec,
             networkDnsSummary,
             networkDnsTypes,
             networkDnsHistory,

@@ -1,3 +1,5 @@
+import { createHash } from "crypto";
+
 import cache from "memory-cache";
 
 import getServiceWidget from "utils/config/service-helpers";
@@ -8,6 +10,11 @@ import { httpProxy } from "utils/proxy/http";
 const proxyName = "homeboxProxyHandler";
 const sessionTokenCacheKey = `${proxyName}__sessionToken`;
 const logger = createLogger(proxyName);
+export function cacheIdentity(widget, group, service, index) {
+  return createHash("sha256")
+    .update(JSON.stringify([widget.url, widget.username, widget.password, group, service, index]))
+    .digest("hex");
+}
 
 async function login(widget, service) {
   logger.debug("Homebox is rejecting the request, logging in.");
@@ -54,13 +61,13 @@ async function apiCall(widget, endpoint, service) {
     [status, contentType, data, responseHeaders] = await httpProxy(url, params);
 
     if (status !== 200) {
-      logger.error("HTTP %d logging in to Homebox, data: %s", status, data);
+      logger.error("HTTP %d logging in to Homebox", status);
       return { status, contentType, data: null, responseHeaders };
     }
   }
 
   if (status !== 200) {
-    logger.error("HTTP %d getting data from Homebox, data: %s", status, data);
+    logger.error("HTTP %d getting data from Homebox", status);
     return { status, contentType, data: null, responseHeaders };
   }
 
@@ -81,15 +88,16 @@ export default async function homeboxProxyHandler(req, res) {
     return res.status(400).json({ error: "Invalid proxy service type" });
   }
 
-  if (!cache.get(`${sessionTokenCacheKey}.${service}`)) {
-    await login(widget, service);
+  const identity = cacheIdentity(widget, group, service, index);
+  if (!cache.get(`${sessionTokenCacheKey}.${identity}`)) {
+    await login(widget, identity);
   }
 
   // Get stats for the main blocks
-  const { data: groupStats } = await apiCall(widget, "groups/statistics", service);
+  const { data: groupStats } = await apiCall(widget, "groups/statistics", identity);
 
   // Get group info for currency
-  const { data: groupData } = await apiCall(widget, "groups", service);
+  const { data: groupData } = await apiCall(widget, "groups", identity);
 
   return res.status(200).send({
     items: groupStats?.totalItems,

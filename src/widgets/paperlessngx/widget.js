@@ -1,3 +1,4 @@
+import { paperlessCounts } from "spdpage/extended/knowledge-data";
 import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
 
 const widget = {
@@ -8,6 +9,7 @@ const widget = {
     statistics: {
       endpoint: "statistics/?format=json",
       validate: ["documents_total"],
+      map: paperlessCounts,
     },
   },
 };

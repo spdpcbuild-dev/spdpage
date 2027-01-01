@@ -8,13 +8,17 @@ export default function Component({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
   const { userEmail, repositoryId } = widget;
-  const includePR = userEmail !== undefined && repositoryId !== undefined;
+  const includePR =
+    typeof userEmail === "string" &&
+    userEmail.trim().length > 0 &&
+    typeof repositoryId === "string" &&
+    repositoryId.trim().length > 0;
   const { data: prData, error: prError } = useWidgetAPI(widget, includePR ? "pr" : null);
   const { data: pipelineData, error: pipelineError } = useWidgetAPI(widget, "pipeline");
 
-  if (pipelineError || (includePR && (prError || prData?.errorCode !== undefined))) {
+  if (pipelineError || (includePR && (prError || (prData?.errorCode !== undefined && prData.errorCode !== null)))) {
     let finalError = pipelineError ?? prError;
-    if (includePR && prData?.errorCode !== null) {
+    if (includePR && prData?.errorCode !== undefined && prData.errorCode !== null) {
       // pr call failed possibly with more specific message
       finalError = { message: prData?.message ?? "Error communicating with Azure API" };
     }
@@ -32,34 +36,33 @@ export default function Component({ service }) {
     );
   }
 
+  const latest = pipelineData.value[0];
+  const knownPRs =
+    Array.isArray(prData?.value) && prData.value.every((item) => typeof item?.createdBy?.uniqueName === "string");
+  const mine =
+    includePR && knownPRs
+      ? prData.value.filter((item) => item.createdBy.uniqueName.toLowerCase() === userEmail.toLowerCase())
+      : null;
+  const approved =
+    mine && mine.every((item) => Array.isArray(item.reviewers))
+      ? mine.filter((item) => item.reviewers.some((reviewer) => [5, 10].includes(reviewer?.vote))).length
+      : null;
+  const total = Number.isFinite(prData?.count) ? prData.count : null;
+  const count = (value) => (Number.isFinite(value) ? t("common.number", { value }) : null);
+
   return (
     <Container service={service}>
-      {pipelineData.value[0].result ? (
-        <Block label="azuredevops.result" value={t(`azuredevops.${pipelineData.value[0].result.toString()}`)} />
+      {latest?.result ? (
+        <Block label="azuredevops.result" value={t(`azuredevops.${latest.result.toString()}`)} />
       ) : (
-        <Block label="azuredevops.status" value={t(`azuredevops.${pipelineData.value[0].status.toString()}`)} />
-      )}
-
-      {includePR && <Block label="azuredevops.totalPrs" value={t("common.number", { value: prData.count })} />}
-      {includePR && (
         <Block
-          label="azuredevops.myPrs"
-          value={t("common.number", {
-            value: prData.value?.filter((item) => item.createdBy.uniqueName.toLowerCase() === userEmail.toLowerCase())
-              .length,
-          })}
+          label="azuredevops.status"
+          value={latest?.status ? t(`azuredevops.${latest.status.toString()}`) : null}
         />
       )}
-      {includePR && (
-        <Block
-          label="azuredevops.approved"
-          value={t("common.number", {
-            value: prData.value
-              ?.filter((item) => item.createdBy.uniqueName.toLowerCase() === userEmail.toLowerCase())
-              .filter((item) => item.reviewers.some((reviewer) => [5, 10].includes(reviewer.vote))).length,
-          })}
-        />
-      )}
+      {includePR && <Block label="azuredevops.totalPrs" value={count(total)} metricRaw={total} />}
+      {includePR && <Block label="azuredevops.myPrs" value={count(mine?.length)} metricRaw={mine?.length ?? null} />}
+      {includePR && <Block label="azuredevops.approved" value={count(approved)} metricRaw={approved} />}
     </Container>
   );
 }

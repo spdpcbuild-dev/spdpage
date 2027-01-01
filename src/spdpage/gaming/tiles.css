@@ -716,3 +716,15 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* Additional aggregate blocks use the normal centered service-block style in an even responsive grid. */
+.sp-knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 0.35rem;
+}
+.sp-knowledge-grid > .service-block {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

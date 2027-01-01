@@ -15,6 +15,7 @@ export function NetworkExtraResults({ widget, data, text, t }) {
     networkProxyServices: "networkService",
     networkCertificates: "networkCertificate",
     networkDeviceList: "networkDevice",
+    networkTunnelConnections: "networkConnection",
   };
   return (
     <>
@@ -30,7 +31,22 @@ export function NetworkExtraResults({ widget, data, text, t }) {
                 <Problem reason="down" />
               </div>
             );
-          const limited = ["networkDnsSummary", "networkProxyOverview", "networkDeviceSummary"].includes(name)
+          const limited = [
+            "networkDnsSummary",
+            "networkProxyOverview",
+            "networkDeviceSummary",
+            "networkTailDevice",
+            "networkTailRoutes",
+            "networkVpnStatus",
+            "networkVpnLocation",
+            "networkVpnPorts",
+            "networkTunnelSummary",
+            "networkAlertSummary",
+            "networkNextdnsStatus",
+            "networkNextdnsProtocols",
+            "networkNextdnsEncryption",
+            "networkNextdnsDnssec",
+          ].includes(name)
             ? rows
             : rows.slice(0, networkCount(widget));
           return (
@@ -44,8 +60,15 @@ export function NetworkExtraResults({ widget, data, text, t }) {
                   ? [row.prefix, text(row.key)].filter(Boolean).join(" · ")
                   : name === "networkDnsHistory" && row.date
                     ? date(row.date)
-                    : (nameAllowed && row.name) || `${text(labels[name] ?? "networkDevice")} ${i + 1}`;
+                    : row.publicName ||
+                      (nameAllowed && row.name) ||
+                      `${text(labels[name] ?? "networkDevice")} ${i + 1}`;
                 const details = [];
+                if (row.textValue) details.push(row.textValue);
+                if (row.valueKey) details.push(text(row.valueKey));
+                if (row.booleanValue === true || row.booleanValue === false)
+                  details.push(text(row.booleanValue ? "networkYes" : "networkNo"));
+                if (row.dateValue) details.push(date(row.dateValue));
                 if (row.status) details.push(text(`networkStatus_${row.status}`));
                 if (row.online === true || row.online === false)
                   details.push(text(row.online ? "networkOnline" : "networkOffline"));
@@ -55,7 +78,7 @@ export function NetworkExtraResults({ widget, data, text, t }) {
                 if (name === "networkDnsHistory") details.push(`${format(row.value)} / ${format(row.other)}`);
                 else if (row.value !== undefined && row.value !== null)
                   details.push(
-                    `${name === "networkDeviceList" ? text("networkApprovedRoutes") + ": " : ""}${format(row.value)}${row.unit ?? ""}`,
+                    `${name === "networkDeviceList" ? text("networkApprovedRoutes") + ": " : ""}${format(row.value)}${row.unit ?? ""}${row.suffix ?? ""}`,
                   );
                 return {
                   id: row.id,

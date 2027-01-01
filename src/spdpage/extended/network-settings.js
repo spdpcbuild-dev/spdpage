@@ -1,5 +1,28 @@
-export const networkExtraTypes = ["pihole", "technitium", "traefik", "npm", "netbird", "headscale"];
+export const networkExtraTypes = [
+  "pihole",
+  "technitium",
+  "traefik",
+  "npm",
+  "netbird",
+  "headscale",
+  "tailscale",
+  "gluetun",
+  "cloudflared",
+  "crowdsec",
+  "nextdns",
+];
 export const networkSections = {
+  tailscale: ["networkTailDevice", "networkTailRoutes"],
+  gluetun: ["networkVpnStatus", "networkVpnLocation", "networkVpnPorts"],
+  cloudflared: ["networkTunnelSummary", "networkTunnelConnections"],
+  crowdsec: ["networkAlertSummary", "networkAlertScenarios"],
+  nextdns: [
+    "networkNextdnsStatus",
+    "networkNextdnsProtocols",
+    "networkNextdnsTypes",
+    "networkNextdnsEncryption",
+    "networkNextdnsDnssec",
+  ],
   pihole: ["networkDnsSummary", "networkDnsTypes", "networkDnsHistory"],
   technitium: ["networkDnsSummary", "networkDnsHistory"],
   traefik: ["networkProxyOverview", "networkProxyHosts", "networkProxyServices", "networkNames"],

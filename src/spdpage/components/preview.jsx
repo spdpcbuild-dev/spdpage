@@ -24,6 +24,7 @@ const WAIT = 500; // so that nothing opens while the pointer only passes over th
 const LEAVE = 300;
 const controls = "a, button, input, select, textarea, label, summary, video, iframe, [role='slider']";
 export const PREVIEW = "spdpage-preview";
+const canPreviewWidget = ({ type }) => hasExtended(type) || hasLists(type);
 
 function Availability({ uptime }) {
   const text = useText();
@@ -188,7 +189,7 @@ function Preview({ service, groupName, tile, byPointer, target, onClose }) {
       <div className="sp-preview-body">
         {uptime && <Availability uptime={uptime} />}
         <FullContext.Provider value={true}>
-          {service.widgets.map((widget) => (
+          {service.widgets.filter(canPreviewWidget).map((widget) => (
             <Widget
               key={widget.index}
               service={service}
@@ -213,10 +214,9 @@ export function usePreview({ service, groupName, on, target }) {
   const card = useRef(null);
   const timer = useRef(null);
   // The preview is optional; the editor’s explicit standard/extended choice remains independent.
-  const basic = on && active && service.widgets?.length > 0 && appearance.preview !== "off";
-  const expanded = service.widgets?.some(
-    (widget) => (hasExtended(widget.type) || hasLists(widget.type)) && isExtended(widget),
-  );
+  const detailed = service.widgets?.filter(canPreviewWidget) ?? [];
+  const basic = on && active && detailed.length > 0 && appearance.preview !== "off";
+  const expanded = detailed.some(isExtended);
   const mode = basic && !editing && !expanded ? appearance.preview : "off";
   const close = useCallback(() => setOpen(null), []);
   useBack(open === "click" && mode !== "off" ? 1 : 0, close);

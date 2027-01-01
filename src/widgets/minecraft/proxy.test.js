@@ -33,7 +33,7 @@ describe("widgets/minecraft/proxy", () => {
     mc.lookup.mockResolvedValue({
       status: {
         version: { name: "1.20" },
-        players: { online: 1, max: 10 },
+        players: { online: 1, max: 10, sample: [{ name: "PRIVATE_PLAYER", id: "PRIVATE_ID" }] },
       },
       latency: 42,
     });
@@ -51,6 +51,7 @@ describe("widgets/minecraft/proxy", () => {
       players: { online: 1, max: 10 },
       latency: 42,
     });
+    expect(JSON.stringify(res.body)).not.toMatch(/PRIVATE_PLAYER|PRIVATE_ID|sample/);
   });
 
   it("returns online=false when lookup fails", async () => {

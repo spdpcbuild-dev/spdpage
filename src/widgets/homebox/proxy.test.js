@@ -35,7 +35,7 @@ vi.mock("memory-cache", () => ({
   ...cache,
 }));
 
-import homeboxProxyHandler from "./proxy";
+import homeboxProxyHandler, { cacheIdentity } from "./proxy";
 
 describe("widgets/homebox/proxy", () => {
   beforeEach(() => {
@@ -70,4 +70,14 @@ describe("widgets/homebox/proxy", () => {
     expect(res.body.currencyCode).toBe("USD");
     expect(res.body.users).toBe(2);
   });
+});
+
+it("keeps same-name widget sessions isolated by group, widget index and credentials", () => {
+  const widget = { url: "https://example.local", username: "a", password: "secret" };
+  const original = cacheIdentity(widget, "group1", "same", "0");
+  expect(cacheIdentity(widget, "group2", "same", "0")).not.toBe(original);
+  expect(cacheIdentity(widget, "group1", "same", "1")).not.toBe(original);
+  expect(cacheIdentity({ ...widget, password: "next" }, "group1", "same", "0")).not.toBe(original);
+  expect(cacheIdentity({ ...widget, username: "b" }, "group1", "same", "0")).not.toBe(original);
+  expect(original).not.toContain("secret");
 });

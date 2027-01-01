@@ -32,10 +32,26 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="tubearchivist.downloads" value={t("common.number", { value: downloadsData.pending ?? 0 })} />
-      <Block label="tubearchivist.videos" value={t("common.number", { value: videosData.doc_count ?? 0 })} />
-      <Block label="tubearchivist.channels" value={t("common.number", { value: channelsData.doc_count ?? 0 })} />
-      <Block label="tubearchivist.playlists" value={t("common.number", { value: playlistsData.doc_count ?? 0 })} />
+      <Block
+        label="tubearchivist.downloads"
+        metricRaw={downloadsData.pending ?? null}
+        value={t("common.number", { value: downloadsData.pending ?? 0 })}
+      />
+      <Block
+        label="tubearchivist.videos"
+        metricRaw={videosData.doc_count ?? null}
+        value={t("common.number", { value: videosData.doc_count ?? 0 })}
+      />
+      <Block
+        label="tubearchivist.channels"
+        metricRaw={channelsData.doc_count ?? null}
+        value={t("common.number", { value: channelsData.doc_count ?? 0 })}
+      />
+      <Block
+        label="tubearchivist.playlists"
+        metricRaw={playlistsData.doc_count ?? null}
+        value={t("common.number", { value: playlistsData.doc_count ?? 0 })}
+      />
     </Container>
   );
 }

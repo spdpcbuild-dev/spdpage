@@ -46,7 +46,7 @@ vi.mock("widgets/widgets", () => ({
   },
 }));
 
-import freshrssProxyHandler from "./proxy";
+import freshrssProxyHandler, { cacheIdentity } from "./proxy";
 
 describe("widgets/freshrss/proxy", () => {
   beforeEach(() => {
@@ -82,7 +82,10 @@ describe("widgets/freshrss/proxy", () => {
   });
 
   it("retries API calls after a 401 by obtaining a new session token", async () => {
-    cache.put("freshrssProxyHandler__sessionToken.svc", "old");
+    cache.put(
+      `freshrssProxyHandler__sessionToken.${cacheIdentity({ url: "http://fresh", username: "u", password: "p" }, "g", "svc", "0")}`,
+      "old",
+    );
 
     getServiceWidget.mockResolvedValue({
       type: "freshrss",
@@ -109,4 +112,14 @@ describe("widgets/freshrss/proxy", () => {
     expect(listCalls).toHaveLength(2);
     expect(res.body).toEqual({ subscriptions: 1, unread: 2 });
   });
+});
+
+it("keeps same-name widget sessions isolated by group, widget index and credentials", () => {
+  const widget = { url: "https://example.local", username: "a", password: "secret" };
+  const original = cacheIdentity(widget, "group1", "same", "0");
+  expect(cacheIdentity(widget, "group2", "same", "0")).not.toBe(original);
+  expect(cacheIdentity(widget, "group1", "same", "1")).not.toBe(original);
+  expect(cacheIdentity({ ...widget, password: "next" }, "group1", "same", "0")).not.toBe(original);
+  expect(cacheIdentity({ ...widget, username: "b" }, "group1", "same", "0")).not.toBe(original);
+  expect(original).not.toContain("secret");
 });

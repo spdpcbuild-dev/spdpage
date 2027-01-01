@@ -30,12 +30,40 @@ export default function Component({ service }) {
   const mails = resultData.reduce((acc, val) => acc + parseInt(val.msgs_total, 10), 0);
   const storage = resultData.reduce((acc, val) => acc + parseInt(val.bytes_total, 10), 0);
 
+  // API counters are unsigned decimal integers; never chart parseInt's partial-string match.
+  function validCounter(key) {
+    return (
+      Array.isArray(resultData) &&
+      resultData.every((entry) => {
+        const reading = entry?.[key];
+        const numeric = typeof reading === "string" && /^\d+$/.test(reading) ? Number(reading) : reading;
+        return Number.isSafeInteger(numeric) && numeric >= 0;
+      })
+    );
+  }
+
   return (
     <Container service={service}>
-      <Block label="mailcow.domains" value={t("common.number", { value: domains })} />
-      <Block label="mailcow.mailboxes" value={t("common.number", { value: mailboxes })} />
-      <Block label="mailcow.mails" value={t("common.number", { value: mails })} />
-      <Block label="mailcow.storage" value={t("common.bytes", { value: storage })} />
+      <Block
+        label="mailcow.domains"
+        metricRaw={Array.isArray(resultData) ? domains : null}
+        value={t("common.number", { value: domains })}
+      />
+      <Block
+        label="mailcow.mailboxes"
+        metricRaw={validCounter("mboxes_in_domain") && Number.isSafeInteger(mailboxes) ? mailboxes : null}
+        value={t("common.number", { value: mailboxes })}
+      />
+      <Block
+        label="mailcow.mails"
+        metricRaw={validCounter("msgs_total") && Number.isSafeInteger(mails) ? mails : null}
+        value={t("common.number", { value: mails })}
+      />
+      <Block
+        label="mailcow.storage"
+        metricRaw={validCounter("bytes_total") && Number.isSafeInteger(storage) ? storage : null}
+        value={t("common.bytes", { value: storage })}
+      />
     </Container>
   );
 }

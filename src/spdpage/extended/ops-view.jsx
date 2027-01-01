@@ -9,6 +9,14 @@ import { Problem, useExtended } from "./use-extended";
 
 const dots = {
   up: "good",
+  online: "good",
+  offline: "bad",
+  onBattery: "wait",
+  maintenance: "wait",
+  producing: "good",
+  printing: "good",
+  complete: "good",
+  shutdown: "bad",
   running: "good",
   healthy: "good",
   unhealthy: "bad",
@@ -46,6 +54,17 @@ export default function OpsDetails({ widget }) {
     bytes: (value) => t("common.bytes", { value, maximumFractionDigits: 1 }),
     label,
     text: (value) => value,
+    volts: (value) => `${number(value)} V`,
+    watts: (value) => `${number(value)} W`,
+    wattHours: (value) => `${number(value)} Wh`,
+    kilowattHours: (value) => `${number(value)} kWh`,
+    amps: (value) => `${number(value)} A`,
+    hertz: (value) => `${number(value)} Hz`,
+    celsius: (value) => `${number(value)} °C`,
+    milliseconds: (value) => `${number(value)} ms`,
+    fps: (value) => `${number(value)} FPS`,
+    grams: (value) => `${number(value)} g`,
+    meters: (value) => `${number(value)} m`,
   };
   const displayName = (row) =>
     row.name || (Number.isInteger(row.id) ? `${label(row.kind)} ${row.id + 1}` : label(row.kind));

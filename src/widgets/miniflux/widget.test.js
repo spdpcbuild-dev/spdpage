@@ -14,6 +14,6 @@ describe("miniflux widget config", () => {
       Buffer.from(JSON.stringify({ reads: { 1: 2, 2: 3 }, unreads: { 1: 4, 2: 1 } })),
     );
 
-    expect(result).toEqual({ read: 5, unread: 5 });
+    expect(result).toEqual({ read: 5, unread: 5, unreadFeeds: 2, reportingFeeds: 2 });
   });
 });

@@ -882,3 +882,34 @@ it("keeps only audited metric history choices in the public dashboard payload", 
   expect(clean.services[2].widgets[0].metricHistory).toBeUndefined();
   expect(JSON.stringify(clean)).not.toContain("SENSITIVE-EXAMPLE");
 });
+
+it("cleans aggregate detail selections without leaking arbitrary fields or Homebox financial metrics", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Knowledge",
+      groups: [],
+      services: [
+        {
+          name: "Paperless",
+          widget: {
+            type: "paperlessngx",
+            extended: true,
+            knowledgeDetails: "tag_count,pdf,title,SECRET-ID",
+            metricHistory: "paperlessngx.inbox",
+          },
+        },
+        {
+          name: "Homebox",
+          widget: { type: "homebox", extended: true, metricHistory: "homebox.items,homebox.totalValue" },
+        },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0]).toMatchObject({
+    knowledgeDetails: "tag_count,pdf",
+    metricHistory: "paperlessngx.inbox",
+  });
+  expect(clean.services[1].widgets[0]).toMatchObject({ metricHistory: "homebox.items" });
+  expect(JSON.stringify(clean)).not.toContain("SECRET-ID");
+});

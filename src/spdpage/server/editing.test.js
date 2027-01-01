@@ -901,3 +901,55 @@ it("round-trips extended operation switches and a numeric row limit for UptimeRo
   expect(yaml).toContain("SECRET-ROBOT");
   expect(edit.overview().services[0].items[0].widget.values.opsLimit).toBe("12");
 });
+
+it("round-trips private aggregate detail selections and chart choices, preserving secret credentials", () => {
+  put(
+    "services.yaml",
+    "- Knowledge:\n    - Paperless:\n        widget:\n          type: paperlessngx\n          url: https://paperless.local\n          key: SECRET-PAPERLESS\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(JSON.stringify(entry)).not.toContain("SECRET-PAPERLESS");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, knowledgeDetails: "tag_count,pdf", metricHistory: "none" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("knowledgeDetails: tag_count,pdf");
+  expect(yaml).toContain("metricHistory: none");
+  expect(yaml).toContain("SECRET-PAPERLESS");
+});
+
+it("round-trips extended APC telemetry readings when standard view is selected", () => {
+  put(
+    "services.yaml",
+    "- Hardware:\n    - UPS:\n        widget:\n          type: apcups\n          url: tcp://ups.local:3551\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, extended: "", opsDetails: "status,inputVoltage,outputVoltage" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("opsDetails: status,inputVoltage,outputVoltage");
+  expect(edit.overview().services[0].items[0].widget.values.opsDetails).toBe("status,inputVoltage,outputVoltage");
+});

@@ -31,6 +31,12 @@
         "name": "url",
         "kind": "string",
         "example": "tcp://your.acpupsd.host:3551"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "load", "bcharge", "timeleft"]
@@ -585,6 +591,12 @@
         "kind": "string",
         "example": "apikeyapikeyapikeyapikeyapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["diffsDetected", "totalObserved"],
@@ -659,6 +671,12 @@
         "example": "cloudflareapitoken",
         "secret": true,
         "note": "api token with `Account.Cloudflare Tunnel:Read` https://dash.cloudflare.com/profile/api-tokens"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "origin_ip"],
@@ -724,6 +742,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["alerts", "bans"],
@@ -1326,6 +1350,12 @@
         "optional": true,
         "secret": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["cameras", "uptime", "version"]
@@ -1558,6 +1588,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["public_ip", "region", "country", "port_forwarded"],
@@ -2465,6 +2501,12 @@
         "kind": "string",
         "example": "minifluxapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["unread", "read"],
@@ -2497,6 +2539,12 @@
         "example": "api_keymoonraker",
         "optional": true,
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["printer_state", "print_status", "print_progress", "layers"],
@@ -2737,6 +2785,12 @@
         "kind": "string",
         "example": "yourapikeyhere",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -2929,6 +2983,12 @@
         "name": "url",
         "kind": "string",
         "example": "http://opendtu.host.or.ip"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["yieldDay", "relativePower", "absolutePower", "limit"]
@@ -3073,6 +3133,12 @@
         "example": "api-token",
         "optional": true,
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "inbox"],
@@ -3497,6 +3563,12 @@
         "kind": "string",
         "example": "pterodactylapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["nodes", "servers"]
@@ -4064,6 +4136,12 @@
         "kind": "yaml",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": []
@@ -4278,6 +4356,12 @@
         "kind": "string",
         "example": "tailscalekey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [

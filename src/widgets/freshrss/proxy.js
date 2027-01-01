@@ -1,3 +1,5 @@
+import { createHash } from "crypto";
+
 import cache from "memory-cache";
 
 import getServiceWidget from "utils/config/service-helpers";
@@ -9,6 +11,11 @@ import widgets from "widgets/widgets";
 const proxyName = "freshrssProxyHandler";
 const sessionTokenCacheKey = `${proxyName}__sessionToken`;
 const logger = createLogger(proxyName);
+export function cacheIdentity(widget, group, service, index) {
+  return createHash("sha256")
+    .update(JSON.stringify([widget.url, widget.username, widget.password, group, service, index]))
+    .digest("hex");
+}
 
 async function login(widget, service) {
   const endpoint = "accounts/ClientLogin";
@@ -66,7 +73,7 @@ async function apiCall(widget, endpoint, service) {
   }
 
   if (status !== 200) {
-    logger.error("Error getting data from FreshRSS: %s status %d. Data: %s", url, status, data);
+    logger.error("FreshRSS API status %d", status);
     return { status, contentType, data: null, responseHeaders };
   }
 
@@ -87,15 +94,16 @@ export default async function freshrssProxyHandler(req, res) {
     return res.status(400).json({ error: "Invalid proxy service type" });
   }
 
-  if (!cache.get(`${sessionTokenCacheKey}.${service}`)) {
-    await login(widget, service);
+  const identity = cacheIdentity(widget, group, service, index);
+  if (!cache.get(`${sessionTokenCacheKey}.${identity}`)) {
+    await login(widget, identity);
   }
 
-  const { data: subscriptionData } = await apiCall(widget, "reader/api/0/subscription/list", service);
-  const { data: unreadCountData } = await apiCall(widget, "reader/api/0/unread-count", service);
+  const { data: subscriptionData } = await apiCall(widget, "reader/api/0/subscription/list", identity);
+  const { data: unreadCountData } = await apiCall(widget, "reader/api/0/unread-count", identity);
 
   return res.status(200).send({
-    subscriptions: subscriptionData?.subscriptions.length,
+    subscriptions: Array.isArray(subscriptionData?.subscriptions) ? subscriptionData.subscriptions.length : undefined,
     unread: unreadCountData?.max,
   });
 }

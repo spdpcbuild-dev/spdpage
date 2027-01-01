@@ -10,6 +10,7 @@ import { lidarr, radarr, seerr, sonarr } from "./library";
 import { bazarr, jackett, kavita, maintainerr, prowlarr, tautulli } from "./media-extra";
 import { networkExtraReaders } from "./network-extra-reader";
 import { networkReaders } from "./network-reader";
+import { networkSecurityReaders } from "./network-security-reader";
 import { opsReaders } from "./ops-reader";
 import { audiobookshelf, jellystat, komga, navidrome, romm } from "./reading-extra";
 import { speedtest } from "./speedtest";
@@ -323,6 +324,7 @@ export const readers = {
   overseerr: seerr, // earlier names of Seerr
   ...networkReaders,
   ...networkExtraReaders,
+  ...networkSecurityReaders,
   jellyseerr: seerr,
   bazarr,
   prowlarr,

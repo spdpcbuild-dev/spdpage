@@ -2,6 +2,7 @@ import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 
+import { count, watchCounts } from "spdpage/extended/knowledge-data";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 export default function Component({ service }) {
@@ -24,19 +25,20 @@ export default function Component({ service }) {
     );
   }
 
-  const totalObserved = Object.keys(data).length;
-  let diffsDetected = 0;
-
-  Object.keys(data).forEach((key) => {
-    if (data[key].last_changed > 0 && !data[key].viewed) {
-      diffsDetected += 1;
-    }
-  });
-
+  const counts = Object.hasOwn(data, "totalObserved") ? data : watchCounts(data);
+  const { totalObserved, diffsDetected } = counts ?? {};
   return (
     <Container service={service}>
-      <Block label="changedetectionio.diffsDetected" value={t("common.number", { value: diffsDetected })} />
-      <Block label="changedetectionio.totalObserved" value={t("common.number", { value: totalObserved })} />
+      <Block
+        label="changedetectionio.diffsDetected"
+        metricRaw={count(diffsDetected)}
+        value={t("common.number", { value: diffsDetected })}
+      />
+      <Block
+        label="changedetectionio.totalObserved"
+        metricRaw={count(totalObserved)}
+        value={t("common.number", { value: totalObserved })}
+      />
     </Container>
   );
 }

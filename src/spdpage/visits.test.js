@@ -40,6 +40,9 @@ it("knows the name of every setting it offers", () => {
 it("keeps the list of extended tiles in step with their readers", () => {
   // These extended views read through the widget proxy or a dedicated authenticated endpoint.
   expect(extendedTypes.filter((type) => !Object.hasOwn(readers, type))).toEqual([
+    "paperlessngx",
+    "changedetectionio",
+    "miniflux",
     "qbittorrent",
     "peanut",
     "netdata",

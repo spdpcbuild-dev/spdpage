@@ -30,8 +30,16 @@ export default function Component({ service: configuredService }) {
 
   return (
     <Container service={service}>
-      <Block label="hdhomerun.channels" value={channelsData?.length} />
-      <Block label="hdhomerun.hd" value={channelsData?.filter((channel) => channel.HD === 1)?.length} />
+      <Block
+        label="hdhomerun.channels"
+        metricRaw={Array.isArray(channelsData) ? channelsData.length : null}
+        value={channelsData?.length}
+      />
+      <Block
+        label="hdhomerun.hd"
+        metricRaw={Array.isArray(channelsData) ? channelsData.filter((channel) => channel.HD === 1).length : null}
+        value={channelsData?.filter((channel) => channel.HD === 1)?.length}
+      />
       <Block
         label="hdhomerun.tunerCount"
         value={`${statusData?.filter((num) => num.VctNumber != null).length ?? 0} / ${statusData?.length ?? 0}`}

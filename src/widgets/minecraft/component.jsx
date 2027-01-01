@@ -33,9 +33,17 @@ export default function Component({ service }) {
   return (
     <Container service={service}>
       <Block label="minecraft.status" value={statusIndicator} />
-      <Block label="minecraft.players" value={players} />
+      <Block
+        label="minecraft.players"
+        value={players}
+        metricRaw={serverData.online ? (serverData.players?.online ?? null) : null}
+      />
       <Block label="minecraft.version" value={version} />
-      <Block label="minecraft.latency" value={latency} />
+      <Block
+        label="minecraft.latency"
+        value={latency}
+        metricRaw={serverData.online ? (serverData.latency ?? null) : null}
+      />
     </Container>
   );
 }

@@ -34,8 +34,16 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="booklore.libraries" value={t("common.number", { value: stats.libraries })} />
-      <Block label="booklore.books" value={t("common.number", { value: stats.books })} />
+      <Block
+        label="booklore.libraries"
+        metricRaw={bookloreData.libraries ?? null}
+        value={t("common.number", { value: stats.libraries })}
+      />
+      <Block
+        label="booklore.books"
+        metricRaw={bookloreData.books ?? null}
+        value={t("common.number", { value: stats.books })}
+      />
       <Block label="booklore.reading" value={t("common.number", { value: stats.reading })} />
       <Block label="booklore.finished" value={t("common.number", { value: stats.finished })} />
     </Container>

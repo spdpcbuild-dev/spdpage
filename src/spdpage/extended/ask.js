@@ -8,8 +8,9 @@ const network = createNetwork();
 export const { forget } = network;
 export { ITEMS } from "./amounts";
 
-const ask = async (widget, path, { headers, body } = {}) =>
+const ask = async (widget, path, { headers, body, strictTLS = false } = {}) =>
   askLocal(`${baseOf(widget.url)}${path}`, {
+    strictTLS,
     headers: { Accept: "application/json", ...headers, ...(body && { "Content-Type": "application/json" }) },
     ...(body && { method: "POST", body: JSON.stringify(body) }),
   });

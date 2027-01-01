@@ -166,3 +166,5 @@ Useful? You can [buy me a coffee](https://buymeacoffee.com/spdpc) ☕. Something
 - [Extended reading, statistics and ROM library widgets](reading-details.md)
 
 - [Extended operations monitoring widgets](ops-monitoring.md)
+
+[Household and knowledge (Homebox, Mealie, Paperless-ngx, PlantIt, Changedetection.io, FreshRSS, Miniflux)](knowledge-details.md) — aggregate details and observed charts.

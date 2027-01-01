@@ -1,4 +1,7 @@
+import { telemetryCopy, telemetryDefaults, telemetryFields } from "./telemetry-settings";
+
 export const opsFields = {
+  ...telemetryFields,
   grafana: ["counts", "alertStates", "alertList", "names", "status", "dates"],
   dockhand: [
     "names",
@@ -20,6 +23,7 @@ export const opsFields = {
 };
 export const opsTypes = Object.keys(opsFields);
 const defaults = {
+  ...telemetryDefaults,
   grafana: ["counts", "alertStates", "alertList", "status"],
   dockhand: ["status", "containers", "updates", "cpu", "memory"],
   komodo: ["servers", "stacks", "containers", "stateCounts"],
@@ -40,6 +44,7 @@ export function opsChange(type, value, field, enabled) {
 }
 export const opsLimit = (widget) => Math.min(20, Math.max(1, Math.floor(Number(widget.opsLimit) || 5)));
 const copy = {
+  ...telemetryCopy,
   serverList: [
     "Server list",
     "Lista serwerów",

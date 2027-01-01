@@ -2,6 +2,7 @@ import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 
+import { count } from "spdpage/extended/knowledge-data";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 
@@ -32,11 +33,31 @@ export default function Component({ service: configuredService }) {
 
   return (
     <Container service={service}>
-      <Block label="homebox.items" value={t("common.number", { value: homeboxData.items })} />
-      <Block label="homebox.totalWithWarranty" value={t("common.number", { value: homeboxData.totalWithWarranty })} />
-      <Block label="homebox.locations" value={t("common.number", { value: homeboxData.locations })} />
-      <Block label="homebox.labels" value={t("common.number", { value: homeboxData.labels })} />
-      <Block label="homebox.users" value={t("common.number", { value: homeboxData.users })} />
+      <Block
+        label="homebox.items"
+        metricRaw={count(homeboxData.items)}
+        value={t("common.number", { value: homeboxData.items })}
+      />
+      <Block
+        label="homebox.totalWithWarranty"
+        metricRaw={count(homeboxData.totalWithWarranty)}
+        value={t("common.number", { value: homeboxData.totalWithWarranty })}
+      />
+      <Block
+        label="homebox.locations"
+        metricRaw={count(homeboxData.locations)}
+        value={t("common.number", { value: homeboxData.locations })}
+      />
+      <Block
+        label="homebox.labels"
+        metricRaw={count(homeboxData.labels)}
+        value={t("common.number", { value: homeboxData.labels })}
+      />
+      <Block
+        label="homebox.users"
+        metricRaw={count(homeboxData.users)}
+        value={t("common.number", { value: homeboxData.users })}
+      />
       <Block
         label="homebox.totalValue"
         value={t("common.number", {

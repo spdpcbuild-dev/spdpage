@@ -27,10 +27,26 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="calibreweb.books" value={t("common.number", { value: data.books })} />
-      <Block label="calibreweb.authors" value={t("common.number", { value: data.authors })} />
-      <Block label="calibreweb.categories" value={t("common.number", { value: data.categories })} />
-      <Block label="calibreweb.series" value={t("common.number", { value: data.series })} />
+      <Block
+        label="calibreweb.books"
+        metricRaw={data.books ?? null}
+        value={t("common.number", { value: data.books })}
+      />
+      <Block
+        label="calibreweb.authors"
+        metricRaw={data.authors ?? null}
+        value={t("common.number", { value: data.authors })}
+      />
+      <Block
+        label="calibreweb.categories"
+        metricRaw={data.categories ?? null}
+        value={t("common.number", { value: data.categories })}
+      />
+      <Block
+        label="calibreweb.series"
+        metricRaw={data.series ?? null}
+        value={t("common.number", { value: data.series })}
+      />
     </Container>
   );
 }

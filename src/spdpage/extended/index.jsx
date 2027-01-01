@@ -12,6 +12,8 @@ import BackupDetails from "./backup-view";
 import { useFull, useSized } from "./full";
 import { fitting, heightFor, rowsFor } from "./gallery";
 import { hasSpecializedExtended as hasExtended } from "./kinds";
+import { knowledgeTypes } from "./knowledge-settings";
+import KnowledgeDetails from "./knowledge-view";
 import Kuma from "./kuma-view";
 import { dayOf, Library, Requests } from "./library-view";
 import MediaExtra from "./media-extra-view";
@@ -305,6 +307,7 @@ function Cloud({ widget }) {
 }
 
 const views = {
+  ...Object.fromEntries(knowledgeTypes.map((type) => [type, KnowledgeDetails])),
   ...Object.fromEntries(opsTypes.map((type) => [type, OpsDetails])),
   ...Object.fromEntries(backupTypes.map((type) => [type, BackupDetails])),
   ...Object.fromEntries(networkExtraTypes.map((type) => [type, NetworkExtra])),
@@ -354,7 +357,14 @@ export { hasExtended };
 // What the extended look already shows is switched off in the widget above it.
 export const plainWidget = (widget) =>
   widget.extended && hasExtended(widget.type)
-    ? { ...widget, enableNowPlaying: false, enableLeechProgress: false, enableQueue: false, enableBlocks: true }
+    ? {
+        ...widget,
+        enableNowPlaying: false,
+        enableLeechProgress: false,
+        enableQueue: false,
+        enableBlocks: true,
+        ...(widget.type === "frigate" && { enableRecentEvents: false }),
+      }
     : widget;
 
 export default function Extended({ widget }) {

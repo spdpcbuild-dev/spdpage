@@ -166,3 +166,5 @@ Przydało się? Możesz [postawić mi kawę](https://buymeacoffee.com/spdpc) ☕
 - [Rozszerzone widgety książek, statystyk i biblioteki ROM](reading-details.pl.md)
 
 - [Rozszerzone widgety monitorowania operacyjnego](ops-monitoring.pl.md)
+
+[Dom i wiedza (Homebox, Mealie, Paperless-ngx, PlantIt, Changedetection.io, FreshRSS, Miniflux)](knowledge-details.pl.md) — dane zbiorcze i wykresy obserwowanych odczytów.

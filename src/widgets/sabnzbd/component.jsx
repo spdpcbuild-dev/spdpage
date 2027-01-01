@@ -37,8 +37,20 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="sabnzbd.rate" value={t("common.byterate", { value: fromUnits(queueData.queue.speed) })} />
-      <Block label="sabnzbd.queue" value={t("common.number", { value: queueData.queue.noofslots })} />
+      <Block
+        label="sabnzbd.rate"
+        metricRaw={
+          typeof queueData.queue.speed === "string" && /^\d+(?:\.\d+)? [BKMGTP]$/.test(queueData.queue.speed)
+            ? fromUnits(queueData.queue.speed)
+            : null
+        }
+        value={t("common.byterate", { value: fromUnits(queueData.queue.speed) })}
+      />
+      <Block
+        label="sabnzbd.queue"
+        metricRaw={queueData.queue.noofslots ?? null}
+        value={t("common.number", { value: queueData.queue.noofslots })}
+      />
       <Block label="sabnzbd.timeleft" value={queueData.queue.timeleft} />
     </Container>
   );

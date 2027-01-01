@@ -1,5 +1,6 @@
 import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
+import { opsTypes } from "spdpage/extended/ops-settings";
 import { backupOptions, backupTypes } from "spdpage/extended/backup-settings";
 import { plexCounts } from "spdpage/extended/kinds";
 import { kumaSwitches } from "spdpage/extended/kuma-settings";
@@ -353,7 +354,7 @@ function compose(kind, entry, previous, title) {
     );
     kinds.extended = "boolean";
     kinds.showCount = "number";
-    if (["grafana", "dockhand", "komodo", "whatsupdocker", "uptimerobot"].includes(type)) kinds.opsLimit = "number";
+    if (opsTypes.includes(type)) kinds.opsLimit = "number";
     if (backupTypes.includes(type))
       backupOptions.forEach((name) => {
         kinds[name] = "boolean";

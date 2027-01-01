@@ -1,4 +1,5 @@
 import { backupTypes } from "./backup-settings";
+import { knowledgeTypes } from "./knowledge-settings";
 import { mediaExtraTypes } from "./media-extra-settings";
 import { hasMetricHistory } from "./metric-history";
 import { networkExtraTypes } from "./network-settings";
@@ -8,6 +9,7 @@ import { opsTypes } from "./ops-settings";
 export const extendedTypes = [
   ...backupTypes,
   ...networkExtraTypes,
+  ...knowledgeTypes,
   ...opsTypes,
   "plex",
   "jellyfin",

@@ -1,5 +1,6 @@
 import { drop, json, keep } from "./ask";
 import { opsLimit, opsSelection } from "./ops-settings";
+import { telemetryReaders } from "./telemetry-reader";
 
 import { askLocal, baseOf, jsonOf } from "spdpage/gaming/local";
 import { mark, MINUTE, ReaderError } from "spdpage/gaming/reader";
@@ -445,4 +446,4 @@ const uptimerobot = {
   },
 };
 
-export const opsReaders = { grafana, dockhand, komodo, whatsupdocker, uptimerobot };
+export const opsReaders = { ...telemetryReaders, grafana, dockhand, komodo, whatsupdocker, uptimerobot };

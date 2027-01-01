@@ -23,6 +23,13 @@ import { depthOf, upFrom } from "../editor-levels";
 import { countOf, isOff, MOST, speedtestCount } from "../extended/amounts";
 import { backupCount, backupEnabled, backupLabel, backupOptions, backupTypes } from "../extended/backup-settings";
 import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
+import {
+  knowledgeChange,
+  knowledgeFields,
+  knowledgeLabel,
+  knowledgeSelected,
+  knowledgeTypes,
+} from "../extended/knowledge-settings";
 import { kumaEnabled, kumaHistoryCount, kumaOptions, kumaSwitches } from "../extended/kuma-settings";
 import { mediaExtraOptions, selectedMediaDetails } from "../extended/media-extra-settings";
 import { hasMetricHistory, metricOptions, selectedMetrics, selectMetric } from "../extended/metric-history";
@@ -555,6 +562,7 @@ function WidgetFields({ widget, onChange, identity }) {
   const added = integrations[widget.type];
   const own = [
     "extended",
+    ...(knowledgeTypes.includes(widget.type) ? ["knowledgeDetails"] : []),
     ...(opsTypes.includes(widget.type) ? opsOptions : []),
     ...(hasMetricHistory(widget.type) ? ["metricHistory"] : []),
     "showCount",
@@ -696,6 +704,27 @@ function WidgetFields({ widget, onChange, identity }) {
       {more && (
         <section className="sp-widget-details" aria-label={text("look_additional")}>
           <h4>{text("look_additional")}</h4>
+          {knowledgeTypes.includes(widget.type) && (
+            <fieldset>
+              <legend>{knowledgeLabel("heading", text.language)}</legend>
+              <div className="sp-checks">
+                {knowledgeFields[widget.type].map((key) => (
+                  <Toggle
+                    key={key}
+                    checked={knowledgeSelected(widget.type, widget.values.knowledgeDetails).includes(key)}
+                    onChange={(enabled) =>
+                      set(
+                        "knowledgeDetails",
+                        knowledgeChange(widget.type, widget.values.knowledgeDetails, key, enabled),
+                      )
+                    }
+                  >
+                    {knowledgeLabel(key, text.language)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {hasMetricHistory(widget.type) && (
             <fieldset>
               <legend>{text("metricHistory")}</legend>

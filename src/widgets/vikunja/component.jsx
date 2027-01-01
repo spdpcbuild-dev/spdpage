@@ -42,13 +42,40 @@ export default function Component({ service }) {
   const tasksOverdue = tasksWithDueDate.filter((task) => new Date(task.dueDate) <= new Date(currentTime));
   const tasksInProgress = tasksData.filter((task) => task.inProgress);
 
+  const validProjects =
+    Array.isArray(projectsData) && projectsData.every((project) => Number.isSafeInteger(project?.id));
+  const validDueDates =
+    Array.isArray(tasksData) &&
+    tasksData.every(
+      (task) =>
+        typeof task?.dueDateIsDefault === "boolean" &&
+        (task.dueDateIsDefault || (typeof task.dueDate === "string" && Number.isFinite(Date.parse(task.dueDate)))),
+    );
+  const validProgress = Array.isArray(tasksData) && tasksData.every((task) => typeof task?.inProgress === "boolean");
+
   return (
     <>
       <Container service={service}>
-        <Block label="vikunja.projects" value={t("common.number", { value: projects.length })} />
-        <Block label="vikunja.tasks7d" value={t("common.number", { value: tasks7d.length })} />
-        <Block label="vikunja.tasksOverdue" value={t("common.number", { value: tasksOverdue.length })} />
-        <Block label="vikunja.tasksInProgress" value={t("common.number", { value: tasksInProgress.length })} />
+        <Block
+          label="vikunja.projects"
+          metricRaw={validProjects ? projects.length : null}
+          value={t("common.number", { value: projects.length })}
+        />
+        <Block
+          label="vikunja.tasks7d"
+          metricRaw={validDueDates ? tasks7d.length : null}
+          value={t("common.number", { value: tasks7d.length })}
+        />
+        <Block
+          label="vikunja.tasksOverdue"
+          metricRaw={validDueDates ? tasksOverdue.length : null}
+          value={t("common.number", { value: tasksOverdue.length })}
+        />
+        <Block
+          label="vikunja.tasksInProgress"
+          metricRaw={validProgress ? tasksInProgress.length : null}
+          value={t("common.number", { value: tasksInProgress.length })}
+        />
       </Container>
       {widget.enableTaskList &&
         tasksData.slice(0, 5).map((task) => (

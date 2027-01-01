@@ -35,7 +35,18 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="linkwarden.links" value={totalLinks} />
+      <Block
+        label="linkwarden.links"
+        metricRaw={
+          Array.isArray(collections) &&
+          collections.every(
+            (collection) => Number.isSafeInteger(collection?._count?.links) && collection._count.links >= 0,
+          )
+            ? totalLinks
+            : null
+        }
+        value={totalLinks}
+      />
       <Block label="linkwarden.collections" value={collectionsTotal} />
       <Block label="linkwarden.tags" value={tagsTotal} />
     </Container>

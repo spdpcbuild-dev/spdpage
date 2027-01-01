@@ -49,10 +49,19 @@ export default function Component({ service: configuredService }) {
       <Block label="gamedig.name" value={name} />
       <Block label="gamedig.map" value={map} />
       <Block label="gamedig.currentPlayers" value={currentPlayers} />
-      <Block label="gamedig.players" value={players} />
-      <Block label="gamedig.maxPlayers" value={maxPlayers} />
-      <Block label="gamedig.bots" value={bots} />
-      <Block label="gamedig.ping" value={ping} highlightValue={serverData.online ? serverData.ping : undefined} />
+      <Block label="gamedig.players" value={players} metricRaw={serverData.online ? serverData.players : null} />
+      <Block
+        label="gamedig.maxPlayers"
+        value={maxPlayers}
+        metricRaw={serverData.online ? serverData.maxplayers : null}
+      />
+      <Block label="gamedig.bots" value={bots} metricRaw={serverData.online ? serverData.bots : null} />
+      <Block
+        label="gamedig.ping"
+        value={ping}
+        highlightValue={serverData.online ? serverData.ping : undefined}
+        metricRaw={serverData.online ? serverData.ping : null}
+      />
     </Container>
   );
 }

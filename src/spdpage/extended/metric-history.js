@@ -12,6 +12,19 @@ const transfer = { download: rate, upload: rate };
 const torrentTotals = { ...transfer, leech: number, seed: number };
 
 export const metricFields = {
+  homebox: make("homebox", {
+    items: number,
+    totalWithWarranty: number,
+    locations: number,
+    labels: number,
+    users: number,
+  }),
+  mealie: make("mealie", { recipes: number, categories: number, tags: number, users: number }),
+  paperlessngx: make("paperlessngx", { inbox: number, total: number }),
+  plantit: make("plantit", { plants: number, events: number, photos: number, species: number }),
+  changedetectionio: make("changedetectionio", { diffsDetected: number, totalObserved: number }),
+  freshrss: make("freshrss", { unread: number, subscriptions: number }),
+  miniflux: make("miniflux", { unread: number, read: number }),
   diskstation: {
     ...make("diskstation", { volumeAvailable: "common.bbytes", uptime: "common.duration" }),
     ...make("resources", { cpu: percent, mem: percent }),
@@ -135,6 +148,44 @@ export const metricFields = {
   unmanic: make("unmanic", { active_workers: number, total_workers: number, records_total: number }),
   esphome: make("esphome", { online: number, offline: number, offline_alt: number, unknown: number, total: number }),
   octoprint: make("octoprint", { temp_tool: "celsius", temp_bed: "celsius", job_completion: percent }),
+  sabnzbd: make("sabnzbd", { rate, queue: number }),
+  atsumeru: make("atsumeru", { series: number, archives: number, chapters: number, categories: number }),
+  booklore: make("booklore", { libraries: number, books: number }),
+  bookorbit: make("bookorbit", { books: number, authors: number, series: number, storage: "common.bbytes" }),
+  calibreweb: make("calibreweb", { books: number, authors: number, categories: number, series: number }),
+  channelsdvrserver: make("channelsdvrserver", {
+    shows: number,
+    recordings: number,
+    scheduled: number,
+    passes: number,
+  }),
+  ombi: make("ombi", { pending: number, approved: number, available: number }),
+  suwayomi: make("suwayomi", { download: number, nondownload: number }),
+  tubearchivist: make("tubearchivist", { downloads: number, videos: number, channels: number, playlists: number }),
+  karakeep: make("karakeep", {
+    bookmarks: number,
+    favorites: number,
+    archived: number,
+    highlights: number,
+    lists: number,
+    tags: number,
+  }),
+  linkwarden: make("linkwarden", { links: number, collections: number, tags: number }),
+  mailcow: make("mailcow", { domains: number, mailboxes: number, mails: number, storage: bytes }),
+  trilium: make("trilium", { notesCount: number, dbSize: bytes }),
+  vikunja: make("vikunja", { projects: number, tasks7d: number, tasksOverdue: number, tasksInProgress: number }),
+  hdhomerun: make("hdhomerun", {
+    channels: number,
+    hd: number,
+    signalStrength: percent,
+    signalQuality: percent,
+    symbolQuality: percent,
+  }),
+  gamedig: make("gamedig", { players: number, ping: "milliseconds", maxPlayers: number, bots: number }),
+  minecraft: make("minecraft", { players: number, latency: "milliseconds" }),
+  mastodon: make("mastodon", { user_count: number, status_count: number, domain_count: number }),
+  azuredevops: make("azuredevops", { totalPrs: number, myPrs: number, approved: number }),
+  gitlab: make("gitlab", { projects: number, merges: number, issues: number, groups: number }),
 };
 
 export const hasMetricHistory = (type) => Object.hasOwn(metricFields, type);

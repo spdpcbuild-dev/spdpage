@@ -11,7 +11,8 @@ export default function OpsEditor({ type, values, set }) {
   return (
     <fieldset>
       <legend>{label("options")}</legend>
-      {(type !== "komodo" || fields.some((field) => field.endsWith("List"))) && (
+      {(!["apcups", "moonraker", "komodo"].includes(type) ||
+        (type === "komodo" && fields.some((field) => field.endsWith("List")))) && (
         <Select
           label={label("count")}
           value={String(opsLimit(values))}
