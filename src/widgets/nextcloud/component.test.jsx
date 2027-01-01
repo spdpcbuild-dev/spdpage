@@ -80,4 +80,36 @@ describe("widgets/nextcloud/component", () => {
     expect(screen.getByText("1024")).toBeInTheDocument();
     expect(screen.getByText("3")).toBeInTheDocument();
   });
+
+  it("shows the further numbers only when they are asked for, and reads updates apart", () => {
+    const system = { freespace: 1, version: "33.0.2.1", update: { available: true, available_version: "33.0.3" } };
+    const data = {
+      nextcloud: {
+        system: { ...system, apps: { num_updates_available: 4 } },
+        storage: { num_files: 1, num_users: 7 },
+        shares: { num_shares: 2, num_shares_link: 5, num_shares_link_no_password: 6 },
+      },
+      server: { database: { size: -1 } },
+      activeUsers: { last24hours: 3, last5minutes: 8 },
+    };
+    useWidgetAPI.mockImplementation((_widget, endpoint) => (endpoint ? { data: { ocs: { data } } } : {}));
+    const fields = ["users", "activenow", "sharelinks", "openlinks", "dbsize", "newversion", "appupdates"];
+    const { container } = renderWithProviders(<Component service={{ widget: { type: "nextcloud", fields } }} />, {
+      settings: {},
+    });
+
+    expect([...container.querySelectorAll(".service-block-value")].map((item) => item.textContent)).toEqual([
+      "7",
+      "8",
+      "5",
+      "6",
+      "-",
+      "33.0.2 → 33.0.3",
+      "4",
+    ]);
+
+    useWidgetAPI.mockClear();
+    renderWithProviders(<Component service={{ widget: { type: "nextcloud" } }} />, { settings: {} });
+    expect(useWidgetAPI.mock.calls.map(([, endpoint]) => endpoint)).not.toContain("updates");
+  });
 });

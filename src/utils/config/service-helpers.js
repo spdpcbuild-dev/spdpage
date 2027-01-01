@@ -537,7 +537,8 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
-        if (showCount !== undefined && ["jellyfin", "emby", "immich"].includes(type)) widget.showCount = showCount;
+        if (showCount !== undefined && ["jellyfin", "emby", "immich", "photoprism"].includes(type))
+          widget.showCount = showCount;
         if (type === "plex") {
           if (showMovies !== undefined) widget.showMovies = showMovies;
           if (showSeries !== undefined) widget.showSeries = showSeries;

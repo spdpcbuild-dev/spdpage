@@ -801,7 +801,14 @@
         "albums": "Albums",
         "photos": "Photos",
         "videos": "Videos",
-        "people": "People"
+        "people": "People",
+        "favorites": "Favorites",
+        "review": "To Review",
+        "places": "Places",
+        "countries": "Countries",
+        "live": "Live Photos",
+        "folders": "Folders",
+        "archived": "Archived"
     },
     "fileflows": {
         "queue": "Queue",
@@ -826,7 +833,14 @@
         "freespace": "Free Space",
         "activeusers": "Active Users",
         "numfiles": "Files",
-        "numshares": "Shared Items"
+        "numshares": "Shared Items",
+        "users": "Users",
+        "activenow": "Active Now",
+        "sharelinks": "Public Links",
+        "openlinks": "Links Without Password",
+        "dbsize": "Database Size",
+        "newversion": "Nextcloud Version",
+        "appupdates": "App Updates"
     },
     "kopia": {
         "status": "Status",

@@ -4,6 +4,8 @@ export const extendedTypes = [
   "jellyfin",
   "emby",
   "immich",
+  "photoprism",
+  "nextcloud",
   "qbittorrent",
   "portainer",
   "sonarr",
@@ -16,7 +18,8 @@ export const extendedTypes = [
 export const hasExtended = (type) => extendedTypes.includes(type);
 
 // Those with a number of rows or photos to choose.
-const counted = ["jellyfin", "emby", "immich"];
+export const hasPhotos = (type) => type === "immich" || type === "photoprism";
+const counted = ["jellyfin", "emby", "immich", "photoprism"];
 export const plexCounts = ["showMovies", "showSeries", "showAlbums"];
 export const hasCount = (type) => counted.includes(type);
 

@@ -21,7 +21,7 @@ import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { depthOf, upFrom } from "../editor-levels";
 import { countOf, isOff, MOST } from "../extended/amounts";
-import { hasCount, hasExtended, hasLists, isExtended, plexCounts } from "../extended/kinds";
+import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
@@ -591,7 +591,7 @@ function WidgetFields({ widget, onChange }) {
       )}
       {extended && hasCount(widget.type) && (
         <Select
-          label={text(widget.type === "immich" ? "countPhotos" : "countRecent")}
+          label={text(hasPhotos(widget.type) ? "countPhotos" : "countRecent")}
           help={text("countAutoHelp")}
           value={String(countOf(widget.values, MOST) ?? "")}
           options={[["", text("countAuto")], ...countsWith(countOf(widget.values, MOST))]}

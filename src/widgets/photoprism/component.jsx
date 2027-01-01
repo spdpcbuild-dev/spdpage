@@ -3,35 +3,35 @@ import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
+import withWidgetFields from "utils/widget-fields";
 
-export default function Component({ service }) {
+const usual = ["albums", "photos", "videos", "people"];
+const all = [...usual, "favorites", "review", "places", "countries", "live", "folders", "archived"];
+
+export default function Component({ service: configured }) {
   const { t } = useTranslation();
 
-  const { widget } = service;
+  const service = withWidgetFields(configured, usual);
 
-  const { data: photoprismData, error: photoprismError } = useWidgetAPI(widget);
+  const { data: photoprismData, error: photoprismError } = useWidgetAPI(service.widget);
 
   if (photoprismError) {
     return <Container service={service} error={photoprismError} />;
   }
 
-  if (!photoprismData) {
-    return (
-      <Container service={service}>
-        <Block label="photoprism.albums" />
-        <Block label="photoprism.photos" />
-        <Block label="photoprism.videos" />
-        <Block label="photoprism.people" />
-      </Container>
-    );
-  }
-
   return (
     <Container service={service}>
-      <Block label="photoprism.albums" value={t("common.number", { value: photoprismData.albums })} />
-      <Block label="photoprism.photos" value={t("common.number", { value: photoprismData.photos })} />
-      <Block label="photoprism.videos" value={t("common.number", { value: photoprismData.videos })} />
-      <Block label="photoprism.people" value={t("common.number", { value: photoprismData.people })} />
+      {all.map((name) => (
+        <Block
+          key={name}
+          label={`photoprism.${name}`}
+          value={
+            photoprismData &&
+            // An older PhotoPrism does not count everything.
+            (Number.isFinite(photoprismData[name]) ? t("common.number", { value: photoprismData[name] }) : null)
+          }
+        />
+      ))}
     </Container>
   );
 }

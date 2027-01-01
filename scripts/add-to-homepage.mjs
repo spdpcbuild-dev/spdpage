@@ -3,7 +3,7 @@
 //   node scripts/add-to-homepage.mjs <folder of the other Homepage> [widgets, none = all]
 //   node scripts/add-to-homepage.mjs ../homepage steam dozzle extended
 //
-// "extended" stands for the extended tiles of Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer,
+// "extended" stands for the extended tiles of Plex, Jellyfin, Emby, qBittorrent, Immich, PhotoPrism, Nextcloud, Portainer,
 // Sonarr, Radarr, Lidarr and Seerr.
 // Made for Homepage 2.11.0. It can be run again; what is already there is not added twice.
 import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";

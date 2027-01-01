@@ -2,7 +2,8 @@
 // The widget itself, its address and its key stay as they are. Everything here only reads.
 
 import { isOff, MOST, PHOTOS } from "./amounts";
-import { episode, forget, image, json, keep, share, two, words } from "./ask";
+import { episode, forget, image, json, keep, mixed, share, two, words } from "./ask";
+import { nextcloud, photoprism } from "./cloud";
 import { lidarr, radarr, seerr, sonarr } from "./library";
 
 import { HOUR, MINUTE, SECOND } from "spdpage/gaming/reader";
@@ -197,13 +198,9 @@ const immich = {
       const found = (Array.isArray(memories) ? memories : [])
         .filter(({ assets, data }) => assets?.length > 0 && data?.year)
         .sort((a, b) => b.data.year - a.data.year);
-      // One photo of each year first, then more of them.
-      const longest = Math.max(0, ...found.map(({ assets }) => assets.length));
-      const mixed = Array.from({ length: Math.min(longest, PHOTOS) }, (_, index) =>
-        found.filter(({ assets }) => assets[index]).map(({ assets, data }) => ({ ...assets[index], year: data.year })),
-      ).flat();
-      if (mixed.length > 0)
-        return { photos: mixed.slice(0, PHOTOS).map(({ id, year, type }) => ({ id, image: id, year, ...film(type) })) };
+      const memory = mixed(found.map(({ assets, data }) => assets.map((asset) => ({ ...asset, year: data.year }))));
+      if (memory.length > 0)
+        return { photos: memory.map(({ id, year, type }) => ({ id, image: id, year, ...film(type) })) };
       const some = await photos(widget, "/search/random", { size: PHOTOS });
       const list = Array.isArray(some) ? some : (some?.assets?.items ?? []);
       return {
@@ -293,6 +290,8 @@ export const readers = {
   jellyfin,
   emby: jellyfin,
   immich,
+  photoprism,
+  nextcloud,
   portainer,
   sonarr,
   radarr,

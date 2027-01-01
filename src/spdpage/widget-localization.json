@@ -1557,12 +1557,12 @@
       "Usa un token di accesso personale di un account con ruolo Admin, preferibilmente un utente di servizio."
     ],
     "nextcloud": [
-      "Use username & password, or the NC-Token key. Information about the token can be found under Settings > System. If both are provided, NC-Token will be used.",
-      "Użyj nazwy użytkownika i hasła lub klucza NC-Token. Informacje o tokenie są w Settings → System. Jeśli podasz oba sposoby, użyty będzie NC-Token.",
-      "Verwende Benutzername und Passwort oder den NC-Token-Schlüssel. Token-Informationen findest du unter Settings → System. Bei beiden Angaben wird NC-Token verwendet.",
-      "Usa usuario y contraseña o la clave NC-Token. La información del token está en Settings → System. Si proporcionas ambos, se usará NC-Token.",
-      "Utilisez le nom d’utilisateur et le mot de passe ou la clé NC-Token. Les informations sont dans Settings → System. Si les deux sont fournis, NC-Token est utilisé.",
-      "Usa nome utente e password oppure la chiave NC-Token. Le informazioni sono in Settings → System. Se fornisci entrambi, verrà usato NC-Token."
+      "Use username & password, or the NC-Token key. Information about the token can be found under Settings > System. If both are provided, NC-Token will be used for the numbers, and the account for the files and the calendar of the extended look: use an app password there.",
+      "Użyj nazwy użytkownika i hasła lub klucza NC-Token. Informacje o tokenie są w Settings → System. Jeśli podasz oba sposoby, NC-Token posłuży do liczb, a konto do plików i kalendarza w rozszerzonym wyglądzie. Podaj wtedy hasło aplikacji.",
+      "Verwende Benutzername und Passwort oder den NC-Token-Schlüssel. Token-Informationen findest du unter Settings → System. Bei beiden Angaben liefert NC-Token die Zahlen und das Konto die Dateien und den Kalender der erweiterten Ansicht. Verwende dafür ein App-Passwort.",
+      "Usa usuario y contraseña o la clave NC-Token. La información del token está en Settings → System. Si proporcionas ambos, NC-Token se usa para los números y la cuenta para los archivos y el calendario de la vista ampliada. Usa ahí una contraseña de aplicación.",
+      "Utilisez le nom d’utilisateur et le mot de passe ou la clé NC-Token. Les informations sont dans Settings → System. Si les deux sont fournis, NC-Token sert aux nombres et le compte aux fichiers et au calendrier de l’affichage étendu. Utilisez-y un mot de passe d’application.",
+      "Usa nome utente e password oppure la chiave NC-Token. Le informazioni sono in Settings → System. Se fornisci entrambi, NC-Token serve per i numeri e l’account per i file e il calendario della vista estesa. Usa lì una password per app."
     ],
     "nextdns": [
       "Api key is found under Account > API, profile ID is found under Setup > Endpoints > ID",

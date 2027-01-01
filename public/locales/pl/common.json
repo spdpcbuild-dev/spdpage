@@ -801,7 +801,14 @@
         "albums": "Albumy",
         "photos": "Zdjęcia",
         "videos": "Pliki wideo",
-        "people": "Ludzie"
+        "people": "Ludzie",
+        "favorites": "Ulubione",
+        "review": "Do przejrzenia",
+        "places": "Miejsca",
+        "countries": "Kraje",
+        "live": "Live Photos",
+        "folders": "Foldery",
+        "archived": "W archiwum"
     },
     "fileflows": {
         "queue": "W kolejce",
@@ -826,7 +833,14 @@
         "freespace": "Wolna przestrzeń",
         "activeusers": "Aktywni użytkownicy",
         "numfiles": "Pliki",
-        "numshares": "Udostępnione elementy"
+        "numshares": "Udostępnione elementy",
+        "users": "Użytkownicy",
+        "activenow": "Aktywni teraz",
+        "sharelinks": "Linki publiczne",
+        "openlinks": "Linki bez hasła",
+        "dbsize": "Rozmiar bazy",
+        "newversion": "Wersja Nextcloud",
+        "appupdates": "Aktualizacje aplikacji"
     },
     "kopia": {
         "status": "Status",

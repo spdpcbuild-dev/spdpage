@@ -28,6 +28,7 @@ export const usual = {
   omada: ["connectedAp", "activeUser", "alerts", "connectedGateways"],
   pangolin: ["sites", "resources", "targets", "traffic"],
   pfsense: ["load", "memory", "temp", "wanStatus"],
+  photoprism: ["albums", "photos", "videos", "people"],
   pihole: ["queries", "blocked", "gravity"],
   psn: ["level", "platinum", "trophies", "plus"],
   qbittorrent: ["leech", "download", "seed", "upload"],

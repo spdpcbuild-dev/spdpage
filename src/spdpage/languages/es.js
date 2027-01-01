@@ -474,6 +474,12 @@ export const text = {
   state_dead: "muerto",
   state_paused: "en pausa",
   state_stopped: "detenido",
+  ext_events: "Próximos eventos",
+  ext_untitled: "Sin título",
+  ext_files: "Últimos cambios en archivos",
+  ext_noFiles: "Sin cambios en archivos",
+  ext_cloudAccount:
+    "Los archivos y el calendario necesitan usuario y contraseña de aplicación. El token solo da los números.",
   ext_key: "La clave fue rechazada.",
   ext_photoKey: "Da a la clave en Immich estos permisos: memory.read, asset.read y asset.view.",
   ext_down: "No llegaron los demás datos.",

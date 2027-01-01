@@ -801,7 +801,14 @@
         "albums": "Alben",
         "photos": "Fotos",
         "videos": "Videos",
-        "people": "Personen"
+        "people": "Personen",
+        "favorites": "Favoriten",
+        "review": "Zu prüfen",
+        "places": "Orte",
+        "countries": "Länder",
+        "live": "Live-Fotos",
+        "folders": "Ordner",
+        "archived": "Archiviert"
     },
     "fileflows": {
         "queue": "Warteschlange",
@@ -826,7 +833,14 @@
         "freespace": "Freier Speicher",
         "activeusers": "Aktive Nutzer",
         "numfiles": "Dateien",
-        "numshares": "Geteilte Elemente"
+        "numshares": "Geteilte Elemente",
+        "users": "Benutzer",
+        "activenow": "Jetzt aktiv",
+        "sharelinks": "Öffentliche Links",
+        "openlinks": "Links ohne Passwort",
+        "dbsize": "Datenbankgröße",
+        "newversion": "Nextcloud-Version",
+        "appupdates": "App-Updates"
     },
     "kopia": {
         "status": "Status",

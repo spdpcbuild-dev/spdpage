@@ -53,4 +53,15 @@ describe("widgets/photoprism/component", () => {
     expectBlockValue(container, "photoprism.videos", 3);
     expectBlockValue(container, "photoprism.people", 4);
   });
+
+  it("shows further counts when they are chosen, and a dash for one that is not known", () => {
+    useWidgetAPI.mockReturnValue({ data: { albums: 1, favorites: 9 }, error: undefined });
+
+    const service = { widget: { type: "photoprism", fields: ["favorites", "review"] } };
+    const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
+
+    expect(container.querySelectorAll(".service-block")).toHaveLength(2);
+    expectBlockValue(container, "photoprism.favorites", 9);
+    expectBlockValue(container, "photoprism.review", "-");
+  });
 });

@@ -3,13 +3,14 @@ import { useTranslation } from "next-i18next/pages";
 import { useLayoutEffect, useRef, useState } from "react";
 import { MdPlayArrow } from "react-icons/md";
 
+import useClock from "../clock";
 import useText from "../text";
 
 import { countOf, ITEMS, MOST, PHOTOS } from "./amounts";
 import { useFull, useSized } from "./full";
 import { fitting, heightFor, rowsFor } from "./gallery";
 import { hasExtended } from "./kinds";
-import { Library, Requests } from "./library-view";
+import { dayOf, Library, Requests } from "./library-view";
 import { Rows } from "./rows";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
@@ -110,7 +111,8 @@ function Photos({ widget }) {
   const full = useFull();
   const data = useExtended(widget, 3_600_000);
   if (!data) return null;
-  if (data.problem) return <p className="gaming-note">{text(data.problem === "key" ? "ext_photoKey" : "ext_down")}</p>;
+  if (data.problem === "key" && widget.type === "immich") return <p className="gaming-note">{text("ext_photoKey")}</p>;
+  if (data.problem) return <Problem reason={data.problem} />;
   if (!data.photos.length) return null;
   const now = new Date().getFullYear();
   return (
@@ -241,11 +243,61 @@ function Environments({ widget }) {
   );
 }
 
+const DAY = 86_400_000;
+
+function Cloud({ widget }) {
+  const text = useText();
+  const { t } = useTranslation();
+  const hours = useClock();
+  const full = useFull();
+  const data = useExtended(widget, 300_000);
+  if (!data) return null;
+  if (data.problem) return <Problem reason={data.problem} />;
+  // The window of a tile opens for everyone, so it does not ask for an account nobody wanted to give.
+  if (!data.account) return full ? null : <p className="gaming-note">{text("ext_cloudAccount")}</p>;
+  const now = new Date();
+  const today = dayOf({ when: now, clock: true });
+  const soon = new Intl.RelativeTimeFormat(text.language, { numeric: "auto" });
+  return (
+    <>
+      <Rows
+        title={text("ext_events")}
+        empty={text("ext_noUpcoming")}
+        rows={data.events.map((item) => {
+          const at = new Date(item.when);
+          return {
+            ...item,
+            name: item.name ?? text("ext_untitled"),
+            note:
+              item.when >= now &&
+              [
+                soon.format(Math.round((dayOf({ when: at, clock: true }) - today) / DAY), "day"),
+                at.toLocaleTimeString(text.language, { hour: "numeric", minute: "2-digit", ...hours }),
+              ].join(" · "),
+            detail: at.toLocaleDateString(text.language, { day: "numeric", month: "short" }),
+          };
+        })}
+      />
+      <Rows
+        title={text("ext_files")}
+        empty={text("ext_noFiles")}
+        usual={full ? undefined : 3}
+        rows={data.files.slice(0, full ? undefined : MOST).map((item) => ({
+          ...item,
+          note: item.when && t("common.relativeDate", { value: item.when }),
+        }))}
+      />
+    </>
+  );
+}
+
 const views = {
   plex: Media,
   jellyfin: Media,
   emby: Media,
   immich: Photos,
+  photoprism: Photos,
+  nextcloud: Cloud,
   qbittorrent: Downloads,
   portainer: Environments,
   sonarr: Library,

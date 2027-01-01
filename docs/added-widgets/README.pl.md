@@ -11,7 +11,7 @@ Dane na zrzutach są zmyślone.
 
 **Grupy:** [Platformy gier](#platformy-gier) · [Multimedia i zdjęcia](#multimedia-i-zdjęcia) · [Sieć i zdalny dostęp](#sieć-i-zdalny-dostęp) · [Serwery, kontenery i kopie](#serwery-kontenery-i-kopie) · [Hosty i dyski](#hosty-i-dyski) · [Sama strona](#sama-strona)
 
-**A–Z:** [Battle.net](battlenet.pl.md) · [Dozzle](dozzle.pl.md) · [GOG](gog.pl.md) · [HBM](hbm.pl.md) · [Hosty z Beszela](../integrations.pl.md#hosty-z-beszela) · [Hosty z Glances](../integrations.pl.md#hosty-z-glances) · [Immich](immich.pl.md) · [Jellyfin / Emby](jellyfin.pl.md) · [League of Legends](riot.pl.md) · [Lidarr](lidarr.pl.md) · [NetMap](netmap.pl.md) · [Nintendo Switch](nintendo.pl.md) · [PlayStation Network](psn.pl.md) · [Plex](plex.pl.md) · [Pogoda po miejscowości](../integrations.pl.md#pogoda-po-miejscowości) · [Portainer](portainer.pl.md) · [Powiadomienia](../integrations.pl.md#powiadomienia) · [qBittorrent](qbittorrent.pl.md) · [Radarr](radarr.pl.md) · [RetroAchievements](retroachievements.pl.md) · [RustDesk](rustdesk.pl.md) · [Seerr](seerr.pl.md) · [Sonarr](sonarr.pl.md) · [Stan dysków (SMART)](../integrations.pl.md#stan-dysków-smart) · [Steam](steam.pl.md) · [Strony dla domowników](../integrations.pl.md#strony-dla-domowników) · [Wargaming](wargaming.pl.md) · [Xbox](xbox.pl.md)
+**A–Z:** [Battle.net](battlenet.pl.md) · [Dozzle](dozzle.pl.md) · [GOG](gog.pl.md) · [HBM](hbm.pl.md) · [Hosty z Beszela](../integrations.pl.md#hosty-z-beszela) · [Hosty z Glances](../integrations.pl.md#hosty-z-glances) · [Immich](immich.pl.md) · [Jellyfin / Emby](jellyfin.pl.md) · [League of Legends](riot.pl.md) · [Lidarr](lidarr.pl.md) · [NetMap](netmap.pl.md) · [Nextcloud](nextcloud.pl.md) · [Nintendo Switch](nintendo.pl.md) · [PhotoPrism](photoprism.pl.md) · [PlayStation Network](psn.pl.md) · [Plex](plex.pl.md) · [Pogoda po miejscowości](../integrations.pl.md#pogoda-po-miejscowości) · [Portainer](portainer.pl.md) · [Powiadomienia](../integrations.pl.md#powiadomienia) · [qBittorrent](qbittorrent.pl.md) · [Radarr](radarr.pl.md) · [RetroAchievements](retroachievements.pl.md) · [RustDesk](rustdesk.pl.md) · [Seerr](seerr.pl.md) · [Sonarr](sonarr.pl.md) · [Stan dysków (SMART)](../integrations.pl.md#stan-dysków-smart) · [Steam](steam.pl.md) · [Strony dla domowników](../integrations.pl.md#strony-dla-domowników) · [Wargaming](wargaming.pl.md) · [Xbox](xbox.pl.md)
 
 ## Platformy gier
 
@@ -29,16 +29,18 @@ Dane na zrzutach są zmyślone.
 
 ## Multimedia i zdjęcia
 
-| Widget                            | Rodzaj             | Co pokazuje                                                 | Czego wymaga | Samym YAML-em w oryginalnym Homepage |
-| --------------------------------- | ------------------ | ----------------------------------------------------------- | ------------ | ------------------------------------ |
-| [Immich](immich.pl.md)            | rozszerzony wygląd | zdjęcia z tego dnia z poprzednich lat                       | klucz API    | częściowo                            |
-| [Jellyfin / Emby](jellyfin.pl.md) | rozszerzony wygląd | co jest odtwarzane, z plakatami i postępem, ostatnio dodane | klucz API    | częściowo                            |
-| [Plex](plex.pl.md)                | rozszerzony wygląd | co jest odtwarzane, z plakatami i postępem, ostatnio dodane | token        | częściowo                            |
-| [qBittorrent](qbittorrent.pl.md)  | rozszerzony wygląd | pobierania z postępem, oczekujące i ukończone               | login        | częściowo                            |
-| [Sonarr](sonarr.pl.md)            | rozszerzony wygląd | pobierania i najbliższe odcinki, z plakatami                | klucz API    | częściowo                            |
-| [Radarr](radarr.pl.md)            | rozszerzony wygląd | pobierania i nadchodzące filmy, z plakatami                 | klucz API    | częściowo                            |
-| [Lidarr](lidarr.pl.md)            | rozszerzony wygląd | pobierania i nadchodzące albumy, z okładkami                | klucz API    | częściowo                            |
-| [Seerr](seerr.pl.md)              | rozszerzony wygląd | prośby czekające na zgodę i ostatnie                        | klucz API    | częściowo                            |
+| Widget                            | Rodzaj             | Co pokazuje                                                 | Czego wymaga           | Samym YAML-em w oryginalnym Homepage |
+| --------------------------------- | ------------------ | ----------------------------------------------------------- | ---------------------- | ------------------------------------ |
+| [Immich](immich.pl.md)            | rozszerzony wygląd | zdjęcia z tego dnia z poprzednich lat                       | klucz API              | częściowo                            |
+| [Jellyfin / Emby](jellyfin.pl.md) | rozszerzony wygląd | co jest odtwarzane, z plakatami i postępem, ostatnio dodane | klucz API              | częściowo                            |
+| [Nextcloud](nextcloud.pl.md)      | rozszerzony wygląd | ostatnie zmiany w plikach i najbliższe wydarzenia           | konto, hasło aplikacji | częściowo                            |
+| [PhotoPrism](photoprism.pl.md)    | rozszerzony wygląd | zdjęcia z tego dnia z poprzednich lat                       | konto                  | częściowo                            |
+| [Plex](plex.pl.md)                | rozszerzony wygląd | co jest odtwarzane, z plakatami i postępem, ostatnio dodane | token                  | częściowo                            |
+| [qBittorrent](qbittorrent.pl.md)  | rozszerzony wygląd | pobierania z postępem, oczekujące i ukończone               | login                  | częściowo                            |
+| [Sonarr](sonarr.pl.md)            | rozszerzony wygląd | pobierania i najbliższe odcinki, z plakatami                | klucz API              | częściowo                            |
+| [Radarr](radarr.pl.md)            | rozszerzony wygląd | pobierania i nadchodzące filmy, z plakatami                 | klucz API              | częściowo                            |
+| [Lidarr](lidarr.pl.md)            | rozszerzony wygląd | pobierania i nadchodzące albumy, z okładkami                | klucz API              | częściowo                            |
+| [Seerr](seerr.pl.md)              | rozszerzony wygląd | prośby czekające na zgodę i ostatnie                        | klucz API              | częściowo                            |
 
 ## Sieć i zdalny dostęp
 
@@ -88,11 +90,12 @@ Obrazki przechodzą przez serwer, więc klucze nigdy nie trafiają do przegląda
 
 ### Multimedia i zdjęcia
 
-| [![Immich](images/immich.pl.webp)](immich.pl.md) | [![Jellyfin / Emby](images/jellyfin.pl.webp)](jellyfin.pl.md)   |
-| ------------------------------------------------ | --------------------------------------------------------------- |
-| [![Plex](images/plex.pl.webp)](plex.pl.md)       | [![qBittorrent](images/qbittorrent.pl.webp)](qbittorrent.pl.md) |
-| [![Sonarr](images/sonarr.pl.webp)](sonarr.pl.md) | [![Radarr](images/radarr.pl.webp)](radarr.pl.md)                |
-| [![Lidarr](images/lidarr.pl.webp)](lidarr.pl.md) | [![Seerr](images/seerr.pl.webp)](seerr.pl.md)                   |
+| [![Immich](images/immich.pl.webp)](immich.pl.md)          | [![Jellyfin / Emby](images/jellyfin.pl.webp)](jellyfin.pl.md)   |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| [![Nextcloud](images/nextcloud.pl.webp)](nextcloud.pl.md) | [![PhotoPrism](images/photoprism.pl.webp)](photoprism.pl.md)    |
+| [![Plex](images/plex.pl.webp)](plex.pl.md)                | [![qBittorrent](images/qbittorrent.pl.webp)](qbittorrent.pl.md) |
+| [![Sonarr](images/sonarr.pl.webp)](sonarr.pl.md)          | [![Radarr](images/radarr.pl.webp)](radarr.pl.md)                |
+| [![Lidarr](images/lidarr.pl.webp)](lidarr.pl.md)          | [![Seerr](images/seerr.pl.webp)](seerr.pl.md)                   |
 
 ### Sieć i zdalny dostęp
 
@@ -142,7 +145,7 @@ cd ../homepage
 docker build -t homepage:widgets .
 ```
 
-`extended` to rozszerzony wygląd Plex, Jellyfin, Emby, qBittorrent, Immich, Portainer, Sonarr, Radarr, Lidarr i Seerr. Potem wpisz `image: homepage:widgets` w swoim pliku compose; konfiguracja zostaje tam, gdzie była. Skrypt został sprawdzony ze źródłami Homepage 2.11.0. W forku, który zmienił te same miejsca, zatrzyma się i poda nazwę pliku.
+`extended` to rozszerzony wygląd Plex, Jellyfin, Emby, qBittorrent, Immich, PhotoPrism, Nextcloud, Portainer, Sonarr, Radarr, Lidarr i Seerr. Potem wpisz `image: homepage:widgets` w swoim pliku compose; konfiguracja zostaje tam, gdzie była. Skrypt został sprawdzony ze źródłami Homepage 2.11.0. W forku, który zmienił te same miejsca, zatrzyma się i poda nazwę pliku.
 
 Nie ma tam formularzy, więc konfigurację wpisuje się ręcznie, jak w przykładach. Kod jest na licencji [GPL-3.0](../../LICENSE), tak jak Homepage: fork, który publikujesz, musi na niej zostać i podawać, skąd pochodzi kod.
 

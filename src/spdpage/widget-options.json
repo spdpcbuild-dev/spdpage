@@ -2604,10 +2604,30 @@
         "example": "password",
         "optional": true,
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
-    "fields": ["cpuload", "memoryusage", "freespace", "activeusers", "numfiles", "numshares"],
-    "help": "Use username & password, or the NC-Token key. Information about the token can be found under Settings > System. If both are provided, NC-Token will be used."
+    "fields": [
+      "cpuload",
+      "memoryusage",
+      "freespace",
+      "activeusers",
+      "numfiles",
+      "numshares",
+      "users",
+      "activenow",
+      "sharelinks",
+      "openlinks",
+      "dbsize",
+      "newversion",
+      "appupdates"
+    ],
+    "help": "Use username & password, or the NC-Token key. Information about the token can be found under Settings > System. If both are provided, NC-Token will be used for the numbers, and the account for the files and the calendar of the extended look: use an app password there."
   },
   "nextdns": {
     "title": "NextDNS",
@@ -3062,9 +3082,27 @@
         "kind": "string",
         "secret": true,
         "note": "required only if using app passwords"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
-    "fields": ["albums", "photos", "videos", "people"],
+    "fields": [
+      "albums",
+      "photos",
+      "videos",
+      "people",
+      "favorites",
+      "review",
+      "places",
+      "countries",
+      "live",
+      "folders",
+      "archived"
+    ],
     "help": "Authentication is possible via app passwords or username/password."
   },
   "pihole": {

@@ -7,7 +7,7 @@ Learn more about [PhotoPrism](https://github.com/photoprism/photoprism).
 
 Authentication is possible via [app passwords](https://docs.photoprism.app/user-guide/settings/account/#apps-and-devices) or username/password.
 
-Allowed fields: `["albums", "photos", "videos", "people"]`.
+Allowed fields: `["albums", "photos", "videos", "people", "favorites", "review", "places", "countries", "live", "folders", "archived"]`. Without `fields` the tile shows the first four.
 
 ```yaml
 widget:
