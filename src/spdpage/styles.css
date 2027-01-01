@@ -2734,6 +2734,16 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   max-width: 100%;
   padding-block: 5px;
 }
+.sp-widget-details {
+  border-top: 1px solid rgb(var(--sp-line));
+  margin: 14px 0;
+  padding-top: 14px;
+}
+.sp-widget-details > h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
 .sp-widget-mode {
   --sp-mode-active: #4bff91;
   margin: 8px 0 12px;

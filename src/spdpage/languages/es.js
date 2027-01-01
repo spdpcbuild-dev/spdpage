@@ -420,7 +420,9 @@ export const text = {
   look_more: "Ampliado: listas e imágenes en el mosaico",
   look_standard: "Vista estándar",
   look_extended: "Vista ampliada",
-  look_moreOn: "El mosaico del panel muestra los detalles seleccionados.",
+  look_additional: "Ajustes adicionales",
+  look_moreOn:
+    "El mosaico muestra los detalles seleccionados permanentemente. Al hacer clic no se abre una vista previa.",
   look_moreOff: "El panel muestra el mosaico compacto. Configura los detalles de la vista previa a continuación.",
   look_standardNoPreview: "La vista previa está desactivada, pero puedes configurar los detalles a continuación.",
   downloadsBy: "Orden de las descargas, de mayor a menor",

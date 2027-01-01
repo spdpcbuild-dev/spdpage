@@ -569,6 +569,25 @@ function WidgetFields({ widget, onChange, identity }) {
 
   return (
     <>
+      {more && (
+        <div className="sp-widget-mode">
+          <button
+            type="button"
+            role="switch"
+            className="sp-switch sp-widget-mode-switch"
+            aria-label={text("look_extended")}
+            aria-checked={extended}
+            onClick={() => set("extended", !extended ? "true" : hasLists(widget.type) ? "false" : "")}
+          >
+            <span className="sp-mode-standard">{text("look_standard")}</span>
+            <i aria-hidden="true" />
+            <span className="sp-mode-extended">{text("look_extended")}</span>
+          </button>
+          <p className="sp-hint">
+            {text(extended ? "look_moreOn" : windowed ? "look_moreOff" : "look_standardNoPreview")}
+          </p>
+        </div>
+      )}
       {(known?.help || known?.link) && (
         <div className="sp-help">
           <b>{text("keyHelp")}</b>
@@ -634,148 +653,6 @@ function WidgetFields({ widget, onChange, identity }) {
           />
         );
       })}
-      {more && (
-        <div className="sp-widget-mode">
-          <button
-            type="button"
-            role="switch"
-            className="sp-switch sp-widget-mode-switch"
-            aria-label={text("look_extended")}
-            aria-checked={extended}
-            onClick={() => set("extended", !extended ? "true" : hasLists(widget.type) ? "false" : "")}
-          >
-            <span className="sp-mode-standard">{text("look_standard")}</span>
-            <i aria-hidden="true" />
-            <span className="sp-mode-extended">{text("look_extended")}</span>
-          </button>
-          <p className="sp-hint">
-            {text(extended ? "look_moreOn" : windowed ? "look_moreOff" : "look_standardNoPreview")}
-          </p>
-        </div>
-      )}
-      {widget.type === "qbittorrent" && (
-        <Select
-          label={text("downloadsBy")}
-          value={widget.values.downloadsBy === "progress" ? "progress" : "speed"}
-          options={["speed", "progress"].map((id) => [id, text(`downloadsBy_${id}`)])}
-          onChange={(next) => set("downloadsBy", next)}
-        />
-      )}
-      {widget.type === "uptimekuma" && (
-        <fieldset>
-          <legend>{text("kumaFilters")}</legend>
-          <Field
-            label={text("kumaGroups")}
-            help={text("kumaFilterHelp")}
-            value={widget.values.kumaGroups ?? ""}
-            onChange={(next) => set("kumaGroups", next)}
-          />
-          <Field
-            label={text("kumaMonitors")}
-            help={text("kumaFilterHelp")}
-            value={widget.values.kumaMonitors ?? ""}
-            onChange={(next) => set("kumaMonitors", next)}
-          />
-          <Select
-            label={text("kumaHistoryCount")}
-            value={String(kumaHistoryCount(widget.values))}
-            options={Array.from({ length: 100 }, (_, i) => [String(i + 1), String(i + 1)])}
-            onChange={(next) => set("kumaHistoryCount", next)}
-          />
-          <div className="sp-checks">
-            {Object.keys(kumaSwitches).map((name) => (
-              <Toggle
-                key={name}
-                checked={kumaEnabled(widget.values, name)}
-                onChange={(next) => set(name, String(next))}
-              >
-                {text(name)}
-              </Toggle>
-            ))}
-          </div>
-        </fieldset>
-      )}
-      {widget.type === "speedtest" && (
-        <Select
-          label={text("countSpeedtests")}
-          help={text("countSpeedtestsHelp")}
-          value={String(speedtestCount(widget.values))}
-          options={Array.from({ length: MOST }, (_, i) => [String(i + 1), String(i + 1)])}
-          onChange={(next) => set("showCount", next)}
-        />
-      )}
-      {hasCount(widget.type) && (
-        <Select
-          label={text(hasPhotos(widget.type) ? "countPhotos" : "countRecent")}
-          help={text("countAutoHelp")}
-          value={String(countOf(widget.values, MOST) ?? "")}
-          options={[["", text("countAuto")], ...countsWith(countOf(widget.values, MOST))]}
-          onChange={(next) => set("showCount", next)}
-        />
-      )}
-      {widget.type === "plex" && (
-        <fieldset>
-          <legend>{text("countPlex")}</legend>
-          <p className="sp-hint">{text("countAutoHelp")}</p>
-          <div className="sp-counts">
-            {plexCounts.map((name) => (
-              <Select
-                key={name}
-                label={text(name)}
-                value={isOff(widget.values[name]) ? "0" : String(countOf(widget.values, MOST, name) ?? "")}
-                options={[
-                  ["", text("countAuto")],
-                  ["0", text("countNone")],
-                  ...countsWith(countOf(widget.values, MOST, name)),
-                ]}
-                onChange={(next) => set(name, next)}
-              />
-            ))}
-          </div>
-        </fieldset>
-      )}
-      {widget.type === "peanut" && (
-        <fieldset>
-          <legend>{peanutLabel(peanutCopy.options, text.language)}</legend>
-          <p className="sp-hint">{peanutLabel(peanutCopy.hint, text.language)}</p>
-          {peanutGroups.map(({ id, label, fields }) => (
-            <div key={id}>
-              <h4>{peanutLabel(label, text.language)}</h4>
-              <div className="sp-checks">
-                {fields.map((field) => (
-                  <Toggle
-                    key={field.id}
-                    checked={selectedPeanutFields(widget.values.peanutDetails).includes(field.id)}
-                    onChange={(next) =>
-                      set("peanutDetails", peanutFieldSelection(widget.values.peanutDetails, field.id, next))
-                    }
-                  >
-                    {peanutLabel(field.label, text.language)}
-                  </Toggle>
-                ))}
-              </div>
-            </div>
-          ))}
-        </fieldset>
-      )}
-      {widget.type === "peanut" && (
-        <fieldset>
-          <legend>{peanutLabel(peanutChartCopy.options, text.language)}</legend>
-          <p className="sp-hint">{peanutLabel(peanutChartCopy.hint, text.language)}</p>
-          <div className="sp-checks">
-            {chartIds.map((id) => (
-              <Toggle
-                key={id}
-                checked={selectedPeanutCharts(widget.values.peanutCharts).includes(id)}
-                onChange={(next) => set("peanutCharts", peanutChartSelection(widget.values.peanutCharts, id, next))}
-              >
-                {peanutLabel(peanutFieldById[id].label, text.language)}
-              </Toggle>
-            ))}
-          </div>
-        </fieldset>
-      )}
-      {widget.type === "netdata" && <NetdataEditor identity={identity} values={widget.values} set={set} />}
       {offered.length > 0 && (
         <fieldset>
           <legend>{text("fields")}</legend>
@@ -797,6 +674,134 @@ function WidgetFields({ widget, onChange, identity }) {
             ))}
           </div>
         </fieldset>
+      )}
+      {more && (
+        <section className="sp-widget-details" aria-label={text("look_additional")}>
+          <h4>{text("look_additional")}</h4>
+          {widget.type === "qbittorrent" && (
+            <Select
+              label={text("downloadsBy")}
+              value={widget.values.downloadsBy === "progress" ? "progress" : "speed"}
+              options={["speed", "progress"].map((id) => [id, text(`downloadsBy_${id}`)])}
+              onChange={(next) => set("downloadsBy", next)}
+            />
+          )}
+          {widget.type === "uptimekuma" && (
+            <fieldset>
+              <legend>{text("kumaFilters")}</legend>
+              <Field
+                label={text("kumaGroups")}
+                help={text("kumaFilterHelp")}
+                value={widget.values.kumaGroups ?? ""}
+                onChange={(next) => set("kumaGroups", next)}
+              />
+              <Field
+                label={text("kumaMonitors")}
+                help={text("kumaFilterHelp")}
+                value={widget.values.kumaMonitors ?? ""}
+                onChange={(next) => set("kumaMonitors", next)}
+              />
+              <Select
+                label={text("kumaHistoryCount")}
+                value={String(kumaHistoryCount(widget.values))}
+                options={Array.from({ length: 100 }, (_, i) => [String(i + 1), String(i + 1)])}
+                onChange={(next) => set("kumaHistoryCount", next)}
+              />
+              <div className="sp-checks">
+                {Object.keys(kumaSwitches).map((name) => (
+                  <Toggle
+                    key={name}
+                    checked={kumaEnabled(widget.values, name)}
+                    onChange={(next) => set(name, String(next))}
+                  >
+                    {text(name)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {widget.type === "speedtest" && (
+            <Select
+              label={text("countSpeedtests")}
+              help={text("countSpeedtestsHelp")}
+              value={String(speedtestCount(widget.values))}
+              options={Array.from({ length: MOST }, (_, i) => [String(i + 1), String(i + 1)])}
+              onChange={(next) => set("showCount", next)}
+            />
+          )}
+          {hasCount(widget.type) && (
+            <Select
+              label={text(hasPhotos(widget.type) ? "countPhotos" : "countRecent")}
+              help={text("countAutoHelp")}
+              value={String(countOf(widget.values, MOST) ?? "")}
+              options={[["", text("countAuto")], ...countsWith(countOf(widget.values, MOST))]}
+              onChange={(next) => set("showCount", next)}
+            />
+          )}
+          {widget.type === "plex" && (
+            <fieldset>
+              <legend>{text("countPlex")}</legend>
+              <p className="sp-hint">{text("countAutoHelp")}</p>
+              <div className="sp-counts">
+                {plexCounts.map((name) => (
+                  <Select
+                    key={name}
+                    label={text(name)}
+                    value={isOff(widget.values[name]) ? "0" : String(countOf(widget.values, MOST, name) ?? "")}
+                    options={[
+                      ["", text("countAuto")],
+                      ["0", text("countNone")],
+                      ...countsWith(countOf(widget.values, MOST, name)),
+                    ]}
+                    onChange={(next) => set(name, next)}
+                  />
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {widget.type === "peanut" && (
+            <fieldset>
+              <legend>{peanutLabel(peanutCopy.options, text.language)}</legend>
+              <p className="sp-hint">{peanutLabel(peanutCopy.hint, text.language)}</p>
+              {peanutGroups.map(({ id, label, fields }) => (
+                <div key={id}>
+                  <h4>{peanutLabel(label, text.language)}</h4>
+                  <div className="sp-checks">
+                    {fields.map((field) => (
+                      <Toggle
+                        key={field.id}
+                        checked={selectedPeanutFields(widget.values.peanutDetails).includes(field.id)}
+                        onChange={(next) =>
+                          set("peanutDetails", peanutFieldSelection(widget.values.peanutDetails, field.id, next))
+                        }
+                      >
+                        {peanutLabel(field.label, text.language)}
+                      </Toggle>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </fieldset>
+          )}
+          {widget.type === "peanut" && (
+            <fieldset>
+              <legend>{peanutLabel(peanutChartCopy.options, text.language)}</legend>
+              <p className="sp-hint">{peanutLabel(peanutChartCopy.hint, text.language)}</p>
+              <div className="sp-checks">
+                {chartIds.map((id) => (
+                  <Toggle
+                    key={id}
+                    checked={selectedPeanutCharts(widget.values.peanutCharts).includes(id)}
+                    onChange={(next) => set("peanutCharts", peanutChartSelection(widget.values.peanutCharts, id, next))}
+                  >
+                    {peanutLabel(peanutFieldById[id].label, text.language)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {widget.type === "netdata" && <NetdataEditor identity={identity} values={widget.values} set={set} />}
+        </section>
       )}
       <TextArea
         label={text("moreWidget")}

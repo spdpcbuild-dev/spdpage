@@ -22,7 +22,7 @@ it("offers every whole number 1–10 for the extended Speedtest Tracker", () => 
       widget: {
         type: "speedtest",
         values: { url: "https://service.test/", version: "2", extended: "false", showCount: "3" },
-        fields: undefined,
+        fields: null,
         extra: "",
       },
     },
@@ -46,10 +46,16 @@ it("offers every whole number 1–10 for the extended Speedtest Tracker", () => 
   const field = screen.getByLabelText("Liczba ostatnich pomiarów");
   expect([...field.options].map((option) => option.value)).toEqual(Array.from({ length: 10 }, (_, i) => String(i + 1)));
   expect(field.value).toBe("3");
+  const extra = screen.getByRole("region", { name: "Ustawienia dodatkowe" });
+  const standard = screen.getByRole("group", { name: "Pokazywane dane" });
+  expect(extra).toContainElement(field);
+  expect(standard).not.toContainElement(field);
+  expect(standard.compareDocumentPosition(extra) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   fireEvent.change(field, { target: { value: "9" } });
   expect(field.value).toBe("9");
   const mode = screen.getByRole("switch", { name: "Widok rozszerzony" });
   expect(screen.getByText("Widok standardowy")).toBeInTheDocument();
+  expect(mode.compareDocumentPosition(standard) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(mode).toHaveAttribute("aria-checked", "false");
   fireEvent.click(mode);
   expect(mode).toHaveAttribute("aria-checked", "true");

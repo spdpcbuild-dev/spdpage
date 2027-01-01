@@ -418,7 +418,8 @@ export const en = {
   look_more: "Extended: lists and pictures on the tile",
   look_standard: "Standard view",
   look_extended: "Extended view",
-  look_moreOn: "The dashboard shows the tile with its selected details.",
+  look_additional: "Additional settings",
+  look_moreOn: "The dashboard permanently shows the selected details. Clicking the tile no longer opens a preview.",
   look_moreOff:
     "The dashboard shows the compact tile. Configure extended details below for the preview; open it by pointing or clicking outside the link.",
   look_standardNoPreview:
@@ -1356,7 +1357,8 @@ export const pl = {
   look_more: "Rozszerzony: listy i obrazki na kaflu",
   look_standard: "Widok standardowy",
   look_extended: "Widok rozszerzony",
-  look_moreOn: "Kafel na pulpicie pokazuje wybrane szczegóły.",
+  look_additional: "Ustawienia dodatkowe",
+  look_moreOn: "Kafel na pulpicie stale pokazuje wybrane szczegóły. Kliknięcie kafla nie otwiera już podglądu.",
   look_moreOff:
     "Na pulpicie jest widok podstawowy. Poniżej ustawisz szczegóły podglądu, który otwiera się po najechaniu lub kliknięciu poza linkiem.",
   look_standardNoPreview:
