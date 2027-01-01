@@ -78,6 +78,30 @@ export const metricFields = {
     downloadCount: number,
   }),
   rutorrent: make("rutorrent", { active: number, ...transfer }),
+  syncthing: make("syncthing", { synced: percent, connected: number, errors: number, storage: "common.bbytes" }),
+  argocd: make("argocd", {
+    apps: number,
+    synced: number,
+    outOfSync: number,
+    healthy: number,
+    progressing: number,
+    degraded: number,
+    suspended: number,
+    missing: number,
+  }),
+  watchtower: make("watchtower", {
+    containers_scanned: number,
+    containers_updated: number,
+    containers_failed: number,
+  }),
+  zabbix: make("zabbix", {
+    warning: number,
+    disaster: number,
+    unclassified: number,
+    information: number,
+    average: number,
+    high: number,
+  }),
 };
 
 export const hasMetricHistory = (type) => Object.hasOwn(metricFields, type);

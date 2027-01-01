@@ -2837,7 +2837,23 @@ html:is(.light, .scheme-light) .sp-widget-mode {
   flex: none;
 }
 .sp-group-edit {
+  display: inline-flex;
+  align-items: center;
   flex: none;
+  gap: 5px;
+  min-height: 44px;
+  padding-inline: 5px;
+  color: rgb(var(--sp-ink));
+  border-radius: 6px;
+  font-size: 13px;
+}
+.sp-group-edit:hover {
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-group-edit svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
 }
 .sp-group-order {
   justify-content: center;

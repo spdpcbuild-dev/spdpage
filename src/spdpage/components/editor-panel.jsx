@@ -246,7 +246,7 @@ function Groups({ kind, page }) {
             </button>
             <button
               type="button"
-              className="sp-button sp-group-edit"
+              className="sp-group-edit"
               aria-label={`${text("groupLook")}: ${group.name}`}
               title={text("groupLook")}
               onClick={() => go({ page: "group", kind, entry: group })}

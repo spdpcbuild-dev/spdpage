@@ -24,7 +24,7 @@ export default function Component({ service: configuredService }) {
     return <Container service={service} error={zabbixError} />;
   }
 
-  if (!zabbixData) {
+  if (!Array.isArray(zabbixData)) {
     return (
       <Container service={service}>
         <Block label="zabbix.unclassified" />
@@ -37,21 +37,48 @@ export default function Component({ service: configuredService }) {
     );
   }
 
-  const unclassified = zabbixData.filter((item) => item.priority === PriorityUnclassified).length;
-  const information = zabbixData.filter((item) => item.priority === PriorityInformation).length;
-  const warning = zabbixData.filter((item) => item.priority === PriorityWarning).length;
-  const average = zabbixData.filter((item) => item.priority === PriorityAverage).length;
-  const high = zabbixData.filter((item) => item.priority === PriorityHigh).length;
-  const disaster = zabbixData.filter((item) => item.priority === PriorityDisaster).length;
+  const validPriorities = zabbixData.every(
+    (item) => typeof item?.priority === "string" && /^[0-5]$/.test(item.priority),
+  );
+  const unclassified = zabbixData.filter((item) => item?.priority === PriorityUnclassified).length;
+  const information = zabbixData.filter((item) => item?.priority === PriorityInformation).length;
+  const warning = zabbixData.filter((item) => item?.priority === PriorityWarning).length;
+  const average = zabbixData.filter((item) => item?.priority === PriorityAverage).length;
+  const high = zabbixData.filter((item) => item?.priority === PriorityHigh).length;
+  const disaster = zabbixData.filter((item) => item?.priority === PriorityDisaster).length;
 
   return (
     <Container service={service}>
-      <Block label="zabbix.unclassified" value={t("common.number", { value: unclassified })} />
-      <Block label="zabbix.information" value={t("common.number", { value: information })} />
-      <Block label="zabbix.warning" value={t("common.number", { value: warning })} />
-      <Block label="zabbix.average" value={t("common.number", { value: average })} />
-      <Block label="zabbix.high" value={t("common.number", { value: high })} />
-      <Block label="zabbix.disaster" value={t("common.number", { value: disaster })} />
+      <Block
+        label="zabbix.unclassified"
+        metricRaw={validPriorities ? unclassified : null}
+        value={t("common.number", { value: unclassified })}
+      />
+      <Block
+        label="zabbix.information"
+        metricRaw={validPriorities ? information : null}
+        value={t("common.number", { value: information })}
+      />
+      <Block
+        label="zabbix.warning"
+        metricRaw={validPriorities ? warning : null}
+        value={t("common.number", { value: warning })}
+      />
+      <Block
+        label="zabbix.average"
+        metricRaw={validPriorities ? average : null}
+        value={t("common.number", { value: average })}
+      />
+      <Block
+        label="zabbix.high"
+        metricRaw={validPriorities ? high : null}
+        value={t("common.number", { value: high })}
+      />
+      <Block
+        label="zabbix.disaster"
+        metricRaw={validPriorities ? disaster : null}
+        value={t("common.number", { value: disaster })}
+      />
     </Container>
   );
 }
