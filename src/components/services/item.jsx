@@ -17,8 +17,8 @@ import SiteMonitor from "./site-monitor";
 import Status from "./status";
 import Widget from "./widget";
 
-import { isExtended } from "spdpage/extended/kinds";
 import { BasicContext } from "spdpage/extended/full";
+import { hasLists, isExtended } from "spdpage/extended/kinds";
 import { useTileState } from "spdpage/uptime";
 
 export default function Item({ service, groupName, useEqualHeights, displayName, extras = false }) {
@@ -214,7 +214,10 @@ export default function Item({ service, groupName, useEqualHeights, displayName,
         <TileState group={groupName} name={service.name} uptime={uptime} update={update} />
         {preview.parts}
         {service.widgets.map((widget) => (
-          <BasicContext.Provider value={preview.basic && !isExtended(widget)} key={widget.index}>
+          <BasicContext.Provider
+            value={(preview.basic || (active && extras && hasLists(widget.type))) && !isExtended(widget)}
+            key={widget.index}
+          >
             <Widget widget={widget} service={service} />
           </BasicContext.Provider>
         ))}

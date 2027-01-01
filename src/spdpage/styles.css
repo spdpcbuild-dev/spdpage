@@ -2734,6 +2734,42 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   max-width: 100%;
   padding-block: 5px;
 }
+.sp-widget-mode {
+  --sp-mode-active: #4bff91;
+  margin: 8px 0 12px;
+  padding: 8px clamp(8px, 2vw, 16px);
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 8px;
+  background: rgb(var(--sp-tile));
+}
+html:is(.light, .scheme-light) .sp-widget-mode {
+  --sp-mode-active: #087a37;
+}
+.sp-panel .sp-widget-mode-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  width: 100%;
+  gap: clamp(6px, 2vw, 14px);
+  color: rgb(var(--sp-muted));
+  text-align: center;
+}
+.sp-widget-mode-switch .sp-mode-standard {
+  text-align: right;
+}
+.sp-widget-mode-switch .sp-mode-extended {
+  text-align: left;
+}
+.sp-widget-mode-switch[aria-checked="false"] .sp-mode-standard,
+.sp-widget-mode-switch[aria-checked="true"] .sp-mode-extended {
+  color: var(--sp-mode-active);
+  font-weight: 700;
+}
+.sp-widget-mode-switch[aria-checked="true"] i {
+  background: #16834a;
+}
+.sp-widget-mode .sp-hint {
+  margin: 4px 0 0;
+}
 .sp-panel .sp-switch:disabled {
   color: rgb(var(--sp-muted));
   cursor: not-allowed;

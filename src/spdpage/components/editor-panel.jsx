@@ -601,14 +601,22 @@ function WidgetFields({ widget, onChange, identity }) {
         );
       })}
       {more && (
-        <div>
-          <Toggle
-            checked={extended}
-            onChange={(next) => set("extended", next ? "true" : hasLists(widget.type) ? "false" : "")}
+        <div className="sp-widget-mode">
+          <button
+            type="button"
+            role="switch"
+            className="sp-switch sp-widget-mode-switch"
+            aria-label={text("look_extended")}
+            aria-checked={extended}
+            onClick={() => set("extended", !extended ? "true" : hasLists(widget.type) ? "false" : "")}
           >
-            {text("look_more")}
-          </Toggle>
-          <p className="sp-hint">{text(extended || !windowed ? "look_moreOn" : "look_moreOff")}</p>
+            <span className="sp-mode-standard">{text("look_standard")}</span>
+            <i aria-hidden="true" />
+            <span className="sp-mode-extended">{text("look_extended")}</span>
+          </button>
+          <p className="sp-hint">
+            {text(extended ? "look_moreOn" : windowed ? "look_moreOff" : "look_standardNoPreview")}
+          </p>
         </div>
       )}
       {widget.type === "qbittorrent" && (
