@@ -6,7 +6,7 @@ const { getServiceWidget, validateWidgetData, logger, wsState } = vi.hoisted(() 
   getServiceWidget: vi.fn(),
   validateWidgetData: vi.fn(() => true),
   logger: { debug: vi.fn(), error: vi.fn(), warn: vi.fn() },
-  wsState: { unreachable: false, sockets: [] },
+  wsState: { unreachable: false, sockets: [], diskResult: null, diskError: null },
 }));
 
 vi.mock("utils/logger", () => ({
@@ -27,6 +27,7 @@ vi.mock("widgets/widgets", () => ({
       wsAPI: "{url}/websocket",
       mappings: {
         stats: { endpoint: "stats", wsMethod: "system.info" },
+        disks: { endpoint: "disk", wsMethod: "disk.query" },
       },
     },
   },
@@ -73,10 +74,18 @@ vi.mock("ws", () => {
       if (msg.method === "system.info") {
         result = { ok: true };
       }
+      if (msg.method === "disk.query") result = wsState.diskResult;
       queueMicrotask(() => {
         const set = this._handlers.get("message");
         if (!set) return;
-        set.forEach((cb) => cb(JSON.stringify({ id: msg.id, result })));
+        set.forEach((cb) =>
+          cb(
+            JSON.stringify({
+              id: msg.id,
+              ...(msg.method === "disk.query" && wsState.diskError ? { error: wsState.diskError } : { result }),
+            }),
+          ),
+        );
       });
     }
     close() {
@@ -99,6 +108,8 @@ describe("widgets/truenas/proxy", () => {
     validateWidgetData.mockReturnValue(true);
     wsState.unreachable = false;
     wsState.sockets.length = 0;
+    wsState.diskResult = null;
+    wsState.diskError = null;
   });
 
   it("uses websocket calls for v2+ and returns JSON result", async () => {
@@ -119,6 +130,25 @@ describe("widgets/truenas/proxy", () => {
     const [ws] = wsState.sockets;
     expect(ws.closed).toBe(true);
     expect(ws.terminated).toBe(false);
+  });
+
+  it("rejects malformed or failed disk queries without logging or returning upstream secrets", async () => {
+    getServiceWidget.mockResolvedValue({ type: "truenas", url: "http://tn", version: 2, key: "apikey" });
+    const req = { query: { group: "g", service: "svc", endpoint: "disk", index: "0" } };
+    wsState.diskResult = { serial: "SECRET_DISK", path: "/private/raw" };
+    const malformed = createMockRes();
+    await truenasProxyHandler(req, malformed, vi.fn());
+    expect(malformed.statusCode).toBe(502);
+    expect(malformed.body).toEqual({ error: "Invalid disk details" });
+    expect(validateWidgetData).not.toHaveBeenCalled();
+    wsState.diskError = { message: "SECRET_DISK /private/raw" };
+    const failed = createMockRes();
+    await truenasProxyHandler(req, failed, vi.fn());
+    expect(failed.statusCode).toBe(502);
+    expect(failed.body).toEqual({ error: "Disk details unavailable" });
+    expect(JSON.stringify([logger.error.mock.calls, logger.debug.mock.calls, logger.warn.mock.calls])).not.toContain(
+      "SECRET_DISK",
+    );
   });
 
   it("does not throw when the socket errors after the open wait times out", async () => {

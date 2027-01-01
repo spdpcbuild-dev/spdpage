@@ -21,6 +21,7 @@ export default function Component({ service: configuredService }) {
         <Block
           key={field}
           label={`hbm.${field}`}
+          metricRaw={Number.isSafeInteger(data?.[field]) && data[field] >= 0 ? data[field] : null}
           // an older HBM does not send every number
           value={data && (data[field] === undefined ? "-" : t("common.number", { value: data[field] }))}
         />

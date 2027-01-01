@@ -21,6 +21,15 @@ export const metricFields = {
     gross_percent_max: percent,
   }),
   sparkyfitness: make("sparkyfitness", { eaten: number, burned: number, remaining: number, steps: number }),
+  hbm: make("hbm", {
+    passed: number,
+    warning: number,
+    failed: number,
+    alarms: number,
+    hosts: number,
+    queued: number,
+    schedules: number,
+  }),
   homebox: make("homebox", {
     items: number,
     totalWithWarranty: number,

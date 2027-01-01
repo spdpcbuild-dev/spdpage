@@ -327,6 +327,10 @@ describe("utils/config/service-helpers", () => {
     expect(svc.weight).toBe(0);
     expect(svc.widgets).toHaveLength(4);
 
+    expect(
+      svc.widgets.every(({ configurationRevision, connectionRevision }) => configurationRevision && connectionRevision),
+    ).toBe(true);
+
     // The last widget is the appended `widget` entry; it should carry service metadata.
     const glancesWidget = svc.widgets[3];
     expect(glancesWidget.type).toBe("glances");
@@ -657,6 +661,7 @@ describe("utils/config/service-helpers", () => {
 
     expect(await mod.default("G", "S", -1)).toEqual({ id: "single" });
     expect(await mod.default("G", "S", "1")).toEqual({ id: "w1" });
+    expect(await mod.default("G", "S", "2")).toEqual({ id: "single" });
   });
 
   it("servicesFromDocker maps homepage labels to groups, filters instance-scoped labels, and parses widget version", async () => {

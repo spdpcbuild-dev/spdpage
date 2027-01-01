@@ -28,6 +28,17 @@ Domyślnie widać kopie udane (`passed`), z ostrzeżeniem (`warning`) i nieudane
 
 **Gdy nie działa:** `url` to adres samego HBM, bez `/api`. Błąd 401 oznacza zły albo unieważniony klucz: wygeneruj nowy.
 
+## Opcjonalna historia obserwowanych parametrów
+
+Widok standardowy jest domyślny. W edytorze wybierz widok rozszerzony i włącz osobno dowolny z siedmiu wykresów: udane, ostrzeżenia, nieudane, alarmy, hosty, kolejka i harmonogramy. Pola kompaktowe pozostają niezależne, a układ 4+3 pozostaje zachowany po wybraniu wszystkich siedmiu liczników.
+
+```yaml
+extended: true
+metricHistory: hbm.passed,hbm.failed,hbm.queued
+```
+
+Wykres wykorzystuje wyłącznie istniejącą odpowiedź `/api/widget/homepage` i obserwowane zmiany w otwartej sesji przeglądarki. Nie wykonuje dodatkowych zapytań, nie pobiera historii zadań, hostów ani plików i nie uruchamia kopii ani odtwarzania. Brakujące liczniki ze starszych wersji HBM pozostają niedostępne, a rzeczywiste zero jest poprawnym odczytem. Wyniki kopii są zbiorczymi licznikami dla zakresu dni skonfigurowanego w HBM, nie historią poszczególnych zadań. Odświeżenie strony lub wyłączenie wykresu kończy historię sesji. Zobacz [historię obserwowanych parametrów](../metric-history.pl.md).
+
 ## W oryginalnym Homepage
 
 Te same cztery liczby przez widget `customapi`:

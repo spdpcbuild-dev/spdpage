@@ -14,8 +14,8 @@ import {
 
 describe("audited metric chart selection", () => {
   it("only enables listed, separately reviewed widgets, leaving existing extended widgets alone", () => {
-    expect(Object.keys(metricFields)).toHaveLength(81);
-    expect(Object.values(metricFields).reduce((sum, fields) => sum + Object.keys(fields).length, 0)).toBe(293);
+    expect(Object.keys(metricFields)).toHaveLength(82);
+    expect(Object.values(metricFields).reduce((sum, fields) => sum + Object.keys(fields).length, 0)).toBe(300);
     for (const type of Object.keys(metricFields)) {
       expect(hasExtended(type)).toBe(true);
       if (!["truenas", "paperlessngx", "changedetectionio", "miniflux"].includes(type))

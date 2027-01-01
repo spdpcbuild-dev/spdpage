@@ -47,6 +47,10 @@ describe("utils/proxy/api-helpers", () => {
 
     const withoutEndpoint = getURLSearchParams(widget);
     expect(withoutEndpoint.get("endpoint")).toBeNull();
+    expect(withoutEndpoint.has("revision")).toBe(false);
+    expect(getURLSearchParams({ ...widget, configurationRevision: "opaque-revision" }).get("revision")).toBe(
+      "opaque-revision",
+    );
   });
 
   it("formatProxyUrl builds expected proxy URL and encodes query params", () => {

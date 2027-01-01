@@ -22,6 +22,7 @@ export default function Widget({ widget, service }) {
     ) {
       // Reset readings when the configured target changes; chart toggles do not reset other series.
       const identity = JSON.stringify([
+        widget.connectionRevision,
         widget.type,
         widget.service_group,
         widget.service_name,
@@ -59,7 +60,7 @@ export default function Widget({ widget, service }) {
       );
     }
     return (
-      <ErrorBoundary>
+      <ErrorBoundary key={widget.connectionRevision}>
         <ServiceWidget service={fullService} />
         {widget.extended && hasSpecializedExtended(widget.type) && <Extended widget={widget} />}
       </ErrorBoundary>

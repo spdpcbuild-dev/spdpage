@@ -2,16 +2,21 @@ import { netdataCatalog, netdataHosts, netdataSeries, netdataSummary } from "spd
 import { ReaderError } from "spdpage/gaming/reader";
 import { withAuth } from "utils/auth";
 import getServiceWidget from "utils/config/service-helpers";
+import { revisionMatches } from "utils/config/widget-revision";
 
 export async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).end();
-  const { group, service, index, mode, host, chart, history, reading, period } = req.query;
+  const { group, service, index, mode, host, chart, history, reading, period, revision } = req.query;
   if (
     [group, service, mode].some((value) => typeof value !== "string") ||
     (index !== undefined && (typeof index !== "string" || !/^-?\d+$/.test(index)))
   )
     return res.status(400).end();
   const widget = await getServiceWidget(group, service, index);
+  if (!revisionMatches(widget, group, service, index, revision)) {
+    res.setHeader("Cache-Control", "private, no-store");
+    return res.status(409).end();
+  }
   if (widget?.type !== "netdata") return res.status(404).end();
   res.setHeader("Cache-Control", "no-store");
   try {

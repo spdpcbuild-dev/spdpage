@@ -28,6 +28,17 @@ Shown by default: `passed`, `warning` and `failed` backups over the number of da
 
 **When it does not work:** `url` is the address of HBM itself, without `/api`. Error 401 means a wrong or revoked key: generate a new one.
 
+## Optional observed metric history
+
+Standard view is the default. In the editor, choose extended view and switch any of seven charts independently: successful, warning, failed, alarms, hosts, queued and schedules. The compact fields remain independent and the 4+3 layout stays unchanged when all seven compact counters are selected.
+
+```yaml
+extended: true
+metricHistory: hbm.passed,hbm.failed,hbm.queued
+```
+
+Charts use only the existing `/api/widget/homepage` response and value changes observed during the open browser session. They perform no extra API requests, retrieve no per-job history, host names or file names, and cannot start backups or restores. Missing counters from an older HBM remain unavailable; a reported zero is a valid observation. Backup outcomes are aggregate counters over the number of days configured in HBM, not individual job history. Reloading the page or switching off a chart ends its session history. See [observed metric history](../metric-history.md).
+
 ## In the original Homepage
 
 The same four numbers, with the `customapi` widget:

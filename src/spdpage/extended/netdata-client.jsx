@@ -8,6 +8,7 @@ export function netdataAddress(widget, mode, parameters = {}) {
     ...(widget.index != null ? { index: widget.index } : {}),
     mode,
     ...parameters,
+    ...(widget.configurationRevision && { revision: widget.configurationRevision }),
   })}`;
 }
 export function useNetdata(widget, mode, parameters = {}, refreshInterval = 0) {

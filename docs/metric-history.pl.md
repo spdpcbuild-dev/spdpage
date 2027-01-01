@@ -87,16 +87,41 @@ Ustaw `metricHistory: none`, aby wyłączyć wszystkie wykresy i zachować widok
 | Trilium | liczba aktywnych notatek i rozmiar bazy (nie wersja) |
 | Vikunja | liczba projektów i bieżące zbiorcze liczniki zadań, bez tytułów zadań |
 | HDHomeRun | liczby kanałów i kanałów HD, siła i jakość sygnału oraz jakość symboli wybranego tunera (%) |
+| Homebox | liczby przedmiotów, gwarancji, lokalizacji, etykiet i użytkowników |
+| Mealie | liczby przepisów, kategorii, tagów i użytkowników |
+| Paperless-ngx | liczby dokumentów w skrzynce i wszystkich dokumentów |
+| Plant-it | liczby roślin, zdarzeń, zdjęć i gatunków |
+| ChangeDetection.io | liczby obserwowanych i zmienionych pozycji |
+| FreshRSS | liczby nieprzeczytanych wpisów i subskrypcji |
+| Miniflux | liczby nieprzeczytanych i przeczytanych wpisów |
+| GameDig | gracze, opóźnienie, maksymalna liczba graczy i boty |
+| Minecraft | gracze i opóźnienie |
+| Mastodon | liczby użytkowników, wpisów i domen instancji |
+| Azure DevOps | liczby wszystkich, własnych i zaakceptowanych pull requestów |
+| GitLab | projekty, scalenia, zgłoszenia i grupy |
+| HBM | siedem ograniczonych zbiorczych liczników homepage: udane, ostrzeżenia, nieudane, alarmy, hosty, kolejka, harmonogramy |
+
+| LubeLogger | liczniki pojazdów, rejestrów i przypomnień (opt-in) |
+| Tandoor | przepisy, słowa kluczowe i użytkownicy |
+| Wallos | licznik aktywnych subskrypcji (opt-in) |
+| Ghostfolio | wyłącznie istniejące procentowe wyniki okresów (opt-in) |
+| SparkyFitness | wyłącznie istniejące kalorie i kroki (opt-in) |
+| Dispatcharr | agregaty transmisji, kanałów, klientów i bitrate |
+| Tracearr | agregaty transmisji, transkodowania, odtworzeń i bitrate |
+| xTeVe | istniejące liczniki transmisji |
+| YourSpotify | istniejące agregaty utworów, czasu i artystów (opt-in) |
 
 ## Zakres i ograniczenia
 
-- Są to 228 pól wykresów dla 60 typów widgetów, bez zmian zapytań do usług i układu kompaktowego. OctoPrint zachowuje teraz prawidłowy odczyt 0°C lub 0% zamiast traktować go jako brak danych. Istniejące dedykowane widoki rozszerzone (np. Netdata, PeaNUT i Uptime Kuma) działają niezależnie.
+- Są to 300 pól wykresów dla 82 typów runtime, bez zmian zapytań do usług i układu kompaktowego. OctoPrint zachowuje teraz prawidłowy odczyt 0°C lub 0% zamiast traktować go jako brak danych. Istniejące dedykowane widoki rozszerzone (np. Netdata, PeaNUT i Uptime Kuma) działają niezależnie.
 - Wykresy pokazują wyłącznie skończone, jawnie liczbowe odczyty już dostarczone do widgetu. Sformatowane ciągi znaków, wartości logiczne, nieobsługiwane pola, identyfikatory kont i dane dostępowe nie są przekształcane w dane wykresu. Brak odczytu nie jest zastępowany zerem.
 - Tylko zaznaczony wykres zapisuje obserwowane zmiany wartości, maksymalnie 120 zmian lub znaczników niedostępności na pole. Powtórzenie identycznej wartości nie jest nową obserwacją. Czas oznacza moment obserwacji w przeglądarce, **nie** historyczny znacznik czasu z API. Wykres może rozpocząć się od jednego rzeczywistego punktu i ma przerwy w okresach niedostępności odczytów. Nie zastępuje bazy monitoringu z próbkowaniem czasu.
-- Historia pozostaje lokalna dla otwartego widoku rozszerzonego. Zamknięcie widoku, odświeżenie strony lub wyłączenie wykresu usuwa jego obserwacje. Pulpit i okno szczegółów są niezależne. Po zmianie ustawień połączenia z usługą otwórz widok ponownie, aby rozpocząć nową historię dla tego źródła.
+- Historia pozostaje lokalna dla otwartego widoku rozszerzonego. Zamknięcie widoku, odświeżenie strony lub wyłączenie wykresu usuwa jego obserwacje. Pulpit i okno szczegółów są niezależne. Zmiana połączenia lub konta widgetu automatycznie rozpoczyna nową historię po zapisaniu. Nieprzezroczyste identyfikatory rewizji konfiguracji wydawane przez serwer izolują pamięć odczytów i odrzucają nieaktualne żądania; nie zawierają czytelnych adresów ani danych dostępowych. Zmiana wyboru wykresów nie usuwa historii pozostałych wykresów.
 - Bez dodatkowego odpytywania, ciasteczek, pamięci lokalnej, zapisu na serwerze i rejestrowania przy zamkniętej stronie. Częstotliwość odświeżania pozostaje taka jak w kompaktowym widgecie. Jeśli opcja widgetu całkowicie pomija pole (np. opcjonalny odczyt dysku pfSense), włącz odpowiednie pole, aby otrzymać pomiary. FRITZ!Box wymaga włączonego przynajmniej jednego pola z danej grupy SOAP (np. odebrane bajty aktywują grupę transferu). Ścisłe, nieujemne liczby całkowite z protokołu SOAP są typowane przez istniejący proxy FRITZ!Box; niejednoznaczne, lokalizowane ciągi znaków z liczbami celowo pozostają niedostępne.
 - Funkcja historii obserwowanych parametrów jest częścią SPDpage, a nie samodzielnego dodatku do Homepage.
 
 Dane z kolejki Unmanic mogą pojawić się jako pojedynczy punkt, ponieważ istniejący widget odczytuje tę kolejkę przy otwarciu widoku. W Download Station brak któregokolwiek składowego odczytu transferu lub rozmiaru nie jest zastępowany zerem. FileFlows v1 nie zgłasza liczby błędów; pole błędów pozostaje niedostępne.
 
 SABnzbd dopuszcza do wykresu wyłącznie ścisły zapis protokołu prędkości (nieujemne liczby dziesiętne oraz jednostki B/K/M/G/T/P); obliczenie B/s odpowiada istniejącemu widgetowi. Mailcow wymaga dokładnych nieujemnych liczb całkowitych z API, nie częściowo rozpoznanych ciągów znaków. W Suwayomi pola ustawione w kompaktowej konfiguracji decydują o istniejącym zapytaniu GraphQL; wybrany wykres nie rozszerza zapytania. W HDHomeRun nie są zapisywane adres klienta, nazwy ani numery kanału.
+
+**PrometheusMetric:** pozostaje przy standardowym widoku skonfigurowanych ręcznie zapytań PromQL. Pierwszy wynik wektora może zmieniać tożsamość w kolejnych odczytach, skala i jednostka są definiowane przez użytkownika, a etykiety serii mogą zawierać prywatne metadane. Automatyczny wykres z takich arbitralnych zapytań mógłby łączyć różne serie lub sugerować nieprawidłowe jednostki. Wiarygodna przyszła funkcja wymagałaby jawnego wyboru pojedynczej, stabilnej serii lub skalaru i jednostki bez poszerzania zapytań. Nie dodano zapytań ani wykresów.

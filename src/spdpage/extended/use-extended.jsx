@@ -11,6 +11,7 @@ export const addressOf = (widget, image) =>
     group: widget.service_group,
     service: widget.service_name,
     index: widget.index,
+    ...(widget.configurationRevision && { revision: widget.configurationRevision }),
     ...(image && { image }),
     // Include the configured limit in the cache address so saving a new one immediately reloads history.
     ...(opsTypes.includes(widget.type) && { details: widget.opsDetails ?? "", count: widget.opsLimit ?? "" }),

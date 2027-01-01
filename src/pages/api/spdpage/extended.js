@@ -3,6 +3,7 @@ import { ReaderError } from "spdpage/gaming/reader";
 import { readChoices } from "spdpage/server/store";
 import { withAuth } from "utils/auth";
 import getServiceWidget from "utils/config/service-helpers";
+import { revisionMatches } from "utils/config/widget-revision";
 import createLogger from "utils/logger";
 
 const logger = createLogger("spdpage");
@@ -11,8 +12,12 @@ const MAX_IMAGE = 3 * 1024 * 1024;
 // The browser never gets the key: it asks here, and pictures come through here as well.
 async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).end();
-  const { group, service, index, image } = req.query;
+  const { group, service, index, image, revision } = req.query;
   const widget = await getServiceWidget(group, service, index);
+  if (!revisionMatches(widget, group, service, index, revision)) {
+    res.setHeader("Cache-Control", "private, no-store");
+    return res.status(409).end();
+  }
   const reader = widget && Object.hasOwn(readers, widget.type) ? readers[widget.type] : null;
   if (!reader || (String(widget.extended) !== "true" && readChoices().preview === "off")) return res.status(404).end();
   try {

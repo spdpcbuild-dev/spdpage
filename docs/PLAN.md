@@ -688,3 +688,5 @@ Zrobione i opublikowane 29 grudnia 2026 o 22:34 pod tym samym numerem, `latest` 
 - **Additional streaming preparation (23:17 CET):** 134 new extensions, 161/177 total existing/prepared, 81 runtime types/293 numeric fields, privacy defaults. / 134 nowych rozszerzeń, 161/177, 81 typów i 293 pola, domyślna prywatność.
 
 - **Additional monitoring preparation (23:18 CET):** 138 new extensions, 165/177 total existing/prepared, 81 runtime types/293 numeric fields. / 138 nowych rozszerzeń, 165/177, 81 typów i 293 pola.
+
+- **Complete prepared catalogue scope (23:20 CET):** 139 additional extensions, 166/177 with explicit extended/list views, 11 intentional documented exceptions, 128 real component fixture captures for 16 widgets against pinned Homepage. 82 runtime types/300 numeric fields; privacy-preserving account cache isolation. No publishing of images or product website from this branch. / 139 nowych rozszerzeń, 166/177, 11 uzasadnionych wyjątków; 128 natywnych zrzutów 16 widgetów porównanych z przypiętym Homepage. 82 typy/300 pól, izolacja prywatnych danych przy zmianie połączenia. Bez publikowania obrazów i witryny z tej gałęzi.

@@ -12,6 +12,7 @@ import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } 
 import getDockerArguments from "utils/config/docker";
 import { getKubeConfig } from "utils/config/kubernetes";
 import * as shvl from "utils/config/shvl";
+import { widgetRevisions, widgetSnapshot } from "utils/config/widget-revision";
 import { loadYaml } from "utils/config/yaml";
 import kubernetes from "utils/kubernetes/export";
 import createLogger from "utils/logger";
@@ -284,7 +285,7 @@ export function cleanServiceGroups(groups) {
       if (typeof cleanedService.weight !== "number") {
         cleanedService.weight = 0;
       }
-      if (!cleanedService.widgets) cleanedService.widgets = [];
+      cleanedService.widgets = [...(cleanedService.widgets ?? [])];
       if (cleanedService.widget) {
         cleanedService.widgets.push(cleanedService.widget);
         delete cleanedService.widget;
@@ -604,6 +605,7 @@ export function cleanServiceGroups(groups) {
           service_name: service.name,
           service_group: serviceGroup.name,
           index,
+          ...widgetRevisions(widgetData, serviceGroup.name, service.name, index),
         };
 
         if (highlight) {
@@ -1102,10 +1104,14 @@ export async function getServiceItem(group, service) {
 }
 
 export default async function getServiceWidget(group, service, index) {
+  const snapshot = widgetSnapshot(group, service, index);
+  if (snapshot !== undefined) return snapshot;
   const serviceItem = await getServiceItem(group, service);
   if (serviceItem) {
     const { widget, widgets } = serviceItem;
-    return index > -1 && widgets ? widgets[index] : widget;
+    // The cleaned dashboard appends a singular widget after any widgets array.
+    if (index > -1 && widgets) return widgets[index] ?? (Number(index) === widgets.length ? widget : undefined);
+    return widget;
   }
   return false;
 }
