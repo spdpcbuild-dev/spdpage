@@ -1,0 +1,340 @@
+{
+  "captures": [
+    {
+      "file": "audiobookshelf-en-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPodcasts\n1d\nDuration\n84\nBooks\n11d16h\nDuration",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "jellystat-en-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSongs\n5\nMovies\n9\nEpisodes\n0\nOther",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "kavita-en-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSeries\n784\nFiles",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "bazarr-en-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMissing Episodes\n2\nMissing Movies",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "prowlarr-en-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGrabs\n1,940\nQueries\n0\nFail Grabs\n3\nFail Queries",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "jackett-en-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nConfigured\n1\nErrored",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "maintainerr-en-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nItems Handled\n24\nEpisodes Handled\n8\nMovies Handled\n28 GB\nReclaimable",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "tautulli-en-dark.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "audiobookshelf-en-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPodcasts\n1d\nDuration\n84\nBooks\n11d16h\nDuration",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "jellystat-en-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSongs\n5\nMovies\n9\nEpisodes\n0\nOther",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "kavita-en-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSeries\n784\nFiles",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "bazarr-en-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMissing Episodes\n2\nMissing Movies",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "prowlarr-en-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGrabs\n1,940\nQueries\n0\nFail Grabs\n3\nFail Queries",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "jackett-en-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nConfigured\n1\nErrored",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "maintainerr-en-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nItems Handled\n24\nEpisodes Handled\n8\nMovies Handled\n28 GB\nReclaimable",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "tautulli-en-light.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "audiobookshelf-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPodcasty\n1d\nCzas podcastów\n84\nKsiążki\n11d16g\nCzas książek",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "jellystat-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPiosenki\n5\nFilmy\n9\nOdcinki\n0\nInne",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "kavita-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSerie\n784\nPliki",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "bazarr-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBrakujące odcinki\n2\nBrakujące filmy",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "prowlarr-pl-dark.webp",
+      "size": [
+        664,
+        145
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPochwycenia\n1940\nZapytania\n0\nNieudane pochwycenia\n3\nNieudane zapytania",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "jackett-pl-dark.webp",
+      "size": [
+        664,
+        129
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSkonfigurowane\n1\nZ błędami",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "maintainerr-pl-dark.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nObsługiwane elementy\n24\nObsługiwane odcinki\n8\nObsługiwane filmy\n28 GB\nOdzyskiwalne",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "tautulli-pl-dark.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "audiobookshelf-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPodcasty\n1d\nCzas podcastów\n84\nKsiążki\n11d16g\nCzas książek",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "jellystat-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPiosenki\n5\nFilmy\n9\nOdcinki\n0\nInne",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "kavita-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSerie\n784\nPliki",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "bazarr-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBrakujące odcinki\n2\nBrakujące filmy",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "prowlarr-pl-light.webp",
+      "size": [
+        664,
+        145
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPochwycenia\n1940\nZapytania\n0\nNieudane pochwycenia\n3\nNieudane zapytania",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "jackett-pl-light.webp",
+      "size": [
+        664,
+        129
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSkonfigurowane\n1\nZ błędami",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "maintainerr-pl-light.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nObsługiwane elementy\n24\nObsługiwane odcinki\n8\nObsługiwane filmy\n28 GB\nOdzyskiwalne",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "tautulli-pl-light.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "spdpage theme-slate scheme-light light"
+    }
+  ],
+  "routes": [
+    [
+      "Audiobookshelf",
+      "libraries"
+    ],
+    [
+      "Bazarr",
+      "episodes"
+    ],
+    [
+      "Bazarr",
+      "movies"
+    ],
+    [
+      "Jackett",
+      "indexers"
+    ],
+    [
+      "Jellystat",
+      "getViewsByLibraryType"
+    ],
+    [
+      "Kavita",
+      "info"
+    ],
+    [
+      "Maintainerr",
+      ""
+    ],
+    [
+      "Prowlarr",
+      "indexerstats"
+    ],
+    [
+      "Tautulli",
+      "get_activity"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact_only": true,
+  "batch": "media",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null
+}
