@@ -1,0 +1,28 @@
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const at = (name) => fileURLToPath(new URL(name, import.meta.url));
+
+export default {
+  root,
+  plugins: [{
+    name: "gallery-i18next-formatters",
+    transform(code, id) {
+      // The application config contains the production formatters, but is exported
+      // as CommonJS for Next. Keep their implementation unchanged for this harness.
+      if (id.endsWith("/next-i18next.config.js")) return code.replace("module.exports =", "export default");
+      return null;
+    },
+  }],
+  resolve: {
+    alias: {
+      "next-i18next/pages": at("./translation.js"),
+      components: at("../../src/components"),
+      spdpage: at("../../src/spdpage"),
+      utils: at("../../src/utils"),
+      widgets: at("../../src/widgets"),
+      styles: at("../../src/styles"),
+    },
+  },
+  oxc: { jsx: { runtime: "automatic" } },
+};
