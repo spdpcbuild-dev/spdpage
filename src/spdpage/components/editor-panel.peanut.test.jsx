@@ -18,7 +18,7 @@ it("provides separate switches for telemetry and each live chart in the extended
       main: { href: "https://service.test/" },
       widget: {
         type: "peanut",
-        values: { url: "https://service.test/", extended: "true" },
+        values: { url: "https://service.test/", extended: "false" },
         fields: undefined,
         extra: "",
       },
@@ -40,6 +40,7 @@ it("provides separate switches for telemetry and each live chart in the extended
       </AppearanceContext.Provider>
     </LanguageContext.Provider>,
   );
+  expect(screen.getByRole("combobox", { name: "Widok widgetu" }).value).toBe("standard");
   const details = screen.getByRole("group", { name: "Dodatkowe dane UPS" });
   const charts = screen.getByRole("group", { name: "Wykresy na żywo" });
   expect(within(details).getAllByRole("switch").length).toBeGreaterThan(50);

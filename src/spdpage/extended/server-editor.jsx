@@ -1,3 +1,5 @@
+import { Field, Select } from "../components/fields";
+import Toggle from "../components/toggle";
 import useText from "../text";
 
 import { limitOf, serverChange, serverFields, serverLabel, serverSelection, split } from "./server-fields";
@@ -28,10 +30,11 @@ export default function ServerEditor({ identity, type, values, set }) {
   return (
     <fieldset>
       <legend>{label("options")}</legend>
-      <label className="sp-field">
-        {label("selection")}
-        <input value={values.serverSelection ?? ""} onChange={(event) => set("serverSelection", event.target.value)} />
-      </label>
+      <Field
+        label={label("selection")}
+        value={values.serverSelection ?? ""}
+        onChange={(value) => set("serverSelection", value)}
+      />
       {choices.length > 0 && (
         <label className="sp-field">
           {label("choose")}
@@ -51,27 +54,21 @@ export default function ServerEditor({ identity, type, values, set }) {
           </select>
         </label>
       )}
-      <label className="sp-field">
-        {label("limit")}
-        <select value={limitOf(values.serverLimit)} onChange={(event) => set("serverLimit", event.target.value)}>
-          {Array.from({ length: 100 }, (_, index) => (
-            <option key={index + 1}>{index + 1}</option>
-          ))}
-        </select>
-      </label>
+      <Select
+        label={label("limit")}
+        value={String(limitOf(values.serverLimit))}
+        options={Array.from({ length: 100 }, (_, index) => [String(index + 1), String(index + 1)])}
+        onChange={(value) => set("serverLimit", value)}
+      />
       <div className="sp-checks">
         {serverFields[type].map((key) => (
-          <label key={key} className="sp-netdata-option">
-            <input
-              type="checkbox"
-              role="switch"
-              checked={fields.includes(key)}
-              onChange={(event) =>
-                set("serverDetails", serverChange(type, values.serverDetails, key, event.target.checked))
-              }
-            />
+          <Toggle
+            key={key}
+            checked={fields.includes(key)}
+            onChange={(checked) => set("serverDetails", serverChange(type, values.serverDetails, key, checked))}
+          >
             {label(key)}
-          </label>
+          </Toggle>
         ))}
       </div>
     </fieldset>

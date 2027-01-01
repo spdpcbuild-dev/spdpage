@@ -10,7 +10,7 @@ import useClock from "../clock";
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import { FullContext } from "../extended/full";
-import { hasExtended } from "../extended/kinds";
+import { hasExtended, hasLists, isExtended } from "../extended/kinds";
 import { lasted, spanOf } from "../spans";
 import useText from "../text";
 import { useTileDetails } from "../uptime";
@@ -214,11 +214,19 @@ export function usePreview({ service, groupName, on, target }) {
   const timer = useRef(null);
   // The preview is optional; the editor’s explicit standard/extended choice remains independent.
   const basic = on && active && service.widgets?.length > 0 && appearance.preview !== "off";
-  const mode = basic && !editing ? appearance.preview : "off";
+  const expanded = service.widgets?.some(
+    (widget) => (hasExtended(widget.type) || hasLists(widget.type)) && isExtended(widget),
+  );
+  const mode = basic && !editing && !expanded ? appearance.preview : "off";
   const close = useCallback(() => setOpen(null), []);
   useBack(open === "click" && mode !== "off" ? 1 : 0, close);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+  // Reset the local preview state if the tile no longer supports a preview.
+  if (mode === "off" && open !== null) setOpen(null);
+  useEffect(() => {
+    if (mode === "off") clearTimeout(timer.current);
+  }, [mode]);
   // The notifications lead here for what is new in an application.
   useEffect(() => {
     if (mode === "off") return undefined;

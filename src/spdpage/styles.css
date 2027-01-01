@@ -2734,41 +2734,74 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   max-width: 100%;
   padding-block: 5px;
 }
-.sp-widget-mode {
-  --sp-mode-active: #4bff91;
-  margin: 8px 0 12px;
-  padding: 8px clamp(8px, 2vw, 16px);
+.sp-widget-details {
+  border-top: 1px solid rgb(var(--sp-line));
+  margin: 14px 0;
+  padding-top: 14px;
+}
+.sp-widget-basic .sp-checks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 4px 12px;
+}
+.sp-widget-details .sp-checks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 4px 12px;
+}
+.sp-widget-details fieldset > div > h4,
+.sp-widget-details fieldset > h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+.sp-widget-details .sp-netdata-host-options {
+  margin-bottom: 12px;
+}
+.sp-netdata-metric-option {
   border: 1px solid rgb(var(--sp-line));
-  border-radius: 8px;
+  border-radius: 9px;
+  padding: 9px 12px 4px;
+  margin-bottom: 8px;
   background: rgb(var(--sp-tile));
 }
-html:is(.light, .scheme-light) .sp-widget-mode {
-  --sp-mode-active: #087a37;
+.sp-netdata-metric-option > strong,
+.sp-netdata-metric-option > small {
+  display: block;
+  overflow-wrap: anywhere;
 }
-.sp-panel .sp-widget-mode-switch {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  width: 100%;
-  gap: clamp(6px, 2vw, 14px);
+.sp-netdata-metric-option > small {
   color: rgb(var(--sp-muted));
-  text-align: center;
+  margin: 2px 0 4px;
 }
-.sp-widget-mode-switch .sp-mode-standard {
-  text-align: right;
+.sp-netdata-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
 }
-.sp-widget-mode-switch .sp-mode-extended {
-  text-align: left;
+.sp-widget-details > h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
 }
-.sp-widget-mode-switch[aria-checked="false"] .sp-mode-standard,
-.sp-widget-mode-switch[aria-checked="true"] .sp-mode-extended {
-  color: var(--sp-mode-active);
-  font-weight: 700;
+.sp-widget-mode {
+  margin: 8px 0 16px;
 }
-.sp-widget-mode-switch[aria-checked="true"] i {
-  background: #16834a;
+.sp-widget-view-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+.sp-widget-view-row .sp-field {
+  min-width: 0;
+  margin: 0;
+}
+.sp-widget-view-row > .sp-button {
+  min-height: 46px;
 }
 .sp-widget-mode .sp-hint {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
 }
 .sp-panel .sp-switch:disabled {
   color: rgb(var(--sp-muted));

@@ -37,8 +37,12 @@ vi.mock("swr", () => ({
   }),
 }));
 
-function Tile() {
-  const service = { name: "Films", href: "http://films/", widgets: [{ index: 0, type: "radarr" }] };
+function Tile({ extended = false } = {}) {
+  const service = {
+    name: "Films",
+    href: "http://films/",
+    widgets: [{ index: 0, type: "radarr", extended, showCount: 7 }],
+  };
   const { card, parts, short } = usePreview({ service, groupName: "Media", on: true });
   return (
     <div data-testid="card" data-short={short} {...card}>
@@ -80,6 +84,7 @@ it("opens by a click beside the links and closes with Escape or a press elsewher
   expect(window_.textContent).toContain("newerVersion 1.1");
   expect(window_.textContent).toContain("newsBreak 12 min");
   expect(widgets.at(-1).extended).toBe(true);
+  expect(widgets.at(-1).showCount).toBe(7);
   // A press inside keeps it; it is not a click on the tile either.
   fireEvent.pointerDown(screen.getByText("versionNow: 1.0"));
   fireEvent.keyDown(document, { key: "Escape" });
@@ -119,5 +124,23 @@ it("leaves the tile alone when it is switched off or the page is edited", () => 
   editor.editing = true;
   rerender(<Tile />);
   fireEvent.click(screen.getByText("words"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("does not offer or open a preview for a permanently expanded widget", () => {
+  const { rerender } = render(<Tile />);
+  fireEvent.click(screen.getByText("words"));
+  expect(screen.getByRole("dialog")).toBeTruthy();
+  rerender(<Tile extended />);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.queryByRole("button", { name: "preview: Films" })).toBeNull();
+  expect(screen.getByTestId("card").dataset.short).toBe("false");
+  fireEvent.click(screen.getByText("words"));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByRole("link", { name: "Films" })).toHaveAttribute("href", "#films");
+  look.preview = "hover";
+  rerender(<Tile extended />);
+  fireEvent.pointerEnter(screen.getByTestId("card"), { pointerType: "mouse" });
+  act(() => vi.advanceTimersByTime(1000));
   expect(screen.queryByRole("dialog")).toBeNull();
 });
