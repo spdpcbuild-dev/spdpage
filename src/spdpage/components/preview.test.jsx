@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { usePreview } from "./preview";
+import { PREVIEW, usePreview } from "./preview";
 
 const look = vi.hoisted(() => ({ preview: "click", uptime: "show", updates: "show" }));
 const editor = vi.hoisted(() => ({ editing: false }));
@@ -37,11 +37,11 @@ vi.mock("swr", () => ({
   }),
 }));
 
-function Tile({ extended = false } = {}) {
+function Tile({ extended = false, type = "radarr", mixed = false } = {}) {
   const service = {
     name: "Films",
     href: "http://films/",
-    widgets: [{ index: 0, type: "radarr", extended, showCount: 7 }],
+    widgets: [{ index: 0, type, extended, showCount: 7 }, ...(mixed ? [{ index: 1, type: "customapi" }] : [])],
   };
   const { card, parts, short } = usePreview({ service, groupName: "Media", on: true });
   return (
@@ -143,4 +143,28 @@ it("does not offer or open a preview for a permanently expanded widget", () => {
   fireEvent.pointerEnter(screen.getByTestId("card"), { pointerType: "mouse" });
   act(() => vi.advanceTimersByTime(1000));
   expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+it("never opens a compact-only widget by click, hover, notification or shortcut", () => {
+  look.preview = "hover";
+  render(<Tile type="customapi" />);
+  expect(screen.getByTestId("card").dataset.short).toBe("false");
+  expect(screen.queryByRole("button", { name: "preview: Films" })).toBeNull();
+  fireEvent.click(screen.getByText("words"));
+  fireEvent.pointerEnter(screen.getByTestId("card"), { pointerType: "mouse" });
+  act(() => vi.advanceTimersByTime(1000));
+  act(() => window.dispatchEvent(new CustomEvent(PREVIEW, { detail: { group: "Media", name: "Films" } })));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.getByRole("link", { name: "Films" })).toHaveAttribute("href", "#films");
+});
+
+it("shows only actual details in a mixed tile; existing list widgets remain eligible", () => {
+  const { rerender } = render(<Tile mixed />);
+  fireEvent.click(screen.getByText("words"));
+  expect(screen.getByRole("dialog")).toHaveTextContent("whole radarr");
+  expect(screen.getByRole("dialog")).not.toHaveTextContent("whole customapi");
+  fireEvent.keyDown(document, { key: "Escape" });
+  rerender(<Tile type="dozzle" />);
+  fireEvent.click(screen.getByText("words"));
+  expect(screen.getByRole("dialog")).toHaveTextContent("whole dozzle");
 });
