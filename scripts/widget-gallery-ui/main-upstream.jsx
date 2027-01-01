@@ -29,12 +29,21 @@ import OpenDTU from "widgets/opendtu/component";
 import Spoolman from "widgets/spoolman/component";
 
 
+import Netdata from "widgets/netdata/component";
+import UptimeKuma from "widgets/uptimekuma/component";
+import AdGuard from "widgets/adguard/component";
+import Portainer from "widgets/portainer/component";
+import Beszel from "widgets/beszel/component";
+import Scrutiny from "widgets/scrutiny/component";
+import Checkmk from "widgets/checkmk/component";
+import Gitea from "widgets/gitea/component";
+
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
+const compact = { netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
 globalThis.React = React;
 
 async function setup() {

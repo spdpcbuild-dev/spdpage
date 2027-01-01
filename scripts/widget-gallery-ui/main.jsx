@@ -15,7 +15,7 @@ import PeanutDetails from "spdpage/extended/peanut-view";
 import { MetricHistoryProvider } from "spdpage/extended/metric-context";
 import MetricHistory from "spdpage/extended/metric-view";
 import MediaExtra from "spdpage/extended/media-extra-view";
-import { TrueNasDetails } from "spdpage/extended/server-view";
+import { BeszelDetails, CheckmkDetails, ScrutinyDetails, TrueNasDetails } from "spdpage/extended/server-view";
 import Backrest from "widgets/backrest/component";
 import Duplicati from "widgets/duplicati/component";
 import Grafana from "widgets/grafana/component";
@@ -42,6 +42,18 @@ import OpenDTU from "widgets/opendtu/component";
 import Spoolman from "widgets/spoolman/component";
 
 
+import NetdataDetails from "spdpage/extended/netdata-view";
+import Kuma from "spdpage/extended/kuma-view";
+import NetworkDetails from "spdpage/extended/network-view";
+import Netdata from "widgets/netdata/component";
+import UptimeKuma from "widgets/uptimekuma/component";
+import AdGuard from "widgets/adguard/component";
+import Portainer from "widgets/portainer/component";
+import Beszel from "widgets/beszel/component";
+import Scrutiny from "widgets/scrutiny/component";
+import Checkmk from "widgets/checkmk/component";
+import Gitea from "widgets/gitea/component";
+
 import config from "../../next-i18next.config.js";
 
 import { readable } from "spdpage/icon-names";
@@ -51,8 +63,8 @@ import "styles/theme.css";
 import "spdpage/styles.css";
 import "spdpage/gaming/tiles.css";
 
-const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, hbm: HBM, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
-const detail = { backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra, truenas: TrueNasDetails, komga: MediaExtra, romm: MediaExtra, uptimerobot: OpsDetails, komodo: OpsDetails, crowdsec: NetworkExtra, opendtu: OpsDetails, spoolman: OpsDetails, qbittorrent: Extended, sonarr: Library, radarr: Library, lidarr: Library, seerr: Requests, speedtest: SpeedtestHistory, peanut: PeanutDetails };
+const compact = { netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, hbm: HBM, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
+const detail = { netdata: NetdataDetails, uptimekuma: Kuma, adguard: NetworkDetails, portainer: Extended, beszel: BeszelDetails, scrutiny: ScrutinyDetails, checkmk: CheckmkDetails, gitea: NetworkDetails,  backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra, truenas: TrueNasDetails, komga: MediaExtra, romm: MediaExtra, uptimerobot: OpsDetails, komodo: OpsDetails, crowdsec: NetworkExtra, opendtu: OpsDetails, spoolman: OpsDetails, qbittorrent: Extended, sonarr: Library, radarr: Library, lidarr: Library, seerr: Requests, speedtest: SpeedtestHistory, peanut: PeanutDetails };
 
 globalThis.React = React;
 
@@ -98,7 +110,7 @@ async function setup() {
           <div className="gaming sp-extended"><MetricHistory widget={widget} /></div>
         </MetricHistoryProvider> : <>
           <Compact service={{ name, widget }} />
-          {widget.type === "qbittorrent" ? <Detail widget={widget} /> : <div className="gaming sp-extended"><Detail widget={widget} /></div>}
+          {["qbittorrent", "portainer"].includes(widget.type) ? <Detail widget={widget} /> : <div className="gaming sp-extended"><Detail widget={widget} /></div>}
         </>}
       </div>
     </li>;

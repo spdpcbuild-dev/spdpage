@@ -25,7 +25,7 @@ parser.add_argument("--dev", action="store_true")
 parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--port", type=int, default=3997)
-parser.add_argument("--batch", choices=("1", "2", "3"), default="1", help="Preserve the original gallery; opt into batch 2 or 3")
+parser.add_argument("--batch", choices=("1", "2", "3", "4"), default="1", help="Preserve the original gallery; opt into batch 2, 3 or 4")
 selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
 selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
@@ -179,6 +179,11 @@ if args.batch == "3":
 
     types, groups = TYPES, GROUPS
 
+if args.batch == "4":
+    from widget_gallery_batch4 import TYPES, GROUPS
+
+    types, groups = TYPES, GROUPS
+
 if args.upstream:
     # The pinned Homepage has no HBM service widget; do not synthesize a counterpart.
     types = {name: item for name, item in types.items() if item.get("upstream", True)}
@@ -260,6 +265,18 @@ def main():
                     return route.fulfill(json=types[name]["detail_proxy"][endpoint])
                 unknown.add((name, endpoint))
                 return route.fulfill(status=404, json={"error": "Unspecified fixture"})
+            if url.path == "/api/spdpage/netdata":
+                name = q.get("service")
+                endpoint = q.get("mode", "")
+                if q.get("host"):
+                    endpoint += "/" + q["host"]
+                if q.get("chart"):
+                    endpoint += "/" + q["chart"]
+                if not args.upstream and endpoint in types.get(name, {}).get("netdata", {}):
+                    seen.add((name, "netdata/" + endpoint))
+                    return route.fulfill(json=types[name]["netdata"][endpoint])
+                unknown.add((name, "netdata/" + endpoint))
+                return route.fulfill(status=404, json={"error":"Unspecified fixture"})
             if url.path == "/api/spdpage/extended":
                 name = q.get("service")
                 if name in types and "extended" in types[name]:
@@ -332,10 +349,12 @@ def main():
                 raise RuntimeError(f"Unspecified fixture routes: {unknown}; browser errors: {errors}")
             expected_routes = set((name, endpoint) for name, item in types.items() for endpoint in item["compact"]
                                   if not (name == "Grafana" and endpoint == "")
-                                  and not (args.upstream and endpoint in item.get("upstream_unrequested", [])))
+                                  and not (args.upstream and endpoint in item.get("upstream_unrequested", []))
+                                  and not (not args.upstream and endpoint in item.get("spdpage_unrequested", [])))
             if not args.upstream:
                 expected_routes |= {(name, "extended") for name, item in types.items() if "extended" in item}
                 expected_routes |= {(name, endpoint) for name, item in types.items() for endpoint in item.get("detail_proxy", {})}
+                expected_routes |= {(name, "netdata/" + endpoint) for name, item in types.items() for endpoint in item.get("netdata", {}) if not endpoint.startswith("catalog/")}
             missing = expected_routes - seen
             if missing:
                 raise RuntimeError(f"Fixture was never requested: {missing}")
