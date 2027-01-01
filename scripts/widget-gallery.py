@@ -1,0 +1,324 @@
+"""Actual SPDpage browser widget gallery, using fixture responses at UI API boundary.
+
+Run against a built standalone folder (same layout as scripts/screenshots.py), or
+pass --dev and the source directory to launch Next's development server.
+No network/service credentials are used; non-local browser traffic is aborted.
+Requires Playwright, Pillow and PyYAML. Chromium path may be set via CHROMIUM.
+"""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+import subprocess
+import tempfile
+import time
+import urllib.parse
+from pathlib import Path
+
+import yaml
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("server", type=Path)
+parser.add_argument("--dev", action="store_true")
+parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
+parser.add_argument("--out", type=Path, required=True)
+parser.add_argument("--port", type=int, default=3997)
+parser.add_argument("--upstream", action="store_true", help="Capture unmodified Homepage compact widgets")
+parser.add_argument("--components", action="store_true", help="Run selected genuine components in the lightweight Vite harness")
+parser.add_argument("--icon-root", type=Path, help="SPDpage packed icon directory for offline upstream comparison")
+args = parser.parse_args()
+out = args.out.resolve()
+out.mkdir(parents=True, exist_ok=True)
+server = args.server.resolve()
+port = args.port
+base = f"http://127.0.0.1:{port}"
+icon_root = args.icon_root or (server / "public/spdpage/icons")
+icon_index = json.loads((icon_root / "index.json").read_text())
+icon_pack = icon_root / "pack.bin"
+G = 10**9
+A = "2026-12-31T22:00:00Z"
+B = "2027-01-01T22:00:00Z"
+C = "2027-01-01T08:00:00Z"
+D = "2027-01-01T09:00:00Z"
+
+
+def metrics(**values):
+    return [{"id": name, "key": name, "value": value} for name, value in values.items()]
+
+
+def field(label, value, unit="number"):
+    return {"label": label, "value": value, "unit": unit}
+
+
+def scalar(label, value):
+    return {"id": label, "kind": label, "fields": [field(label, value)]}
+
+
+def row(id, **kwargs):
+    return {"id": id, **kwargs}
+
+
+# Each response below matches the normalized reader contract, not an arbitrary
+# frontend drawing. Existing compact proxy responses are also fixture-backed.
+types = {
+    "Backrest": {
+        "type": "backrest", "icon": "backrest", "options": {"showCount": 3},
+        "compact": {"summary": {"numPlans": 3, "numSuccessLatest": 2, "numFailureLatest": 1,
+                                 "numSuccess30Days": 87, "numFailure30Days": 3, "bytesAdded30Days": 40*G}},
+        "extended": {"jobs": [row(1, name="Documents", state="success", last=A, next=B, added=3*G),
+                              row(2, name="Archive", state="error", last=A),
+                              row(3, name="Photos", state="success", last=A, next=B, added=11*G)],
+                     "stores": [row(1, name="Repository 1", snapshots=87, protected=432*G, countScope="period30")],
+                     "history": [row(1, name="Documents", state="success", last=A, duration=124_000)]},
+        "expected": ["Backup jobs", "Zadania kopii"],
+    },
+    "Duplicati": {
+        "type": "duplicati", "icon": "duplicati", "options": {"showCount": 3},
+        "compact": {"": {"jobs": 3, "stored": 120*G, "lastBackup": A, "nextRun": B,
+                          "running": 1, "warnings": 1, "errors": 0}},
+        "extended": {"jobs": [row(1, name="Documents", last=A, next=B, state="running", stored=28*G),
+                              row(2, name="Archive", warning=1, error=0, countScope="notifications", stored=92*G),
+                              row(3, name="Photos", warning=0, error=0, countScope="notifications", last=A)]},
+        "expected": ["Backup jobs", "Zadania kopii"],
+    },
+    "Pi-hole": {
+        "type": "pihole", "icon": "pi-hole", "options": {"version": 6, "networkRowCount": 3},
+        "compact": {"": {"dns_queries_today": 18214, "ads_blocked_today": 3824,
+                          "ads_percentage_today": 20.99, "domains_being_blocked": 114725}},
+        "extended": {"sections": {
+            "networkDnsSummary": metrics(networkTotalQueries=18214, networkBlocked=3824,
+                                          networkCached=2710, networkForwarded=11680, networkClientCount=12),
+            "networkDnsTypes": [row("A", name="A", value=11420), row("AAAA", name="AAAA", value=6284),
+                                row("PTR", name="PTR", value=510)],
+            "networkDnsHistory": [row(1, date=C, value=840, other=184), row(2, date=D, value=920, other=200)],
+        }},
+        "expected": ["DNS summary", "Podsumowanie DNS"],
+    },
+    "Technitium": {
+        "type": "technitium", "icon": "technitium", "options": {"range": "LastDay", "networkRowCount": 3},
+        "compact": {"stats": {"totalQueries": 30410, "totalNoError": 29200, "totalServerFailure": 3,
+                               "totalNxDomain": 1207, "totalRefused": 0, "totalAuthoritative": 891,
+                               "totalRecursive": 29519, "totalCached": 10230,
+                               "totalBlocked": 0, "totalDropped": 0, "totalClients": 18}},
+        "extended": {"sections": {
+            "networkDnsSummary": metrics(networkTotalQueries=30410, networkNoError=29200,
+                                          networkServerFailure=3, networkNxDomain=1207,
+                                          networkCached=10230, networkBlocked=0, networkClientCount=18),
+            "networkDnsHistory": [row(1, date=C, value=840, other=0), row(2, date=D, value=920, other=0)],
+        }},
+        "expected": ["DNS summary", "Podsumowanie DNS"],
+    },
+    "Traefik": {
+        "type": "traefik", "icon": "traefik", "options": {"networkRowCount": 3},
+        "compact": {"overview": {"http": {"routers": {"total": 12}, "services": {"total": 8},
+                                           "middlewares": {"total": 4}}}},
+        "extended": {"sections": {
+            "networkProxyOverview": [row("r", key="network_routers", prefix="HTTP", value=12),
+                                     row("s", key="network_services", prefix="HTTP", value=8)],
+            "networkProxyHosts": [row("0", name=None, status="disabled", tls=False, note="docker"),
+                                  row("1", name=None, status="enabled", tls=True, note="docker")],
+            "networkProxyServices": [row("0", name=None, status="enabled", note="docker")],
+        }},
+        "expected": ["Proxy counters by protocol", "Liczniki proxy według protokołu"],
+    },
+    "Nginx Proxy Manager": {
+        "type": "npm", "icon": "nginx-proxy-manager", "options": {"networkRowCount": 3},
+        "compact": {"hosts": [{"enabled": True}]*8 + [{"enabled": False}]},
+        "extended": {"sections": {
+            "networkProxyHosts": [row("0", name=None, status="enabled", online=True, tls=True),
+                                  row("1", name=None, status="disabled", online=False, tls=False)],
+            "networkCertificates": [row("0", name=None, expires="2027-02-01T00:00:00Z"),
+                                    row("1", name=None, expires="2027-03-04T00:00:00Z")],
+        }},
+        "expected": ["Proxy hosts", "Hosty proxy"],
+    },
+    "NetBird": {
+        "type": "netbird", "icon": "netbird", "options": {"networkRowCount": 3},
+        "compact": {"peers": [{"connected": True}, {"connected": True}, {"connected": False, "login_expired": True}],
+                    "users": [{"is_service_user": False}, {"is_service_user": False}]},
+        "extended": {"sections": {
+            "networkDeviceSummary": metrics(networkDevices=3, networkOnline=2, networkOffline=1, networkUnknown=0),
+            "networkDeviceList": [row("0", name=None, online=True, date=C, note="Linux · 0.14.0"),
+                                  row("1", name=None, online=False, expired=True, date=D, note="Windows · 0.14.0")],
+        }},
+        "expected": ["Device summary", "Podsumowanie urządzeń"],
+    },
+    "Grafana": {
+        "type": "grafana", "icon": "grafana", "options": {"version": 2, "alerts": "grafana",
+                    "opsDetails": "counts,alertStates,alertList,status,dates", "opsLimit": 3},
+        "compact": {"stats": {"dashboards": 12, "datasources": 4, "alerts": 8},
+                    "grafana": [{"status": {"state": "active"}}], "": []},
+        "extended": {"sections": [
+            {"id": "counts", "rows": [scalar("dashboards", 12), scalar("datasources", 4), scalar("alerts", 8)]},
+            {"id": "alertStates", "rows": [scalar("active", 1), scalar("suppressed", 2)]},
+            {"id": "alertList", "rows": [row(0, kind="alert", status="active", fields=[field("started", C, "date")]),
+                                         row(1, kind="alert", status="suppressed", fields=[])]},
+        ]},
+        "expected": ["Inventory counts", "Liczniki zasobów"],
+    },
+}
+
+# Existing catalog flags for compact keys and genuine dashboard cards.
+groups = {"Backup": ["Backrest", "Duplicati"], "DNS": ["Pi-hole", "Technitium"],
+          "Network": ["Traefik", "Nginx Proxy Manager"], "Monitoring": ["NetBird", "Grafana"]}
+
+
+def service(name):
+    item = types[name]
+    return {name: {"icon": item["icon"] + ".png", "href": "http://example.test", "description": "Fixture",
+                   "widget": {"type": item["type"], "url": "http://example.test",
+                              "username": "demo", "password": "demo", "key": "demo",
+                              **({} if args.upstream else {"extended": True}), **item["options"]}}}
+
+
+def main():
+    unknown = set()
+    seen = set()
+    errors = []
+    scene = {}
+    summaries = []
+    with tempfile.TemporaryDirectory(prefix="spd-widget-gallery-") as directory:
+        config = Path(directory)
+        (config / "spdpage").mkdir()
+
+        def write(name, data):
+            (config / name).write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
+
+        write("services.yaml", [{group: [service(name) for name in names]} for group, names in groups.items()])
+        for name in ["bookmarks.yaml", "widgets.yaml", "hosts.yaml"]:
+            write(name, [])
+        write("settings.yaml", {"title": "Widget gallery", "language": "en", "disableUpdateCheck": True,
+                                "theme": "dark", "color": "slate", "layout": {g: {"style": "row", "columns": 2} for g in groups}})
+        (config / "spdpage" / "appearance.json").write_text(json.dumps({"theme": "nebula", "status": "hide"}))
+        env = {**os.environ, "PORT": str(port), "HOSTNAME": "127.0.0.1",
+               "HOMEPAGE_ALLOWED_HOSTS": f"127.0.0.1:{port},localhost:{port}",
+               "HOMEPAGE_CONFIG_DIR": str(config), "NEXT_TELEMETRY_DISABLED": "1"}
+        cmd = (["node", "node_modules/next/dist/bin/next", "dev", "--turbopack" if args.turbopack else "--webpack", "-p", str(port), "-H", "127.0.0.1"]
+               if args.dev else ["node", "server.js"])
+        if args.components:
+            vite = next(server.glob("node_modules/.pnpm/vite@*/node_modules/vite/bin/vite.js"))
+            cmd = ["node", str(vite), "--config", "scripts/widget-gallery-ui/vite.config.mjs", "--host", "127.0.0.1", "--port", str(port), "--strictPort"]
+        log = (out / "server.log").open("w")
+        proc = subprocess.Popen(cmd, cwd=server, env=env, stdout=log, stderr=subprocess.STDOUT)
+
+        def mock(route):
+            url = urllib.parse.urlparse(route.request.url)
+            q = dict(urllib.parse.parse_qsl(url.query))
+            if url.hostname == "cdn.jsdelivr.net":
+                icon = url.path.rsplit("/", 1)[-1].split(".")[0]
+                if icon not in icon_index:
+                    return route.fulfill(status=404, body="No fixture icon")
+                offset, size, _ = icon_index[icon]
+                with icon_pack.open("rb") as packed:
+                    packed.seek(offset)
+                    return route.fulfill(content_type="image/webp", body=packed.read(size))
+            if url.netloc != f"127.0.0.1:{port}":
+                return route.abort()
+            if url.path == "/gallery-fixture":
+                return route.fulfill(json={"groups": groups, "types": types, **scene})
+            if url.path.startswith("/gallery-icon/"):
+                icon = url.path.rsplit("/", 1)[-1].split(".")[0]
+                offset, size, _ = icon_index[icon]
+                with icon_pack.open("rb") as packed:
+                    packed.seek(offset)
+                    return route.fulfill(content_type="image/webp", body=packed.read(size))
+            if url.path == "/api/services/proxy":
+                name, endpoint = q.get("service"), q.get("endpoint", "")
+                if name in types and endpoint in types[name]["compact"]:
+                    seen.add((name, endpoint))
+                    return route.fulfill(json=types[name]["compact"][endpoint])
+                unknown.add((name, endpoint))
+                return route.fulfill(status=404, json={"error": "Unspecified fixture"})
+            if url.path == "/api/spdpage/extended":
+                name = q.get("service")
+                if name in types:
+                    seen.add((name, "extended"))
+                    return route.fulfill(json=types[name]["extended"])
+                unknown.add((name, "extended"))
+                return route.fulfill(status=404, json={"error": "Unspecified fixture"})
+            if url.path == "/api/spdpage/hosts":
+                return route.fulfill(json={"hosts": []})
+            if url.path == "/api/siteMonitor":
+                return route.fulfill(json={"status": 200, "latency": 12})
+            return route.continue_()
+
+        try:
+            # Browser navigations themselves wait for initial dev compilation.
+            import socket
+            for _ in range(120):
+                if proc.poll() is not None:
+                    raise RuntimeError("Server exited; see server.log")
+                try:
+                    with socket.create_connection(("127.0.0.1", port), timeout=1):
+                        break
+                except OSError:
+                    time.sleep(1)
+            with sync_playwright() as play:
+                chromium = os.getenv("CHROMIUM")
+                browser = play.chromium.launch(executable_path=chromium or None)
+                for language in ("en", "pl"):
+                    for mode, theme in (("dark", "nebula"), ("light", "glass")):
+                        config_settings = yaml.safe_load((config / "settings.yaml").read_text())
+                        config_settings.update(language=language, theme=mode)
+                        write("settings.yaml", config_settings)
+                        (config / "spdpage" / "appearance.json").write_text(json.dumps({"theme": theme, "status": "hide"}))
+                        scene.update(language=language, mode=mode, theme=theme)
+                        context = browser.new_context(viewport={"width": 1440, "height": 1000}, color_scheme=mode,
+                                                      reduced_motion="reduce", locale="pl-PL" if language == "pl" else "en-GB",
+                                                      timezone_id="UTC")
+                        context.route("**/*", mock)
+                        page = context.new_page()
+                        page.clock.set_fixed_time(datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc))
+                        page.on("pageerror", lambda error: errors.append(str(error)))
+                        page.goto(base + ("/scripts/widget-gallery-ui/index.html" if args.components else ""), timeout=180_000)
+                        page.wait_for_selector("#services")
+                        page.evaluate("document.fonts.ready")
+                        # Capture native cards only after a real expected detail label appears.
+                        for name, item in types.items():
+                            card = page.locator("li.service", has=page.locator(".service-name", has_text=name)).first.locator(".service-card")
+                            if args.upstream:
+                                # Compact calls must have completed; no extended section is expected.
+                                card.locator(".service-block-value").first.wait_for(timeout=20_000)
+                                page.wait_for_function("(name) => [...document.querySelectorAll('li.service')].some((el) => el.dataset.name === name && [...el.querySelectorAll('.service-block-value')].some((value) => value.textContent.trim() !== '-'))", arg=name, timeout=20_000)
+                                assert card.locator(".sp-extended").count() == 0
+                            else:
+                                card.locator(".sp-extended").get_by_text(item["expected"][language == "pl"], exact=False).first.wait_for(timeout=20_000)
+                            card.scroll_into_view_if_needed()
+                            page.mouse.move(0, 0)
+                            page.wait_for_timeout(300)
+                            png = card.screenshot(animations="disabled")
+                            from io import BytesIO
+                            output = out / f"{item['type']}-{language}-{mode}.webp"
+                            im = Image.open(BytesIO(png)).convert("RGB")
+                            im.save(output, quality=91, method=6)
+                            assert im.width > 0 and im.height > 0
+                            assert all(bad not in card.inner_text() for bad in ("NaN", "undefined"))
+                            summaries.append({"file": output.name, "size": list(im.size),
+                                              "text": card.inner_text(), "theme": page.locator("html").get_attribute("class")})
+                        context.close()
+                browser.close()
+            if unknown or errors:
+                raise RuntimeError(f"Unspecified fixture routes: {unknown}; browser errors: {errors}")
+            expected_routes = set((name, endpoint) for name, item in types.items() for endpoint in item["compact"]
+                                  if not (name == "Grafana" and endpoint == ""))
+            if not args.upstream:
+                expected_routes |= {(name, "extended") for name in types}
+            missing = expected_routes - seen
+            if missing:
+                raise RuntimeError(f"Fixture was never requested: {missing}")
+        finally:
+            proc.terminate()
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            log.close()
+            (out / "capture.json").write_text(json.dumps({"captures": summaries, "routes": sorted(seen),
+                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream}, ensure_ascii=False, indent=2))
+    print(f"Captured {len(summaries)} widget pictures in {out}")
+
+
+if __name__ == "__main__":
+    main()

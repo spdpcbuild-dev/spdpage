@@ -1,0 +1,87 @@
+# Pre-publication widget gallery and Homepage comparison
+
+## English
+
+Prepared against SPDpage commit `77387ae3de169abfbc4256bcb18e25c8a505e006` (1.0.8-dev). This is an offline, fixture-backed visual test, not a deployment or a claim that the eight upstream services were contacted. The capture surface mounts the real compact and extended React components with production stylesheet, theme files, locale JSON, i18next formatters, SWR data hooks and SPDpage's icon contrast lookup. Its enclosing capture grid and card header are a minimal fixture shell. No post-processing of card screenshots is performed except encoding each browser screenshot as WebP. Data are fictional; each card explicitly says “Fixture data” or “Dane testowe”.
+
+| Widget | Extended content illustrated |
+|---|---|
+| Backrest | Plans, statuses, repository snapshot/protected-byte summary, recent operation |
+| Duplicati | Jobs, running and notification counts, last/next times, stored size |
+| Pi-hole 6 | DNS summary, query types, two sampled time intervals |
+| Technitium | DNS query breakdown, actual zero blocked, two sampled time intervals |
+| Traefik | Protocol/HTTP counters, anonymous routers and services, TLS/status |
+| Nginx Proxy Manager | Anonymous proxy-host states, TLS flags, certificate expiry dates |
+| NetBird | Anonymous peer list, online/offline and login expiry |
+| Grafana | Inventory counts, alerts by state, anonymous alert list and start timestamp |
+
+Each widget is captured in English/Polish and native Nebula (dark)/Glass (light) themes, at 664px card width on a 1440px viewport. Relative timestamps use a fixed browser clock at 2027-01-01 12:00 UTC. No passwords, live hosts or personal data are captured. Long Polish labels or notes can be ellipsized by the native two-column layout; wider tiles are an appropriate next regression check.
+
+### Reproduce
+
+Run in the SPDpage checkout with the usual pinned project dependencies installed (`pnpm install --frozen-lockfile`). The lightweight harness uses Vite through the project's existing Vitest dependency; no package version or lockfile change is required. Install Playwright, Pillow and PyYAML into a Python environment, and install a compatible Chromium. Set `CHROMIUM` to its executable if the default Playwright browser is unavailable. Use a new output directory per run. Do not copy gallery artifacts into web output until reviewed.
+
+```sh
+python3 scripts/widget-gallery.py --components . --out /tmp/spdpage-gallery
+```
+
+The capture fails if an expected fixture request is absent, any unlisted widget request occurs, an expected language-specific extended heading is missing, or a browser page error occurs. `capture.json` gives the rendered card text, actual dimensions, theme classes, observed fixture routes and errors. The full-dashboard alternative also uses the production route interception pattern from `scripts/screenshots.py`:
+
+```sh
+# Existing standalone build directory (including public and .next/static).
+python3 scripts/widget-gallery.py .next/standalone --out /tmp/spdpage-dashboard-gallery
+# Or a local dev server, optionally --turbopack.
+python3 scripts/widget-gallery.py --dev . --out /tmp/spdpage-dashboard-dev-gallery
+```
+
+The full-dashboard attempt in this execution environment aborted at initial Next compilation/navigation; it is **not** counted as a pass. The successful gallery uses native selected components, not the complete dashboard, authentication/editor flows, real HTTP upstream readers or mobile screenshots. It does not show all API error/empty/loading states, every optional field and setting, every other theme, or a live-service contract. Existing reader and view unit tests were run independently: six test files, 26 tests passed. Future work should add narrow/mobile, live integration/permissions, all optional fields, and error/empty/loading screenshots.
+
+### Comparison against Homepage
+
+Reference: the project pins Homepage `v2.11.0` in `HOMEPAGE_VERSION`; source obtained from <https://github.com/gethomepage/homepage/tree/v2.11.0> (source tarball SHA-256 `48015e52b70d1ae63184c9611cb00f3bf949852aed449e79f65cb9e42b8d2533`). Inspecting the eight original widget components confirms their native compact counters. The comparison only compares these particular native widgets with the added SPDpage details, not the full product or what custom user-defined widgets can achieve. Both variants use the same compact proxy fixture values. The Homepage dark/light variants use its native slate theme and the same original icon bitmaps extracted from SPDpage's bundled icon pack, for offline captures. No claim is made that custom Homepage configurations cannot show equivalent information.
+
+To reproduce, download that exact tag into a clean scratch checkout, install its dependencies, copy the capture harness files into its untracked `scripts/widget-gallery-ui` scratch path (not to its repository), and use the upstream entrypoint instead of the SPDpage entrypoint:
+
+```sh
+SPD=/path/to/spdpage
+HP=/path/to/homepage-v2.11.0
+mkdir -p "$HP/scripts/widget-gallery-ui"
+cp "$SPD/scripts/widget-gallery-ui/"{index.html,translation.js,vite.config.mjs} "$HP/scripts/widget-gallery-ui/"
+cp "$SPD/scripts/widget-gallery-ui/main-upstream.jsx" "$HP/scripts/widget-gallery-ui/main.jsx"
+python3 "$SPD/scripts/widget-gallery.py" --components --upstream --icon-root "$SPD/public/spdpage/icons" "$HP" --port 3996 --out /tmp/homepage-widget-gallery
+```
+
+Neither product website, GitHub branch nor Docker image is changed by the fixture harness. The proposed future `/homepage` page should use the paired screenshots and neutral language, and be reviewed independently before publication.
+
+## Polski
+
+Przygotowano na bazie commitu SPDpage `77387ae3de169abfbc4256bcb18e25c8a505e006` (1.0.8-dev). To test wizualny rzeczywistych komponentów z danymi testowymi, a nie wdrożenie ani połączenie z ośmioma aplikacjami. W przeglądarce uruchamiane są prawdziwe komponenty kompaktowe i rozszerzone, produkcyjny CSS, pliki motywów, tłumaczenia JSON, formatery i18next, hooki SWR i mechanizm kontrastu ikon SPDpage. Siatka i nagłówek karty są minimalną oprawą testową. Zrzuty kart nie są retuszowane; jedynie kodowane jako WebP. Dane są fikcyjne, oznaczone wprost „Fixture data” lub „Dane testowe”.
+
+| Widget | Pokazane elementy rozwiniętego widoku |
+|---|---|
+| Backrest | Plany, status kopii, migawki i chronione dane repozytorium, ostatnia operacja |
+| Duplicati | Zadania, stan działania i liczniki powiadomień, ostatni/następny termin, rozmiar danych |
+| Pi-hole 6 | Podsumowanie DNS, typy zapytań i dwa przedziały czasowe |
+| Technitium | Rozbicie zapytań DNS, rzeczywiste zero blokad i dwa przedziały czasowe |
+| Traefik | Liczniki protokołów/HTTP, anonimowe routery i usługi, TLS/status |
+| Nginx Proxy Manager | Anonimowe hosty proxy, TLS oraz daty wygaśnięcia certyfikatów |
+| NetBird | Anonimowa lista urządzeń, online/offline, wygaśnięcie logowania |
+| Grafana | Liczniki zasobów, stany alertów, anonimowe alerty i czas rozpoczęcia |
+
+Każdy widget pokazany jest w EN/PL oraz w natywnych motywach Nebula (ciemny) i Glass (jasny), przy szerokości karty 664 px i przeglądarce 1440 px. Relatywne daty bazują na zamrożonym zegarze 1 stycznia 2027, godz. 12 UTC. Nie ma haseł, rzeczywistych hostów ani danych prywatnych. Długie polskie opisy mogą być skracane wielokropkiem; należy sprawdzić szersze karty w kolejnym teście.
+
+### Odtworzenie
+
+W repozytorium SPDpage zainstalować przypięte zależności projektu (`pnpm install --frozen-lockfile`), Python Playwright, Pillow i PyYAML oraz kompatybilnego Chromium. Vite pochodzi z istniejącej zależności Vitest; nie zmieniamy wersji ani lockfile. W razie potrzeby ustawić `CHROMIUM` na ścieżkę wykonywalną. Używać nowego katalogu wyjściowego dla każdej sesji. Polecenia powyżej nie publikują niczego.
+
+Test kończy się błędem gdy brakuje wymaganego zapytania/oczekiwanej etykiety, występuje nieobsłużona trasa fixture albo błąd strony. `capture.json` zapisuje tekst renderowanej karty, rzeczywisty wymiar, klasę motywu oraz zaobserwowane zapytania i błędy. Próba pełnego dashboardu zakończyła się przerwaniem pierwszej kompilacji/nawigacji Next w tym środowisku; **nie** zaliczamy jej jako udanej. Udany test obejmuje natywne komponenty, nie całą stronę, autoryzację, edytor, rzeczywiste odpytywanie upstream ani wąskie ekrany. Brakuje osobnych ilustracji wszystkich stanów błędów/braku danych/ładowania, pełnej konfiguracji i pozostałych motywów. Niezależnie wykonano sześć plików testów readerów i widoków, razem 26 testów zaliczonych.
+
+### Porównanie z Homepage
+
+Projekt wskazuje Homepage `v2.11.0` w `HOMEPAGE_VERSION`. Pobrano źródło dokładnego tagu wskazanego wyżej, z podaną sumą archiwum. Osiem oryginalnych komponentów pokazuje liczniki kompaktowe; porównujemy wyłącznie te konkretne natywne widgety z rozszerzonymi widokami SPDpage, a nie możliwości całego Homepage ani widgetów własnych. Obie strony otrzymują identyczne fikcyjne odpowiedzi kompaktowe. Warianty Homepage wykorzystują oryginalny motyw slate i te same ikony aplikacji z paczki SPDpage w celu pracy offline. Nie twierdzimy, że własne konfiguracje Homepage nie mogłyby pokazać podobnych danych.
+
+Instrukcja odtworzenia porównania jest wyżej. Harness nie modyfikuje witryny produktowej, gałęzi na GitHubie ani obrazu Docker. Przyszłą podstronę `/homepage` można przygotować z tych sparowanych zrzutów i neutralnego opisu po osobnym przeglądzie, bez automatycznej publikacji.
+
+## Saved comparison assets / Zapisane zrzuty porównawcze
+
+The paired component captures and manifests are stored in [gallery-prep/2027-01-01](gallery-prep/2027-01-01/), outside the product website. There are 32 SPDpage and 32 Homepage captures; they remain pre-publication fixtures pending review. / Sparowane zrzuty komponentów i manifesty znajdują się w [gallery-prep/2027-01-01](gallery-prep/2027-01-01/), poza witryną produktową. 32 zrzuty SPDpage i 32 Homepage pozostają ilustracjami testowymi do odbioru.
