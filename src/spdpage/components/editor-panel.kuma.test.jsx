@@ -23,7 +23,7 @@ it("shows the group and monitor filters and individually configurable history co
         values: {
           url: "https://service.test/",
           slug: "public",
-          extended: "true",
+          extended: "false",
           kumaHistoryCount: "55",
           kumaGroups: "LAN, WAN",
           kumaHistory: "false",
@@ -50,6 +50,7 @@ it("shows the group and monitor filters and individually configurable history co
       </AppearanceContext.Provider>
     </LanguageContext.Provider>,
   );
+  expect(screen.getByRole("switch", { name: "Widok rozszerzony" })).toHaveAttribute("aria-checked", "false");
   expect(screen.getByLabelText("Grupy do pokazania").value).toBe("LAN, WAN");
   expect(screen.getByLabelText("Monitory do pokazania").value).toBe("");
   const count = screen.getByLabelText("Liczba pomiarów (1–100)");

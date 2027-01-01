@@ -676,30 +676,26 @@ function WidgetFields({ widget, onChange, identity }) {
             value={widget.values.kumaMonitors ?? ""}
             onChange={(next) => set("kumaMonitors", next)}
           />
-          {extended && (
-            <>
-              <Select
-                label={text("kumaHistoryCount")}
-                value={String(kumaHistoryCount(widget.values))}
-                options={Array.from({ length: 100 }, (_, i) => [String(i + 1), String(i + 1)])}
-                onChange={(next) => set("kumaHistoryCount", next)}
-              />
-              <div className="sp-checks">
-                {Object.keys(kumaSwitches).map((name) => (
-                  <Toggle
-                    key={name}
-                    checked={kumaEnabled(widget.values, name)}
-                    onChange={(next) => set(name, String(next))}
-                  >
-                    {text(name)}
-                  </Toggle>
-                ))}
-              </div>
-            </>
-          )}
+          <Select
+            label={text("kumaHistoryCount")}
+            value={String(kumaHistoryCount(widget.values))}
+            options={Array.from({ length: 100 }, (_, i) => [String(i + 1), String(i + 1)])}
+            onChange={(next) => set("kumaHistoryCount", next)}
+          />
+          <div className="sp-checks">
+            {Object.keys(kumaSwitches).map((name) => (
+              <Toggle
+                key={name}
+                checked={kumaEnabled(widget.values, name)}
+                onChange={(next) => set(name, String(next))}
+              >
+                {text(name)}
+              </Toggle>
+            ))}
+          </div>
         </fieldset>
       )}
-      {extended && widget.type === "speedtest" && (
+      {widget.type === "speedtest" && (
         <Select
           label={text("countSpeedtests")}
           help={text("countSpeedtestsHelp")}
@@ -708,7 +704,7 @@ function WidgetFields({ widget, onChange, identity }) {
           onChange={(next) => set("showCount", next)}
         />
       )}
-      {extended && hasCount(widget.type) && (
+      {hasCount(widget.type) && (
         <Select
           label={text(hasPhotos(widget.type) ? "countPhotos" : "countRecent")}
           help={text("countAutoHelp")}
@@ -717,7 +713,7 @@ function WidgetFields({ widget, onChange, identity }) {
           onChange={(next) => set("showCount", next)}
         />
       )}
-      {extended && widget.type === "plex" && (
+      {widget.type === "plex" && (
         <fieldset>
           <legend>{text("countPlex")}</legend>
           <p className="sp-hint">{text("countAutoHelp")}</p>
@@ -738,7 +734,7 @@ function WidgetFields({ widget, onChange, identity }) {
           </div>
         </fieldset>
       )}
-      {extended && widget.type === "peanut" && (
+      {widget.type === "peanut" && (
         <fieldset>
           <legend>{peanutLabel(peanutCopy.options, text.language)}</legend>
           <p className="sp-hint">{peanutLabel(peanutCopy.hint, text.language)}</p>
@@ -762,7 +758,7 @@ function WidgetFields({ widget, onChange, identity }) {
           ))}
         </fieldset>
       )}
-      {extended && widget.type === "peanut" && (
+      {widget.type === "peanut" && (
         <fieldset>
           <legend>{peanutLabel(peanutChartCopy.options, text.language)}</legend>
           <p className="sp-hint">{peanutLabel(peanutChartCopy.hint, text.language)}</p>
@@ -779,7 +775,7 @@ function WidgetFields({ widget, onChange, identity }) {
           </div>
         </fieldset>
       )}
-      {extended && widget.type === "netdata" && <NetdataEditor identity={identity} values={widget.values} set={set} />}
+      {widget.type === "netdata" && <NetdataEditor identity={identity} values={widget.values} set={set} />}
       {offered.length > 0 && (
         <fieldset>
           <legend>{text("fields")}</legend>

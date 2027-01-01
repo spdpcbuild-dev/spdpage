@@ -420,8 +420,9 @@ export const en = {
   look_extended: "Extended view",
   look_moreOn: "The dashboard shows the tile with its selected details.",
   look_moreOff:
-    "The dashboard shows the compact tile. Selected details appear in the preview when you point at or click outside the link.",
-  look_standardNoPreview: "The dashboard shows the compact tile. The preview is off.",
+    "The dashboard shows the compact tile. Configure extended details below for the preview; open it by pointing or clicking outside the link.",
+  look_standardNoPreview:
+    "The dashboard shows the compact tile. The preview is off. You can still configure extended details below.",
   downloadsBy: "Order of downloads, highest first",
   downloadsBy_speed: "Download speed",
   downloadsBy_progress: "% downloaded",
@@ -1357,8 +1358,9 @@ export const pl = {
   look_extended: "Widok rozszerzony",
   look_moreOn: "Kafel na pulpicie pokazuje wybrane szczegóły.",
   look_moreOff:
-    "Na pulpicie jest widok podstawowy. Wybrane szczegóły otwierają się w podglądzie po najechaniu lub kliknięciu poza linkiem.",
-  look_standardNoPreview: "Na pulpicie jest widok podstawowy. Podgląd jest wyłączony.",
+    "Na pulpicie jest widok podstawowy. Poniżej ustawisz szczegóły podglądu, który otwiera się po najechaniu lub kliknięciu poza linkiem.",
+  look_standardNoPreview:
+    "Na pulpicie jest widok podstawowy, a podgląd jest wyłączony. Poniżej nadal możesz ustawić szczegóły.",
   downloadsBy: "Kolejność pobieranych, najwyższe u góry",
   downloadsBy_speed: "Prędkość pobierania",
   downloadsBy_progress: "% ściągnięcia",

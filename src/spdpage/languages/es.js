@@ -421,9 +421,8 @@ export const text = {
   look_standard: "Vista estándar",
   look_extended: "Vista ampliada",
   look_moreOn: "El mosaico del panel muestra los detalles seleccionados.",
-  look_moreOff:
-    "El panel muestra el mosaico compacto. Los detalles seleccionados aparecen en la vista previa al señalar o hacer clic fuera del enlace.",
-  look_standardNoPreview: "El panel muestra el mosaico compacto. La vista previa está desactivada.",
+  look_moreOff: "El panel muestra el mosaico compacto. Configura los detalles de la vista previa a continuación.",
+  look_standardNoPreview: "La vista previa está desactivada, pero puedes configurar los detalles a continuación.",
   downloadsBy: "Orden de las descargas, de mayor a menor",
   downloadsBy_speed: "Velocidad de descarga",
   downloadsBy_progress: "% descargado",

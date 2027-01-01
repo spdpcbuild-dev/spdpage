@@ -21,7 +21,7 @@ it("offers every whole number 1–10 for the extended Speedtest Tracker", () => 
       main: { href: "https://service.test/" },
       widget: {
         type: "speedtest",
-        values: { url: "https://service.test/", version: "2", extended: "true", showCount: "3" },
+        values: { url: "https://service.test/", version: "2", extended: "false", showCount: "3" },
         fields: undefined,
         extra: "",
       },
@@ -50,11 +50,11 @@ it("offers every whole number 1–10 for the extended Speedtest Tracker", () => 
   expect(field.value).toBe("9");
   const mode = screen.getByRole("switch", { name: "Widok rozszerzony" });
   expect(screen.getByText("Widok standardowy")).toBeInTheDocument();
+  expect(mode).toHaveAttribute("aria-checked", "false");
+  fireEvent.click(mode);
   expect(mode).toHaveAttribute("aria-checked", "true");
+  expect(screen.getByLabelText("Liczba ostatnich pomiarów").value).toBe("9");
   fireEvent.click(mode);
   expect(mode).toHaveAttribute("aria-checked", "false");
-  expect(screen.queryByLabelText("Liczba ostatnich pomiarów")).toBeNull();
-  fireEvent.click(mode);
-  expect(mode).toHaveAttribute("aria-checked", "true");
   expect(screen.getByLabelText("Liczba ostatnich pomiarów").value).toBe("9");
 });

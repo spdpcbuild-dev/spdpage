@@ -418,9 +418,8 @@ export const text = {
   look_standard: "Vista standard",
   look_extended: "Vista estesa",
   look_moreOn: "Il riquadro della dashboard mostra i dettagli selezionati.",
-  look_moreOff:
-    "La dashboard mostra il riquadro compatto. I dettagli selezionati appaiono nell’anteprima al passaggio del puntatore o con un clic fuori dal link.",
-  look_standardNoPreview: "La dashboard mostra il riquadro compatto. L’anteprima è disattivata.",
+  look_moreOff: "La dashboard mostra il riquadro compatto. Configura i dettagli dell’anteprima qui sotto.",
+  look_standardNoPreview: "L’anteprima è disattivata, ma i dettagli sono comunque configurabili qui sotto.",
   downloadsBy: "Ordine dei download, dal più alto",
   downloadsBy_speed: "Velocità di download",
   downloadsBy_progress: "% scaricato",

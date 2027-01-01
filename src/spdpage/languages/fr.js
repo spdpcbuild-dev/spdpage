@@ -422,9 +422,8 @@ export const text = {
   look_standard: "Vue standard",
   look_extended: "Vue étendue",
   look_moreOn: "La tuile du tableau de bord affiche les détails sélectionnés.",
-  look_moreOff:
-    "Le tableau de bord affiche la tuile compacte. Les détails sélectionnés apparaissent dans l’aperçu au survol ou au clic hors du lien.",
-  look_standardNoPreview: "Le tableau de bord affiche la tuile compacte. L’aperçu est désactivé.",
+  look_moreOff: "Le tableau de bord affiche la tuile compacte. Configurez les détails de l’aperçu ci-dessous.",
+  look_standardNoPreview: "L’aperçu est désactivé, mais les détails restent configurables ci-dessous.",
   downloadsBy: "Ordre des téléchargements, du plus élevé au plus bas",
   downloadsBy_speed: "Vitesse de téléchargement",
   downloadsBy_progress: "% téléchargé",

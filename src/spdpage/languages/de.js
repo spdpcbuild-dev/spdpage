@@ -424,9 +424,8 @@ export const text = {
   look_standard: "Standardansicht",
   look_extended: "Erweiterte Ansicht",
   look_moreOn: "Die Kachel auf dem Dashboard zeigt die ausgewählten Details.",
-  look_moreOff:
-    "Das Dashboard zeigt die kompakte Kachel. Ausgewählte Details öffnen sich in der Vorschau beim Zeigen oder Klicken außerhalb des Links.",
-  look_standardNoPreview: "Das Dashboard zeigt die kompakte Kachel. Die Vorschau ist deaktiviert.",
+  look_moreOff: "Das Dashboard zeigt die kompakte Kachel. Details für die Vorschau lassen sich unten einstellen.",
+  look_standardNoPreview: "Die Vorschau ist deaktiviert, die Details lassen sich trotzdem unten einstellen.",
   downloadsBy: "Reihenfolge der Downloads, höchste zuerst",
   downloadsBy_speed: "Downloadgeschwindigkeit",
   downloadsBy_progress: "% heruntergeladen",
