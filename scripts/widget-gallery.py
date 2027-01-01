@@ -25,7 +25,10 @@ parser.add_argument("--dev", action="store_true")
 parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--port", type=int, default=3997)
-parser.add_argument("--batch", choices=("1", "2"), default="1", help="Preserve the original gallery; opt into batch 2")
+parser.add_argument("--batch", choices=("1", "2", "3"), default="1", help="Preserve the original gallery; opt into batch 2 or 3")
+selection = parser.add_mutually_exclusive_group()
+selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
+selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
 parser.add_argument("--upstream", action="store_true", help="Capture unmodified Homepage compact widgets")
 parser.add_argument("--components", action="store_true", help="Run selected genuine components in the lightweight Vite harness")
 parser.add_argument("--icon-root", type=Path, help="SPDpage packed icon directory for offline upstream comparison")
@@ -171,6 +174,22 @@ if args.batch == "2":
 
     types, groups = TYPES, GROUPS
 
+if args.batch == "3":
+    from widget_gallery_batch3 import TYPES, GROUPS
+
+    types, groups = TYPES, GROUPS
+
+if args.upstream:
+    # The pinned Homepage has no HBM service widget; do not synthesize a counterpart.
+    types = {name: item for name, item in types.items() if item.get("upstream", True)}
+
+if args.widget or args.mobile_widget:
+    types = {name: item for name, item in types.items() if item["type"] == (args.widget or args.mobile_widget)}
+    if len(types) != 1:
+        parser.error("--widget or --mobile-widget must name one available type in the selected batch")
+
+groups = {group: [name for name in names if name in types] for group, names in groups.items()}
+groups = {group: names for group, names in groups.items() if names}
 
 def service(name):
     item = types[name]
@@ -275,7 +294,7 @@ def main():
                         write("settings.yaml", config_settings)
                         (config / "spdpage" / "appearance.json").write_text(json.dumps({"theme": theme, "status": "hide"}))
                         scene.update(language=language, mode=mode, theme=theme)
-                        context = browser.new_context(viewport={"width": 1440, "height": 1000}, color_scheme=mode,
+                        context = browser.new_context(viewport={"width": 390 if args.mobile_widget else 1440, "height": 844 if args.mobile_widget else 1000}, color_scheme=mode,
                                                       reduced_motion="reduce", locale="pl-PL" if language == "pl" else "en-GB",
                                                       timezone_id="UTC")
                         context.route("**/*", mock)
@@ -312,7 +331,8 @@ def main():
             if unknown or errors:
                 raise RuntimeError(f"Unspecified fixture routes: {unknown}; browser errors: {errors}")
             expected_routes = set((name, endpoint) for name, item in types.items() for endpoint in item["compact"]
-                                  if not (name == "Grafana" and endpoint == ""))
+                                  if not (name == "Grafana" and endpoint == "")
+                                  and not (args.upstream and endpoint in item.get("upstream_unrequested", [])))
             if not args.upstream:
                 expected_routes |= {(name, "extended") for name, item in types.items() if "extended" in item}
                 expected_routes |= {(name, endpoint) for name, item in types.items() for endpoint in item.get("detail_proxy", {})}
@@ -327,7 +347,7 @@ def main():
                 proc.kill()
             log.close()
             (out / "capture.json").write_text(json.dumps({"captures": summaries, "routes": sorted(seen),
-                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "batch": args.batch}, ensure_ascii=False, indent=2))
+                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "batch": args.batch, "mobile_widget": args.mobile_widget, "widget": args.widget}, ensure_ascii=False, indent=2))
     print(f"Captured {len(summaries)} widget pictures in {out}")
 
 

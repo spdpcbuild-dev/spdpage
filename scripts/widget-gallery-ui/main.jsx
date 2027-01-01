@@ -8,6 +8,12 @@ import { SettingsProvider } from "utils/contexts/settings";
 import BackupDetails from "spdpage/extended/backup-view";
 import NetworkExtra from "spdpage/extended/network-extra-view";
 import OpsDetails from "spdpage/extended/ops-view";
+import Extended from "spdpage/extended";
+import { Library, Requests } from "spdpage/extended/library-view";
+import SpeedtestHistory from "spdpage/extended/speedtest-view";
+import PeanutDetails from "spdpage/extended/peanut-view";
+import { MetricHistoryProvider } from "spdpage/extended/metric-context";
+import MetricHistory from "spdpage/extended/metric-view";
 import MediaExtra from "spdpage/extended/media-extra-view";
 import { TrueNasDetails } from "spdpage/extended/server-view";
 import Backrest from "widgets/backrest/component";
@@ -18,6 +24,14 @@ import Netbird from "widgets/netbird/component";
 import PiHole from "widgets/pihole/component";
 import Technitium from "widgets/technitium/component";
 import Traefik from "widgets/traefik/component";
+import HBM from "widgets/hbm/component";
+import Qbit from "widgets/qbittorrent/component";
+import Sonarr from "widgets/sonarr/component";
+import Radarr from "widgets/radarr/component";
+import Lidarr from "widgets/lidarr/component";
+import Seerr from "widgets/seerr/component";
+import Speedtest from "widgets/speedtest/component";
+import Peanut from "widgets/peanut/component";
 import TrueNAS from "widgets/truenas/component";
 import Komga from "widgets/komga/component";
 import RomM from "widgets/romm/component";
@@ -37,8 +51,8 @@ import "styles/theme.css";
 import "spdpage/styles.css";
 import "spdpage/gaming/tiles.css";
 
-const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman };
-const detail = { backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra, truenas: TrueNasDetails, komga: MediaExtra, romm: MediaExtra, uptimerobot: OpsDetails, komodo: OpsDetails, crowdsec: NetworkExtra, opendtu: OpsDetails, spoolman: OpsDetails };
+const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, hbm: HBM, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
+const detail = { backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra, truenas: TrueNasDetails, komga: MediaExtra, romm: MediaExtra, uptimerobot: OpsDetails, komodo: OpsDetails, crowdsec: NetworkExtra, opendtu: OpsDetails, spoolman: OpsDetails, qbittorrent: Extended, sonarr: Library, radarr: Library, lidarr: Library, seerr: Requests, speedtest: SpeedtestHistory, peanut: PeanutDetails };
 
 globalThis.React = React;
 
@@ -60,7 +74,7 @@ async function setup() {
   document.head.append(stylesheet);
   const css = document.createElement("style");
   // Only arrange the native cards in a centered, fixed-width capture surface.
-  css.textContent = "html,body{background:rgb(var(--sp-base));height:auto}#services{padding:24px;max-width:1392px;margin:auto}.fixture-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}";
+  css.textContent = "html,body{background:rgb(var(--sp-base));height:auto}#services{padding:24px;max-width:1392px;margin:auto}.fixture-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}@media(max-width:700px){#services{padding:10px}.fixture-group{grid-template-columns:1fr}}";
   document.head.append(css);
 
   function Card({ name, widgetData, group }) {
@@ -79,8 +93,13 @@ async function setup() {
             <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">{language === "pl" ? "Dane testowe" : "Fixture data"}</p>
           </div>
         </div>
-        <Compact service={{ name, widget }} />
-        <div className="gaming sp-extended"><Detail widget={widget} /></div>
+        {widget.type === "hbm" ? <MetricHistoryProvider widget={widget}>
+          <Compact service={{ name, widget }} />
+          <div className="gaming sp-extended"><MetricHistory widget={widget} /></div>
+        </MetricHistoryProvider> : <>
+          <Compact service={{ name, widget }} />
+          {widget.type === "qbittorrent" ? <Detail widget={widget} /> : <div className="gaming sp-extended"><Detail widget={widget} /></div>}
+        </>}
       </div>
     </li>;
   }

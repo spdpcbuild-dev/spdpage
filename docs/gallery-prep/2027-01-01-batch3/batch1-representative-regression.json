@@ -1,0 +1,58 @@
+{
+  "captures": [
+    {
+      "file": "backrest-en-dark.webp",
+      "size": [
+        664,
+        460
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added\nBackup jobs\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 3 GB\nArchive\nErrors\nLast: 12/31/26, 10:00 PM\nPhotos\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 11 GB\nDatastores\nRepository 1\nSnapshots: 87\nProtected bytes: 432 GB\nRecent operations\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · 2m4s",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "backrest-en-light.webp",
+      "size": [
+        664,
+        460
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added\nBackup jobs\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 3 GB\nArchive\nErrors\nLast: 12/31/26, 10:00 PM\nPhotos\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 11 GB\nDatastores\nRepository 1\nSnapshots: 87\nProtected bytes: 432 GB\nRecent operations\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · 2m4s",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "backrest-pl-dark.webp",
+      "size": [
+        664,
+        460
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty\nZadania kopii\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 3 GB\nArchive\nBłędy\nOstatnia: 31.12.2026, 22:00\nPhotos\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 11 GB\nMagazyny\nRepository 1\nMigawki: 87\nChronione dane: 432 GB\nOstatnie operacje\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · 2m4s",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "backrest-pl-light.webp",
+      "size": [
+        664,
+        460
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty\nZadania kopii\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 3 GB\nArchive\nBłędy\nOstatnia: 31.12.2026, 22:00\nPhotos\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 11 GB\nMagazyny\nRepository 1\nMigawki: 87\nChronione dane: 432 GB\nOstatnie operacje\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · 2m4s",
+      "theme": "spdpage theme-slate scheme-light light"
+    }
+  ],
+  "routes": [
+    [
+      "Backrest",
+      "extended"
+    ],
+    [
+      "Backrest",
+      "summary"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "batch": "1",
+  "mobile_widget": null,
+  "widget": "backrest"
+}

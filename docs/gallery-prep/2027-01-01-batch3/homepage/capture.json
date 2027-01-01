@@ -1,0 +1,321 @@
+{
+  "captures": [
+    {
+      "file": "qbittorrent-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLEECH\n5.0 MiB/s\nDOWNLOAD\n2\nSEED\n2\nCOMPLETE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "sonarr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Sonarr\n\nFixture data\n\n4\nWANTED\n2\nQUEUED\n2\nSERIES",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "radarr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Radarr\n\nFixture data\n\n5\nWANTED\n8\nMISSING\n1\nQUEUED\n128\nMOVIES",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "lidarr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lidarr\n\nFixture data\n\n2\nWANTED\n1\nQUEUED\n2\nARTISTS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "seerr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Seerr\n\nFixture data\n\n2\nPENDING\n5\nAPPROVED\n12\nCOMPLETED\n3\nPROCESSING",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "speedtest-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDOWNLOAD\n308 Mbit/s\nUPLOAD\n4.2 ms\nPING",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "peanut-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PeaNUT\n\nFixture data\n\n100%\nBATTERY CHARGE\n24%\nUPS LOAD\nOnline\nUPS STATUS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "qbittorrent-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLEECH\n5.0 MiB/s\nDOWNLOAD\n2\nSEED\n2\nCOMPLETE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "sonarr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Sonarr\n\nFixture data\n\n4\nWANTED\n2\nQUEUED\n2\nSERIES",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "radarr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Radarr\n\nFixture data\n\n5\nWANTED\n8\nMISSING\n1\nQUEUED\n128\nMOVIES",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "lidarr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lidarr\n\nFixture data\n\n2\nWANTED\n1\nQUEUED\n2\nARTISTS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "seerr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Seerr\n\nFixture data\n\n2\nPENDING\n5\nAPPROVED\n12\nCOMPLETED\n3\nPROCESSING",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "speedtest-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDOWNLOAD\n308 Mbit/s\nUPLOAD\n4.2 ms\nPING",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "peanut-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PeaNUT\n\nFixture data\n\n100%\nBATTERY CHARGE\n24%\nUPS LOAD\nOnline\nUPS STATUS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "qbittorrent-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nLEECH\n5,0 MiB/s\nPOBIERANIE\n2\nSEED\n2\nUKOŃCZONE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "sonarr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Sonarr\n\nDane testowe\n\n4\nPOSZUKIWANE\n2\nW KOLEJCE\n2\nSERIALE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "radarr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Radarr\n\nDane testowe\n\n5\nPOSZUKIWANE\n8\nBRAKUJĄCE\n1\nW KOLEJCE\n128\nFILMY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "lidarr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lidarr\n\nDane testowe\n\n2\nPOSZUKIWANE\n1\nW KOLEJCE\n2\nARTYŚCI",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "seerr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Seerr\n\nDane testowe\n\n2\nOCZEKUJĄCE\n5\nZAAKCEPTOWANE\n12\nUKOŃCZONE\n3\nPRZETWARZANE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "speedtest-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPOBIERANIE\n308 Mbit/s\nWYSYŁANIE\n4,2 ms\nPING",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "peanut-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PeaNUT\n\nDane testowe\n\n100%\nSTAN BATERII\n24%\nOBCIĄŻENIE UPS\nOnline\nSTATUS UPS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "qbittorrent-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nLEECH\n5,0 MiB/s\nPOBIERANIE\n2\nSEED\n2\nUKOŃCZONE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "sonarr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Sonarr\n\nDane testowe\n\n4\nPOSZUKIWANE\n2\nW KOLEJCE\n2\nSERIALE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "radarr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Radarr\n\nDane testowe\n\n5\nPOSZUKIWANE\n8\nBRAKUJĄCE\n1\nW KOLEJCE\n128\nFILMY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "lidarr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lidarr\n\nDane testowe\n\n2\nPOSZUKIWANE\n1\nW KOLEJCE\n2\nARTYŚCI",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "seerr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Seerr\n\nDane testowe\n\n2\nOCZEKUJĄCE\n5\nZAAKCEPTOWANE\n12\nUKOŃCZONE\n3\nPRZETWARZANE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "speedtest-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPOBIERANIE\n308 Mbit/s\nWYSYŁANIE\n4,2 ms\nPING",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "peanut-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PeaNUT\n\nDane testowe\n\n100%\nSTAN BATERII\n24%\nOBCIĄŻENIE UPS\nOnline\nSTATUS UPS",
+      "theme": "theme-slate light"
+    }
+  ],
+  "routes": [
+    [
+      "Lidarr",
+      "artist"
+    ],
+    [
+      "Lidarr",
+      "queue/status"
+    ],
+    [
+      "Lidarr",
+      "wanted/missing"
+    ],
+    [
+      "PeaNUT",
+      "devices"
+    ],
+    [
+      "Radarr",
+      "movie"
+    ],
+    [
+      "Radarr",
+      "queue/details"
+    ],
+    [
+      "Radarr",
+      "queue/status"
+    ],
+    [
+      "Seerr",
+      "request/count"
+    ],
+    [
+      "Sonarr",
+      "queue"
+    ],
+    [
+      "Sonarr",
+      "queue/details"
+    ],
+    [
+      "Sonarr",
+      "series"
+    ],
+    [
+      "Sonarr",
+      "wanted/missing"
+    ],
+    [
+      "Speedtest Tracker",
+      "latestv2"
+    ],
+    [
+      "qBittorrent",
+      "torrents"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": true,
+  "batch": "3",
+  "mobile_widget": null
+}

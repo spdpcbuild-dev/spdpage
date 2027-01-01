@@ -12,6 +12,13 @@ import Netbird from "widgets/netbird/component";
 import PiHole from "widgets/pihole/component";
 import Technitium from "widgets/technitium/component";
 import Traefik from "widgets/traefik/component";
+import Qbit from "widgets/qbittorrent/component";
+import Sonarr from "widgets/sonarr/component";
+import Radarr from "widgets/radarr/component";
+import Lidarr from "widgets/lidarr/component";
+import Seerr from "widgets/seerr/component";
+import Speedtest from "widgets/speedtest/component";
+import Peanut from "widgets/peanut/component";
 import TrueNAS from "widgets/truenas/component";
 import Komga from "widgets/komga/component";
 import RomM from "widgets/romm/component";
@@ -27,7 +34,7 @@ import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman };
+const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
 globalThis.React = React;
 
 async function setup() {
@@ -41,7 +48,7 @@ async function setup() {
   document.documentElement.lang = language;
   document.documentElement.className = `theme-slate ${mode}`;
   const css = document.createElement("style");
-  css.textContent = "html,body{height:auto}#services{padding:24px;max-width:1392px;margin:auto}.fixture-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}";
+  css.textContent = "html,body{height:auto}#services{padding:24px;max-width:1392px;margin:auto}.fixture-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:16px}@media(max-width:700px){#services{padding:10px}.fixture-group{grid-template-columns:1fr}}";
   document.head.append(css);
 
   function Card({ name, widgetData, group }) {

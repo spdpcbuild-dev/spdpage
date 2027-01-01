@@ -1,0 +1,54 @@
+{
+  "captures": [
+    {
+      "file": "qbittorrent-en-dark.webp",
+      "size": [
+        664,
+        296
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n58%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n4 hours ago\n476.8 MiB\nDemo documentation\n1 day ago\n143.1 MiB",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "qbittorrent-en-light.webp",
+      "size": [
+        664,
+        296
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n58%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n4 hours ago\n476.8 MiB\nDemo documentation\n1 day ago\n143.1 MiB",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "qbittorrent-pl-dark.webp",
+      "size": [
+        664,
+        296
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n58%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n4 godziny temu\n476,8 MiB\nDemo documentation\n1 dzień temu\n143,1 MiB",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "qbittorrent-pl-light.webp",
+      "size": [
+        664,
+        296
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n58%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n4 godziny temu\n476,8 MiB\nDemo documentation\n1 dzień temu\n143,1 MiB",
+      "theme": "spdpage theme-slate scheme-light light"
+    }
+  ],
+  "routes": [
+    [
+      "qBittorrent",
+      "torrents"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "batch": "3",
+  "mobile_widget": null,
+  "widget": "qbittorrent"
+}

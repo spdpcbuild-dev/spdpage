@@ -1,0 +1,62 @@
+{
+  "captures": [
+    {
+      "file": "truenas-en-dark.webp",
+      "size": [
+        664,
+        207
+      ],
+      "text": "TrueNAS\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts\nDrives\ndisk-1\nModel: Demo HDD · Type: HDD · Capacity: 4 TB\ndisk-2\nModel: Demo SSD · Type: SSD · Capacity: 1 TB",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "truenas-en-light.webp",
+      "size": [
+        664,
+        207
+      ],
+      "text": "TrueNAS\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts\nDrives\ndisk-1\nModel: Demo HDD · Type: HDD · Capacity: 4 TB\ndisk-2\nModel: Demo SSD · Type: SSD · Capacity: 1 TB",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "truenas-pl-dark.webp",
+      "size": [
+        664,
+        207
+      ],
+      "text": "TrueNAS\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty\nDyski\ndisk-1\nModel: Demo HDD · Typ: HDD · Pojemność: 4 TB\ndisk-2\nModel: Demo SSD · Typ: SSD · Pojemność: 1 TB",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "truenas-pl-light.webp",
+      "size": [
+        664,
+        207
+      ],
+      "text": "TrueNAS\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty\nDyski\ndisk-1\nModel: Demo HDD · Typ: HDD · Pojemność: 4 TB\ndisk-2\nModel: Demo SSD · Typ: SSD · Pojemność: 1 TB",
+      "theme": "spdpage theme-slate scheme-light light"
+    }
+  ],
+  "routes": [
+    [
+      "TrueNAS",
+      "alerts"
+    ],
+    [
+      "TrueNAS",
+      "disks"
+    ],
+    [
+      "TrueNAS",
+      "status"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "batch": "2",
+  "mobile_widget": null,
+  "widget": "truenas"
+}
