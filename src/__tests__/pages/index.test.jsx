@@ -34,9 +34,10 @@ const {
     quickLaunchProps: null,
     widgetCalls: [],
     windowFocused: false,
+    editorOverride: null,
   };
 
-  const router = { asPath: "/" };
+  const router = { asPath: "/", replace: vi.fn(async () => true) };
   const i18n = { language: "en", changeLanguage: vi.fn() };
 
   const getSettings = vi.fn(() => ({
@@ -109,6 +110,11 @@ vi.mock("next-i18next/pages", async () => {
           : key,
     }),
   };
+});
+
+vi.mock("spdpage/editor-context", async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, useEditor: () => ({ ...actual.useEditor(), ...state.editorOverride }) };
 });
 
 vi.mock("next-i18next/pages/serverSideTranslations", () => ({
@@ -259,7 +265,7 @@ async function renderIndex({
   const setSettings = vi.fn();
   const setActiveTab = vi.fn();
 
-  const renderResult = render(
+  const tree = () => (
     <ThemeContext.Provider value={{ theme, setTheme }}>
       <ColorContext.Provider value={{ color, setColor }}>
         <SettingsContext.Provider value={{ settings, setSettings }}>
@@ -268,10 +274,18 @@ async function renderIndex({
           </TabContext.Provider>
         </SettingsContext.Provider>
       </ColorContext.Provider>
-    </ThemeContext.Provider>,
+    </ThemeContext.Provider>
   );
 
-  return { ...renderResult, setTheme, setColor, setSettings, setActiveTab };
+  const renderResult = render(tree());
+  return {
+    ...renderResult,
+    rerenderPage: () => renderResult.rerender(tree()),
+    setTheme,
+    setColor,
+    setSettings,
+    setActiveTab,
+  };
 }
 
 describe("pages/index Wrapper", () => {
@@ -331,7 +345,9 @@ describe("pages/index Index routing + SWR branches", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     state.hashData = null;
+    router.replace.mockClear();
     state.mutateHash.mockClear();
+    state.editorOverride = null;
     state.servicesData = [];
     state.bookmarksData = [];
     state.widgetsData = [];
@@ -355,7 +371,7 @@ describe("pages/index Index routing + SWR branches", () => {
     expect(screen.getByText(/line 4/)).toBeInTheDocument();
   });
 
-  it("marks the UI stale when the hash changes and triggers a revalidate reload", async () => {
+  it("refreshes the existing dashboard without a hard reload when the hash changes", async () => {
     state.validateData = [];
     state.hashData = { hash: "new-hash" };
     localStorage.setItem("hash", "old-hash");
@@ -374,15 +390,19 @@ describe("pages/index Index routing + SWR branches", () => {
     }
 
     await renderIndex({ initialSettings: { title: "Homepage", layout: {} }, settings: { layout: {} } });
+    const footer = document.querySelector("#footer");
     act(() => state.hashConfig.onSuccess(state.hashData));
 
     await waitFor(() => {
       expect(fetchSpy).toHaveBeenCalledWith("/api/revalidate");
     });
     await waitFor(() => {
-      expect(reloadSpy).toHaveBeenCalled();
+      expect(router.replace).toHaveBeenCalledWith("/", undefined, { scroll: false });
     });
-    expect(document.querySelector(".animate-spin")).toBeTruthy();
+    expect(reloadSpy).not.toHaveBeenCalled();
+    expect(document.querySelector("#footer")).toBe(footer);
+    expect(document.querySelector(".animate-spin")).toBeFalsy();
+    await waitFor(() => expect(localStorage.getItem("hash")).toBe("new-hash"));
   });
 
   it("notices a new version also when another tab has noticed it first", async () => {
@@ -398,6 +418,50 @@ describe("pages/index Index routing + SWR branches", () => {
     localStorage.setItem("hash", "new-hash"); // the other tab
     act(() => state.hashConfig.onSuccess({ hash: "new-hash" }));
 
+    expect(fetchSpy).toHaveBeenCalledWith("/api/revalidate");
+  });
+
+  it("does not reload when this tab's editor acknowledges its own configuration write", async () => {
+    state.validateData = [];
+    localStorage.setItem("hash", "before-save");
+    const localConfigHash = { current: null };
+    state.editorOverride = { editing: true, open: true, busy: true, getLocalConfigHash: () => localConfigHash.current };
+    const fetchSpy = vi.fn(async () => ({ ok: false }));
+    fetch = fetchSpy;
+    await renderIndex();
+
+    act(() => state.hashConfig.onSuccess({ hash: "before-save" }));
+    // A poll races the save response; the dialog must remain mounted.
+    act(() => state.hashConfig.onSuccess({ hash: "after-save" }));
+    expect(fetchSpy).not.toHaveBeenCalledWith("/api/revalidate");
+    expect(document.querySelector(".animate-spin")).toBeFalsy();
+
+    localConfigHash.current = "after-save";
+    localStorage.setItem("hash", "after-save");
+    act(() => state.hashConfig.onSuccess({ hash: "after-save" }));
+    expect(fetchSpy).not.toHaveBeenCalledWith("/api/revalidate");
+    expect(document.querySelector(".animate-spin")).toBeFalsy();
+  });
+
+  it("defers another tab's config change while editing, then checks again after editing ends", async () => {
+    state.validateData = [];
+    localStorage.setItem("hash", "old");
+    const localConfigHash = { current: null };
+    state.editorOverride = { editing: true, open: true, getLocalConfigHash: () => localConfigHash.current };
+    const fetchSpy = vi.fn(async () => ({ ok: false }));
+    fetch = fetchSpy;
+    const { rerenderPage } = await renderIndex();
+    act(() => state.hashConfig.onSuccess({ hash: "old" }));
+    localStorage.setItem("hash", "external");
+    act(() => state.hashConfig.onSuccess({ hash: "external" }));
+    expect(fetchSpy).not.toHaveBeenCalledWith("/api/revalidate");
+    expect(document.querySelector(".animate-spin")).toBeFalsy();
+
+    state.editorOverride = { editing: false, open: false, getLocalConfigHash: () => localConfigHash.current };
+    // A new outer context value makes the real page render with the new editor state.
+    rerenderPage();
+    await waitFor(() => expect(state.mutateHash).toHaveBeenCalled());
+    act(() => state.hashConfig.onSuccess({ hash: "external" }));
     expect(fetchSpy).toHaveBeenCalledWith("/api/revalidate");
   });
 

@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useSWRConfig } from "swr";
 
 import { request, useAppearance } from "./context";
+import { refreshDashboardData } from "./dashboard-refresh";
 import { displayOrder } from "./order";
 
 const inactive = { editing: false };
@@ -76,6 +77,9 @@ export function EditorProvider({ children }) {
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   const loading = useRef(null);
+  // Per-tab acknowledgement; localStorage is shared by other tabs and is not sufficient.
+  const localConfigHash = useRef(null);
+  const getLocalConfigHash = useCallback(() => localConfigHash.current, []);
   // Only the main page has an EditorProvider. Recognize an existing unlocked session on reload.
   useEffect(() => {
     if (available) loadAccess();
@@ -101,17 +105,18 @@ export function EditorProvider({ children }) {
 
   // Show the new configuration without reloading the page.
   const refreshPage = useCallback(async () => {
+    let hash;
     try {
       const { data: current } = await request("/api/hash");
-      if (current.hash) localStorage.setItem("hash", current.hash);
+      hash = current?.hash;
     } catch {
-      // the page then reloads itself when it next notices the change
+      // The next hash check can reconcile the change after the editor closes.
     }
-    await router.replace(router.asPath, undefined, { scroll: false });
-    await Promise.all([
-      ...["/api/services", "/api/bookmarks", "/api/widgets", "/api/validate"].map((key) => mutate(key)),
-      mutate((key) => typeof key === "string" && key.startsWith("/api/spdpage/hosts")),
-    ]);
+    await refreshDashboardData(router, mutate);
+    if (hash) {
+      localConfigHash.current = hash;
+      localStorage.setItem("hash", hash);
+    }
   }, [mutate, router]);
 
   const send = useCallback(
@@ -317,6 +322,7 @@ export function EditorProvider({ children }) {
             data,
             error,
             busy,
+            getLocalConfigHash,
             access,
             go,
             start,
@@ -347,6 +353,7 @@ export function EditorProvider({ children }) {
       data,
       error,
       busy,
+      getLocalConfigHash,
       access,
       go,
       start,
