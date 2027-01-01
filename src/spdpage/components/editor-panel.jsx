@@ -2,6 +2,7 @@ import ResolvedIcon from "components/resolvedicon";
 import { useTranslation } from "next-i18next/pages";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { dozzleAuthMode } from "widgets/dozzle/auth";
 import {
   MdAdd,
   MdArrowBack,
@@ -497,6 +498,8 @@ function WidgetFields({ widget, onChange }) {
   const { t } = useTranslation();
   const known = widgetOptions[widget.type];
   const added = integrations[widget.type];
+  const dozzle = widget.type === "dozzle";
+  const dozzleMode = dozzle && dozzleAuthMode(widget.values);
   const own = ["extended", "showCount", ...plexCounts, "downloadsBy"]; // these have their place below
   const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && !own.includes(name));
   const others = Object.keys(widget.values).filter(
@@ -529,14 +532,42 @@ function WidgetFields({ widget, onChange }) {
         </div>
       )}
       {[...names, ...others.map((name) => ({ name }))].map((option) => {
+        const dozzleCredential = dozzle && ["username", "password"].includes(option.name);
+        if (dozzleCredential && dozzleMode !== "simple") return null;
         const value = widget.values[option.name] ?? "";
         const title = added?.labels?.[option.name]
           ? say(added.labels[option.name], text.language)
           : widgetOptionLabel(option.name, text.language);
         const label = option.optional ? `${title} (${text("optional")})` : title;
+        if (dozzle && option.name === "authMode") {
+          return (
+            <Select
+              key={option.name}
+              label={label}
+              value={dozzleMode}
+              options={option.choices.map(([id, name]) => [id, widgetChoiceLabel(name, text.language)])}
+              onChange={(authMode) =>
+                onChange({
+                  ...widget,
+                  values: {
+                    ...widget.values,
+                    authMode,
+                    ...(authMode === "none" && { username: "", password: "" }),
+                  },
+                })
+              }
+            />
+          );
+        }
         if (option.secret || isMarked(value)) {
           return (
-            <SecretField key={option.name} label={label} value={value} onChange={(next) => set(option.name, next)} />
+            <SecretField
+              key={option.name}
+              label={label}
+              value={value}
+              required={dozzleCredential}
+              onChange={(next) => set(option.name, next)}
+            />
           );
         }
         if (option.kind === "boolean")
@@ -565,6 +596,7 @@ function WidgetFields({ widget, onChange }) {
             label={label}
             value={value}
             placeholder={option.example}
+            required={dozzleCredential}
             help={widgetBaseUrl(widget.type, option) ? text("widgetBaseUrlHint") : undefined}
             onChange={(next) => set(option.name, next)}
           />
@@ -758,7 +790,11 @@ function EntryForm({ kind, groupLabel, fields }) {
               setWidget(
                 type === entry?.widget?.type
                   ? entry.widget
-                  : { ...emptyWidget, type, values: { url: main.href ?? "" } },
+                  : {
+                      ...emptyWidget,
+                      type,
+                      values: { url: main.href ?? "", ...(type === "dozzle" && { authMode: "simple" }) },
+                    },
               )
             }
           />

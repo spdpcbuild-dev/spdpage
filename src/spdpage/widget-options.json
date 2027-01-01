@@ -954,17 +954,24 @@
         "example": "http://192.168.1.10:8080"
       },
       {
+        "name": "authMode",
+        "kind": "string",
+        "example": "simple",
+        "choices": [
+          ["simple", "Login and password"],
+          ["none", "No authentication"]
+        ]
+      },
+      {
         "name": "username",
         "kind": "string",
-        "example": "admin",
-        "optional": true
+        "example": "admin"
       },
       {
         "name": "password",
         "kind": "string",
         "example": "password",
-        "secret": true,
-        "optional": true
+        "secret": true
       },
       {
         "name": "list",
@@ -978,7 +985,7 @@
       }
     ],
     "fields": ["running", "stopped", "unhealthy", "updates", "total"],
-    "help": "Enter a user only when Dozzle asks for one.",
+    "help": "Choose authentication. With login, both credentials are required.",
     "link": "https://dozzle.dev/guide/authentication"
   },
   "duplicati": {

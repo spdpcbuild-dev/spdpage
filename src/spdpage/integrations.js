@@ -146,13 +146,13 @@ export const integrations = {
   },
   dozzle: {
     help: [
-      "Enter the address of Dozzle. The user name and password are needed only when Dozzle asks for them. The tile only reads: it does not start, stop or update anything. The number of updates comes from the check that Dozzle does itself.",
-      "Wpisz adres Dozzle. Login i hasło są potrzebne tylko wtedy, gdy Dozzle o nie pyta. Kafel tylko odczytuje: niczego nie uruchamia, nie zatrzymuje ani nie aktualizuje. Liczba aktualizacji pochodzi ze sprawdzania, które robi sam Dozzle.",
+      "Enter the address of Dozzle and choose authentication. If Dozzle requires its own login, both the user name and password are required. Choose no authentication only when Dozzle allows anonymous access. The tile is read-only and reports available updates from Dozzle.",
+      "Wpisz adres Dozzle i wybierz sposób uwierzytelniania. Jeśli Dozzle wymaga własnego logowania, login i hasło są obowiązkowe. Wybierz dostęp bez logowania tylko wtedy, gdy Dozzle pozwala na dostęp anonimowy. Kafel wyłącznie odczytuje dane i informuje o dostępnych aktualizacjach.",
     ],
     labels: {
       url: ["Address of Dozzle", "Adres Dozzle"],
-      username: ["User name", "Login"],
-      password: ["Password", "Hasło"],
+      username: ["User name (required)", "Login (wymagany)"],
+      password: ["Password (required)", "Hasło (wymagane)"],
       list: ["Lists under the numbers", "Listy pod liczbami"],
     },
     choices: {

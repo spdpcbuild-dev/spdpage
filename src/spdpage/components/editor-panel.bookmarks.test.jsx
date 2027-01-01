@@ -13,10 +13,10 @@ vi.mock("next-i18next/pages", () => ({
 }));
 const main = { href: "https://service.example.test/" };
 const values = { url: "https://api.example.test/" };
-function show(type, language = "pl") {
+function show(type, language = "pl", configured = values) {
   const view = {
     page: "service",
-    entry: { name: "Service", path: [0, 0], main, widget: { type, values, fields: undefined, extra: "" } },
+    entry: { name: "Service", path: [0, 0], main, widget: { type, values: configured, fields: undefined, extra: "" } },
   };
   const data = { services: [{ name: "Main", group: true, path: [0], items: [] }] };
   return render(
@@ -45,5 +45,48 @@ describe("widget URL hint", () => {
   it.each(["customapi", "feed", "nintendo"])("omits it for full endpoint widget %s", (type) => {
     show(type);
     expect(screen.queryByText(hint)).toBeNull();
+  });
+});
+
+
+describe("Dozzle authentication", () => {
+  it("requires both credentials in login mode and permits anonymous mode", () => {
+    show("dozzle", "pl", { ...values, authMode: "simple" });
+    const mode = screen.getByLabelText("Uwierzytelnianie");
+    const login = screen.getByLabelText("Login (wymagany)");
+    const password = screen.getByLabelText("Hasło (wymagane)");
+    expect(mode.value).toBe("simple");
+    expect(login.required).toBe(true);
+    expect(password.required).toBe(true);
+    const form = mode.closest("form");
+    expect(form.checkValidity()).toBe(false);
+    fireEvent.change(login, { target: { value: "reader" } });
+    expect(form.checkValidity()).toBe(false);
+    fireEvent.change(password, { target: { value: "test-password" } });
+    expect(form.checkValidity()).toBe(true);
+
+    fireEvent.change(mode, { target: { value: "none" } });
+    expect(screen.queryByLabelText("Login (wymagany)")).toBeNull();
+    expect(screen.queryByLabelText("Hasło (wymagane)")).toBeNull();
+    expect(form.checkValidity()).toBe(true);
+    fireEvent.change(mode, { target: { value: "simple" } });
+    expect(screen.getByLabelText("Login (wymagany)").value).toBe("");
+    expect(screen.getByLabelText("Hasło (wymagane)").value).toBe("");
+    expect(form.checkValidity()).toBe(false);
+  });
+
+  it("retains a saved password marker and infers login mode from legacy configuration", () => {
+    show("dozzle", "pl", { ...values, username: "reader", password: "__SPDPAGE_SECRET_0__" });
+    expect(screen.getByLabelText("Uwierzytelnianie").value).toBe("simple");
+    const password = screen.getByLabelText("Hasło (wymagane)");
+    expect(password.value).toBe("");
+    expect(password.placeholder).toMatch(/Zapisane/);
+    expect(password.closest("form").checkValidity()).toBe(true);
+  });
+
+  it("preserves existing configurations without login", () => {
+    show("dozzle");
+    expect(screen.getByLabelText("Uwierzytelnianie").value).toBe("none");
+    expect(screen.queryByLabelText("Login (wymagany)")).toBeNull();
   });
 });

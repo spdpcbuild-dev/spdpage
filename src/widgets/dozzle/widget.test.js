@@ -106,6 +106,20 @@ describe("Dozzle", () => {
     expect(await reasonOf(readDozzle({ url, username: "me", password: "bad" }))).toBe("key");
   });
 
+  it("requires both credentials when login is selected", async () => {
+    const url = await serve({ login: true });
+    expect(await reasonOf(readDozzle({ url, authMode: "simple" }))).toBe("key");
+    expect(await reasonOf(readDozzle({ url, authMode: "simple", username: "me" }))).toBe("key");
+    expect(asked).toHaveLength(0);
+    expect((await readDozzle({ url, authMode: "simple", username: "me", password: "p&w" })).numbers.running).toBe(2);
+  });
+
+  it("never sends credentials in explicit anonymous mode", async () => {
+    const url = await serve({ login: true });
+    expect(await reasonOf(readDozzle({ url, authMode: "none", username: "me", password: "p&w" }))).toBe("key");
+    expect(asked).toEqual(["/api/events/stream"]);
+  });
+
   it("names the reason", async () => {
     expect(await reasonOf(readDozzle({ url: "dozzle" }))).toBe("address");
     expect(await reasonOf(readDozzle({ url: "http://127.0.0.1:1" }))).toBe("down");

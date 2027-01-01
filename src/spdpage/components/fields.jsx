@@ -31,7 +31,7 @@ export function Field({ label, help, value, onChange, ...rest }) {
 }
 
 // A saved secret is only a marker here. Leaving the field empty keeps it.
-export function SecretField({ label, value, onChange }) {
+export function SecretField({ label, value, onChange, required }) {
   const text = useText();
   const [saved] = useState(isMarked(value) ? value : null);
   const typed = isMarked(value) ? "" : value;
@@ -39,6 +39,7 @@ export function SecretField({ label, value, onChange }) {
     <Field
       label={label}
       type="password"
+      required={required && !isMarked(value)}
       autoComplete="new-password"
       value={typed}
       placeholder={saved && !typed ? text("secretSaved") : undefined}

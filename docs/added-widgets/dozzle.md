@@ -8,7 +8,7 @@ Containers of all hosts that [Dozzle](https://dozzle.dev) sees: how many run, wh
 
 ## In SPDpage
 
-In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Dozzle**, enter the address and save. The user name and password are needed only when Dozzle asks for them (its `simple` login).
+In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Dozzle**, enter the address and select **Authentication**. When Dozzle uses its own `simple` login, select **Login and password** and fill in both required fields. Select **No authentication** only for anonymous Dozzle access, then save. An existing saved password stays in place unless replaced or anonymous access is selected.
 
 ```yaml
 - Tools:
@@ -16,8 +16,9 @@ In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Dozzle**
         widget:
           type: dozzle
           url: http://192.168.1.10:8080
-          username: name # optional
-          password: password # optional
+          authMode: simple # simple or none
+          username: name # required in simple mode
+          password: password # required in simple mode
           list: all # optional: all, attention, none
 ```
 
@@ -34,7 +35,7 @@ In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Dozzle**
 | List        | What it shows                                                                    |
 | ----------- | -------------------------------------------------------------------------------- |
 | Need a look | unhealthy, restarting, dead and stopped containers, with the host and since when |
-| Updates     | containers with a newer image, with the versions                                 |
+| Available updates | containers with a newer image, with the versions                                 |
 | Busiest now | containers that use the most processor, with memory                              |
 
 **Good to know:** the number of updates comes from the check that Dozzle does itself; when it is switched off there, the number stays 0. Logins through another service (OIDC, a proxy) are not supported.

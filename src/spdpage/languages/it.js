@@ -625,7 +625,7 @@ export const text = {
   updatesUnknown: "non certo",
   updatesNone: "Senza notifiche",
   openDozzle: "Apri Dozzle",
-  newerVersion: "Versione più recente",
+  newerVersion: "Aggiornamento disponibile",
   versionNow: "Adesso",
   searchWeb: "Internet",
   searchKeys: "Invio apre, le frecce scelgono",
@@ -1013,8 +1013,10 @@ export const forms = {
   "Friends: names after commas (their profiles must be public)":
     "Amici: nomi separati da virgole (i loro profili devono essere pubblici)",
   "Web API Key": "Web API Key",
-  "Enter the address of Dozzle. The user name and password are needed only when Dozzle asks for them. The tile only reads: it does not start, stop or update anything. The number of updates comes from the check that Dozzle does itself.":
-    "Inserisci l’indirizzo di Dozzle. Nome utente e password servono solo se Dozzle li chiede. Il riquadro legge soltanto: non avvia, ferma o aggiorna nulla. Il numero di aggiornamenti viene dal controllo fatto da Dozzle.",
+  "Enter the address of Dozzle and choose authentication. If Dozzle requires its own login, both the user name and password are required. Choose no authentication only when Dozzle allows anonymous access. The tile is read-only and reports available updates from Dozzle.":
+    "Inserisci l’indirizzo di Dozzle e scegli l’autenticazione. Se Dozzle richiede il proprio accesso, nome utente e password sono obbligatori. Scegli senza autenticazione solo se Dozzle consente l’accesso anonimo. Il riquadro legge soltanto i dati e segnala gli aggiornamenti disponibili di Dozzle.",
+  "User name (required)": "Nome utente (obbligatorio)",
+  "Password (required)": "Password (obbligatoria)",
   "Address of Dozzle": "Indirizzo di Dozzle",
   "User name": "Nome utente",
   "Lists under the numbers": "Elenchi sotto i numeri",

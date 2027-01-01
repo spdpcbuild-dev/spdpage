@@ -629,7 +629,7 @@ export const text = {
   updatesUnknown: "incertain",
   updatesNone: "Sans notifications",
   openDozzle: "Ouvrir Dozzle",
-  newerVersion: "Version plus récente",
+  newerVersion: "Mise à jour disponible",
   versionNow: "Maintenant",
   searchWeb: "Internet",
   searchKeys: "Entrée ouvre, les flèches choisissent",
@@ -1018,8 +1018,10 @@ export const forms = {
   "Friends: names after commas (their profiles must be public)":
     "Amis : noms séparés par des virgules (leurs profils doivent être publics)",
   "Web API Key": "Web API Key",
-  "Enter the address of Dozzle. The user name and password are needed only when Dozzle asks for them. The tile only reads: it does not start, stop or update anything. The number of updates comes from the check that Dozzle does itself.":
-    "Saisissez l’adresse de Dozzle. L’identifiant et le mot de passe ne sont nécessaires que si Dozzle les demande. La tuile ne fait que lire : elle ne démarre, n’arrête ni ne met à jour rien. Le nombre de mises à jour vient du contrôle fait par Dozzle.",
+  "Enter the address of Dozzle and choose authentication. If Dozzle requires its own login, both the user name and password are required. Choose no authentication only when Dozzle allows anonymous access. The tile is read-only and reports available updates from Dozzle.":
+    "Saisissez l’adresse de Dozzle et choisissez l’authentification. Si Dozzle exige sa propre connexion, l’identifiant et le mot de passe sont obligatoires. Choisissez sans authentification uniquement si Dozzle autorise l’accès anonyme. La tuile lit seulement les données et signale les mises à jour disponibles de Dozzle.",
+  "User name (required)": "Identifiant (obligatoire)",
+  "Password (required)": "Mot de passe (obligatoire)",
   "Address of Dozzle": "Adresse de Dozzle",
   "User name": "Identifiant",
   "Lists under the numbers": "Listes sous les chiffres",
