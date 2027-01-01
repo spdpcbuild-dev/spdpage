@@ -19,3 +19,5 @@ widget:
   netdataPeriod: 3600
 ```
 The editor saves host, reading and chart choices as JSON string settings (`netdataHosts`, `netdataReadings`, `netdataCharts`), using actual discovered identifiers. Do not copy host identifiers from another installation.
+
+The catalog is organised by CPU, RAM/swap, storage, network, hardware, containers, applications, Netdata and other system metrics. Filter by category or search by friendly name, original title, ID, family and dimensions. Common metrics are translated; unknown collector metrics retain Netdata's descriptive title. Technical IDs remain searchable and in title tooltips; selections are not changed.

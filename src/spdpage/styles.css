@@ -4613,3 +4613,9 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
     overflow-y: auto;
   }
 }
+
+.sp-netdata-category {
+  border-bottom: 1px solid rgb(var(--sp-line));
+  padding: 8px 0 6px;
+  margin: 14px 0 8px;
+}

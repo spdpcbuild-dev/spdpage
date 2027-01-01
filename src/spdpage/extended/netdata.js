@@ -59,6 +59,22 @@ export function netdataText(locale, key) {
   return (copy[key] ?? [key])[Math.max(0, languages.indexOf(String(locale).toLowerCase().split(/[-_]/)[0]))] ?? key;
 }
 const copy = {
+  category: [
+    "Metric category",
+    "Kategoria mierników",
+    "Metrikkategorie",
+    "Categoría de métricas",
+    "Catégorie de métriques",
+    "Categoria metriche",
+  ],
+  allCategories: [
+    "All categories",
+    "Wszystkie kategorie",
+    "Alle Kategorien",
+    "Todas las categorías",
+    "Toutes les catégories",
+    "Tutte le categorie",
+  ],
   hosts: [
     "Monitored hosts",
     "Monitorowane hosty",

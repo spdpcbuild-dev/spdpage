@@ -17,6 +17,10 @@ const metrics = Array.from({ length: 99 }, (_, i) => ({
   units: "%",
   dimensions: ["one"],
 }));
+metrics.push(
+  { id: "system.cpu", context: "system.cpu", title: "CPU usage", units: "%" },
+  { id: "system.ram", context: "system.ram", title: "RAM usage", units: "MiB" },
+);
 useNetdata.mockImplementation((widget, mode) => ({ data: mode === "hosts" ? nodes : metrics }));
 function TestEditor() {
   const [values, setValues] = useState({});
@@ -40,10 +44,22 @@ it("multiselects hosts, accesses any metric by search and independent reading/ch
   fireEvent.change(screen.getByRole("combobox", { name: "Wybierz host" }), { target: { value: "child" } });
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "chart.98" } });
   expect(screen.getByText("Metric 98")).toBeInTheDocument();
+  expect(screen.getByRole("combobox", { name: "Kategoria mierników" })).toBeInTheDocument();
+  expect(screen.getByText("Pozostałe metryki · 1")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("switch", { name: "Aktualny odczyt" }));
   fireEvent.click(screen.getByRole("switch", { name: "Wykres historyczny" }));
   const saved = JSON.parse(screen.getByTestId("config").textContent);
   expect(JSON.parse(saved.netdataHosts)).toEqual(["@local", "child", "other"]);
   expect(JSON.parse(saved.netdataReadings)).toContain(JSON.stringify(["child", "chart.98"]));
   expect(JSON.parse(saved.netdataCharts)).toEqual([JSON.stringify(["child", "chart.98"])]);
+});
+
+it("filters by semantic category and shows friendly names while keeping metric IDs", () => {
+  render(<TestEditor />);
+  fireEvent.change(screen.getByRole("combobox", { name: "Kategoria mierników" }), { target: { value: "memory" } });
+  expect(screen.getByText("Wykorzystanie pamięci RAM")).toBeInTheDocument();
+  expect(screen.queryByText("Wykorzystanie procesora")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "system.ram" } });
+  expect(screen.getByText("Wykorzystanie pamięci RAM")).toBeInTheDocument();
+  expect(screen.getByText("Wykorzystanie pamięci RAM")).toHaveAttribute("title", "system.ram");
 });

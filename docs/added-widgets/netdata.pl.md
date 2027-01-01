@@ -19,3 +19,5 @@ widget:
   netdataPeriod: 3600
 ```
 Edytor zapisuje wybory hostów, odczytów i wykresów w ustawieniach będących ciągami JSON (`netdataHosts`, `netdataReadings`, `netdataCharts`) z wykrytymi identyfikatorami. Nie kopiuj identyfikatorów hostów z innej instalacji.
+
+Katalog jest podzielony na procesor, pamięć RAM/swap, dyski, sieć, sprzęt, kontenery, aplikacje, monitoring Netdata i pozostałe metryki. Można filtrować kategorię oraz szukać po czytelnej nazwie, oryginalnym tytule, identyfikatorze, rodzinie i wymiarach. Typowe mierniki mają tłumaczenia; nieznane kolektory zachowują opisowy tytuł Netdata. Identyfikatory techniczne pozostają dostępne wyszukiwarką oraz w dymku, a zapisane wybory są zachowane.
