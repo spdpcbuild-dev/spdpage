@@ -1,0 +1,402 @@
+{
+  "captures": [
+    {
+      "file": "netdata-en-dark.webp",
+      "size": [
+        664,
+        855
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\nMonitored hosts\nDemo parent\nOnline · Selected\nDemo child\nOnline · Selected\nOffline sample\nOffline\nDemo parent\nCPU utilization\n%\nuser\n17 %\nsystem\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem\nRAM usage\nMiB\nused\n7,808 MiB\nfree\n8,192 MiB\nDemo child\nCPU utilization\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "uptimekuma-en-dark.webp",
+      "size": [
+        664,
+        640
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident\nDemo infrastructure\nDemo web service\nUp\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n100 %\nCurrent response\n10 ms\nAverage response (history)\n9 ms\nLatency chart · 12 ms\n\nCertificate expiry: 24 days · Valid\n\ngroup: demo\nDemo file service\nDown\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n96 %\nCurrent response\n—\nAverage response (history)\n15 ms\nLatency chart · 16 ms\nActive incidents\nDemo incident\n1/1/27, 8:00:00 AM\n\nInvestigating sample service\n\nActive maintenance\n\nNo active maintenance",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "adguard-en-dark.webp",
+      "size": [
+        664,
+        505
+      ],
+      "text": "AdGuard Home\n\nFixture data\n\n18,214\nQueries\n3,824\nBlocked\n16\nFiltered\n4.2 ms\nLatency\nFiltering statistics\nBlocked by filters\n3824\nSafe browsing\n12\nSafe search\n0\nParental protection\n4\nTop clients (anonymous)\nClient 1\n5214\nClient 2\n4200\nClient 3\n3130\nDNS queries / blocked by period\nTotal DNS queries\n18214\nPeriod 1\n840 / 184\nPeriod 2\n920 / 200\nPeriod 3\n1010 / 220",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "portainer-en-dark.webp",
+      "size": [
+        664,
+        287
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRunning\n2\nStopped\n14\nTotal\nEnvironments\nDemo environment A\nstacks: 5 · images: 12 GB\n12 / 14\nDemo environment B\nNeed a look\nDemo container\nDemo environment A · Health check failed\nunhealthy\nDemo stack\nstack stopped",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "beszel-en-dark.webp",
+      "size": [
+        664,
+        321
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSystems\n2 / 3\nUp\nHosts\nDemo host A\nCPU: 22% · Memory: 48% · Disk: 61% · Temperature: 49 °C · Network: 230 kB/s · Load average: 0.6 / 0.8 / 1.1 · Uptime: 20d · Services: 11 / 12 · Updates: 3\nOnline\nDemo host B\nCPU: 0% · Memory: 25% · Disk: 43% · Temperature: 35 °C · Uptime: 1d\nOnline\nDemo host C\nOffline",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "scrutiny-en-dark.webp",
+      "size": [
+        664,
+        426
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPassed\n1\nFailed\n0\nUnknown\nDrives\nDemo disk A\nHosts: Demo host · Model: Demo SSD A · Capacity: 1 TB · Protocol: NVMe · Temperature: 35 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 34 °C / 1/1/2027, 8:00:00 AM: 35 °C\nPassed\nDemo disk B\nHosts: Demo host · Model: Demo SSD B · Capacity: 4 TB · Protocol: NVMe · Temperature: 41 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 40 °C / 1/1/2027, 8:00:00 AM: 41 °C\nSMART + Scrutiny failure",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "checkmk-en-dark.webp",
+      "size": [
+        664,
+        320
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nService issues\n1\nHost issues\nHosts\nDemo host A\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample reachable\nOnline\nDemo host B\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample unreachable\nOffline\nServices\nDemo host A · Filesystem\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample OK\nHealthy\nDemo host A · Memory\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample warning\nWarning",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "gitea-en-dark.webp",
+      "size": [
+        664,
+        287
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNotifications\n2\nIssues\n1\nPull Requests\n3\nRepositories\nRepositories\ndemo/public-a\n4 hours ago\nIssues: 2 · Pull requests: 1\ndemo/public-b\n14 hours ago\nIssues: 0 · Pull requests: 0\nRepository activity\nVersion\n1.25.0\nLast repository update\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "netdata-en-light.webp",
+      "size": [
+        664,
+        855
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\nMonitored hosts\nDemo parent\nOnline · Selected\nDemo child\nOnline · Selected\nOffline sample\nOffline\nDemo parent\nCPU utilization\n%\nuser\n17 %\nsystem\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem\nRAM usage\nMiB\nused\n7,808 MiB\nfree\n8,192 MiB\nDemo child\nCPU utilization\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "uptimekuma-en-light.webp",
+      "size": [
+        664,
+        640
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident\nDemo infrastructure\nDemo web service\nUp\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n100 %\nCurrent response\n10 ms\nAverage response (history)\n9 ms\nLatency chart · 12 ms\n\nCertificate expiry: 24 days · Valid\n\ngroup: demo\nDemo file service\nDown\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n96 %\nCurrent response\n—\nAverage response (history)\n15 ms\nLatency chart · 16 ms\nActive incidents\nDemo incident\n1/1/27, 8:00:00 AM\n\nInvestigating sample service\n\nActive maintenance\n\nNo active maintenance",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "adguard-en-light.webp",
+      "size": [
+        664,
+        505
+      ],
+      "text": "AdGuard Home\n\nFixture data\n\n18,214\nQueries\n3,824\nBlocked\n16\nFiltered\n4.2 ms\nLatency\nFiltering statistics\nBlocked by filters\n3824\nSafe browsing\n12\nSafe search\n0\nParental protection\n4\nTop clients (anonymous)\nClient 1\n5214\nClient 2\n4200\nClient 3\n3130\nDNS queries / blocked by period\nTotal DNS queries\n18214\nPeriod 1\n840 / 184\nPeriod 2\n920 / 200\nPeriod 3\n1010 / 220",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "portainer-en-light.webp",
+      "size": [
+        664,
+        287
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRunning\n2\nStopped\n14\nTotal\nEnvironments\nDemo environment A\nstacks: 5 · images: 12 GB\n12 / 14\nDemo environment B\nNeed a look\nDemo container\nDemo environment A · Health check failed\nunhealthy\nDemo stack\nstack stopped",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "beszel-en-light.webp",
+      "size": [
+        664,
+        321
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSystems\n2 / 3\nUp\nHosts\nDemo host A\nCPU: 22% · Memory: 48% · Disk: 61% · Temperature: 49 °C · Network: 230 kB/s · Load average: 0.6 / 0.8 / 1.1 · Uptime: 20d · Services: 11 / 12 · Updates: 3\nOnline\nDemo host B\nCPU: 0% · Memory: 25% · Disk: 43% · Temperature: 35 °C · Uptime: 1d\nOnline\nDemo host C\nOffline",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "scrutiny-en-light.webp",
+      "size": [
+        664,
+        426
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPassed\n1\nFailed\n0\nUnknown\nDrives\nDemo disk A\nHosts: Demo host · Model: Demo SSD A · Capacity: 1 TB · Protocol: NVMe · Temperature: 35 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 34 °C / 1/1/2027, 8:00:00 AM: 35 °C\nPassed\nDemo disk B\nHosts: Demo host · Model: Demo SSD B · Capacity: 4 TB · Protocol: NVMe · Temperature: 41 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 40 °C / 1/1/2027, 8:00:00 AM: 41 °C\nSMART + Scrutiny failure",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "checkmk-en-light.webp",
+      "size": [
+        664,
+        320
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nService issues\n1\nHost issues\nHosts\nDemo host A\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample reachable\nOnline\nDemo host B\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample unreachable\nOffline\nServices\nDemo host A · Filesystem\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample OK\nHealthy\nDemo host A · Memory\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample warning\nWarning",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "gitea-en-light.webp",
+      "size": [
+        664,
+        287
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNotifications\n2\nIssues\n1\nPull Requests\n3\nRepositories\nRepositories\ndemo/public-a\n4 hours ago\nIssues: 2 · Pull requests: 1\ndemo/public-b\n14 hours ago\nIssues: 0 · Pull requests: 0\nRepository activity\nVersion\n1.25.0\nLast repository update\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "netdata-pl-dark.webp",
+      "size": [
+        664,
+        855
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22.4%\nCPU (lokalny)\n48.8%\nRAM (lokalny)\nMonitorowane hosty\nDemo parent\nOnline · Wybrane\nDemo child\nOnline · Wybrane\nOffline sample\nOffline\nDemo parent\nWykorzystanie procesora\n%\nuser\n17 %\nsystem\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem\nWykorzystanie pamięci RAM\nMiB\nused\n7808 MiB\nfree\n8192 MiB\nDemo child\nWykorzystanie procesora\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "uptimekuma-pl-dark.webp",
+      "size": [
+        664,
+        640
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent\nDemo infrastructure\nDemo web service\nDziała\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n100 %\nBieżący czas odpowiedzi\n10 ms\nŚredni czas odpowiedzi (historia)\n9 ms\nWykres opóźnień · 12 ms\n\nWażność certyfikatu: 24 dni · Ważny\n\ngroup: demo\nDemo file service\nNie działa\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n96 %\nBieżący czas odpowiedzi\n—\nŚredni czas odpowiedzi (historia)\n15 ms\nWykres opóźnień · 16 ms\nAktywne incydenty\nDemo incident\n1.01.2027, 08:00:00\n\nInvestigating sample service\n\nAktywne prace serwisowe\n\nBrak aktywnych prac serwisowych",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "adguard-pl-dark.webp",
+      "size": [
+        664,
+        505
+      ],
+      "text": "AdGuard Home\n\nDane testowe\n\n18 214\nZapytania\n3824\nZablokowane\n16\nPrzefiltrowane\n4,2 ms\nOpóźnienia\nStatystyki filtrowania\nZablokowane przez filtry\n3824\nBezpieczne przeglądanie\n12\nBezpieczne wyszukiwanie\n0\nOchrona rodzicielska\n4\nNajaktywniejsi klienci (anonimowo)\nKlient 1\n5214\nKlient 2\n4200\nKlient 3\n3130\nZapytania DNS / zablokowane w okresie\nŁączna liczba zapytań DNS\n18214\nOkres 1\n840 / 184\nOkres 2\n920 / 200\nOkres 3\n1010 / 220",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "portainer-pl-dark.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDziała\n2\nZatrzymane\n14\nRazem\nŚrodowiska\nDemo environment A\nstacki: 5 · obrazy: 12 GB\n12 / 14\nDemo environment B\nWymagają uwagi\nDemo container\nDemo environment A · Health check failed\nniezdrowy\nDemo stack\nstack zatrzymany",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "beszel-pl-dark.webp",
+      "size": [
+        664,
+        321
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSystemy\n2 / 3\nDziała\nHosty\nDemo host A\nCPU: 22% · Pamięć: 48% · Dysk: 61% · Temperatura: 49 °C · Sieć: 230 kB/s · Średnie obciążenie: 0,6 / 0,8 / 1,1 · Czas działania: 20d · Usługi: 11 / 12 · Aktualizacje: 3\nDostępny\nDemo host B\nCPU: 0% · Pamięć: 25% · Dysk: 43% · Temperatura: 35 °C · Czas działania: 1d\nDostępny\nDemo host C\nNiedostępny",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "scrutiny-pl-dark.webp",
+      "size": [
+        664,
+        393
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPowodzenie\n1\nNieudane\n0\nNieznane\nDyski\nDemo disk A\nHosty: Demo host · Model: Demo SSD A · Pojemność: 1 TB · Protokół: NVMe · Temperatura: 35 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 34 °C / 1.01.2027, 08:00:00: 35 °C\nSprawny\nDemo disk B\nHosty: Demo host · Model: Demo SSD B · Pojemność: 4 TB · Protokół: NVMe · Temperatura: 41 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 40 °C / 1.01.2027, 08:00:00: 41 °C\nBłąd SMART i Scrutiny",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "checkmk-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nProblem z usługą\n1\nProblemy hosta\nHosty\nDemo host A\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample reachable\nDostępny\nDemo host B\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample unreachable\nNiedostępny\nUsługi\nDemo host A · Filesystem\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample OK\nPrawidłowy\nDemo host A · Memory\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample warning\nOstrzeżenie",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "gitea-pl-dark.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPowiadomienia\n2\nZgłoszenia\n1\nŻądania Pull\n3\nRepozytoria\nRepozytoria\ndemo/public-a\n4 godziny temu\nZgłoszenia: 2 · Pull requesty: 1\ndemo/public-b\n14 godzin temu\nZgłoszenia: 0 · Pull requesty: 0\nAktywność repozytoriów\nWersja\n1.25.0\nOstatnia aktualizacja repozytorium\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "netdata-pl-light.webp",
+      "size": [
+        664,
+        855
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22.4%\nCPU (lokalny)\n48.8%\nRAM (lokalny)\nMonitorowane hosty\nDemo parent\nOnline · Wybrane\nDemo child\nOnline · Wybrane\nOffline sample\nOffline\nDemo parent\nWykorzystanie procesora\n%\nuser\n17 %\nsystem\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem\nWykorzystanie pamięci RAM\nMiB\nused\n7808 MiB\nfree\n8192 MiB\nDemo child\nWykorzystanie procesora\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "uptimekuma-pl-light.webp",
+      "size": [
+        664,
+        640
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent\nDemo infrastructure\nDemo web service\nDziała\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n100 %\nBieżący czas odpowiedzi\n10 ms\nŚredni czas odpowiedzi (historia)\n9 ms\nWykres opóźnień · 12 ms\n\nWażność certyfikatu: 24 dni · Ważny\n\ngroup: demo\nDemo file service\nNie działa\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n96 %\nBieżący czas odpowiedzi\n—\nŚredni czas odpowiedzi (historia)\n15 ms\nWykres opóźnień · 16 ms\nAktywne incydenty\nDemo incident\n1.01.2027, 08:00:00\n\nInvestigating sample service\n\nAktywne prace serwisowe\n\nBrak aktywnych prac serwisowych",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "adguard-pl-light.webp",
+      "size": [
+        664,
+        505
+      ],
+      "text": "AdGuard Home\n\nDane testowe\n\n18 214\nZapytania\n3824\nZablokowane\n16\nPrzefiltrowane\n4,2 ms\nOpóźnienia\nStatystyki filtrowania\nZablokowane przez filtry\n3824\nBezpieczne przeglądanie\n12\nBezpieczne wyszukiwanie\n0\nOchrona rodzicielska\n4\nNajaktywniejsi klienci (anonimowo)\nKlient 1\n5214\nKlient 2\n4200\nKlient 3\n3130\nZapytania DNS / zablokowane w okresie\nŁączna liczba zapytań DNS\n18214\nOkres 1\n840 / 184\nOkres 2\n920 / 200\nOkres 3\n1010 / 220",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "portainer-pl-light.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDziała\n2\nZatrzymane\n14\nRazem\nŚrodowiska\nDemo environment A\nstacki: 5 · obrazy: 12 GB\n12 / 14\nDemo environment B\nWymagają uwagi\nDemo container\nDemo environment A · Health check failed\nniezdrowy\nDemo stack\nstack zatrzymany",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "beszel-pl-light.webp",
+      "size": [
+        664,
+        321
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSystemy\n2 / 3\nDziała\nHosty\nDemo host A\nCPU: 22% · Pamięć: 48% · Dysk: 61% · Temperatura: 49 °C · Sieć: 230 kB/s · Średnie obciążenie: 0,6 / 0,8 / 1,1 · Czas działania: 20d · Usługi: 11 / 12 · Aktualizacje: 3\nDostępny\nDemo host B\nCPU: 0% · Pamięć: 25% · Dysk: 43% · Temperatura: 35 °C · Czas działania: 1d\nDostępny\nDemo host C\nNiedostępny",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "scrutiny-pl-light.webp",
+      "size": [
+        664,
+        393
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPowodzenie\n1\nNieudane\n0\nNieznane\nDyski\nDemo disk A\nHosty: Demo host · Model: Demo SSD A · Pojemność: 1 TB · Protokół: NVMe · Temperatura: 35 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 34 °C / 1.01.2027, 08:00:00: 35 °C\nSprawny\nDemo disk B\nHosty: Demo host · Model: Demo SSD B · Pojemność: 4 TB · Protokół: NVMe · Temperatura: 41 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 40 °C / 1.01.2027, 08:00:00: 41 °C\nBłąd SMART i Scrutiny",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "checkmk-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nProblem z usługą\n1\nProblemy hosta\nHosty\nDemo host A\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample reachable\nDostępny\nDemo host B\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample unreachable\nNiedostępny\nUsługi\nDemo host A · Filesystem\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample OK\nPrawidłowy\nDemo host A · Memory\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample warning\nOstrzeżenie",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "gitea-pl-light.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPowiadomienia\n2\nZgłoszenia\n1\nŻądania Pull\n3\nRepozytoria\nRepozytoria\ndemo/public-a\n4 godziny temu\nZgłoszenia: 2 · Pull requesty: 1\ndemo/public-b\n14 godzin temu\nZgłoszenia: 0 · Pull requesty: 0\nAktywność repozytoriów\nWersja\n1.25.0\nOstatnia aktualizacja repozytorium\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-light light"
+    }
+  ],
+  "routes": [
+    [
+      "AdGuard Home",
+      "extended"
+    ],
+    [
+      "AdGuard Home",
+      "stats"
+    ],
+    [
+      "Beszel",
+      "systems"
+    ],
+    [
+      "Checkmk",
+      "host_details"
+    ],
+    [
+      "Checkmk",
+      "hosts_info"
+    ],
+    [
+      "Checkmk",
+      "service_details"
+    ],
+    [
+      "Checkmk",
+      "services_info"
+    ],
+    [
+      "Gitea",
+      "extended"
+    ],
+    [
+      "Gitea",
+      "issues"
+    ],
+    [
+      "Gitea",
+      "notifications"
+    ],
+    [
+      "Gitea",
+      "pulls"
+    ],
+    [
+      "Gitea",
+      "repositories"
+    ],
+    [
+      "Netdata",
+      "info"
+    ],
+    [
+      "Netdata",
+      "netdata/hosts"
+    ],
+    [
+      "Netdata",
+      "netdata/series/@local/system.cpu"
+    ],
+    [
+      "Netdata",
+      "netdata/series/@local/system.ram"
+    ],
+    [
+      "Netdata",
+      "netdata/series/demo-node/system.cpu"
+    ],
+    [
+      "Netdata",
+      "netdata/summary"
+    ],
+    [
+      "Portainer",
+      "docker/summary"
+    ],
+    [
+      "Portainer",
+      "extended"
+    ],
+    [
+      "Scrutiny",
+      "settings"
+    ],
+    [
+      "Scrutiny",
+      "summary"
+    ],
+    [
+      "Uptime Kuma",
+      "extended"
+    ],
+    [
+      "Uptime Kuma",
+      "heartbeat"
+    ],
+    [
+      "Uptime Kuma",
+      "status_page"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "batch": "4",
+  "mobile_widget": null,
+  "widget": null
+}
