@@ -55,3 +55,5 @@ node scripts/add-to-homepage.mjs ../homepage extended
 ```
 
 Konfiguracja jest wtedy taka jak w części **W SPDpage**.
+
+Edytor udostępnia wszystkie sześć przełączników także dla istniejących aliasów `overseerr` i `jellyseerr`, bez zmiany danych dostępowych ani zapisanego typu.

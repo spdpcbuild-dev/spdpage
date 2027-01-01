@@ -13,10 +13,10 @@ vi.mock("next-i18next/pages", () => ({
 }));
 const main = { href: "https://service.example.test/" };
 const values = { url: "https://api.example.test/" };
-function show(type, language = "pl", configured = values) {
+function show(type, language = "pl", configured = values, fields = undefined) {
   const view = {
     page: "service",
-    entry: { name: "Service", path: [0, 0], main, widget: { type, values: configured, fields: undefined, extra: "" } },
+    entry: { name: "Service", path: [0, 0], main, widget: { type, values: configured, fields, extra: "" } },
   };
   const data = { services: [{ name: "Main", group: true, path: [0], items: [] }] };
   return render(
@@ -48,7 +48,6 @@ describe("widget URL hint", () => {
   });
 });
 
-
 describe("Dozzle credentials", () => {
   it("requires both login and password without an anonymous option", () => {
     show("dozzle");
@@ -71,5 +70,18 @@ describe("Dozzle credentials", () => {
     expect(password.value).toBe("");
     expect(password.placeholder).toMatch(/Zapisane/);
     expect(password.closest("form").checkValidity()).toBe(true);
+  });
+});
+
+describe("ARR and Seerr field configuration", () => {
+  it.each(["seerr", "overseerr", "jellyseerr"])("shows Seerr options for %s", (type) => {
+    show(type, "pl", values, null);
+    expect(screen.getByText("seerr.pending")).toBeInTheDocument();
+    expect(screen.getByText("seerr.processing")).toBeInTheDocument();
+    expect(screen.getByText("seerr.issues")).toBeInTheDocument();
+  });
+  it.each(["sonarr", "lidarr"])("offers missing in %s", (type) => {
+    show(type, "pl", values, null);
+    expect(screen.getByText(type + ".missing")).toBeInTheDocument();
   });
 });

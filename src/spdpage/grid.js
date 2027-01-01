@@ -28,7 +28,17 @@ function withoutHoles(spans, columns) {
 }
 
 // Two columns or more for the few long ones, so that a single address does not make all the others wide.
-export function placesFor(widths, width, { four = false } = {}) {
+export function placesFor(widths, width, { four = false, grouped = "" } = {}) {
+  // For these tiles keep the semantic rows, and give every value in each row equal width.
+  // The shared grid uses the least common multiple of the row sizes (3+2 or 4+3).
+  const fits = (row) => row.length * Math.max(...row) + (row.length - 1) * GAP <= width;
+  if (grouped === "qbittorrent" && widths.length === 5) {
+    if (fits(widths)) return { columns: 5, spans: [1, 1, 1, 1, 1] };
+    if (fits(widths.slice(0, 3)) && fits(widths.slice(3))) return { columns: 6, spans: [2, 2, 2, 3, 3] };
+  }
+  if (grouped === "hbm" && widths.length === 7 && fits(widths.slice(0, 4)) && fits(widths.slice(4))) {
+    return { columns: 12, spans: [3, 3, 3, 3, 4, 4, 4] };
+  }
   const sorted = [...widths].sort((a, b) => a - b);
   const most = sorted.at(-1);
   const middle = sorted[Math.floor((sorted.length - 1) * 0.7)];
@@ -92,6 +102,7 @@ export default function useGrid(options) {
     setAttached(element);
   }, []);
   const four = Boolean(options?.four);
+  const grouped = options?.grouped ?? "";
 
   useLayoutEffect(() => {
     const { current } = area;
@@ -117,10 +128,11 @@ export default function useGrid(options) {
         !current.parentElement ||
         !blocks.length ||
         !blocks.every((block) => block.classList.contains("service-block"))
-      ) return;
+      )
+        return;
       lastWidth = width;
       const widths = naturalWidths(current, blocks, width);
-      const { columns, spans } = placesFor(widths, width - GAP, { four });
+      const { columns, spans } = placesFor(widths, width - GAP, { four, grouped });
       const template = `repeat(${columns}, minmax(0, 1fr))`;
       if (current.style.display !== "grid") current.style.display = "grid";
       if (current.style.gridTemplateColumns !== template) current.style.gridTemplateColumns = template;
@@ -164,7 +176,7 @@ export default function useGrid(options) {
       current.style.removeProperty("--sp-lines");
       [...current.children].forEach((block) => (block.style.gridColumn = ""));
     };
-  }, [active, attached, four]);
+  }, [active, attached, four, grouped]);
 
   return setArea;
 }

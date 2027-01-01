@@ -1,3 +1,5 @@
+import { canonicalWidgetType } from "./widget-type";
+
 import { FIELDS, playerOf, USUAL } from "widgets/battlenet/player";
 
 // What a tile shows until something is chosen, when that is not everything; the same as in the component of the widget.
@@ -26,12 +28,15 @@ export const usual = {
   nextcloud: ["freespace", "activeusers", "numfiles", "numshares"],
   ntfy: ["title", "message", "priority", "lastReceived"],
   omada: ["connectedAp", "activeUser", "alerts", "connectedGateways"],
+  peanut: ["input_voltage", "output_voltage", "ups_load", "ups_realpower"],
   pangolin: ["sites", "resources", "targets", "traffic"],
   pfsense: ["load", "memory", "temp", "wanStatus"],
   photoprism: ["albums", "photos", "videos", "people"],
   pihole: ["queries", "blocked", "gravity"],
   psn: ["level", "platinum", "trophies", "plus"],
-  qbittorrent: ["leech", "download", "seed", "upload"],
+  qbittorrent: ["leech", "seed", "download", "upload"],
+  sonarr: ["wanted", "queued", "series"],
+  lidarr: ["wanted", "queued", "artists"],
   qui: ["leech", "download", "seed", "upload"],
   retroachievements: ["points", "rank", "mastered", "beaten"],
   riot: ["rank", "lp", "winRate", "level"],
@@ -97,5 +102,5 @@ export function shownOf(widget, known) {
   if (type === "beszel" && values.systemId) return ["name", "status", "cpu", "memory"];
   if (type === "komodo") return offered.slice(0, 4);
   if (type === "battlenet") return USUAL[playerOf(values.player)?.game] ?? USUAL.wow;
-  return offered === known.fields ? (usual[type] ?? offered) : offered;
+  return offered === known.fields ? (usual[canonicalWidgetType(type)] ?? offered) : offered;
 }

@@ -302,6 +302,7 @@
     },
     "sonarr": {
         "wanted": "Gesucht",
+        "missing": "Fehlend",
         "queued": "In Warteschlange",
         "series": "Serien",
         "queue": "Warteschlange",
@@ -317,6 +318,7 @@
     },
     "lidarr": {
         "wanted": "Gesucht",
+        "missing": "Fehlend",
         "queued": "In Warteschlange",
         "artists": "Künstler"
     },
@@ -691,6 +693,9 @@
         "out": "Ausgehend"
     },
     "peanut": {
+        "input_voltage": "Eingangsspannung",
+        "output_voltage": "Ausgangsspannung",
+        "ups_realpower": "Ausgangswirkleistung",
         "battery_charge": "Akkuladung",
         "ups_load": "USV-Auslastung",
         "ups_status": "USV-Status",

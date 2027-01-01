@@ -8,6 +8,7 @@ import { displayOrder } from "spdpage/order";
 import { close, historyEntries, open, readRaw, revision, structured, writeFiles } from "spdpage/server/config-files";
 import { EditError, parse, print, protect, unprotect } from "spdpage/server/yaml-text";
 import options from "spdpage/widget-options.json";
+import { canonicalWidgetType } from "spdpage/widget-type";
 
 const plainFields = {
   services: [
@@ -344,7 +345,9 @@ function compose(kind, entry, previous, title) {
   }
   if (kind === "services" && entry.widget?.type) {
     const { type, values, fields, extra } = entry.widget;
-    const kinds = Object.fromEntries((options[type]?.options ?? []).map((option) => [option.name, option.kind]));
+    const kinds = Object.fromEntries(
+      (options[canonicalWidgetType(type)]?.options ?? []).map((option) => [option.name, option.kind]),
+    );
     kinds.extended = "boolean";
     kinds.showCount = "number";
     plexCounts.forEach((name) => (kinds[name] = "number"));

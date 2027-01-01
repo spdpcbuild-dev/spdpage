@@ -302,6 +302,7 @@
     },
     "sonarr": {
         "wanted": "Poszukiwane",
+        "missing": "Brakujące",
         "queued": "W kolejce",
         "series": "Seriale",
         "queue": "Kolejka",
@@ -317,6 +318,7 @@
     },
     "lidarr": {
         "wanted": "Poszukiwane",
+        "missing": "Brakujące",
         "queued": "W kolejce",
         "artists": "Artyści"
     },
@@ -691,6 +693,9 @@
         "out": "Z"
     },
     "peanut": {
+        "input_voltage": "Napięcie wejściowe",
+        "output_voltage": "Napięcie wyjściowe",
+        "ups_realpower": "Moc oddawana",
         "battery_charge": "Stan baterii",
         "ups_load": "Obciążenie UPS",
         "ups_status": "Status UPS",

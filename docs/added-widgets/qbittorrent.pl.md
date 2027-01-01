@@ -63,3 +63,5 @@ node scripts/add-to-homepage.mjs ../homepage extended
 ```
 
 Konfiguracja jest wtedy taka jak w części **W SPDpage**.
+
+Przy pięciu włączonych wartościach wąski kafel pokazuje Pobierane, Ukończone i Udostępniane w trzech równych kolumnach, a niżej Pobieranie i Wysyłanie w dwóch równych kolumnach.

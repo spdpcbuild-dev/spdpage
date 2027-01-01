@@ -11,7 +11,9 @@ import { useFull, useSized } from "./full";
 import { fitting, heightFor, rowsFor } from "./gallery";
 import { hasExtended } from "./kinds";
 import { dayOf, Library, Requests } from "./library-view";
+import PeanutDetails from "./peanut-view";
 import { Rows } from "./rows";
+import SpeedtestHistory from "./speedtest-view";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
@@ -299,6 +301,8 @@ const views = {
   photoprism: Photos,
   nextcloud: Cloud,
   qbittorrent: Downloads,
+  speedtest: SpeedtestHistory,
+  peanut: PeanutDetails,
   portainer: Environments,
   sonarr: Library,
   radarr: Library,

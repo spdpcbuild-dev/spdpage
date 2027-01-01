@@ -63,3 +63,5 @@ node scripts/add-to-homepage.mjs ../homepage extended
 ```
 
 The configuration is then the one from **In SPDpage**.
+
+With all five values selected, a narrow tile shows Leech, Complete and Seed in three equal columns, then Download and Upload in two equal columns.

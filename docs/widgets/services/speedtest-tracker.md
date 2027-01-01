@@ -25,3 +25,5 @@ widget:
   key: speedtestapikey # required for version 2
   bitratePrecision: 3 # optional, default is 0
 ```
+
+**SPDpage:** for the optional extended history, see the [English](../../added-widgets/speedtest.md) and [Polish](../../added-widgets/speedtest.pl.md) guides.

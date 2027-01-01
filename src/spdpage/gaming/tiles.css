@@ -337,3 +337,148 @@
   font-size: 12px;
   font-weight: 700;
 }
+
+/* Each measurement keeps its four labelled metrics together, even on a narrow phone tile. */
+.gaming .sp-speedtest-history {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 6px;
+  margin: 0 3px 4px;
+  list-style: none;
+  padding: 0;
+}
+.gaming .sp-speedtest-history li {
+  display: block;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+.sp-speedtest-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.sp-speedtest-header small {
+  margin-left: auto;
+}
+.sp-speedtest-status {
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  padding: 1px 5px;
+  font-size: 11px;
+}
+.sp-speedtest-status[data-status="completed"] {
+  background: #16a34a24;
+  color: #16a34a;
+}
+.sp-speedtest-status[data-status="failed"] {
+  background: #dc262624;
+  color: #dc2626;
+}
+.sp-speedtest-server {
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 3px 0 6px;
+  overflow-wrap: anywhere;
+}
+.sp-speedtest-history dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+.sp-speedtest-history dt {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.sp-speedtest-history dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* PeaNUT values are data, not controls. Grouped responsive grid, no horizontal overflow. */
+.sp-peanut-group h5 {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.sp-peanut-group dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 0.35rem;
+  margin: 0;
+}
+.sp-peanut-group dl > div {
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+.sp-peanut-group dt {
+  margin: 0 0 0.1rem;
+  font-size: 0.7rem;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+.sp-peanut-group dd {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sp-peanut-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.sp-peanut-chart {
+  min-width: 0;
+  margin: 0;
+  padding: 0.4rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+.sp-peanut-chart figcaption,
+.sp-peanut-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+}
+.sp-peanut-chart svg {
+  display: block;
+  width: 100%;
+  height: 5rem;
+  color: rgb(var(--sp-accent, 96 165 250));
+  margin: 0.2rem 0;
+}
+.sp-peanut-axis {
+  font-size: 0.64rem;
+  opacity: 0.7;
+}
+
+.sp-peanut-charts > h4,
+.sp-peanut-charts > .gaming-note {
+  grid-column: 1 / -1;
+}
+
+.sp-peanut-chart[data-chart="ups.load"] svg,
+.sp-peanut-chart[data-chart="ups.realpower"] svg {
+  color: #2fbf91;
+}
+.sp-peanut-chart[data-chart="input.voltage"] svg {
+  color: #60a5fa;
+}
+.sp-peanut-chart[data-chart="output.voltage"] svg {
+  color: #a78bfa;
+}

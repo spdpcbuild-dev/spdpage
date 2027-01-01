@@ -84,3 +84,19 @@ describe("widgets/sonarr/component", () => {
     ]);
   });
 });
+
+it("renders optional missing episode count", () => {
+  useWidgetAPI.mockImplementation((_widget, endpoint) => ({
+    data:
+      endpoint === "series"
+        ? [{ id: 1, monitored: true, statistics: { episodeCount: 12, episodeFileCount: 8 } }]
+        : endpoint === "queue/details"
+          ? []
+          : { totalRecords: 2 },
+  }));
+  const { container } = renderWithProviders(
+    <Component service={{ widget: { type: "sonarr", fields: ["missing"] } }} />,
+    { settings: {} },
+  );
+  expectBlockValue(container, "sonarr.missing", 4);
+});

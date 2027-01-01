@@ -793,3 +793,32 @@ describe("utils/config/service-helpers", () => {
     expect(state.logger.error).toHaveBeenCalled();
   });
 });
+
+it("keeps PeaNUT detail and chart switches and compact fields when cleaning the dashboard", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const clean = cleanServiceGroups([
+    {
+      name: "Group",
+      groups: [],
+      services: [
+        {
+          name: "UPS",
+          widget: {
+            type: "peanut",
+            extended: true,
+            fields: ["ups_load"],
+            peanutDetails: "none",
+            peanutCharts: "input.voltage,ups.load",
+          },
+        },
+      ],
+    },
+  ]);
+  expect(clean[0].services[0].widgets[0]).toMatchObject({
+    type: "peanut",
+    extended: true,
+    fields: ["ups_load"],
+    peanutDetails: "none",
+    peanutCharts: "input.voltage,ups.load",
+  });
+});

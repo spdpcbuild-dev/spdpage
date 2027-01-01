@@ -10,3 +10,6 @@ export function countOf(widget, most, name = "showCount") {
 
 // Switched off by the owner, unlike a number that was never chosen.
 export const isOff = (value) => String(value) === "0";
+
+// Speedtest history always has a fixed limit, with every integer selectable.
+export const speedtestCount = (widget) => countOf(widget, MOST) ?? 5;

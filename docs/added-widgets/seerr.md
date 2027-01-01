@@ -55,3 +55,5 @@ node scripts/add-to-homepage.mjs ../homepage extended
 ```
 
 The configuration is then the one from **In SPDpage**.
+
+The editor also exposes all six selectable values for existing `overseerr` and `jellyseerr` aliases, without changing credentials or the saved type.

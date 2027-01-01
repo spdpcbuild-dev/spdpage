@@ -84,3 +84,14 @@ describe("widgets/qbittorrent/component", () => {
     expectBlockValue(container, "qbittorrent.complete", 2);
   });
 });
+
+it("keeps the approved five-number order during loading and after data arrives", () => {
+  const service = { widget: { type: "qbittorrent", fields: ["upload", "seed", "download", "leech", "complete"] } };
+  const labels = ["leech", "complete", "seed", "download", "upload"].map((x) => "qbittorrent." + x);
+  useWidgetAPI.mockReturnValue({ data: undefined });
+  const result = renderWithProviders(<Component service={service} />, { settings: {} });
+  expect([...result.container.querySelectorAll(".service-block-label")].map((e) => e.textContent)).toEqual(labels);
+  useWidgetAPI.mockReturnValue({ data: [] });
+  result.rerender(<Component service={service} />);
+  expect([...result.container.querySelectorAll(".service-block-label")].map((e) => e.textContent)).toEqual(labels);
+});

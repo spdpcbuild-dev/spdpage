@@ -337,6 +337,10 @@ export function cleanServiceGroups(groups) {
           showSeries,
           showAlbums,
 
+          // PeaNUT extended measurements
+          peanutDetails,
+          peanutCharts,
+
           // deluge, qbittorrent
           enableLeechProgress,
           downloadsBy,
@@ -537,8 +541,12 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
-        if (showCount !== undefined && ["jellyfin", "emby", "immich", "photoprism"].includes(type))
+        if (showCount !== undefined && ["jellyfin", "emby", "immich", "photoprism", "speedtest"].includes(type))
           widget.showCount = showCount;
+        if (type === "peanut") {
+          if (typeof peanutDetails === "string") widget.peanutDetails = peanutDetails;
+          if (typeof peanutCharts === "string") widget.peanutCharts = peanutCharts;
+        }
         if (type === "plex") {
           if (showMovies !== undefined) widget.showMovies = showMovies;
           if (showSeries !== undefined) widget.showSeries = showSeries;

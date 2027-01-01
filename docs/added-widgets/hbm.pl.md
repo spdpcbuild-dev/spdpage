@@ -60,3 +60,5 @@ node scripts/add-to-homepage.mjs ../homepage hbm
 ```
 
 Konfiguracja jest wtedy taka jak w części **W SPDpage**.
+
+Po włączeniu siedmiu wartości cztery równe pola wyników są nad trzema równymi polami infrastruktury, gdy pozwala na to szerokość.

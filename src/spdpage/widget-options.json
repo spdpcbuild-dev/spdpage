@@ -2195,7 +2195,7 @@
         "optional": true
       }
     ],
-    "fields": ["wanted", "queued", "artists"],
+    "fields": ["wanted", "missing", "queued", "artists"],
     "help": "Find your API key under Settings > General."
   },
   "linkwarden": {
@@ -3004,9 +3004,15 @@
         "example": "password",
         "secret": true,
         "note": "only needed if set"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
-    "fields": ["battery_charge", "ups_load", "ups_status"]
+    "fields": ["input_voltage", "output_voltage", "ups_load", "ups_realpower", "battery_charge", "ups_status"]
   },
   "pfsense": {
     "title": "pfSense",
@@ -3486,7 +3492,7 @@
         "optional": true
       }
     ],
-    "fields": ["leech", "download", "seed", "upload", "complete"],
+    "fields": ["leech", "complete", "seed", "download", "upload"],
     "help": "Authenticate using the WebUI username and password or the API Key (qBittorrent ≥ v5.2.0). API Key is located in Options > WebUI > Authentication > API Key."
   },
   "qnap": {
@@ -3858,7 +3864,7 @@
         "optional": true
       }
     ],
-    "fields": ["wanted", "queued", "series"],
+    "fields": ["wanted", "missing", "queued", "series"],
     "help": "Find your API key under Settings > General."
   },
   "sparkyfitness": {
@@ -3908,6 +3914,12 @@
         "example": "3",
         "optional": true,
         "note": "optional, default is 0"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["download", "upload", "ping"]

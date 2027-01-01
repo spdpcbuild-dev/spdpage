@@ -13,6 +13,8 @@ const widget = {
         asJson(data).map((entry) => ({
           title: entry.title,
           id: entry.id,
+          monitored: entry.monitored,
+          statistics: entry.statistics,
         })),
     },
     queue: {

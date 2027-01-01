@@ -5,6 +5,7 @@ import { isOff, MOST, PHOTOS } from "./amounts";
 import { episode, forget, image, json, keep, mixed, share, two, words } from "./ask";
 import { nextcloud, photoprism } from "./cloud";
 import { lidarr, radarr, seerr, sonarr } from "./library";
+import { speedtest } from "./speedtest";
 
 import { HOUR, MINUTE, ReaderError, SECOND } from "spdpage/gaming/reader";
 
@@ -303,6 +304,7 @@ export const readers = {
   photoprism,
   nextcloud,
   portainer,
+  speedtest,
   sonarr,
   radarr,
   lidarr,

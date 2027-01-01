@@ -302,6 +302,7 @@
     },
     "sonarr": {
         "wanted": "Buscando",
+        "missing": "Faltantes",
         "queued": "En cola",
         "series": "Series",
         "queue": "Cola",
@@ -317,6 +318,7 @@
     },
     "lidarr": {
         "wanted": "Buscando",
+        "missing": "Faltantes",
         "queued": "En cola",
         "artists": "Artistas"
     },
@@ -691,6 +693,9 @@
         "out": "Saliente"
     },
     "peanut": {
+        "input_voltage": "Tensión de entrada",
+        "output_voltage": "Tensión de salida",
+        "ups_realpower": "Potencia activa entregada",
         "battery_charge": "Carga de la batería",
         "ups_load": "Carga del UPS",
         "ups_status": "Estado del UPS",

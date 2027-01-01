@@ -11,7 +11,7 @@ Dane na zrzutach są zmyślone.
 
 **Grupy:** [Platformy gier](#platformy-gier) · [Multimedia i zdjęcia](#multimedia-i-zdjęcia) · [Sieć i zdalny dostęp](#sieć-i-zdalny-dostęp) · [Serwery, kontenery i kopie](#serwery-kontenery-i-kopie) · [Hosty i dyski](#hosty-i-dyski) · [Sama strona](#sama-strona)
 
-**A–Z:** [Battle.net](battlenet.pl.md) · [Dozzle](dozzle.pl.md) · [GOG](gog.pl.md) · [HBM](hbm.pl.md) · [Hosty z Beszela](../integrations.pl.md#hosty-z-beszela) · [Hosty z Glances](../integrations.pl.md#hosty-z-glances) · [Immich](immich.pl.md) · [Jellyfin / Emby](jellyfin.pl.md) · [League of Legends](riot.pl.md) · [Lidarr](lidarr.pl.md) · [NetMap](netmap.pl.md) · [Nextcloud](nextcloud.pl.md) · [Nintendo Switch](nintendo.pl.md) · [PhotoPrism](photoprism.pl.md) · [PlayStation Network](psn.pl.md) · [Plex](plex.pl.md) · [Pogoda po miejscowości](../integrations.pl.md#pogoda-po-miejscowości) · [Portainer](portainer.pl.md) · [Powiadomienia](../integrations.pl.md#powiadomienia) · [qBittorrent](qbittorrent.pl.md) · [Radarr](radarr.pl.md) · [RetroAchievements](retroachievements.pl.md) · [RustDesk](rustdesk.pl.md) · [Seerr](seerr.pl.md) · [Sonarr](sonarr.pl.md) · [Stan dysków (SMART)](../integrations.pl.md#stan-dysków-smart) · [Steam](steam.pl.md) · [Strony dla domowników](../integrations.pl.md#strony-dla-domowników) · [Wargaming](wargaming.pl.md) · [Xbox](xbox.pl.md)
+**A–Z:** [Battle.net](battlenet.pl.md) · [Dozzle](dozzle.pl.md) · [GOG](gog.pl.md) · [HBM](hbm.pl.md) · [Hosty z Beszela](../integrations.pl.md#hosty-z-beszela) · [Hosty z Glances](../integrations.pl.md#hosty-z-glances) · [Immich](immich.pl.md) · [Jellyfin / Emby](jellyfin.pl.md) · [League of Legends](riot.pl.md) · [Lidarr](lidarr.pl.md) · [NetMap](netmap.pl.md) · [Nextcloud](nextcloud.pl.md) · [Nintendo Switch](nintendo.pl.md) · [PeaNUT](peanut.pl.md) · [PhotoPrism](photoprism.pl.md) · [PlayStation Network](psn.pl.md) · [Plex](plex.pl.md) · [Pogoda po miejscowości](../integrations.pl.md#pogoda-po-miejscowości) · [Portainer](portainer.pl.md) · [Powiadomienia](../integrations.pl.md#powiadomienia) · [qBittorrent](qbittorrent.pl.md) · [Radarr](radarr.pl.md) · [RetroAchievements](retroachievements.pl.md) · [RustDesk](rustdesk.pl.md) · [Seerr](seerr.pl.md) · [Sonarr](sonarr.pl.md) · [Stan dysków (SMART)](../integrations.pl.md#stan-dysków-smart) · [Speedtest Tracker](speedtest.pl.md) · [Steam](steam.pl.md) · [Strony dla domowników](../integrations.pl.md#strony-dla-domowników) · [Wargaming](wargaming.pl.md) · [Xbox](xbox.pl.md)
 
 ## Platformy gier
 
@@ -48,6 +48,7 @@ Dane na zrzutach są zmyślone.
 | -------------------------- | ------ | ---------------------------------------------------- | ------------ | ------------------------------------ |
 | [NetMap](netmap.pl.md)     | nowy   | urządzenia w sieci, aktywne i nieaktywne, opóźnienie | klucz API    | tak                                  |
 | [RustDesk](rustdesk.pl.md) | nowy   | które komputery są online, z linkiem do połączenia   | niczego      | link i ping                          |
+| [Speedtest Tracker](speedtest.pl.md) | rozszerzony wygląd | ostatnie 1–10 wyników pomiaru, serwer, szybkości, ping, utrata pakietów | token API `results:read` | częściowo |
 
 ## Serwery, kontenery i kopie
 
@@ -55,6 +56,7 @@ Dane na zrzutach są zmyślone.
 | ---------------------------- | ------------------ | --------------------------------------------------------------------- | -------------------------------- | ------------------------------------ |
 | [Dozzle](dozzle.pl.md)       | nowy               | kontenery działające, niesprawne, z aktualizacją i najbardziej zajęte | login, jeśli Dozzle o niego pyta | nie                                  |
 | [HBM](hbm.pl.md)             | nowy               | kopie udane, z ostrzeżeniem i nieudane, alarmy                        | klucz API                        | tak                                  |
+| [PeaNUT](peanut.pl.md) | rozszerzony wygląd | parametry UPS i osobno włączane wykresy na żywo | NUT przez PeaNUT | częściowo |
 | [Portainer](portainer.pl.md) | rozszerzony wygląd | wszystkie środowiska, kontenery wymagające uwagi, stacki              | token dostępu                    | częściowo                            |
 
 ## Hosty i dyski

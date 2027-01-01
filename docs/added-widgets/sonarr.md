@@ -12,10 +12,12 @@ This is the extended look of a [widget of Homepage](https://gethomepage.dev/widg
 
 | Part               | What it shows                                                                                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Numbers (`fields`) | `wanted`, `queued`, `series`                                                                                                                                                       |
+| Numbers (`fields`) | `wanted`, `missing`, `queued`, `series`                                                                                                                                                       |
 | Downloading        | up to six: poster, episode, progress, time left; a whole season is one row. A red dot marks a download that needs a look, for example a blocked import. Refreshed every 15 seconds |
 | Coming soon        | up to six episodes of the next 14 days with the day and hour, and whether they are already downloaded                                                                              |
 | Status mark        | none while the data comes; it appears when the key is refused or the application does not answer; press it to see the age of the last reading                                      |
+
+Enable **Missing** under **Values to show** to display missing episodes from monitored library statistics. Existing selections are retained; a dash means statistics are unavailable.
 
 ## In SPDpage
 

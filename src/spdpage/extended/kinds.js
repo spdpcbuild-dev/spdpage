@@ -7,6 +7,8 @@ export const extendedTypes = [
   "photoprism",
   "nextcloud",
   "qbittorrent",
+  "speedtest",
+  "peanut",
   "portainer",
   "sonarr",
   "radarr",

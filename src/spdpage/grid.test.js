@@ -33,3 +33,22 @@ it("leaves no hole in the last line", () => {
   expect(placesFor([...same(4), 100, ...same(5)], 430).spans.slice(-2)).toEqual([2, 2]);
   expect(placesFor(same(9), 590)).toEqual({ columns: 5, spans: [1, 1, 1, 1, 1, 1, 1, 1, 2] });
 });
+
+it("gives qBittorrent three equal count tiles and two equal transfer tiles", () => {
+  expect(placesFor([72, 70, 90, 95, 92], 335, { grouped: "qbittorrent" })).toEqual({
+    columns: 6,
+    spans: [2, 2, 2, 3, 3],
+  });
+  expect(placesFor([72, 70, 90, 95, 92], 220, { grouped: "qbittorrent" }).columns).not.toBe(6);
+  expect(placesFor([72, 70, 90, 95, 92], 550, { grouped: "qbittorrent" })).toEqual({
+    columns: 5,
+    spans: [1, 1, 1, 1, 1],
+  });
+});
+it("gives HBM four results over three equal infrastructure tiles", () => {
+  expect(placesFor([60, 75, 65, 60, 60, 70, 105], 335, { grouped: "hbm" })).toEqual({
+    columns: 12,
+    spans: [3, 3, 3, 3, 4, 4, 4],
+  });
+  expect(placesFor([60, 75, 65, 60, 60, 70, 105], 240, { grouped: "hbm" }).columns).not.toBe(12);
+});

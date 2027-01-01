@@ -6,7 +6,7 @@ import QueueEntry from "../../components/widgets/queue/queueEntry";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
-const DEFAULT_FIELDS = ["leech", "download", "seed", "upload"];
+const DEFAULT_FIELDS = ["leech", "seed", "download", "upload"];
 const SEEDING_STATES = ["uploading", "stalledUP", "forcedUP"];
 
 export default function Component({ service: configuredService }) {
@@ -24,10 +24,10 @@ export default function Component({ service: configuredService }) {
     return (
       <Container service={service}>
         <Block label="qbittorrent.leech" />
-        <Block label="qbittorrent.download" />
-        <Block label="qbittorrent.seed" />
-        <Block label="qbittorrent.upload" />
         <Block label="qbittorrent.complete" />
+        <Block label="qbittorrent.seed" />
+        <Block label="qbittorrent.download" />
+        <Block label="qbittorrent.upload" />
       </Container>
     );
   }
@@ -75,18 +75,18 @@ export default function Component({ service: configuredService }) {
     <>
       <Container service={service}>
         <Block label="qbittorrent.leech" value={t("common.number", { value: leech })} />
+        <Block label="qbittorrent.complete" value={t("common.number", { value: completed })} />
+        <Block label="qbittorrent.seed" value={t("common.number", { value: seeded })} />
         <Block
           label="qbittorrent.download"
           value={t("common.bibyterate", { value: rateDl, decimals: 1 })}
           highlightValue={rateDl}
         />
-        <Block label="qbittorrent.seed" value={t("common.number", { value: seeded })} />
         <Block
           label="qbittorrent.upload"
           value={t("common.bibyterate", { value: rateUl, decimals: 1 })}
           highlightValue={rateUl}
         />
-        <Block label="qbittorrent.complete" value={t("common.number", { value: completed })} />
       </Container>
       {widget?.enableLeechProgress &&
         leechTorrents.map((queueEntry) => (

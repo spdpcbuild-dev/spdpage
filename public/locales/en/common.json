@@ -302,6 +302,7 @@
     },
     "sonarr": {
         "wanted": "Wanted",
+        "missing": "Missing",
         "queued": "Queued",
         "series": "Series",
         "queue": "Queue",
@@ -317,6 +318,7 @@
     },
     "lidarr": {
         "wanted": "Wanted",
+        "missing": "Missing",
         "queued": "Queued",
         "artists": "Artists"
     },
@@ -691,6 +693,9 @@
         "out": "Out"
     },
     "peanut": {
+        "input_voltage": "Input voltage",
+        "output_voltage": "Output voltage",
+        "ups_realpower": "Output power",
         "battery_charge": "Battery Charge",
         "ups_load": "UPS Load",
         "ups_status": "UPS Status",

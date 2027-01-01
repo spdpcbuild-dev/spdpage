@@ -20,8 +20,17 @@ import { copyAddress, privateAddress } from "../bookmark-address";
 import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { depthOf, upFrom } from "../editor-levels";
-import { countOf, isOff, MOST } from "../extended/amounts";
+import { countOf, isOff, MOST, speedtestCount } from "../extended/amounts";
 import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
+import { chartIds, peanutChartCopy, peanutChartSelection, selectedPeanutCharts } from "../extended/peanut-charts";
+import {
+  peanutCopy,
+  peanutFieldById,
+  peanutFieldSelection,
+  peanutGroups,
+  peanutLabel,
+  selectedPeanutFields,
+} from "../extended/peanut-fields";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
@@ -34,6 +43,7 @@ import useText from "../text";
 import { widgetChoiceLabel, widgetFieldLabel, widgetHelpText, widgetOptionLabel } from "../widget-localization";
 import widgetOptions from "../widget-options.json";
 import { fieldsOf, shownOf } from "../widget-shown";
+import { canonicalWidgetType } from "../widget-type";
 
 import Access from "./access";
 import { BooleanField, Choice, Field, isMarked, SaveRow, SecretField, Select, TextArea } from "./fields";
@@ -495,13 +505,15 @@ const countsWith = (now) =>
 function WidgetFields({ widget, onChange }) {
   const text = useText();
   const { t } = useTranslation();
-  const known = widgetOptions[widget.type];
+  const canonicalType = canonicalWidgetType(widget.type);
+  const known = widgetOptions[canonicalType];
   const added = integrations[widget.type];
   const own = [
     "extended",
     "showCount",
     ...plexCounts,
     "downloadsBy",
+    ...(widget.type === "peanut" ? ["peanutDetails", "peanutCharts"] : []),
     ...(widget.type === "dozzle" ? ["authMode"] : []),
   ]; // these have their place below
   const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && !own.includes(name));
@@ -525,7 +537,7 @@ function WidgetFields({ widget, onChange }) {
           {added ? (
             <p>{say(added.help, text.language)}</p>
           ) : (
-            known.help && <p>{widgetHelpText(widget.type, known.help, text.language)}</p>
+            known.help && <p>{widgetHelpText(canonicalType, known.help, text.language)}</p>
           )}
           {known.link && (
             <a href={known.link} target="_blank" rel="noreferrer">
@@ -603,6 +615,15 @@ function WidgetFields({ widget, onChange }) {
           onChange={(next) => set("downloadsBy", next)}
         />
       )}
+      {extended && widget.type === "speedtest" && (
+        <Select
+          label={text("countSpeedtests")}
+          help={text("countSpeedtestsHelp")}
+          value={String(speedtestCount(widget.values))}
+          options={Array.from({ length: MOST }, (_, i) => [String(i + 1), String(i + 1)])}
+          onChange={(next) => set("showCount", next)}
+        />
+      )}
       {extended && hasCount(widget.type) && (
         <Select
           label={text(hasPhotos(widget.type) ? "countPhotos" : "countRecent")}
@@ -633,6 +654,47 @@ function WidgetFields({ widget, onChange }) {
           </div>
         </fieldset>
       )}
+      {extended && widget.type === "peanut" && (
+        <fieldset>
+          <legend>{peanutLabel(peanutCopy.options, text.language)}</legend>
+          <p className="sp-hint">{peanutLabel(peanutCopy.hint, text.language)}</p>
+          {peanutGroups.map(({ id, label, fields }) => (
+            <div key={id}>
+              <h4>{peanutLabel(label, text.language)}</h4>
+              <div className="sp-checks">
+                {fields.map((field) => (
+                  <Toggle
+                    key={field.id}
+                    checked={selectedPeanutFields(widget.values.peanutDetails).includes(field.id)}
+                    onChange={(next) =>
+                      set("peanutDetails", peanutFieldSelection(widget.values.peanutDetails, field.id, next))
+                    }
+                  >
+                    {peanutLabel(field.label, text.language)}
+                  </Toggle>
+                ))}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+      )}
+      {extended && widget.type === "peanut" && (
+        <fieldset>
+          <legend>{peanutLabel(peanutChartCopy.options, text.language)}</legend>
+          <p className="sp-hint">{peanutLabel(peanutChartCopy.hint, text.language)}</p>
+          <div className="sp-checks">
+            {chartIds.map((id) => (
+              <Toggle
+                key={id}
+                checked={selectedPeanutCharts(widget.values.peanutCharts).includes(id)}
+                onChange={(next) => set("peanutCharts", peanutChartSelection(widget.values.peanutCharts, id, next))}
+              >
+                {peanutLabel(peanutFieldById[id].label, text.language)}
+              </Toggle>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {offered.length > 0 && (
         <fieldset>
           <legend>{text("fields")}</legend>
@@ -649,7 +711,7 @@ function WidgetFields({ widget, onChange }) {
                   })
                 }
               >
-                {widgetFieldLabel(t, widget.type, name, widget.values)}
+                {widgetFieldLabel(t, canonicalType, name, widget.values)}
               </Toggle>
             ))}
           </div>

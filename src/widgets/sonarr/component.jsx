@@ -6,8 +6,10 @@ import Watched from "spdpage/components/watched";
 import QueueEntry from "../../components/widgets/queue/queueEntry";
 
 import { stuckAttention } from "spdpage/extended/stuck";
+import { missingFromStatistics } from "spdpage/missing-statistics";
 import { SELDOM, useReadTimes } from "spdpage/widget-monitor";
 import useWidgetAPI from "utils/proxy/use-widget-api";
+import withWidgetFields from "utils/widget-fields";
 
 function getProgress(sizeLeft, size) {
   if (!Number.isFinite(size) || size <= 0) return 0;
@@ -53,7 +55,11 @@ export default function Component({ service }) {
   return <MonitoredComponent key={JSON.stringify(service.widget)} service={service} />;
 }
 
-function MonitoredComponent({ service }) {
+const DEFAULT_FIELDS = ["wanted", "queued", "series"];
+
+function MonitoredComponent({ service: configuredService }) {
+  const service =
+    configuredService.widget.fields == null ? withWidgetFields(configuredService, DEFAULT_FIELDS) : configuredService;
   const { t } = useTranslation();
   const { widget } = service;
 
@@ -70,6 +76,8 @@ function MonitoredComponent({ service }) {
     [details, Array.isArray],
   ];
 
+  const missing = missingFromStatistics(series.data, "episodeCount", "episodeFileCount");
+
   return (
     <Watched
       type="Sonarr"
@@ -83,6 +91,7 @@ function MonitoredComponent({ service }) {
           <>
             <Container service={service}>
               <Block label="sonarr.wanted" value={t("common.number", { value: wanted.data.totalRecords })} />
+              <Block label="sonarr.missing" value={missing === null ? "-" : t("common.number", { value: missing })} />
               <Block label="sonarr.queued" value={t("common.number", { value: queued.data.totalRecords })} />
               <Block label="sonarr.series" value={t("common.number", { value: series.data.length })} />
             </Container>
@@ -100,6 +109,7 @@ function MonitoredComponent({ service }) {
         ) : (
           <Container service={service}>
             <Block label="sonarr.wanted" />
+            <Block label="sonarr.missing" />
             <Block label="sonarr.queued" />
             <Block label="sonarr.series" />
           </Container>

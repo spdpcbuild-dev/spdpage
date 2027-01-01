@@ -60,3 +60,5 @@ node scripts/add-to-homepage.mjs ../homepage hbm
 ```
 
 The configuration is then the one from **In SPDpage**.
+
+With all seven values selected, four equally sized backup-result tiles sit above three equally sized infrastructure tiles when space permits.

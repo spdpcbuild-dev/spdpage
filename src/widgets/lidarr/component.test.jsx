@@ -61,3 +61,19 @@ describe("widgets/lidarr/component", () => {
     expectBlockValue(container, "lidarr.artists", 2);
   });
 });
+
+it("renders optional missing track count", () => {
+  useWidgetAPI.mockImplementation((_widget, endpoint) => ({
+    data:
+      endpoint === "artist"
+        ? [{ id: 1, monitored: true, statistics: { trackCount: 12, trackFileCount: 8 } }]
+        : endpoint === "queue/status"
+          ? { totalCount: 2 }
+          : { totalRecords: 1 },
+  }));
+  const { container } = renderWithProviders(
+    <Component service={{ widget: { type: "lidarr", fields: ["missing"] } }} />,
+    { settings: {} },
+  );
+  expectBlockValue(container, "lidarr.missing", 4);
+});

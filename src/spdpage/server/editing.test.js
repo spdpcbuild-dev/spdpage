@@ -628,3 +628,56 @@ describe("header widgets", () => {
     expect(reason(() => arrange([{ index: 0, side: "up" }, { index: 1 }, { index: 2 }]))).toBe("shape");
   });
 });
+
+it("persists the selected Speedtest history count without revealing or replacing a saved token", () => {
+  put(
+    "services.yaml",
+    "- Network:\n    - Speedtest:\n        href: http://speedtest.local\n        widget:\n          type: speedtest\n          url: http://speedtest.local\n          version: 2\n          key: SECRET-SPEEDTEST\n          extended: true\n          showCount: 4\n",
+  );
+  const speedtest = edit.overview().services[0].items[0];
+  expect(speedtest.widget.values.showCount).toBe("4");
+  expect(JSON.stringify(speedtest)).not.toContain("SECRET-SPEEDTEST");
+  change({
+    action: "save",
+    kind: "services",
+    path: speedtest.path,
+    parent: [0],
+    name: speedtest.name,
+    entry: {
+      ...speedtest,
+      widget: { ...speedtest.widget, values: { ...speedtest.widget.values, showCount: "9" } },
+    },
+  });
+  expect(get("services.yaml")).toMatch(/showCount: 9/);
+  expect(get("services.yaml")).toContain("SECRET-SPEEDTEST");
+  expect(edit.overview().services[0].items[0].widget.values.showCount).toBe("9");
+});
+
+it("preserves PeaNUT credentials and writes chosen metrics and chart switches", () => {
+  put(
+    "services.yaml",
+    "- Power:\n    - UPS:\n        href: http://peanut.local\n        widget:\n          type: peanut\n          url: http://peanut.local\n          key: ups\n          username: monitor\n          password: SECRET-UPS\n          fields: [battery_charge, ups_status]\n          extended: true\n          peanutDetails: battery.runtime\n",
+  );
+  const ups = edit.overview().services[0].items[0];
+  expect(ups.widget.values.peanutDetails).toBe("battery.runtime");
+  expect(JSON.stringify(ups)).not.toContain("SECRET-UPS");
+  change({
+    action: "save",
+    kind: "services",
+    path: ups.path,
+    parent: [0],
+    name: ups.name,
+    entry: {
+      ...ups,
+      widget: {
+        ...ups.widget,
+        values: { ...ups.widget.values, peanutDetails: "none", peanutCharts: "input.voltage,ups.load" },
+      },
+    },
+  });
+  const result = get("services.yaml");
+  expect(result).toContain("SECRET-UPS");
+  expect(result).toContain("peanutDetails: none");
+  expect(result).toContain("peanutCharts: input.voltage,ups.load");
+  expect(edit.overview().services[0].items[0].widget.fields).toEqual(["battery_charge", "ups_status"]);
+});

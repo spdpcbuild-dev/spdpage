@@ -1,0 +1,51 @@
+// @vitest-environment jsdom
+import { fireEvent, render, screen } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
+
+import { AppearanceContext } from "../context";
+import { defaults } from "../defaults";
+import { EditorContext } from "../editor-context";
+import { LanguageContext } from "../text";
+import EditorPanel from "./editor-panel";
+
+vi.mock("next-i18next/pages", () => ({
+  useTranslation: () => ({ i18n: { language: "pl" }, t: (key) => key }),
+}));
+
+it("offers every whole number 1–10 for the extended Speedtest Tracker", () => {
+  const view = {
+    page: "service",
+    entry: {
+      name: "Speedtest",
+      path: [0, 0],
+      main: { href: "https://service.test/" },
+      widget: {
+        type: "speedtest",
+        values: { url: "https://service.test/", version: "2", extended: "true", showCount: "3" },
+        fields: undefined,
+        extra: "",
+      },
+    },
+  };
+  render(
+    <LanguageContext.Provider value="pl">
+      <AppearanceContext.Provider value={{ appearance: defaults }}>
+        <EditorContext.Provider
+          value={{
+            view,
+            open: true,
+            access: "open",
+            data: { services: [{ name: "Main", group: true, path: [0], items: [] }] },
+          }}
+        >
+          <EditorPanel />
+        </EditorContext.Provider>
+      </AppearanceContext.Provider>
+    </LanguageContext.Provider>,
+  );
+  const field = screen.getByLabelText("Liczba ostatnich pomiarów");
+  expect([...field.options].map((option) => option.value)).toEqual(Array.from({ length: 10 }, (_, i) => String(i + 1)));
+  expect(field.value).toBe("3");
+  fireEvent.change(field, { target: { value: "9" } });
+  expect(field.value).toBe("9");
+});

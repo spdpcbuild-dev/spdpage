@@ -9,7 +9,7 @@ This widget adds support for [Network UPS Tools](https://networkupstools.org/) v
 
 The default ups name is `ups`. To configure more than one ups, you must create multiple peanut services.
 
-Allowed fields: `["battery_charge", "ups_load", "ups_status"]`.
+Allowed fields in SPDpage: `["input_voltage", "output_voltage", "ups_load", "ups_realpower", "battery_charge", "ups_status"]`. The first four are defaults; explicit older selections stay valid. See the [SPDpage extended widget](../../added-widgets/peanut.md) for all supported telemetry and live charts.
 
 !!! note
 

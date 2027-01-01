@@ -367,3 +367,77 @@ describe("extended tiles", () => {
     expect(readers.jellyseerr).toBe(readers.seerr);
   });
 });
+
+describe("Speedtest Tracker history", () => {
+  it("requests newest 1–10 measurements with the existing read token, converts bytes/s, and forwards only public tile fields", async () => {
+    const url = await serve(() => ({
+      data: [
+        {
+          id: 5314,
+          status: "completed",
+          download: 116468750,
+          upload_bits: 308830000,
+          ping: 4,
+          data: {
+            server: { name: "Wnet", id: 37698, ip: "192.168.10.2" },
+            packetLoss: 2.13,
+            timestamp: "2027-01-01T10:00:00Z",
+            interface: { externalIp: "private" },
+          },
+        },
+        { id: 5313, status: "failed", download: null, ping: null, data: null, created_at: "2027-01-01 09:00:00" },
+        { id: 5312, status: "completed", download: 0, upload: 0, ping: 0, data: { packetLoss: 0 } },
+      ],
+    }));
+    const widget = { type: "speedtest", url, version: 2, key: "secret", showCount: 2 };
+    const data = await readers.speedtest.read(widget);
+    const requested = new URL(seen[0].url, url);
+    expect(requested.pathname).toBe("/api/v1/results");
+    expect(requested.searchParams.get("sort")).toBe("-created_at");
+    expect(requested.searchParams.get("page[size]")).toBe("2");
+    expect(seen[0].headers.authorization).toBe("Bearer secret");
+    expect(seen[0].headers.accept).toBe("application/json");
+    expect(seen[0].body).toBe("");
+    expect(data.results).toEqual([
+      {
+        id: 5314,
+        status: "completed",
+        name: "Wnet",
+        serverId: 37698,
+        download: 931750000,
+        upload: 308830000,
+        ping: 4,
+        loss: 2.13,
+        time: "2027-01-01T10:00:00Z",
+      },
+      {
+        id: 5313,
+        status: "failed",
+        name: null,
+        serverId: null,
+        download: null,
+        upload: null,
+        ping: null,
+        loss: null,
+        time: "2027-01-01 09:00:00",
+      },
+    ]);
+    const all = await readers.speedtest.read({ ...widget, showCount: 100 });
+    expect(new URL(seen[1].url, url).searchParams.get("page[size]")).toBe("10");
+    expect(all.results[2]).toMatchObject({ download: 0, upload: 0, ping: 0, loss: 0 });
+    await readers.speedtest.read({ ...widget, showCount: 1 });
+    expect(new URL(seen[2].url, url).searchParams.get("page[size]")).toBe("1");
+  });
+
+  it("leaves legacy widgets alone and never calls their unsupported history API", async () => {
+    expect(await readers.speedtest.read({ type: "speedtest", version: 1 })).toEqual({ legacy: true, results: [] });
+  });
+
+  it("signals a denied token and handles an empty collection", async () => {
+    const url = await serve((req) => (req.headers.authorization === "Bearer bad" ? 403 : { data: [] }));
+    const widget = { type: "speedtest", version: 2, url };
+    await expect(readers.speedtest.read({ ...widget, key: "bad" })).rejects.toMatchObject({ reason: "key" });
+    await expect(readers.speedtest.read(widget)).rejects.toMatchObject({ reason: "key" });
+    expect(await readers.speedtest.read({ ...widget, key: "good" })).toEqual({ results: [] });
+  });
+});

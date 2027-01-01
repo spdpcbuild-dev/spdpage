@@ -302,6 +302,7 @@
     },
     "sonarr": {
         "wanted": "Recherché",
+        "missing": "Manquants",
         "queued": "En attente",
         "series": "Séries",
         "queue": "File d'attente",
@@ -317,6 +318,7 @@
     },
     "lidarr": {
         "wanted": "Recherché",
+        "missing": "Manquants",
         "queued": "En attente",
         "artists": "Artistes"
     },
@@ -691,6 +693,9 @@
         "out": "Sortant"
     },
     "peanut": {
+        "input_voltage": "Tension d’entrée",
+        "output_voltage": "Tension de sortie",
+        "ups_realpower": "Puissance active délivrée",
         "battery_charge": "Charge de la batterie",
         "ups_load": "Charge de l’ASI",
         "ups_status": "État de l’ASI",
