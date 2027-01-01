@@ -1,12 +1,20 @@
 // Configuration and presentation helpers shared by browser and server.
 export const localNode = "@local";
-export const defaultNetdataFields = ["warnings", "criticals", "cpu", "ram"];
+export const defaultNetdataFields = ["warnings", "criticals", "cpu", "ram", "rx", "tx"];
 export const netdataPeriod = (value) =>
   [60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 900, 3600, 21600, 86400, 604800].includes(Number(value))
     ? Number(value)
     : 3600;
-export function compactNetdataFields(value) {
-  return parseSelection(value, defaultNetdataFields).map((field) => field.replace(/^netdata\./, ""));
+export function compactNetdataFields(value, configuredTrafficUnit) {
+  const fields = parseSelection(value, defaultNetdataFields).map((field) => field.replace(/^netdata\./, ""));
+  const legacyDefault = defaultNetdataFields.slice(0, 4);
+  // Migrate only the exact old default. Once the owner edits the new fields or
+  // unit setting, explicit selections (including four old fields) stay intact.
+  return configuredTrafficUnit === undefined &&
+    fields.length === legacyDefault.length &&
+    legacyDefault.every((key, index) => fields[index] === key)
+    ? [...fields, "rx", "tx"]
+    : fields;
 }
 export const chartPageSize = 4;
 export const catalogPageSize = 25;
@@ -21,11 +29,14 @@ export function parseSelection(value, fallback = []) {
   }
 }
 export const selectedHosts = (value) => parseSelection(value, [localNode]);
-export const selectedReadings = (value, hosts) =>
-  parseSelection(
-    value,
-    hosts.flatMap((host) => ["system.cpu", "system.ram"].map((chart) => chartKey(host, chart))),
-  );
+// The stored arrays now contain shared chart IDs. Legacy [host, chart] strings
+// are unioned, including deselected hosts, so no previously chosen metric is lost.
+// Exact chart IDs only: per-interface/disk IDs are never guessed on another host.
+export function sharedSelection(value, fallback = []) {
+  return [...new Set(parseSelection(value, fallback).map((key) => chartChoice(key)?.[1] ?? key))];
+}
+export const selectedReadings = (value) => sharedSelection(value, ["system.cpu", "system.ram"]);
+export const selectedCharts = (value) => sharedSelection(value);
 export function toggleSelection(selection, id, checked) {
   return JSON.stringify(checked ? [...new Set([...selection, id])] : selection.filter((item) => item !== id));
 }
@@ -37,18 +48,17 @@ export function chartChoice(key) {
     return null;
   }
 }
-export function visibleChoices(values) {
-  const hosts = selectedHosts(values.netdataHosts);
-  const readings = new Set(selectedReadings(values.netdataReadings, hosts));
-  const charts = new Set(parseSelection(values.netdataCharts));
-  return [...new Set([...readings, ...charts])]
-    .flatMap((key) => {
-      const pair = chartChoice(key);
-      return pair && hosts.includes(pair[0])
-        ? [{ host: pair[0], chart: pair[1], key, reading: readings.has(key), history: charts.has(key) }]
-        : [];
-    })
-    .sort((a, b) => hosts.indexOf(a.host) - hosts.indexOf(b.host));
+export function visibleChoices(values, host = selectedHosts(values.netdataHosts)[0]) {
+  if (!host || !selectedHosts(values.netdataHosts).includes(host)) return [];
+  const readings = new Set(selectedReadings(values.netdataReadings));
+  const charts = new Set(selectedCharts(values.netdataCharts));
+  return [...new Set([...readings, ...charts])].map((chart) => ({
+    host,
+    chart,
+    key: chartKey(host, chart),
+    reading: readings.has(chart),
+    history: charts.has(chart),
+  }));
 }
 export function filteredCatalog(charts, search = "") {
   const query = search.trim().toLocaleLowerCase();
@@ -61,6 +71,88 @@ export function netdataText(locale, key) {
   return (copy[key] ?? [key])[Math.max(0, languages.indexOf(String(locale).toLowerCase().split(/[-_]/)[0]))] ?? key;
 }
 const copy = {
+  sharedMetrics: [
+    "Shared metric selection for all hosts",
+    "Wspólny wybór mierników dla wszystkich hostów",
+    "Gemeinsame Metrikauswahl für alle Hosts",
+    "Selección de métricas común a todos los hosts",
+    "Sélection des métriques commune à tous les hôtes",
+    "Selezione delle metriche condivisa tra tutti gli host",
+  ],
+  catalogHost: [
+    "Browse host catalog",
+    "Przeglądaj katalog hosta",
+    "Host-Katalog durchsuchen",
+    "Explorar el catálogo del host",
+    "Parcourir le catalogue de l’hôte",
+    "Sfoglia il catalogo dell’host",
+  ],
+  sharedHint: [
+    "All selected hosts, including newly added hosts, inherit these readings and charts. Unavailable metrics are not replaced with zero.",
+    "Wszystkie wybrane hosty, również nowo dodane, dziedziczą te odczyty i wykresy. Niedostępne mierniki nie są zastępowane zerami.",
+    "Alle ausgewählten Hosts übernehmen diese Messwerte und Diagramme. Fehlende Werte werden nicht durch Null ersetzt.",
+    "Todos los hosts seleccionados heredan estas lecturas y gráficos; los valores no disponibles no se sustituyen por cero.",
+    "Tous les hôtes sélectionnés héritent de ces mesures et graphiques. Les valeurs indisponibles ne valent pas zéro.",
+    "Tutti gli host selezionati ereditano letture e grafici; i valori non disponibili non sono sostituiti da zero.",
+  ],
+  absentMetrics: [
+    "Selected metrics missing from this host catalog",
+    "Wybrane mierniki niedostępne w katalogu tego hosta",
+    "Ausgewählte Metriken fehlen im Host-Katalog",
+    "Métricas seleccionadas ausentes en este host",
+    "Métriques sélectionnées absentes de cet hôte",
+    "Metriche selezionate assenti da questo host",
+  ],
+  noHosts: [
+    "No hosts selected",
+    "Nie wybrano hostów",
+    "Keine Hosts ausgewählt",
+    "No hay hosts seleccionados",
+    "Aucun hôte sélectionné",
+    "Nessun host selezionato",
+  ],
+  trafficUnits: [
+    "RX/TX rate units",
+    "Jednostka prędkości RX/TX",
+    "RX/TX-Durchsatzeinheit",
+    "Unidad de velocidad RX/TX",
+    "Unité de débit RX/TX",
+    "Unità velocità RX/TX",
+  ],
+  trafficUnitsAuto: [
+    "Automatic (bits)",
+    "Automatyczna (bity)",
+    "Automatisch (Bit)",
+    "Automática (bits)",
+    "Automatique (bits)",
+    "Automatica (bit)",
+  ],
+
+  fullCatalog: [
+    "Show full catalog",
+    "Pokaż pełny katalog",
+    "Vollständigen Katalog anzeigen",
+    "Mostrar catálogo completo",
+    "Afficher le catalogue complet",
+    "Mostra catalogo completo",
+  ],
+  fullCatalogHint: [
+    "All discovered metrics. Previously configured selections are preserved.",
+    "Wszystkie wykryte mierniki. Zapisany wybór pozostaje bez zmian.",
+    "Alle erkannten Metriken. Gespeicherte Auswahlen bleiben erhalten.",
+    "Todas las métricas detectadas. Se conservan las selecciones.",
+    "Toutes les métriques détectées. Les sélections sont conservées.",
+    "Tutte le metriche rilevate. Le selezioni salvate restano invariate.",
+  ],
+  recommendedHint: [
+    "Recommended metrics and previously selected metrics. Network traffic RX/TX is in Network.",
+    "Najważniejsze i wcześniej wybrane mierniki. Ruch RX/TX znajdziesz w kategorii Sieć.",
+    "Empfohlene und zuvor ausgewählte Metriken. RX/TX finden Sie unter Netzwerk.",
+    "Métricas recomendadas y seleccionadas previamente. RX/TX está en Red.",
+    "Métriques recommandées et auparavant sélectionnées. RX/TX se trouve dans Réseau.",
+    "Metriche consigliate e già selezionate. RX/TX si trova in Rete.",
+  ],
+
   globalCharts: [
     "Chart time range and refresh are controlled by the global chart settings.",
     "Zakres czasu i odświeżanie zależą od globalnych ustawień wykresów.",

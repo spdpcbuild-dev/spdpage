@@ -1553,6 +1553,34 @@ html.spdpage .service-container[style*="grid"] > .service-block {
   max-width: none;
   margin: 0;
 }
+/* Standard counter grids retain field order and stable, equal row widths across devices.
+   Only an intentionally grouped row or a genuinely narrow card changes its column count. */
+html.spdpage .service-container[data-sp-balanced] {
+  grid-auto-flow: row;
+  grid-auto-rows: minmax(64px, 1fr);
+}
+html.spdpage .service-container[data-sp-balanced] .service-block-value,
+html.spdpage .service-container[data-sp-balanced] .service-block-label {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+html.spdpage .service-container[data-sp-balanced] .service-block-label {
+  font-size: 12px;
+  min-height: 2.3em;
+  hyphens: auto;
+}
+/* Identity strings can legitimately take several lines; do not make every other row
+   equally tall because one email address is long. */
+html.spdpage .service-container[data-sp-balanced="tailscale"] {
+  grid-auto-rows: minmax(64px, auto);
+}
+html.spdpage .service-container[data-sp-balanced="tailscale"] .service-block-value {
+  font-size: 14px;
+}
+
 html.spdpage .service-block-value {
   white-space: nowrap;
   font-size: 16px;
@@ -4618,4 +4646,15 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
   border-bottom: 1px solid rgb(var(--sp-line));
   padding: 8px 0 6px;
   margin: 14px 0 8px;
+}
+
+.sp-netdata-editor .sp-netdata-metric-option .sp-checks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 4px 18px;
+}
+.sp-netdata-editor .sp-netdata-metric-option {
+  padding: 10px 12px;
+}
+.sp-netdata-catalog-choice {
+  margin-block: 12px;
 }

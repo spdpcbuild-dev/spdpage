@@ -1038,7 +1038,9 @@
         "warnings": "Avertissements",
         "criticals": "Urgent",
         "cpu": "CPU (local)",
-        "ram": "RAM (locale)"
+        "ram": "RAM (locale)",
+        "rx": "Réception (RX)",
+        "tx": "Envoi (TX)"
     },
     "ntfy": {
         "title": "Titre",

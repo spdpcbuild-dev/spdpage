@@ -630,3 +630,5 @@ Zrobione i opublikowane 29 grudnia 2026 o 22:34 pod tym samym numerem, `latest` 
 - **DEV image queue / kolejka obrazu:** newer dev commits cancel superseded in-progress development builds; beta/latest release concurrency and publication guards remain unchanged. / Nowszy commit dev anuluje zastąpioną budowę deweloperską; kolejka i zabezpieczenia publikacji beta/latest bez zmian.
 
 2027-01-02: Common native chart controls reuse hostCharts and hostsEvery for host, Netdata, PeaNUT, Kuma and Glances charts. Removed unsupported ambient temperature/humidity switches from PeaNUT; no fabricated history. / Wspólne ustawienia wykresów dla hostów, Netdata, PeaNUT, Kuma i Glances; usunięto dwie opcje otoczenia UPS.
+
+2027-01-02: Owner-requested standard widget layout consistency, compact local Netdata RX/TX squares, one configurable rate unit shared by compact and expanded charts, recommended catalog with opt-in full inventory. / Ujednolicenie układu standardowych widgetów na desktop i mobile, kwadraty RX/TX Netdata, wspólne jednostki, katalog najważniejszych mierników i opcjonalnie pełny.

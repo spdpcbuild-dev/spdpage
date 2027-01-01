@@ -61,4 +61,4 @@ node scripts/add-to-homepage.mjs ../homepage hbm
 
 The configuration is then the one from **In SPDpage**.
 
-With all seven values selected, four equally sized backup-result tiles sit above three equally sized infrastructure tiles when space permits.
+With all seven values selected in standard view, four equally sized backup-result tiles sit above three equally sized infrastructure tiles on desktop and phone. Long labels wrap within their existing cell, never changing the order or width of neighboring counters. A genuinely narrow card falls back to balanced smaller rows. This shared standard-view layout also applies to the other compact widget counters; extended lists and charts remain unchanged.

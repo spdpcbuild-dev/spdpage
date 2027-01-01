@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 
-import { columnsFor, placesFor } from "./grid";
+import { columnsFor, placesFor, standardPlacesFor } from "./grid";
 
 it("fills as few lines as the widest number allows", () => {
   expect(columnsFor(4, 70, 335)).toBe(4);
@@ -51,4 +51,25 @@ it("gives HBM four results over three equal infrastructure tiles", () => {
     spans: [3, 3, 3, 3, 4, 4, 4],
   });
   expect(placesFor([60, 75, 65, 60, 60, 70, 105], 240, { grouped: "hbm" }).columns).not.toBe(12);
+});
+
+it("keeps seven HBM counters in identical semantic rows at phone and desktop card widths", () => {
+  const hbm = { grouped: "hbm" };
+  const wanted = { columns: 12, spans: [3, 3, 3, 3, 4, 4, 4] };
+  for (const width of [280, 320, 335, 430, 550, 900]) expect(standardPlacesFor(7, width, hbm)).toEqual(wanted);
+  expect(standardPlacesFor(7, 240, hbm)).toEqual({ columns: 6, spans: [2, 2, 2, 3, 3, 3, 3] });
+  expect(standardPlacesFor(4, 335, hbm)).toEqual({ columns: 4, spans: [1, 1, 1, 1] });
+});
+
+it("uses equal balanced rows and preserves deliberately grouped standard widgets", () => {
+  expect(standardPlacesFor(5, 335)).toEqual({ columns: 6, spans: [2, 2, 2, 3, 3] });
+  expect(standardPlacesFor(7, 335)).toEqual({ columns: 12, spans: [3, 3, 3, 3, 4, 4, 4] });
+  expect(standardPlacesFor(13, 335, { grouped: "tailscale" })).toEqual({
+    columns: 6,
+    spans: [2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3],
+  });
+  expect(standardPlacesFor(4, 335, { grouped: "netdata" })).toEqual({ columns: 4, spans: [1, 1, 1, 1] });
+  expect(standardPlacesFor(5, 335, { grouped: "qbittorrent" })).toEqual({ columns: 6, spans: [2, 2, 2, 3, 3] });
+  expect(standardPlacesFor(5, 550, { grouped: "qbittorrent" })).toEqual({ columns: 5, spans: [1, 1, 1, 1, 1] });
+  expect(standardPlacesFor(3, 70)).toEqual({ columns: 1, spans: [1, 1, 1] });
 });

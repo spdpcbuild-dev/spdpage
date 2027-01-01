@@ -695,6 +695,7 @@ it("persists Netdata multiselect and independent chart choices without changing 
     netdataReadings: JSON.stringify([JSON.stringify(["child-guid", "system.cpu"])]),
     netdataCharts: "[]",
     netdataPeriod: "900",
+    netdataTrafficUnit: "MB/s",
   };
   change({
     action: "save",
@@ -709,6 +710,7 @@ it("persists Netdata multiselect and independent chart choices without changing 
   expect(saved.values.netdataReadings).toBe(values.netdataReadings);
   expect(saved.values.netdataCharts).toBe("[]");
   expect(saved.values.netdataPeriod).toBe("900");
+  expect(saved.values.netdataTrafficUnit).toBe("MB/s");
   expect(saved.fields).toEqual(["warnings", "criticals"]);
 });
 
@@ -738,4 +740,32 @@ it("persists separate Uptime Kuma filters, sample count and switches as valid YA
   expect(get("services.yaml")).toMatch(/kumaChart: true/);
   expect(get("services.yaml")).toMatch(/kumaStatus: false/);
   expect(edit.overview().services[0].items[0].widget.values.kumaMonitors).toBe("NAS, 11");
+});
+
+it("persists Netdata agents and rejects unsafe endpoint config without modifying the widget", () => {
+  put(
+    "services.yaml",
+    "- Monitoring:\n    - Netdata:\n        widget:\n          type: netdata\n          url: http://netdata.local\n          key: SECRET-NETDATA\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  const values = {
+    ...item.widget.values,
+    netdataAgents: "PC = http://192.168.10.3:19999\nLAPTOP = https://100.64.10.4:19999",
+  };
+  const request = (next) => ({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: { ...item, widget: { ...item.widget, values: next } },
+  });
+  change(request(values));
+  expect(edit.overview().services[0].items[0].widget.values.netdataAgents).toBe(values.netdataAgents);
+  expect(get("services.yaml")).toContain("SECRET-NETDATA");
+  const before = get("services.yaml");
+  expect(reason(() => change(request({ ...values, netdataAgents: "Bad = http://169.254.169.254:19999" })))).toBe(
+    "shape",
+  );
+  expect(get("services.yaml")).toEqual(before);
 });

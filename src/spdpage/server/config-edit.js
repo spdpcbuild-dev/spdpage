@@ -2,6 +2,7 @@ import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
 import { plexCounts } from "spdpage/extended/kinds";
 import { kumaSwitches } from "spdpage/extended/kuma-settings";
+import { parseNetdataAgents } from "spdpage/extended/netdata-agents";
 import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
@@ -352,6 +353,7 @@ function compose(kind, entry, previous, title) {
     kinds.extended = "boolean";
     kinds.showCount = "number";
     kinds.netdataPeriod = "number";
+    kinds.netdataTrafficUnit = "string";
     if (type === "uptimekuma") {
       kinds.kumaHistoryCount = "number";
       Object.keys(kumaSwitches).forEach((name) => (kinds[name] = "boolean"));
@@ -363,6 +365,7 @@ function compose(kind, entry, previous, title) {
       ...(Array.isArray(fields) ? { fields: fields.map(String) } : {}),
       ...parseExtra(extra),
     };
+    if (type === "netdata" && !parseNetdataAgents(data.widget.netdataAgents).valid) throw new EditError("shape");
     if (type === "dozzle") {
       delete data.widget.authMode; // remove the retired authentication selector
       if (!String(data.widget.username ?? "").trim() || !data.widget.password) throw new EditError("dozzleCredentials");

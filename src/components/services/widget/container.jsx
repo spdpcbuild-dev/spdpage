@@ -4,6 +4,7 @@ import { SettingsContext } from "utils/contexts/settings";
 import Error from "./error";
 import { BlockHighlightContext } from "./highlight-context";
 
+import { isExtended } from "spdpage/extended/kinds";
 import useGrid from "spdpage/grid";
 import { buildHighlightConfig } from "utils/highlights";
 
@@ -19,7 +20,11 @@ const RENAMED = { "gitlab.events": "gitlab.groups", "strelaysrv.bytesProxied": "
 
 export default function Container({ error = false, children, service }) {
   const { settings } = useContext(SettingsContext);
-  const grid = useGrid({ four: ["jellyfin", "emby"].includes(service?.widget?.type), grouped: service?.widget?.type }); // like Plex
+  const grid = useGrid({
+    four: ["jellyfin", "emby"].includes(service?.widget?.type),
+    grouped: service?.widget?.type,
+    standard: service?.widget && !isExtended(service.widget),
+  }); // like Plex
 
   const highlightConfig = useMemo(
     () => buildHighlightConfig(settings?.blockHighlights, service?.widget?.highlight, service?.widget?.type),

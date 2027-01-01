@@ -23,7 +23,9 @@ import { depthOf, upFrom } from "../editor-levels";
 import { countOf, isOff, MOST, speedtestCount } from "../extended/amounts";
 import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
 import { kumaEnabled, kumaHistoryCount, kumaOptions, kumaSwitches } from "../extended/kuma-settings";
+import { netdataText } from "../extended/netdata";
 import NetdataEditor from "../extended/netdata-editor";
+import { trafficUnit, trafficUnits } from "../extended/netdata-units";
 import { chartIds, peanutChartCopy, peanutChartSelection, selectedPeanutCharts } from "../extended/peanut-charts";
 import {
   peanutCopy,
@@ -549,7 +551,9 @@ function WidgetFields({ widget, onChange, identity }) {
     "showCount",
     ...plexCounts,
     "downloadsBy",
-    ...(widget.type === "netdata" ? ["netdataHosts", "netdataReadings", "netdataCharts", "netdataPeriod"] : []),
+    ...(widget.type === "netdata"
+      ? ["netdataHosts", "netdataReadings", "netdataCharts", "netdataPeriod", "netdataTrafficUnit", "netdataAgents"]
+      : []),
     ...(widget.type === "uptimekuma" ? kumaOptions : []),
     ...(widget.type === "peanut" ? ["peanutDetails", "peanutCharts"] : []),
     ...(widget.type === "dozzle" ? ["authMode"] : []),
@@ -561,7 +565,7 @@ function WidgetFields({ widget, onChange, identity }) {
   const set = (name, value) => onChange({ ...widget, values: { ...widget.values, [name]: value } });
   const { appearance } = useAppearance();
   const { busy } = useEditor();
-  const offered = known && widget.fields !== undefined ? fieldsOf(widget, known) : [];
+  const offered = known && (widget.fields !== undefined || widget.type === "netdata") ? fieldsOf(widget, known) : [];
   const shown = known ? shownOf(widget, known).filter((name) => offered.includes(name)) : [];
   const extended = isExtended({ type: widget.type, extended: widget.values.extended });
   const windowed = appearance.preview !== "off";
@@ -660,6 +664,19 @@ function WidgetFields({ widget, onChange, identity }) {
         <fieldset className="sp-widget-basic">
           <legend>{text("fields")}</legend>
           <p className="sp-hint">{text("fieldsHelp")}</p>
+          {widget.type === "netdata" && (
+            <Select
+              label={netdataText(text.language, "trafficUnits")}
+              value={trafficUnit(widget.values.netdataTrafficUnit)}
+              options={trafficUnits.map((unit) => [
+                unit,
+                unit === "auto" ? netdataText(text.language, "trafficUnitsAuto") : unit,
+              ])}
+              onChange={(next) =>
+                onChange({ ...widget, fields: shown, values: { ...widget.values, netdataTrafficUnit: next } })
+              }
+            />
+          )}
           <div className="sp-checks">
             {offered.map((name) => (
               <Toggle
@@ -668,6 +685,14 @@ function WidgetFields({ widget, onChange, identity }) {
                 onChange={(next) =>
                   onChange({
                     ...widget,
+                    ...(widget.type === "netdata"
+                      ? {
+                          values: {
+                            ...widget.values,
+                            netdataTrafficUnit: trafficUnit(widget.values.netdataTrafficUnit),
+                          },
+                        }
+                      : {}),
                     fields: offered.filter((other) => (other === name ? next : shown.includes(other))),
                   })
                 }

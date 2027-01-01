@@ -1,5 +1,13 @@
 import { expect, it } from "vitest";
-import { catalogGroups, metricCategory, metricName, trafficMetrics, trafficValue } from "./netdata-catalog";
+import {
+  catalogGroups,
+  metricCategory,
+  metricName,
+  recommendedCatalog,
+  trafficDimension,
+  trafficMetrics,
+  trafficValue,
+} from "./netdata-catalog";
 
 const metrics = [
   { id: "system.cpu", context: "system.cpu", title: "Total CPU utilization", units: "%", family: "cpu" },
@@ -44,4 +52,27 @@ it("finds real network bandwidth by Polish RX/TX and unaccented multiword search
   expect(catalogGroups(network, "pl", "predkosc ruch wychodzacy")[0].items).toHaveLength(2);
   expect(trafficValue(network[0], "sent", -12)).toBe(12);
   expect(trafficValue(network[2], "sent", -12)).toBe(-12);
+});
+
+it("translates known dimensions without renaming custom collector fields", () => {
+  expect(trafficDimension(metrics[0], "user", "pl")).toBe("Procesy użytkownika");
+  expect(trafficDimension(metrics[1], "used", "pl")).toBe("Zajęte");
+  expect(trafficDimension(metrics.at(-1), "used", "pl")).toBe("used");
+  expect(catalogGroups([{ ...metrics[1], dimensions: ["free"] }], "pl", "wolne").flatMap((g) => g.items)).toHaveLength(
+    1,
+  );
+});
+
+it("curates thousands of raw metrics, prioritizes physical interfaces and retains saved additions", () => {
+  const unknown = Array.from({ length: 7500 }, (_, i) => ({ id: `custom.${i}`, context: `unknown.${i}` }));
+  const virtual = Array.from({ length: 50 }, (_, i) => ({
+    id: `net.veth${i}`,
+    context: "net.net",
+    family: `veth${i}`,
+  }));
+  const available = [...metrics, ...unknown, ...virtual, { id: "system.net", context: "system.net" }];
+  const curated = recommendedCatalog(available, ["custom.7499"]);
+  expect(curated.length).toBeLessThan(30);
+  expect(curated.map((m) => m.id)).toEqual(expect.arrayContaining(["net.eth0", "system.net", "custom.7499"]));
+  expect(curated.some((m) => m.id === "custom.0")).toBe(false);
 });

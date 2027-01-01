@@ -1038,7 +1038,9 @@
         "warnings": "Advertencias",
         "criticals": "Críticos",
         "cpu": "CPU (local)",
-        "ram": "RAM (local)"
+        "ram": "RAM (local)",
+        "rx": "Descarga (RX)",
+        "tx": "Subida (TX)"
     },
     "ntfy": {
         "title": "Título",
