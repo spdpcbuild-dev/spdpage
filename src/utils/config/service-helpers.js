@@ -4,6 +4,7 @@ import path from "path";
 import Docker from "dockerode";
 
 import { privateFields } from "spdpage/discovery-private";
+import { hasMetricHistory, selectedMetrics } from "spdpage/extended/metric-history";
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import getDockerArguments from "utils/config/docker";
 import { getKubeConfig } from "utils/config/kubernetes";
@@ -332,11 +333,22 @@ export function cleanServiceGroups(groups) {
 
           // extended tiles of SPDpage
           extended,
+          metricHistory,
           showCount,
+          backupJobs,
+          backupStores,
+          backupHistory,
+          backupSizes,
+          backupDates,
+          backupStatus,
+          mediaDetails,
           showMovies,
           showSeries,
           showAlbums,
 
+          serverDetails,
+          serverSelection,
+          serverLimit,
           netdataHosts,
           netdataReadings,
           netdataCharts,
@@ -361,6 +373,21 @@ export function cleanServiceGroups(groups) {
           kumaCertificate,
           kumaTags,
           kumaUrl,
+
+          // Network extended widget options
+          networkPrivateRepos,
+          networkUpstreamAddresses,
+          networkRepos,
+          networkActivity,
+          networkUpstreams,
+          networkFiltering,
+          networkClients,
+          networkQueries,
+          networkResources,
+          networkInterfaces,
+          networkEntities,
+          networkEntityIds,
+          networkRowCount,
 
           // PeaNUT extended measurements
           peanutDetails,
@@ -566,8 +593,47 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
-        if (showCount !== undefined && ["jellyfin", "emby", "immich", "photoprism", "speedtest"].includes(type))
+        if (hasMetricHistory(type) && typeof metricHistory === "string")
+          widget.metricHistory = selectedMetrics(type, metricHistory).join(",") || "none";
+        if (
+          showCount !== undefined &&
+          [
+            "jellyfin",
+            "emby",
+            "immich",
+            "photoprism",
+            "speedtest",
+            "backrest",
+            "duplicati",
+            "kopia",
+            "urbackup",
+            "proxmoxbackupserver",
+            "bazarr",
+            "prowlarr",
+            "jackett",
+            "maintainerr",
+            "tautulli",
+            "kavita",
+          ].includes(type)
+        )
           widget.showCount = showCount;
+        if (["netmap", "checkmk", "beszel", "scrutiny"].includes(type)) {
+          if (typeof serverDetails === "string") widget.serverDetails = serverDetails;
+          if (typeof serverSelection === "string") widget.serverSelection = serverSelection;
+          if (serverLimit !== undefined) widget.serverLimit = serverLimit;
+        }
+        if (["backrest", "duplicati", "kopia", "urbackup", "proxmoxbackupserver"].includes(type)) {
+          Object.entries({ backupJobs, backupStores, backupHistory, backupSizes, backupDates, backupStatus }).forEach(
+            ([name, value]) => {
+              if (value !== undefined) widget[name] = String(value) === "true";
+            },
+          );
+        }
+        if (
+          mediaDetails !== undefined &&
+          ["bazarr", "prowlarr", "jackett", "maintainerr", "tautulli", "kavita"].includes(type)
+        )
+          widget.mediaDetails = mediaDetails;
         if (type === "netdata") {
           if (typeof netdataHosts === "string") widget.netdataHosts = netdataHosts;
           if (typeof netdataReadings === "string") widget.netdataReadings = netdataReadings;
@@ -595,6 +661,26 @@ export function cleanServiceGroups(groups) {
             kumaCertificate,
             kumaTags,
             kumaUrl,
+          };
+          Object.entries(options).forEach(([name, value]) => {
+            if (value !== undefined) widget[name] = value;
+          });
+        }
+        if (["gitea", "caddy", "adguard", "mikrotik", "homeassistant"].includes(type)) {
+          const options = {
+            networkPrivateRepos,
+            networkUpstreamAddresses,
+            networkRepos,
+            networkActivity,
+            networkUpstreams,
+            networkFiltering,
+            networkClients,
+            networkQueries,
+            networkResources,
+            networkInterfaces,
+            networkEntities,
+            networkEntityIds,
+            networkRowCount,
           };
           Object.entries(options).forEach(([name, value]) => {
             if (value !== undefined) widget[name] = value;

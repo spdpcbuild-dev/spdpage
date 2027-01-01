@@ -12,6 +12,7 @@ export const addressOf = (widget, image) =>
     index: widget.index,
     ...(image && { image }),
     // Include the configured limit in the cache address so saving a new one immediately reloads history.
+    ...(widget.type === "bazarr" && { details: widget.mediaDetails ?? "" }),
     ...(widget.type === "speedtest" && { history: speedtestCount(widget) }),
     ...(widget.type === "uptimekuma" && {
       history: kumaHistoryCount(widget),

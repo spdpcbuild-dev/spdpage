@@ -17,7 +17,7 @@ export function Rows({ title, rows, shape, empty, usual }) {
   if (!rows.length && !empty) return null;
   return (
     <>
-      <h4>{title}</h4>
+      {title && <h4>{title}</h4>}
       {rows.length === 0 && <p className="gaming-nobody">{empty}</p>}
       {rows.length > 0 && (
         <List count={rows.length} usual={usual} data-shape={shape}>

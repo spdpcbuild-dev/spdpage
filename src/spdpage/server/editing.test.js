@@ -739,3 +739,106 @@ it("persists separate Uptime Kuma filters, sample count and switches as valid YA
   expect(get("services.yaml")).toMatch(/kumaStatus: false/);
   expect(edit.overview().services[0].items[0].widget.values.kumaMonitors).toBe("NAS, 11");
 });
+
+it("saves server monitoring selections, the row limit and read-only credentials", () => {
+  put(
+    "services.yaml",
+    "- Network:\n    - Maps:\n        widget:\n          type: netmap\n          url: http://netmap.local\n          key: SECRET-NETMAP\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(JSON.stringify(entry)).not.toContain("SECRET-NETMAP");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, serverDetails: "none", serverSelection: "1,4", serverLimit: "35" },
+      },
+    },
+  });
+  const result = get("services.yaml");
+  expect(result).toContain("SECRET-NETMAP");
+  expect(result).toContain("serverDetails: none");
+  expect(result).toContain("serverSelection: 1,4");
+  expect(result).toContain("serverLimit: 35");
+  expect(edit.overview().services[0].items[0].widget.values.serverLimit).toBe("35");
+});
+
+it("persists backup extended switches and row limits as native YAML", () => {
+  put(
+    "services.yaml",
+    "- Backups:\n    - PBS:\n        href: http://pbs.local\n        widget:\n          type: proxmoxbackupserver\n          url: http://pbs.local\n          username: reader\n          password: SECRET-PBS\n          extended: true\n          showCount: 5\n          backupHistory: false\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: {
+      ...item,
+      widget: {
+        ...item.widget,
+        values: { ...item.widget.values, showCount: "10", backupJobs: "false", backupHistory: "true" },
+      },
+    },
+  });
+  const result = get("services.yaml");
+  expect(result).toMatch(/showCount: 10/);
+  expect(result).toMatch(/backupJobs: false/);
+  expect(result).toMatch(/backupHistory: true/);
+  expect(result).toContain("SECRET-PBS");
+});
+
+it("persists media extension choices without revealing or replacing credentials", () => {
+  put(
+    "services.yaml",
+    "- Media:\n    - Bazarr:\n        href: http://bazarr.local\n        widget:\n          type: bazarr\n          url: http://bazarr.local\n          key: SECRET-BAZARR\n          extended: true\n          showCount: 4\n          mediaDetails: bazarr.missingEpisodes\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(entry.widget.values.mediaDetails).toBe("bazarr.missingEpisodes");
+  expect(JSON.stringify(entry)).not.toContain("SECRET-BAZARR");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: { ...entry.widget, values: { ...entry.widget.values, showCount: "9", mediaDetails: "none" } },
+    },
+  });
+  expect(get("services.yaml")).toMatch(/showCount: 9/);
+  expect(get("services.yaml")).toContain("mediaDetails: none");
+  expect(get("services.yaml")).toContain("SECRET-BAZARR");
+});
+
+it("persists independent metric-history chart selection without changing configured compact fields", () => {
+  put(
+    "services.yaml",
+    "- Network:\n    - Router:\n        href: http://fritz.box\n        widget:\n          type: fritzbox\n          url: http://fritz.box\n          fields: [uptime]\n          extended: true\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: {
+      ...item,
+      widget: { ...item.widget, values: { ...item.widget.values, metricHistory: "fritzbox.down,fritzbox.up" } },
+    },
+  });
+  const result = edit.overview().services[0].items[0].widget;
+  expect(result.values.metricHistory).toBe("fritzbox.down,fritzbox.up");
+  expect(result.fields).toEqual(["uptime"]);
+  expect(get("services.yaml")).toContain("url: http://fritz.box");
+});

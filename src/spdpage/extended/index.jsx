@@ -7,15 +7,20 @@ import useClock from "../clock";
 import useText from "../text";
 
 import { countOf, ITEMS, MOST, PHOTOS } from "./amounts";
+import { backupTypes } from "./backup-settings";
+import BackupDetails from "./backup-view";
 import { useFull, useSized } from "./full";
 import { fitting, heightFor, rowsFor } from "./gallery";
-import { hasExtended } from "./kinds";
+import { hasSpecializedExtended as hasExtended } from "./kinds";
+import Kuma from "./kuma-view";
 import { dayOf, Library, Requests } from "./library-view";
+import MediaExtra from "./media-extra-view";
 import NetdataDetails from "./netdata-view";
+import NetworkDetails from "./network-view";
 import PeanutDetails from "./peanut-view";
 import { Rows } from "./rows";
+import { BeszelDetails, CheckmkDetails, NetmapDetails, ScrutinyDetails } from "./server-view";
 import SpeedtestHistory from "./speedtest-view";
-import Kuma from "./kuma-view";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
@@ -296,6 +301,7 @@ function Cloud({ widget }) {
 }
 
 const views = {
+  ...Object.fromEntries(backupTypes.map((type) => [type, BackupDetails])),
   plex: Media,
   jellyfin: Media,
   emby: Media,
@@ -307,6 +313,10 @@ const views = {
   uptimekuma: Kuma,
   peanut: PeanutDetails,
   netdata: NetdataDetails,
+  netmap: NetmapDetails,
+  checkmk: CheckmkDetails,
+  beszel: BeszelDetails,
+  scrutiny: ScrutinyDetails,
   portainer: Environments,
   sonarr: Library,
   radarr: Library,
@@ -314,6 +324,17 @@ const views = {
   seerr: Requests,
   overseerr: Requests,
   jellyseerr: Requests,
+  gitea: NetworkDetails,
+  caddy: NetworkDetails,
+  adguard: NetworkDetails,
+  mikrotik: NetworkDetails,
+  homeassistant: NetworkDetails,
+  bazarr: MediaExtra,
+  prowlarr: MediaExtra,
+  jackett: MediaExtra,
+  maintainerr: MediaExtra,
+  tautulli: MediaExtra,
+  kavita: MediaExtra,
 };
 
 export { hasExtended };

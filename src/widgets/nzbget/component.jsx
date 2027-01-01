@@ -36,11 +36,13 @@ export default function Component({ service }) {
         label="nzbget.remaining"
         value={t("common.bytes", { value: statusData.RemainingSizeMB * 1024 * 1024 })}
         highlightValue={statusData.RemainingSizeMB * 1024 * 1024}
+        metricRaw={Number.isFinite(statusData.RemainingSizeMB) ? statusData.RemainingSizeMB * 1024 * 1024 : null}
       />
       <Block
         label="nzbget.downloaded"
         value={t("common.bytes", { value: statusData.DownloadedSizeMB * 1024 * 1024 })}
         highlightValue={statusData.DownloadedSizeMB * 1024 * 1024}
+        metricRaw={Number.isFinite(statusData.DownloadedSizeMB) ? statusData.DownloadedSizeMB * 1024 * 1024 : null}
       />
     </Container>
   );

@@ -45,7 +45,7 @@ vi.mock("utils/proxy/http", () => ({
   httpProxy,
 }));
 
-import fritzboxProxyHandler from "./proxy";
+import fritzboxProxyHandler, { unsignedReading } from "./proxy";
 
 describe("widgets/fritzbox/proxy", () => {
   beforeEach(() => {
@@ -65,7 +65,9 @@ describe("widgets/fritzbox/proxy", () => {
 
     await fritzboxProxyHandler(req, res);
 
+    expect(httpProxy).toHaveBeenCalledTimes(1);
     expect(res.statusCode).toBe(200);
+    expect(res.body.metricReadings).toEqual({ uptime: 42, maxDown: null, maxUp: null, down: null, up: null, received: null, sent: null });
     expect(res.body).toEqual(
       expect.objectContaining({
         connectionStatus: "Connected",
@@ -73,4 +75,12 @@ describe("widgets/fritzbox/proxy", () => {
       }),
     );
   });
+});
+
+it("only accepts exact unsigned decimal SOAP readings and retains a reported zero", () => {
+  expect(unsignedReading("0")).toBe(0);
+  expect(unsignedReading("42")).toBe(42);
+  for (const value of ["", " 42", "1,23", "1.5", "1e2", "0 MB", "-1", "9007199254740993", undefined, null, false]) {
+    expect(unsignedReading(value)).toBeNull();
+  }
 });

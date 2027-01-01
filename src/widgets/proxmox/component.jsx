@@ -71,11 +71,19 @@ export default function Component({ service }) {
         label="resources.cpu"
         value={t("common.percent", { value: (usedCpu / maxCpu) * 100 })}
         highlightValue={(usedCpu / maxCpu) * 100}
+        metricRaw={
+          nodes.every((n) => Number.isFinite(n.cpu) && Number.isFinite(n.maxcpu)) ? (usedCpu / maxCpu) * 100 : null
+        }
       />
       <Block
         label="resources.mem"
         value={t("common.percent", { value: (usedMemory / maxMemory) * 100 })}
         highlightValue={(usedMemory / maxMemory) * 100}
+        metricRaw={
+          nodes.every((n) => Number.isFinite(n.mem) && Number.isFinite(n.maxmem))
+            ? (usedMemory / maxMemory) * 100
+            : null
+        }
       />
     </Container>
   );

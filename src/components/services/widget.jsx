@@ -1,7 +1,11 @@
 import ErrorBoundary from "components/errorboundry";
 import { useTranslation } from "next-i18next/pages";
 import Extended, { hasExtended, plainWidget } from "spdpage/extended";
+import { MetricHistoryProvider } from "spdpage/extended/metric-context";
+import MetricHistory from "spdpage/extended/metric-view";
 
+import { isExtended } from "spdpage/extended/kinds";
+import { hasMetricHistory, selectedMetrics } from "spdpage/extended/metric-history";
 import components from "widgets/components";
 
 export default function Widget({ widget, service }) {
@@ -11,6 +15,39 @@ export default function Widget({ widget, service }) {
 
   const fullService = { ...service, widget: plainWidget(widget) };
   if (ServiceWidget) {
+    if (isExtended(widget) && hasMetricHistory(widget.type) && selectedMetrics(widget.type, widget.metricHistory).length) {
+      // Reset readings when the configured target changes; chart toggles do not reset other series.
+      const identity = JSON.stringify([
+        widget.type,
+        widget.service_group,
+        widget.service_name,
+        service.href,
+        widget.index,
+        widget.url,
+        widget.server,
+        widget.container,
+        widget.node,
+        widget.vmid,
+        widget.wan,
+        widget.env,
+        widget.environment,
+        widget.instance,
+        widget.site,
+        widget.version,
+        widget.volume,
+        widget.uuid,
+      ]);
+      return (
+        <ErrorBoundary>
+          <MetricHistoryProvider key={identity} widget={widget}>
+            <ServiceWidget service={fullService} />
+            <div className="gaming sp-extended">
+              <MetricHistory widget={widget} />
+            </div>
+          </MetricHistoryProvider>
+        </ErrorBoundary>
+      );
+    }
     return (
       <ErrorBoundary>
         <ServiceWidget service={fullService} />

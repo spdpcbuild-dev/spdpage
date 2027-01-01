@@ -822,3 +822,63 @@ it("keeps PeaNUT detail and chart switches and compact fields when cleaning the 
     peanutCharts: "input.voltage,ups.load",
   });
 });
+
+it("keeps backup extended list switches and count but strips API credentials", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const groups = cleanServiceGroups([
+    {
+      name: "Group",
+      groups: [],
+      services: [
+        {
+          name: "PBS",
+          widget: {
+            type: "proxmoxbackupserver",
+            url: "https://pbs.local",
+            username: "reader",
+            password: "secret",
+            extended: true,
+            showCount: 7,
+            backupJobs: false,
+            backupSizes: true,
+          },
+        },
+      ],
+    },
+  ]);
+  const widget = groups[0].services[0].widgets[0];
+  expect(widget).toMatchObject({ extended: true, showCount: 7, backupJobs: false, backupSizes: true });
+  expect(JSON.stringify(widget)).not.toContain("secret");
+});
+
+it("keeps only audited metric history choices in the public dashboard payload", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Group",
+      groups: [],
+      services: [
+        {
+          name: "Router",
+          widget: {
+            type: "fritzbox",
+            extended: true,
+            fields: ["uptime"],
+            metricHistory: "fritzbox.down,fritzbox.externalIPAddress,SENSITIVE-EXAMPLE",
+          },
+        },
+        { name: "Disabled", widget: { type: "fritzbox", metricHistory: "none" } },
+        { name: "Unsupported", widget: { type: "customapi", metricHistory: "fritzbox.down" } },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0]).toMatchObject({
+    type: "fritzbox",
+    extended: true,
+    fields: ["uptime"],
+    metricHistory: "fritzbox.down",
+  });
+  expect(clean.services[1].widgets[0].metricHistory).toBe("none");
+  expect(clean.services[2].widgets[0].metricHistory).toBeUndefined();
+  expect(JSON.stringify(clean)).not.toContain("SENSITIVE-EXAMPLE");
+});

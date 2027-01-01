@@ -62,3 +62,5 @@ node scripts/add-to-homepage.mjs ../homepage hbm
 Konfiguracja jest wtedy taka jak w części **W SPDpage**.
 
 Po włączeniu siedmiu wartości cztery równe pola wyników są nad trzema równymi polami infrastruktury, gdy pozwala na to szerokość.
+
+Klucz o ograniczonym zakresie udostępnia wyłącznie powyższe siedem liczników; nie oferuje historii poszczególnych zadań ani API magazynów. Zobacz [obsługę widoków rozszerzonych kopii zapasowych](backup-details.pl.md) dla pozostałych aplikacji.

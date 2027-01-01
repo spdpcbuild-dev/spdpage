@@ -62,3 +62,5 @@ node scripts/add-to-homepage.mjs ../homepage hbm
 The configuration is then the one from **In SPDpage**.
 
 With all seven values selected, four equally sized backup-result tiles sit above three equally sized infrastructure tiles when space permits.
+
+The restricted key exposes only these seven aggregates; it does not offer a per-job history or datastore API. See [backup extended-view support](backup-details.md) for other backup applications.

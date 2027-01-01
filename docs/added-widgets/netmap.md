@@ -75,3 +75,7 @@ node scripts/add-to-homepage.mjs ../homepage netmap
 ```
 
 The configuration is then the one from **In SPDpage**.
+
+## Extended view
+
+Switch on **Extended view** to list monitored devices from the read-only `GET /api/v1/monitoring/devices` API. Choose name/ID filters (comma-separated), 1–100 rows, and individually selectable fields: status, IP, site, group, type, health, expected state, average 24-hour latency, 24-hour/7-day uptime, last check, down since, and up to ten recent returned RTT measurements. Missing readings are omitted. No checks are triggered.

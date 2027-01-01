@@ -55,6 +55,7 @@ export default function Component({ service }) {
         label="pfsense.memory"
         value={t("common.percent", { value: memUsage.toFixed(2) })}
         highlightValue={memUsage}
+        metricRaw={Number.isFinite(systemData.data.mem_usage) ? memUsage : null}
       />
       <Block
         label="pfsense.temp"
@@ -68,6 +69,7 @@ export default function Component({ service }) {
           label="pfsense.disk"
           value={t("common.percent", { value: diskUsage.toFixed(2) })}
           highlightValue={diskUsage}
+          metricRaw={Number.isFinite(systemData.data.disk_usage) ? diskUsage : null}
         />
       )}
     </Container>

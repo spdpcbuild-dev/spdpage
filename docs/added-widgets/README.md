@@ -59,6 +59,7 @@ The data in the pictures is made up.
 | [HBM](hbm.md)             | new           | backups: successful, with warnings and failed; alarms             | API key                         | yes                                      |
 | [PeaNUT](peanut.md) | extended look | UPS measurements and independently selectable live charts | NUT via PeaNUT | partly |
 | [Portainer](portainer.md) | extended look | every environment, containers that need a look, stacks            | access token                    | partly                                   |
+| [Backup details (Backrest, Duplicati, Kopia, UrBackup, PBS)](backup-details.md) | extended look | configurable jobs, stores, recent operations, status and sizes | existing widget credentials | no |
 
 ## Hosts and disks
 

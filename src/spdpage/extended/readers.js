@@ -3,10 +3,13 @@
 
 import { isOff, MOST, PHOTOS } from "./amounts";
 import { episode, forget, image, json, keep, mixed, share, two, words } from "./ask";
+import { backupReaders } from "./backup-reader";
 import { nextcloud, photoprism } from "./cloud";
-import { lidarr, radarr, seerr, sonarr } from "./library";
-import { speedtest } from "./speedtest";
 import { uptimekuma } from "./kuma";
+import { lidarr, radarr, seerr, sonarr } from "./library";
+import { bazarr, jackett, kavita, maintainerr, prowlarr, tautulli } from "./media-extra";
+import { networkReaders } from "./network-reader";
+import { speedtest } from "./speedtest";
 
 import { HOUR, MINUTE, ReaderError, SECOND } from "spdpage/gaming/reader";
 
@@ -249,11 +252,12 @@ const portainer = {
           const containers = DOCKER.includes(Type)
             ? await portainerGet(widget, `/endpoints/${id}/docker/containers/json?all=1`).catch(() => null)
             : null;
-          const images = DOCKER.includes(Type) && index < 10
-            ? await keep(widget, `images:${id}`, 10 * MINUTE, () =>
-                portainerGet(widget, `/docker/${id}/dashboard`),
-              ).catch(() => null)
-            : null;
+          const images =
+            DOCKER.includes(Type) && index < 10
+              ? await keep(widget, `images:${id}`, 10 * MINUTE, () =>
+                  portainerGet(widget, `/docker/${id}/dashboard`),
+                ).catch(() => null)
+              : null;
           const known = Array.isArray(containers) ? containers : null;
           const count = (state) => known?.filter(({ State }) => State === state).length;
           return {
@@ -298,6 +302,7 @@ const portainer = {
 };
 
 export const readers = {
+  ...backupReaders,
   plex,
   jellyfin,
   emby: jellyfin,
@@ -312,5 +317,12 @@ export const readers = {
   lidarr,
   seerr,
   overseerr: seerr, // earlier names of Seerr
+  ...networkReaders,
   jellyseerr: seerr,
+  bazarr,
+  prowlarr,
+  jackett,
+  maintainerr,
+  tautulli,
+  kavita,
 };

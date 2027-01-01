@@ -21,9 +21,14 @@ import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { depthOf, upFrom } from "../editor-levels";
 import { countOf, isOff, MOST, speedtestCount } from "../extended/amounts";
+import { backupCount, backupEnabled, backupLabel, backupOptions, backupTypes } from "../extended/backup-settings";
 import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
 import { kumaEnabled, kumaHistoryCount, kumaOptions, kumaSwitches } from "../extended/kuma-settings";
+import { mediaExtraOptions, selectedMediaDetails } from "../extended/media-extra-settings";
+import { hasMetricHistory, metricFields, selectedMetrics, selectMetric } from "../extended/metric-history";
+import { metricLabel } from "../extended/metric-view";
 import NetdataEditor from "../extended/netdata-editor";
+import { networkCount, networkEnabled, networkOptions, networkSections } from "../extended/network-settings";
 import { chartIds, peanutChartCopy, peanutChartSelection, selectedPeanutCharts } from "../extended/peanut-charts";
 import {
   peanutCopy,
@@ -33,6 +38,8 @@ import {
   peanutLabel,
   selectedPeanutFields,
 } from "../extended/peanut-fields";
+import ServerEditor from "../extended/server-editor";
+import { serverFields, serverOptions } from "../extended/server-fields";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
@@ -512,12 +519,17 @@ function WidgetFields({ widget, onChange, identity }) {
   const added = integrations[widget.type];
   const own = [
     "extended",
+    ...(hasMetricHistory(widget.type) ? ["metricHistory"] : []),
     "showCount",
+    "mediaDetails",
     ...plexCounts,
     "downloadsBy",
+    ...(serverFields[widget.type] ? serverOptions : []),
     ...(widget.type === "netdata" ? ["netdataHosts", "netdataReadings", "netdataCharts", "netdataPeriod"] : []),
     ...(widget.type === "uptimekuma" ? kumaOptions : []),
+    ...(backupTypes.includes(widget.type) ? backupOptions : []),
     ...(widget.type === "peanut" ? ["peanutDetails", "peanutCharts"] : []),
+    ...networkOptions(widget.type),
     ...(widget.type === "dozzle" ? ["authMode"] : []),
   ]; // these have their place below
   const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && !own.includes(name));
@@ -611,6 +623,25 @@ function WidgetFields({ widget, onChange, identity }) {
           <p className="sp-hint">{text(extended || !windowed ? "look_moreOn" : "look_moreOff")}</p>
         </div>
       )}
+      {extended && hasMetricHistory(widget.type) && (
+        <fieldset>
+          <legend>{text("metricHistory")}</legend>
+          <p className="sp-hint">{text("metricHistoryHint")}</p>
+          <div className="sp-checks">
+            {Object.keys(metricFields[widget.type]).map((id) => (
+              <Toggle
+                key={id}
+                checked={selectedMetrics(widget.type, widget.values.metricHistory).includes(id)}
+                onChange={(next) =>
+                  set("metricHistory", selectMetric(widget.type, widget.values.metricHistory, id, next))
+                }
+              >
+                {metricLabel(t, id)}
+              </Toggle>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {widget.type === "qbittorrent" && (
         <Select
           label={text("downloadsBy")}
@@ -657,6 +688,36 @@ function WidgetFields({ widget, onChange, identity }) {
           )}
         </fieldset>
       )}
+      {extended && networkSections[widget.type] && (
+        <fieldset>
+          <legend>{text("networkSettings")}</legend>
+          <Select
+            label={text("networkRowCount")}
+            value={String(networkCount(widget.values))}
+            options={Array.from({ length: 20 }, (_, i) => [String(i + 1), String(i + 1)])}
+            onChange={(next) => set("networkRowCount", next)}
+          />
+          {widget.type === "homeassistant" && (
+            <Field
+              label={text("networkEntityIds")}
+              help={text("networkEntityHelp")}
+              value={widget.values.networkEntityIds ?? ""}
+              onChange={(next) => set("networkEntityIds", next)}
+            />
+          )}
+          <div className="sp-checks">
+            {networkSections[widget.type].map((name) => (
+              <Toggle
+                key={name}
+                checked={networkEnabled(widget.values, name)}
+                onChange={(next) => set(name, String(next))}
+              >
+                {text(name)}
+              </Toggle>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {extended && widget.type === "speedtest" && (
         <Select
           label={text("countSpeedtests")}
@@ -665,6 +726,65 @@ function WidgetFields({ widget, onChange, identity }) {
           options={Array.from({ length: MOST }, (_, i) => [String(i + 1), String(i + 1)])}
           onChange={(next) => set("showCount", next)}
         />
+      )}
+      {extended && backupTypes.includes(widget.type) && (
+        <fieldset>
+          <legend>{backupLabel("options", text.language)}</legend>
+          <Select
+            label={text("countRecent")}
+            value={String(backupCount(widget.values))}
+            options={Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)])}
+            onChange={(next) => set("showCount", next)}
+          />
+          <div className="sp-checks">
+            {backupOptions
+              .filter((name) => {
+                if (["backupHistory", "backupStores"].includes(name))
+                  return ["backrest", "proxmoxbackupserver"].includes(widget.type);
+                if (name === "backupJobs") return widget.type !== "proxmoxbackupserver";
+                return true;
+              })
+              .map((name) => (
+                <Toggle
+                  key={name}
+                  checked={backupEnabled(widget.values, name)}
+                  onChange={(next) => set(name, String(next))}
+                >
+                  {backupLabel(name, text.language)}
+                </Toggle>
+              ))}
+          </div>
+        </fieldset>
+      )}
+      {extended && mediaExtraOptions[widget.type] && (
+        <fieldset>
+          <legend>{text("ext_mediaDetails")}</legend>
+          {widget.type !== "kavita" && (
+            <Select
+              label={text("ext_mediaCount")}
+              value={String(countOf(widget.values, MOST) ?? 5)}
+              options={Array.from({ length: MOST }, (_, i) => [String(i + 1), String(i + 1)])}
+              onChange={(next) => set("showCount", next)}
+            />
+          )}
+          {mediaExtraOptions[widget.type].map((name) => {
+            const selected = selectedMediaDetails({ ...widget.values, type: widget.type });
+            return (
+              <Toggle
+                key={name}
+                checked={selected.includes(name)}
+                onChange={(next) =>
+                  set(
+                    "mediaDetails",
+                    (next ? [...selected, name] : selected.filter((item) => item !== name)).join(",") || "none",
+                  )
+                }
+              >
+                {name.startsWith("ext_") ? text(name) : t(name)}
+              </Toggle>
+            );
+          })}
+        </fieldset>
       )}
       {extended && hasCount(widget.type) && (
         <Select
@@ -737,6 +857,9 @@ function WidgetFields({ widget, onChange, identity }) {
           </div>
         </fieldset>
       )}
+      {extended && serverFields[widget.type] && (
+        <ServerEditor identity={identity} type={widget.type} values={widget.values} set={set} />
+      )}
       {extended && widget.type === "netdata" && <NetdataEditor identity={identity} values={widget.values} set={set} />}
       {offered.length > 0 && (
         <fieldset>
@@ -803,7 +926,10 @@ function EntryForm({ kind, groupLabel, fields }) {
       .split(" › ")
       .at(-1);
   const identity =
-    entry?.widget?.type === "netdata" && entry.widget.values.url === widget.values.url && originalGroup
+    entry?.widget?.type === widget.type &&
+    (widget.type === "netdata" || serverFields[widget.type]) &&
+    entry.widget.values.url === widget.values.url &&
+    originalGroup
       ? { service_group: originalGroup, service_name: entry.name, index: 0 }
       : null;
   const types = Object.entries(widgetOptions).map(([type, { title }]) => [type, title]);

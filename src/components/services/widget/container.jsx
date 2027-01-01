@@ -1,6 +1,8 @@
 import { useContext, useMemo } from "react";
+import { useMetricObservation } from "spdpage/extended/metric-context";
 import { SettingsContext } from "utils/contexts/settings";
 
+import Block from "./block";
 import Error from "./error";
 import { BlockHighlightContext } from "./highlight-context";
 
@@ -19,6 +21,7 @@ const RENAMED = { "gitlab.events": "gitlab.groups", "strelaysrv.bytesProxied": "
 
 export default function Container({ error = false, children, service }) {
   const { settings } = useContext(SettingsContext);
+  useMetricObservation(children, error, Block);
   const grid = useGrid({ four: ["jellyfin", "emby"].includes(service?.widget?.type), grouped: service?.widget?.type }); // like Plex
 
   const highlightConfig = useMemo(

@@ -61,6 +61,16 @@ function processUnraidResponse(data) {
     response["arrayUsedPercent"] =
       (data?.array?.capacity?.kilobytes?.used / data?.array?.capacity?.kilobytes?.total) * 100 ?? null;
 
+    const capacity = data?.array?.capacity?.kilobytes;
+    // The compact response above historically coerces a null capacity into zero.
+    // Keep that display contract, but report unavailable raw values separately.
+    response.metricReadings = {
+      arrayFree: Number.isFinite(capacity?.free) ? capacity.free * 1000 : null,
+      arrayUsed: Number.isFinite(capacity?.used) ? capacity.used * 1000 : null,
+      arrayUsedPercent: Number.isFinite(capacity?.used) && Number.isFinite(capacity?.total) && capacity.total > 0
+        ? (capacity.used / capacity.total) * 100
+        : null,
+    };
     response["caches"] = {};
     if (data?.array?.caches) {
       data.array.caches.forEach((cache) => {

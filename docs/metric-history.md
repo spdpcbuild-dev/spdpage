@@ -1,0 +1,62 @@
+**English** | [Polski](metric-history.pl.md)
+
+# Observed metric history
+
+SPDpage's compact widgets already read numeric values from their configured services. For the audited widgets below, an optional extended view can chart the changes observed by the open dashboard (or its separate details window).
+
+## Configuration
+
+1. Edit a shortcut and its widget with the pencil.
+2. Enable the extended view and switch individual charts on or off. By default the first two available chart options are selected.
+3. Save. The compact tile's values and their switches stay unchanged. A chart can use a value hidden in the compact tile, provided the widget's existing data supplies that field.
+
+Example in `services.yaml`:
+
+```yaml
+- Monitoring:
+    - Router:
+        widget:
+          type: fritzbox
+          url: http://fritz.box
+          fields: [connectionStatus, uptime, received]
+          extended: true
+          metricHistory: fritzbox.down,fritzbox.up
+```
+
+Set `metricHistory: none` to disable all charts while retaining the extended view. The option contains stable field IDs, not translated names.
+
+## Supported charts
+
+| Widget | Audited chart fields |
+| --- | --- |
+| Arcane | running, stopped and total containers; images, used and unused images, image updates |
+| File Browser | available, used and total storage |
+| Omada | connected APs, active users, alerts, gateways and switches |
+| evcc | reported PV, grid, home and charger power (W) |
+| Gatus | aggregate uptime, up and down targets |
+| Healthchecks | up/down check counts in aggregate mode (not a single UUID) |
+| Prometheus | up, down and total targets |
+| Docker | CPU, memory, received and transmitted bytes (existing Docker widget configuration) |
+| Proxmox | cluster/node CPU and memory |
+| pfSense | load, memory, temperature and disk (when available) |
+| OPNsense | CPU, WAN transmitted and received bytes |
+| Unraid | CPU, available/used memory, memory utilization, array used/free space and utilization, unread notifications |
+| FRITZ!Box | actual and maximum download/upload rates, total bytes received/sent, uptime |
+| Syncthing relay (`strelaysrv`) | data relayed, active sessions, connections |
+| MySpeed | download, upload and ping from the latest test |
+| NZBGet | transfer rate, remaining and downloaded bytes |
+| pyLoad | transfer rate, active, queued and total downloads |
+| Transmission, Deluge, Flood | download and upload rates, incomplete and completed torrent counts |
+| qui | download and upload rates, total and errored torrents, free space |
+| Tdarr | saved storage |
+| JDownloader | total and remaining download size, download speed, download count |
+| ruTorrent | active torrents, download and upload rates |
+
+## Scope and limitations
+
+- These are 93 chart fields for 24 widget types, with no change to the compact values or upstream queries. Existing dedicated extended views (for example Netdata, PeaNUT and Uptime Kuma) are independent.
+- Charts show only finite, explicitly typed numeric measurements already supplied to the widget. Formatted strings, booleans, unsupported fields, account identifiers and credentials are not converted into chart data. Missing measurements are not replaced with zero.
+- Only a selected chart records observed value changes, with at most 120 retained changes or unavailable markers per field. Repeated identical values are not new observations. Time is the browser's observation time, **not** an upstream historical timestamp. The chart may start with a single actual point, and it breaks across missing readings. It is not a time-sampled monitoring database.
+- History is local to the mounted extended view. Closing the view, reloading the page, or turning off a chart discards that chart's observations. A dashboard and a details window are independent. If you change a service's connection settings, reopen the view to start a new history for that target.
+- No extra polling, cookies, local storage, server storage, or recording while the page is closed. Refresh frequency is the compact widget's existing behavior. If a widget option suppresses a field entirely (for example pfSense's optional disk reading), enable the corresponding widget field to obtain measurements. FRITZ!Box needs at least one enabled compact field in the corresponding SOAP group (for example received bytes activates the transfer group). Its existing proxy types only exact unsigned decimal SOAP readings; numeric strings from other providers remain unavailable by design.
+- The observed metric history feature is part of SPDpage, not the standalone Homepage widget add-on.

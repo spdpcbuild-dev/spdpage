@@ -5,6 +5,13 @@ const widget = {
   proxyHandler: credentialedProxyHandler,
 
   mappings: {
+    host_details: {
+      endpoint: "domain-types/host/collections/all?columns=name&columns=state&columns=plugin_output&columns=last_check",
+    },
+    service_details: {
+      endpoint:
+        "domain-types/service/collections/all?columns=host_name&columns=description&columns=state&columns=plugin_output&columns=last_check",
+    },
     services_info: {
       endpoint: "domain-types/service/collections/all",
       params: ["columns", "query"],

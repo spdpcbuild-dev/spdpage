@@ -59,6 +59,7 @@ Dane na zrzutach są zmyślone.
 | [HBM](hbm.pl.md)             | nowy               | kopie udane, z ostrzeżeniem i nieudane, alarmy                        | klucz API                        | tak                                  |
 | [PeaNUT](peanut.pl.md) | rozszerzony wygląd | parametry UPS i osobno włączane wykresy na żywo | NUT przez PeaNUT | częściowo |
 | [Portainer](portainer.pl.md) | rozszerzony wygląd | wszystkie środowiska, kontenery wymagające uwagi, stacki              | token dostępu                    | częściowo                            |
+| [Szczegóły kopii (Backrest, Duplicati, Kopia, UrBackup, PBS)](backup-details.pl.md) | rozszerzony wygląd | konfigurowalne zadania, magazyny, ostatnie operacje, stan i rozmiary | istniejące dane logowania widżetu | nie |
 
 ## Hosty i dyski
 

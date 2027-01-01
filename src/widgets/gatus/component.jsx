@@ -41,10 +41,20 @@ export default function Component({ service }) {
   const percent = resultsList.reduce((a, b) => a + (b?.success === true ? 1 : 0), 0) / resultsList.length;
   const uptime = (percent * 100).toFixed(1);
 
+  const countsAvailable = Object.values(statusData).every((site) => typeof site.results.at(-1)?.success === "boolean");
+
   return (
     <Container service={service}>
-      <Block label="gatus.up" value={t("common.number", { value: sitesUp })} />
-      <Block label="gatus.down" value={t("common.number", { value: sitesDown })} />
+      <Block
+        label="gatus.up"
+        metricRaw={countsAvailable ? sitesUp : null}
+        value={t("common.number", { value: sitesUp })}
+      />
+      <Block
+        label="gatus.down"
+        metricRaw={countsAvailable ? sitesDown : null}
+        value={t("common.number", { value: sitesDown })}
+      />
       <Block label="gatus.uptime" value={t("common.percent", { value: uptime })} highlightValue={Number(uptime)} />
     </Container>
   );

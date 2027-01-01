@@ -1,0 +1,143 @@
+// Explicitly audited numeric values already supplied to the compact Block components.
+// Keys are Block field/label keys; units match the upstream widget's numeric value,
+// not its localized display string. Do not opt in strings, identifiers or credentials.
+const make = (prefix, units) =>
+  Object.fromEntries(Object.entries(units).map(([field, format]) => [`${prefix}.${field}`, format]));
+
+const bytes = "common.bytes";
+const rate = "common.byterate";
+const percent = "common.percent";
+const number = "common.number";
+const transfer = { download: rate, upload: rate };
+const torrentTotals = { ...transfer, leech: number, seed: number };
+
+export const metricFields = {
+  arcane: make("arcane", {
+    running: number,
+    stopped: number,
+    total: number,
+    images: number,
+    images_used: number,
+    images_unused: number,
+    image_updates: number,
+  }),
+  filebrowser: make("filebrowser", { available: bytes, used: bytes, total: bytes }),
+  omada: make("omada", {
+    connectedAp: number,
+    activeUser: number,
+    alerts: number,
+    connectedGateways: number,
+    connectedSwitches: number,
+  }),
+  evcc: make("evcc", { pv_power: "watts", grid_power: "watts", home_power: "watts", charge_power: "watts" }),
+  gatus: make("gatus", { uptime: percent, up: number, down: number }),
+  healthchecks: make("healthchecks", { up: number, down: number }),
+  prometheus: make("prometheus", { targets_up: number, targets_down: number, targets_total: number }),
+  docker: make("docker", { cpu: percent, mem: bytes, rx: bytes, tx: bytes }),
+  proxmox: make("resources", { cpu: percent, mem: percent }),
+  pfsense: make("pfsense", { load: number, memory: percent, temp: "celsius", disk: percent }),
+  opnsense: make("opnsense", { cpu: percent, wanUpload: bytes, wanDownload: bytes }),
+  unraid: make("unraid", {
+    cpu: percent,
+    memoryAvailable: "common.bbytes",
+    memoryUsed: "common.bbytes",
+    memoryPercent: percent,
+    arrayUsedSpace: bytes,
+    arrayFree: bytes,
+    arrayUsedPercent: percent,
+    notifications: number,
+  }),
+  fritzbox: make("fritzbox", {
+    down: rate,
+    up: rate,
+    maxDown: rate,
+    maxUp: rate,
+    received: bytes,
+    sent: bytes,
+    uptime: "common.duration",
+  }),
+  strelaysrv: make("strelaysrv", { dataRelayed: bytes, numActiveSessions: number, numConnections: number }),
+  myspeed: make("myspeed", { download: "common.bitrate", upload: "common.bitrate", ping: "milliseconds" }),
+  nzbget: make("nzbget", { rate, remaining: bytes, downloaded: bytes }),
+  pyload: make("pyload", { speed: rate, active: number, queue: number, total: number }),
+  transmission: make("transmission", torrentTotals),
+  deluge: make("deluge", torrentTotals),
+  flood: make("flood", torrentTotals),
+  qui: make("qui", {
+    download: "common.bibyterate",
+    upload: "common.bibyterate",
+    total: number,
+    errored: number,
+    freeSpace: "common.bbytes",
+  }),
+  tdarr: make("tdarr", { saved: bytes }),
+  jdownloader: make("jdownloader", {
+    downloadTotalBytes: bytes,
+    downloadBytesRemaining: bytes,
+    downloadSpeed: rate,
+    downloadCount: number,
+  }),
+  rutorrent: make("rutorrent", { active: number, ...transfer }),
+};
+
+export const hasMetricHistory = (type) => Object.hasOwn(metricFields, type);
+
+export function selectedMetrics(type, option) {
+  const available = Object.keys(metricFields[type] ?? {});
+  if (typeof option !== "string" || option === "") return available.slice(0, 2);
+  return available.filter((field) => option.split(",").includes(field));
+}
+
+export function selectMetric(type, current, field, enabled) {
+  const selected = new Set(selectedMetrics(type, current));
+  if (enabled) selected.add(field);
+  else selected.delete(field);
+  return (
+    Object.keys(metricFields[type] ?? {})
+      .filter((key) => selected.has(key))
+      .join(",") || "none"
+  );
+}
+
+export function metricValue(value, highlightValue, metricRaw) {
+  const raw = metricRaw !== undefined ? metricRaw : highlightValue === undefined ? value : highlightValue;
+  // Never coerce null, numeric strings, localized numbers, boolean values, or text.
+  return typeof raw === "number" && Number.isFinite(raw) ? raw : null;
+}
+
+export const HISTORY_LIMIT = 120;
+
+export function appendMetric(history, id, value, at) {
+  const samples = history[id] ?? [];
+  if ((!samples.length && value === null) || (samples.length && samples[samples.length - 1].value === value))
+    return history;
+  return { ...history, [id]: [...samples, { at, value }].slice(-HISTORY_LIMIT) };
+}
+
+// Plot only actual observed samples; the M commands explicitly break the line on unavailable data.
+export function metricSeries(samples) {
+  const usable = samples.filter(({ value }) => value !== null);
+  if (!usable.length) return null;
+  const min = Math.min(...usable.map(({ value }) => value));
+  const max = Math.max(...usable.map(({ value }) => value));
+  const first = samples[0].at;
+  const last = samples[samples.length - 1].at;
+  const span = last - first || 1;
+  const scale = Math.max(Math.abs(min), Math.abs(max)) || 1;
+  const spread = max / scale - min / scale;
+  let gap = true;
+  const points = [];
+  const commands = [];
+  for (const { at, value } of samples) {
+    if (value === null) {
+      gap = true;
+    } else {
+      const x = 4 + ((at - first) / span) * 292;
+      const y = spread ? 75 - ((value / scale - min / scale) / spread) * 70 : 40;
+      commands.push(`${gap ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`);
+      points.push({ x, y, at });
+      gap = false;
+    }
+  }
+  return { path: commands.join(" "), points, min, max, first, last, value: samples[samples.length - 1].value };
+}

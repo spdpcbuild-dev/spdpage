@@ -247,6 +247,12 @@
         "optional": true,
         "secret": true,
         "note": "optional if auth is enabled in Backrest"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -375,6 +381,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -608,6 +620,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["serviceErrors", "hostErrors"],
@@ -993,6 +1011,12 @@
         "kind": "string",
         "example": "your_duplicati_ui_password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["jobs", "stored", "lastBackup", "nextRun", "running", "warnings", "errors"]
@@ -2169,6 +2193,12 @@
         "example": "path",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "size", "lastrun", "nextrun"]
@@ -2576,6 +2606,12 @@
         "kind": "string",
         "example": "nm_yourapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "online", "offline", "unhealthy", "paused", "latency"],
@@ -3337,6 +3373,12 @@
         "example": "datastore_name",
         "optional": true,
         "note": "optional; if omitted, will display a combination of all datastores used / total"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["datastore_usage", "failed_tasks_24h", "cpu_usage", "memory_usage"],
@@ -3793,6 +3835,12 @@
         "name": "url",
         "kind": "string",
         "example": "http://scrutiny.host.or.ip"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["passed", "failed", "unknown"]
@@ -4700,6 +4748,12 @@
         "example": "5",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["ok", "errored", "noRecent", "totalUsed"],

@@ -709,3 +709,10 @@
   margin: 4px 0;
   font-size: 12px;
 }
+
+/* Monitoring rows can contain several independently chosen readings. Never
+ * hide the later ones behind an ellipsis. */
+.sp-server-readings .gaming-words > small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

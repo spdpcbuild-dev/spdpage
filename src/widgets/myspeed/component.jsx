@@ -35,6 +35,7 @@ export default function Component({ service }) {
     <Container service={service}>
       <Block
         label="myspeed.download"
+        metricRaw={Number.isFinite(data[0].download) ? data[0].download * 1_000_000 : null}
         value={t("common.bitrate", {
           value: data[0].download * 1000 * 1000,
           decimals: 2,
@@ -42,6 +43,7 @@ export default function Component({ service }) {
       />
       <Block
         label="myspeed.upload"
+        metricRaw={Number.isFinite(data[0].upload) ? data[0].upload * 1_000_000 : null}
         value={t("common.bitrate", {
           value: data[0].upload * 1000 * 1000,
           decimals: 2,

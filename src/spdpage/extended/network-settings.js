@@ -1,0 +1,30 @@
+export const networkSections = {
+  gitea: ["networkRepos", "networkActivity", "networkPrivateRepos"],
+  caddy: ["networkUpstreams", "networkUpstreamAddresses"],
+  adguard: ["networkFiltering", "networkClients", "networkQueries"],
+  mikrotik: ["networkResources", "networkInterfaces"],
+  homeassistant: ["networkEntities"],
+};
+export const networkOptions = (type) => [
+  ...(networkSections[type] ?? []),
+  ...(type === "homeassistant" ? ["networkEntityIds"] : []),
+  ...(networkSections[type] ? ["networkRowCount"] : []),
+];
+export const networkEnabled = (widget, name) =>
+  widget[name] === undefined || widget[name] === ""
+    ? !["networkPrivateRepos", "networkUpstreamAddresses"].includes(name)
+    : String(widget[name]) === "true";
+export const networkCount = (widget) => Math.min(20, Math.max(1, Math.floor(Number(widget.networkRowCount) || 5)));
+export const entityIds = (widget) =>
+  [
+    ...new Set(
+      String(widget.networkEntityIds ?? "")
+        .split(/[,\n]/)
+        .map((id) => id.trim())
+        .filter((id) =>
+          /^(sensor|binary_sensor|light|switch|fan|climate|cover|humidifier|lock|water_heater|vacuum|input_boolean)\.[a-z0-9_]+$/.test(
+            id,
+          ),
+        ),
+    ),
+  ].slice(0, networkCount(widget));

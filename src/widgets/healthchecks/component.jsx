@@ -77,8 +77,8 @@ export default function Component({ service }) {
     </Container>
   ) : (
     <Container service={service}>
-      <Block label="healthchecks.up" value={upCount} />
-      <Block label="healthchecks.down" value={downCount} />
+      <Block label="healthchecks.up" value={upCount} metricRaw={Array.isArray(data.checks) ? upCount : null} />
+      <Block label="healthchecks.down" value={downCount} metricRaw={Array.isArray(data.checks) ? downCount : null} />
     </Container>
   );
 }

@@ -316,6 +316,8 @@ Zlecenie właściciela z 26 grudnia 2026. Rozwiązanie uniwersalne. Dwa hosty Do
 
 **Expansion preparation / Przygotowania do rozbudowy katalogu (01.01.2027):** [177-widget audit / audyt 177 widgetów](AUDIT-2027-01-01-widget-coverage.md). Work is prepared on a separate branch; preserve the current 1.0.8-dev image until the owner redeploys and verifies it. The next batch includes validated additional read-only views, automated fixture coverage, and a refreshed bilingual gallery with genuine screenshots after acceptance. / Praca na osobnej gałęzi, bez zmiany obrazu 1.0.8-dev do czasu odbioru pierwszej partii. Następna partia obejmuje zweryfikowane widoki tylko do odczytu, testy automatyczne oraz odświeżoną galerię EN/PL z rzeczywistymi zrzutami po odbiorze.
 
+**Shared editor UX / Wspólny UX edytora:** [Standard view ↔ Extended view / Widok standardowy ↔ Widok rozszerzony](AUDIT-2027-01-01-widget-coverage.md#common-widget-mode-control--wspólny-przełącznik-trybu-widgetu). Both labels flank the padded switch; the active label is vivid green, with contrast in both themes. A compact tile opens its configured extended preview outside the link when preview is enabled. / Obie etykiety po bokach odsuniętego suwaka; aktywna jaskrawozielona, z kontrastem w obu motywach. Kompaktowy kafel otwiera skonfigurowany podgląd rozszerzony poza linkiem, gdy podgląd jest włączony.
+
 
 Prace otwarte 30 grudnia 2026 na gałęzi dev, od wydanego 1.0.7 razem z jego poprawkami.
 

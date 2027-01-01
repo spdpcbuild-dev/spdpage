@@ -68,6 +68,7 @@ describe("widgets/unraid/proxy", () => {
       }),
     );
     expect(res.body.caches.cache.fsUsedPercent).toBe(75);
+    expect(res.body.metricReadings).toEqual({ arrayFree: 10000, arrayUsed: 20000, arrayUsedPercent: 50 });
   });
 
   it("returns 500 when the response cannot be processed", async () => {
@@ -82,4 +83,14 @@ describe("widgets/unraid/proxy", () => {
     expect(res.statusCode).toBe(500);
     expect(res.body).toEqual(expect.objectContaining({ error: expect.any(String) }));
   });
+});
+
+it("does not present absent Unraid array capacity measurements as a zero chart reading", async () => {
+  getServiceWidget.mockResolvedValue({ url: "http://unraid", key: "k" });
+  httpProxy.mockResolvedValueOnce([200, "application/json", Buffer.from(JSON.stringify({
+    data: { array: { capacity: { kilobytes: { free: null, used: 0, total: null } } } },
+  }))]);
+  const res = createMockRes();
+  await unraidProxyHandler({ query: { group: "g", service: "svc", index: "0" } }, res);
+  expect(res.body.metricReadings).toEqual({ arrayFree: null, arrayUsed: 0, arrayUsedPercent: null });
 });
