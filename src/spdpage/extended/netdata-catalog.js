@@ -433,6 +433,46 @@ export function trafficMetrics(metrics, locale) {
         metricName(a, locale).localeCompare(metricName(b, locale), locale),
     );
 }
+const commonDimensions = {
+  user: [
+    "User processes",
+    "Procesy użytkownika",
+    "Benutzerprozesse",
+    "Procesos de usuario",
+    "Processus utilisateur",
+    "Processi utente",
+  ],
+  system: [
+    "System processes",
+    "Procesy systemowe",
+    "Systemprozesse",
+    "Procesos del sistema",
+    "Processus système",
+    "Processi di sistema",
+  ],
+  idle: ["Idle", "Bezczynność", "Leerlauf", "Inactivo", "Inactif", "Inattivo"],
+  iowait: ["I/O wait", "Oczekiwanie na I/O", "E/A-Wartezeit", "Espera de E/S", "Attente E/S", "Attesa I/O"],
+  used: ["Used", "Zajęte", "Belegt", "Usado", "Utilisé", "Utilizzato"],
+  free: ["Free", "Wolne", "Frei", "Libre", "Libre", "Libero"],
+  available: ["Available", "Dostępne", "Verfügbar", "Disponible", "Disponible", "Disponibile"],
+  cached: ["Cached", "Pamięć podręczna", "Cache", "Caché", "Cache", "Cache"],
+  buffers: ["Buffers", "Bufory", "Puffer", "Búferes", "Tampons", "Buffer"],
+  read: ["Read", "Odczyt", "Lesen", "Lectura", "Lecture", "Lettura"],
+  write: ["Write", "Zapis", "Schreiben", "Escritura", "Écriture", "Scrittura"],
+  running: ["Running", "Uruchomione", "Laufend", "En ejecución", "En cours", "In esecuzione"],
+  blocked: ["Blocked", "Zablokowane", "Blockiert", "Bloqueado", "Bloqué", "Bloccato"],
+};
+const dimensionContexts = {
+  "system.cpu": ["user", "system", "idle", "iowait"],
+  "cpu.cpu": ["user", "system", "idle", "iowait"],
+  "system.ram": ["used", "free", "available", "cached", "buffers"],
+  "system.swap": ["used", "free", "available"],
+  "disk.space": ["used", "free", "available"],
+  "system.io": ["read", "write"],
+  "disk.io": ["read", "write"],
+  "system.processes": ["running", "blocked"],
+  "apps.processes": ["running", "blocked"],
+};
 const directionLabels = {
   received: [
     "Incoming (RX)",
@@ -457,7 +497,11 @@ const trafficDirection = (name) =>
     ?.toLowerCase();
 export function trafficDimension(metric, name, locale) {
   const direction = isTrafficMetric(metric) && trafficDirection(name);
-  if (!direction) return name;
+  if (!direction) {
+    const key = String(name).toLowerCase();
+    const context = trafficContext(metric);
+    return dimensionContexts[context]?.includes(key) ? translated(commonDimensions[key], locale) : name;
+  }
   const instance = String(name)
     .slice(0, -direction.length)
     .replace(/[|:.,/ ]+$/, "");
@@ -500,6 +544,7 @@ export function catalogGroups(metrics, locale, query = "", category = "all") {
                 metric.context,
                 metric.units,
                 ...(metric.dimensions ?? []),
+                ...(metric.dimensions ?? []).map((name) => trafficDimension(metric, name, locale)),
               ].join(" "),
             ).includes(term),
           ),

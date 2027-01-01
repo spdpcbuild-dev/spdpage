@@ -4619,3 +4619,16 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
   padding: 8px 0 6px;
   margin: 14px 0 8px;
 }
+
+/* A pair of controls should use the whole row, not two cells in a four-cell grid. */
+.sp-netdata-editor .sp-netdata-traffic .sp-checks,
+.sp-netdata-editor .sp-netdata-metric-option .sp-checks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 4px 18px;
+}
+.sp-netdata-editor .sp-netdata-metric-option {
+  padding: 10px 12px;
+}
+.sp-netdata-editor .sp-netdata-traffic {
+  margin-block: 14px;
+}

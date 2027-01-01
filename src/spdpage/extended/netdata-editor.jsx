@@ -14,7 +14,7 @@ import {
   selectedReadings,
   toggleSelection,
 } from "./netdata";
-import { catalogGroups, metricName, trafficMetrics } from "./netdata-catalog";
+import { catalogGroups, metricName, trafficDimension, trafficMetrics } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 
 export function NetdataPager({ page, count, size, setPage, text }) {
@@ -169,7 +169,15 @@ export default function NetdataEditor({ identity, values, set }) {
                 <div className="sp-netdata-metric-option">
                   <strong title={metric.id}>{metricName(metric, locale)}</strong>
                   <small title={[metric.id, ...(metric.dimensions ?? [])].join(" · ")}>
-                    {[metric.units, metric.dimensions?.slice(0, 5).join(", ")].filter(Boolean).join(" · ")}
+                    {[
+                      metric.units,
+                      metric.dimensions
+                        ?.slice(0, 5)
+                        .map((name) => trafficDimension(metric, name, locale))
+                        .join(", "),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </small>
                   <div className="sp-checks">
                     <Toggle

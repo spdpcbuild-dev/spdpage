@@ -1,5 +1,12 @@
 import { expect, it } from "vitest";
-import { catalogGroups, metricCategory, metricName, trafficMetrics, trafficValue } from "./netdata-catalog";
+import {
+  catalogGroups,
+  metricCategory,
+  metricName,
+  trafficDimension,
+  trafficMetrics,
+  trafficValue,
+} from "./netdata-catalog";
 
 const metrics = [
   { id: "system.cpu", context: "system.cpu", title: "Total CPU utilization", units: "%", family: "cpu" },
@@ -44,4 +51,13 @@ it("finds real network bandwidth by Polish RX/TX and unaccented multiword search
   expect(catalogGroups(network, "pl", "predkosc ruch wychodzacy")[0].items).toHaveLength(2);
   expect(trafficValue(network[0], "sent", -12)).toBe(12);
   expect(trafficValue(network[2], "sent", -12)).toBe(-12);
+});
+
+it("translates known dimensions without renaming custom collector fields", () => {
+  expect(trafficDimension(metrics[0], "user", "pl")).toBe("Procesy użytkownika");
+  expect(trafficDimension(metrics[1], "used", "pl")).toBe("Zajęte");
+  expect(trafficDimension(metrics.at(-1), "used", "pl")).toBe("used");
+  expect(catalogGroups([{ ...metrics[1], dimensions: ["free"] }], "pl", "wolne").flatMap((g) => g.items)).toHaveLength(
+    1,
+  );
 });

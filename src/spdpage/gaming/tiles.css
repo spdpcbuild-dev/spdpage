@@ -540,6 +540,7 @@
 .sp-netdata-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: start;
   gap: 6px;
 }
 .sp-netdata-chart {
@@ -727,4 +728,13 @@
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.sp-netdata-legend li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 0;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
 }
