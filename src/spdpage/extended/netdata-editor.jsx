@@ -7,7 +7,6 @@ import useText from "../text";
 import {
   catalogPageSize,
   chartKey,
-  filteredCatalog,
   localNode,
   netdataPeriod,
   netdataText,
@@ -16,6 +15,7 @@ import {
   selectedReadings,
   toggleSelection,
 } from "./netdata";
+import { catalogGroups, metricName } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 
 export function NetdataPager({ page, count, size, setPage, text }) {
@@ -42,6 +42,7 @@ export default function NetdataEditor({ identity, values, set }) {
   const charts = parseSelection(values.netdataCharts);
   const [picked, setPicked] = useState(localNode);
   const [filter, setFilter] = useState("");
+  const [category, setCategory] = useState("all");
   const [requestedPage, setPage] = useState(0);
   const { data: inventory, error: hostError } = useNetdata(identity, "hosts");
   const host = hosts.includes(picked) ? picked : hosts[0];
@@ -50,7 +51,10 @@ export default function NetdataEditor({ identity, values, set }) {
     "catalog",
     { host },
   );
-  const filtered = filteredCatalog(Array.isArray(catalog) ? catalog : [], filter);
+  const allGroups = catalogGroups(Array.isArray(catalog) ? catalog : [], locale);
+  const activeCategory = allGroups.some((group) => group.id === category) ? category : "all";
+  const groups = catalogGroups(Array.isArray(catalog) ? catalog : [], locale, filter, activeCategory);
+  const filtered = groups.flatMap((group) => group.items.map((metric, index) => ({ metric, group, index })));
   const page = Math.min(requestedPage, Math.max(0, Math.ceil(filtered.length / catalogPageSize) - 1));
   if (!identity) return <p className="sp-hint">{text("save")}</p>;
   return (
@@ -81,6 +85,7 @@ export default function NetdataEditor({ identity, values, set }) {
               value={host ?? ""}
               onChange={(value) => {
                 setPicked(value);
+                setCategory("all");
                 setPage(0);
               }}
               options={inventory
@@ -100,6 +105,18 @@ export default function NetdataEditor({ identity, values, set }) {
               ]}
             />
           </div>
+          <Select
+            label={text("category")}
+            value={activeCategory}
+            onChange={(value) => {
+              setCategory(value);
+              setPage(0);
+            }}
+            options={[
+              ["all", text("allCategories")],
+              ...allGroups.map((group) => [group.id, `${group.label} (${group.items.length})`]),
+            ]}
+          />
           <Field
             label={text("search")}
             type="search"
@@ -120,27 +137,34 @@ export default function NetdataEditor({ identity, values, set }) {
           ) : !filtered.length ? (
             <p>{text("none")}</p>
           ) : null}
-          {filtered.slice(page * catalogPageSize, (page + 1) * catalogPageSize).map((metric) => {
+          {filtered.slice(page * catalogPageSize, (page + 1) * catalogPageSize).map(({ metric, group, index }, row) => {
             const id = chartKey(host, metric.id);
             return (
-              <div key={id} className="sp-netdata-metric-option">
-                <strong>{metric.title}</strong>
-                <small>
-                  {metric.id} · {metric.units}
-                </small>
-                <div className="sp-checks">
-                  <Toggle
-                    checked={readings.includes(id)}
-                    onChange={(next) => set("netdataReadings", toggleSelection(readings, id, next))}
-                  >
-                    {text("value")}
-                  </Toggle>
-                  <Toggle
-                    checked={charts.includes(id)}
-                    onChange={(next) => set("netdataCharts", toggleSelection(charts, id, next))}
-                  >
-                    {text("history")}
-                  </Toggle>
+              <div key={id}>
+                {(row === 0 || index === 0) && (
+                  <h4 className="sp-netdata-category">
+                    {group.label} · {group.items.length}
+                  </h4>
+                )}
+                <div className="sp-netdata-metric-option">
+                  <strong title={metric.id}>{metricName(metric, locale)}</strong>
+                  <small title={[metric.id, ...(metric.dimensions ?? [])].join(" · ")}>
+                    {[metric.units, metric.dimensions?.slice(0, 5).join(", ")].filter(Boolean).join(" · ")}
+                  </small>
+                  <div className="sp-checks">
+                    <Toggle
+                      checked={readings.includes(id)}
+                      onChange={(next) => set("netdataReadings", toggleSelection(readings, id, next))}
+                    >
+                      {text("value")}
+                    </Toggle>
+                    <Toggle
+                      checked={charts.includes(id)}
+                      onChange={(next) => set("netdataCharts", toggleSelection(charts, id, next))}
+                    >
+                      {text("history")}
+                    </Toggle>
+                  </div>
                 </div>
               </div>
             );

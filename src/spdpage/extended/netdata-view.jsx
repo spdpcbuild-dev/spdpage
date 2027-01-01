@@ -3,6 +3,7 @@ import { useState } from "react";
 import useText from "../text";
 
 import { chartPageSize, localNode, netdataPeriod, netdataText, selectedHosts, visibleChoices } from "./netdata";
+import { metricName } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 import { NetdataPager } from "./netdata-editor";
 
@@ -59,7 +60,7 @@ function Metric({ widget, choice, period, text, locale }) {
     new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(v * 1000));
   return (
     <figure className="sp-netdata-chart">
-      <figcaption>{data.title}</figcaption>
+      <figcaption title={data.id}>{metricName(data, locale)}</figcaption>
       <small>{data.units}</small>
       {choice.reading && (
         <dl className="sp-netdata-values">
@@ -75,7 +76,7 @@ function Metric({ widget, choice, period, text, locale }) {
       )}
       {choice.history && values.length > 0 && (
         <>
-          <svg viewBox="0 0 300 80" role="img" aria-label={data.title} preserveAspectRatio="none">
+          <svg viewBox="0 0 300 80" role="img" aria-label={metricName(data, locale)} preserveAspectRatio="none">
             <path d="M4 5H296M4 75H296" fill="none" stroke="currentColor" opacity=".2" />
             {shown.map(({ name, index }, i) => (
               <path
