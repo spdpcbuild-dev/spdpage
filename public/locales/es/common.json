@@ -1605,7 +1605,7 @@
         "restarting": "reiniciando",
         "dead": "muerto",
         "paused": "en pausa",
-        "problem_key": "Dozzle requiere un usuario y una contraseña válidos. En el editor del widget, elige Usuario y contraseña y rellena ambos campos.",
+        "problem_key": "Dozzle requiere un usuario y una contraseña válidos. Rellena ambos campos obligatorios en el editor del widget.",
         "problem_address": "Escribe la dirección de Dozzle, p. ej. http://192.168.1.10:8080.",
         "problem_missing": "Algo responde en esta dirección, pero no es Dozzle.",
         "problem_down": "Dozzle no responde.",

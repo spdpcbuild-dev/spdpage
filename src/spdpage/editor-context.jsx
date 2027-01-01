@@ -21,6 +21,7 @@ const errors = {
   nothing: "errNothing",
   shape: "errShape",
   secret: "errSecret",
+  dozzleCredentials: "errDozzleCredentials",
   backupPassword: "errBackupPassword",
   notBackup: "errNotBackup",
   tooLarge: "errTooLarge",

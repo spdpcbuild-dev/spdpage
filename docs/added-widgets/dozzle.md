@@ -8,7 +8,7 @@ Containers of all hosts that [Dozzle](https://dozzle.dev) sees: how many run, wh
 
 ## In SPDpage
 
-In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Dozzle**, enter the address and select **Authentication**. When Dozzle uses its own `simple` login, select **Login and password** and fill in both required fields. Select **No authentication** only for anonymous Dozzle access, then save. An existing saved password stays in place unless replaced or anonymous access is selected.
+In SPDpage open **Edit**, choose or add a shortcut and set **Widget** to **Dozzle**. Enter the address and both required credentials of a Dozzle account using Dozzle's `simple` login. Anonymous access is not supported by this widget. An existing saved password stays in place unless you replace it.
 
 ```yaml
 - Tools:
@@ -16,9 +16,8 @@ In SPDpage open **Edit**, choose or add a shortcut, set **Widget** to **Dozzle**
         widget:
           type: dozzle
           url: http://192.168.1.10:8080
-          authMode: simple # simple or none
-          username: name # required in simple mode
-          password: password # required in simple mode
+          username: name # required
+          password: password # required
           list: all # optional: all, attention, none
 ```
 

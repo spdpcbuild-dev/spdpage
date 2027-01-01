@@ -1,13 +1,5 @@
 {
   "options": {
-    "authMode": [
-      "Authentication",
-      "Uwierzytelnianie",
-      "Authentifizierung",
-      "Autenticación",
-      "Authentification",
-      "Autenticazione"
-    ],
     "url": [
       "Address (URL)",
       "Adres (URL)",
@@ -1002,22 +994,6 @@
     ]
   },
   "choices": {
-    "No authentication": [
-      "No authentication",
-      "Bez logowania",
-      "Ohne Anmeldung",
-      "Sin autenticación",
-      "Sans authentification",
-      "Senza autenticazione"
-    ],
-    "Login and password": [
-      "Login and password",
-      "Login i hasło",
-      "Benutzername und Passwort",
-      "Usuario y contraseña",
-      "Identifiant et mot de passe",
-      "Nome utente e password"
-    ],
     "Europe": [
       "Europe",
       "Europa",

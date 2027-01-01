@@ -954,15 +954,6 @@
         "example": "http://192.168.1.10:8080"
       },
       {
-        "name": "authMode",
-        "kind": "string",
-        "example": "simple",
-        "choices": [
-          ["simple", "Login and password"],
-          ["none", "No authentication"]
-        ]
-      },
-      {
         "name": "username",
         "kind": "string",
         "example": "admin"
@@ -985,7 +976,7 @@
       }
     ],
     "fields": ["running", "stopped", "unhealthy", "updates", "total"],
-    "help": "Choose authentication. With login, both credentials are required.",
+    "help": "A Dozzle account is required: enter both the user name and password.",
     "link": "https://dozzle.dev/guide/authentication"
   },
   "duplicati": {

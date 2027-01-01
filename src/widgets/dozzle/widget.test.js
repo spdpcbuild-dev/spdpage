@@ -81,7 +81,7 @@ describe("Dozzle", () => {
   it("has a valid definition", () => expectWidgetConfigShape(widget));
 
   it("counts containers and lists those that need a look", async () => {
-    const data = await readDozzle({ url: `${await serve()}/` });
+    const data = await readDozzle({ url: `${await serve({ login: true })}/`, username: "me", password: "p&w" });
     expect(data.numbers).toEqual({ running: 2, stopped: 1, unhealthy: 1, updates: 1, total: 3 });
     expect(data.troubled.map(({ name, reason }) => [name, reason])).toEqual([
       ["db", "unhealthy"],
@@ -106,23 +106,18 @@ describe("Dozzle", () => {
     expect(await reasonOf(readDozzle({ url, username: "me", password: "bad" }))).toBe("key");
   });
 
-  it("requires both credentials when login is selected", async () => {
-    const url = await serve({ login: true });
-    expect(await reasonOf(readDozzle({ url, authMode: "simple" }))).toBe("key");
-    expect(await reasonOf(readDozzle({ url, authMode: "simple", username: "me" }))).toBe("key");
+  it("requires both credentials even if the server responds without authentication", async () => {
+    const url = await serve();
+    expect(await reasonOf(readDozzle({ url }))).toBe("key");
+    expect(await reasonOf(readDozzle({ url, username: "me" }))).toBe("key");
+    expect(await reasonOf(readDozzle({ url, password: "p&w" }))).toBe("key");
     expect(asked).toHaveLength(0);
-    expect((await readDozzle({ url, authMode: "simple", username: "me", password: "p&w" })).numbers.running).toBe(2);
-  });
-
-  it("never sends credentials in explicit anonymous mode", async () => {
-    const url = await serve({ login: true });
-    expect(await reasonOf(readDozzle({ url, authMode: "none", username: "me", password: "p&w" }))).toBe("key");
-    expect(asked).toEqual(["/api/events/stream"]);
   });
 
   it("names the reason", async () => {
-    expect(await reasonOf(readDozzle({ url: "dozzle" }))).toBe("address");
-    expect(await reasonOf(readDozzle({ url: "http://127.0.0.1:1" }))).toBe("down");
-    expect(await reasonOf(readDozzle({ url: await serve({ stream: false }) }))).toBe("missing");
+    const credentials = { username: "me", password: "p&w" };
+    expect(await reasonOf(readDozzle({ url: "dozzle", ...credentials }))).toBe("address");
+    expect(await reasonOf(readDozzle({ url: "http://127.0.0.1:1", ...credentials }))).toBe("down");
+    expect(await reasonOf(readDozzle({ url: await serve({ stream: false }), ...credentials }))).toBe("missing");
   });
 });

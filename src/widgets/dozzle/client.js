@@ -2,8 +2,6 @@
 import { askLocal, baseOf, checked, jsonOf } from "spdpage/gaming/local";
 import { createNetwork, HOUR, mark, ReaderError, SECOND } from "spdpage/gaming/reader";
 
-import { dozzleAuthMode } from "./auth";
-
 const network = createNetwork();
 export const { forget } = network;
 const LONGEST = 40 * 1024 * 1024; // the first event carries the recent readings of every container
@@ -12,16 +10,14 @@ const ROWS = 10;
 // Dozzle has no plain list of containers; its stream of events begins with one.
 const wanted = /(?:^|\n)event: ?containers-changed\r?\ndata: ?([^\n]*?)\r?\n\r?\n/;
 
-function reader(widget) {
-  const { url, username, password } = widget;
-  const mode = dozzleAuthMode(widget);
+function reader({ url, username, password }) {
   const base = baseOf(url);
-  const place = mark(`${base}|${mode}|${username}|${password}`);
+  const place = mark(`${base}|${username}|${password}`);
   const keep = (name, life, work) => network.remember(`${place}:${name}`, life, work);
 
   const login = () =>
     keep("session", 12 * HOUR, async () => {
-      if (!username || !password) throw new ReaderError("key");
+      if (!String(username ?? "").trim() || !password) throw new ReaderError("key");
       const { status, headers } = await askLocal(`${base}/api/token`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -32,13 +28,12 @@ function reader(widget) {
       return session;
     });
 
-  // Anonymous mode never sends credentials; authenticated mode retries a rejected session once.
+  // Dozzle requires an authenticated account; the first refusal leads to signing in again.
   const ask = async (path, options) => {
     const send = (session) =>
       askLocal(`${base}${path}`, { ...options, headers: session ? { Cookie: `jwt=${session}` } : {} });
-    const answer = await send(mode === "simple" ? await login() : null);
+    const answer = await send(await login());
     if (![401, 403].includes(answer.status)) return checked(answer);
-    if (mode === "none") throw new ReaderError("key");
     network.drop(`${place}:session`);
     return checked(await send(await login()));
   };
@@ -85,7 +80,7 @@ export async function readDozzle(widget, rows = ROWS) {
   const read = reader(widget);
   const containers = (await read.containers()) ?? [];
   // Asking registries takes long, so the tile does not wait for it; the number comes with one of the next readings.
-  const id = mark(`${widget.url}|${dozzleAuthMode(widget)}|${widget.username}|${widget.password}`);
+  const id = mark(`${widget.url}|${widget.username}|${widget.password}`);
   let checks = pending.get(id)?.value ?? null;
   const asked = read.updates().then(
     (value) => pending.set(id, { value: Array.isArray(value) ? value : [] }),

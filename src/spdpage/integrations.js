@@ -146,8 +146,8 @@ export const integrations = {
   },
   dozzle: {
     help: [
-      "Enter the address of Dozzle and choose authentication. If Dozzle requires its own login, both the user name and password are required. Choose no authentication only when Dozzle allows anonymous access. The tile is read-only and reports available updates from Dozzle.",
-      "Wpisz adres Dozzle i wybierz sposób uwierzytelniania. Jeśli Dozzle wymaga własnego logowania, login i hasło są obowiązkowe. Wybierz dostęp bez logowania tylko wtedy, gdy Dozzle pozwala na dostęp anonimowy. Kafel wyłącznie odczytuje dane i informuje o dostępnych aktualizacjach.",
+      "Enter the address of Dozzle and the credentials of a Dozzle account. Both the user name and password are required. The tile uses Dozzle's own login (simple authentication) and reports available updates without changing containers.",
+      "Wpisz adres Dozzle oraz dane konta w Dozzle. Login i hasło są bezwzględnie wymagane. Kafel korzysta z własnego logowania Dozzle (uwierzytelnianie simple) i informuje o dostępnych aktualizacjach, nie zmieniając kontenerów.",
     ],
     labels: {
       url: ["Address of Dozzle", "Adres Dozzle"],

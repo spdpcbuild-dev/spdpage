@@ -49,44 +49,27 @@ describe("widget URL hint", () => {
 });
 
 
-describe("Dozzle authentication", () => {
-  it("requires both credentials in login mode and permits anonymous mode", () => {
-    show("dozzle", "pl", { ...values, authMode: "simple" });
-    const mode = screen.getByLabelText("Uwierzytelnianie");
+describe("Dozzle credentials", () => {
+  it("requires both login and password without an anonymous option", () => {
+    show("dozzle");
     const login = screen.getByLabelText("Login (wymagany)");
     const password = screen.getByLabelText("Hasło (wymagane)");
-    expect(mode.value).toBe("simple");
+    expect(screen.queryByLabelText("Uwierzytelnianie")).toBeNull();
     expect(login.required).toBe(true);
     expect(password.required).toBe(true);
-    const form = mode.closest("form");
+    const form = login.closest("form");
     expect(form.checkValidity()).toBe(false);
     fireEvent.change(login, { target: { value: "reader" } });
     expect(form.checkValidity()).toBe(false);
     fireEvent.change(password, { target: { value: "test-password" } });
     expect(form.checkValidity()).toBe(true);
-
-    fireEvent.change(mode, { target: { value: "none" } });
-    expect(screen.queryByLabelText("Login (wymagany)")).toBeNull();
-    expect(screen.queryByLabelText("Hasło (wymagane)")).toBeNull();
-    expect(form.checkValidity()).toBe(true);
-    fireEvent.change(mode, { target: { value: "simple" } });
-    expect(screen.getByLabelText("Login (wymagany)").value).toBe("");
-    expect(screen.getByLabelText("Hasło (wymagane)").value).toBe("");
-    expect(form.checkValidity()).toBe(false);
   });
 
-  it("retains a saved password marker and infers login mode from legacy configuration", () => {
+  it("does not require retyping a saved password", () => {
     show("dozzle", "pl", { ...values, username: "reader", password: "__SPDPAGE_SECRET_0__" });
-    expect(screen.getByLabelText("Uwierzytelnianie").value).toBe("simple");
     const password = screen.getByLabelText("Hasło (wymagane)");
     expect(password.value).toBe("");
     expect(password.placeholder).toMatch(/Zapisane/);
     expect(password.closest("form").checkValidity()).toBe(true);
-  });
-
-  it("preserves existing configurations without login", () => {
-    show("dozzle");
-    expect(screen.getByLabelText("Uwierzytelnianie").value).toBe("none");
-    expect(screen.queryByLabelText("Login (wymagany)")).toBeNull();
   });
 });

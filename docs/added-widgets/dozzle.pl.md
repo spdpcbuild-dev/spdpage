@@ -8,7 +8,7 @@ Kontenery ze wszystkich hostów, które widzi [Dozzle](https://dozzle.dev): ile 
 
 ## W SPDpage
 
-W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw **Dozzle**, wpisz adres i wybierz **Uwierzytelnianie**. Jeśli Dozzle używa własnego logowania `simple`, wybierz **Login i hasło** i uzupełnij oba wymagane pola. Opcję **Bez logowania** wybieraj wyłącznie przy anonimowym dostępie do Dozzle, a następnie zapisz. Zapisane hasło pozostaje bez zmian, chyba że je zastąpisz lub wybierzesz dostęp anonimowy.
+W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót i w polu **Widget** ustaw **Dozzle**. Wpisz adres oraz oba wymagane pola danych konta w Dozzle (logowanie `simple`). Widget nie obsługuje dostępu anonimowego. Zapisane hasło pozostaje bez zmian, chyba że je zastąpisz.
 
 ```yaml
 - Narzędzia:
@@ -16,9 +16,8 @@ W SPDpage otwórz **Edytuj**, wybierz lub dodaj skrót, w polu **Widget** ustaw 
         widget:
           type: dozzle
           url: http://192.168.1.10:8080
-          authMode: simple # simple lub none
-          username: nazwa # wymagany w trybie simple
-          password: haslo # wymagane w trybie simple
+          username: nazwa # wymagany
+          password: haslo # wymagane
           list: all # opcjonalnie: all, attention, none
 ```
 

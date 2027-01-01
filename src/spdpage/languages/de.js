@@ -724,6 +724,7 @@ export const text = {
   errNothing: "Es gibt nichts rückgängig zu machen.",
   errShape: "Diese Datei ist ungewöhnlich aufgebaut. Sie lässt sich unter „Konfigurationsdateien“ bearbeiten.",
   errSecret: "Ein Platzhalter für ein Passwort hat die falsche Nummer.",
+  errDozzleCredentials: "Benutzername und Passwort für Dozzle sind erforderlich.",
   errBackupPassword: "Falsches Passwort der Sicherung.",
   errNotBackup: "Das ist keine SPDpage-Sicherung.",
   errTooLarge: "Die Datei ist zu groß.",
@@ -1020,8 +1021,8 @@ export const forms = {
   "Friends: names after commas (their profiles must be public)":
     "Freunde: Namen mit Komma getrennt (ihre Profile müssen öffentlich sein)",
   "Web API Key": "Web API Key",
-  "Enter the address of Dozzle and choose authentication. If Dozzle requires its own login, both the user name and password are required. Choose no authentication only when Dozzle allows anonymous access. The tile is read-only and reports available updates from Dozzle.":
-    "Adresse von Dozzle eingeben und die Authentifizierung wählen. Wenn Dozzle eine eigene Anmeldung verlangt, sind Benutzername und Passwort erforderlich. Ohne Anmeldung nur wählen, wenn Dozzle anonymen Zugriff erlaubt. Die Kachel liest nur und meldet verfügbare Updates von Dozzle.",
+  "Enter the address of Dozzle and the credentials of a Dozzle account. Both the user name and password are required. The tile uses Dozzle's own login (simple authentication) and reports available updates without changing containers.":
+    "Gib die Adresse von Dozzle und die Zugangsdaten eines Dozzle-Kontos ein. Benutzername und Passwort sind erforderlich. Die Kachel nutzt Dozzles eigene Anmeldung (simple) und meldet verfügbare Updates, ohne Container zu ändern.",
   "User name (required)": "Benutzername (erforderlich)",
   "Password (required)": "Passwort (erforderlich)",
   "Address of Dozzle": "Adresse von Dozzle",

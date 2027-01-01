@@ -354,6 +354,10 @@ function compose(kind, entry, previous, title) {
       ...(Array.isArray(fields) ? { fields: fields.map(String) } : {}),
       ...parseExtra(extra),
     };
+    if (type === "dozzle") {
+      delete data.widget.authMode; // remove the retired authentication selector
+      if (!String(data.widget.username ?? "").trim() || !data.widget.password) throw new EditError("dozzleCredentials");
+    }
   }
   return data;
 }

@@ -724,6 +724,7 @@ export const text = {
   errNothing: "No hay nada que deshacer.",
   errShape: "Este archivo tiene una estructura poco habitual. Edítalo en Archivos de configuración.",
   errSecret: "Un marcador de contraseña tiene un número incorrecto.",
+  errDozzleCredentials: "El usuario y la contraseña de Dozzle son obligatorios.",
   errBackupPassword: "Contraseña de la copia incorrecta.",
   errNotBackup: "Esto no es una copia de SPDpage.",
   errTooLarge: "El archivo es demasiado grande.",
@@ -1018,8 +1019,8 @@ export const forms = {
   "Friends: names after commas (their profiles must be public)":
     "Amigos: nombres separados por comas (sus perfiles deben ser públicos)",
   "Web API Key": "Web API Key",
-  "Enter the address of Dozzle and choose authentication. If Dozzle requires its own login, both the user name and password are required. Choose no authentication only when Dozzle allows anonymous access. The tile is read-only and reports available updates from Dozzle.":
-    "Introduce la dirección de Dozzle y elige la autenticación. Si Dozzle exige su propio inicio de sesión, el usuario y la contraseña son obligatorios. Elige sin autenticación solo si Dozzle permite el acceso anónimo. El widget solo lee datos e informa de las actualizaciones disponibles de Dozzle.",
+  "Enter the address of Dozzle and the credentials of a Dozzle account. Both the user name and password are required. The tile uses Dozzle's own login (simple authentication) and reports available updates without changing containers.":
+    "Introduce la dirección de Dozzle y las credenciales de una cuenta de Dozzle. El usuario y la contraseña son obligatorios. El widget usa la autenticación propia de Dozzle (simple) e informa de las actualizaciones disponibles sin modificar los contenedores.",
   "User name (required)": "Usuario (obligatorio)",
   "Password (required)": "Contraseña (obligatoria)",
   "Address of Dozzle": "Dirección de Dozzle",
