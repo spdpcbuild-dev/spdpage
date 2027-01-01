@@ -59,10 +59,43 @@ export function placesFor(widths, width, { four = false, grouped = "" } = {}) {
   return { columns, spans: withoutHoles(spans, columns) };
 }
 
+// Standard counters have equal cells in each semantic row. Long labels or changing
+// values may wrap inside their cell; they never rearrange neighbouring counters.
+const STANDARD_MIN = 64;
+const standardRows = (count, columns) => {
+  const lines = Math.ceil(count / columns);
+  const size = Math.floor(count / lines);
+  return Array.from({ length: lines }, (_, row) => size + Number(row < count % lines));
+};
+const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+const equalRows = (rows) => {
+  const columns = rows.reduce((a, b) => (a * b) / gcd(a, b), 1);
+  return { columns, spans: rows.flatMap((size) => Array(size).fill(columns / size)) };
+};
+export function standardPlacesFor(count, width, { four = false, grouped = "" } = {}) {
+  if (!count) return { columns: 1, spans: [] };
+  const capacity = Math.max(1, Math.floor((width + GAP) / (STANDARD_MIN + GAP)));
+  if (grouped === "hbm" && count === 7 && capacity >= 4) return equalRows([4, 3]);
+  if (grouped === "qbittorrent" && count === 5 && capacity >= 3) {
+    // Preserve the established wide single row and narrow three counts + two rates.
+    return equalRows(width >= 5 * 96 + 4 * GAP ? [5] : [3, 2]);
+  }
+  if (four && count > 4 && capacity >= 4) {
+    // Jellyfin/Emby share the deliberately four-wide Plex summary layout.
+    const rows = Array(Math.floor(count / 4)).fill(4);
+    if (count % 4) rows.push(count % 4);
+    return equalRows(rows);
+  }
+  // The address/expiry and optional identity strings need the established three-wide Tailscale rows.
+  const preferred = grouped === "tailscale" ? 3 : 4;
+  return equalRows(standardRows(count, Math.min(preferred, capacity, count)));
+}
+
 // Measure intrinsic widths without temporarily collapsing or expanding the visible dashboard.
 function naturalWidths(current, blocks, width) {
   const probe = current.cloneNode(true);
   probe.removeAttribute("id");
+  probe.removeAttribute("data-sp-balanced");
   probe.querySelectorAll("[id]").forEach((item) => item.removeAttribute("id"));
   probe.setAttribute("aria-hidden", "true");
   probe.setAttribute("inert", "");
@@ -103,6 +136,7 @@ export default function useGrid(options) {
   }, []);
   const four = Boolean(options?.four);
   const grouped = options?.grouped ?? "";
+  const standard = options?.standard ?? false;
 
   useLayoutEffect(() => {
     const { current } = area;
@@ -120,19 +154,31 @@ export default function useGrid(options) {
       const grown = Math.max(1, Math.min(1.8, high / 62, room)).toFixed(2);
       if (current.style.getPropertyValue("--sp-grown") !== grown) current.style.setProperty("--sp-grown", grown);
     };
+    const clearGrid = () => {
+      current.removeAttribute("data-sp-balanced");
+      current.style.display = "";
+      current.style.gridTemplateColumns = "";
+      current.style.removeProperty("--sp-grown");
+      current.style.removeProperty("--sp-lines");
+      [...current.children].forEach((block) => (block.style.gridColumn = ""));
+    };
     const fit = () => {
       const blocks = [...current.children];
       const width = current.clientWidth;
-      if (
-        !width ||
-        !current.parentElement ||
-        !blocks.length ||
-        !blocks.every((block) => block.classList.contains("service-block"))
-      )
+      if (!width || !current.parentElement) return;
+      if (!blocks.length || !blocks.every((block) => block.classList.contains("service-block"))) {
+        // Some compact widgets have a plain counter while loading, but render custom
+        // rows afterwards. Keep their custom layout, never leave the old grid attached.
+        if (standard && current.hasAttribute("data-sp-balanced")) clearGrid();
         return;
+      }
       lastWidth = width;
-      const widths = naturalWidths(current, blocks, width);
-      const { columns, spans } = placesFor(widths, width - GAP, { four, grouped });
+      const widths = standard && !current.closest("[data-sized]") ? [] : naturalWidths(current, blocks, width);
+      const { columns, spans } = standard
+        ? standardPlacesFor(blocks.length, width - GAP, { four, grouped })
+        : placesFor(widths, width - GAP, { four, grouped });
+      if (standard && current.getAttribute("data-sp-balanced") !== (grouped || "standard"))
+        current.setAttribute("data-sp-balanced", grouped || "standard");
       const template = `repeat(${columns}, minmax(0, 1fr))`;
       if (current.style.display !== "grid") current.style.display = "grid";
       if (current.style.gridTemplateColumns !== template) current.style.gridTemplateColumns = template;
@@ -143,7 +189,9 @@ export default function useGrid(options) {
       // How many lines there are decides how high the numbers may grow in a section with a height of its own.
       const lines = String(getComputedStyle(current).gridTemplateRows.split(" ").length);
       if (current.style.getPropertyValue("--sp-lines") !== lines) current.style.setProperty("--sp-lines", lines);
-      room = Math.min(...blocks.map((block, place) => block.offsetWidth / Math.max(1, widths[place])));
+      room = widths.length
+        ? Math.min(...blocks.map((block, place) => block.offsetWidth / Math.max(1, widths[place])))
+        : 1;
       grow();
     };
     const schedule = (full = false) => {
@@ -170,13 +218,9 @@ export default function useGrid(options) {
       watcher?.disconnect();
       changes?.disconnect();
       if (frame !== null) cancelAnimationFrame(frame);
-      current.style.display = "";
-      current.style.gridTemplateColumns = "";
-      current.style.removeProperty("--sp-grown");
-      current.style.removeProperty("--sp-lines");
-      [...current.children].forEach((block) => (block.style.gridColumn = ""));
+      clearGrid();
     };
-  }, [active, attached, four, grouped]);
+  }, [active, attached, four, grouped, standard]);
 
   return setArea;
 }

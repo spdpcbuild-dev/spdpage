@@ -1,6 +1,8 @@
 // Read-only local Agent/Parent REST API. Never accept a destination URL from a browser.
 // https://learn.netdata.cloud/docs/developer-and-contributor-corner/rest-api/queries/
 import { compactNetdataFields, localNode, netdataPeriod, selectedHosts } from "./netdata";
+import { parseNetdataAgents } from "./netdata-agents";
+import { trafficBitsScale } from "./netdata-units";
 
 import { askLocal, baseOf, jsonOf } from "spdpage/gaming/local";
 import { mark, MINUTE, ReaderError } from "spdpage/gaming/reader";
@@ -96,7 +98,11 @@ function inventory(info, modern) {
     const { machine, cloud, name, local, state, modernRow } = node;
     if (!name || (!local && !machine && !cloud && !safeHostSegment(name))) return;
     const matches = nodes.filter(
-      (entry) => (entry.local && local) || sameId(entry.machine, machine) || sameId(entry.cloud, cloud),
+      (entry) =>
+        (entry.local && local) ||
+        sameId(entry.machine, machine) ||
+        sameId(entry.cloud, cloud) ||
+        (!entry.machine && !entry.cloud && !machine && !cloud && entry.name === name),
     );
     const match = matches.length === 1 ? matches[0] : null;
     if (match) {
@@ -116,7 +122,7 @@ function inventory(info, modern) {
     insert({
       machine,
       cloud,
-      name: str(row?.hostname),
+      name: str(row?.hostname) || machine || cloud,
       local,
       state: local || row?.reachable === true ? "online" : row?.reachable === false ? "offline" : "unknown",
     });
@@ -132,7 +138,7 @@ function inventory(info, modern) {
     insert({
       machine,
       cloud,
-      name: str(row?.nm),
+      name: str(row?.nm) || machine || cloud,
       local,
       modernRow: true,
       state:
@@ -174,7 +180,12 @@ const discovery = (widget) =>
         ? legacy.value
         : null;
     let modern = latest.status === "fulfilled" && Array.isArray(latest.value?.nodes) ? latest.value : null;
-    if (!modern) {
+    const transportDown =
+      legacy.status === "rejected" &&
+      legacy.reason?.reason === "down" &&
+      latest.status === "rejected" &&
+      latest.reason?.reason === "down";
+    if (!modern && !transportDown) {
       try {
         const v2 = await read(widget, "/api/v2/nodes");
         if (Array.isArray(v2?.nodes)) modern = v2;
@@ -182,7 +193,7 @@ const discovery = (widget) =>
         /* Older Agents need only v1. */
       }
     }
-    if (!info && !modern) throw new ReaderError("denied");
+    if (!info && !modern) throw new ReaderError(transportDown ? "down" : "denied");
     return inventory(info, modern);
   });
 const allIds = (node) =>
@@ -196,16 +207,47 @@ export function normalizeHosts(info, modern) {
   if ((!info || typeof info !== "object") && !Array.isArray(modern?.nodes)) throw new ReaderError("denied");
   return inventory(info, modern).map((node) => ({ id: canonicalId(node), name: node.name, state: node.state }));
 }
+const extraPrefix = "@agent:";
+const configuredAgents = (widget) =>
+  parseNetdataAgents(widget.netdataAgents)
+    .agents.filter((agent) => agent.url !== String(widget.url ?? "").replace(/\/+$/, ""))
+    .map((agent) => ({ ...agent, id: extraPrefix + mark(agent.url) }));
+const localAgent = (agent) => ({ url: agent.url }); // deliberately no primary credentials or settings
+const resolveExtra = (widget, host) => {
+  if (!String(host).startsWith(extraPrefix)) return null;
+  const found = configuredAgents(widget).find((agent) => agent.id === host);
+  if (!found) throw new ReaderError("denied");
+  return localAgent(found);
+};
 export async function netdataHosts(widget) {
-  const nodes = await discovery(widget);
-  const saved = selectedHosts(widget.netdataHosts);
-  return nodes.map((node) => {
-    const canonical = canonicalId(node);
-    const existing = saved.find(
-      (id) => allIds(node).includes(id) && nodes.filter((n) => allIds(n).includes(id)).length === 1,
-    );
-    return { id: existing ?? canonical, name: node.name, state: node.state };
+  const extra = configuredAgents(widget);
+  const main = discovery(widget).then((nodes) => {
+    const saved = selectedHosts(widget.netdataHosts);
+    return nodes.map((node) => {
+      const canonical = canonicalId(node);
+      const existing = saved.find(
+        (id) => allIds(node).includes(id) && nodes.filter((n) => allIds(n).includes(id)).length === 1,
+      );
+      return { id: existing ?? canonical, name: node.name, state: node.state };
+    });
   });
+  const agents = Promise.all(
+    extra.map(async (agent) => {
+      try {
+        const nodes = await discovery(localAgent(agent));
+        const local = nodes.find((node) => node.local);
+        return { id: agent.id, name: agent.name, state: local?.state ?? "unknown" };
+      } catch (error) {
+        return { id: agent.id, name: agent.name, state: error.reason === "down" ? "offline" : "unknown" };
+      }
+    }),
+  );
+  if (!extra.length) return main;
+  const [primary, additional] = await Promise.all([
+    main.catch(() => [{ id: localNode, name: localNode, state: "unknown" }]),
+    agents,
+  ]);
+  return [...primary, ...additional];
 }
 async function hostPath(widget, host) {
   const nodes = await discovery(widget);
@@ -256,7 +298,9 @@ export function normalizeCatalog(payload, kind = "chart") {
     })
     .sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 }
-export function netdataCatalog(widget, host) {
+export async function netdataCatalog(widget, host) {
+  const extra = resolveExtra(widget, host);
+  if (extra) return netdataCatalog(extra, localNode);
   return cache(widget, `catalog:${host}`, 5 * MINUTE, async () => {
     const prefix = await hostPath(widget, host);
     try {
@@ -285,6 +329,8 @@ export function normalizeData(payload, meta) {
   return { ...meta, dimensions, points };
 }
 export async function netdataSeries(widget, host, chart, history, period) {
+  const extra = resolveExtra(widget, host);
+  if (extra) return netdataSeries(extra, localNode, chart, history, period);
   const catalog = await netdataCatalog(widget, host);
   const meta = catalog.find(({ id }) => id === chart);
   if (!meta) throw new ReaderError("missing");
@@ -342,8 +388,30 @@ export function compactValue(series, kind) {
   const total = values.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
   return Number.isFinite(used) && values.every(Number.isFinite) && total > 0 ? (used / total) * 100 : null;
 }
+// Netdata's system.net is the physical-interface aggregate. Only known rate units
+// are converted, never a negotiated link speed or a cumulative byte counter.
+export function compactTraffic(series) {
+  const unknown = { rx: null, tx: null };
+  if (!series || !Array.isArray(series.dimensions)) return unknown;
+  const scale = trafficBitsScale(series.units);
+  if (!scale || !series.points?.length) return unknown;
+  const row = series.points.at(-1);
+  const direction = (id) => {
+    const matches = series.dimensions.flatMap((name, index) =>
+      String(name)
+        .match(/(?:^|[|:.,/ ])(received|sent)$/i)?.[1]
+        ?.toLowerCase() === id
+        ? [index]
+        : [],
+    );
+    if (matches.length !== 1) return null;
+    const value = row[matches[0] + 1];
+    return Number.isFinite(value) ? Math.abs(value) * scale : null;
+  };
+  return { rx: direction("received"), tx: direction("sent") };
+}
 export async function netdataSummary(widget) {
-  const fields = compactNetdataFields(widget.fields);
+  const fields = compactNetdataFields(widget.fields, widget.netdataTrafficUnit);
   const values = await Promise.all(
     ["cpu", "ram"].map(async (key) => {
       if (!fields.includes(key)) return [key, null];
@@ -354,5 +422,13 @@ export async function netdataSummary(widget) {
       }
     }),
   );
-  return Object.fromEntries(values);
+  let traffic = { rx: null, tx: null };
+  if (fields.includes("rx") || fields.includes("tx")) {
+    try {
+      traffic = compactTraffic(await netdataSeries(widget, localNode, "system.net", false));
+    } catch {
+      /* missing metric is unavailable, not zero */
+    }
+  }
+  return { ...Object.fromEntries(values), ...traffic };
 }

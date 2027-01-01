@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { useChartPolicy } from "../chart-policy";
 import useClock from "../clock";
 import useText from "../text";
 
 import { chartPageSize, localNode, netdataPeriod, netdataText, selectedHosts, visibleChoices } from "./netdata";
-import { metricName, trafficDimension, trafficValue } from "./netdata-catalog";
+import { isTrafficMetric, metricName, trafficDimension, trafficValue } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 import { NetdataPager } from "./netdata-editor";
+import { trafficBitsScale, trafficDisplayUnit, trafficDisplayValue } from "./netdata-units";
 
 const colors = ["#2fbf91", "#60a5fa", "#a78bfa", "#f59e0b", "#f87171", "#22d3ee"];
 export function historyPath(points, index, range) {
@@ -47,14 +48,30 @@ function Metric({ widget, choice, period, refresh, text, locale }) {
   if (!data || error || data.problem)
     return (
       <figure className="sp-netdata-chart">
-        <figcaption>{choice.chart}</figcaption>
+        <figcaption title={choice.chart}>{metricName({ id: choice.chart, context: choice.chart }, locale)}</figcaption>
         <p>{text(error || data?.problem ? "unavailable" : "loading")}</p>
       </figure>
     );
   const labels = data.dimensions ?? [];
+  const scale = isTrafficMetric(data) ? trafficBitsScale(data.units) : null;
+  let maxBits = 0;
+  if (scale) {
+    for (const point of data.points ?? [])
+      for (const value of point.slice(1)) {
+        if (Number.isFinite(value)) maxBits = Math.max(maxBits, Math.abs(value) * scale);
+      }
+    for (const value of Object.values(data.latest ?? {})) {
+      if (Number.isFinite(value)) maxBits = Math.max(maxBits, Math.abs(value) * scale);
+    }
+  }
+  const units = scale ? trafficDisplayUnit(widget.netdataTrafficUnit, maxBits) : data.units;
+  const display = (name, value) => {
+    const actual = trafficValue(data, name, value);
+    return scale ? trafficDisplayValue(Number.isFinite(actual) ? actual * scale : null, units) : actual;
+  };
   const points = (data.points ?? []).map(([time, ...values]) => [
     time,
-    ...values.map((value, index) => trafficValue(data, labels[index], value)),
+    ...values.map((value, index) => display(labels[index], value)),
   ]);
   const page = Math.min(dimensionPage, Math.max(0, Math.ceil(labels.length / 8) - 1));
   const shown = labels.map((name, index) => ({ name, index })).slice(page * 8, (page + 1) * 8);
@@ -71,15 +88,14 @@ function Metric({ widget, choice, period, refresh, text, locale }) {
   return (
     <figure className="sp-netdata-chart">
       <figcaption title={data.id}>{metricName(data, locale)}</figcaption>
-      <small>{data.units}</small>
+      <small>{units}</small>
       {choice.reading && (
         <dl className="sp-netdata-values">
           {shown.map(({ name, index }) => (
             <div key={index}>
               <dt>{trafficDimension(data, name, locale)}</dt>
               <dd>
-                {format(trafficValue(data, name, data.latest ? data.latest[name] : points.at(-1)?.[index + 1]))}{" "}
-                {data.units}
+                {format(data.latest ? display(name, data.latest[name]) : points.at(-1)?.[index + 1])} {units}
               </dd>
             </div>
           ))}
@@ -103,7 +119,7 @@ function Metric({ widget, choice, period, refresh, text, locale }) {
           </svg>
           <div className="sp-netdata-axis">
             <span>
-              {format(range[0])} – {format(range[1])} {data.units}
+              {format(range[0])} – {format(range[1])} {units}
             </span>
             <span>
               {time(points[0][0])} – {time(points.at(-1)[0])}
@@ -127,53 +143,108 @@ export default function NetdataDetails({ widget }) {
   const locale = useText().language;
   const policy = useChartPolicy(netdataPeriod(widget.netdataPeriod), 30_000);
   const text = (key) => netdataText(locale, key);
+  const [picked, setPicked] = useState(null);
   const [requestedPage, setPage] = useState(0);
+  const tabPrefix = useId();
+  const tabs = useRef([]);
   const { data: inventory, error } = useNetdata(widget, "hosts", {}, 30_000);
   const hosts = selectedHosts(widget.netdataHosts);
-  const choices = visibleChoices(widget);
+  const active = hosts.includes(picked) ? picked : hosts[0];
+  const choices = visibleChoices(widget, active);
   const page = Math.min(requestedPage, Math.max(0, Math.ceil(choices.length / chartPageSize) - 1));
   const visible = choices.slice(page * chartPageSize, (page + 1) * chartPageSize);
   const nodes = !error && Array.isArray(inventory) ? inventory : [];
-  const name = (id) => nodes.find((host) => host.id === id)?.name ?? (id === localNode ? text("local") : id);
+  const nodeOf = (id) => nodes.find((host) => host.id === id);
+  const name = (id) => {
+    const value = nodeOf(id)?.name;
+    return !value || value === localNode ? (id === localNode ? text("local") : id) : value;
+  };
+  const state = (id) => nodeOf(id)?.state ?? "unknown";
+  const activeIndex = hosts.indexOf(active);
+  const select = (index, focus = false) => {
+    setPicked(hosts[index]);
+    setPage(0);
+    if (focus) tabs.current[index]?.focus();
+  };
+  const onKey = (event, index) => {
+    const next = {
+      ArrowLeft: (index + hosts.length - 1) % hosts.length,
+      ArrowRight: (index + 1) % hosts.length,
+      Home: 0,
+      End: hosts.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select(next, true);
+  };
+  const unavailable = Boolean(error || (Array.isArray(inventory) && (!nodeOf(active) || state(active) === "offline")));
   return (
     <section className="sp-netdata-details">
       <h4>{text("hosts")}</h4>
-      {error ? <p>{text("unavailable")}</p> : !inventory ? <p>{text("loading")}</p> : null}
-      <ul className="sp-netdata-host-list">
-        {nodes.map((node) => (
-          <li key={node.id}>
-            <span>{node.name === localNode ? text("local") : node.name}</span>
-            <small data-state={node.state}>
-              {text(node.state)}
-              {hosts.includes(node.id) ? ` · ${text("chosen")}` : ""}
+      {!hosts.length && <p>{text("noHosts")}</p>}
+      <div className="sp-netdata-tabs" role="tablist" aria-label={text("hosts")}>
+        {hosts.map((id, index) => (
+          <button
+            type="button"
+            className="sp-netdata-tab"
+            key={id}
+            role="tab"
+            aria-label={`${name(id)} ${text(state(id))}`}
+            id={`${tabPrefix}-tab-${index}`}
+            aria-controls={`${tabPrefix}-panel`}
+            aria-selected={id === active}
+            tabIndex={id === active ? 0 : -1}
+            ref={(element) => {
+              tabs.current[index] = element;
+            }}
+            onClick={() => select(index)}
+            onKeyDown={(event) => onKey(event, index)}
+          >
+            <span className="sp-netdata-tab-name">{name(id)}</span>
+            <small data-state={state(id)}>
+              <span aria-hidden="true" />
+              {text(state(id))}
             </small>
-          </li>
+          </button>
         ))}
-      </ul>
-      {!choices.length && <p>{text("noSelection")}</p>}
-      {hosts
-        .filter((id) => visible.some(({ host }) => host === id))
-        .map((id) => (
-          <section key={id}>
-            <h4>{name(id)}</h4>
-            <div className="sp-netdata-grid">
-              {visible
-                .filter(({ host }) => host === id)
-                .map((choice) => (
-                  <Metric
-                    key={choice.key}
-                    widget={widget}
-                    choice={choice}
-                    period={policy.seconds}
-                    refresh={policy.refresh}
-                    text={text}
-                    locale={locale}
-                  />
-                ))}
-            </div>
-          </section>
-        ))}
-      <NetdataPager page={page} count={choices.length} size={chartPageSize} setPage={setPage} text={text} />
+      </div>
+      {active && (
+        <section
+          key={active}
+          role="tabpanel"
+          className="sp-netdata-tab-panel"
+          id={`${tabPrefix}-panel`}
+          aria-labelledby={`${tabPrefix}-tab-${activeIndex}`}
+        >
+          <p className="sp-netdata-template-note">{text("sharedMetrics")}</p>
+          {!choices.length && <p>{text("noSelection")}</p>}
+          {unavailable && <p className="sp-netdata-unavailable">{text("unavailable")}</p>}
+          {!inventory && !error && <p>{text("loading")}</p>}
+          <div className="sp-netdata-grid">
+            {visible.map((choice) =>
+              unavailable || !inventory ? (
+                <figure className="sp-netdata-chart" key={choice.key}>
+                  <figcaption title={choice.chart}>
+                    {metricName({ id: choice.chart, context: choice.chart }, locale)}
+                  </figcaption>
+                  <p>{text(unavailable ? "unavailable" : "loading")}</p>
+                </figure>
+              ) : (
+                <Metric
+                  key={choice.key}
+                  widget={widget}
+                  choice={choice}
+                  period={policy.seconds}
+                  refresh={policy.refresh}
+                  text={text}
+                  locale={locale}
+                />
+              ),
+            )}
+          </div>
+          <NetdataPager page={page} count={choices.length} size={chartPageSize} setPage={setPage} text={text} />
+        </section>
+      )}
     </section>
   );
 }

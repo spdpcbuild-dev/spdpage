@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 
 import { AppearanceContext } from "../context";
@@ -54,17 +54,23 @@ it("shows host selection and chart options in standard mode and retains them whe
   );
   const mode = screen.getByRole("combobox", { name: "Widok widgetu" });
   expect(mode.value).toBe("standard");
+  const unit = screen.getByRole("combobox", { name: "Jednostka prędkości RX/TX" });
+  fireEvent.change(unit, { target: { value: "MB/s" } });
+  expect(unit.value).toBe("MB/s");
+  expect(screen.getByRole("switch", { name: "netdata.rx" })).toBeChecked();
+  expect(screen.getByRole("switch", { name: "netdata.tx" })).toBeChecked();
   const child = screen.getByRole("switch", { name: "Child · Online" });
   fireEvent.click(child);
   expect(child).toBeChecked();
-  const chart = screen.getByRole("switch", { name: "Wykres historyczny" });
+  const cpu = () => within(screen.getByText("Wykorzystanie procesora").closest(".sp-netdata-metric-option"));
+  const chart = cpu().getByRole("switch", { name: "Wykres historyczny" });
   fireEvent.click(chart);
   expect(chart).toBeChecked();
   fireEvent.change(mode, { target: { value: "extended" } });
   expect(mode.value).toBe("extended");
   expect(screen.getByRole("switch", { name: "Child · Online" })).toBeChecked();
-  expect(screen.getByRole("switch", { name: "Wykres historyczny" })).toBeChecked();
+  expect(cpu().getByRole("switch", { name: "Wykres historyczny" })).toBeChecked();
   fireEvent.change(mode, { target: { value: "standard" } });
   expect(mode.value).toBe("standard");
-  expect(screen.getByRole("switch", { name: "Wykres historyczny" })).toBeChecked();
+  expect(cpu().getByRole("switch", { name: "Wykres historyczny" })).toBeChecked();
 });

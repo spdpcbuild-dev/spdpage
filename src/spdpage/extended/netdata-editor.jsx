@@ -6,15 +6,15 @@ import useText from "../text";
 
 import {
   catalogPageSize,
-  chartKey,
   localNode,
   netdataText,
-  parseSelection,
+  selectedCharts,
   selectedHosts,
   selectedReadings,
   toggleSelection,
 } from "./netdata";
-import { catalogGroups, metricName, trafficDimension, trafficMetrics } from "./netdata-catalog";
+import NetdataAgentEditor from "./netdata-agent-editor";
+import { catalogGroups, metricName, recommendedCatalog, trafficDimension } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 
 export function NetdataPager({ page, count, size, setPage, text }) {
@@ -37,14 +37,14 @@ export default function NetdataEditor({ identity, values, set }) {
   const locale = useText().language;
   const text = (key) => netdataText(locale, key);
   const hosts = selectedHosts(values.netdataHosts);
-  const readings = selectedReadings(values.netdataReadings, hosts);
-  const charts = parseSelection(values.netdataCharts);
+  const readings = selectedReadings(values.netdataReadings);
+  const charts = selectedCharts(values.netdataCharts);
   const [picked, setPicked] = useState(localNode);
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState("all");
-  const [trafficChoice, setTrafficChoice] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const [requestedPage, setPage] = useState(0);
-  const { data: inventory, error: hostError } = useNetdata(identity, "hosts");
+  const { data: inventory, error: hostError, mutate: refreshHosts } = useNetdata(identity, "hosts");
   const host = hosts.includes(picked) ? picked : hosts[0];
   const { data: catalog, error: catalogError } = useNetdata(
     host && Array.isArray(inventory) && inventory.some(({ id }) => id === host) ? identity : null,
@@ -52,24 +52,30 @@ export default function NetdataEditor({ identity, values, set }) {
     { host },
   );
   const catalogItems = Array.isArray(catalog) ? catalog : [];
-  const traffic = trafficMetrics(catalogItems, locale);
-  const trafficMetric = traffic.find(({ id }) => id === trafficChoice) ?? traffic[0];
-  const trafficId = trafficMetric && chartKey(host, trafficMetric.id);
-  const allGroups = catalogGroups(catalogItems, locale);
+  const visibleHosts = Array.isArray(inventory) ? [...inventory] : [];
+  // A disappeared host stays removable from the saved selection.
+  for (const id of hosts)
+    if (!visibleHosts.some((node) => node.id === id)) visibleHosts.push({ id, name: id, state: "unknown" });
+  const saved = [...new Set([...readings, ...charts])];
+  const missing = Array.isArray(catalog) ? saved.filter((id) => !catalogItems.some((metric) => metric.id === id)) : [];
+  const recommended = recommendedCatalog(catalogItems, saved);
+  const visibleCatalog = showAll ? catalogItems : recommended;
+  const allGroups = catalogGroups(visibleCatalog, locale);
   const activeCategory = allGroups.some((group) => group.id === category) ? category : "all";
-  const groups = catalogGroups(Array.isArray(catalog) ? catalog : [], locale, filter, activeCategory);
+  const groups = catalogGroups(visibleCatalog, locale, filter, activeCategory);
   const filtered = groups.flatMap((group) => group.items.map((metric, index) => ({ metric, group, index })));
   const page = Math.min(requestedPage, Math.max(0, Math.ceil(filtered.length / catalogPageSize) - 1));
   if (!identity) return <p className="sp-hint">{text("save")}</p>;
   return (
     <fieldset className="sp-netdata-editor">
       <legend>{text("metrics")}</legend>
-      <p className="sp-hint">{text("help")}</p>
+      <p className="sp-hint">{text("sharedHint")}</p>
+      <NetdataAgentEditor locale={locale} value={values.netdataAgents} set={set} refresh={refreshHosts} />
       <h4>{text("hosts")}</h4>
       <p className="sp-hint">{text("hostScope")}</p>
       {hostError ? <p>{text("unavailable")}</p> : !inventory ? <p>{text("loading")}</p> : null}
       <div className="sp-checks sp-netdata-host-options">
-        {(Array.isArray(inventory) ? inventory : []).map((node) => (
+        {visibleHosts.map((node) => (
           <Toggle
             key={node.id}
             checked={hosts.includes(node.id)}
@@ -86,45 +92,34 @@ export default function NetdataEditor({ identity, values, set }) {
         <>
           <div className="sp-counts">
             <Select
-              label={text("chooseHost")}
+              label={text("catalogHost")}
               value={host ?? ""}
               onChange={(value) => {
                 setPicked(value);
                 setCategory("all");
-                setTrafficChoice("");
                 setPage(0);
               }}
-              options={inventory
+              options={visibleHosts
                 .filter(({ id }) => hosts.includes(id))
                 .map((node) => [node.id, node.name === localNode ? text("local") : node.name])}
             />
             <p className="sp-hint">{text("globalCharts")}</p>
           </div>
-          {trafficMetric && (
-            <fieldset className="sp-netdata-traffic">
-              <legend>{text("trafficQuick")}</legend>
-              <Select
-                label={text("trafficSource")}
-                value={trafficMetric.id}
-                options={traffic.map((metric) => [metric.id, metricName(metric, locale)])}
-                onChange={setTrafficChoice}
-              />
-              <div className="sp-checks">
-                <Toggle
-                  checked={readings.includes(trafficId)}
-                  onChange={(next) => set("netdataReadings", toggleSelection(readings, trafficId, next))}
-                >
-                  {text("trafficReading")}
-                </Toggle>
-                <Toggle
-                  checked={charts.includes(trafficId)}
-                  onChange={(next) => set("netdataCharts", toggleSelection(charts, trafficId, next))}
-                >
-                  {text("trafficHistory")}
-                </Toggle>
-              </div>
-            </fieldset>
-          )}
+          <div className="sp-netdata-catalog-choice">
+            <Toggle
+              checked={showAll}
+              onChange={(next) => {
+                setShowAll(next);
+                setCategory("all");
+                setPage(0);
+              }}
+            >
+              {text("fullCatalog")} ({catalogItems.length})
+            </Toggle>
+            <p className="sp-hint">
+              {text(showAll ? "fullCatalogHint" : "recommendedHint")} · {recommended.length}
+            </p>
+          </div>
           <Select
             label={text("category")}
             value={activeCategory}
@@ -158,7 +153,7 @@ export default function NetdataEditor({ identity, values, set }) {
             <p>{text("none")}</p>
           ) : null}
           {filtered.slice(page * catalogPageSize, (page + 1) * catalogPageSize).map(({ metric, group, index }, row) => {
-            const id = chartKey(host, metric.id);
+            const id = metric.id;
             return (
               <div key={id}>
                 {(row === 0 || index === 0) && (
@@ -197,6 +192,31 @@ export default function NetdataEditor({ identity, values, set }) {
               </div>
             );
           })}
+          {missing.length > 0 && (
+            <section>
+              <h4>{text("absentMetrics")}</h4>
+              {missing.map((id) => (
+                <div key={id} className="sp-netdata-metric-option">
+                  <strong title={id}>{metricName({ id, context: id }, locale)}</strong>
+                  <small>{text("unavailable")}</small>
+                  <div className="sp-checks">
+                    <Toggle
+                      checked={readings.includes(id)}
+                      onChange={(next) => set("netdataReadings", toggleSelection(readings, id, next))}
+                    >
+                      {text("value")}
+                    </Toggle>
+                    <Toggle
+                      checked={charts.includes(id)}
+                      onChange={(next) => set("netdataCharts", toggleSelection(charts, id, next))}
+                    >
+                      {text("history")}
+                    </Toggle>
+                  </div>
+                </div>
+              ))}
+            </section>
+          )}
           <NetdataPager page={page} count={filtered.length} size={catalogPageSize} setPage={setPage} text={text} />
         </>
       )}

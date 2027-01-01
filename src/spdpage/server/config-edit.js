@@ -1,10 +1,11 @@
 import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
-import { opsTypes } from "spdpage/extended/ops-settings";
 import { backupOptions, backupTypes } from "spdpage/extended/backup-settings";
 import { plexCounts } from "spdpage/extended/kinds";
 import { kumaSwitches } from "spdpage/extended/kuma-settings";
+import { parseNetdataAgents } from "spdpage/extended/netdata-agents";
 import { networkSections } from "spdpage/extended/network-settings";
+import { opsTypes } from "spdpage/extended/ops-settings";
 import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
@@ -361,6 +362,7 @@ function compose(kind, entry, previous, title) {
       });
     kinds.netdataPeriod = "number";
     if (["netmap", "checkmk", "beszel", "scrutiny", "truenas"].includes(type)) kinds.serverLimit = "number";
+    kinds.netdataTrafficUnit = "string";
     if (type === "uptimekuma") {
       kinds.kumaHistoryCount = "number";
       Object.keys(kumaSwitches).forEach((name) => (kinds[name] = "boolean"));
@@ -376,6 +378,7 @@ function compose(kind, entry, previous, title) {
       ...(Array.isArray(fields) ? { fields: fields.map(String) } : {}),
       ...parseExtra(extra),
     };
+    if (type === "netdata" && !parseNetdataAgents(data.widget.netdataAgents).valid) throw new EditError("shape");
     if (type === "dozzle") {
       delete data.widget.authMode; // remove the retired authentication selector
       if (!String(data.widget.username ?? "").trim() || !data.widget.password) throw new EditError("dozzleCredentials");

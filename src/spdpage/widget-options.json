@@ -2728,7 +2728,7 @@
         "optional": true
       }
     ],
-    "fields": ["warnings", "criticals", "cpu", "ram"]
+    "fields": ["warnings", "criticals", "cpu", "ram", "rx", "tx"]
   },
   "netmap": {
     "title": "NetMap",

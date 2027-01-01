@@ -1,3 +1,4 @@
+import { compactNetdataFields } from "./extended/netdata";
 import { canonicalWidgetType } from "./widget-type";
 
 import { FIELDS, playerOf, USUAL } from "widgets/battlenet/player";
@@ -25,7 +26,7 @@ export const usual = {
   karakeep: ["bookmarks", "favorites", "archived", "highlights"],
   maintainerr: ["itemsHandled", "episodesHandled", "moviesHandled", "reclaimable"],
   netbird: ["online", "users"],
-  netdata: ["warnings", "criticals", "cpu", "ram"],
+  netdata: ["warnings", "criticals", "cpu", "ram", "rx", "tx"],
   netmap: ["total", "online", "offline", "latency"],
   nextcloud: ["freespace", "activeusers", "numfiles", "numshares"],
   ntfy: ["title", "message", "priority", "lastReceived"],
@@ -97,6 +98,7 @@ export function fieldsOf({ type, values }, { fields }) {
 
 // The numbers a tile shows now: the chosen ones, or its usual ones when nothing was chosen.
 export function shownOf(widget, known) {
+  if (widget.type === "netdata") return compactNetdataFields(widget.fields, widget.values?.netdataTrafficUnit);
   if (widget.fields) return widget.fields;
   const { type, values = {} } = widget;
   const offered = fieldsOf(widget, known);

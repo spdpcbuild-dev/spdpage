@@ -37,8 +37,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function Numbers({ tick, value = "1234" }) {
-  const ref = useGrid({ four: false });
+function Numbers({ tick, value = "1234", standard = false }) {
+  const ref = useGrid({ four: false, standard });
   return (
     <div data-tick={tick}>
       <div ref={ref} className="service-container" data-testid="numbers">
@@ -100,6 +100,38 @@ it("measures a changed value without putting the visible grid into a temporary m
   expect(records.some(({ oldValue }) => oldValue?.includes("min-content"))).toBe(false);
   expect(observers).toHaveLength(1);
   observer.disconnect();
+});
+
+it("does not resize standard counter columns when labels or values become long", async () => {
+  const { rerender } = render(<Numbers tick={0} standard />);
+  const grid = screen.getByTestId("numbers");
+  expect(grid.getAttribute("data-sp-balanced")).toBe("standard");
+  expect(grid.style.gridTemplateColumns).toBe("repeat(4, minmax(0, 1fr))");
+  rerender(<Numbers tick={1} standard value={"long value ".repeat(10)} />);
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 40));
+  });
+  expect(grid.style.gridTemplateColumns).toBe("repeat(4, minmax(0, 1fr))");
+  expect([...grid.children].every((block) => block.style.gridColumn === "")).toBe(true);
+});
+
+it("restores the original compact flex layout for widgets that replace a loading counter with custom content", async () => {
+  function Mixed({ loading }) {
+    const ref = useGrid({ standard: true });
+    return (
+      <div>
+        <div ref={ref} className="service-container" data-testid="mixed">
+          {loading ? <div className="service-block">Loading</div> : <div className="custom-widget-row">Ready</div>}
+        </div>
+      </div>
+    );
+  }
+  const { rerender } = render(<Mixed loading />);
+  const grid = screen.getByTestId("mixed");
+  expect(grid.getAttribute("data-sp-balanced")).toBe("standard");
+  rerender(<Mixed loading={false} />);
+  await waitFor(() => expect(grid.style.display).toBe(""));
+  expect(grid.hasAttribute("data-sp-balanced")).toBe(false);
 });
 
 it("retains masonry spans on data refresh and observes new sections instead of resetting the whole grid", async () => {

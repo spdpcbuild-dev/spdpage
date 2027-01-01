@@ -361,6 +361,7 @@ export function cleanServiceGroups(groups) {
           netdataReadings,
           netdataCharts,
           netdataPeriod,
+          netdataTrafficUnit,
           // Uptime Kuma public status page
           kumaGroups,
           kumaMonitors,
@@ -708,6 +709,7 @@ export function cleanServiceGroups(groups) {
           if (typeof netdataReadings === "string") widget.netdataReadings = netdataReadings;
           if (typeof netdataCharts === "string") widget.netdataCharts = netdataCharts;
           if (netdataPeriod !== undefined) widget.netdataPeriod = netdataPeriod;
+          if (typeof netdataTrafficUnit === "string") widget.netdataTrafficUnit = netdataTrafficUnit;
         }
         if (type === "uptimekuma") {
           const options = {

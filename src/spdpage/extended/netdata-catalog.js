@@ -120,6 +120,32 @@ const categories = [
 ];
 
 const labels = {
+  "system.uptime": [
+    "System uptime",
+    "Czas działania systemu",
+    "Systemlaufzeit",
+    "Tiempo de actividad",
+    "Disponibilité du système",
+    "Tempo di attività del sistema",
+  ],
+  "sensors.temperature": ["Temperature", "Temperatura", "Temperatur", "Temperatura", "Température", "Temperatura"],
+  "system.temperature": [
+    "System temperature",
+    "Temperatura systemu",
+    "Systemtemperatur",
+    "Temperatura del sistema",
+    "Température système",
+    "Temperatura di sistema",
+  ],
+  "apps.processes": [
+    "Application processes",
+    "Procesy aplikacji",
+    "Anwendungsprozesse",
+    "Procesos de aplicación",
+    "Processus des applications",
+    "Processi delle applicazioni",
+  ],
+
   "system.cpu": [
     "CPU utilization",
     "Wykorzystanie procesora",
@@ -509,6 +535,58 @@ export function trafficDimension(metric, name, locale) {
 }
 export const trafficValue = (metric, name, value) =>
   isTrafficMetric(metric) && trafficDirection(name) && Number.isFinite(value) ? Math.abs(value) : value;
+
+const recommendedContexts = [
+  ["system.cpu", 1],
+  ["system.load", 1],
+  ["system.ram", 1],
+  ["mem.available", 1],
+  ["system.swap", 1],
+  ["system.processes", 1],
+  ["system.uptime", 1],
+  ["system.io", 1],
+  ["disk.space", 8],
+  ["disk.io", 6],
+  ["disk.util", 6],
+  ["disk.await", 4],
+  ["disk.ops", 4],
+  ["system.net", 1],
+  ["net.net", 8],
+  ["net.errors", 6],
+  ["net.drops", 6],
+  ["net.packets", 4],
+  ["system.ipv4", 1],
+  ["system.ipv6", 1],
+  ["sensors.temperature", 6],
+  ["system.temperature", 4],
+  ["apps.processes", 1],
+];
+const virtualInterface = (metric) =>
+  /(?:^|[\s.|:/_-])(?:veth|docker|br-|cni|virbr|loopback|lo(?:$|[ ._-])|tun|tap|tailscale|wg)/i.test(
+    [metric.id, metric.family, metric.title].filter(Boolean).join(" "),
+  );
+export function recommendedCatalog(metrics, saved = []) {
+  const selected = new Set(saved);
+  const known = new Map(recommendedContexts.map(([context, limit]) => [context, { limit, candidates: [] }]));
+  for (const metric of metrics) {
+    const group = known.get(metric.context || metric.id);
+    if (group) group.candidates.push(metric);
+  }
+  for (const [context, { limit, candidates }] of known) {
+    candidates.sort(
+      (a, b) =>
+        (context.startsWith("net.") ? Number(virtualInterface(a)) - Number(virtualInterface(b)) : 0) ||
+        a.id.localeCompare(b.id),
+    );
+    for (const metric of candidates.slice(0, limit)) selected.add(metric.id);
+  }
+  return metrics.filter((metric) => selected.has(metric.id));
+}
+const networkRank = (metric) => {
+  const keys = ["system.net", "net.net", "net.errors", "net.drops", "net.packets", "system.ipv4", "system.ipv6"];
+  const index = keys.indexOf(metric.context || metric.id);
+  return index < 0 ? keys.length : index;
+};
 const normalizeSearch = (value) =>
   String(value)
     .toLocaleLowerCase()
@@ -549,7 +627,12 @@ export function catalogGroups(metrics, locale, query = "", category = "all") {
             ).includes(term),
           ),
       )
-      .sort((a, b) => metricName(a, locale).localeCompare(metricName(b, locale), locale) || a.id.localeCompare(b.id));
+      .sort(
+        (a, b) =>
+          (id === "network" ? networkRank(a) - networkRank(b) : 0) ||
+          metricName(a, locale).localeCompare(metricName(b, locale), locale) ||
+          a.id.localeCompare(b.id),
+      );
     return items.length ? [{ id, label: categoryName(locale, id), items }] : [];
   });
 }

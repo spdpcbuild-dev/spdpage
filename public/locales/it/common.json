@@ -1040,7 +1040,9 @@
         "warnings": "Avvisi",
         "criticals": "Critici",
         "cpu": "CPU (locale)",
-        "ram": "RAM (locale)"
+        "ram": "RAM (locale)",
+        "rx": "Download (RX)",
+        "tx": "Upload (TX)"
     },
     "ntfy": {
         "title": "Titolo",

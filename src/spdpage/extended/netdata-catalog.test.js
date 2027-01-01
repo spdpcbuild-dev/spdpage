@@ -3,6 +3,7 @@ import {
   catalogGroups,
   metricCategory,
   metricName,
+  recommendedCatalog,
   trafficDimension,
   trafficMetrics,
   trafficValue,
@@ -60,4 +61,18 @@ it("translates known dimensions without renaming custom collector fields", () =>
   expect(catalogGroups([{ ...metrics[1], dimensions: ["free"] }], "pl", "wolne").flatMap((g) => g.items)).toHaveLength(
     1,
   );
+});
+
+it("curates thousands of raw metrics, prioritizes physical interfaces and retains saved additions", () => {
+  const unknown = Array.from({ length: 7500 }, (_, i) => ({ id: `custom.${i}`, context: `unknown.${i}` }));
+  const virtual = Array.from({ length: 50 }, (_, i) => ({
+    id: `net.veth${i}`,
+    context: "net.net",
+    family: `veth${i}`,
+  }));
+  const available = [...metrics, ...unknown, ...virtual, { id: "system.net", context: "system.net" }];
+  const curated = recommendedCatalog(available, ["custom.7499"]);
+  expect(curated.length).toBeLessThan(30);
+  expect(curated.map((m) => m.id)).toEqual(expect.arrayContaining(["net.eth0", "system.net", "custom.7499"]));
+  expect(curated.some((m) => m.id === "custom.0")).toBe(false);
 });

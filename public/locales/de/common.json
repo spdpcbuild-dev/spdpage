@@ -1040,7 +1040,9 @@
         "warnings": "Warnungen",
         "criticals": "Kritisch",
         "cpu": "CPU (lokal)",
-        "ram": "RAM (lokal)"
+        "ram": "RAM (lokal)",
+        "rx": "Empfang (RX)",
+        "tx": "Senden (TX)"
     },
     "ntfy": {
         "title": "Titel",

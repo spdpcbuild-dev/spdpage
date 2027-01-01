@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import {
+  compactTraffic,
   compactValue,
   forgetNetdata,
   netdataCatalog,
@@ -182,4 +183,18 @@ it("does not collapse equal hostnames of different machine GUIDs or accept ambig
     url.endsWith("/api/v1/info") ? response(parentInfo) : response(ambiguous),
   );
   await expect(netdataCatalog(widget, "PC")).rejects.toThrow("denied");
+});
+
+it("extracts real aggregate RX/TX, preserving zero and unknown independently", () => {
+  expect(compactTraffic({ units: "kilobits/s", dimensions: ["received", "sent"], points: [[1, 0, -2500]] })).toEqual({
+    rx: 0,
+    tx: 2500000,
+  });
+  expect(
+    compactTraffic({ units: "kilobits/s", dimensions: ["eth0|received", "eth0|sent"], points: [[1, 1000, null]] }),
+  ).toEqual({ rx: 1000000, tx: null });
+  expect(compactTraffic({ units: "bytes", dimensions: ["received", "sent"], points: [[1, 0, -1]] })).toEqual({
+    rx: null,
+    tx: null,
+  });
 });
