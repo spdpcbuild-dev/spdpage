@@ -16,3 +16,6 @@ Homepage archive v2.11.0 SHA-256 `48015e52b70d1ae63184c9611cb00f3bf949852aed449e
 ## Polski
 
 Izolowany punkt kontrolny, nieopublikowany. Baza `3663f2e7869b218739e08d6e3df230e995167803`. Osiem natywnych widgetów SPDpage: Caddy, Plex, Jellyfin, Immich, PhotoPrism, Nextcloud, NetMap, Home Assistant. Siedem natywnych odpowiedników w przypiętym Homepage v2.11.0 (brak natywnego NetMap). Fikcyjne odpowiedzi API; stały zegar, przykładowe nazwy, użytkownicy, zdarzenia, hosty, adresy i dane. Galerie zdjęć wykorzystują jedno istniejące repozytoryjne zdjęcie demonstracyjne `docs/assets/blossom_valley.jpg` (suma SHA-256 powyżej), bez prywatnych multimediów i tworzenia nowych obrazów. Harness uruchamia rzeczywiste komponenty React oraz produkcyjny CSS i tłumaczenia, nie makietę. Odtworzenie według poleceń powyżej. Zachowano wcześniejsze partie. Walidacja i zrzuty w toku.
+
+
+Checkpoint: SPDpage capture final run completed 32/32 with 20 expected fixture routes, no unexpected routes/browser errors. First 16 transferred here. / Punkt kontrolny: końcowy render SPDpage 32/32, 20 tras, bez błędów; przesłano pierwszych 16 obrazów.

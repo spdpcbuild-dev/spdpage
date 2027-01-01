@@ -60,8 +60,8 @@ TYPES = {
     "expected":["Demo router","Demo router"]},
  "Home Assistant":{"type":"homeassistant","icon":"home-assistant","options":{"networkRowCount":5,"networkEntityIds":"sensor.demo_temperature,sensor.demo_humidity,light.demo_lamp,switch.demo_socket"},
     "compact":{"":[{"label":"homeassistant.people_home","value":"1 / 2"},{"label":"homeassistant.lights_on","value":"2 / 4"},{"label":"homeassistant.switches_on","value":"1 / 3"}]},
-    "extended":{"entities":[{"name":"Demo temperature","state":"21.5","unit":"°C"},{"name":"Demo humidity","state":"47","unit":"%"},
-        {"name":"Demo lamp","state":"on"},{"name":"Demo socket","state":"off"}]},
+    "extended":{"entities":[{"id":"sensor.demo_temperature","name":"Demo temperature","state":"21.5","unit":"°C"},{"id":"sensor.demo_humidity","name":"Demo humidity","state":"47","unit":"%"},
+        {"id":"light.demo_lamp","name":"Demo lamp","state":"on"},{"id":"switch.demo_socket","name":"Demo socket","state":"off"}]},
     "expected":["Selected entity states","Stany wybranych encji"]},
 }
 GROUPS={"Media":["Plex","Jellyfin","Immich","PhotoPrism"],"Infrastructure":["Caddy","Nextcloud","NetMap","Home Assistant"]}
