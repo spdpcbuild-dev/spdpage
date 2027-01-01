@@ -1,6 +1,7 @@
 import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
 import { plexCounts } from "spdpage/extended/kinds";
+import { kumaSwitches } from "spdpage/extended/kuma-settings";
 import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
@@ -350,6 +351,11 @@ function compose(kind, entry, previous, title) {
     );
     kinds.extended = "boolean";
     kinds.showCount = "number";
+    kinds.netdataPeriod = "number";
+    if (type === "uptimekuma") {
+      kinds.kumaHistoryCount = "number";
+      Object.keys(kumaSwitches).forEach((name) => (kinds[name] = "boolean"));
+    }
     plexCounts.forEach((name) => (kinds[name] = "number"));
     data.widget = {
       type,

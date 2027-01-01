@@ -775,7 +775,10 @@
         "uptime": "Tiempo activo",
         "incident": "Incidencia",
         "m": "m",
-        "incidents": "Incidentes"
+        "incidents": "Incidentes",
+        "pending": "Pendientes",
+        "maintenance": "Mantenimiento",
+        "unknown": "Desconocidos"
     },
     "atsumeru": {
         "series": "Series",
@@ -1033,7 +1036,9 @@
     },
     "netdata": {
         "warnings": "Advertencias",
-        "criticals": "Críticos"
+        "criticals": "Críticos",
+        "cpu": "CPU (local)",
+        "ram": "RAM (local)"
     },
     "ntfy": {
         "title": "Título",

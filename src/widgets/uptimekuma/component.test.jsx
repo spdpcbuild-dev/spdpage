@@ -71,3 +71,36 @@ describe("widgets/uptimekuma/component", () => {
     expectBlockValue(container, "uptimekuma.uptime", "75.0");
   });
 });
+
+it("shows only true DOWN and the active incident count from v2 status pages", () => {
+  useWidgetAPI.mockImplementation((_widget, endpoint) => ({
+    data:
+      endpoint === "status_page"
+        ? {
+            publicGroupList: [{ id: 1, monitorList: [1, 2, 3, 4, 5].map((id) => ({ id })) }],
+            incidents: [
+              { id: 1, active: true },
+              { id: 2, active: true },
+              { id: 3, active: false },
+            ],
+          }
+        : {
+            heartbeatList: { 1: [{ status: 1 }], 2: [{ status: 0 }], 3: [{ status: 2 }], 4: [{ status: 3 }] },
+            uptimeList: { "1_24": 1, "2_24": 0 },
+          },
+  }));
+  const { container } = renderWithProviders(
+    <Component
+      service={{
+        widget: {
+          type: "uptimekuma",
+          fields: ["up", "down", "pending", "maintenance", "unknown", "uptime", "incident"],
+        },
+      }}
+    />,
+  );
+  for (const field of ["up", "down", "pending", "maintenance", "unknown"])
+    expectBlockValue(container, `uptimekuma.${field}`, 1);
+  expectBlockValue(container, "uptimekuma.incident", 2);
+  expectBlockValue(container, "uptimekuma.uptime", "50.0");
+});

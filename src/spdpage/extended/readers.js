@@ -6,6 +6,7 @@ import { episode, forget, image, json, keep, mixed, share, two, words } from "./
 import { nextcloud, photoprism } from "./cloud";
 import { lidarr, radarr, seerr, sonarr } from "./library";
 import { speedtest } from "./speedtest";
+import { uptimekuma } from "./kuma";
 
 import { HOUR, MINUTE, ReaderError, SECOND } from "spdpage/gaming/reader";
 
@@ -305,6 +306,7 @@ export const readers = {
   nextcloud,
   portainer,
   speedtest,
+  uptimekuma,
   sonarr,
   radarr,
   lidarr,

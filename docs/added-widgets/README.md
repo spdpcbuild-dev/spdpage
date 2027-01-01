@@ -11,7 +11,7 @@ The data in the pictures is made up.
 
 **Groups:** [Game platforms](#game-platforms) · [Media and photos](#media-and-photos) · [Network and remote access](#network-and-remote-access) · [Servers, containers and backups](#servers-containers-and-backups) · [Hosts and disks](#hosts-and-disks) · [The page itself](#the-page-itself)
 
-**A–Z:** [Battle.net](battlenet.md) · [Beszel hosts](../integrations.md#beszel-hosts) · [Dozzle](dozzle.md) · [Drive health (SMART)](../integrations.md#drive-health-smart) · [Glances hosts](../integrations.md#glances-hosts) · [GOG](gog.md) · [HBM](hbm.md) · [Immich](immich.md) · [Jellyfin / Emby](jellyfin.md) · [League of Legends](riot.md) · [Lidarr](lidarr.md) · [NetMap](netmap.md) · [Nextcloud](nextcloud.md) · [Nintendo Switch](nintendo.md) · [Notifications](../integrations.md#notifications) · [Pages for the family](../integrations.md#pages-for-the-family) · [PeaNUT](peanut.md) · [PhotoPrism](photoprism.md) · [PlayStation Network](psn.md) · [Plex](plex.md) · [Portainer](portainer.md) · [qBittorrent](qbittorrent.md) · [Radarr](radarr.md) · [RetroAchievements](retroachievements.md) · [RustDesk](rustdesk.md) · [Seerr](seerr.md) · [Sonarr](sonarr.md) · [Speedtest Tracker](speedtest.md) · [Steam](steam.md) · [Wargaming](wargaming.md) · [Weather by town](../integrations.md#weather-by-town) · [Xbox](xbox.md)
+**A–Z:** [Battle.net](battlenet.md) · [Beszel hosts](../integrations.md#beszel-hosts) · [Dozzle](dozzle.md) · [Drive health (SMART)](../integrations.md#drive-health-smart) · [Glances hosts](../integrations.md#glances-hosts) · [GOG](gog.md) · [HBM](hbm.md) · [Immich](immich.md) · [Jellyfin / Emby](jellyfin.md) · [League of Legends](riot.md) · [Lidarr](lidarr.md) · [Netdata](netdata.md) · [NetMap](netmap.md) · [Nextcloud](nextcloud.md) · [Nintendo Switch](nintendo.md) · [Notifications](../integrations.md#notifications) · [Pages for the family](../integrations.md#pages-for-the-family) · [PeaNUT](peanut.md) · [PhotoPrism](photoprism.md) · [PlayStation Network](psn.md) · [Plex](plex.md) · [Portainer](portainer.md) · [qBittorrent](qbittorrent.md) · [Radarr](radarr.md) · [RetroAchievements](retroachievements.md) · [RustDesk](rustdesk.md) · [Seerr](seerr.md) · [Sonarr](sonarr.md) · [Speedtest Tracker](speedtest.md) · [Steam](steam.md) · [Uptime Kuma](uptimekuma.md) · [Wargaming](wargaming.md) · [Weather by town](../integrations.md#weather-by-town) · [Xbox](xbox.md)
 
 ## Game platforms
 
@@ -49,6 +49,7 @@ The data in the pictures is made up.
 | [NetMap](netmap.md)     | new  | devices in the network, online and offline, response time | API key | yes                                      |
 | [RustDesk](rustdesk.md) | new  | which computers are online, with a link to connect        | nothing | a link and a ping                        |
 | [Speedtest Tracker](speedtest.md) | extended look | latest 1–10 results, server, speeds, ping, packet loss | `results:read` API token | partly |
+| [Uptime Kuma](uptimekuma.md) | extended look | public monitors, uptime, history, incidents and maintenance | status page | partly |
 
 ## Servers, containers and backups
 

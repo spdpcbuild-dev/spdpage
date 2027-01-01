@@ -337,6 +337,31 @@ export function cleanServiceGroups(groups) {
           showSeries,
           showAlbums,
 
+          netdataHosts,
+          netdataReadings,
+          netdataCharts,
+          netdataPeriod,
+          // Uptime Kuma public status page
+          kumaGroups,
+          kumaMonitors,
+          kumaHistoryCount,
+          kumaShowGroups,
+          kumaShowMonitors,
+          kumaStatus,
+          kumaType,
+          kumaLastCheck,
+          kumaUptime,
+          kumaCurrentPing,
+          kumaAveragePing,
+          kumaHistory,
+          kumaChart,
+          kumaIncidents,
+          kumaIncidentHistory,
+          kumaMaintenance,
+          kumaCertificate,
+          kumaTags,
+          kumaUrl,
+
           // PeaNUT extended measurements
           peanutDetails,
           peanutCharts,
@@ -543,6 +568,38 @@ export function cleanServiceGroups(groups) {
         if (extended !== undefined) widget.extended = String(extended) === "true";
         if (showCount !== undefined && ["jellyfin", "emby", "immich", "photoprism", "speedtest"].includes(type))
           widget.showCount = showCount;
+        if (type === "netdata") {
+          if (typeof netdataHosts === "string") widget.netdataHosts = netdataHosts;
+          if (typeof netdataReadings === "string") widget.netdataReadings = netdataReadings;
+          if (typeof netdataCharts === "string") widget.netdataCharts = netdataCharts;
+          if (netdataPeriod !== undefined) widget.netdataPeriod = netdataPeriod;
+        }
+        if (type === "uptimekuma") {
+          const options = {
+            kumaGroups,
+            kumaMonitors,
+            kumaHistoryCount,
+            kumaShowGroups,
+            kumaShowMonitors,
+            kumaStatus,
+            kumaType,
+            kumaLastCheck,
+            kumaUptime,
+            kumaCurrentPing,
+            kumaAveragePing,
+            kumaHistory,
+            kumaChart,
+            kumaIncidents,
+            kumaIncidentHistory,
+            kumaMaintenance,
+            kumaCertificate,
+            kumaTags,
+            kumaUrl,
+          };
+          Object.entries(options).forEach(([name, value]) => {
+            if (value !== undefined) widget[name] = value;
+          });
+        }
         if (type === "peanut") {
           if (typeof peanutDetails === "string") widget.peanutDetails = peanutDetails;
           if (typeof peanutCharts === "string") widget.peanutCharts = peanutCharts;

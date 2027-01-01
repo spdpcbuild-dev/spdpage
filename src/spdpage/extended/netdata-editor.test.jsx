@@ -1,0 +1,49 @@
+// @vitest-environment jsdom
+import { fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
+import { expect, it, vi } from "vitest";
+import { LanguageContext } from "../text";
+import NetdataEditor from "./netdata-editor";
+const { useNetdata } = vi.hoisted(() => ({ useNetdata: vi.fn() }));
+vi.mock("./netdata-client", () => ({ useNetdata }));
+const nodes = [
+  { id: "@local", name: "Parent", state: "online" },
+  { id: "child", name: "Child", state: "offline" },
+  { id: "other", name: "Other", state: "online" },
+];
+const metrics = Array.from({ length: 99 }, (_, i) => ({
+  id: `chart.${i}`,
+  title: `Metric ${i}`,
+  units: "%",
+  dimensions: ["one"],
+}));
+useNetdata.mockImplementation((widget, mode) => ({ data: mode === "hosts" ? nodes : metrics }));
+function TestEditor() {
+  const [values, setValues] = useState({});
+  return (
+    <LanguageContext.Provider value="pl">
+      <NetdataEditor
+        identity={{ service_group: "Main", service_name: "Netdata" }}
+        values={values}
+        set={(key, value) => setValues((old) => ({ ...old, [key]: value }))}
+      />
+      <pre data-testid="config">{JSON.stringify(values)}</pre>
+    </LanguageContext.Provider>
+  );
+}
+it("multiselects hosts, accesses any metric by search and independent reading/chart switches", () => {
+  render(<TestEditor />);
+  fireEvent.click(screen.getByRole("switch", { name: "Child · Offline" }));
+  fireEvent.click(screen.getByRole("switch", { name: "Other · Online" }));
+  expect(screen.getByTestId("config").textContent).toContain("child");
+  expect(screen.getByTestId("config").textContent).toContain("other");
+  fireEvent.change(screen.getByRole("combobox", { name: "Wybierz host" }), { target: { value: "child" } });
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "chart.98" } });
+  expect(screen.getByText("Metric 98")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("switch", { name: "Aktualny odczyt" }));
+  fireEvent.click(screen.getByRole("switch", { name: "Wykres historyczny" }));
+  const saved = JSON.parse(screen.getByTestId("config").textContent);
+  expect(JSON.parse(saved.netdataHosts)).toEqual(["@local", "child", "other"]);
+  expect(JSON.parse(saved.netdataReadings)).toContain(JSON.stringify(["child", "chart.98"]));
+  expect(JSON.parse(saved.netdataCharts)).toEqual([JSON.stringify(["child", "chart.98"])]);
+});

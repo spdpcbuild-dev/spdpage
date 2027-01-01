@@ -8,6 +8,7 @@ import { expectBlockValue } from "test-utils/widget-assertions";
 
 const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
 vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
+vi.mock("spdpage/extended/netdata-client", () => ({ useNetdata: () => ({ data: { cpu: 25, ram: 50 } }) }));
 
 import Component from "./component";
 
@@ -23,7 +24,7 @@ describe("widgets/netdata/component", () => {
       settings: { hideErrors: false },
     });
 
-    expect(container.querySelectorAll(".service-block")).toHaveLength(2);
+    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
     expect(screen.getByText("netdata.warnings")).toBeInTheDocument();
     expect(screen.getByText("netdata.criticals")).toBeInTheDocument();
   });

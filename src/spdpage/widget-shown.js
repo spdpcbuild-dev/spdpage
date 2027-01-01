@@ -24,6 +24,7 @@ export const usual = {
   karakeep: ["bookmarks", "favorites", "archived", "highlights"],
   maintainerr: ["itemsHandled", "episodesHandled", "moviesHandled", "reclaimable"],
   netbird: ["online", "users"],
+  netdata: ["warnings", "criticals", "cpu", "ram"],
   netmap: ["total", "online", "offline", "latency"],
   nextcloud: ["freespace", "activeusers", "numfiles", "numshares"],
   ntfy: ["title", "message", "priority", "lastReceived"],

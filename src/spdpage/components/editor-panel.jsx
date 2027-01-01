@@ -22,6 +22,8 @@ import { displayOrder, useEditor } from "../editor-context";
 import { depthOf, upFrom } from "../editor-levels";
 import { countOf, isOff, MOST, speedtestCount } from "../extended/amounts";
 import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
+import { kumaEnabled, kumaHistoryCount, kumaOptions, kumaSwitches } from "../extended/kuma-settings";
+import NetdataEditor from "../extended/netdata-editor";
 import { chartIds, peanutChartCopy, peanutChartSelection, selectedPeanutCharts } from "../extended/peanut-charts";
 import {
   peanutCopy,
@@ -502,7 +504,7 @@ const countsWith = (now) =>
     .filter((count) => count % 2 === 0 || count === now)
     .map((count) => [String(count), String(count)]);
 
-function WidgetFields({ widget, onChange }) {
+function WidgetFields({ widget, onChange, identity }) {
   const text = useText();
   const { t } = useTranslation();
   const canonicalType = canonicalWidgetType(widget.type);
@@ -513,6 +515,8 @@ function WidgetFields({ widget, onChange }) {
     "showCount",
     ...plexCounts,
     "downloadsBy",
+    ...(widget.type === "netdata" ? ["netdataHosts", "netdataReadings", "netdataCharts", "netdataPeriod"] : []),
+    ...(widget.type === "uptimekuma" ? kumaOptions : []),
     ...(widget.type === "peanut" ? ["peanutDetails", "peanutCharts"] : []),
     ...(widget.type === "dozzle" ? ["authMode"] : []),
   ]; // these have their place below
@@ -615,6 +619,44 @@ function WidgetFields({ widget, onChange }) {
           onChange={(next) => set("downloadsBy", next)}
         />
       )}
+      {widget.type === "uptimekuma" && (
+        <fieldset>
+          <legend>{text("kumaFilters")}</legend>
+          <Field
+            label={text("kumaGroups")}
+            help={text("kumaFilterHelp")}
+            value={widget.values.kumaGroups ?? ""}
+            onChange={(next) => set("kumaGroups", next)}
+          />
+          <Field
+            label={text("kumaMonitors")}
+            help={text("kumaFilterHelp")}
+            value={widget.values.kumaMonitors ?? ""}
+            onChange={(next) => set("kumaMonitors", next)}
+          />
+          {extended && (
+            <>
+              <Select
+                label={text("kumaHistoryCount")}
+                value={String(kumaHistoryCount(widget.values))}
+                options={Array.from({ length: 100 }, (_, i) => [String(i + 1), String(i + 1)])}
+                onChange={(next) => set("kumaHistoryCount", next)}
+              />
+              <div className="sp-checks">
+                {Object.keys(kumaSwitches).map((name) => (
+                  <Toggle
+                    key={name}
+                    checked={kumaEnabled(widget.values, name)}
+                    onChange={(next) => set(name, String(next))}
+                  >
+                    {text(name)}
+                  </Toggle>
+                ))}
+              </div>
+            </>
+          )}
+        </fieldset>
+      )}
       {extended && widget.type === "speedtest" && (
         <Select
           label={text("countSpeedtests")}
@@ -695,6 +737,7 @@ function WidgetFields({ widget, onChange }) {
           </div>
         </fieldset>
       )}
+      {extended && widget.type === "netdata" && <NetdataEditor identity={identity} values={widget.values} set={set} />}
       {offered.length > 0 && (
         <fieldset>
           <legend>{text("fields")}</legend>
@@ -753,6 +796,16 @@ function EntryForm({ kind, groupLabel, fields }) {
   const set = (key) => (value) => setMain((current) => ({ ...current, [key]: value }));
   const icons = useIconFinder({ name, href: main.href ?? "", icon: main.icon, setIcon: set("icon") });
   const keep = useKeep();
+  const originalGroup =
+    entry &&
+    groupChoices(data.services ?? [])
+      .find(([path]) => path === entry.path.slice(0, -1).join("."))?.[1]
+      .split(" › ")
+      .at(-1);
+  const identity =
+    entry?.widget?.type === "netdata" && entry.widget.values.url === widget.values.url && originalGroup
+      ? { service_group: originalGroup, service_name: entry.name, index: 0 }
+      : null;
   const types = Object.entries(widgetOptions).map(([type, { title }]) => [type, title]);
   if (widget.type && !widgetOptions[widget.type]) types.push([widget.type, widget.type]);
   types.sort((a, b) => a[1].localeCompare(b[1]));
@@ -847,7 +900,7 @@ function EntryForm({ kind, groupLabel, fields }) {
               onChange={icons.choose}
             />
           )}
-          {widget.type && <WidgetFields widget={widget} onChange={setWidget} />}
+          {widget.type && <WidgetFields widget={widget} onChange={setWidget} identity={identity} />}
         </>
       )}
       {kind === "services" && (

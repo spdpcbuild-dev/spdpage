@@ -7,7 +7,7 @@ Learn more about [Uptime Kuma](https://github.com/louislam/uptime-kuma).
 
 As Uptime Kuma does not yet have a full API the widget uses data from a single "status page". As such you will need a status page setup with a group of monitored sites, which is where you get the slug (the url without the `/status/` portion). E.g. if your status page is URL http://uptimekuma.host/status/statuspageslug, insert `slug: statuspageslug`.
 
-Allowed fields: `["up", "down", "uptime", "incident"]`.
+Allowed fields: `["up", "down", "pending", "maintenance", "unknown", "uptime", "incident"]`.
 
 ```yaml
 widget:
@@ -15,3 +15,5 @@ widget:
   url: http://uptimekuma.host.or.ip:port
   slug: statuspageslug
 ```
+
+**SPDpage:** for the optional extended status-page view and all filter/history controls, see the [English](../../added-widgets/uptimekuma.md) and [Polish](../../added-widgets/uptimekuma.pl.md) guides.

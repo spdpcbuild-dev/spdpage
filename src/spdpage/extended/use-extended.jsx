@@ -3,6 +3,7 @@ import useSWR from "swr";
 import useText from "../text";
 
 import { speedtestCount } from "./amounts";
+import { kumaEnabled, kumaHistoryCount } from "./kuma-settings";
 
 export const addressOf = (widget, image) =>
   `/api/spdpage/extended?${new URLSearchParams({
@@ -12,6 +13,12 @@ export const addressOf = (widget, image) =>
     ...(image && { image }),
     // Include the configured limit in the cache address so saving a new one immediately reloads history.
     ...(widget.type === "speedtest" && { history: speedtestCount(widget) }),
+    ...(widget.type === "uptimekuma" && {
+      history: kumaHistoryCount(widget),
+      groups: widget.kumaGroups ?? "",
+      monitors: widget.kumaMonitors ?? "",
+      incidentHistory: Number(kumaEnabled(widget, "kumaIncidentHistory")),
+    }),
   })}`;
 
 export function useExtended(widget, refreshInterval) {

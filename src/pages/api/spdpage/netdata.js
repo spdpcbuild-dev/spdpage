@@ -1,0 +1,45 @@
+import { netdataCatalog, netdataHosts, netdataSeries, netdataSummary } from "spdpage/extended/netdata-reader";
+import { ReaderError } from "spdpage/gaming/reader";
+import { withAuth } from "utils/auth";
+import getServiceWidget from "utils/config/service-helpers";
+
+export async function handler(req, res) {
+  if (req.method !== "GET") return res.status(405).end();
+  const { group, service, index, mode, host, chart, history, reading, period } = req.query;
+  if (
+    [group, service, mode].some((value) => typeof value !== "string") ||
+    (index !== undefined && (typeof index !== "string" || !/^-?\d+$/.test(index)))
+  )
+    return res.status(400).end();
+  const widget = await getServiceWidget(group, service, index);
+  if (widget?.type !== "netdata") return res.status(404).end();
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    if (mode === "hosts") return res.json(await netdataHosts(widget));
+    if (mode === "summary") return res.json(await netdataSummary(widget));
+    if (mode === "catalog" && typeof host === "string") return res.json(await netdataCatalog(widget, host));
+    if (mode === "series" && typeof host === "string" && typeof chart === "string") {
+      const series = await netdataSeries(widget, host, chart, history === "true", period);
+      if (history === "true" && reading === "true") {
+        try {
+          const latest = await netdataSeries(widget, host, chart, false, period);
+          return res.json({
+            ...series,
+            latest: Object.fromEntries(
+              latest.dimensions.map((name, index) => [name, latest.points.at(-1)?.[index + 1] ?? null]),
+            ),
+          });
+        } catch {
+          return res.json({ ...series, latest: {} });
+        }
+      }
+      return res.json(series);
+    }
+    return res.status(400).end();
+  } catch (error) {
+    return res
+      .status(error instanceof ReaderError && error.reason === "denied" ? 403 : 502)
+      .json({ problem: "unavailable" });
+  }
+}
+export default withAuth(handler);

@@ -681,3 +681,61 @@ it("preserves PeaNUT credentials and writes chosen metrics and chart switches", 
   expect(result).toContain("peanutCharts: input.voltage,ups.load");
   expect(edit.overview().services[0].items[0].widget.fields).toEqual(["battery_charge", "ups_status"]);
 });
+
+it("persists Netdata multiselect and independent chart choices without changing connection URL", () => {
+  put(
+    "services.yaml",
+    "- Monitoring:\n    - Netdata:\n        href: http://netdata.local\n        widget:\n          type: netdata\n          url: http://netdata.local\n          fields: [warnings, criticals]\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  const values = {
+    ...item.widget.values,
+    extended: "true",
+    netdataHosts: JSON.stringify(["@local", "child-guid"]),
+    netdataReadings: JSON.stringify([JSON.stringify(["child-guid", "system.cpu"])]),
+    netdataCharts: "[]",
+    netdataPeriod: "900",
+  };
+  change({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: { ...item, widget: { ...item.widget, values } },
+  });
+  const saved = edit.overview().services[0].items[0].widget;
+  expect(saved.values.netdataHosts).toBe(values.netdataHosts);
+  expect(saved.values.netdataReadings).toBe(values.netdataReadings);
+  expect(saved.values.netdataCharts).toBe("[]");
+  expect(saved.values.netdataPeriod).toBe("900");
+  expect(saved.fields).toEqual(["warnings", "criticals"]);
+});
+
+it("persists separate Uptime Kuma filters, sample count and switches as valid YAML", () => {
+  put(
+    "services.yaml",
+    "- Network:\n    - Kuma:\n        href: http://kuma.local\n        widget:\n          type: uptimekuma\n          url: http://kuma.local\n          slug: public\n          extended: true\n          kumaHistory: false\n          kumaChart: true\n          kumaGroups: LAN\n          kumaHistoryCount: 25\n",
+  );
+  const kuma = edit.overview().services[0].items[0];
+  expect(kuma.widget.values.kumaHistory).toBe("false");
+  change({
+    action: "save",
+    kind: "services",
+    path: kuma.path,
+    parent: [0],
+    name: kuma.name,
+    entry: {
+      ...kuma,
+      widget: {
+        ...kuma.widget,
+        values: { ...kuma.widget.values, kumaMonitors: "NAS, 11", kumaHistoryCount: "100", kumaStatus: "false" },
+      },
+    },
+  });
+  expect(get("services.yaml")).toMatch(/kumaHistoryCount: 100/);
+  expect(get("services.yaml")).toMatch(/kumaHistory: false/);
+  expect(get("services.yaml")).toMatch(/kumaChart: true/);
+  expect(get("services.yaml")).toMatch(/kumaStatus: false/);
+  expect(edit.overview().services[0].items[0].widget.values.kumaMonitors).toBe("NAS, 11");
+});

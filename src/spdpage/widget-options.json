@@ -2552,9 +2552,15 @@
         "name": "url",
         "kind": "string",
         "example": "http://netdata.host.or.ip"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
-    "fields": ["warnings", "criticals"]
+    "fields": ["warnings", "criticals", "cpu", "ram"]
   },
   "netmap": {
     "title": "NetMap",
@@ -4647,7 +4653,7 @@
         "example": "statuspageslug"
       }
     ],
-    "fields": ["up", "down", "uptime", "incident"]
+    "fields": ["up", "down", "pending", "maintenance", "unknown", "uptime", "incident"]
   },
   "uptimerobot": {
     "title": "UptimeRobot",

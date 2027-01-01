@@ -11,9 +11,11 @@ import { useFull, useSized } from "./full";
 import { fitting, heightFor, rowsFor } from "./gallery";
 import { hasExtended } from "./kinds";
 import { dayOf, Library, Requests } from "./library-view";
+import NetdataDetails from "./netdata-view";
 import PeanutDetails from "./peanut-view";
 import { Rows } from "./rows";
 import SpeedtestHistory from "./speedtest-view";
+import Kuma from "./kuma-view";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
@@ -302,7 +304,9 @@ const views = {
   nextcloud: Cloud,
   qbittorrent: Downloads,
   speedtest: SpeedtestHistory,
+  uptimekuma: Kuma,
   peanut: PeanutDetails,
+  netdata: NetdataDetails,
   portainer: Environments,
   sonarr: Library,
   radarr: Library,

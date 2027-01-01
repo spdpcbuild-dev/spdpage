@@ -2,68 +2,53 @@ import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 
+import { kumaData } from "spdpage/extended/kuma-data";
 import useWidgetAPI from "utils/proxy/use-widget-api";
+
+const counts = ["up", "down", "pending", "maintenance", "unknown"];
+const defaults = ["up", "down", "uptime"];
 
 export default function Component({ service }) {
   const { t } = useTranslation();
-
   const { widget } = service;
-
-  // Without a choice of fields an incident is shown only while there is one.
-  const asked = widget.fields?.includes("incident");
-
   const { data: statusData, error: statusError } = useWidgetAPI(widget, "status_page");
   const { data: heartbeatData, error: heartbeatError } = useWidgetAPI(widget, "heartbeat");
+  if (statusError || heartbeatError) return <Container service={service} error={statusError ?? heartbeatError} />;
 
-  if (statusError || heartbeatError) {
-    return <Container service={service} error={statusError ?? heartbeatError} />;
-  }
-
-  if (!statusData || !heartbeatData) {
-    return (
-      <Container service={service}>
-        <Block label="uptimekuma.up" />
-        <Block label="uptimekuma.down" />
-        <Block label="uptimekuma.uptime" />
-        {asked && <Block label="uptimekuma.incident" />}
-      </Container>
-    );
-  }
-
-  let sitesUp = 0;
-  let sitesDown = 0;
-  Object.values(heartbeatData.heartbeatList).forEach((siteList) => {
-    const lastHeartbeat = siteList[siteList.length - 1];
-    if (lastHeartbeat?.status === 1) {
-      sitesUp += 1;
-    } else {
-      sitesDown += 1;
-    }
-  });
-
-  // Adapted from https://github.com/bastienwirtz/homer/blob/b7cd8f9482e6836a96b354b11595b03b9c3d67cd/src/components/services/UptimeKuma.vue#L105
-  const uptimeList = Object.values(heartbeatData.uptimeList);
-  const percent = uptimeList.reduce((a, b) => a + b, 0) / uptimeList.length || 0;
-  const uptime = (percent * 100).toFixed(1);
-  const incidentTime = statusData.incident
-    ? Math.abs(new Date(statusData.incident?.createdDate) - new Date()) / 1000 / (60 * 60)
-    : null;
-
+  const ready = Boolean(statusData && heartbeatData?.heartbeatList && typeof heartbeatData.heartbeatList === "object");
+  const result = ready ? kumaData(statusData, heartbeatData, widget) : null;
+  const count = result?.incidents.length ?? 0;
+  // Default UX: incident tile appears only when there is an active incident. Explicit selections are preserved.
+  const fields = widget.fields ?? [...defaults, ...(count ? ["incident"] : [])];
+  const shown = { ...service, widget: { ...widget, fields } };
   return (
-    <Container service={service}>
-      <Block label="uptimekuma.up" value={t("common.number", { value: sitesUp })} />
-      <Block label="uptimekuma.down" value={t("common.number", { value: sitesDown })} />
-      <Block label="uptimekuma.uptime" value={t("common.percent", { value: uptime })} highlightValue={Number(uptime)} />
-      {(asked || incidentTime !== null) && (
+    <Container service={shown}>
+      {[
+        ...counts.map((key) => (
+          <Block
+            key={key}
+            label={`uptimekuma.${key}`}
+            value={ready ? t("common.number", { value: result.summary[key] }) : undefined}
+          />
+        )),
         <Block
-          label="uptimekuma.incident"
+          key="uptime"
+          label="uptimekuma.uptime"
           value={
-            incidentTime === null
-              ? t("uptimekuma.noIncident")
-              : t("common.number", { value: Math.round(incidentTime) }) + t("uptimekuma.m")
+            ready
+              ? result.summary.uptime == null
+                ? "—"
+                : t("common.percent", { value: result.summary.uptime.toFixed(1) })
+              : undefined
           }
-        />
-      )}
+          highlightValue={result?.summary.uptime}
+        />,
+        <Block
+          key="incident"
+          label="uptimekuma.incident"
+          value={ready ? (count ? t("common.number", { value: count }) : t("uptimekuma.noIncident")) : undefined}
+        />,
+      ]}
     </Container>
   );
 }
