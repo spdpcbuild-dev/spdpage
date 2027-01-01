@@ -419,6 +419,8 @@ export const text = {
   tileLook: "Apparence de la tuile",
   look_plain: "Habituelle",
   look_more: "Étendue : listes et images sur la tuile",
+  look_view: "Vue du widget",
+  look_save: "Enregistrer les paramètres du widget",
   look_standard: "Vue standard",
   look_extended: "Vue étendue",
   look_additional: "Paramètres supplémentaires",

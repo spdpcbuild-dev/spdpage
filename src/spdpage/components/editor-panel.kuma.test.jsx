@@ -50,7 +50,7 @@ it("shows the group and monitor filters and individually configurable history co
       </AppearanceContext.Provider>
     </LanguageContext.Provider>,
   );
-  expect(screen.getByRole("switch", { name: "Widok rozszerzony" })).toHaveAttribute("aria-checked", "false");
+  expect(screen.getByRole("combobox", { name: "Widok widgetu" }).value).toBe("standard");
   expect(screen.getByLabelText("Grupy do pokazania").value).toBe("LAN, WAN");
   expect(screen.getByLabelText("Monitory do pokazania").value).toBe("");
   const count = screen.getByLabelText("Liczba pomiarów (1–100)");

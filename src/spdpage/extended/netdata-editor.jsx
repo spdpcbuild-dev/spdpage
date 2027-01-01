@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { Field, Select } from "../components/fields";
+import Toggle from "../components/toggle";
 import useText from "../text";
 
 import {
@@ -32,14 +34,6 @@ export function NetdataPager({ page, count, size, setPage, text }) {
     </div>
   ) : null;
 }
-function Switch({ checked, change, children }) {
-  return (
-    <label className="sp-netdata-option">
-      <input type="checkbox" role="switch" checked={checked} onChange={(event) => change(event.target.checked)} />
-      {children}
-    </label>
-  );
-}
 export default function NetdataEditor({ identity, values, set }) {
   const locale = useText().language;
   const text = (key) => netdataText(locale, key);
@@ -65,66 +59,54 @@ export default function NetdataEditor({ identity, values, set }) {
       <p className="sp-hint">{text("help")}</p>
       <h4>{text("hosts")}</h4>
       {hostError ? <p>{text("unavailable")}</p> : !inventory ? <p>{text("loading")}</p> : null}
-      <div className="sp-netdata-host-options">
+      <div className="sp-checks sp-netdata-host-options">
         {(Array.isArray(inventory) ? inventory : []).map((node) => (
-          <Switch
+          <Toggle
             key={node.id}
             checked={hosts.includes(node.id)}
-            change={(next) => {
+            onChange={(next) => {
               set("netdataHosts", toggleSelection(hosts, node.id, next));
               setPage(0);
             }}
           >
             {node.name === localNode ? text("local") : node.name} · {text(node.state)}
-          </Switch>
+          </Toggle>
         ))}
       </div>
       {Array.isArray(inventory) && hosts.length > 0 && (
         <>
-          <label>
-            {text("chooseHost")}{" "}
-            <select
+          <div className="sp-counts">
+            <Select
+              label={text("chooseHost")}
               value={host ?? ""}
-              onChange={(event) => {
-                setPicked(event.target.value);
+              onChange={(value) => {
+                setPicked(value);
                 setPage(0);
               }}
-            >
-              {inventory
+              options={inventory
                 .filter(({ id }) => hosts.includes(id))
-                .map((node) => (
-                  <option key={node.id} value={node.id}>
-                    {node.name === localNode ? text("local") : node.name}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <label>
-            {text("period")}{" "}
-            <select
-              value={netdataPeriod(values.netdataPeriod)}
-              onChange={(event) => set("netdataPeriod", event.target.value)}
-            >
-              {[
-                [900, "15 min"],
-                [3600, "1 h"],
-                [21600, "6 h"],
-                [86400, "24 h"],
-                [604800, "7 d"],
-              ].map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <input
+                .map((node) => [node.id, node.name === localNode ? text("local") : node.name])}
+            />
+            <Select
+              label={text("period")}
+              value={String(netdataPeriod(values.netdataPeriod))}
+              onChange={(value) => set("netdataPeriod", value)}
+              options={[
+                ["900", "15 min"],
+                ["3600", "1 h"],
+                ["21600", "6 h"],
+                ["86400", "24 h"],
+                ["604800", "7 d"],
+              ]}
+            />
+          </div>
+          <Field
+            label={text("search")}
             type="search"
-            aria-label={text("search")}
             placeholder={text("search")}
             value={filter}
-            onChange={(event) => {
-              setFilter(event.target.value);
+            onChange={(value) => {
+              setFilter(value);
               setPage(0);
             }}
           />
@@ -147,18 +129,18 @@ export default function NetdataEditor({ identity, values, set }) {
                   {metric.id} · {metric.units}
                 </small>
                 <div className="sp-checks">
-                  <Switch
+                  <Toggle
                     checked={readings.includes(id)}
-                    change={(next) => set("netdataReadings", toggleSelection(readings, id, next))}
+                    onChange={(next) => set("netdataReadings", toggleSelection(readings, id, next))}
                   >
                     {text("value")}
-                  </Switch>
-                  <Switch
+                  </Toggle>
+                  <Toggle
                     checked={charts.includes(id)}
-                    change={(next) => set("netdataCharts", toggleSelection(charts, id, next))}
+                    onChange={(next) => set("netdataCharts", toggleSelection(charts, id, next))}
                   >
                     {text("history")}
-                  </Switch>
+                  </Toggle>
                 </div>
               </div>
             );

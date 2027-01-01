@@ -415,6 +415,8 @@ export const text = {
   tileLook: "Aspetto del riquadro",
   look_plain: "Normale",
   look_more: "Esteso: elenchi e immagini nel riquadro",
+  look_view: "Vista del widget",
+  look_save: "Salva impostazioni widget",
   look_standard: "Vista standard",
   look_extended: "Vista estesa",
   look_additional: "Impostazioni aggiuntive",

@@ -418,6 +418,8 @@ export const text = {
   tileLook: "Aspecto del mosaico",
   look_plain: "Normal",
   look_more: "Ampliado: listas e imágenes en el mosaico",
+  look_view: "Vista del widget",
+  look_save: "Guardar ajustes del widget",
   look_standard: "Vista estándar",
   look_extended: "Vista ampliada",
   look_additional: "Ajustes adicionales",

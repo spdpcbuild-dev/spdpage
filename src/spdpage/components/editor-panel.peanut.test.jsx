@@ -40,7 +40,7 @@ it("provides separate switches for telemetry and each live chart in the extended
       </AppearanceContext.Provider>
     </LanguageContext.Provider>,
   );
-  expect(screen.getByRole("switch", { name: "Widok rozszerzony" })).toHaveAttribute("aria-checked", "false");
+  expect(screen.getByRole("combobox", { name: "Widok widgetu" }).value).toBe("standard");
   const details = screen.getByRole("group", { name: "Dodatkowe dane UPS" });
   const charts = screen.getByRole("group", { name: "Wykresy na żywo" });
   expect(within(details).getAllByRole("switch").length).toBeGreaterThan(50);

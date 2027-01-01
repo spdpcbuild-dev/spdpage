@@ -421,6 +421,8 @@ export const text = {
   tileLook: "Aussehen der Kachel",
   look_plain: "Üblich",
   look_more: "Erweitert: Listen und Bilder auf der Kachel",
+  look_view: "Widget-Ansicht",
+  look_save: "Widget-Einstellungen speichern",
   look_standard: "Standardansicht",
   look_extended: "Erweiterte Ansicht",
   look_additional: "Zusätzliche Einstellungen",

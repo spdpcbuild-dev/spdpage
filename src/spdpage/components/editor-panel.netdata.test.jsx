@@ -52,19 +52,19 @@ it("shows host selection and chart options in standard mode and retains them whe
       </AppearanceContext.Provider>
     </LanguageContext.Provider>,
   );
-  const mode = screen.getByRole("switch", { name: "Widok rozszerzony" });
-  expect(mode).toHaveAttribute("aria-checked", "false");
+  const mode = screen.getByRole("combobox", { name: "Widok widgetu" });
+  expect(mode.value).toBe("standard");
   const child = screen.getByRole("switch", { name: "Child · Online" });
   fireEvent.click(child);
   expect(child).toBeChecked();
   const chart = screen.getByRole("switch", { name: "Wykres historyczny" });
   fireEvent.click(chart);
   expect(chart).toBeChecked();
-  fireEvent.click(mode);
-  expect(mode).toHaveAttribute("aria-checked", "true");
+  fireEvent.change(mode, { target: { value: "extended" } });
+  expect(mode.value).toBe("extended");
   expect(screen.getByRole("switch", { name: "Child · Online" })).toBeChecked();
   expect(screen.getByRole("switch", { name: "Wykres historyczny" })).toBeChecked();
-  fireEvent.click(mode);
-  expect(mode).toHaveAttribute("aria-checked", "false");
+  fireEvent.change(mode, { target: { value: "standard" } });
+  expect(mode.value).toBe("standard");
   expect(screen.getByRole("switch", { name: "Wykres historyczny" })).toBeChecked();
 });

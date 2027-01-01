@@ -560,6 +560,7 @@ function WidgetFields({ widget, onChange, identity }) {
   );
   const set = (name, value) => onChange({ ...widget, values: { ...widget.values, [name]: value } });
   const { appearance } = useAppearance();
+  const { busy } = useEditor();
   const offered = known && widget.fields !== undefined ? fieldsOf(widget, known) : [];
   const shown = known ? shownOf(widget, known).filter((name) => offered.includes(name)) : [];
   const extended = isExtended({ type: widget.type, extended: widget.values.extended });
@@ -569,25 +570,6 @@ function WidgetFields({ widget, onChange, identity }) {
 
   return (
     <>
-      {more && (
-        <div className="sp-widget-mode">
-          <button
-            type="button"
-            role="switch"
-            className="sp-switch sp-widget-mode-switch"
-            aria-label={text("look_extended")}
-            aria-checked={extended}
-            onClick={() => set("extended", !extended ? "true" : hasLists(widget.type) ? "false" : "")}
-          >
-            <span className="sp-mode-standard">{text("look_standard")}</span>
-            <i aria-hidden="true" />
-            <span className="sp-mode-extended">{text("look_extended")}</span>
-          </button>
-          <p className="sp-hint">
-            {text(extended ? "look_moreOn" : windowed ? "look_moreOff" : "look_standardNoPreview")}
-          </p>
-        </div>
-      )}
       {(known?.help || known?.link) && (
         <div className="sp-help">
           <b>{text("keyHelp")}</b>
@@ -653,8 +635,29 @@ function WidgetFields({ widget, onChange, identity }) {
           />
         );
       })}
+      {more && (
+        <div className="sp-widget-mode">
+          <div className="sp-widget-view-row">
+            <Select
+              label={text("look_view")}
+              value={extended ? "extended" : "standard"}
+              options={[
+                ["standard", text("look_standard")],
+                ["extended", text("look_extended")],
+              ]}
+              onChange={(next) => set("extended", next === "extended" ? "true" : hasLists(widget.type) ? "false" : "")}
+            />
+            <button type="submit" className="sp-button sp-primary" aria-label={text("look_save")} disabled={busy}>
+              {text("save")}
+            </button>
+          </div>
+          <p className="sp-hint">
+            {text(extended ? "look_moreOn" : windowed ? "look_moreOff" : "look_standardNoPreview")}
+          </p>
+        </div>
+      )}
       {offered.length > 0 && (
-        <fieldset>
+        <fieldset className="sp-widget-basic">
           <legend>{text("fields")}</legend>
           <p className="sp-hint">{text("fieldsHelp")}</p>
           <div className="sp-checks">
