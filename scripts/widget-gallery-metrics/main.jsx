@@ -1,0 +1,102 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import i18next from "i18next";
+import { initReactI18next, I18nextProvider } from "react-i18next";
+import { SWRConfig, useSWRConfig } from "swr";
+import { AppearanceContext } from "spdpage/context";
+import { SettingsProvider } from "utils/contexts/settings";
+import { MetricHistoryProvider } from "spdpage/extended/metric-context";
+import MetricHistory from "spdpage/extended/metric-view";
+import { readable } from "spdpage/icon-names";
+import FritzBox from "widgets/fritzbox/component";
+import Syncthing from "widgets/syncthing/component";
+import ArgoCD from "widgets/argocd/component";
+import Watchtower from "widgets/watchtower/component";
+import Zabbix from "widgets/zabbix/component";
+import DownloadStation from "widgets/downloadstation/component";
+import SABnzbd from "widgets/sabnzbd/component";
+import BookOrbit from "widgets/bookorbit/component";
+import config from "../../next-i18next.config.js";
+import "styles/globals.css";
+import "styles/manrope.css";
+import "styles/theme.css";
+import "spdpage/styles.css";
+import "spdpage/gaming/tiles.css";
+
+const compact = { fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit };
+globalThis.React = React;
+
+function Revalidate() {
+  const { mutate } = useSWRConfig();
+  React.useEffect(() => {
+    // Revalidate only hooks which already made a widget request. The browser harness
+    // returns the next deterministic API response; this never writes history directly.
+    window.advanceGallery = () => mutate((key) => typeof key === "string" && key.startsWith("/api/services/proxy?"));
+    return () => { delete window.advanceGallery; };
+  }, [mutate]);
+  return null;
+}
+
+async function setup() {
+  const { widgets, language, mode, theme, compactOnly } = await fetch("/gallery-fixture").then((response) => response.json());
+  const common = await fetch(`/locales/${language}/common.json`).then((response) => response.json());
+  await i18next.use(initReactI18next).init({
+    lng: language, fallbackLng: "en", defaultNS: "common", resources: { [language]: { common } },
+    interpolation: { escapeValue: false }, cacheInBuiltFormats: false,
+  });
+  config.use[0].init(i18next);
+  document.documentElement.lang = language;
+  document.documentElement.className = `spdpage theme-slate scheme-${mode} ${mode}`;
+  document.documentElement.dataset.spIcons = "color";
+  const stylesheet = document.createElement("link");
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = `/spdpage/themes/${theme}/theme.css`;
+  document.head.append(stylesheet);
+  const css = document.createElement("style");
+  // Only arrange genuine native widgets in a stable capture surface.
+  css.textContent = "html,body{background:rgb(var(--sp-base));height:auto}#services{padding:24px;max-width:1392px;margin:auto}.fixture-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}@media(max-width:700px){#services{padding:10px}.fixture-group{grid-template-columns:1fr}}";
+  document.head.append(css);
+
+  function Card({ item }) {
+    const widget = {
+      type: item.type, service_name: item.name, service_group: "Capture", index: 0,
+      extended: !compactOnly, url: "http://example.test", ...item.options,
+    };
+    const Compact = compact[item.type];
+    const icon = readable(item.icon, mode);
+    return (
+      <li className="service" data-name={item.name} data-type={item.type}>
+        <div className="service-card p-1 rounded-md font-medium relative overflow-clip">
+          <div className="service-title flex select-none z-0">
+            <div className="service-icon shrink-0 flex items-center justify-center w-12">
+              <span className={icon === "" ? "sp-edged" : undefined}><img src={`/gallery-icon/${icon || item.icon}.webp`} alt="" width="32" height="32" /></span>
+            </div>
+            <div className="service-name flex-1 px-2 py-2 text-sm text-left z-10">
+              {item.name}
+              <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">
+                {compactOnly ? (language === "pl" ? "Dane testowe" : "Fixture data") : (language === "pl" ? "Dane testowe · obserwacje sesji" : "Fixture data · session observations")}
+              </p>
+            </div>
+          </div>
+          <MetricHistoryProvider widget={widget}>
+            <Compact service={{ name: item.name, widget }} />
+            {!compactOnly && <div className="gaming sp-extended"><MetricHistory widget={widget} /></div>}
+          </MetricHistoryProvider>
+        </div>
+      </li>
+    );
+  }
+  createRoot(document.querySelector("#root")).render(
+    <I18nextProvider i18n={i18next}>
+      <SettingsProvider initialSettings={{}}>
+        <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color" } }}>
+          <SWRConfig value={{ fetcher: (url) => fetch(url).then((response) => response.json()), dedupingInterval: 0, shouldRetryOnError: false, revalidateOnFocus: false, revalidateOnReconnect: false }}>
+            <Revalidate />
+            <main id="services"><ul className="fixture-group">{widgets.map((item) => <Card key={item.type} item={item} />)}</ul></main>
+          </SWRConfig>
+        </AppearanceContext.Provider>
+      </SettingsProvider>
+    </I18nextProvider>,
+  );
+}
+setup();

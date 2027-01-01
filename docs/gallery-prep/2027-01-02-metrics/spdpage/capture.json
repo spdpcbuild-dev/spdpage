@@ -1,0 +1,1144 @@
+{
+  "captures": [
+    {
+      "file": "fritzbox-en-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "FRITZ!Box\n\nFixture data · session observations\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDown\n2.2 MB/s\nUp\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nDown\n32.00 MB/s\n22.50 MB/s – 48.50 MB/s\n8:00:00 AM – 8:01:00 AM\nUp\n2.20 MB/s\n2.20 MB/s – 8.30 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "syncthing-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing\n\nFixture data · session observations\n\n4 / 4\nConnected\n98%\nSynced\n0\nErrors\n64 GiB\nStorage\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nSynced\n98.1%\n88.4% – 98.1%\n8:00:00 AM – 8:01:00 AM\nConnected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nErrors\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "argocd-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Argo CD\n\nFixture data · session observations\n\n8\nApps\n7\nSynced\n1\nOut Of Sync\n8\nHealthy\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nSynced\n7\n4 – 7\n8:00:00 AM – 8:01:00 AM\nOut Of Sync\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM\nHealthy\n8\n5 – 8\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "watchtower-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Watchtower\n\nFixture data · session observations\n\n12\nScanned\n2\nUpdated\n0\nFailed\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nScanned\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM\nUpdated\n2\n1 – 3\n8:00:00 AM – 8:01:00 AM\nFailed\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "zabbix-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Zabbix\n\nFixture data · session observations\n\n2\nWarning\n2\nAverage\n1\nHigh\n0\nDisaster\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nWarning\n2\n2 – 6\n8:00:00 AM – 8:01:00 AM\nDisaster\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM\nHigh\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "downloadstation-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Download Station\n\nFixture data · session observations\n\n1\nLeech\n12 MB/s\nDownload\n3\nSeed\n2 MB/s\nUpload\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nDownload\n12.00 MB/s\n12.00 MB/s – 28.00 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.80 MB/s\n1.80 MB/s – 3.60 MB/s\n8:00:00 AM – 8:01:00 AM\nLeech\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "sabnzbd-en-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "SABnzbd\n\nFixture data · session observations\n\n19 MB/s\nRate\n2\nQueue\n00:01:30\nTime Left\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nRate\n19.29 MB/s\n12.90 MB/s – 26.84 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n2\n2 – 5\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "bookorbit-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "BookOrbit\n\nFixture data · session observations\n\n1,285\nBooks\n578\nAuthors\n134\nSeries\n6.2 GiB\nStorage\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nBooks\n1,285\n1,250 – 1,285\n8:00:00 AM – 8:01:00 AM\nAuthors\n578\n560 – 578\n8:00:00 AM – 8:01:00 AM\nStorage\n6.24 GiB\n5.77 GiB – 6.24 GiB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "fritzbox-en-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "FRITZ!Box\n\nFixture data · session observations\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDown\n2.2 MB/s\nUp\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nDown\n32.00 MB/s\n22.50 MB/s – 48.50 MB/s\n8:00:00 AM – 8:01:00 AM\nUp\n2.20 MB/s\n2.20 MB/s – 8.30 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "syncthing-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing\n\nFixture data · session observations\n\n4 / 4\nConnected\n98%\nSynced\n0\nErrors\n64 GiB\nStorage\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nSynced\n98.1%\n88.4% – 98.1%\n8:00:00 AM – 8:01:00 AM\nConnected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nErrors\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "argocd-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Argo CD\n\nFixture data · session observations\n\n8\nApps\n7\nSynced\n1\nOut Of Sync\n8\nHealthy\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nSynced\n7\n4 – 7\n8:00:00 AM – 8:01:00 AM\nOut Of Sync\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM\nHealthy\n8\n5 – 8\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "watchtower-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Watchtower\n\nFixture data · session observations\n\n12\nScanned\n2\nUpdated\n0\nFailed\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nScanned\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM\nUpdated\n2\n1 – 3\n8:00:00 AM – 8:01:00 AM\nFailed\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "zabbix-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Zabbix\n\nFixture data · session observations\n\n2\nWarning\n2\nAverage\n1\nHigh\n0\nDisaster\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nWarning\n2\n2 – 6\n8:00:00 AM – 8:01:00 AM\nDisaster\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM\nHigh\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "downloadstation-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Download Station\n\nFixture data · session observations\n\n1\nLeech\n12 MB/s\nDownload\n3\nSeed\n2 MB/s\nUpload\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nDownload\n12.00 MB/s\n12.00 MB/s – 28.00 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.80 MB/s\n1.80 MB/s – 3.60 MB/s\n8:00:00 AM – 8:01:00 AM\nLeech\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "sabnzbd-en-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "SABnzbd\n\nFixture data · session observations\n\n19 MB/s\nRate\n2\nQueue\n00:01:30\nTime Left\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nRate\n19.29 MB/s\n12.90 MB/s – 26.84 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n2\n2 – 5\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "bookorbit-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "BookOrbit\n\nFixture data · session observations\n\n1,285\nBooks\n578\nAuthors\n134\nSeries\n6.2 GiB\nStorage\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nBooks\n1,285\n1,250 – 1,285\n8:00:00 AM – 8:01:00 AM\nAuthors\n578\n560 – 578\n8:00:00 AM – 8:01:00 AM\nStorage\n6.24 GiB\n5.77 GiB – 6.24 GiB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "fritzbox-pl-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "FRITZ!Box\n\nDane testowe · obserwacje sesji\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nNie działa\n2,2 MB/s\nDziała\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nNie działa\n32,00 MB/s\n22,50 MB/s – 48,50 MB/s\n08:00:00 – 08:01:00\nDziała\n2,20 MB/s\n2,20 MB/s – 8,30 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "syncthing-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing\n\nDane testowe · obserwacje sesji\n\n4 / 4\nPołączonych\n98%\nZsynchronizowane\n0\nBłędy\n64 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nZsynchronizowane\n98,1%\n88,4% – 98,1%\n08:00:00 – 08:01:00\nPołączonych\n4\n2 – 4\n08:00:00 – 08:01:00\nBłędy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "argocd-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Argo CD\n\nDane testowe · obserwacje sesji\n\n8\nAplikacje\n7\nSynchronizowane\n1\nBez synchronizacji\n8\nZdrowe\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nSynchronizowane\n7\n4 – 7\n08:00:00 – 08:01:00\nBez synchronizacji\n1\n1 – 4\n08:00:00 – 08:01:00\nZdrowe\n8\n5 – 8\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "watchtower-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Watchtower\n\nDane testowe · obserwacje sesji\n\n12\nZeskanowane\n2\nZaktualizowane\n0\nNiepowodzenie\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nZeskanowane\n12\n8 – 12\n08:00:00 – 08:01:00\nZaktualizowane\n2\n1 – 3\n08:00:00 – 08:01:00\nNiepowodzenie\n0\n0 – 1\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "zabbix-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Zabbix\n\nDane testowe · obserwacje sesji\n\n2\nOstrzeżenie\n2\nŚrednia\n1\nWysokie\n0\nKatastrofa\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nOstrzeżenie\n2\n2 – 6\n08:00:00 – 08:01:00\nKatastrofa\n0\n0 – 1\n08:00:00 – 08:01:00\nWysokie\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "downloadstation-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Download Station\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n12 MB/s\nPobieranie\n3\nUdostępnianie\n2 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n12,00 MB/s\n12,00 MB/s – 28,00 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,80 MB/s\n1,80 MB/s – 3,60 MB/s\n08:00:00 – 08:01:00\nPobierane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "sabnzbd-pl-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "SABnzbd\n\nDane testowe · obserwacje sesji\n\n19 MB/s\nSzybkość\n2\nKolejka\n00:01:30\nPozostało\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n19,29 MB/s\n12,90 MB/s – 26,84 MB/s\n08:00:00 – 08:01:00\nKolejka\n2\n2 – 5\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "bookorbit-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "BookOrbit\n\nDane testowe · obserwacje sesji\n\n1285\nKsiążki\n578\nAutorzy\n134\nSerie\n6,2 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nKsiążki\n1285\n1250 – 1285\n08:00:00 – 08:01:00\nAutorzy\n578\n560 – 578\n08:00:00 – 08:01:00\nPamięć\n6,24 GiB\n5,77 GiB – 6,24 GiB\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "fritzbox-pl-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "FRITZ!Box\n\nDane testowe · obserwacje sesji\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nNie działa\n2,2 MB/s\nDziała\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nNie działa\n32,00 MB/s\n22,50 MB/s – 48,50 MB/s\n08:00:00 – 08:01:00\nDziała\n2,20 MB/s\n2,20 MB/s – 8,30 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "syncthing-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing\n\nDane testowe · obserwacje sesji\n\n4 / 4\nPołączonych\n98%\nZsynchronizowane\n0\nBłędy\n64 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nZsynchronizowane\n98,1%\n88,4% – 98,1%\n08:00:00 – 08:01:00\nPołączonych\n4\n2 – 4\n08:00:00 – 08:01:00\nBłędy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "argocd-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Argo CD\n\nDane testowe · obserwacje sesji\n\n8\nAplikacje\n7\nSynchronizowane\n1\nBez synchronizacji\n8\nZdrowe\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nSynchronizowane\n7\n4 – 7\n08:00:00 – 08:01:00\nBez synchronizacji\n1\n1 – 4\n08:00:00 – 08:01:00\nZdrowe\n8\n5 – 8\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "watchtower-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Watchtower\n\nDane testowe · obserwacje sesji\n\n12\nZeskanowane\n2\nZaktualizowane\n0\nNiepowodzenie\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nZeskanowane\n12\n8 – 12\n08:00:00 – 08:01:00\nZaktualizowane\n2\n1 – 3\n08:00:00 – 08:01:00\nNiepowodzenie\n0\n0 – 1\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "zabbix-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Zabbix\n\nDane testowe · obserwacje sesji\n\n2\nOstrzeżenie\n2\nŚrednia\n1\nWysokie\n0\nKatastrofa\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nOstrzeżenie\n2\n2 – 6\n08:00:00 – 08:01:00\nKatastrofa\n0\n0 – 1\n08:00:00 – 08:01:00\nWysokie\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "downloadstation-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Download Station\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n12 MB/s\nPobieranie\n3\nUdostępnianie\n2 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n12,00 MB/s\n12,00 MB/s – 28,00 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,80 MB/s\n1,80 MB/s – 3,60 MB/s\n08:00:00 – 08:01:00\nPobierane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "sabnzbd-pl-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "SABnzbd\n\nDane testowe · obserwacje sesji\n\n19 MB/s\nSzybkość\n2\nKolejka\n00:01:30\nPozostało\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n19,29 MB/s\n12,90 MB/s – 26,84 MB/s\n08:00:00 – 08:01:00\nKolejka\n2\n2 – 5\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "bookorbit-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "BookOrbit\n\nDane testowe · obserwacje sesji\n\n1285\nKsiążki\n578\nAutorzy\n134\nSerie\n6,2 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nKsiążki\n1285\n1250 – 1285\n08:00:00 – 08:01:00\nAutorzy\n578\n560 – 578\n08:00:00 – 08:01:00\nPamięć\n6,24 GiB\n5,77 GiB – 6,24 GiB\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      0,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Zabbix",
+      "trigger"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Argo CD",
+      "applications"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "BookOrbit",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Download Station",
+      "list"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing",
+      "error"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Zabbix",
+      "trigger"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "source": "3663f2e7869b218739e08d6e3df230e995167803"
+}

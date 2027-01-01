@@ -25,7 +25,7 @@ parser.add_argument("--dev", action="store_true")
 parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--port", type=int, default=3997)
-parser.add_argument("--batch", choices=("1", "2", "3", "4"), default="1", help="Preserve the original gallery; opt into batch 2, 3 or 4")
+parser.add_argument("--batch", choices=("1", "2", "3", "4", "5"), default="1", help="Preserve the original gallery; opt into batch 2, 3, 4 or 5")
 selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
 selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
@@ -185,6 +185,11 @@ if args.batch == "4":
 
     types, groups = TYPES, GROUPS
 
+if args.batch == "5":
+    from widget_gallery_batch5 import TYPES, GROUPS
+
+    types, groups = TYPES, GROUPS
+
 if args.upstream:
     # The pinned Homepage has no HBM service widget; do not synthesize a counterpart.
     types = {name: item for name, item in types.items() if item.get("upstream", True)}
@@ -283,6 +288,12 @@ def main():
             if url.path == "/api/spdpage/extended":
                 name = q.get("service")
                 if name in types and "extended" in types[name]:
+                    if q.get("image"):
+                        if types[name].get("fixture_image") and q["image"] == "demo-photo.jpg":
+                            seen.add((name, "image/demo-photo.jpg"))
+                            return route.fulfill(content_type="image/jpeg", body=(server / "docs/assets/blossom_valley.jpg").read_bytes())
+                        unknown.add((name, "image/" + q["image"]))
+                        return route.fulfill(status=404, json={"error":"Unspecified fixture image"})
                     seen.add((name, "extended"))
                     return route.fulfill(json=types[name]["extended"])
                 unknown.add((name, "extended"))
@@ -340,6 +351,11 @@ def main():
                                     card.locator(".sp-netdata-metric-option").first.wait_for(timeout=20_000)
                                     assert card.locator('option[value="cpu"]').count() == 1
                             card.scroll_into_view_if_needed()
+                            if not args.upstream and item.get("fixture_image"):
+                                image = card.locator('.sp-photos img').first
+                                image.wait_for(state="visible", timeout=20_000)
+                                image.scroll_into_view_if_needed()
+                                page.wait_for_function('(name) => [...document.querySelectorAll("li.service")].some((el) => el.dataset.name === name && [...el.querySelectorAll(".sp-photos img")].some(img => img.complete && img.naturalWidth > 0))', arg=name, timeout=20_000)
                             page.mouse.move(0, 0)
                             page.wait_for_timeout(300)
                             png = card.screenshot(animations="disabled")
@@ -363,6 +379,7 @@ def main():
                                   and not (not args.upstream and endpoint in item.get("spdpage_unrequested", [])))
             if not args.upstream:
                 expected_routes |= {(name, "extended") for name, item in types.items() if "extended" in item}
+                expected_routes |= {(name, "image/demo-photo.jpg") for name, item in types.items() if item.get("fixture_image")}
                 expected_routes |= {(name, endpoint) for name, item in types.items() for endpoint in item.get("detail_proxy", {})}
                 expected_routes |= {(name, "netdata/" + endpoint) for name, item in types.items() for endpoint in item.get("netdata", {}) if not endpoint.startswith("catalog/")}
                 if args.settings_widget:

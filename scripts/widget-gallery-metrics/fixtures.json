@@ -1,0 +1,883 @@
+[
+  {
+    "type": "fritzbox",
+    "name": "FRITZ!Box",
+    "icon": "avm-fritzbox",
+    "options": {
+      "fields": [
+        "connectionStatus",
+        "uptime",
+        "down",
+        "up"
+      ],
+      "metricHistory": "fritzbox.down,fritzbox.up"
+    },
+    "steps": [
+      {
+        "status": {
+          "down": "22500000",
+          "up": "4500000",
+          "received": "120000000000",
+          "sent": "40000000000",
+          "uptime": "86400",
+          "maxDown": "1000000000",
+          "maxUp": "200000000",
+          "connectionStatus": "Connected",
+          "externalIPAddress": null,
+          "externalIPv6Address": null,
+          "externalIPv6Prefix": null,
+          "metricReadings": {
+            "down": 22500000,
+            "up": 4500000,
+            "received": 120000000000,
+            "sent": 40000000000,
+            "uptime": 86400,
+            "maxDown": 1000000000,
+            "maxUp": 200000000
+          }
+        }
+      },
+      {
+        "status": {
+          "down": "48500000",
+          "up": "8300000",
+          "received": "120500000000",
+          "sent": "40100000000",
+          "uptime": "86430",
+          "maxDown": "1000000000",
+          "maxUp": "200000000",
+          "connectionStatus": "Connected",
+          "externalIPAddress": null,
+          "externalIPv6Address": null,
+          "externalIPv6Prefix": null,
+          "metricReadings": {
+            "down": 48500000,
+            "up": 8300000,
+            "received": 120500000000,
+            "sent": 40100000000,
+            "uptime": 86430,
+            "maxDown": 1000000000,
+            "maxUp": 200000000
+          }
+        }
+      },
+      {
+        "status": {
+          "down": "32000000",
+          "up": "2200000",
+          "received": "121000000000",
+          "sent": "40200000000",
+          "uptime": "86460",
+          "maxDown": "1000000000",
+          "maxUp": "200000000",
+          "connectionStatus": "Connected",
+          "externalIPAddress": null,
+          "externalIPv6Address": null,
+          "externalIPv6Prefix": null,
+          "metricReadings": {
+            "down": 32000000,
+            "up": 2200000,
+            "received": 121000000000,
+            "sent": 40200000000,
+            "uptime": 86460,
+            "maxDown": 1000000000,
+            "maxUp": 200000000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "syncthing",
+    "name": "Syncthing",
+    "icon": "syncthing",
+    "options": {
+      "fields": [
+        "connected",
+        "synced",
+        "errors",
+        "storage"
+      ],
+      "metricHistory": "syncthing.connected,syncthing.synced,syncthing.errors"
+    },
+    "steps": [
+      {
+        "connections": {
+          "connections": {
+            "peer-0": {
+              "connected": true
+            },
+            "peer-1": {
+              "connected": true
+            },
+            "peer-2": {
+              "connected": false
+            },
+            "peer-3": {
+              "connected": false
+            }
+          }
+        },
+        "completion": {
+          "completion": 88.4,
+          "globalBytes": 68719476736
+        },
+        "error": {
+          "errors": [
+            {},
+            {}
+          ]
+        }
+      },
+      {
+        "connections": {
+          "connections": {
+            "peer-0": {
+              "connected": true
+            },
+            "peer-1": {
+              "connected": true
+            },
+            "peer-2": {
+              "connected": true
+            },
+            "peer-3": {
+              "connected": false
+            }
+          }
+        },
+        "completion": {
+          "completion": 93.8,
+          "globalBytes": 68719476736
+        },
+        "error": {
+          "errors": [
+            {}
+          ]
+        }
+      },
+      {
+        "connections": {
+          "connections": {
+            "peer-0": {
+              "connected": true
+            },
+            "peer-1": {
+              "connected": true
+            },
+            "peer-2": {
+              "connected": true
+            },
+            "peer-3": {
+              "connected": true
+            }
+          }
+        },
+        "completion": {
+          "completion": 98.1,
+          "globalBytes": 68719476736
+        },
+        "error": {
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "type": "argocd",
+    "name": "Argo CD",
+    "icon": "argo-cd",
+    "options": {
+      "fields": [
+        "apps",
+        "synced",
+        "outOfSync",
+        "healthy"
+      ],
+      "metricHistory": "argocd.synced,argocd.outOfSync,argocd.healthy"
+    },
+    "steps": [
+      {
+        "applications": {
+          "items": [
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "OutOfSync"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "OutOfSync"
+                },
+                "health": {
+                  "status": "Degraded"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "OutOfSync"
+                },
+                "health": {
+                  "status": "Degraded"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "OutOfSync"
+                },
+                "health": {
+                  "status": "Degraded"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "applications": {
+          "items": [
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "OutOfSync"
+                },
+                "health": {
+                  "status": "Degraded"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "OutOfSync"
+                },
+                "health": {
+                  "status": "Degraded"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "applications": {
+          "items": [
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "Synced"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            },
+            {
+              "status": {
+                "sync": {
+                  "status": "OutOfSync"
+                },
+                "health": {
+                  "status": "Healthy"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "watchtower",
+    "name": "Watchtower",
+    "icon": "watchtower",
+    "options": {
+      "fields": [
+        "containers_scanned",
+        "containers_updated",
+        "containers_failed"
+      ],
+      "metricHistory": "watchtower.containers_scanned,watchtower.containers_updated,watchtower.containers_failed"
+    },
+    "steps": [
+      {
+        "watchtower": {
+          "watchtower_containers_scanned": "8",
+          "watchtower_containers_updated": "1",
+          "watchtower_containers_failed": "0"
+        }
+      },
+      {
+        "watchtower": {
+          "watchtower_containers_scanned": "10",
+          "watchtower_containers_updated": "3",
+          "watchtower_containers_failed": "1"
+        }
+      },
+      {
+        "watchtower": {
+          "watchtower_containers_scanned": "12",
+          "watchtower_containers_updated": "2",
+          "watchtower_containers_failed": "0"
+        }
+      }
+    ]
+  },
+  {
+    "type": "zabbix",
+    "name": "Zabbix",
+    "icon": "zabbix",
+    "options": {
+      "fields": [
+        "warning",
+        "average",
+        "high",
+        "disaster"
+      ],
+      "metricHistory": "zabbix.warning,zabbix.high,zabbix.disaster"
+    },
+    "steps": [
+      {
+        "trigger": [
+          {
+            "priority": "0"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "3"
+          },
+          {
+            "priority": "3"
+          },
+          {
+            "priority": "4"
+          },
+          {
+            "priority": "4"
+          }
+        ]
+      },
+      {
+        "trigger": [
+          {
+            "priority": "0"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "3"
+          },
+          {
+            "priority": "3"
+          },
+          {
+            "priority": "4"
+          },
+          {
+            "priority": "4"
+          },
+          {
+            "priority": "4"
+          },
+          {
+            "priority": "5"
+          }
+        ]
+      },
+      {
+        "trigger": [
+          {
+            "priority": "0"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "1"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "2"
+          },
+          {
+            "priority": "3"
+          },
+          {
+            "priority": "3"
+          },
+          {
+            "priority": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "downloadstation",
+    "name": "Download Station",
+    "icon": "synology-download-station",
+    "options": {
+      "fields": [
+        "leech",
+        "download",
+        "seed",
+        "upload"
+      ],
+      "metricHistory": "downloadstation.download,downloadstation.upload,downloadstation.leech"
+    },
+    "steps": [
+      {
+        "list": {
+          "data": {
+            "tasks": [
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 2000000000,
+                    "speed_download": 0,
+                    "speed_upload": 2200000
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 1000000000,
+                    "speed_download": 0,
+                    "speed_upload": 0
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 1000000000,
+                    "speed_download": 0,
+                    "speed_upload": 0
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 1000000000,
+                    "speed_download": 18000000,
+                    "speed_upload": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "list": {
+          "data": {
+            "tasks": [
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 2000000000,
+                    "speed_download": 0,
+                    "speed_upload": 3600000
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 2000000000,
+                    "speed_download": 0,
+                    "speed_upload": 0
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 1000000000,
+                    "speed_download": 0,
+                    "speed_upload": 0
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 1000000000,
+                    "speed_download": 28000000,
+                    "speed_upload": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "list": {
+          "data": {
+            "tasks": [
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 2000000000,
+                    "speed_download": 0,
+                    "speed_upload": 1800000
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 2000000000,
+                    "speed_download": 0,
+                    "speed_upload": 0
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 2000000000,
+                    "speed_download": 0,
+                    "speed_upload": 0
+                  }
+                }
+              },
+              {
+                "size": 2000000000,
+                "additional": {
+                  "transfer": {
+                    "size_downloaded": 1000000000,
+                    "speed_download": 12000000,
+                    "speed_upload": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "sabnzbd",
+    "name": "SABnzbd",
+    "icon": "sabnzbd",
+    "options": {
+      "fields": [
+        "rate",
+        "queue",
+        "timeleft"
+      ],
+      "metricHistory": "sabnzbd.rate,sabnzbd.queue"
+    },
+    "steps": [
+      {
+        "queue": {
+          "queue": {
+            "speed": "12.3 M",
+            "noofslots": 5,
+            "timeleft": "00:03:10"
+          }
+        }
+      },
+      {
+        "queue": {
+          "queue": {
+            "speed": "25.6 M",
+            "noofslots": 4,
+            "timeleft": "00:02:15"
+          }
+        }
+      },
+      {
+        "queue": {
+          "queue": {
+            "speed": "18.4 M",
+            "noofslots": 2,
+            "timeleft": "00:01:30"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "bookorbit",
+    "name": "BookOrbit",
+    "icon": "bookorbit",
+    "options": {
+      "fields": [
+        "books",
+        "authors",
+        "series",
+        "storage"
+      ],
+      "metricHistory": "bookorbit.books,bookorbit.authors,bookorbit.storage"
+    },
+    "steps": [
+      {
+        "": {
+          "books": 1250,
+          "authors": 560,
+          "series": 130,
+          "storage": 6200000000,
+          "reading": 0,
+          "finished": 0
+        }
+      },
+      {
+        "": {
+          "books": 1270,
+          "authors": 570,
+          "series": 132,
+          "storage": 6500000000,
+          "reading": 0,
+          "finished": 0
+        }
+      },
+      {
+        "": {
+          "books": 1285,
+          "authors": 578,
+          "series": 134,
+          "storage": 6700000000,
+          "reading": 0,
+          "finished": 0
+        }
+      }
+    ]
+  }
+]

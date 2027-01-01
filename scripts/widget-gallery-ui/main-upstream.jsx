@@ -38,12 +38,20 @@ import Scrutiny from "widgets/scrutiny/component";
 import Checkmk from "widgets/checkmk/component";
 import Gitea from "widgets/gitea/component";
 
+import Caddy from "widgets/caddy/component";
+import Plex from "widgets/plex/component";
+import Jellyfin from "widgets/jellyfin/component";
+import Immich from "widgets/immich/component";
+import PhotoPrism from "widgets/photoprism/component";
+import Nextcloud from "widgets/nextcloud/component";
+import HomeAssistant from "widgets/homeassistant/component";
+
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
+const compact = { caddy: Caddy, plex: Plex, jellyfin: Jellyfin, immich: Immich, photoprism: PhotoPrism, nextcloud: Nextcloud, homeassistant: HomeAssistant,  netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
 globalThis.React = React;
 
 async function setup() {
@@ -62,7 +70,7 @@ async function setup() {
 
   function Card({ name, widgetData, group }) {
     const widget = { type: widgetData.type, service_name: name, service_group: group, index: 0,
-      url: "http://example.test", ...widgetData.options };
+      url: "http://example.test", ...widgetData.options, ...widgetData.upstreamOptions };
     const Compact = compact[widget.type];
     return <li className="service" data-name={name}>
       <div className="service-card transition-all mb-2 p-1 rounded-md font-medium text-theme-700 dark:text-theme-200 dark:hover:text-theme-300 bg-theme-100/20 hover:bg-theme-300/20 dark:bg-white/5 dark:hover:bg-white/10 relative overflow-clip shadow-md shadow-theme-900/10 dark:shadow-theme-900/20">
