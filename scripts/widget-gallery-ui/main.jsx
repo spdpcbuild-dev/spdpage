@@ -133,7 +133,7 @@ async function setup() {
   createRoot(document.querySelector("#root")).render(
     <I18nextProvider i18n={i18next}>
       <SettingsProvider initialSettings={{}}>
-        <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color" } }}>
+        <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color", hostCharts: "day", hostsEvery: 0 } }}>
           <SWRConfig value={{ fetcher: (url) => fetch(url).then((r) => r.json()), dedupingInterval: 1000, shouldRetryOnError: false }}>
             <main id="services">{Object.entries(groups).map(([group, names]) =>
               <ul className="fixture-group" key={group}>{names.map((name) => <Card key={name} name={name} group={group} widgetData={types[name]} />)}</ul>

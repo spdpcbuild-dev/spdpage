@@ -9,12 +9,15 @@ def metric(id, title, family, units, dimensions, **extra):
     return dict(id=id, title=title, family=family, context=id, units=units, dimensions=dimensions, **extra)
 cpu = metric("system.cpu", "CPU utilization", "cpu", "%", ["user", "system"])
 ram = metric("system.ram", "RAM usage", "memory", "MiB", ["used", "free"])
+traffic = metric("system.net", "Network traffic", "network", "kilobits/s", ["received", "sent"])
+traffic_key = key("@local", traffic["id"])
 cpu_key, ram_key, child_key = key("@local",cpu["id"]), key("@local",ram["id"]), key("demo-node",cpu["id"])
 hosts = [{"id":"@local","name":"Demo parent","state":"online"},{"id":"demo-node","name":"Demo child","state":"online"},
-         {"id":"offline","name":"Offline sample","state":"offline"}]
+         {"id":"demo-desktop","name":"Demo Windows desktop","state":"online"},
+         {"id":"demo-laptop","name":"Demo Windows laptop","state":"offline"}]
 catalog = [cpu,ram,metric("system.load","System load","load","load",["load1","load5","load15"]),
            metric("disk.space","Disk space","disk","GiB",["used","available"]),
-           metric("system.net","Network traffic","network","kilobits/s",["received","sent"]),
+           traffic,
            metric("sensors.temperature","Temperature","temperature","°C",["cpu"]),
            metric("apps.processes","Processes","processes","processes",["running"]),
            metric("custom.sample","Custom sample","custom","count",["sample"])]
@@ -46,11 +49,12 @@ h2=checkrow("b",name="Demo host B",state=1,last_check=C,plugin_output="Sample un
 s1=checkrow("s1",host_name="Demo host A",description="Filesystem",state=0,last_check=C,plugin_output="Sample OK")
 s2=checkrow("s2",host_name="Demo host A",description="Memory",state=1,last_check=C,plugin_output="Sample warning")
 TYPES = {
- "Netdata":{"type":"netdata","icon":"netdata","options":{"netdataHosts":json.dumps(["@local","demo-node"]),"netdataPeriod":3600,
-      "netdataReadings":json.dumps([cpu_key,ram_key,child_key]),"netdataCharts":json.dumps([cpu_key,child_key])},
+ "Netdata":{"type":"netdata","icon":"netdata","options":{"netdataHosts":json.dumps(["@local","demo-node"]),
+      "netdataReadings":json.dumps([cpu_key,ram_key,traffic_key,child_key]),"netdataCharts":json.dumps([cpu_key,traffic_key,child_key])},
       "compact":{"info":{"alarms":{"warning":2,"critical":1}}},"netdata":{"summary":{"cpu":22.4,"ram":48.8},"hosts":hosts,
         "catalog/@local":catalog,"series/@local/system.cpu":{**cpu,"points":cpu_points,"latest":{"user":17,"system":5.4}},
         "series/@local/system.ram":{**ram,"points":[[1798794000,7808,8192]],"latest":{"used":7808,"free":8192}},
+        "series/@local/system.net":{**traffic,"points":[[1798790400,145,-64],[1798792200,320,-102],[1798794000,210,-85]],"latest":{"received":210,"sent":-85}},
         "series/demo-node/system.cpu":{**cpu,"points":[[1798790400,24,7],[1798792200,13,4],[1798794000,15,6]],"latest":{"user":15,"system":6}}},
       "expected":["Monitored hosts","Monitorowane hosty"]},
  "Uptime Kuma":{"type":"uptimekuma","icon":"uptime-kuma","options":{"kumaChart":True,"kumaHistory":True},

@@ -1,0 +1,79 @@
+{
+  "captures": [
+    {
+      "file": "netdata-en-dark.webp",
+      "size": [
+        664,
+        1151
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\nMonitored hosts\nDemo parent\nOnline · Selected\nDemo child\nOnline · Selected\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\nDemo parent\nCPU utilization\n%\nuser\n17 %\nsystem\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem\nRAM usage\nMiB\nused\n7,808 MiB\nfree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nkilobits/s\nIncoming (RX)\n210 kilobits/s\nOutgoing (TX)\n85 kilobits/s\n64 – 320 kilobits/s\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)\nDemo child\nCPU utilization\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "netdata-en-light.webp",
+      "size": [
+        664,
+        1151
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\nMonitored hosts\nDemo parent\nOnline · Selected\nDemo child\nOnline · Selected\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\nDemo parent\nCPU utilization\n%\nuser\n17 %\nsystem\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem\nRAM usage\nMiB\nused\n7,808 MiB\nfree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nkilobits/s\nIncoming (RX)\n210 kilobits/s\nOutgoing (TX)\n85 kilobits/s\n64 – 320 kilobits/s\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)\nDemo child\nCPU utilization\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-light light"
+    },
+    {
+      "file": "netdata-pl-dark.webp",
+      "size": [
+        664,
+        1192
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22.4%\nCPU (lokalny)\n48.8%\nRAM (lokalny)\nMonitorowane hosty\nDemo parent\nOnline · Wybrane\nDemo child\nOnline · Wybrane\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\nDemo parent\nWykorzystanie procesora\n%\nuser\n17 %\nsystem\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem\nWykorzystanie pamięci RAM\nMiB\nused\n7808 MiB\nfree\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nkilobits/s\nRuch przychodzący (RX)\n210 kilobits/s\nRuch wychodzący (TX)\n85 kilobits/s\n64 – 320 kilobits/s\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)\nDemo child\nWykorzystanie procesora\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-dark dark"
+    },
+    {
+      "file": "netdata-pl-light.webp",
+      "size": [
+        664,
+        1192
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22.4%\nCPU (lokalny)\n48.8%\nRAM (lokalny)\nMonitorowane hosty\nDemo parent\nOnline · Wybrane\nDemo child\nOnline · Wybrane\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\nDemo parent\nWykorzystanie procesora\n%\nuser\n17 %\nsystem\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem\nWykorzystanie pamięci RAM\nMiB\nused\n7808 MiB\nfree\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nkilobits/s\nRuch przychodzący (RX)\n210 kilobits/s\nRuch wychodzący (TX)\n85 kilobits/s\n64 – 320 kilobits/s\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)\nDemo child\nWykorzystanie procesora\n%\nuser\n15 %\nsystem\n6 %\n4 – 24 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nuser\n●\nsystem",
+      "theme": "spdpage theme-slate scheme-light light"
+    }
+  ],
+  "routes": [
+    [
+      "Netdata",
+      "info"
+    ],
+    [
+      "Netdata",
+      "netdata/hosts"
+    ],
+    [
+      "Netdata",
+      "netdata/series/@local/system.cpu"
+    ],
+    [
+      "Netdata",
+      "netdata/series/@local/system.net"
+    ],
+    [
+      "Netdata",
+      "netdata/series/@local/system.ram"
+    ],
+    [
+      "Netdata",
+      "netdata/series/demo-node/system.cpu"
+    ],
+    [
+      "Netdata",
+      "netdata/summary"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "batch": "4",
+  "mobile_widget": null,
+  "widget": "netdata",
+  "settings_widget": null
+}
