@@ -1,0 +1,546 @@
+# SPDpage 1.0.8-dev — extended widget coverage audit
+**EN first / PL below.** Audited source tree `80fced1cf1b25ff08adabd344269d4134b63ff11` (commit `64238660501efa98b9ac79db0420a2802fe5b809`); the subsequent test-only correction `a6e1c404d9696894dbd2ff5b4ea475f29b32cf68` retains this catalog. This is a source inventory, not a live-service contract test. The audited snapshot contains **177** catalog entries, **18** explicit extended types including two aliases and **11** widgets with existing lists. The expansion work is staged separately while the owner deploys and accepts the initial 1.0.8-dev widget batch.
+
+## English
+
+### Scope and acceptance
+- Every entry in `src/spdpage/widget-options.json` is accounted for below. The third column is the exact set of declared compact field keys, not a claim that all data are present on every installation. A dash in compact fields means no declared compact field array, not necessarily no view. The endpoint column records literal declared mapping paths only; dynamic/generated/custom proxy mappings are not enumerated there.
+- **E** = dedicated extended implementation, confirmed via registration. **L** = existing independent list implementation (already configurable as extended). **P** = user-environment priority candidate; current compact mapping exists but detail contract must be validated. **C** = candidate pending endpoint/response/permissions validation. **U** = existing specialized/list/metric UI, improve rather than duplicate. **X** = generic or embedded widget with no stable standard API; layout-only improvements or intentional exception.
+- Known installed services justify priority, but installation does not prove a widget is currently configured. This public-facing audit intentionally includes no hostnames, addresses, credentials or private deployment inventory; current configured/unused status is unknown for the catalog as a whole. User-requested current UI work covers HBM, qBittorrent, Sonarr/Radarr/Lidarr, Seerr-family, Speedtest, PeaNUT, Netdata and Uptime Kuma. Do not equate others with uninstalled widgets.
+- Extend read-only. Only fixed allowlisted mappings/reused proxies; do not permit arbitrary URLs, broad tokens or mutation. Parameterize filters, validate returned shapes, never synthesize missing data or historical values. Keep compact layout unchanged by default, explicit independent detail switches, bounded row count, timestamps/units, actual-vs-estimated power labels, privacy-aware redaction, loading/empty/error states.
+- Add contract fixtures, permission/error/malformed-data tests, PL/EN and mobile/light-dark rendering, persistence and existing-layout regressions. Confirm actual endpoint/version and response before marking implemented. A static mapping proves the current request wiring, not that any proposed field/route exists upstream.
+- The preparation starts from 1.0.8-dev without changing the version. Do not merge to dev or refresh the published gallery until the owner accepts the initial image; later versioning follows the owner’s decision. Track deferred rows as explicit backlog rather than marking all 177 implemented.
+
+Dedicated registrations: `plex`, `jellyfin`, `emby`, `immich`, `photoprism`, `nextcloud`, `qbittorrent`, `speedtest`, `uptimekuma`, `peanut`, `netdata`, `portainer`, `sonarr`, `radarr`, `lidarr`, `seerr`, and the two runtime aliases `overseerr` and `jellyseerr` (the last two are not separate catalog entries). Existing own-list registrations: `battlenet`, `dozzle`, `gog`, `nintendo`, `psn`, `retroachievements`, `riot`, `rustdesk`, `steam`, `wargaming`, `xbox`. Thus the E table contains 16 distinct catalog entries, not 18.
+
+### Priority source references
+Current `src/widgets/<type>/widget.js` static endpoint mappings (dynamic paths handled by existing widget/proxy code):
+
+- **adguard**: `stats`.
+- **bazarr**: `movies, episodes`.
+- **beszel**: `admins/auth-with-password, collections/_superusers/auth-with-password, collections/systems/records?page=1&perPage=500&sort=%2Bcreated`.
+- **caddy**: `reverse_proxy/upstreams`.
+- **checkmk**: `domain-types/service/collections/all, domain-types/host/collections/all`.
+- **gitea**: `notifications?limit=1, repos/issues/search?type=issues&limit=1, repos/issues/search?type=pulls&limit=1, repos/search?limit=1`.
+- **hbm**: `widget/homepage`.
+- **homeassistant**: `dynamic / proxy`.
+- **jackett**: `indexers`.
+- **kavita**: `/`.
+- **maintainerr**: `dynamic / proxy`.
+- **mikrotik**: `system/resource, ip/dhcp-server/lease?.proplist=address`.
+- **netmap**: `monitoring/summary`.
+- **prowlarr**: `indexer, indexerstats`.
+- **scrutiny**: `summary, settings`.
+- **tautulli**: `get_activity`.
+
+
+### Implementation batches
+1. P0: validate and expand the named priority counterparts below using current mappings first, fixtures second; prove additions against actual API contracts before implementing new requests. Preserve existing HBM and monitoring layouts.
+2. P1: infrastructure/network and media/download families; common selectable metric-card + bounded table building blocks, no blanket exposure of raw payloads.
+3. P2: all remaining domain-specific candidates; verify official API version + scopes and prioritize actionable data over duplicating the upstream application.
+4. P3: improve existing list/metric experiences and document X exceptions; no extra framework for widgets with no independent data contract.
+
+### Full catalog
+
+#### Backup, storage & file services
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `backrest` | C | num_success_latest, num_failure_latest, num_success_30, num_plans, num_failure_30, bytes_added_30 | `GetSummaryDashboard` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `cloudflared` | C | status, origin_ip | `cfd_tunnel/{tunnelid}`, `cfd_tunnel/{tunnelid}/connections` | tunnel status/origin status; validate per-connector health and hide origin IP unless opted in |
+| `diskstation` | C | uptime, volumeAvailable, resources.cpu, resources.mem | `system_storage`, `system_info`, `utilization` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `duplicati` | C | jobs, stored, lastBackup, nextRun, running, warnings, errors | — | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `filebrowser` | C | available, used, total | `usage` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `hbm` | P | passed, warning, failed, alarms, hosts, queued, schedules | `widget/homepage` | existing outcome/host/queue/schedule totals; verify current summary, last runs by host/category and next scheduled runs; no backup/restore commands |
+| `kopia` | C | status, size, lastrun, nextrun | `api/v1/sources` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `openmediavault` | C | running, stopped, total, passed, failed, downloading | — | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `proxmoxbackupserver` | C | datastore_usage, failed_tasks_24h, cpu_usage, memory_usage | `status/datastore-usage`, `nodes/localhost/tasks`, `nodes/localhost/status` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `qnap` | C | cpuUsage, memUsage, systemTempC, poolUsage, volumeUsage | — | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `scrutiny` | P | passed, failed, unknown | `summary`, `settings` | device health summary; verify per-device SMART metrics, temperature and model; no serial numbers by default |
+| `syncthing` | C | connected, synced, errors, storage | `system/connections`, `db/completion`, `system/error` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `truenas` | C | load, uptime, alerts | `alert/list`, `system/info`, `pool`, `pool/dataset` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `unifi_drive` | C | total, used, available, status | `v2/storage` | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `unraid` | C | cpu, memoryPercent, memoryAvailable, memoryUsed, notifications, arrayFree, arrayUsedSpace, arrayUsedPercent, status, pool1UsedSpace, pool1FreeSpace, pool1UsedPercent, pool2UsedSpace, pool2FreeSpace, pool2UsedPercent, pool3UsedSpace, pool3FreeSpace, pool3UsedPercent, pool4UsedSpace, pool4FreeSpace, pool4UsedPercent | — | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+| `urbackup` | C | ok, errored, noRecent, totalUsed | — | Jobs, outcomes, timings, disk/share capacity, recent failures; no restore/delete controls. |
+
+#### Host, container & infrastructure monitoring
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `apcups` | C | status, load, bcharge, timeleft | — | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `arcane` | C | running, stopped, total, images, images_used, images_unused, image_updates | `environments/{env}/containers/counts`, `environments/{env}/images/counts`, `environments/{env}/image-updates/summary`, `agents/{env}/containers/counts`, `agents/{env}/images/counts`, `agents/{env}/images/updates/summary` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `argocd` | C | apps, synced, outOfSync, healthy, progressing, degraded, suspended, missing | `applications` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `beszel` | P | systems, up, name, status, updated, cpu, memory, disk, network, temp, load, gpu, uptime, services, updates, battery, agent | `admins/auth-with-password`, `collections/_superusers/auth-with-password`, `collections/systems/records?page=1&perPage=500&sort=%2Bcreated` | system status/CPU/RAM/disk/network/temperature from configured systems; multi-host selection; validate optional history API |
+| `checkmk` | P | serviceErrors, hostErrors | `domain-types/service/collections/all`, `domain-types/host/collections/all` | host/service collections with filters, problem states, per-host counts; do not broaden permissions |
+| `dockhand` | C | running, stopped, paused, total, cpu, memory, images, volumes, events_today, pending_updates, stacks | `dashboard/stats` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `dozzle` | L | running, stopped, unhealthy, updates, total | — | Reuse existing list architecture; do not duplicate the view. |
+| `glances` | U | — | — | expose existing selectable metric subviews instead of duplicate architecture; optional multi-metric layout |
+| `grafana` | C | dashboards, datasources, totalalerts, alertstriggered | `alerts`, `alertmanager/alertmanager/api/v2/alerts`, `alertmanager/grafana/api/v2/alerts`, `admin/stats` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `healthchecks` | C | status, last_ping | `checks` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `komodo` | C | total, running, stopped, unhealthy, unknown, down, servers, stacks, containers | `containers`, `stacks`, `servers` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `netdata` | E | warnings, criticals, cpu, ram | `info` | Maintain, regress, and add fields only when source is verified. |
+| `netmap` | P | total, online, offline, unhealthy, paused, latency | `monitoring/summary` | total/online/offline/paused/unhealthy/latency; verify bounded device list and name/IP redaction |
+| `peanut` | E | input_voltage, output_voltage, ups_load, ups_realpower, battery_charge, ups_status | `devices` | Maintain, regress, and add fields only when source is verified. |
+| `portainer` | E | running, stopped, total | `summary`, `endpoints/{env}/docker/containers/json`, `kubernetes/{env}/applications/count`, `kubernetes/{env}/services/count`, `kubernetes/{env}/namespaces/count` | Maintain, regress, and add fields only when source is verified. |
+| `prometheus` | C | targets_up, targets_down, targets_total | `targets?state=active` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `prometheusmetric` | X | — | `query` | user-configured PromQL expression; more panels only from explicitly configured queries |
+| `proxmox` | C | vms, lxc, resources.cpu, resources.mem | `cluster/resources` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `pterodactyl` | C | nodes, servers | `nodes?include=servers` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `pulse` | C | nodes, vms, lxcs | `api/resources`, `api/state/summary` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `uptimekuma` | E | up, down, pending, maintenance, unknown, uptime, incident | `status-page`, `status-page/heartbeat` | Maintain, regress, and add fields only when source is verified. |
+| `uptimerobot` | C | status, uptime, lastDown, downDuration, sitesUp, sitesDown | `getMonitors` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `watchtower` | C | containers_scanned, containers_updated, containers_failed | `v1/metrics` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `whatsupdocker` | C | monitoring, updates | `api/containers` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+| `zabbix` | C | unclassified, information, warning, average, high, disaster | `trigger.get` | Selectable hosts/services, health, resource utilization and capped event history; prefer returned metrics to speculative charts. |
+
+#### Networking, DNS, access & security
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `adguard` | P | queries, blocked, filtered, latency | `stats` | current stats payload; volume, blocking and latency breakdown; opt-in aggregate charts, no individual DNS query names |
+| `authentik` | C | users, loginsLast24H, failedLoginsLast24H, authorizationsLast24H | `core/users/?page_size=1`, `events/events/per_month/?action=login`, `events/events/per_month/?action=login_failed`, `events/events/volume/?actions=login&actions=login_failed&actions=authorize_application&history_days=1` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `caddy` | P | upstreams, requests, requests_failed | `reverse_proxy/upstreams` | upstream state, request/failure counters; use current mappings and verify per-route metrics before exposing |
+| `crowdsec` | C | alerts, bans | `alerts?limit=500&since=24h&with_decisions=false&include_capi=false`, `alerts?decision_type=ban&include_capi=false&has_active_decision=1&with_decisions=false` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `fritzbox` | C | connectionStatus, uptime, maxDown, maxUp, down, up, received, sent, externalIPAddress, externalIPv6Address, externalIPv6Prefix | — | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `gluetun` | C | public_ip, region, country, port_forwarded | `publicip/ip`, `openvpn/portforwarded`, `portforward` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `headscale` | C | name, address, last_seen, status | `node` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `mikrotik` | P | uptime, cpuLoad, memoryUsed, numberOfLeases | `system/resource`, `ip/dhcp-server/lease?.proplist=address` | uptime/CPU/RAM/DHCP count; verify interface counters and read-only RouterOS privileges before extension |
+| `netalertx` | C | total, connected, new_devices, down_alerts | `php/server/devices.php?action=getDevicesTotals`, `devices/totals` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `netbird` | C | online, users, login_expired | `peers`, `users` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `nextdns` | C | — | `analytics/status` | analytics status mapping only; other analytics call requires endpoint and permission validation |
+| `npm` | C | enabled, disabled, total | `nginx/proxy-hosts` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `omada` | C | connectedAp, activeUser, alerts, connectedGateways, connectedSwitches | `api/info` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `openwrt` | U | — | — | existing interface/system methods; aggregate selected methods safely, no RPC writes |
+| `opnsense` | C | cpu, memory, wanUpload, wanDownload | `diagnostics/activity/getActivity`, `diagnostics/traffic/interface` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `pangolin` | C | sites, resources, targets, traffic, in, out | `org/{org}/sites`, `org/{org}/resources?pageSize=200` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `pfsense` | C | load, memory, temp, wanStatus, wanIP, disk | `v1/status/system`, `v1/status/interface`, `v2/status/system`, `v2/status/interfaces?limit=0&offset=0` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `pihole` | C | queries, blocked, blocked_percent, gravity | — | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `rustdesk` | L | online, offline, devices, relay | — | Reuse existing list architecture; do not duplicate the view. |
+| `strelaysrv` | C | numActiveSessions, numConnections, dataRelayed, transferRate | `status` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `swagdashboard` | C | proxied, auth, outdated, banned | — | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `tailscale` | C | address, last_seen, expires, user, hostname, name, client_version, os, created, authorized, is_external, update_available, tags | `device` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `technitium` | C | totalQueries, totalNoError, totalServerFailure, totalNxDomain, totalRefused, totalAuthoritative, totalRecursive, totalCached, totalBlocked, totalDropped, totalClients | `dashboard/stats/get` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `traefik` | C | routers, services, middleware | `overview` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `unifi` | C | uptime, wan, lan, lan_users, lan_devices, wlan, wlan_users, wlan_devices | `stat/sites` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+| `wgeasy` | C | connected, enabled, disabled, total | `wireguard/client`, `client` | Status, throughput, interface/device summary and errors; redact addresses/identities by default, do not expose credentials or logs containing secrets. |
+
+#### Download and media automation
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `autobrr` | C | approvedPushes, rejectedPushes, filters, indexers | `release/stats`, `filters`, `release/indexers` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `bazarr` | P | missingEpisodes, missingMovies | `movies`, `episodes` | missing subtitle totals; request bounded wanted-title/language rows only after verifying unprojected response |
+| `deluge` | C | leech, download, seed, upload | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `develancacheui` | C | cachehitbytes, cachemissbytes | `DownloadStats/GetTotalDownloadStats` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `downloadstation` | C | leech, download, seed, upload | `list` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `fileflows` | C | queue, processing, processed, time | `api/status`, `webhook/fenrus` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `flood` | C | leech, download, seed, upload | `torrents` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `jackett` | P | configured, errored | `indexers` | indexer list and health/error status if present; never expose keys or tracker credentials |
+| `jdownloader` | C | downloadCount, downloadTotalBytes, downloadBytesRemaining, downloadSpeed | `/` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `lidarr` | E | wanted, missing, queued, artists | `artist`, `wanted/missing`, `queue/status`, `calendar` | Maintain, regress, and add fields only when source is verified. |
+| `maintainerr` | P | itemsHandled, episodesHandled, moviesHandled, showsHandled, seasonsHandled, reclaimable, movieReclaimable, showReclaimable, totalCapacity | — | handled/reclaimable totals; verify item and rule summary available read-only, no deletion/cleanup controls |
+| `medusa` | C | wanted, queued, series | `?cmd=shows.stats`, `?cmd=future` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `mylar` | C | series, issues, wanted | `getIndex`, `seriesjsonListing`, `getWanted` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `nzbget` | C | rate, remaining, downloaded | `status` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `prowlarr` | P | numberOfGrabs, numberOfQueries, numberOfFailGrabs, numberOfFailQueries | `indexer`, `indexerstats` | queries/grabs/failures; validate per-indexer statistics and bounded history without search terms |
+| `pyload` | C | speed, active, queue, total | `statusServer` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `qbittorrent` | E | leech, complete, seed, download, upload | `torrents/info` | Maintain, regress, and add fields only when source is verified. |
+| `qui` | C | leech, download, seed, upload, total, errored, ratio, freeSpace | `instances/{instance}/torrents?limit=1`, `torrents/cross-instance?limit=1` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `radarr` | E | wanted, missing, queued, movies | `movie`, `queue/status`, `queue/details`, `calendar` | Maintain, regress, and add fields only when source is verified. |
+| `readarr` | C | wanted, queued, books | `book`, `queue/status`, `wanted/missing`, `calendar` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `rutorrent` | C | active, upload, download | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `sabnzbd` | C | rate, queue, timeleft | `queue` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `slskd` | C | slskStatus, updateStatus, downloads, uploads, sharedFiles | `application`, `transfers/downloads`, `transfers/uploads` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `sonarr` | E | wanted, missing, queued, series | `series`, `queue`, `wanted/missing`, `queue/details`, `calendar` | Maintain, regress, and add fields only when source is verified. |
+| `sportarr` | C | wanted, queued, leagues | `wanted/missing`, `queue`, `leagues` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `tdarr` | C | queue, processed, errored, saved | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `transmission` | C | leech, download, seed, upload | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `unmanic` | C | active_workers, total_workers, records_total | `workers/status`, `pending/tasks` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+
+#### Libraries, streams & media requests
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `atsumeru` | C | series, archives, chapters, categories | `info` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `audiobookshelf` | C | podcasts, podcastsDuration, books, booksDuration | `libraries` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `booklore` | C | libraries, books, reading, finished | — | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `bookorbit` | C | books, authors, series, storage, reading, finished | — | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `calibreweb` | C | books, authors, categories, series | `opds/stats` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `channelsdvrserver` | C | shows, recordings, scheduled, passes | `dvr` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `dispatcharr` | C | channels, streams | `api/accounts/token/`, `api/channels/channels/`, `proxy/ts/status` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `emby` | E | movies, series, episodes, songs | `Sessions`, `Items/Counts`, `Sessions/{sessionId}/Playing/Unpause`, `Sessions/{sessionId}/Playing/Pause` | Maintain, regress, and add fields only when source is verified. |
+| `hdhomerun` | C | channels, hd, tunerCount, channelNumber, channelNetwork, signalStrength, signalQuality, symbolQuality, networkRate, clientIP | `lineup.json`, `status.json` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `immich` | E | users, photos, videos, storage | `server-info/version`, `server-info/statistics`, `server-info/stats`, `server/version`, `server/statistics` | Maintain, regress, and add fields only when source is verified. |
+| `jellyfin` | E | movies, series, episodes, songs, albums | `emby/Sessions?api_key={key}`, `emby/Items/Counts?api_key={key}`, `emby/Sessions/{sessionId}/Playing/Unpause?api_key={key}`, `emby/Sessions/{sessionId}/Playing/Pause?api_key={key}`, `Sessions`, `Items/Counts`, `Sessions/{sessionId}/Playing/Unpause`, `Sessions/{sessionId}/Playing/Pause` | Maintain, regress, and add fields only when source is verified. |
+| `jellystat` | C | songs, movies, episodes, other | `stats/getViewsByLibraryType` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `kavita` | P | seriesCount, totalFiles | `/` | series/file totals; verify library-level read-only listing, cover/progress only opt-in |
+| `komga` | C | libraries, series, books | `libraries`, `series`, `series/list`, `books`, `books/list` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `navidrome` | C | — | `getNowPlaying` | now playing payload; cap streams, display progress only if field present; catalog counts need validation |
+| `ombi` | C | pending, approved, available | `Request/count` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `photoprism` | E | albums, photos, videos, people, favorites, review, places, countries, live, folders, archived | — | Maintain, regress, and add fields only when source is verified. |
+| `plex` | E | streams, albums, movies, tv | `/` | Maintain, regress, and add fields only when source is verified. |
+| `romm` | C | platforms, totalRoms, saves, states, screenshots, totalfilesize | `stats` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `seerr` | E | pending, approved, available, completed, processing, issues | `request/count`, `issue/count` | Maintain, regress, and add fields only when source is verified. |
+| `stash` | C | scenes, scenesPlayed, playCount, playDuration, sceneSize, sceneDuration, images, imageSize, galleries, performers, studios, movies, tags, oCount | `graphql` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `suwayomi` | C | download, nondownload, read, unread, downloadedread, downloadedunread, nondownloadedread, nondownloadedunread | — | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `tautulli` | P | — | `get_activity` | current activity streams from get_activity; selectable stream properties, transcode and quality; validate history route separately |
+| `tracearr` | C | streams, transcodes, directplay, bitrate | `streams` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `tubearchivist` | C | downloads, videos, channels, playlists | `stats/download`, `stats/video`, `stats/channel`, `stats/playlist` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `xteve` | C | streams_all, streams_active, streams_xepg | — | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+| `yourspotify` | C | songs, time, artists | `songs_per`, `time_per`, `different_artists_per` | Selectable counts, activity, active streams, progress and recent items when returned; hide usernames/titles where appropriate. |
+
+#### Automation, sensors, power & printing
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `esphome` | C | total, online, offline, offline_alt, unknown | — | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `evcc` | C | pv_power, grid_power, home_power, charge_power | `state` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `frigate` | C | cameras, uptime, version | — | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `homeassistant` | P | people_home, lights_on, switches_on | — | domain/entity state summaries; explicit entity selection; no person tracking or control actions |
+| `homebridge` | C | updates, child_bridges | `/` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `moonraker` | C | printer_state, print_status, print_progress, layers | `print_stats`, `display_status`, `webhooks` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `octoprint` | C | printer_state, temp_tool, temp_bed, job_completion | `printer`, `job` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `opendtu` | C | yieldDay, relativePower, absolutePower, limit | — | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `spoolman` | U | — | `spool` | existing spool mapping; bounded remaining-weight/material rows where returned |
+
+#### Development, projects & messaging
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `azuredevops` | C | result, status, totalPrs, myPrs, approved | `git/repositories/{repositoryId}/pullrequests`, `build/Builds?branchName={branchName}&definitions={definitionId}` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `gitea` | P | repositories, notifications, issues, pulls | `notifications?limit=1`, `repos/issues/search?type=issues&limit=1`, `repos/issues/search?type=pulls&limit=1`, `repos/search?limit=1` | repository/issue/PR/notification summaries; recent items after response and scope validation |
+| `gitlab` | C | groups, issues, merges, projects | `users/{user_id}/associations_count` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `gotify` | C | apps, clients, messages | `application`, `client`, `message` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `karakeep` | C | bookmarks, favorites, archived, highlights, lists, tags | `users/me/stats` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `linkwarden` | C | links, collections, tags | `collections`, `tags` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `mailcow` | C | domains, mailboxes, mails, storage | `domain/all` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `ntfy` | C | title, message, priority, lastReceived, tags | `{topic}/json?poll=1&since=latest` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `trilium` | C | version, notesCount, dbSize | `metrics?format=json` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+| `vikunja` | C | projects, tasks7d, tasksOverdue, tasksInProgress | `projects`, `tasks/all?filter=done%3Dfalse&sort_by=due_date`, `tasks?filter=done%3Dfalse&sort_by=due_date` | Repository/build/issue status, workload counts, recent records and filters where supported; no merge/submit/send/write operations. |
+
+#### Games & social
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `battlenet` | L | level, itemLevel, achievements, mythic, paragon, rift, elites, monsters, heroes, season, acts, league, matches, seasonMatches, points | — | Reuse existing list architecture; do not duplicate the view. |
+| `gamedig` | C | status, name, map, currentPlayers, players, maxPlayers, bots, ping | — | Selectable stats, rankings, recent activity and bounded game/friend lists; no scraping private profiles or sensitive account details. |
+| `gog` | L | games, played, achievements | — | Reuse existing list architecture; do not duplicate the view. |
+| `mastodon` | C | user_count, status_count, domain_count | `instance` | Selectable stats, rankings, recent activity and bounded game/friend lists; no scraping private profiles or sensitive account details. |
+| `minecraft` | C | players, version, status, latency | — | Selectable stats, rankings, recent activity and bounded game/friend lists; no scraping private profiles or sensitive account details. |
+| `nintendo` | L | played, first, since | — | Reuse existing list architecture; do not duplicate the view. |
+| `psn` | L | level, progress, platinum, gold, silver, bronze, trophies, plus, friends | — | Reuse existing list architecture; do not duplicate the view. |
+| `retroachievements` | L | points, rank, mastered, beaten, softcore, truePoints | — | Reuse existing list architecture; do not duplicate the view. |
+| `riot` | L | rank, lp, winRate, level, matches, flex | — | Reuse existing list architecture; do not duplicate the view. |
+| `steam` | L | level, progress, games, played, lately, friends | — | Reuse existing list architecture; do not duplicate the view. |
+| `wargaming` | L | battles, wins, damage, rating, frags, survived | — | Reuse existing list architecture; do not duplicate the view. |
+| `xbox` | L | score, achievements, games, friendsOnline | — | Reuse existing list architecture; do not duplicate the view. |
+
+#### Finance, household & knowledge
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `coinmarketcap` | U | — | `v1/cryptocurrency/quotes/latest` | existing quote mapping; selected symbols, aggregate comparison; no order/trade integration |
+| `firefly` | C | networth, budget | `v1/summary/basic`, `v1/available-budgets` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `ghostfolio` | C | gross_percent_today, gross_percent_1y, gross_percent_max, net_worth | `v2/portfolio/performance?range=1d`, `v2/portfolio/performance?range=1y`, `v2/portfolio/performance?range=max`, `v1/user` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `homebox` | C | items, totalWithWarranty, locations, labels, users, totalValue | — | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `lubelogger` | C | vehicles, serviceRecords, reminders | `vehicle/info` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `mealie` | C | recipes, users, categories, tags | `groups/statistics`, `households/statistics` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `paperlessngx` | C | total, inbox | `statistics/?format=json` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `plantit` | C | events, plants, photos, species | `stats` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `sparkyfitness` | C | eaten, burned, remaining, steps | `api/dashboard/stats` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `stocks` | U | — | `v1/quote`, `v1/stock/market-status` | existing quotes/status; configurable capped watchlist; historical data requires provider validation |
+| `tandoor` | C | users, recipes, keywords | `space`, `keyword` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+| `wallos` | C | activeSubscriptions, nextRenewingSubscription, previousMonthlyCost, thisMonthlyCost, nextMonthlyCost | `subscriptions/get_monthly_cost.php`, `subscriptions/get_subscriptions.php` | Opt-in aggregates, trends, due dates or bounded lists if permitted; never show financial/personal item data without clear choice. |
+
+#### Utilities, custom data & content
+
+| Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
+|---|---|---|---|---|
+| `calendar` | U | — | — | already calendar/list based; display configured events/range only, do not expose new private calendars |
+| `changedetectionio` | C | diffsDetected, totalObserved | `watch` | Enrich existing payload or configuration only, with bounded lists and explicit privacy controls; no arbitrary server-side endpoints. |
+| `customapi` | X | — | — | the user already defines mappings; allow layout and bounded rows only, not automatic endpoint discovery |
+| `feed` | U | — | — | already list-oriented; capped rows and age filters from existing feed, no full-content mirroring |
+| `freshrss` | C | subscriptions, unread | `/` | Enrich existing payload or configuration only, with bounded lists and explicit privacy controls; no arbitrary server-side endpoints. |
+| `gatus` | C | up, down, uptime | `api/v1/endpoints/statuses` | Enrich existing payload or configuration only, with bounded lists and explicit privacy controls; no arbitrary server-side endpoints. |
+| `iframe` | X | — | — | already embeds arbitrary content, no data contract; no extended reader |
+| `miniflux` | C | unread, read | `feeds/counters` | Enrich existing payload or configuration only, with bounded lists and explicit privacy controls; no arbitrary server-side endpoints. |
+| `mjpeg` | X | — | — | camera embed, not a stats API; no extended reader or recording |
+| `myspeed` | C | ping, download, upload | `speedtests?limit=1` | Enrich existing payload or configuration only, with bounded lists and explicit privacy controls; no arbitrary server-side endpoints. |
+| `nextcloud` | E | cpuload, memoryusage, freespace, activeusers, numfiles, numshares, users, activenow, sharelinks, openlinks, dbsize, newversion, appupdates | `ocs/v2.php/apps/serverinfo/api/v1/info?format=json`, `ocs/v2.php/apps/serverinfo/api/v1/info?format=json&skipApps=false&skipUpdate=false` | Maintain, regress, and add fields only when source is verified. |
+| `speedtest` | E | download, upload, ping | `speedtest/latest`, `v1/results/latest` | Maintain, regress, and add fields only when source is verified. |
+
+
+## Polski
+
+### Zakres i kryteria odbioru
+- Uwzględniono wszystkie **177** wpisy katalogu. Klucze pól w tabeli pochodzą z rzeczywistej konfiguracji kompaktowej; brak zadeklarowanego pola nie oznacza braku widoku. Kolumna endpointów obejmuje wyłącznie statyczne mapowania; dynamiczne i niestandardowe proxy nie są w niej rozwijane. W kodzie jest **18** typów rozszerzonych (w tym aliasy) i **11** widgetów z własną listą.
+- **E** = rozszerzenie zarejestrowane w kodzie. **L** = własna lista (już obsługiwany tryb rozszerzony). **P** = priorytet użytkownika; istniejące mapowanie kompaktowe, szczegóły wymagają weryfikacji. **C** = kandydat wymagający potwierdzenia endpointu, odpowiedzi i uprawnień. **U** = istniejący specjalny widok/lista/metryki, rozwijać bez dublowania. **X** = dowolne dane/osadzenie bez typowego kontraktu API; tylko układ lub świadomy wyjątek.
+- Instalacja aplikacji nie potwierdza konfiguracji widgetu. W audycie publicznym celowo brak nazw hostów, adresów, kluczy i prywatnej inwentaryzacji. Stan używany/nieużywany dla całego katalogu nie jest potwierdzony. Dotychczasowe poprawki obejmują HBM, qBittorrent, Sonarr/Radarr/Lidarr, odmiany Seerr, Speedtest, PeaNUT, Netdata oraz Uptime Kuma.
+- Tylko odczyt; stałe dozwolone mapowania, aktualne proxy, walidacja odpowiedzi i parametrów. Bez dowolnego dostępu do URL i operacji zapisu. Brak danych nie może tworzyć fikcyjnych wartości/historii. Domyślne kompaktowe widoki bez zmian, niezależne przełączniki szczegółów, limit wierszy, jednostki, znaczniki czasu, rozróżnienie mocy mierzonej i szacowanej, anonimizacja, stany ładowania/braku/błędu.
+- Testy kontraktów na danych przykładowych, uprawnień i błędów, oba języki, telefon/desktop, motywy jasny/ciemny, zachowanie konfiguracji i regresja układu. Przed potwierdzeniem wdrożenia weryfikować API i rzeczywiste odpowiedzi.
+- Wersja pozostaje 1.0.8-dev; obraz dopiero po CI integracji. Nie oznaczać wszystkich 177 widgetów jako rozszerzonych przed zakończeniem prac.
+
+Jawne rejestracje rozszerzeń: `plex`, `jellyfin`, `emby`, `immich`, `photoprism`, `nextcloud`, `qbittorrent`, `speedtest`, `uptimekuma`, `peanut`, `netdata`, `portainer`, `sonarr`, `radarr`, `lidarr`, `seerr` oraz aliasy uruchomieniowe `overseerr` i `jellyseerr` (dwa ostatnie nie stanowią osobnych wpisów w katalogu). Własne listy: `battlenet`, `dozzle`, `gog`, `nintendo`, `psn`, `retroachievements`, `riot`, `rustdesk`, `steam`, `wargaming`, `xbox`. Dlatego stan E obejmuje 16 odrębnych wpisów katalogowych.
+
+### Priorytetowe mapowania źródłowe
+
+- **adguard**: `stats`.
+- **bazarr**: `movies, episodes`.
+- **beszel**: `admins/auth-with-password, collections/_superusers/auth-with-password, collections/systems/records?page=1&perPage=500&sort=%2Bcreated`.
+- **caddy**: `reverse_proxy/upstreams`.
+- **checkmk**: `domain-types/service/collections/all, domain-types/host/collections/all`.
+- **gitea**: `notifications?limit=1, repos/issues/search?type=issues&limit=1, repos/issues/search?type=pulls&limit=1, repos/search?limit=1`.
+- **hbm**: `widget/homepage`.
+- **homeassistant**: `dynamic / proxy`.
+- **jackett**: `indexers`.
+- **kavita**: `/`.
+- **maintainerr**: `dynamic / proxy`.
+- **mikrotik**: `system/resource, ip/dhcp-server/lease?.proplist=address`.
+- **netmap**: `monitoring/summary`.
+- **prowlarr**: `indexer, indexerstats`.
+- **scrutiny**: `summary, settings`.
+- **tautulli**: `get_activity`.
+
+### Partie wdrożeniowe
+1. P0: priorytetowe aplikacje, najpierw aktualne mapowania i testy ich odpowiedzi, nowe zapytania dopiero po potwierdzeniu kontraktu.
+2. P1: infrastruktura/sieć i media/pobieranie, wspólne kafelki metryk i ograniczone tabele; bez eksponowania surowych danych.
+3. P2: pozostali kandydaci według domen; zweryfikować wersję i uprawnienia, wybierać użyteczne dane zamiast kopiować całą aplikację.
+4. P3: rozwój istniejących list/specjalnych metryk oraz udokumentowanie wyjątków X.
+
+### Pełny katalog
+
+#### Kopie zapasowe, dyski i pliki
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `backrest` | C | num_success_latest, num_failure_latest, num_success_30, num_plans, num_failure_30, bytes_added_30 | `GetSummaryDashboard` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `cloudflared` | C | status, origin_ip | `cfd_tunnel/{tunnelid}`, `cfd_tunnel/{tunnelid}/connections` | stan tunelu/origin; zweryfikuj stan konektorów, ukryj adres origin bez zgody |
+| `diskstation` | C | uptime, volumeAvailable, resources.cpu, resources.mem | `system_storage`, `system_info`, `utilization` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `duplicati` | C | jobs, stored, lastBackup, nextRun, running, warnings, errors | — | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `filebrowser` | C | available, used, total | `usage` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `hbm` | P | passed, warning, failed, alarms, hosts, queued, schedules | `widget/homepage` | wyniki/hosty/kolejka/harmonogram; zweryfikuj aktualne podsumowanie, ostatnie zadania per host/kategoria, następne terminy; bez uruchamiania backupu/restore |
+| `kopia` | C | status, size, lastrun, nextrun | `api/v1/sources` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `openmediavault` | C | running, stopped, total, passed, failed, downloading | — | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `proxmoxbackupserver` | C | datastore_usage, failed_tasks_24h, cpu_usage, memory_usage | `status/datastore-usage`, `nodes/localhost/tasks`, `nodes/localhost/status` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `qnap` | C | cpuUsage, memUsage, systemTempC, poolUsage, volumeUsage | — | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `scrutiny` | P | passed, failed, unknown | `summary`, `settings` | podsumowanie kondycji dysków; zweryfikuj SMART, temperaturę, model; domyślnie bez numerów seryjnych |
+| `syncthing` | C | connected, synced, errors, storage | `system/connections`, `db/completion`, `system/error` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `truenas` | C | load, uptime, alerts | `alert/list`, `system/info`, `pool`, `pool/dataset` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `unifi_drive` | C | total, used, available, status | `v2/storage` | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `unraid` | C | cpu, memoryPercent, memoryAvailable, memoryUsed, notifications, arrayFree, arrayUsedSpace, arrayUsedPercent, status, pool1UsedSpace, pool1FreeSpace, pool1UsedPercent, pool2UsedSpace, pool2FreeSpace, pool2UsedPercent, pool3UsedSpace, pool3FreeSpace, pool3UsedPercent, pool4UsedSpace, pool4FreeSpace, pool4UsedPercent | — | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+| `urbackup` | C | ok, errored, noRecent, totalUsed | — | Zadania, wyniki, czasy, pojemność dysków i udziałów, ostatnie błędy; bez przywracania/usuwania. |
+
+#### Monitoring hostów, kontenerów i infrastruktury
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `apcups` | C | status, load, bcharge, timeleft | — | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `arcane` | C | running, stopped, total, images, images_used, images_unused, image_updates | `environments/{env}/containers/counts`, `environments/{env}/images/counts`, `environments/{env}/image-updates/summary`, `agents/{env}/containers/counts`, `agents/{env}/images/counts`, `agents/{env}/images/updates/summary` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `argocd` | C | apps, synced, outOfSync, healthy, progressing, degraded, suspended, missing | `applications` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `beszel` | P | systems, up, name, status, updated, cpu, memory, disk, network, temp, load, gpu, uptime, services, updates, battery, agent | `admins/auth-with-password`, `collections/_superusers/auth-with-password`, `collections/systems/records?page=1&perPage=500&sort=%2Bcreated` | stan/CPU/RAM/dysk/sieć/temperatura z systemów; wielokrotny wybór hostów; weryfikacja opcjonalnego API historii |
+| `checkmk` | P | serviceErrors, hostErrors | `domain-types/service/collections/all`, `domain-types/host/collections/all` | kolekcje hostów/usług z filtrami, stany problemów, liczniki per host; bez rozszerzania uprawnień |
+| `dockhand` | C | running, stopped, paused, total, cpu, memory, images, volumes, events_today, pending_updates, stacks | `dashboard/stats` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `dozzle` | L | running, stopped, unhealthy, updates, total | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `glances` | U | — | — | udostępnij istniejące podwidoki metryk zamiast dublowania architektury; opcjonalny układ wielu metryk |
+| `grafana` | C | dashboards, datasources, totalalerts, alertstriggered | `alerts`, `alertmanager/alertmanager/api/v2/alerts`, `alertmanager/grafana/api/v2/alerts`, `admin/stats` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `healthchecks` | C | status, last_ping | `checks` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `komodo` | C | total, running, stopped, unhealthy, unknown, down, servers, stacks, containers | `containers`, `stacks`, `servers` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `netdata` | E | warnings, criticals, cpu, ram | `info` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `netmap` | P | total, online, offline, unhealthy, paused, latency | `monitoring/summary` | liczniki urządzeń, stany/opóźnienia; zweryfikuj ograniczoną listę i anonimizację nazw/IP |
+| `peanut` | E | input_voltage, output_voltage, ups_load, ups_realpower, battery_charge, ups_status | `devices` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `portainer` | E | running, stopped, total | `summary`, `endpoints/{env}/docker/containers/json`, `kubernetes/{env}/applications/count`, `kubernetes/{env}/services/count`, `kubernetes/{env}/namespaces/count` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `prometheus` | C | targets_up, targets_down, targets_total | `targets?state=active` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `prometheusmetric` | X | — | `query` | wyrażenie PromQL konfigurowane ręcznie; dodatkowe panele tylko dla jawnych zapytań |
+| `proxmox` | C | vms, lxc, resources.cpu, resources.mem | `cluster/resources` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `pterodactyl` | C | nodes, servers | `nodes?include=servers` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `pulse` | C | nodes, vms, lxcs | `api/resources`, `api/state/summary` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `uptimekuma` | E | up, down, pending, maintenance, unknown, uptime, incident | `status-page`, `status-page/heartbeat` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `uptimerobot` | C | status, uptime, lastDown, downDuration, sitesUp, sitesDown | `getMonitors` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `watchtower` | C | containers_scanned, containers_updated, containers_failed | `v1/metrics` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `whatsupdocker` | C | monitoring, updates | `api/containers` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+| `zabbix` | C | unclassified, information, warning, average, high, disaster | `trigger.get` | Wybieralne hosty/usługi, stan, zasoby i ograniczona historia; tylko rzeczywiste dane do wykresów. |
+
+#### Sieć, DNS, dostęp i bezpieczeństwo
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `adguard` | P | queries, blocked, filtered, latency | `stats` | bieżące statystyki: liczba zapytań, blokady, opóźnienie; opcjonalne agregaty, bez nazw pojedynczych zapytań |
+| `authentik` | C | users, loginsLast24H, failedLoginsLast24H, authorizationsLast24H | `core/users/?page_size=1`, `events/events/per_month/?action=login`, `events/events/per_month/?action=login_failed`, `events/events/volume/?actions=login&actions=login_failed&actions=authorize_application&history_days=1` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `caddy` | P | upstreams, requests, requests_failed | `reverse_proxy/upstreams` | stan upstreamów, liczniki żądań/błędów; użyj istniejących mapowań, zweryfikuj metryki per reguła |
+| `crowdsec` | C | alerts, bans | `alerts?limit=500&since=24h&with_decisions=false&include_capi=false`, `alerts?decision_type=ban&include_capi=false&has_active_decision=1&with_decisions=false` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `fritzbox` | C | connectionStatus, uptime, maxDown, maxUp, down, up, received, sent, externalIPAddress, externalIPv6Address, externalIPv6Prefix | — | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `gluetun` | C | public_ip, region, country, port_forwarded | `publicip/ip`, `openvpn/portforwarded`, `portforward` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `headscale` | C | name, address, last_seen, status | `node` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `mikrotik` | P | uptime, cpuLoad, memoryUsed, numberOfLeases | `system/resource`, `ip/dhcp-server/lease?.proplist=address` | uptime/CPU/RAM/liczba dzierżaw; zweryfikuj liczniki interfejsów i uprawnienia RouterOS tylko do odczytu |
+| `netalertx` | C | total, connected, new_devices, down_alerts | `php/server/devices.php?action=getDevicesTotals`, `devices/totals` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `netbird` | C | online, users, login_expired | `peers`, `users` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `nextdns` | C | — | `analytics/status` | mapowanie statusu analityki; inne dane analityczne wymagają weryfikacji endpointu i uprawnień |
+| `npm` | C | enabled, disabled, total | `nginx/proxy-hosts` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `omada` | C | connectedAp, activeUser, alerts, connectedGateways, connectedSwitches | `api/info` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `openwrt` | U | — | — | istniejące metody interfejsu/systemu; bezpieczna agregacja wybranych metod, bez zapisu RPC |
+| `opnsense` | C | cpu, memory, wanUpload, wanDownload | `diagnostics/activity/getActivity`, `diagnostics/traffic/interface` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `pangolin` | C | sites, resources, targets, traffic, in, out | `org/{org}/sites`, `org/{org}/resources?pageSize=200` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `pfsense` | C | load, memory, temp, wanStatus, wanIP, disk | `v1/status/system`, `v1/status/interface`, `v2/status/system`, `v2/status/interfaces?limit=0&offset=0` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `pihole` | C | queries, blocked, blocked_percent, gravity | — | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `rustdesk` | L | online, offline, devices, relay | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `strelaysrv` | C | numActiveSessions, numConnections, dataRelayed, transferRate | `status` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `swagdashboard` | C | proxied, auth, outdated, banned | — | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `tailscale` | C | address, last_seen, expires, user, hostname, name, client_version, os, created, authorized, is_external, update_available, tags | `device` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `technitium` | C | totalQueries, totalNoError, totalServerFailure, totalNxDomain, totalRefused, totalAuthoritative, totalRecursive, totalCached, totalBlocked, totalDropped, totalClients | `dashboard/stats/get` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `traefik` | C | routers, services, middleware | `overview` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `unifi` | C | uptime, wan, lan, lan_users, lan_devices, wlan, wlan_users, wlan_devices | `stat/sites` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+| `wgeasy` | C | connected, enabled, disabled, total | `wireguard/client`, `client` | Stan, transfer, interfejsy/urządzenia i błędy; domyślnie ukryj adresy/tożsamości, bez danych logowania i poufnych logów. |
+
+#### Pobieranie i automatyzacja multimediów
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `autobrr` | C | approvedPushes, rejectedPushes, filters, indexers | `release/stats`, `filters`, `release/indexers` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `bazarr` | P | missingEpisodes, missingMovies | `movies`, `episodes` | liczba braków napisów; ograniczona lista tytułów/języków dopiero po weryfikacji pełnej odpowiedzi |
+| `deluge` | C | leech, download, seed, upload | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `develancacheui` | C | cachehitbytes, cachemissbytes | `DownloadStats/GetTotalDownloadStats` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `downloadstation` | C | leech, download, seed, upload | `list` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `fileflows` | C | queue, processing, processed, time | `api/status`, `webhook/fenrus` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `flood` | C | leech, download, seed, upload | `torrents` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `jackett` | P | configured, errored | `indexers` | listę indekserów i status/błąd jeśli dostępny; bez kluczy i danych logowania trackerów |
+| `jdownloader` | C | downloadCount, downloadTotalBytes, downloadBytesRemaining, downloadSpeed | `/` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `lidarr` | E | wanted, missing, queued, artists | `artist`, `wanted/missing`, `queue/status`, `calendar` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `maintainerr` | P | itemsHandled, episodesHandled, moviesHandled, showsHandled, seasonsHandled, reclaimable, movieReclaimable, showReclaimable, totalCapacity | — | liczniki przetworzenia/miejsca do odzyskania; zweryfikuj listę pozycji/reguł tylko do odczytu, bez usuwania |
+| `medusa` | C | wanted, queued, series | `?cmd=shows.stats`, `?cmd=future` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `mylar` | C | series, issues, wanted | `getIndex`, `seriesjsonListing`, `getWanted` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `nzbget` | C | rate, remaining, downloaded | `status` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `prowlarr` | P | numberOfGrabs, numberOfQueries, numberOfFailGrabs, numberOfFailQueries | `indexer`, `indexerstats` | zapytania/pobrania/błędy; zweryfikuj statystyki per indekser i ograniczoną historię bez fraz wyszukiwania |
+| `pyload` | C | speed, active, queue, total | `statusServer` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `qbittorrent` | E | leech, complete, seed, download, upload | `torrents/info` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `qui` | C | leech, download, seed, upload, total, errored, ratio, freeSpace | `instances/{instance}/torrents?limit=1`, `torrents/cross-instance?limit=1` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `radarr` | E | wanted, missing, queued, movies | `movie`, `queue/status`, `queue/details`, `calendar` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `readarr` | C | wanted, queued, books | `book`, `queue/status`, `wanted/missing`, `calendar` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `rutorrent` | C | active, upload, download | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `sabnzbd` | C | rate, queue, timeleft | `queue` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `slskd` | C | slskStatus, updateStatus, downloads, uploads, sharedFiles | `application`, `transfers/downloads`, `transfers/uploads` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `sonarr` | E | wanted, missing, queued, series | `series`, `queue`, `wanted/missing`, `queue/details`, `calendar` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `sportarr` | C | wanted, queued, leagues | `wanted/missing`, `queue`, `leagues` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `tdarr` | C | queue, processed, errored, saved | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `transmission` | C | leech, download, seed, upload | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `unmanic` | C | active_workers, total_workers, records_total | `workers/status`, `pending/tasks` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+
+#### Biblioteki, transmisje i zamówienia multimediów
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `atsumeru` | C | series, archives, chapters, categories | `info` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `audiobookshelf` | C | podcasts, podcastsDuration, books, booksDuration | `libraries` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `booklore` | C | libraries, books, reading, finished | — | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `bookorbit` | C | books, authors, series, storage, reading, finished | — | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `calibreweb` | C | books, authors, categories, series | `opds/stats` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `channelsdvrserver` | C | shows, recordings, scheduled, passes | `dvr` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `dispatcharr` | C | channels, streams | `api/accounts/token/`, `api/channels/channels/`, `proxy/ts/status` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `emby` | E | movies, series, episodes, songs | `Sessions`, `Items/Counts`, `Sessions/{sessionId}/Playing/Unpause`, `Sessions/{sessionId}/Playing/Pause` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `hdhomerun` | C | channels, hd, tunerCount, channelNumber, channelNetwork, signalStrength, signalQuality, symbolQuality, networkRate, clientIP | `lineup.json`, `status.json` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `immich` | E | users, photos, videos, storage | `server-info/version`, `server-info/statistics`, `server-info/stats`, `server/version`, `server/statistics` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `jellyfin` | E | movies, series, episodes, songs, albums | `emby/Sessions?api_key={key}`, `emby/Items/Counts?api_key={key}`, `emby/Sessions/{sessionId}/Playing/Unpause?api_key={key}`, `emby/Sessions/{sessionId}/Playing/Pause?api_key={key}`, `Sessions`, `Items/Counts`, `Sessions/{sessionId}/Playing/Unpause`, `Sessions/{sessionId}/Playing/Pause` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `jellystat` | C | songs, movies, episodes, other | `stats/getViewsByLibraryType` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `kavita` | P | seriesCount, totalFiles | `/` | liczba serii/plików; zweryfikuj listę bibliotek tylko do odczytu, okładki/postęp opcjonalnie |
+| `komga` | C | libraries, series, books | `libraries`, `series`, `series/list`, `books`, `books/list` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `navidrome` | C | — | `getNowPlaying` | bieżące odtwarzanie; limit transmisji, postęp tylko jeśli obecny; liczniki katalogu wymagają weryfikacji |
+| `ombi` | C | pending, approved, available | `Request/count` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `photoprism` | E | albums, photos, videos, people, favorites, review, places, countries, live, folders, archived | — | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `plex` | E | streams, albums, movies, tv | `/` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `romm` | C | platforms, totalRoms, saves, states, screenshots, totalfilesize | `stats` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `seerr` | E | pending, approved, available, completed, processing, issues | `request/count`, `issue/count` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `stash` | C | scenes, scenesPlayed, playCount, playDuration, sceneSize, sceneDuration, images, imageSize, galleries, performers, studios, movies, tags, oCount | `graphql` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `suwayomi` | C | download, nondownload, read, unread, downloadedread, downloadedunread, nondownloadedread, nondownloadedunread | — | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `tautulli` | P | — | `get_activity` | bieżące transmisje get_activity; wybieralne parametry, transkodowanie/jakość; osobno zweryfikuj historię |
+| `tracearr` | C | streams, transcodes, directplay, bitrate | `streams` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `tubearchivist` | C | downloads, videos, channels, playlists | `stats/download`, `stats/video`, `stats/channel`, `stats/playlist` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `xteve` | C | streams_all, streams_active, streams_xepg | — | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+| `yourspotify` | C | songs, time, artists | `songs_per`, `time_per`, `different_artists_per` | Wybieralne liczniki, aktywność, transmisje, postęp i ostatnie pozycje jeśli dostępne; w razie potrzeby ukryj użytkowników/tytuły. |
+
+#### Automatyzacja, czujniki, energia i druk
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `esphome` | C | total, online, offline, offline_alt, unknown | — | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `evcc` | C | pv_power, grid_power, home_power, charge_power | `state` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `frigate` | C | cameras, uptime, version | — | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `homeassistant` | P | people_home, lights_on, switches_on | — | podsumowania stanów domen/encji; jawny wybór encji; bez śledzenia ludzi i sterowania |
+| `homebridge` | C | updates, child_bridges | `/` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `moonraker` | C | printer_state, print_status, print_progress, layers | `print_stats`, `display_status`, `webhooks` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `octoprint` | C | printer_state, temp_tool, temp_bed, job_completion | `printer`, `job` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `opendtu` | C | yieldDay, relativePower, absolutePower, limit | — | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `spoolman` | U | — | `spool` | istniejące mapowanie szpul; ograniczona lista masy/materiału jeśli dostępna |
+
+#### Rozwój, projekty i komunikacja
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `azuredevops` | C | result, status, totalPrs, myPrs, approved | `git/repositories/{repositoryId}/pullrequests`, `build/Builds?branchName={branchName}&definitions={definitionId}` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `gitea` | P | repositories, notifications, issues, pulls | `notifications?limit=1`, `repos/issues/search?type=issues&limit=1`, `repos/issues/search?type=pulls&limit=1`, `repos/search?limit=1` | repozytoria/zgłoszenia/PR/powiadomienia; ostatnie wpisy po weryfikacji odpowiedzi i zakresu |
+| `gitlab` | C | groups, issues, merges, projects | `users/{user_id}/associations_count` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `gotify` | C | apps, clients, messages | `application`, `client`, `message` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `karakeep` | C | bookmarks, favorites, archived, highlights, lists, tags | `users/me/stats` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `linkwarden` | C | links, collections, tags | `collections`, `tags` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `mailcow` | C | domains, mailboxes, mails, storage | `domain/all` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `ntfy` | C | title, message, priority, lastReceived, tags | `{topic}/json?poll=1&since=latest` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `trilium` | C | version, notesCount, dbSize | `metrics?format=json` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+| `vikunja` | C | projects, tasks7d, tasksOverdue, tasksInProgress | `projects`, `tasks/all?filter=done%3Dfalse&sort_by=due_date`, `tasks?filter=done%3Dfalse&sort_by=due_date` | Stan repozytoriów/buildów/zadań, liczniki pracy, ostatnie rekordy i filtry gdy możliwe; bez scalania/wysyłania/zapisu. |
+
+#### Gry i media społecznościowe
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `battlenet` | L | level, itemLevel, achievements, mythic, paragon, rift, elites, monsters, heroes, season, acts, league, matches, seasonMatches, points | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `gamedig` | C | status, name, map, currentPlayers, players, maxPlayers, bots, ping | — | Wybieralne statystyki, rankingi, ostatnia aktywność i ograniczona lista gier/znajomych; bez pobierania prywatnych profili i danych poufnych. |
+| `gog` | L | games, played, achievements | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `mastodon` | C | user_count, status_count, domain_count | `instance` | Wybieralne statystyki, rankingi, ostatnia aktywność i ograniczona lista gier/znajomych; bez pobierania prywatnych profili i danych poufnych. |
+| `minecraft` | C | players, version, status, latency | — | Wybieralne statystyki, rankingi, ostatnia aktywność i ograniczona lista gier/znajomych; bez pobierania prywatnych profili i danych poufnych. |
+| `nintendo` | L | played, first, since | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `psn` | L | level, progress, platinum, gold, silver, bronze, trophies, plus, friends | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `retroachievements` | L | points, rank, mastered, beaten, softcore, truePoints | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `riot` | L | rank, lp, winRate, level, matches, flex | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `steam` | L | level, progress, games, played, lately, friends | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `wargaming` | L | battles, wins, damage, rating, frags, survived | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+| `xbox` | L | score, achievements, games, friendsOnline | — | Wykorzystaj istniejący mechanizm listy; nie dubluj widoku. |
+
+#### Finanse, dom i wiedza
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `coinmarketcap` | U | — | `v1/cryptocurrency/quotes/latest` | istniejące notowania; wybrane symbole, porównanie agregatów; bez integracji transakcji |
+| `firefly` | C | networth, budget | `v1/summary/basic`, `v1/available-budgets` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `ghostfolio` | C | gross_percent_today, gross_percent_1y, gross_percent_max, net_worth | `v2/portfolio/performance?range=1d`, `v2/portfolio/performance?range=1y`, `v2/portfolio/performance?range=max`, `v1/user` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `homebox` | C | items, totalWithWarranty, locations, labels, users, totalValue | — | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `lubelogger` | C | vehicles, serviceRecords, reminders | `vehicle/info` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `mealie` | C | recipes, users, categories, tags | `groups/statistics`, `households/statistics` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `paperlessngx` | C | total, inbox | `statistics/?format=json` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `plantit` | C | events, plants, photos, species | `stats` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `sparkyfitness` | C | eaten, burned, remaining, steps | `api/dashboard/stats` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `stocks` | U | — | `v1/quote`, `v1/stock/market-status` | istniejące notowania/status; konfigurowalna lista z limitem; historia wymaga weryfikacji dostawcy |
+| `tandoor` | C | users, recipes, keywords | `space`, `keyword` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+| `wallos` | C | activeSubscriptions, nextRenewingSubscription, previousMonthlyCost, thisMonthlyCost, nextMonthlyCost | `subscriptions/get_monthly_cost.php`, `subscriptions/get_subscriptions.php` | Opcjonalne agregaty, trendy, terminy i ograniczone listy jeśli dozwolone; dane finansowe/osobiste tylko po świadomym wyborze. |
+
+#### Narzędzia, własne dane i treści
+
+| Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
+|---|---|---|---|---|
+| `calendar` | U | — | — | już widok kalendarza/listy; tylko skonfigurowane wydarzenia/zakres, bez dodatkowych prywatnych kalendarzy |
+| `changedetectionio` | C | diffsDetected, totalObserved | `watch` | Wzbogacenie tylko istniejącego payloadu lub konfiguracji, ograniczone listy i kontrola prywatności; bez dowolnych endpointów serwera. |
+| `customapi` | X | — | — | użytkownik definiuje mapowania; tylko układ i ograniczone wiersze, bez automatycznego wykrywania endpointów |
+| `feed` | U | — | — | już lista wpisów; limit i filtr wieku z dostępnego feedu, bez powielania całych artykułów |
+| `freshrss` | C | subscriptions, unread | `/` | Wzbogacenie tylko istniejącego payloadu lub konfiguracji, ograniczone listy i kontrola prywatności; bez dowolnych endpointów serwera. |
+| `gatus` | C | up, down, uptime | `api/v1/endpoints/statuses` | Wzbogacenie tylko istniejącego payloadu lub konfiguracji, ograniczone listy i kontrola prywatności; bez dowolnych endpointów serwera. |
+| `iframe` | X | — | — | osadza dowolną zawartość, brak kontraktu danych; bez rozszerzonego odczytu |
+| `miniflux` | C | unread, read | `feeds/counters` | Wzbogacenie tylko istniejącego payloadu lub konfiguracji, ograniczone listy i kontrola prywatności; bez dowolnych endpointów serwera. |
+| `mjpeg` | X | — | — | osadzenie kamery, nie API statystyk; bez rozszerzonego odczytu lub nagrywania |
+| `myspeed` | C | ping, download, upload | `speedtests?limit=1` | Wzbogacenie tylko istniejącego payloadu lub konfiguracji, ograniczone listy i kontrola prywatności; bez dowolnych endpointów serwera. |
+| `nextcloud` | E | cpuload, memoryusage, freespace, activeusers, numfiles, numshares, users, activenow, sharelinks, openlinks, dbsize, newversion, appupdates | `ocs/v2.php/apps/serverinfo/api/v1/info?format=json`, `ocs/v2.php/apps/serverinfo/api/v1/info?format=json&skipApps=false&skipUpdate=false` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+| `speedtest` | E | download, upload, ping | `speedtest/latest`, `v1/results/latest` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
+
+
+Status counts / Liczba wg statusu: C=123, E=16, L=11, P=16, U=7, X=4
+
+## Gallery refresh / Aktualizacja galerii
+
+**EN:** For each accepted extended widget, generate real application screenshots with deterministic, non-sensitive fixtures. Capture matching desktop and mobile layouts, English/Polish and light/dark where the product gallery offers these variants. Verify language/theme switching and image loading in the gallery. Never publish conceptual mockups as application screenshots. Document tests that ran and any real service versions or permissions that have not yet been verified. Hold gallery publishing until the owner accepts the corresponding build.
+
+**PL:** Dla każdego odebranego rozszerzonego widgetu wykonać rzeczywiste zrzuty działającej aplikacji na kontrolowanych, nieprywatnych danych testowych. Ująć zgodne układy desktop/mobile, EN/PL oraz jasny/ciemny, jeśli galeria oferuje oba motywy. Sprawdzić przełączanie języka i motywu oraz ładowanie grafik. Nie publikować szkiców koncepcyjnych jako zrzutów aplikacji. Odnotować przeprowadzone testy oraz niezweryfikowane rzeczywiste wersje usług lub uprawnienia. Publikacja galerii dopiero po odbiorze odpowiedniego obrazu przez właściciela.
