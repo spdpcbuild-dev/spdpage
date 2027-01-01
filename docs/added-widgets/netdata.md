@@ -21,3 +21,7 @@ widget:
 The editor saves host, reading and chart choices as JSON string settings (`netdataHosts`, `netdataReadings`, `netdataCharts`), using actual discovered identifiers. Do not copy host identifiers from another installation.
 
 The catalog is organised by CPU, RAM/swap, storage, network, hardware, containers, applications, Netdata and other system metrics. Filter by category or search by friendly name, original title, ID, family and dimensions. Common metrics are translated; unknown collector metrics retain Netdata's descriptive title. Technical IDs remain searchable and in title tooltips; selections are not changed.
+
+**Network traffic (RX/TX):** Quick access selects the actual total physical-interface bandwidth (`system.net`) or individual interface charts (`net.net`), with IPv4/IPv6 aggregate charts available where returned. Incoming and outgoing readings are clearly localized and shown as positive magnitudes in their original rate units; this is observed traffic, not negotiated link speed (`net.speed`). No metrics or history are invented if a collector does not provide them.
+
+Host discovery checks modern v3/v2 node inventories and merges them with the legacy v1 inventory. Select multiple streamed hosts, including Windows and Linux when reported, with stable node identities. Independent Cloud-only agents are not enumerated by a local Agent REST API: configure streaming to a Parent or add a separate widget with each Agent URL.

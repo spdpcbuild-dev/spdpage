@@ -63,3 +63,39 @@ it("filters by semantic category and shows friendly names while keeping metric I
   expect(screen.getByText("Wykorzystanie pamięci RAM")).toBeInTheDocument();
   expect(screen.getByText("Wykorzystanie pamięci RAM")).toHaveAttribute("title", "system.ram");
 });
+
+it("offers an unmistakable quick RX/TX selector including the host-wide aggregate and interfaces", () => {
+  const net = [
+    {
+      id: "net.eth0",
+      context: "net.net",
+      title: "Interface bandwidth",
+      family: "eth0",
+      units: "kilobits/s",
+      dimensions: ["received", "sent"],
+    },
+    {
+      id: "system.net",
+      context: "system.net",
+      title: "Physical Network Interfaces Aggregated Bandwidth",
+      units: "kilobits/s",
+      dimensions: ["received", "sent"],
+    },
+    { id: "net.speed_eth0", context: "net.speed", title: "Link negotiated speed", units: "kilobits/s" },
+  ];
+  useNetdata.mockImplementation((_widget, mode) => ({ data: mode === "hosts" ? nodes : net }));
+  render(<TestEditor />);
+  const source = screen.getByRole("combobox", { name: "Źródło ruchu / interfejs" });
+  expect(source.value).toBe("system.net");
+  expect(source).toHaveTextContent("Aktualna łączna prędkość ruchu sieciowego (RX/TX)");
+  expect(source).not.toHaveTextContent("Prędkość łącza");
+  fireEvent.click(screen.getByRole("switch", { name: "Aktualna prędkość przychodząca i wychodząca" }));
+  expect(JSON.parse(JSON.parse(screen.getByTestId("config").textContent).netdataReadings)).toContain(
+    JSON.stringify(["@local", "system.net"]),
+  );
+  fireEvent.change(source, { target: { value: "net.eth0" } });
+  fireEvent.click(screen.getByRole("switch", { name: "Wykres prędkości przychodzącej i wychodzącej" }));
+  expect(JSON.parse(JSON.parse(screen.getByTestId("config").textContent).netdataCharts)).toEqual([
+    JSON.stringify(["@local", "net.eth0"]),
+  ]);
+});

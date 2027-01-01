@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { catalogGroups, metricCategory, metricName } from "./netdata-catalog";
+import { catalogGroups, metricCategory, metricName, trafficMetrics, trafficValue } from "./netdata-catalog";
 
 const metrics = [
   { id: "system.cpu", context: "system.cpu", title: "Total CPU utilization", units: "%", family: "cpu" },
@@ -32,4 +32,16 @@ it("localises familiar labels distinctly per device and retains original search 
   expect(catalogGroups(metrics, "pl", "odczytu")[0].items).toHaveLength(2);
   expect(catalogGroups(metrics, "pl", "disk.sdb")[0].items).toEqual([metrics[3]]);
   expect(catalogGroups(metrics, "pl", "voltage")[0].items).toEqual([metrics[6]]);
+});
+
+it("finds real network bandwidth by Polish RX/TX and unaccented multiword searches", () => {
+  const network = [
+    { id: "system.net", context: "system.net", title: "Physical Interfaces", units: "kilobits/s" },
+    { id: "net.eth0", context: "net.net", family: "eth0", title: "Bandwidth" },
+    { id: "net.speed", context: "net.speed", title: "Link rate" },
+  ];
+  expect(trafficMetrics(network, "pl").map(({ id }) => id)).toEqual(["system.net", "net.eth0"]);
+  expect(catalogGroups(network, "pl", "predkosc ruch wychodzacy")[0].items).toHaveLength(2);
+  expect(trafficValue(network[0], "sent", -12)).toBe(12);
+  expect(trafficValue(network[2], "sent", -12)).toBe(-12);
 });

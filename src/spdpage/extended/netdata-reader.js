@@ -1,6 +1,6 @@
 // Read-only local Agent/Parent REST API. Never accept a destination URL from a browser.
 // https://learn.netdata.cloud/docs/developer-and-contributor-corner/rest-api/queries/
-import { compactNetdataFields, localNode, netdataPeriod } from "./netdata";
+import { compactNetdataFields, localNode, netdataPeriod, selectedHosts } from "./netdata";
 
 import { askLocal, baseOf, jsonOf } from "spdpage/gaming/local";
 import { mark, MINUTE, ReaderError } from "spdpage/gaming/reader";
@@ -78,48 +78,163 @@ const read = (widget, path, query) =>
   );
 const str = (v, fallback = "") => (typeof v === "string" ? v : fallback);
 const number = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
-export function normalizeHosts(info) {
-  if (!info || typeof info !== "object") throw new ReaderError("denied");
-  const rows = Array.isArray(info.mirrored_hosts_status) ? info.mirrored_hosts_status : [];
-  const hosts = rows.flatMap((host) => {
-    const name = str(host?.hostname);
-    const local = host?.hops === 0 || (typeof info.uid === "string" && host?.guid === info.uid);
-    const id = local ? localNode : str(host?.guid) || name;
-    return name && (local || safeHostSegment(id))
-      ? [
-          {
-            id,
-            name,
-            state: local || host.reachable === true ? "online" : host.reachable === false ? "offline" : "unknown",
-          },
-        ]
-      : [];
+// v1 uses hostname/guid/reachable; the official v2/v3 nodes contract uses
+// nm/mg/nd/state, with agents[0] identifying the queried local Agent.
+// https://github.com/netdata/netdata/blob/master/src/web/api/netdata-swagger.yaml
+const exact = (value) =>
+  safeHostSegment(value) && /^[\w.-]+$/.test(value) && !/^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(value);
+const idOf = (value) => (exact(value) ? value : "");
+const sameId = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
+function inventory(info, modern) {
+  const agent = Array.isArray(modern?.agents) ? modern.agents[0] : null;
+  const localGuid = idOf(info?.uid) || idOf(agent?.mg);
+  const localId = idOf(agent?.nd);
+  const old = Array.isArray(info?.mirrored_hosts_status) ? info.mirrored_hosts_status : [];
+  const legacy = Array.isArray(info?.mirrored_hosts) ? info.mirrored_hosts.filter((v) => typeof v === "string") : [];
+  const nodes = [];
+  const insert = (node) => {
+    const { machine, cloud, name, local, state, modernRow } = node;
+    if (!name || (!local && !machine && !cloud && !safeHostSegment(name))) return;
+    const matches = nodes.filter(
+      (entry) => (entry.local && local) || sameId(entry.machine, machine) || sameId(entry.cloud, cloud),
+    );
+    const match = matches.length === 1 ? matches[0] : null;
+    if (match) {
+      // The node list can report a newer state/name. Keep known GUID and local identity.
+      (match.aliases ??= []).push(name);
+      match.machine ||= machine;
+      match.cloud ||= cloud;
+      match.local ||= local;
+      if (modernRow) match.name = name;
+      if (state !== "unknown" && (modernRow || match.state === "unknown")) match.state = state;
+    } else if (!matches.length) nodes.push({ ...node, aliases: [name] });
+  };
+  old.forEach((row) => {
+    const machine = idOf(row?.guid);
+    const cloud = idOf(row?.node_id);
+    const local = localGuid ? sameId(machine, localGuid) : row?.hops === 0;
+    insert({
+      machine,
+      cloud,
+      name: str(row?.hostname),
+      local,
+      state: local || row?.reachable === true ? "online" : row?.reachable === false ? "offline" : "unknown",
+    });
   });
-  const legacy = Array.isArray(info.mirrored_hosts)
-    ? info.mirrored_hosts.filter((name) => typeof name === "string")
-    : [];
-  const localName = hosts.find((host) => host.id === localNode)?.name || str(info.hostname) || legacy[0] || localNode;
-  if (!hosts.some((host) => host.id === localNode)) hosts.unshift({ id: localNode, name: localName, state: "online" });
+  (Array.isArray(modern?.nodes) ? modern.nodes : []).forEach((row) => {
+    const machine = idOf(row?.mg);
+    const cloud = idOf(row?.nd);
+    const local = localGuid
+      ? sameId(machine, localGuid) || sameId(cloud, localId)
+      : localId
+        ? sameId(cloud, localId)
+        : row?.hops === 0;
+    insert({
+      machine,
+      cloud,
+      name: str(row?.nm),
+      local,
+      modernRow: true,
+      state:
+        local || row?.state === "reachable"
+          ? "online"
+          : ["stale", "offline"].includes(row?.state)
+            ? "offline"
+            : "unknown",
+    });
+  });
+  if (!nodes.some((n) => n.local)) {
+    const name = str(agent?.nm) || str(info?.hostname) || legacy[0] || localNode;
+    insert({ machine: localGuid, cloud: localId, name, local: true, state: "online" });
+  }
   legacy.forEach((name) => {
-    if (!hosts.some((host) => host.name === name) && safeHostSegment(name))
-      hosts.push({ id: name, name, state: "unknown" });
+    if (!nodes.some((n) => n.aliases.includes(name)) && safeHostSegment(name))
+      insert({ machine: "", cloud: "", name, local: false, state: "unknown" });
   });
-  return [...new Map(hosts.map((host) => [host.id, host])).values()];
+  // An old name-only row can be upgraded only if exactly one discovered identity
+  // has that name. Equal names of distinct machine GUIDs must remain separate.
+  return nodes
+    .filter((node) => {
+      if (node.local || node.machine || node.cloud) return true;
+      const identified = nodes.filter((other) => (other.machine || other.cloud) && other.aliases.includes(node.name));
+      if (identified.length === 1) {
+        identified[0].aliases.push(node.name);
+        return false;
+      }
+      return identified.length === 0;
+    })
+    .sort((a, b) => Number(b.local) - Number(a.local));
+}
+const canonicalId = (node) => (node.local ? localNode : node.machine || node.cloud || node.name);
+const discovery = (widget) =>
+  cache(widget, "nodes", 15_000, async () => {
+    const [legacy, latest] = await Promise.allSettled([read(widget, "/api/v1/info"), read(widget, "/api/v3/nodes")]);
+    const info =
+      legacy.status === "fulfilled" && legacy.value && typeof legacy.value === "object" && !Array.isArray(legacy.value)
+        ? legacy.value
+        : null;
+    let modern = latest.status === "fulfilled" && Array.isArray(latest.value?.nodes) ? latest.value : null;
+    if (!modern) {
+      try {
+        const v2 = await read(widget, "/api/v2/nodes");
+        if (Array.isArray(v2?.nodes)) modern = v2;
+      } catch {
+        /* Older Agents need only v1. */
+      }
+    }
+    if (!info && !modern) throw new ReaderError("denied");
+    return inventory(info, modern);
+  });
+const allIds = (node) =>
+  [canonicalId(node), ...(!node.local ? [node.machine, node.cloud, ...node.aliases] : [])].filter(Boolean);
+const resolve = (nodes, id) => {
+  const matching = nodes.filter((node) => allIds(node).includes(id));
+  if (matching.length !== 1) throw new ReaderError("denied");
+  return matching[0];
+};
+export function normalizeHosts(info, modern) {
+  if ((!info || typeof info !== "object") && !Array.isArray(modern?.nodes)) throw new ReaderError("denied");
+  return inventory(info, modern).map((node) => ({ id: canonicalId(node), name: node.name, state: node.state }));
 }
 export async function netdataHosts(widget) {
-  return normalizeHosts(await cache(widget, "info", 15_000, () => read(widget, "/api/v1/info")));
+  const nodes = await discovery(widget);
+  const saved = selectedHosts(widget.netdataHosts);
+  return nodes.map((node) => {
+    const canonical = canonicalId(node);
+    const existing = saved.find(
+      (id) => allIds(node).includes(id) && nodes.filter((n) => allIds(n).includes(id)).length === 1,
+    );
+    return { id: existing ?? canonical, name: node.name, state: node.state };
+  });
 }
 async function hostPath(widget, host) {
-  const found = (await netdataHosts(widget)).find((candidate) => candidate.id === host);
-  if (!found) throw new ReaderError("denied");
-  return host === localNode ? "" : `/host/${encodeURIComponent(found.id)}`;
+  const nodes = await discovery(widget);
+  const found = resolve(nodes, host);
+  if (found.local) return "";
+  const identifier = found.machine || found.cloud || found.name;
+  if (!safeHostSegment(identifier)) throw new ReaderError("denied");
+  return `/host/${encodeURIComponent(identifier)}`;
 }
-// v3 is a multi-node API on Parents. Always constrain metadata and readings to one exact node.
+// v3/v2 selectors accept machine GUID, node ID or hostname. Scope must be exact,
+// and a name is safe only when it uniquely identifies a discovered node.
 async function scopedNode(widget, host) {
-  const info = await cache(widget, "info", 15_000, () => read(widget, "/api/v1/info"));
-  const scope = host === localNode ? str(info.uid) : host;
-  if (!scope || !/^[\w.-]+$/.test(scope)) throw new ReaderError("denied");
+  const nodes = await discovery(widget);
+  const found = resolve(nodes, host);
+  const scope = found.machine || found.cloud || found.name;
+  if (
+    !exact(scope) ||
+    nodes.filter((n) => allIds(n).includes(scope) || n.machine === scope || n.cloud === scope).length !== 1
+  )
+    throw new ReaderError("denied");
   return scope;
+}
+async function scopedRead(widget, path, query) {
+  try {
+    return await read(widget, `/api/v3/${path}`, query);
+  } catch (error) {
+    if (!["missing", "denied"].includes(error.reason)) throw error;
+    return read(widget, `/api/v2/${path}`, query);
+  }
 }
 export function normalizeCatalog(payload, kind = "chart") {
   const source = kind === "context" ? payload?.contexts : payload?.charts;
@@ -149,7 +264,10 @@ export function netdataCatalog(widget, host) {
     } catch (error) {
       if (!["missing", "denied"].includes(error.reason)) throw error;
       return normalizeCatalog(
-        await read(widget, "/api/v3/contexts", { scope_nodes: await scopedNode(widget, host) }),
+        await scopedRead(widget, "contexts", {
+          scope_nodes: await scopedNode(widget, host),
+          nodes: await scopedNode(widget, host),
+        }),
         "context",
       );
     }
@@ -185,7 +303,7 @@ export async function netdataSeries(widget, host, chart, history, period) {
       if (/[\s*!]/.test(meta.id)) throw new ReaderError("denied");
       const node = await scopedNode(widget, host);
       return normalizeData(
-        await read(widget, "/api/v3/data", {
+        await scopedRead(widget, "data", {
           ...params,
           scope_nodes: node,
           nodes: node,

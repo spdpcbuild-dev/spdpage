@@ -52,3 +52,30 @@ it("draws actual sample positions and breaks on missing data", () => {
     ),
   ).toMatch(/^M.*M/);
 });
+
+it("labels real incoming/outgoing bandwidth and displays outbound as a positive magnitude", () => {
+  useNetdata.mockImplementation((_widget, mode) => ({
+    data:
+      mode === "hosts"
+        ? [{ id: "@local", name: "Host", state: "online" }]
+        : {
+            id: "system.net",
+            context: "system.net",
+            title: "Traffic",
+            units: "kilobits/s",
+            dimensions: ["received", "sent"],
+            points: [[100, 11, -22]],
+            latest: { received: 11, sent: -22 },
+          },
+  }));
+  render(
+    <LanguageContext.Provider value="pl">
+      <NetdataDetails widget={{ netdataReadings: JSON.stringify([JSON.stringify(["@local", "system.net"])]) }} />
+    </LanguageContext.Provider>,
+  );
+  expect(screen.getByText("Ruch przychodzący (RX)")).toBeInTheDocument();
+  expect(screen.getByText("Ruch wychodzący (TX)")).toBeInTheDocument();
+  expect(screen.getByText("11 kilobits/s")).toBeInTheDocument();
+  expect(screen.getByText("22 kilobits/s")).toBeInTheDocument();
+  expect(screen.queryByText("-22 kilobits/s")).toBeNull();
+});

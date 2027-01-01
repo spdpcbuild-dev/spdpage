@@ -21,3 +21,7 @@ widget:
 Edytor zapisuje wybory hostów, odczytów i wykresów w ustawieniach będących ciągami JSON (`netdataHosts`, `netdataReadings`, `netdataCharts`) z wykrytymi identyfikatorami. Nie kopiuj identyfikatorów hostów z innej instalacji.
 
 Katalog jest podzielony na procesor, pamięć RAM/swap, dyski, sieć, sprzęt, kontenery, aplikacje, monitoring Netdata i pozostałe metryki. Można filtrować kategorię oraz szukać po czytelnej nazwie, oryginalnym tytule, identyfikatorze, rodzinie i wymiarach. Typowe mierniki mają tłumaczenia; nieznane kolektory zachowują opisowy tytuł Netdata. Identyfikatory techniczne pozostają dostępne wyszukiwarką oraz w dymku, a zapisane wybory są zachowane.
+
+**Ruch sieciowy (RX/TX):** szybki wybór rzeczywistej łącznej przepustowości fizycznych interfejsów (`system.net`) albo per interfejs (`net.net`); także agregaty IPv4/IPv6, jeśli występują. Ruch przychodzący i wychodzący opisano i wyświetlamy jako dodatnie wartości w oryginalnej jednostce prędkości. Jest to faktyczny ruch, nie wynegocjowana prędkość łącza (`net.speed`). Brak odczytu pozostaje brakiem danych.
+
+Wykrywanie hostów sprawdza aktualne listy węzłów v3/v2 i łączy je ze starszą listą v1. Można wybrać wiele hostów, również Windows i Linux, jeśli są raportowane, z zachowaniem stabilnych identyfikatorów. Niezależne hosty widoczne wyłącznie w Cloud nie są zwracane przez lokalne API Agenta: skonfiguruj streaming do Parent albo dodaj osobny widget z adresem każdego Agenta.

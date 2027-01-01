@@ -59,6 +59,47 @@ export function netdataText(locale, key) {
   return (copy[key] ?? [key])[Math.max(0, languages.indexOf(String(locale).toLowerCase().split(/[-_]/)[0]))] ?? key;
 }
 const copy = {
+  hostScope: [
+    "Hosts visible to the configured Agent or Parent. Cloud-only hosts must stream to this Parent or use their own Agent URL.",
+    "Hosty widoczne dla skonfigurowanego Agenta lub Parent. Hosty wyłącznie w Cloud wymagają streamingu do Parent albo własnego adresu Agenta.",
+    "Hosts des konfigurierten Agent oder Parent. Reine Cloud-Hosts benötigen Streaming zum Parent oder eine eigene Agent-URL.",
+    "Hosts visibles para el Agent o Parent configurado. Los hosts solo en Cloud requieren streaming al Parent o su propia URL de Agent.",
+    "Hôtes visibles par l’Agent ou le Parent configuré. Les hôtes uniquement Cloud nécessitent un streaming vers le Parent ou leur propre URL d’Agent.",
+    "Host visibili all’Agent o Parent configurato. Gli host solo Cloud richiedono streaming al Parent o un proprio URL Agent.",
+  ],
+  trafficQuick: [
+    "Quick access: network traffic speed (RX/TX)",
+    "Szybki wybór: prędkość ruchu sieciowego (RX/TX)",
+    "Schnellwahl: Netzwerkdurchsatz (RX/TX)",
+    "Acceso rápido: velocidad de red (RX/TX)",
+    "Accès rapide : débit réseau (RX/TX)",
+    "Accesso rapido: velocità di rete (RX/TX)",
+  ],
+  trafficSource: [
+    "Traffic source / interface",
+    "Źródło ruchu / interfejs",
+    "Datenverkehrsquelle / Schnittstelle",
+    "Fuente de tráfico / interfaz",
+    "Source du trafic / interface",
+    "Fonte traffico / interfaccia",
+  ],
+  trafficReading: [
+    "Current incoming and outgoing speed",
+    "Aktualna prędkość przychodząca i wychodząca",
+    "Aktueller ein- und ausgehender Durchsatz",
+    "Velocidad actual entrante y saliente",
+    "Débit entrant et sortant actuel",
+    "Velocità attuale in ingresso e uscita",
+  ],
+  trafficHistory: [
+    "Incoming and outgoing speed chart",
+    "Wykres prędkości przychodzącej i wychodzącej",
+    "Diagramm des ein- und ausgehenden Durchsatzes",
+    "Gráfico de velocidad entrante y saliente",
+    "Graphique du débit entrant et sortant",
+    "Grafico della velocità in ingresso e uscita",
+  ],
+
   category: [
     "Metric category",
     "Kategoria mierników",

@@ -3,7 +3,7 @@ import { useState } from "react";
 import useText from "../text";
 
 import { chartPageSize, localNode, netdataPeriod, netdataText, selectedHosts, visibleChoices } from "./netdata";
-import { metricName } from "./netdata-catalog";
+import { metricName, trafficDimension, trafficValue } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 import { NetdataPager } from "./netdata-editor";
 
@@ -48,8 +48,11 @@ function Metric({ widget, choice, period, text, locale }) {
         <p>{text(error || data?.problem ? "unavailable" : "loading")}</p>
       </figure>
     );
-  const points = data.points ?? [];
   const labels = data.dimensions ?? [];
+  const points = (data.points ?? []).map(([time, ...values]) => [
+    time,
+    ...values.map((value, index) => trafficValue(data, labels[index], value)),
+  ]);
   const page = Math.min(dimensionPage, Math.max(0, Math.ceil(labels.length / 8) - 1));
   const shown = labels.map((name, index) => ({ name, index })).slice(page * 8, (page + 1) * 8);
   const values = shown.flatMap(({ index }) => points.map((point) => point[index + 1]).filter(Number.isFinite));
@@ -66,9 +69,10 @@ function Metric({ widget, choice, period, text, locale }) {
         <dl className="sp-netdata-values">
           {shown.map(({ name, index }) => (
             <div key={index}>
-              <dt>{name}</dt>
+              <dt>{trafficDimension(data, name, locale)}</dt>
               <dd>
-                {format(data.latest ? data.latest[name] : points.at(-1)?.[index + 1])} {data.units}
+                {format(trafficValue(data, name, data.latest ? data.latest[name] : points.at(-1)?.[index + 1]))}{" "}
+                {data.units}
               </dd>
             </div>
           ))}
@@ -81,7 +85,7 @@ function Metric({ widget, choice, period, text, locale }) {
             {shown.map(({ name, index }, i) => (
               <path
                 key={index}
-                aria-label={name}
+                aria-label={trafficDimension(data, name, locale)}
                 d={historyPath(points, index, range)}
                 fill="none"
                 stroke={colors[i % colors.length]}
@@ -101,7 +105,7 @@ function Metric({ widget, choice, period, text, locale }) {
           <ul className="sp-netdata-legend">
             {shown.map(({ name, index }, i) => (
               <li key={index}>
-                <span style={{ color: colors[i % colors.length] }}>●</span> {name}
+                <span style={{ color: colors[i % colors.length] }}>●</span> {trafficDimension(data, name, locale)}
               </li>
             ))}
           </ul>
