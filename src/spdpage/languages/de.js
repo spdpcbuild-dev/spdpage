@@ -299,12 +299,13 @@ export const text = {
   cannotMove: "Diese Kachel stammt aus Docker- oder Kubernetes-Labels; ihr Platz wird dort festgelegt.",
   lastDay: "Letzte 24 Stunden",
   chartView: "Diagramme",
+  globalChartView: "Globale Diagrammeinstellungen",
   chartLive: "Live",
   hostsEvery: "Messwerte aktualisieren",
   everyUsual: "Üblich (Beszel einmal pro Minute)",
   everyWord: "alle",
   hostsEveryHint:
-    "Für alle Hosts: Prozessor, Speicher, Temperatur, Last und Live-Diagramme. Je kürzer, desto mehr Arbeit für die Geräte, solange die Seite offen ist.",
+    "Gilt für alle SPDpage-Diagramme und Host-Messwerte. Der Verlauf hängt von der Quelle ab. Kürzere Intervalle erhöhen die Last.",
   liveSoon: "Warte auf die ersten Messwerte…",
   liveFailed: "Keine Live-Messwerte: Die Verbindung ist fehlgeschlagen. Der Grund steht im Protokoll des Containers.",
   liveAccess:

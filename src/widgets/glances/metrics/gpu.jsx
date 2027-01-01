@@ -5,6 +5,7 @@ import { useCallback } from "react";
 import Block from "../components/block";
 import Container from "../components/container";
 
+import useGlancesChartSettings from "./chart-settings";
 import useDataPoints from "./use-data-points";
 
 import { parseVersionForUrl } from "utils/proxy/api-helpers";
@@ -22,7 +23,8 @@ export default function Component({ service }) {
   const widgetVersion = parseVersionForUrl(version, 3);
   const [, gpuName] = widget.metric.split(":");
 
-  const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, { a: 0, b: 0 });
+  const settings = useGlancesChartSettings(chart, refreshInterval, pointsLimit);
+  const [dataPoints, addDataPoint] = useDataPoints(settings.pointsLimit, { a: 0, b: 0 }, settings.policy);
 
   const handleData = useCallback(
     (newData) => {
@@ -38,7 +40,7 @@ export default function Component({ service }) {
     widget,
     `${widgetVersion}/gpu`,
     {
-      refreshInterval: Math.max(defaultInterval, refreshInterval),
+      refreshInterval: Math.max(defaultInterval, settings.refreshInterval),
     },
     { onSuccess: handleData },
   );

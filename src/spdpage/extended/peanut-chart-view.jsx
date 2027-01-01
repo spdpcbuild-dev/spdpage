@@ -1,7 +1,7 @@
 import { peanutChartCopy, peanutChartSeries } from "./peanut-charts";
 import { peanutFieldById, peanutLabel } from "./peanut-fields";
 
-export default function PeanutCharts({ samples, charts, language }) {
+export default function PeanutCharts({ samples, charts, language, interval }) {
   if (!charts.length) return null;
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
   const time = new Intl.DateTimeFormat(language, { timeStyle: "short" });
@@ -11,7 +11,7 @@ export default function PeanutCharts({ samples, charts, language }) {
       <p className="gaming-note">{peanutLabel(peanutChartCopy.hint, language)}</p>
       {charts.map((id) => {
         const { label, unit } = peanutFieldById[id];
-        const series = peanutChartSeries(samples, id);
+        const series = peanutChartSeries(samples, id, 300, 80, interval);
         return (
           <figure key={id} data-chart={id} className="sp-peanut-chart">
             <figcaption>

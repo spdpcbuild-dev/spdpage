@@ -298,12 +298,13 @@ export const en = {
   cannotMove: "This tile comes from Docker or Kubernetes labels, so its place is set there.",
   lastDay: "Last 24 hours",
   chartView: "Charts",
+  globalChartView: "Global chart settings",
   chartLive: "Live",
   hostsEvery: "Refresh the readings",
   everyUsual: "Usual (Beszel once a minute)",
   everyWord: "every",
   hostsEveryHint:
-    "For all hosts: processor, memory, temperature, load and live charts. The shorter, the more work for the machines while the page is open.",
+    "Applies to all SPDpage charts and host readings. Actual history depends on the source. Shorter intervals increase load.",
   liveSoon: "Waiting for the first readings…",
   liveFailed: "No live readings: the connection failed. The reason is in the container log.",
   liveAccess:
@@ -1238,12 +1239,13 @@ export const pl = {
   cannotMove: "Ten kafel pochodzi z etykiet Dockera lub Kubernetesa, więc jego miejsce ustawia się tam.",
   lastDay: "Ostatnie 24 godziny",
   chartView: "Wykresy",
+  globalChartView: "Globalne ustawienia wykresów",
   chartLive: "Na żywo",
   hostsEvery: "Odświeżanie odczytów",
   everyUsual: "Zwykłe (Beszel raz na minutę)",
   everyWord: "co",
   hostsEveryHint:
-    "Dla wszystkich hostów: procesor, pamięć, temperatura, obciążenie i wykresy na żywo. Im krócej, tym więcej pracy mają maszyny, gdy strona jest otwarta.",
+    "Dotyczy wszystkich wykresów SPDpage oraz odczytów hostów. Historia zależy od źródła danych. Krótszy interwał zwiększa obciążenie.",
   liveSoon: "Czekam na pierwsze pomiary…",
   liveFailed: "Brak pomiarów na żywo: połączenie się nie udało. Powód jest w logu kontenera.",
   liveAccess:

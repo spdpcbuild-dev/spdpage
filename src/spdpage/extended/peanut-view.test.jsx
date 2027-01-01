@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
+import { AppearanceContext } from "../context";
 import { LanguageContext } from "../text";
 import PeanutDetails from "./peanut-view";
 
@@ -47,4 +48,14 @@ it("shows real live points only after successful responses and keeps chart switc
   expect(screen.getByText("0 %")).toBeInTheDocument();
   expect(screen.getAllByRole("img")).toHaveLength(1);
   expect(screen.queryByText("Input voltage")).toBeNull();
+});
+
+it("follows the shared live chart refresh setting", () => {
+  useWidgetAPI.mockReturnValue({ data: { "ups.load": 10 } });
+  render(
+    <AppearanceContext.Provider value={{ appearance: { hostCharts: "live", hostsEvery: 4 } }}>
+      <PeanutDetails widget={{ type: "peanut", peanutDetails: "none", peanutCharts: "ups.load" }} />
+    </AppearanceContext.Provider>,
+  );
+  expect(useWidgetAPI.mock.calls.at(-1)[2].refreshInterval).toBe(4000);
 });

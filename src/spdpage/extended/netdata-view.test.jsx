@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
+import { AppearanceContext } from "../context";
 import { LanguageContext } from "../text";
 import NetdataDetails, { historyPath } from "./netdata-view";
 const { useNetdata } = vi.hoisted(() => ({ useNetdata: vi.fn() }));
@@ -78,4 +79,17 @@ it("labels real incoming/outgoing bandwidth and displays outbound as a positive 
   expect(screen.getByText("11 kilobits/s")).toBeInTheDocument();
   expect(screen.getByText("22 kilobits/s")).toBeInTheDocument();
   expect(screen.queryByText("-22 kilobits/s")).toBeNull();
+});
+
+it("uses the global chart range and refresh, ignoring legacy per-widget period", () => {
+  render(
+    <AppearanceContext.Provider value={{ appearance: { hostCharts: "live", hostsEvery: 4 } }}>
+      <NetdataDetails
+        widget={{ netdataPeriod: 86400, netdataCharts: JSON.stringify([JSON.stringify(["@local", "system.net"])]) }}
+      />
+    </AppearanceContext.Provider>,
+  );
+  const call = useNetdata.mock.calls.filter((args) => args[1] === "series").at(-1);
+  expect(call[2].period).toBe("240");
+  expect(call[3]).toBe(4000);
 });

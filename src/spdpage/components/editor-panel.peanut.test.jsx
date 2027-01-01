@@ -43,7 +43,10 @@ it("provides separate switches for telemetry and each live chart in the extended
   expect(screen.getByRole("combobox", { name: "Widok widgetu" }).value).toBe("standard");
   const details = screen.getByRole("group", { name: "Dodatkowe dane UPS" });
   const charts = screen.getByRole("group", { name: "Wykresy na żywo" });
-  expect(within(details).getAllByRole("switch").length).toBeGreaterThan(50);
+  expect(within(details).getAllByRole("switch").length).toBeGreaterThan(48);
+  expect(screen.queryByText("Otoczenie")).toBeNull();
+  expect(screen.queryByRole("switch", { name: "Temperatura otoczenia" })).toBeNull();
+  expect(screen.queryByRole("switch", { name: "Wilgotność otoczenia" })).toBeNull();
   expect(within(charts).getAllByRole("switch")).toHaveLength(4);
   const runtime = within(details).getByRole("switch", { name: "Szacowany czas pracy" });
   expect(runtime).toHaveAttribute("aria-checked", "true");

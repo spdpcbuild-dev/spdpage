@@ -2,7 +2,9 @@
 export const localNode = "@local";
 export const defaultNetdataFields = ["warnings", "criticals", "cpu", "ram"];
 export const netdataPeriod = (value) =>
-  [900, 3600, 21600, 86400, 604800].includes(Number(value)) ? Number(value) : 3600;
+  [60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 900, 3600, 21600, 86400, 604800].includes(Number(value))
+    ? Number(value)
+    : 3600;
 export function compactNetdataFields(value) {
   return parseSelection(value, defaultNetdataFields).map((field) => field.replace(/^netdata\./, ""));
 }
@@ -59,6 +61,14 @@ export function netdataText(locale, key) {
   return (copy[key] ?? [key])[Math.max(0, languages.indexOf(String(locale).toLowerCase().split(/[-_]/)[0]))] ?? key;
 }
 const copy = {
+  globalCharts: [
+    "Chart time range and refresh are controlled by the global chart settings.",
+    "Zakres czasu i odświeżanie zależą od globalnych ustawień wykresów.",
+    "Zeitraum und Aktualisierung folgen den globalen Diagrammeinstellungen.",
+    "El intervalo y la actualización siguen los ajustes globales de gráficos.",
+    "La période et l’actualisation suivent les réglages globaux des graphiques.",
+    "Intervallo e aggiornamento seguono le impostazioni globali dei grafici.",
+  ],
   hostScope: [
     "Hosts visible to the configured Agent or Parent. Cloud-only hosts must stream to this Parent or use their own Agent URL.",
     "Hosty widoczne dla skonfigurowanego Agenta lub Parent. Hosty wyłącznie w Cloud wymagają streamingu do Parent albo własnego adresu Agenta.",

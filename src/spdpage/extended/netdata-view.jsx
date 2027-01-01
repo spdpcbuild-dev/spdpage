@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useChartPolicy } from "../chart-policy";
 import useText from "../text";
 
 import { chartPageSize, localNode, netdataPeriod, netdataText, selectedHosts, visibleChoices } from "./netdata";
@@ -27,7 +28,7 @@ export function historyPath(points, index, range) {
   }
   return path.trim();
 }
-function Metric({ widget, choice, period, text, locale }) {
+function Metric({ widget, choice, period, refresh, text, locale }) {
   const [dimensionPage, setDimensionPage] = useState(0);
   const { data, error } = useNetdata(
     widget,
@@ -39,7 +40,7 @@ function Metric({ widget, choice, period, text, locale }) {
       reading: String(choice.reading),
       period: String(period),
     },
-    30_000,
+    refresh,
   );
   if (!data || error || data.problem)
     return (
@@ -118,6 +119,7 @@ function Metric({ widget, choice, period, text, locale }) {
 }
 export default function NetdataDetails({ widget }) {
   const locale = useText().language;
+  const policy = useChartPolicy(netdataPeriod(widget.netdataPeriod), 30_000);
   const text = (key) => netdataText(locale, key);
   const [requestedPage, setPage] = useState(0);
   const { data: inventory, error } = useNetdata(widget, "hosts", {}, 30_000);
@@ -156,7 +158,8 @@ export default function NetdataDetails({ widget }) {
                     key={choice.key}
                     widget={widget}
                     choice={choice}
-                    period={netdataPeriod(widget.netdataPeriod)}
+                    period={policy.seconds}
+                    refresh={policy.refresh}
                     text={text}
                     locale={locale}
                   />

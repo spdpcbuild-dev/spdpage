@@ -8,7 +8,6 @@ import {
   catalogPageSize,
   chartKey,
   localNode,
-  netdataPeriod,
   netdataText,
   parseSelection,
   selectedHosts,
@@ -99,18 +98,7 @@ export default function NetdataEditor({ identity, values, set }) {
                 .filter(({ id }) => hosts.includes(id))
                 .map((node) => [node.id, node.name === localNode ? text("local") : node.name])}
             />
-            <Select
-              label={text("period")}
-              value={String(netdataPeriod(values.netdataPeriod))}
-              onChange={(value) => set("netdataPeriod", value)}
-              options={[
-                ["900", "15 min"],
-                ["3600", "1 h"],
-                ["21600", "6 h"],
-                ["86400", "24 h"],
-                ["604800", "7 d"],
-              ]}
-            />
+            <p className="sp-hint">{text("globalCharts")}</p>
           </div>
           {trafficMetric && (
             <fieldset className="sp-netdata-traffic">

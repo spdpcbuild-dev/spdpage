@@ -289,33 +289,38 @@ export async function netdataSeries(widget, host, chart, history, period) {
   const meta = catalog.find(({ id }) => id === chart);
   if (!meta) throw new ReaderError("missing");
   const span = history ? netdataPeriod(period) : 15;
-  return cache(widget, `data:${JSON.stringify([host, chart, history, span])}`, 15_000, async () => {
-    const prefix = await hostPath(widget, host);
-    const params = {
-      after: String(-span),
-      before: "0",
-      points: history ? "60" : "1",
-      group: "average",
-      format: "json",
-    };
-    if (meta.kind === "context") {
-      // Netdata selectors are simple patterns, never allow a catalog ID to silently broaden the selection.
-      if (/[\s*!]/.test(meta.id)) throw new ReaderError("denied");
-      const node = await scopedNode(widget, host);
-      return normalizeData(
-        await scopedRead(widget, "data", {
-          ...params,
-          scope_nodes: node,
-          nodes: node,
-          scope_contexts: meta.id,
-          contexts: meta.id,
-          group_by: "instance,dimension",
-        }),
-        meta,
-      );
-    }
-    return normalizeData(await read(widget, `${prefix}/api/v1/data`, { ...params, chart: meta.id }), meta);
-  });
+  return cache(
+    widget,
+    `data:${JSON.stringify([host, chart, history, span])}`,
+    span <= 600 ? 1000 : 15_000,
+    async () => {
+      const prefix = await hostPath(widget, host);
+      const params = {
+        after: String(-span),
+        before: "0",
+        points: history ? "60" : "1",
+        group: "average",
+        format: "json",
+      };
+      if (meta.kind === "context") {
+        // Netdata selectors are simple patterns, never allow a catalog ID to silently broaden the selection.
+        if (/[\s*!]/.test(meta.id)) throw new ReaderError("denied");
+        const node = await scopedNode(widget, host);
+        return normalizeData(
+          await scopedRead(widget, "data", {
+            ...params,
+            scope_nodes: node,
+            nodes: node,
+            scope_contexts: meta.id,
+            contexts: meta.id,
+            group_by: "instance,dimension",
+          }),
+          meta,
+        );
+      }
+      return normalizeData(await read(widget, `${prefix}/api/v1/data`, { ...params, chart: meta.id }), meta);
+    },
+  );
 }
 export function compactValue(series, kind) {
   const row = series.points.at(-1);

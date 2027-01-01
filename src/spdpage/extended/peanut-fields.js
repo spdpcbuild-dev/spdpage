@@ -30,7 +30,6 @@ const groups = {
   input: ["Input", "Wejście", "Eingang", "Entrada", "Entrée", "Ingresso"],
   output: ["Output", "Wyjście", "Ausgang", "Salida", "Sortie", "Uscita"],
   device: ["Device", "Urządzenie", "Gerät", "Dispositivo", "Appareil", "Dispositivo"],
-  environment: ["Environment", "Otoczenie", "Umgebung", "Entorno", "Environnement", "Ambiente"],
 };
 const definitions = {
   battery: [
@@ -688,34 +687,6 @@ const definitions = {
         "Version du pilote NUT",
         "Versione driver NUT",
       ],
-    ],
-  ],
-  environment: [
-    [
-      "ambient.temperature",
-      "°C",
-      [
-        "Ambient temperature",
-        "Temperatura otoczenia",
-        "Umgebungstemperatur",
-        "Temperatura ambiente",
-        "Température ambiante",
-        "Temperatura ambiente",
-      ],
-      ["ambient.0.temperature"],
-    ],
-    [
-      "ambient.humidity",
-      "%",
-      [
-        "Ambient humidity",
-        "Wilgotność otoczenia",
-        "Luftfeuchtigkeit",
-        "Humedad ambiental",
-        "Humidité ambiante",
-        "Umidità ambiente",
-      ],
-      ["ambient.0.humidity"],
     ],
   ],
 };
