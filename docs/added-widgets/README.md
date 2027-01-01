@@ -168,3 +168,5 @@ Useful? You can [buy me a coffee](https://buymeacoffee.com/spdpc) ☕. Something
 - [Extended operations monitoring widgets](ops-monitoring.md)
 
 [Household and knowledge (Homebox, Mealie, Paperless-ngx, PlantIt, Changedetection.io, FreshRSS, Miniflux)](knowledge-details.md) — aggregate details and observed charts.
+
+[Private household, subscription and health widgets](household-private-details.md) — opt-in observed charts and intentional privacy deferrals.

@@ -3,8 +3,12 @@ import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 import { BsCpu, BsFillCpuFill, BsFillPlayFill, BsPauseFill } from "react-icons/bs";
 import { MdOutlineSmartDisplay, MdSmartDisplay } from "react-icons/md";
+import { useMetricObservation } from "spdpage/extended/metric-context";
+
+import { reportedBitrate, tracearrView } from "./data";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
+
 
 function millisecondsToTime(milliseconds) {
   const seconds = Math.floor((milliseconds / 1000) % 60);
@@ -138,15 +142,40 @@ function SessionEntry({ session, enableUser, showEpisodeNumber }) {
   );
 }
 
+function summaryBlocks(summary, t) {
+  const count = (value) => (Number.isFinite(value) ? t("common.number", { value }) : null);
+  return [
+    <Block key="streams" label="tracearr.streams" value={count(summary?.total)} metricRaw={summary?.total ?? null} />,
+    <Block
+      key="transcodes"
+      label="tracearr.transcodes"
+      value={count(summary?.transcodes)}
+      metricRaw={summary?.transcodes ?? null}
+    />,
+    <Block
+      key="directplay"
+      label="tracearr.directplay"
+      value={count(summary?.directPlays)}
+      metricRaw={summary?.directPlays ?? null}
+    />,
+    <Block
+      key="bitrate"
+      label="tracearr.bitrate"
+      value={summary?.totalBitrate}
+      metricRaw={reportedBitrate(summary?.totalBitrate)}
+    />,
+  ];
+}
+
 function SummaryView({ service, summary, t }) {
-  return (
-    <Container service={service}>
-      <Block label="tracearr.streams" value={t("common.number", { value: summary.total })} />
-      <Block label="tracearr.transcodes" value={t("common.number", { value: summary.transcodes })} />
-      <Block label="tracearr.directplay" value={t("common.number", { value: summary.directPlays })} />
-      <Block label="tracearr.bitrate" value={summary.totalBitrate} />
-    </Container>
-  );
+  return <Container service={service}>{summaryBlocks(summary, t)}</Container>;
+}
+
+// The legacy details-only compact mode does not mount a Container. Observe those same
+// numeric summary props invisibly so enabling charts never introduces another API request.
+function ObserveSummary({ summary, t }) {
+  useMetricObservation(summaryBlocks(summary, t), false, Block);
+  return null;
 }
 
 function DetailsView({ playing, enableUser, showEpisodeNumber, expandOneStreamToTwoRows, t }) {
@@ -200,14 +229,14 @@ export default function Component({ service }) {
   const enableUser = !!service.widget?.enableUser;
   const expandOneStreamToTwoRows = service.widget?.expandOneStreamToTwoRows !== false;
   const showEpisodeNumber = !!service.widget?.showEpisodeNumber;
-  const view = service.widget?.view ?? "details";
+  const view = tracearrView(widget);
 
   if (activityError) {
     return <Container service={service} error={activityError} />;
   }
 
   // Loading state
-  if (!activityData || !activityData.data) {
+  if (!activityData || (view === "summary" ? !activityData.summary : !Array.isArray(activityData.data))) {
     if (view === "summary") {
       return (
         <Container service={service}>
@@ -220,6 +249,7 @@ export default function Component({ service }) {
     }
     return (
       <div className="flex flex-col pb-1 mx-1">
+        <ObserveSummary t={t} />
         <div className="text-theme-700 dark:text-theme-200 text-xs relative h-5 w-full rounded-md bg-theme-200/50 dark:bg-theme-900/20 mt-1">
           <span className="absolute left-2 text-xs mt-[2px]">-</span>
         </div>
@@ -232,7 +262,7 @@ export default function Component({ service }) {
     );
   }
 
-  const playing = [...activityData.data].sort((a, b) => a.progressMs - b.progressMs);
+  const playing = [...(activityData.data ?? [])].sort((a, b) => a.progressMs - b.progressMs);
   const { summary } = activityData;
 
   if (view === "summary") {
@@ -256,12 +286,15 @@ export default function Component({ service }) {
 
   // Default: details view
   return (
-    <DetailsView
-      playing={playing}
-      enableUser={enableUser}
-      showEpisodeNumber={showEpisodeNumber}
-      expandOneStreamToTwoRows={expandOneStreamToTwoRows}
-      t={t}
-    />
+    <>
+      <ObserveSummary summary={summary} t={t} />
+      <DetailsView
+        playing={playing}
+        enableUser={enableUser}
+        showEpisodeNumber={showEpisodeNumber}
+        expandOneStreamToTwoRows={expandOneStreamToTwoRows}
+        t={t}
+      />
+    </>
   );
 }

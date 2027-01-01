@@ -1,6 +1,8 @@
+import { finalOpsCopy, finalOpsDefaults, finalOpsFields } from "./final-ops-settings";
 import { telemetryCopy, telemetryDefaults, telemetryFields } from "./telemetry-settings";
 
 export const opsFields = {
+  ...finalOpsFields,
   ...telemetryFields,
   grafana: ["counts", "alertStates", "alertList", "names", "status", "dates"],
   dockhand: [
@@ -23,6 +25,7 @@ export const opsFields = {
 };
 export const opsTypes = Object.keys(opsFields);
 const defaults = {
+  ...finalOpsDefaults,
   ...telemetryDefaults,
   grafana: ["counts", "alertStates", "alertList", "status"],
   dockhand: ["status", "containers", "updates", "cpu", "memory"],
@@ -44,6 +47,7 @@ export function opsChange(type, value, field, enabled) {
 }
 export const opsLimit = (widget) => Math.min(20, Math.max(1, Math.floor(Number(widget.opsLimit) || 5)));
 const copy = {
+  ...finalOpsCopy,
   ...telemetryCopy,
   serverList: [
     "Server list",

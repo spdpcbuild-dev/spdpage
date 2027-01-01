@@ -913,3 +913,52 @@ it("cleans aggregate detail selections without leaking arbitrary fields or Homeb
   expect(clean.services[1].widgets[0]).toMatchObject({ metricHistory: "homebox.items" });
   expect(JSON.stringify(clean)).not.toContain("SECRET-ID");
 });
+
+it("exposes only whitelisted display details for configured quote widgets", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Quotes",
+      groups: [],
+      services: [
+        {
+          name: "Stock",
+          widget: { type: "stocks", extended: true, watchlist: ["AAPL"], quoteDetails: "high,NOT-A-DETAIL,change" },
+        },
+        { name: "Coin", widget: { type: "coinmarketcap", symbols: ["BTC"], quoteDetails: "none" } },
+        { name: "Other", widget: { type: "customapi", quoteDetails: "high" } },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0]).toMatchObject({ type: "stocks", extended: true, quoteDetails: "high,change" });
+  expect(clean.services[1].widgets[0].quoteDetails).toBe("none");
+  expect(clean.services[2].widgets[0].quoteDetails).toBeUndefined();
+  expect(JSON.stringify(clean)).not.toContain("NOT-A-DETAIL");
+});
+
+it("only keeps explicitly selected existing private chart metrics, never monetary or message fields", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Private",
+      groups: [],
+      services: [
+        {
+          name: "Portfolio",
+          widget: {
+            type: "ghostfolio",
+            extended: true,
+            metricHistory: "ghostfolio.net_worth,ghostfolio.gross_percent_today",
+          },
+        },
+        { name: "Subscriptions", widget: { type: "wallos", extended: true, metricHistory: "" } },
+        { name: "Fitness", widget: { type: "sparkyfitness", extended: true } },
+        { name: "Notifications", widget: { type: "ntfy", extended: true, metricHistory: "ntfy.message" } },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0].metricHistory).toBe("ghostfolio.gross_percent_today");
+  expect(clean.services[1].widgets[0].metricHistory).toBe("none");
+  expect(clean.services[2].widgets[0].metricHistory).toBeUndefined();
+  expect(clean.services[3].widgets[0].metricHistory).toBeUndefined();
+});

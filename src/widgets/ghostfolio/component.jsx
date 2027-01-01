@@ -4,13 +4,23 @@ import { useTranslation } from "next-i18next/pages";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
-function getPerformancePercent(t, performanceRange) {
+function performanceFraction(performanceRange) {
   // ghostfolio v2.79.0 changed to grossPerformancePercentage
   // ghostfolio v2.106.0 changed to netPerformancePercentageWithCurrencyEffect
-  const percent =
+  return (
     performanceRange.performance.netPerformancePercentageWithCurrencyEffect ??
     performanceRange.performance.grossPerformancePercentage ??
-    performanceRange.performance.currentGrossPerformancePercent;
+    performanceRange.performance.currentGrossPerformancePercent
+  );
+}
+function performanceReading(range) {
+  const fraction = performanceFraction(range);
+  return typeof fraction === "number" && Number.isFinite(fraction) && Number.isFinite(fraction * 100)
+    ? fraction * 100
+    : null;
+}
+function getPerformancePercent(t, performanceRange) {
+  const percent = performanceFraction(performanceRange);
   return `${percent > 0 ? "+" : ""}${t("common.percent", {
     value: percent * 100,
     maximumFractionDigits: 2,
@@ -49,9 +59,21 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="ghostfolio.gross_percent_today" value={getPerformancePercent(t, performanceToday)} />
-      <Block label="ghostfolio.gross_percent_1y" value={getPerformancePercent(t, performanceYear)} />
-      <Block label="ghostfolio.gross_percent_max" value={getPerformancePercent(t, performanceMax)} />
+      <Block
+        label="ghostfolio.gross_percent_today"
+        metricRaw={performanceReading(performanceToday)}
+        value={getPerformancePercent(t, performanceToday)}
+      />
+      <Block
+        label="ghostfolio.gross_percent_1y"
+        metricRaw={performanceReading(performanceYear)}
+        value={getPerformancePercent(t, performanceYear)}
+      />
+      <Block
+        label="ghostfolio.gross_percent_max"
+        metricRaw={performanceReading(performanceMax)}
+        value={getPerformancePercent(t, performanceMax)}
+      />
       {includeNetWorth && (
         <Block
           label="ghostfolio.net_worth"

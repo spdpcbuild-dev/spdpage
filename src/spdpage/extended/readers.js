@@ -8,6 +8,7 @@ import { nextcloud, photoprism } from "./cloud";
 import { uptimekuma } from "./kuma";
 import { lidarr, radarr, seerr, sonarr } from "./library";
 import { bazarr, jackett, kavita, maintainerr, prowlarr, tautulli } from "./media-extra";
+import { networkAdminReaders } from "./network-admin-reader";
 import { networkExtraReaders } from "./network-extra-reader";
 import { networkReaders } from "./network-reader";
 import { networkSecurityReaders } from "./network-security-reader";
@@ -325,6 +326,7 @@ export const readers = {
   ...networkReaders,
   ...networkExtraReaders,
   ...networkSecurityReaders,
+  ...networkAdminReaders,
   jellyseerr: seerr,
   bazarr,
   prowlarr,

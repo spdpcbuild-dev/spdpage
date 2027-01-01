@@ -1,6 +1,7 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 
+import { count } from "spdpage/extended/knowledge-data";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 export default function Component({ service }) {
@@ -28,9 +29,9 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="tandoor.users" value={space?.user_count} />
-      <Block label="tandoor.recipes" value={space?.recipe_count} />
-      <Block label="tandoor.keywords" value={keywordData.count} />
+      <Block label="tandoor.users" metricRaw={count(space?.user_count)} value={space?.user_count} />
+      <Block label="tandoor.recipes" metricRaw={count(space?.recipe_count)} value={space?.recipe_count} />
+      <Block label="tandoor.keywords" metricRaw={count(keywordData.count)} value={keywordData.count} />
     </Container>
   );
 }

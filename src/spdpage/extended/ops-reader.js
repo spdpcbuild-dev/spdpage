@@ -1,4 +1,5 @@
 import { drop, json, keep } from "./ask";
+import { finalOpsReaders } from "./final-ops-reader";
 import { opsLimit, opsSelection } from "./ops-settings";
 import { telemetryReaders } from "./telemetry-reader";
 
@@ -446,4 +447,12 @@ const uptimerobot = {
   },
 };
 
-export const opsReaders = { ...telemetryReaders, grafana, dockhand, komodo, whatsupdocker, uptimerobot };
+export const opsReaders = {
+  ...finalOpsReaders,
+  ...telemetryReaders,
+  grafana,
+  dockhand,
+  komodo,
+  whatsupdocker,
+  uptimerobot,
+};

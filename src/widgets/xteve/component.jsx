@@ -19,7 +19,7 @@ export default function Component({ service }) {
     return (
       <Container service={service}>
         <Block label="xteve.streams_all" />
-        <Block label="xteve.streams_active " />
+        <Block label="xteve.streams_active" />
         <Block label="xteve.streams_xepg" />
       </Container>
     );
@@ -27,9 +27,29 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="xteve.streams_all" value={t("common.number", { value: xteveData["streams.all"] ?? 0 })} />
-      <Block label="xteve.streams_active" value={t("common.number", { value: xteveData["streams.active"] ?? 0 })} />
-      <Block label="xteve.streams_xepg" value={t("common.number", { value: xteveData["streams.xepg"] ?? 0 })} />
+      <Block
+        label="xteve.streams_all"
+        value={
+          Number.isFinite(xteveData["streams.all"]) ? t("common.number", { value: xteveData["streams.all"] }) : null
+        }
+        metricRaw={xteveData["streams.all"] ?? null}
+      />
+      <Block
+        label="xteve.streams_active"
+        value={
+          Number.isFinite(xteveData["streams.active"])
+            ? t("common.number", { value: xteveData["streams.active"] })
+            : null
+        }
+        metricRaw={xteveData["streams.active"] ?? null}
+      />
+      <Block
+        label="xteve.streams_xepg"
+        value={
+          Number.isFinite(xteveData["streams.xepg"]) ? t("common.number", { value: xteveData["streams.xepg"] }) : null
+        }
+        metricRaw={xteveData["streams.xepg"] ?? null}
+      />
     </Container>
   );
 }

@@ -680,3 +680,11 @@ Zrobione i opublikowane 29 grudnia 2026 o 22:34 pod tym samym numerem, `latest` 
 - **Additional catalogue batch (23:05 CET):** 112 new extensions prepared, 139/177 total existing/prepared; 72 runtime metric types and 265 numeric fields, 6 GUI languages, isolated test fixtures, no image publishing. / 112 nowych rozszerzeń, razem 139/177, 72 typy runtime i 265 pól liczbowych, sześć języków GUI, testy izolowane, bez publikacji obrazu.
 
 - **Telemetry catalogue batch (23:07 CET):** 118 extensions prepared, 145/177 total existing/prepared; 6 new specialized read-only telemetry views, no production image. / 118 nowych rozszerzeń, razem 145/177; 6 dodatkowych wyspecjalizowanych widoków telemetrii tylko do odczytu, bez publikacji obrazu.
+
+- **Additional opt-in details (23:14 CET):** 125 new catalogue extensions, 152/177 total existing/prepared, 77 runtime metric types and 279 numeric fields. Private/financial charts only explicitly selected, no trading functionality. / 125 nowych rozszerzeń, razem 152/177, 77 typów runtime i 279 pól; prywatne/finansowe wykresy wyłącznie po świadomym włączeniu, bez transakcji.
+
+- **Additional network/gallery preparation (23:16 CET):** 130 new extensions / 157 of 177 existing/prepared, 128 paired native fixture captures for 16 widgets; website unchanged. / 130 nowych rozszerzeń, 157/177 istniejących/przygotowanych, 128 sparowanych natywnych renderów 16 widgetów; witryna bez zmian.
+
+- **Additional streaming preparation (23:17 CET):** 134 new extensions, 161/177 total existing/prepared, 81 runtime types/293 numeric fields, privacy defaults. / 134 nowych rozszerzeń, 161/177, 81 typów i 293 pola, domyślna prywatność.
+
+- **Additional monitoring preparation (23:18 CET):** 138 new extensions, 165/177 total existing/prepared, 81 runtime types/293 numeric fields. / 138 nowych rozszerzeń, 165/177, 81 typów i 293 pola.

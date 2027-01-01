@@ -32,7 +32,14 @@ import {
 } from "../extended/knowledge-settings";
 import { kumaEnabled, kumaHistoryCount, kumaOptions, kumaSwitches } from "../extended/kuma-settings";
 import { mediaExtraOptions, selectedMediaDetails } from "../extended/media-extra-settings";
-import { hasMetricHistory, metricOptions, selectedMetrics, selectMetric } from "../extended/metric-history";
+import {
+  hasMetricHistory,
+  metricOptions,
+  metricPrivacyHint,
+  metricRequiresOptIn,
+  selectedMetrics,
+  selectMetric,
+} from "../extended/metric-history";
 import { metricLabel } from "../extended/metric-view";
 import NetdataEditor from "../extended/netdata-editor";
 import { networkCount, networkEnabled, networkOptions, networkSections } from "../extended/network-settings";
@@ -47,6 +54,7 @@ import {
   peanutLabel,
   selectedPeanutFields,
 } from "../extended/peanut-fields";
+import { hasQuoteDetails, quoteChange, quoteFields, quoteLabel, quoteSelected } from "../extended/quote-settings";
 import ServerEditor from "../extended/server-editor";
 import { serverFields, serverOptions } from "../extended/server-fields";
 import { headerForms, optionName, say } from "../forms";
@@ -565,6 +573,7 @@ function WidgetFields({ widget, onChange, identity }) {
     ...(knowledgeTypes.includes(widget.type) ? ["knowledgeDetails"] : []),
     ...(opsTypes.includes(widget.type) ? opsOptions : []),
     ...(hasMetricHistory(widget.type) ? ["metricHistory"] : []),
+    ...(hasQuoteDetails(widget.type) ? ["quoteDetails"] : []),
     "showCount",
     "mediaDetails",
     ...plexCounts,
@@ -725,10 +734,30 @@ function WidgetFields({ widget, onChange, identity }) {
               </div>
             </fieldset>
           )}
+          {hasQuoteDetails(widget.type) && (
+            <fieldset>
+              <legend>{quoteLabel("heading", text.language)}</legend>
+              <p className="sp-hint">{quoteLabel("hint", text.language)}</p>
+              <div className="sp-checks">
+                {Object.keys(quoteFields[widget.type]).map((id) => (
+                  <Toggle
+                    key={id}
+                    checked={quoteSelected(widget.type, widget.values.quoteDetails).includes(id)}
+                    onChange={(enabled) =>
+                      set("quoteDetails", quoteChange(widget.type, widget.values.quoteDetails, id, enabled))
+                    }
+                  >
+                    {quoteLabel(id, text.language)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {hasMetricHistory(widget.type) && (
             <fieldset>
               <legend>{text("metricHistory")}</legend>
               <p className="sp-hint">{text("metricHistoryHint")}</p>
+              {metricRequiresOptIn(widget.type) && <p className="sp-hint">{metricPrivacyHint(text.language)}</p>}
               <div className="sp-checks">
                 {metricOptions(widget.type, widget.values.method).map((id) => (
                   <Toggle

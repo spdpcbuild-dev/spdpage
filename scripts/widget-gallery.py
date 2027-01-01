@@ -25,6 +25,7 @@ parser.add_argument("--dev", action="store_true")
 parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--port", type=int, default=3997)
+parser.add_argument("--batch", choices=("1", "2"), default="1", help="Preserve the original gallery; opt into batch 2")
 parser.add_argument("--upstream", action="store_true", help="Capture unmodified Homepage compact widgets")
 parser.add_argument("--components", action="store_true", help="Run selected genuine components in the lightweight Vite harness")
 parser.add_argument("--icon-root", type=Path, help="SPDpage packed icon directory for offline upstream comparison")
@@ -165,6 +166,12 @@ groups = {"Backup": ["Backrest", "Duplicati"], "DNS": ["Pi-hole", "Technitium"],
           "Network": ["Traefik", "Nginx Proxy Manager"], "Monitoring": ["NetBird", "Grafana"]}
 
 
+if args.batch == "2":
+    from widget_gallery_batch2 import TYPES, GROUPS
+
+    types, groups = TYPES, GROUPS
+
+
 def service(name):
     item = types[name]
     return {name: {"icon": item["icon"] + ".png", "href": "http://example.test", "description": "Fixture",
@@ -229,11 +236,14 @@ def main():
                 if name in types and endpoint in types[name]["compact"]:
                     seen.add((name, endpoint))
                     return route.fulfill(json=types[name]["compact"][endpoint])
+                if not args.upstream and name in types and endpoint in types[name].get("detail_proxy", {}):
+                    seen.add((name, endpoint))
+                    return route.fulfill(json=types[name]["detail_proxy"][endpoint])
                 unknown.add((name, endpoint))
                 return route.fulfill(status=404, json={"error": "Unspecified fixture"})
             if url.path == "/api/spdpage/extended":
                 name = q.get("service")
-                if name in types:
+                if name in types and "extended" in types[name]:
                     seen.add((name, "extended"))
                     return route.fulfill(json=types[name]["extended"])
                 unknown.add((name, "extended"))
@@ -304,7 +314,8 @@ def main():
             expected_routes = set((name, endpoint) for name, item in types.items() for endpoint in item["compact"]
                                   if not (name == "Grafana" and endpoint == ""))
             if not args.upstream:
-                expected_routes |= {(name, "extended") for name in types}
+                expected_routes |= {(name, "extended") for name, item in types.items() if "extended" in item}
+                expected_routes |= {(name, endpoint) for name, item in types.items() for endpoint in item.get("detail_proxy", {})}
             missing = expected_routes - seen
             if missing:
                 raise RuntimeError(f"Fixture was never requested: {missing}")
@@ -316,7 +327,7 @@ def main():
                 proc.kill()
             log.close()
             (out / "capture.json").write_text(json.dumps({"captures": summaries, "routes": sorted(seen),
-                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream}, ensure_ascii=False, indent=2))
+                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "batch": args.batch}, ensure_ascii=False, indent=2))
     print(f"Captured {len(summaries)} widget pictures in {out}")
 
 

@@ -797,6 +797,8 @@
         "volumeAvailable": "Disponibili"
     },
     "dispatcharr": {
+        "clients": "Client",
+        "aggregateBitrate": "Bitrate complessivo dei flussi",
         "channels": "Canali",
         "streams": "Flussi"
     },

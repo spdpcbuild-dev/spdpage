@@ -10,8 +10,18 @@ export const networkExtraTypes = [
   "cloudflared",
   "crowdsec",
   "nextdns",
+  "authentik",
+  "netalertx",
+  "pangolin",
+  "wgeasy",
+  "unifi",
 ];
 export const networkSections = {
+  authentik: ["networkIdentityCounts", "networkOutposts", "networkNames"],
+  netalertx: ["networkDiscoveryCounts", "networkDiscoveryDown", "networkDiscoveryNew", "networkNames"],
+  pangolin: ["networkPangolinSites", "networkPangolinResources", "networkNames"],
+  wgeasy: ["networkWgSummary", "networkWgPeers", "networkNames"],
+  unifi: ["networkUnifiCounts", "networkUnifiDevices", "networkNames"],
   tailscale: ["networkTailDevice", "networkTailRoutes"],
   gluetun: ["networkVpnStatus", "networkVpnLocation", "networkVpnPorts"],
   cloudflared: ["networkTunnelSummary", "networkTunnelConnections"],

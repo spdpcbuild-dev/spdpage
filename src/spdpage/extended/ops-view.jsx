@@ -52,6 +52,7 @@ export default function OpsDetails({ widget }) {
     duration,
     percent: (value) => t("common.percent", { value, maximumFractionDigits: 2 }),
     bytes: (value) => t("common.bytes", { value, maximumFractionDigits: 1 }),
+    byterate: (value) => t("common.byterate", { value, maximumFractionDigits: 1 }),
     label,
     text: (value) => value,
     volts: (value) => `${number(value)} V`,

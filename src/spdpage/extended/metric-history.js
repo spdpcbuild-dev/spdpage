@@ -12,6 +12,15 @@ const transfer = { download: rate, upload: rate };
 const torrentTotals = { ...transfer, leech: number, seed: number };
 
 export const metricFields = {
+  lubelogger: make("lubelogger", { vehicles: number, serviceRecords: number, reminders: number }),
+  tandoor: make("tandoor", { recipes: number, keywords: number, users: number }),
+  wallos: make("wallos", { activeSubscriptions: number }),
+  ghostfolio: make("ghostfolio", {
+    gross_percent_today: percent,
+    gross_percent_1y: percent,
+    gross_percent_max: percent,
+  }),
+  sparkyfitness: make("sparkyfitness", { eaten: number, burned: number, remaining: number, steps: number }),
   homebox: make("homebox", {
     items: number,
     totalWithWarranty: number,
@@ -186,8 +195,34 @@ export const metricFields = {
   mastodon: make("mastodon", { user_count: number, status_count: number, domain_count: number }),
   azuredevops: make("azuredevops", { totalPrs: number, myPrs: number, approved: number }),
   gitlab: make("gitlab", { projects: number, merges: number, issues: number, groups: number }),
+  dispatcharr: make("dispatcharr", {
+    streams: number,
+    clients: number,
+    channels: number,
+    aggregateBitrate: "common.bitrate",
+  }),
+  tracearr: make("tracearr", { streams: number, transcodes: number, directplay: number, bitrate: "common.bitrate" }),
+  xteve: make("xteve", { streams_active: number, streams_all: number, streams_xepg: number }),
+  yourspotify: make("yourspotify", { songs: number, time: "common.duration", artists: number }),
 };
 
+// Private financial, household and health observations require an explicitly selected chart.
+// Enabling extended mode alone is not consent to keep these samples.
+const privateChartTypes = new Set(["lubelogger", "wallos", "ghostfolio", "sparkyfitness", "yourspotify"]);
+export const metricRequiresOptIn = (type) => privateChartTypes.has(type);
+const privacyLabels = [
+  "Private readings: charts stay off until individually selected.",
+  "Dane prywatne: wykresy są wyłączone do indywidualnego wyboru.",
+  "Private Messwerte: Diagramme bleiben bis zur Einzelauswahl ausgeschaltet.",
+  "Datos privados: los gráficos permanecen desactivados hasta seleccionarlos individualmente.",
+  "Données privées : les graphiques restent désactivés tant qu’ils ne sont pas sélectionnés.",
+  "Dati privati: i grafici restano disattivati fino alla selezione individuale.",
+];
+export function metricPrivacyHint(language = "en") {
+  return privacyLabels[
+    Math.max(0, ["en", "pl", "de", "es", "fr", "it"].indexOf(language.toLowerCase().split(/[-_]/)[0]))
+  ];
+}
 export const hasMetricHistory = (type) => Object.hasOwn(metricFields, type);
 
 // These providers expose mutually exclusive metrics depending on the configured method or volume.
@@ -204,7 +239,7 @@ export function metricOptions(type, method) {
 
 export function selectedMetrics(type, option, method) {
   const available = metricOptions(type, method);
-  if (typeof option !== "string" || option === "") return available.slice(0, 2);
+  if (typeof option !== "string" || option === "") return metricRequiresOptIn(type) ? [] : available.slice(0, 2);
   return available.filter((field) => option.split(",").includes(field));
 }
 

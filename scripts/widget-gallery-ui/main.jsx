@@ -8,6 +8,8 @@ import { SettingsProvider } from "utils/contexts/settings";
 import BackupDetails from "spdpage/extended/backup-view";
 import NetworkExtra from "spdpage/extended/network-extra-view";
 import OpsDetails from "spdpage/extended/ops-view";
+import MediaExtra from "spdpage/extended/media-extra-view";
+import { TrueNasDetails } from "spdpage/extended/server-view";
 import Backrest from "widgets/backrest/component";
 import Duplicati from "widgets/duplicati/component";
 import Grafana from "widgets/grafana/component";
@@ -16,6 +18,15 @@ import Netbird from "widgets/netbird/component";
 import PiHole from "widgets/pihole/component";
 import Technitium from "widgets/technitium/component";
 import Traefik from "widgets/traefik/component";
+import TrueNAS from "widgets/truenas/component";
+import Komga from "widgets/komga/component";
+import RomM from "widgets/romm/component";
+import UptimeRobot from "widgets/uptimerobot/component";
+import Komodo from "widgets/komodo/component";
+import CrowdSec from "widgets/crowdsec/component";
+import OpenDTU from "widgets/opendtu/component";
+import Spoolman from "widgets/spoolman/component";
+
 
 import config from "../../next-i18next.config.js";
 
@@ -26,8 +37,8 @@ import "styles/theme.css";
 import "spdpage/styles.css";
 import "spdpage/gaming/tiles.css";
 
-const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik };
-const detail = { backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra };
+const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman };
+const detail = { backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra, truenas: TrueNasDetails, komga: MediaExtra, romm: MediaExtra, uptimerobot: OpsDetails, komodo: OpsDetails, crowdsec: NetworkExtra, opendtu: OpsDetails, spoolman: OpsDetails };
 
 globalThis.React = React;
 
@@ -62,7 +73,7 @@ async function setup() {
       <div className="service-card p-1 rounded-md font-medium relative overflow-clip">
         <div className="service-title flex select-none z-0">
           <div className="service-icon shrink-0 flex items-center justify-center w-12">
-            <span className={icon === "" ? "sp-edged" : undefined}><img src={`/gallery-icon/${icon || widgetData.icon}.webp`} alt="" width="32" height="32" /></span>
+            {widgetData.icon && <span className={icon === "" ? "sp-edged" : undefined}><img src={`/gallery-icon/${icon || widgetData.icon}.webp`} alt="" width="32" height="32" /></span>}
           </div>
           <div className="service-name flex-1 px-2 py-2 text-sm text-left z-10">{name}
             <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">{language === "pl" ? "Dane testowe" : "Fixture data"}</p>

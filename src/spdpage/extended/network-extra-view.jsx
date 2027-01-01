@@ -16,6 +16,9 @@ export function NetworkExtraResults({ widget, data, text, t }) {
     networkCertificates: "networkCertificate",
     networkDeviceList: "networkDevice",
     networkTunnelConnections: "networkConnection",
+    networkOutposts: "networkOutpost",
+    networkPangolinSites: "networkSite",
+    networkPangolinResources: "networkResource",
   };
   return (
     <>
@@ -32,6 +35,10 @@ export function NetworkExtraResults({ widget, data, text, t }) {
               </div>
             );
           const limited = [
+            "networkIdentityCounts",
+            "networkDiscoveryCounts",
+            "networkWgSummary",
+            "networkUnifiCounts",
             "networkDnsSummary",
             "networkProxyOverview",
             "networkDeviceSummary",
@@ -78,7 +85,7 @@ export function NetworkExtraResults({ widget, data, text, t }) {
                 if (name === "networkDnsHistory") details.push(`${format(row.value)} / ${format(row.other)}`);
                 else if (row.value !== undefined && row.value !== null)
                   details.push(
-                    `${name === "networkDeviceList" ? text("networkApprovedRoutes") + ": " : ""}${format(row.value)}${row.unit ?? ""}${row.suffix ?? ""}`,
+                    `${name === "networkDeviceList" ? text("networkApprovedRoutes") + ": " : ""}${row.detailKey ? text(row.detailKey) + ": " : ""}${row.unit === "bytes" ? t("common.bytes", { value: row.value }) : format(row.value) + (row.unit ?? "")}${row.suffix ?? ""}`,
                   );
                 return {
                   id: row.id,

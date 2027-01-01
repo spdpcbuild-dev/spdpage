@@ -162,6 +162,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["users", "loginsLast24H", "failedLoginsLast24H", "authorizationsLast24H"],
@@ -716,6 +722,12 @@
         "kind": "yaml",
         "example": "bitcoin, ethereum",
         "optional": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -915,7 +927,7 @@
         "note": "optional, defaults to false"
       }
     ],
-    "fields": ["channels", "streams"]
+    "fields": ["channels", "streams", "clients", "aggregateBitrate"]
   },
   "dockhand": {
     "title": "Dockhand",
@@ -1562,6 +1574,12 @@
         "kind": "boolean",
         "example": "false",
         "optional": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": []
@@ -1639,6 +1657,12 @@
         "kind": "string",
         "example": "clientoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["apps", "clients", "messages"],
@@ -1859,6 +1883,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["updates", "child_bridges"]
@@ -2645,6 +2675,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "connected", "new_devices", "down_alerts"],
@@ -3102,6 +3138,12 @@
         "name": "org",
         "kind": "string",
         "example": "your-org-id"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["sites", "resources", "targets", "traffic", "in", "out"],
@@ -3595,6 +3637,12 @@
         "example": "2",
         "optional": true,
         "note": "required for Pulse v6, defaults to 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["nodes", "vms", "lxcs"]
@@ -4250,6 +4298,12 @@
       {
         "name": "watchlist",
         "kind": "yaml"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -4754,6 +4808,12 @@
         "example": "unifiapikey",
         "secret": true,
         "note": "required if using API key instead of username/password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["uptime", "wan", "lan", "lan_users", "lan_devices", "wlan", "wlan_users", "wlan_devices"],
@@ -5101,6 +5161,12 @@
         "example": "2",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["connected", "enabled", "disabled", "total"]

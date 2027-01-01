@@ -3,10 +3,11 @@ import path from "path";
 
 import Docker from "dockerode";
 
-import { opsTypes } from "spdpage/extended/ops-settings";
 import { privateFields } from "spdpage/discovery-private";
 import { knowledgeSelected, knowledgeTypes } from "spdpage/extended/knowledge-settings";
 import { hasMetricHistory, selectedMetrics } from "spdpage/extended/metric-history";
+import { opsTypes } from "spdpage/extended/ops-settings";
+import { hasQuoteDetails, quoteSelected } from "spdpage/extended/quote-settings";
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import getDockerArguments from "utils/config/docker";
 import { getKubeConfig } from "utils/config/kubernetes";
@@ -336,6 +337,7 @@ export function cleanServiceGroups(groups) {
           // extended tiles of SPDpage
           extended,
           metricHistory,
+          quoteDetails,
           knowledgeDetails,
           opsDetails,
           opsLimit,
@@ -394,6 +396,17 @@ export function cleanServiceGroups(groups) {
           networkNextdnsTypes,
           networkNextdnsEncryption,
           networkNextdnsDnssec,
+          networkIdentityCounts,
+          networkOutposts,
+          networkDiscoveryCounts,
+          networkDiscoveryDown,
+          networkDiscoveryNew,
+          networkPangolinSites,
+          networkPangolinResources,
+          networkWgSummary,
+          networkWgPeers,
+          networkUnifiCounts,
+          networkUnifiDevices,
           networkDnsSummary,
           networkDnsTypes,
           networkDnsHistory,
@@ -630,6 +643,8 @@ export function cleanServiceGroups(groups) {
           widget.knowledgeDetails = knowledgeSelected(type, knowledgeDetails).join(",") || "none";
         if (hasMetricHistory(type) && typeof metricHistory === "string")
           widget.metricHistory = selectedMetrics(type, metricHistory, method).join(",") || "none";
+        if (hasQuoteDetails(type) && typeof quoteDetails === "string")
+          widget.quoteDetails = quoteSelected(type, quoteDetails).join(",") || "none";
         if (
           showCount !== undefined &&
           [
@@ -736,6 +751,11 @@ export function cleanServiceGroups(groups) {
             "cloudflared",
             "crowdsec",
             "nextdns",
+            "authentik",
+            "netalertx",
+            "pangolin",
+            "wgeasy",
+            "unifi",
           ].includes(type)
         ) {
           const options = {
@@ -753,6 +773,17 @@ export function cleanServiceGroups(groups) {
             networkNextdnsTypes,
             networkNextdnsEncryption,
             networkNextdnsDnssec,
+            networkIdentityCounts,
+            networkOutposts,
+            networkDiscoveryCounts,
+            networkDiscoveryDown,
+            networkDiscoveryNew,
+            networkPangolinSites,
+            networkPangolinResources,
+            networkWgSummary,
+            networkWgPeers,
+            networkUnifiCounts,
+            networkUnifiDevices,
             networkDnsSummary,
             networkDnsTypes,
             networkDnsHistory,

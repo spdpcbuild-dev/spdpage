@@ -1,8 +1,8 @@
-import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
+import tracearrProxyHandler from "./proxy";
 
 const widget = {
   api: "{url}/api/v1/public/{endpoint}",
-  proxyHandler: credentialedProxyHandler,
+  proxyHandler: tracearrProxyHandler,
 
   mappings: {
     streams: {

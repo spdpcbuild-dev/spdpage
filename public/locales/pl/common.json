@@ -797,6 +797,8 @@
         "volumeAvailable": "Dostępne"
     },
     "dispatcharr": {
+        "clients": "Klienci",
+        "aggregateBitrate": "Łączna przepływność strumieni",
         "channels": "Kanały",
         "streams": "Strumienie"
     },

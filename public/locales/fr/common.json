@@ -797,6 +797,8 @@
         "volumeAvailable": "Disponible"
     },
     "dispatcharr": {
+        "clients": "Clients",
+        "aggregateBitrate": "Débit cumulé des flux",
         "channels": "Chaînes",
         "streams": "Lectures"
     },

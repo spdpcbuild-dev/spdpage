@@ -41,7 +41,9 @@ export default function Widget({ widget, service }) {
         widget.site,
         widget.version,
         widget.volume,
+        widget.vehicleID,
         widget.method,
+        widget.interval,
         widget.uuid,
       ]);
       return (

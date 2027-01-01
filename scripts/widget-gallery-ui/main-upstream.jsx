@@ -12,13 +12,22 @@ import Netbird from "widgets/netbird/component";
 import PiHole from "widgets/pihole/component";
 import Technitium from "widgets/technitium/component";
 import Traefik from "widgets/traefik/component";
+import TrueNAS from "widgets/truenas/component";
+import Komga from "widgets/komga/component";
+import RomM from "widgets/romm/component";
+import UptimeRobot from "widgets/uptimerobot/component";
+import Komodo from "widgets/komodo/component";
+import CrowdSec from "widgets/crowdsec/component";
+import OpenDTU from "widgets/opendtu/component";
+import Spoolman from "widgets/spoolman/component";
+
 
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik };
+const compact = { backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman };
 globalThis.React = React;
 
 async function setup() {
@@ -43,7 +52,7 @@ async function setup() {
       <div className="service-card transition-all mb-2 p-1 rounded-md font-medium text-theme-700 dark:text-theme-200 dark:hover:text-theme-300 bg-theme-100/20 hover:bg-theme-300/20 dark:bg-white/5 dark:hover:bg-white/10 relative overflow-clip shadow-md shadow-theme-900/10 dark:shadow-theme-900/20">
         <div className="service-title flex select-none z-0">
           <div className="service-icon shrink-0 flex items-center justify-center w-12">
-            <img src={`/gallery-icon/${widgetData.icon}.webp`} alt="" width="32" height="32" />
+            {widgetData.icon && <img src={`/gallery-icon/${widgetData.icon}.webp`} alt="" width="32" height="32" />}
           </div>
           <div className="service-name flex-1 px-2 py-2 text-sm text-left z-10">{name}
             <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">{language === "pl" ? "Dane testowe" : "Fixture data"}</p>

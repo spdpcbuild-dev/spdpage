@@ -49,9 +49,9 @@ describe("widgets/gotify/component", () => {
 
   it("renders computed counts when loaded", () => {
     useWidgetAPI
-      .mockReturnValueOnce({ data: [{ id: 1 }, { id: 2 }], error: undefined })
-      .mockReturnValueOnce({ data: { messages: [{ id: 1 }] }, error: undefined })
-      .mockReturnValueOnce({ data: [{ id: 1 }, { id: 2 }, { id: 3 }], error: undefined });
+      .mockReturnValueOnce({ data: { count: 2 }, error: undefined })
+      .mockReturnValueOnce({ data: { count: 1 }, error: undefined })
+      .mockReturnValueOnce({ data: { count: 3 }, error: undefined });
 
     const { container } = renderWithProviders(<Component service={{ widget: { type: "gotify", url: "http://x" } }} />, {
       settings: { hideErrors: false },

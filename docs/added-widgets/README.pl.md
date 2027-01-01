@@ -168,3 +168,5 @@ Przydało się? Możesz [postawić mi kawę](https://buymeacoffee.com/spdpc) ☕
 - [Rozszerzone widgety monitorowania operacyjnego](ops-monitoring.pl.md)
 
 [Dom i wiedza (Homebox, Mealie, Paperless-ngx, PlantIt, Changedetection.io, FreshRSS, Miniflux)](knowledge-details.pl.md) — dane zbiorcze i wykresy obserwowanych odczytów.
+
+[Prywatne widżety domowe, subskrypcyjne i zdrowotne](household-private-details.pl.md) — wykresy po świadomym włączeniu oraz świadome odłożenie funkcji prywatnych.

@@ -797,6 +797,8 @@
         "volumeAvailable": "Verfügbar"
     },
     "dispatcharr": {
+        "clients": "Clients",
+        "aggregateBitrate": "Gesamte Stream-Bitrate",
         "channels": "Kanäle",
         "streams": "Streams"
     },

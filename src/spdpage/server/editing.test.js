@@ -953,3 +953,48 @@ it("round-trips extended APC telemetry readings when standard view is selected",
   expect(yaml).toContain("opsDetails: status,inputVoltage,outputVoltage");
   expect(edit.overview().services[0].items[0].widget.values.opsDetails).toBe("status,inputVoltage,outputVoltage");
 });
+
+it("persists quote details independently of the configured watchlist", () => {
+  put(
+    "services.yaml",
+    "- Quotes:\n    - Stocks:\n        widget:\n          type: stocks\n          key: SECRET-QUOTE\n          watchlist: [AAPL]\n          extended: true\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: { ...item, widget: { ...item.widget, values: { ...item.widget.values, quoteDetails: "high,change" } } },
+  });
+  expect(edit.overview().services[0].items[0].widget.values.quoteDetails).toBe("high,change");
+  expect(get("services.yaml")).toContain("SECRET-QUOTE");
+  expect(get("services.yaml")).toContain("AAPL");
+});
+
+it("saves independent Glances details without replacing the originally configured subview", () => {
+  put(
+    "services.yaml",
+    "- Monitoring:\n    - Glances:\n        widget:\n          type: glances\n          url: http://glances.local\n          metric: fs:/mnt/data\n          version: 5\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, extended: "true", opsDetails: "cpuBreakdown,networkDetails", opsLimit: "14" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("metric: fs:/mnt/data");
+  expect(yaml).toContain("opsDetails: cpuBreakdown,networkDetails");
+  expect(yaml).toContain("opsLimit: 14");
+});

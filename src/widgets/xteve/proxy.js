@@ -35,13 +35,13 @@ export default async function xteveProxyHandler(req, res) {
 
     if (status !== 200) {
       logger.debug("Error logging into xteve", status, url);
-      return res.status(status).json({ error: { message: `HTTP Error ${status} logging into xteve`, url, data } });
+      return res.status(status).json({ error: { message: `HTTP Error ${status} logging into xteve` } });
     }
 
     const json = JSON.parse(data.toString());
 
     if (json?.status !== true) {
-      return res.status(401).json({ error: { message: "Authentication failed", url, data } });
+      return res.status(401).json({ error: { message: "Authentication failed" } });
     }
 
     payload.token = json.token;
@@ -54,9 +54,19 @@ export default async function xteveProxyHandler(req, res) {
 
   if (status !== 200) {
     logger.debug("Error %d calling xteve endpoint %s", status, url);
-    return res.status(status).json({ error: { message: `HTTP Error ${status}`, url, data } });
+    return res.status(status).json({ error: { message: `HTTP Error ${status}` } });
   }
 
-  res.setHeader("Content-Type", "application/json");
-  return res.status(status).send(data);
+  try {
+    const parsed = JSON.parse(data.toString());
+    if (parsed?.status === false) return res.status(502).json({ error: { message: "xTeVe status unavailable" } });
+    const count = (value) => (Number.isFinite(value) && value >= 0 ? value : null);
+    return res.status(status).json({
+      "streams.all": count(parsed["streams.all"]),
+      "streams.active": count(parsed["streams.active"]),
+      "streams.xepg": count(parsed["streams.xepg"]),
+    });
+  } catch {
+    return res.status(502).json({ error: { message: "Invalid xTeVe status response" } });
+  }
 }

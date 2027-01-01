@@ -4,6 +4,7 @@ import { mediaExtraTypes } from "./media-extra-settings";
 import { hasMetricHistory } from "./metric-history";
 import { networkExtraTypes } from "./network-settings";
 import { opsTypes } from "./ops-settings";
+import { hasQuoteDetails } from "./quote-settings";
 
 // Widgets of Homepage that have an extended look in SPDpage.
 export const extendedTypes = [
@@ -42,7 +43,7 @@ export const extendedTypes = [
   ...mediaExtraTypes,
 ];
 export const hasSpecializedExtended = (type) => extendedTypes.includes(type);
-export const hasExtended = (type) => hasSpecializedExtended(type) || hasMetricHistory(type);
+export const hasExtended = (type) => hasSpecializedExtended(type) || hasMetricHistory(type) || hasQuoteDetails(type);
 
 // Those with a number of rows or photos to choose.
 export const hasPhotos = (type) => type === "immich" || type === "photoprism";

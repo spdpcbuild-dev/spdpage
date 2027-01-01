@@ -85,9 +85,10 @@ export default function Component({ service: configuredService }) {
     <Container service={service}>
       <Block
         label="wallos.activeSubscriptions"
+        metricRaw={Array.isArray(subscriptionsData?.subscriptions) ? subscriptionsData.subscriptions.length : null}
         value={t("common.number", { value: subscriptionsData?.subscriptions?.length })}
       />
-      <Block label="wallos.nextRenewingSubscription" value={subscriptionsData?.subscriptions[0]?.name} />
+      <Block label="wallos.nextRenewingSubscription" value={subscriptionsData?.subscriptions?.[0]?.name} />
       <Block label="wallos.previousMonthlyCost" value={subscriptionsPreviousMonthlyCostData?.localized_monthly_cost} />
       <Block label="wallos.thisMonthlyCost" value={subscriptionsThisMonthlyCostData?.localized_monthly_cost} />
       <Block label="wallos.nextMonthlyCost" value={subscriptionsNextMonthlyCostData?.localized_monthly_cost} />
