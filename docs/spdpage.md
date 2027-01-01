@@ -106,7 +106,7 @@ The names and choices as they stand in the program, with the name of each in `ap
 ### Edit > Hosts and disks
 
 - **Charts** (`hostCharts`). Choices: Last 24 hours `day`, Live `live`. At first: Last 24 hours.
-- **Refresh the readings** (`hostsEvery`). For all hosts: processor, memory, temperature, load and live charts. The shorter, the more work for the machines while the page is open. From 1 s to 10 s. At first: Usual (Beszel once a minute).
+- **Refresh the readings** (`hostsEvery`). Applies to all SPDpage charts and host readings. Actual history depends on the source. Shorter intervals increase load. From 1 s to 10 s. At first: Usual (Beszel once a minute).
 - **Space on the disks** (`diskSpace`). Choices: Used of the total `used`, Free of the total `free`. At first: Used of the total.
 
 <!-- end -->
