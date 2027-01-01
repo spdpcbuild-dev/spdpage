@@ -22,6 +22,7 @@ from playwright.sync_api import sync_playwright
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--upstream", action="store_true")
+parser.add_argument("--compact", action="store_true", help="Capture SPDpage compact layout only")
 parser.add_argument("--icon-root", type=Path)
 parser.add_argument("--port", type=int, default=3998)
 parser.add_argument("--widget")
@@ -92,10 +93,10 @@ with (out / "server.log").open("w") as log:
         else:
             raise RuntimeError("Vite not reachable")
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM", "/usr/bin/chromium"))
+            browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
             for language in ("en", "pl"):
                 for mode, theme in (("dark", "nebula"), ("light", "glass")):
-                    scene.update(language=language, mode=mode, theme=theme, step=2 if args.upstream else 0)
+                    scene.update(language=language, mode=mode, theme=theme, step=2 if args.upstream or args.compact else 0, compactOnly=args.compact)
                     context = browser.new_context(viewport={"width":1440,"height":1200}, color_scheme=mode,
                                                   reduced_motion="reduce", locale="pl-PL" if language=="pl" else "en-GB",
                                                   timezone_id="UTC")
@@ -106,7 +107,7 @@ with (out / "server.log").open("w") as log:
                     page.goto(base + ("/scripts/widget-gallery-metrics/upstream.html" if args.upstream else "/scripts/widget-gallery-metrics/index.html"), timeout=180000)
                     page.wait_for_selector("#services")
                     page.evaluate("document.fonts.ready")
-                    if not args.upstream:
+                    if not args.upstream and not args.compact:
                         total_charts = sum(len(w["options"]["metricHistory"].split(",")) for w in widgets)
                         def wait_points(count):
                             page.wait_for_function(
@@ -122,7 +123,7 @@ with (out / "server.log").open("w") as log:
                             wait_points(step+1)
                     for w in widgets:
                         card = page.locator(f'li.service[data-type="{w["type"]}"] .service-card')
-                        if args.upstream:
+                        if args.upstream or args.compact:
                             card.locator(".service-block-value").first.wait_for()
                             page.wait_for_function("""(type) => [...document.querySelectorAll('li.service[data-type]')].some(el => el.dataset.type===type && [...el.querySelectorAll('.service-block-value')].some(x => x.textContent.trim()!=='-'))""",arg=w["type"])
                             assert card.locator("[data-metric-history]").count()==0
@@ -140,7 +141,7 @@ with (out / "server.log").open("w") as log:
                         captures.append({"file":name,"size":list(im.size),"text":content,"chart_points":card.locator("[data-metric-history] circle").count()})
                     context.close()
             browser.close()
-        expected={(l,m,step,w["name"],endpoint) for l in ("en","pl") for m in ("dark","light") for step in ([2] if args.upstream else [0,1,2]) for w in widgets for endpoint in w["steps"][step]}
+        expected={(l,m,step,w["name"],endpoint) for l in ("en","pl") for m in ("dark","light") for step in ([2] if args.upstream or args.compact else [0,1,2]) for w in widgets for endpoint in w["steps"][step]}
         assert not unknown and not errors,(unknown,errors)
         assert not expected-seen,expected-seen
     finally:
@@ -151,7 +152,7 @@ with (out / "server.log").open("w") as log:
             server.kill()
         (out/"capture.json").write_text(json.dumps({
             "captures":captures,"routes":sorted(seen),"unknown":unknown,"errors":errors,
-            "fixture_clock":clock.isoformat(),"steps_seconds":[0,30,60],"upstream":args.upstream,
+            "fixture_clock":clock.isoformat(),"steps_seconds":[0,30,60],"upstream":args.upstream, "compact":args.compact,
             "source":subprocess.check_output(["git","rev-parse","HEAD"], cwd=root,text=True).strip(),
         },ensure_ascii=False,indent=2)+"\n")
 print(f"Captured {len(captures)} native widget cards in {out}")

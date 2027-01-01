@@ -38,7 +38,7 @@ function Revalidate() {
 }
 
 async function setup() {
-  const { widgets, language, mode, theme } = await fetch("/gallery-fixture").then((response) => response.json());
+  const { widgets, language, mode, theme, compactOnly } = await fetch("/gallery-fixture").then((response) => response.json());
   const common = await fetch(`/locales/${language}/common.json`).then((response) => response.json());
   await i18next.use(initReactI18next).init({
     lng: language, fallbackLng: "en", defaultNS: "common", resources: { [language]: { common } },
@@ -60,7 +60,7 @@ async function setup() {
   function Card({ item }) {
     const widget = {
       type: item.type, service_name: item.name, service_group: "Capture", index: 0,
-      extended: true, url: "http://example.test", ...item.options,
+      extended: !compactOnly, url: "http://example.test", ...item.options,
     };
     const Compact = compact[item.type];
     const icon = readable(item.icon, mode);
@@ -74,13 +74,13 @@ async function setup() {
             <div className="service-name flex-1 px-2 py-2 text-sm text-left z-10">
               {item.name}
               <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">
-                {language === "pl" ? "Dane testowe · obserwacje sesji" : "Fixture data · session observations"}
+                {compactOnly ? (language === "pl" ? "Dane testowe" : "Fixture data") : (language === "pl" ? "Dane testowe · obserwacje sesji" : "Fixture data · session observations")}
               </p>
             </div>
           </div>
           <MetricHistoryProvider widget={widget}>
             <Compact service={{ name: item.name, widget }} />
-            <div className="gaming sp-extended"><MetricHistory widget={widget} /></div>
+            {!compactOnly && <div className="gaming sp-extended"><MetricHistory widget={widget} /></div>}
           </MetricHistoryProvider>
         </div>
       </li>
