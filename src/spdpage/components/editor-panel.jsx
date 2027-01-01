@@ -1240,7 +1240,7 @@ function GlobalChartSettings() {
     <>
       <h3 className="sp-divided">{text("globalChartView")}</h3>
       <Choice
-        label={text("globalChartView")}
+        label={text("chartView")}
         value={appearance.hostCharts}
         options={[
           ["day", text("lastDay")],
