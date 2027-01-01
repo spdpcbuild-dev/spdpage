@@ -38,6 +38,6 @@ it("knows the name of every setting it offers", () => {
 });
 
 it("keeps the list of extended tiles in step with their readers", () => {
-  expect(extendedTypes.filter((type) => !Object.hasOwn(readers, type))).toEqual(["qbittorrent"]);
+  // These extended views read through the widget proxy or a dedicated authenticated endpoint.\n  expect(extendedTypes.filter((type) => !Object.hasOwn(readers, type))).toEqual(["qbittorrent", "peanut", "netdata"]);
   expect(Object.keys(readers).filter((type) => !extendedTypes.includes(type))).toEqual([]);
 });
