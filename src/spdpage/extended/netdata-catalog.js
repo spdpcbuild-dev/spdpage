@@ -248,6 +248,14 @@ const labels = {
     "Inodes du système de fichiers",
     "Inode del filesystem",
   ],
+  "system.net": [
+    "Total network traffic speed (RX/TX)",
+    "Aktualna łączna prędkość ruchu sieciowego (RX/TX)",
+    "Gesamter aktueller Netzwerkdurchsatz (RX/TX)",
+    "Velocidad total actual del tráfico de red (RX/TX)",
+    "Débit réseau total actuel (RX/TX)",
+    "Velocità totale attuale del traffico di rete (RX/TX)",
+  ],
   "net.net": [
     "Network receive/transmit throughput",
     "Prędkość odbierania i wysyłania danych",
@@ -413,27 +421,88 @@ export function metricName(metric, locale) {
       : "");
   return [translated(known, locale), suffix].filter(Boolean).join(" — ");
 }
+const bandwidthContexts = ["system.net", "net.net", "system.ipv4", "system.ipv6"];
+const trafficContext = (metric) => metric.context || metric.id;
+export const isTrafficMetric = (metric) => bandwidthContexts.includes(trafficContext(metric));
+export function trafficMetrics(metrics, locale) {
+  return metrics
+    .filter(isTrafficMetric)
+    .sort(
+      (a, b) =>
+        bandwidthContexts.indexOf(trafficContext(a)) - bandwidthContexts.indexOf(trafficContext(b)) ||
+        metricName(a, locale).localeCompare(metricName(b, locale), locale),
+    );
+}
+const directionLabels = {
+  received: [
+    "Incoming (RX)",
+    "Ruch przychodzący (RX)",
+    "Eingehend (RX)",
+    "Tráfico entrante (RX)",
+    "Trafic entrant (RX)",
+    "Traffico in ingresso (RX)",
+  ],
+  sent: [
+    "Outgoing (TX)",
+    "Ruch wychodzący (TX)",
+    "Ausgehend (TX)",
+    "Tráfico saliente (TX)",
+    "Trafic sortant (TX)",
+    "Traffico in uscita (TX)",
+  ],
+};
+const trafficDirection = (name) =>
+  String(name)
+    .match(/(?:^|[|:.,/ ])(received|sent)$/i)?.[1]
+    ?.toLowerCase();
+export function trafficDimension(metric, name, locale) {
+  const direction = isTrafficMetric(metric) && trafficDirection(name);
+  if (!direction) return name;
+  const instance = String(name)
+    .slice(0, -direction.length)
+    .replace(/[|:.,/ ]+$/, "");
+  return [translated(directionLabels[direction], locale), instance].filter(Boolean).join(" — ");
+}
+export const trafficValue = (metric, name, value) =>
+  isTrafficMetric(metric) && trafficDirection(name) && Number.isFinite(value) ? Math.abs(value) : value;
+const normalizeSearch = (value) =>
+  String(value)
+    .toLocaleLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(/ł/g, "l");
+const trafficSearch = (metric, locale) =>
+  isTrafficMetric(metric)
+    ? [
+        translated(directionLabels.received, locale),
+        translated(directionLabels.sent, locale),
+        "RX TX download upload incoming outgoing bandwidth",
+        locale === "pl" ? "transfer sieciowy przepustowość prędkość odbierania wysyłania aktualna" : "",
+      ].join(" ")
+    : "";
 export function catalogGroups(metrics, locale, query = "", category = "all") {
-  const search = query.trim().toLocaleLowerCase();
+  const search = normalizeSearch(query).trim().split(/\s+/).filter(Boolean);
   return categories.flatMap(([id]) => {
     if (category !== "all" && category !== id) return [];
     const items = metrics
       .filter(
         (metric) =>
           metricCategory(metric) === id &&
-          [
-            metricName(metric, locale),
-            categoryName(locale, id),
-            metric.id,
-            metric.title,
-            metric.family,
-            metric.context,
-            metric.units,
-            ...(metric.dimensions ?? []),
-          ]
-            .join(" ")
-            .toLocaleLowerCase()
-            .includes(search),
+          search.every((term) =>
+            normalizeSearch(
+              [
+                metricName(metric, locale),
+                trafficSearch(metric, locale),
+                categoryName(locale, id),
+                metric.id,
+                metric.title,
+                metric.family,
+                metric.context,
+                metric.units,
+                ...(metric.dimensions ?? []),
+              ].join(" "),
+            ).includes(term),
+          ),
       )
       .sort((a, b) => metricName(a, locale).localeCompare(metricName(b, locale), locale) || a.id.localeCompare(b.id));
     return items.length ? [{ id, label: categoryName(locale, id), items }] : [];

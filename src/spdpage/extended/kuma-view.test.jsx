@@ -82,3 +82,17 @@ describe("Uptime Kuma extended layout", () => {
     expect(screen.queryByRole("link", { name: "NAS" })).toBeNull();
   });
 });
+
+it("limits latency chart to the global time window without changing the configured event list", () => {
+  const now = Date.parse("2027-01-02T00:00:00Z");
+  const dated = structuredClone(data);
+  dated.groups[0].monitors[0].history = [
+    { time: "2027-01-01T22:00:00Z", ping: 400, status: "up" },
+    { time: "2027-01-01T23:59:30Z", ping: 7, status: "up" },
+  ];
+  render(
+    <KumaResults data={dated} text={text} widget={{ kumaChart: true }} policy={{ mode: "live", seconds: 60, now }} />,
+  );
+  expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  expect(screen.getByText("kumaChart · 7 ms")).toBeTruthy();
+});

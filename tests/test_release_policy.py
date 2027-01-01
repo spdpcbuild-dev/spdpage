@@ -266,6 +266,7 @@ class ReleasePolicyTests(unittest.TestCase):
         existing = (ROOT / ".github/workflows/docker-image.yml").read_text()
         self.assertIn("github.actor == github.repository_owner && github.ref == 'refs/heads/latest'", existing)
         self.assertIn('python3 scripts/release-policy.py stable-source', existing)
+        self.assertIn("cancel-in-progress: ${{ github.ref == 'refs/heads/dev' }}", existing)
 
 
 if __name__ == "__main__":

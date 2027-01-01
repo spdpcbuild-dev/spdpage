@@ -1,10 +1,11 @@
 import { useTranslation } from "next-i18next/pages";
 import { useId, useState } from "react";
 
+import { useChartPolicy } from "../chart-policy";
 import useText from "../text";
 
 import PeanutCharts from "./peanut-chart-view";
-import { appendPeanutSample, PEANUT_INTERVAL, selectedPeanutCharts } from "./peanut-charts";
+import { appendPeanutSample, PEANUT_INTERVAL, PEANUT_LIMIT, selectedPeanutCharts } from "./peanut-charts";
 import {
   compactPeanutFields,
   peanutCopy,
@@ -27,6 +28,11 @@ function PeanutContent({ widget }) {
   const text = useText();
   const { t } = useTranslation();
   const charts = selectedPeanutCharts(widget.peanutCharts);
+  const policy = useChartPolicy(3600, PEANUT_INTERVAL);
+  const limit =
+    policy.mode === "legacy" ? PEANUT_LIMIT : Math.max(2, Math.ceil((policy.seconds * 1000) / policy.sample));
+  const visible = (readings) =>
+    readings.filter(({ at }) => at >= (readings.at(-1)?.at ?? 0) - policy.seconds * 1000).slice(-limit);
   const seriesId = useId();
   const [samples, setSamples] = useState([]);
   // With no charts the compact and extended values share SWR's cache.
@@ -35,12 +41,19 @@ function PeanutContent({ widget }) {
   const { data, error } = useWidgetAPI(
     widget,
     "devices",
-    charts.length ? { refreshInterval: PEANUT_INTERVAL, seriesId } : undefined,
-    charts.length ? { onSuccess: (reading) => setSamples((old) => appendPeanutSample(old, reading, Date.now())) } : {},
+    charts.length ? { refreshInterval: policy.refresh, seriesId } : undefined,
+    charts.length
+      ? {
+          onSuccess: (reading) =>
+            setSamples((old) => visible(appendPeanutSample(old, reading, Date.now(), policy.sample * 0.9, limit))),
+        }
+      : {},
   );
 
   if (error || !data)
-    return charts.length ? <PeanutCharts samples={samples} charts={charts} language={text.language} /> : null;
+    return charts.length ? (
+      <PeanutCharts samples={visible(samples)} charts={charts} language={text.language} interval={policy.sample} />
+    ) : null;
   const chosen = new Set(selectedPeanutFields(widget.peanutDetails));
   const compact = new Set(selectedCompactPeanutFields(widget.fields));
   compactPeanutFields.forEach(([field, id]) => {
@@ -77,7 +90,7 @@ function PeanutContent({ widget }) {
           </dl>
         </section>
       ))}
-      <PeanutCharts samples={samples} charts={charts} language={text.language} />
+      <PeanutCharts samples={visible(samples)} charts={charts} language={text.language} interval={policy.sample} />
     </div>
   );
 }

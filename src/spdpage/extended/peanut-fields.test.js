@@ -27,6 +27,8 @@ it("uses model-reported values and correct units, preserving genuine zero", () =
 it("supports independent, persistent switches and all six languages", () => {
   const ids = peanutFields.map(({ id }) => id);
   expect(new Set(ids).size).toBe(ids.length);
+  expect(ids).not.toContain("ambient.temperature");
+  expect(ids).not.toContain("ambient.humidity");
   for (const id of [
     "battery.runtime",
     "ups.status",

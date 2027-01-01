@@ -85,3 +85,5 @@ Instrukcja odtworzenia porównania jest wyżej. Harness nie modyfikuje witryny p
 ## Saved comparison assets / Zapisane zrzuty porównawcze
 
 The paired component captures and manifests are stored in [gallery-prep/2027-01-01](gallery-prep/2027-01-01/), outside the product website. There are 32 SPDpage and 32 Homepage captures; they remain pre-publication fixtures pending review. / Sparowane zrzuty komponentów i manifesty znajdują się w [gallery-prep/2027-01-01](gallery-prep/2027-01-01/), poza witryną produktową. 32 zrzuty SPDpage i 32 Homepage pozostają ilustracjami testowymi do odbioru.
+
+2027-01-02: 520 native fixture captures across 56 representative widgets are integrated. Earlier captures reflect their pinned source revisions, before the final dashboard refresh, Netdata host discovery, traffic shortcut and global chart settings hotfixes; affected captures must be re-rendered before public-site promotion. / 520 natywnych renderów 56 widgetów; wcześniejsze zrzuty przedstawiają przypięte wcześniejsze rewizje, przed końcowymi poprawkami GUI i wykresów. Przed promocją należy odtworzyć zmienione zrzuty.

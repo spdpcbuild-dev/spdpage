@@ -88,3 +88,16 @@ describe("observed metric history", () => {
     expect(metricSeries([{ at: 0, value: null }])).toBeNull();
   });
 });
+
+it("limits actual change observations to the global time range and retains unavailable gaps", () => {
+  const id = "argocd.apps";
+  const policy = { seconds: 60, sample: 1000 };
+  let history = appendMetric({}, id, 1, 0, policy);
+  history = appendMetric(history, id, 2, 500, policy);
+  expect(history[id]).toEqual([{ at: 500, value: 2 }]);
+  history = appendMetric(history, id, null, 600, policy);
+  history = appendMetric(history, id, 3, 700, policy);
+  expect(history[id].map(({ value }) => value)).toEqual([2, null, 3]);
+  history = appendMetric(history, id, 4, 61_000, policy);
+  expect(history[id]).toEqual([{ at: 61_000, value: 4 }]);
+});

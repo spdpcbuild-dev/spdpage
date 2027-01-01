@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+
+import { useChartPolicy } from "../chart-policy";
 import useText from "../text";
 
 import { kumaEnabled, kumaHistoryCount } from "./kuma-settings";
@@ -54,10 +57,21 @@ export function LatencyChart({ history, text, units }) {
   );
 }
 
-function Monitor({ monitor, widget, text, units }) {
+function Monitor({ monitor, widget, text, units, policy }) {
   const option = (name) => kumaEnabled(widget, name);
   const history = monitor.history.slice(-kumaHistoryCount(widget));
   const when = timeOf(monitor.time, text.language);
+  const chartHistory =
+    policy.mode === "legacy"
+      ? history
+      : history.filter(({ time }) => {
+          const iso =
+            typeof time === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d+)?$/.test(time)
+              ? `${time.replace(" ", "T")}Z`
+              : time;
+          const at = Date.parse(iso);
+          return Number.isFinite(at) && at >= policy.now - policy.seconds * 1000;
+        });
   return (
     <article className="sp-kuma-monitor">
       <div className="sp-kuma-monitor-head">
@@ -115,7 +129,7 @@ function Monitor({ monitor, widget, text, units }) {
         ) : (
           <p className="sp-kuma-empty">{text("kuma_noHistory")}</p>
         ))}
-      {option("kumaChart") && <LatencyChart history={history} text={text} units={units} />}
+      {option("kumaChart") && <LatencyChart history={chartHistory} text={text} units={units} />}
       {option("kumaCertificate") && (monitor.certificateDays != null || monitor.certificateValid != null) && (
         <p className="sp-kuma-cert">
           {text("kumaCertificate")}:{" "}
@@ -142,7 +156,7 @@ function Monitor({ monitor, widget, text, units }) {
   );
 }
 
-export function KumaResults({ data, widget, text }) {
+export function KumaResults({ data, widget, text, policy = { mode: "legacy" } }) {
   const option = (name) => kumaEnabled(widget, name);
   const number = new Intl.NumberFormat(text.language, { maximumFractionDigits: 2 });
   const units = (value, unit) => (value == null ? "—" : `${number.format(value)} ${unit}`);
@@ -157,7 +171,14 @@ export function KumaResults({ data, widget, text }) {
               {option("kumaShowGroups") && <h4>{group.name ?? text("kumaShowMonitors")}</h4>}
               <div className="sp-kuma-monitors">
                 {group.monitors.map((monitor) => (
-                  <Monitor key={monitor.id} monitor={monitor} widget={widget} text={text} units={units} />
+                  <Monitor
+                    key={monitor.id}
+                    monitor={monitor}
+                    widget={widget}
+                    text={text}
+                    units={units}
+                    policy={policy}
+                  />
                 ))}
               </div>
             </section>
@@ -230,8 +251,16 @@ export function KumaResults({ data, widget, text }) {
 
 export default function Kuma({ widget }) {
   const text = useText();
-  const data = useExtended(widget, 60_000);
+  const policy = useChartPolicy(undefined, 60_000);
+  const chartEnabled = kumaEnabled(widget, "kumaChart");
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!chartEnabled) return undefined;
+    const timer = setInterval(() => setNow(Date.now()), policy.refresh);
+    return () => clearInterval(timer);
+  }, [chartEnabled, policy.refresh]);
+  const data = useExtended(widget, chartEnabled ? policy.refresh : 60_000);
   if (!data) return null;
   if (data.problem) return <Problem reason={data.problem} />;
-  return <KumaResults data={data} widget={widget} text={text} />;
+  return <KumaResults data={data} widget={widget} text={text} policy={{ ...policy, now }} />;
 }

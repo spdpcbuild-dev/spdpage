@@ -474,12 +474,13 @@ export const text = {
   cannotMove: "Questo riquadro viene da etichette Docker o Kubernetes, quindi il suo posto si imposta lì.",
   lastDay: "Ultime 24 ore",
   chartView: "Grafici",
+  globalChartView: "Impostazioni globali dei grafici",
   chartLive: "Dal vivo",
   hostsEvery: "Aggiorna le letture",
   everyUsual: "Normale (Beszel una volta al minuto)",
   everyWord: "ogni",
   hostsEveryHint:
-    "Per tutti gli host: processore, memoria, temperatura, carico e grafici dal vivo. Più è breve, più lavorano le macchine mentre la pagina è aperta.",
+    "Si applica a tutti i grafici SPDpage e alle misure degli host. La cronologia dipende dalla fonte. Intervalli più brevi aumentano il carico.",
   liveSoon: "In attesa delle prime misure…",
   liveFailed: "Nessuna misura dal vivo: la connessione non è riuscita. Il motivo è nel log del contenitore.",
   liveAccess:
@@ -679,7 +680,7 @@ export const text = {
   ext_recent: "Aggiunti di recente",
   metricHistory: "Cronologia delle metriche osservate",
   metricHistoryHint:
-    "Registra fino a 120 variazioni segnalate in questa vista. Nessuna interrogazione in background né cronologia salvata; scegli un grafico per metrica.",
+    "Segue le impostazioni globali dei grafici e registra le variazioni a vista aperta. Nessuna cronologia salvata; scegli un grafico per metrica.",
   metricHistoryUnavailable: "Al momento non è disponibile alcuna lettura numerica.",
   ext_newMovies: "Film aggiunti di recente",
   ext_newSeries: "Serie aggiunte di recente",

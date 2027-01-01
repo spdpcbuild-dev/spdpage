@@ -11,7 +11,7 @@ import dynamic from "next/dynamic";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import Script from "next/script";
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BiError } from "react-icons/bi";
 import Backdrop from "spdpage/components/backdrop";
 import Bar from "spdpage/components/bar";
@@ -23,14 +23,15 @@ import { useSearchKeys } from "spdpage/components/search-parts";
 import Sections from "spdpage/components/sections";
 import Wizard from "spdpage/components/wizard";
 import { AppearanceProvider, useAppearance } from "spdpage/context";
-import { EditorProvider } from "spdpage/editor-context";
-import useSWR, { SWRConfig } from "swr";
+import { EditorProvider, useEditor } from "spdpage/editor-context";
+import useSWR, { SWRConfig, useSWRConfig } from "swr";
 import { ColorContext } from "utils/contexts/color";
 import { SettingsContext } from "utils/contexts/settings";
 import { TabContext } from "utils/contexts/tab";
 import { ThemeContext } from "utils/contexts/theme";
 
 import useBack from "spdpage/back";
+import { refreshDashboardData } from "spdpage/dashboard-refresh";
 import { forMain } from "spdpage/family";
 import { rightByDefault } from "spdpage/header-sides";
 import { readAlerts } from "spdpage/server/alerts";
@@ -69,42 +70,110 @@ export const getServerSideProps = withPageAuth(async () => {
 function Index({ initialSettings, fallback }) {
   const { t } = useTranslation();
   const windowFocused = useWindowFocus();
-  const [stale, setStale] = useState(false);
+  const router = useRouter();
+  const { mutate } = useSWRConfig();
   const seenHash = useRef(null);
+  const seenLocalHash = useRef(null);
+  const pendingHash = useRef(null);
+  const refreshing = useRef(false);
+  const recheck = useRef(null);
+  const { editing, open, busy, getLocalConfigHash } = useEditor();
+  const { dirty } = useAppearance();
+  const protectedView = Boolean(editing || open || busy || dirty);
+  const protectedRef = useRef(protectedView);
+  useLayoutEffect(() => {
+    protectedRef.current = protectedView;
+  }, [protectedView]);
   const { data: errorsData } = useSWR("/api/validate");
   const { error: validateError } = errorsData || {};
 
-  const handleHashData = useCallback((hashData) => {
-    if (typeof window === "undefined" || !hashData?.hash) return;
+  const handleHashData = useCallback(
+    (hashData) => {
+      if (typeof window === "undefined" || !hashData?.hash) return;
 
-    // The storage is shared by all tabs. A tab that compared only with it would stay on the old version for good
-    // when another tab noticed the change first, so each tab also remembers what it saw itself.
-    const previousHash = seenHash.current ?? localStorage.getItem("hash");
-    seenHash.current = hashData.hash;
+      const hash = hashData.hash;
+      // The local editor already refreshes the dashboard in place after saving. Only this
+      // tab's acknowledgement is authoritative; shared localStorage can be from another tab.
+      const acknowledged = getLocalConfigHash?.();
+      if (acknowledged && seenLocalHash.current !== acknowledged) {
+        seenLocalHash.current = acknowledged;
+        seenHash.current = acknowledged;
+      }
+      if (hash === acknowledged) {
+        seenHash.current = hash;
+        if (pendingHash.current === hash) pendingHash.current = null;
+        localStorage.setItem("hash", hash);
+        return;
+      }
+      const previousHash = seenHash.current ?? localStorage.getItem("hash");
+      if (!previousHash) {
+        seenHash.current = hash;
+        localStorage.setItem("hash", hash);
+        return;
+      }
+      if (previousHash === hash) {
+        seenHash.current = hash;
+        return;
+      }
+      // Never unmount the dashboard or discard a form while it is being edited,
+      // while a saved change is refreshing, or while another settings dialog is open.
+      if (protectedRef.current || document.querySelector(".sp-panel[role='dialog']")) {
+        pendingHash.current = hash;
+        return;
+      }
+      if (refreshing.current) {
+        pendingHash.current = hash;
+        return;
+      }
 
-    if (!previousHash) {
-      localStorage.setItem("hash", hashData.hash);
-    }
-
-    if (previousHash && previousHash !== hashData.hash) {
-      setStale(true);
-      localStorage.setItem("hash", hashData.hash);
-
-      fetch("/api/revalidate").then((res) => {
-        if (res.ok) {
-          window.location.reload();
-        }
-      });
-    }
-  }, []);
+      refreshing.current = true;
+      pendingHash.current = null;
+      fetch("/api/revalidate")
+        .then(async (res) => {
+          if (!res.ok) {
+            pendingHash.current ??= hash;
+            return;
+          }
+          if (protectedRef.current || document.querySelector(".sp-panel[role='dialog']")) {
+            pendingHash.current ??= hash;
+            return;
+          }
+          // The same route is refreshed without replacing the mounted dashboard,
+          // keeping the active tab, scroll position and current React state.
+          await refreshDashboardData(router, mutate);
+          seenHash.current = hash;
+          localStorage.setItem("hash", hash);
+        })
+        .catch(() => {
+          pendingHash.current ??= hash;
+        })
+        .finally(() => {
+          refreshing.current = false;
+          // If a second change arrived during a successful refresh, check again.
+          if (pendingHash.current && seenHash.current === hash && !protectedRef.current) recheck.current?.();
+        });
+    },
+    [getLocalConfigHash, router, mutate],
+  );
 
   const { mutate: mutateHash } = useSWR("/api/hash", { onSuccess: handleHashData });
+  useLayoutEffect(() => {
+    recheck.current = mutateHash;
+  }, [mutateHash]);
 
   useEffect(() => {
     if (windowFocused) {
       mutateHash();
     }
   }, [windowFocused, mutateHash]);
+
+  useEffect(() => {
+    if (!protectedView && pendingHash.current) {
+      // Read the current hash again after editing: the local save may already have
+      // acknowledged the deferred change, or a genuine external edit may remain.
+      mutateHash();
+    }
+  }, [protectedView, mutateHash]);
 
   if (validateError) {
     return (
@@ -120,14 +189,6 @@ function Index({ initialSettings, fallback }) {
             </div>
           </div>
         </div>
-      </div>
-    );
-  }
-
-  if (stale) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="w-24 h-24 border-2 border-theme-400 border-solid rounded-full animate-spin border-t-transparent" />
       </div>
     );
   }

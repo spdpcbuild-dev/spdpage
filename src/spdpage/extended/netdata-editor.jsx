@@ -8,14 +8,13 @@ import {
   catalogPageSize,
   chartKey,
   localNode,
-  netdataPeriod,
   netdataText,
   parseSelection,
   selectedHosts,
   selectedReadings,
   toggleSelection,
 } from "./netdata";
-import { catalogGroups, metricName } from "./netdata-catalog";
+import { catalogGroups, metricName, trafficMetrics } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 
 export function NetdataPager({ page, count, size, setPage, text }) {
@@ -43,6 +42,7 @@ export default function NetdataEditor({ identity, values, set }) {
   const [picked, setPicked] = useState(localNode);
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState("all");
+  const [trafficChoice, setTrafficChoice] = useState("");
   const [requestedPage, setPage] = useState(0);
   const { data: inventory, error: hostError } = useNetdata(identity, "hosts");
   const host = hosts.includes(picked) ? picked : hosts[0];
@@ -51,7 +51,11 @@ export default function NetdataEditor({ identity, values, set }) {
     "catalog",
     { host },
   );
-  const allGroups = catalogGroups(Array.isArray(catalog) ? catalog : [], locale);
+  const catalogItems = Array.isArray(catalog) ? catalog : [];
+  const traffic = trafficMetrics(catalogItems, locale);
+  const trafficMetric = traffic.find(({ id }) => id === trafficChoice) ?? traffic[0];
+  const trafficId = trafficMetric && chartKey(host, trafficMetric.id);
+  const allGroups = catalogGroups(catalogItems, locale);
   const activeCategory = allGroups.some((group) => group.id === category) ? category : "all";
   const groups = catalogGroups(Array.isArray(catalog) ? catalog : [], locale, filter, activeCategory);
   const filtered = groups.flatMap((group) => group.items.map((metric, index) => ({ metric, group, index })));
@@ -62,6 +66,7 @@ export default function NetdataEditor({ identity, values, set }) {
       <legend>{text("metrics")}</legend>
       <p className="sp-hint">{text("help")}</p>
       <h4>{text("hosts")}</h4>
+      <p className="sp-hint">{text("hostScope")}</p>
       {hostError ? <p>{text("unavailable")}</p> : !inventory ? <p>{text("loading")}</p> : null}
       <div className="sp-checks sp-netdata-host-options">
         {(Array.isArray(inventory) ? inventory : []).map((node) => (
@@ -86,25 +91,40 @@ export default function NetdataEditor({ identity, values, set }) {
               onChange={(value) => {
                 setPicked(value);
                 setCategory("all");
+                setTrafficChoice("");
                 setPage(0);
               }}
               options={inventory
                 .filter(({ id }) => hosts.includes(id))
                 .map((node) => [node.id, node.name === localNode ? text("local") : node.name])}
             />
-            <Select
-              label={text("period")}
-              value={String(netdataPeriod(values.netdataPeriod))}
-              onChange={(value) => set("netdataPeriod", value)}
-              options={[
-                ["900", "15 min"],
-                ["3600", "1 h"],
-                ["21600", "6 h"],
-                ["86400", "24 h"],
-                ["604800", "7 d"],
-              ]}
-            />
+            <p className="sp-hint">{text("globalCharts")}</p>
           </div>
+          {trafficMetric && (
+            <fieldset className="sp-netdata-traffic">
+              <legend>{text("trafficQuick")}</legend>
+              <Select
+                label={text("trafficSource")}
+                value={trafficMetric.id}
+                options={traffic.map((metric) => [metric.id, metricName(metric, locale)])}
+                onChange={setTrafficChoice}
+              />
+              <div className="sp-checks">
+                <Toggle
+                  checked={readings.includes(trafficId)}
+                  onChange={(next) => set("netdataReadings", toggleSelection(readings, trafficId, next))}
+                >
+                  {text("trafficReading")}
+                </Toggle>
+                <Toggle
+                  checked={charts.includes(trafficId)}
+                  onChange={(next) => set("netdataCharts", toggleSelection(charts, trafficId, next))}
+                >
+                  {text("trafficHistory")}
+                </Toggle>
+              </div>
+            </fieldset>
+          )}
           <Select
             label={text("category")}
             value={activeCategory}

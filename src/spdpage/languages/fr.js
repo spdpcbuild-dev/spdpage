@@ -478,12 +478,13 @@ export const text = {
   cannotMove: "Cette tuile vient d’étiquettes Docker ou Kubernetes ; sa place se règle là-bas.",
   lastDay: "Dernières 24 heures",
   chartView: "Graphiques",
+  globalChartView: "Réglages globaux des graphiques",
   chartLive: "En direct",
   hostsEvery: "Actualiser les mesures",
   everyUsual: "Habituel (Beszel une fois par minute)",
   everyWord: "toutes les",
   hostsEveryHint:
-    "Pour toutes les machines : processeur, mémoire, température, charge et graphiques en direct. Plus c’est court, plus les machines travaillent quand la page est ouverte.",
+    "S’applique à tous les graphiques SPDpage et mesures des hôtes. L’historique dépend de la source. Un intervalle plus court augmente la charge.",
   liveSoon: "En attente des premières mesures…",
   liveFailed: "Pas de mesures en direct : la connexion a échoué. La raison est dans le journal du conteneur.",
   liveAccess:
@@ -684,7 +685,7 @@ export const text = {
   ext_recent: "Ajouts récents",
   metricHistory: "Historique des mesures observées",
   metricHistoryHint:
-    "Enregistre jusqu’à 120 changements signalés dans cette vue. Aucune requête en arrière-plan ni historique enregistré ; choisissez un graphique par mesure.",
+    "Suit les réglages globaux des graphiques et enregistre les changements pendant l’ouverture de la vue. Aucun historique enregistré ; choisissez un graphique par mesure.",
   metricHistoryUnavailable: "Aucune mesure numérique n’est actuellement disponible.",
   ext_newMovies: "Films ajoutés récemment",
   ext_newSeries: "Séries ajoutées récemment",

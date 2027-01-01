@@ -5,6 +5,7 @@ import { useCallback } from "react";
 import Block from "../components/block";
 import Container from "../components/container";
 
+import useGlancesChartSettings from "./chart-settings";
 import useDataPoints from "./use-data-points";
 
 import { parseVersionForUrl } from "utils/proxy/api-helpers";
@@ -30,7 +31,8 @@ export default function Component({ service }) {
 
   const [, interfaceName] = metric.split(":");
 
-  const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, { a: 0, b: 0 });
+  const settings = useGlancesChartSettings(chart, refreshInterval, pointsLimit);
+  const [dataPoints, addDataPoint] = useDataPoints(settings.pointsLimit, { a: 0, b: 0 }, settings.policy);
 
   const handleData = useCallback(
     (newData) => {
@@ -52,7 +54,7 @@ export default function Component({ service }) {
     widget,
     `${widgetVersion}/network`,
     {
-      refreshInterval: Math.max(defaultInterval(chart), refreshInterval),
+      refreshInterval: Math.max(defaultInterval(chart), settings.refreshInterval),
     },
     { onSuccess: handleData },
   );

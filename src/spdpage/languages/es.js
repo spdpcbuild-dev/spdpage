@@ -477,12 +477,13 @@ export const text = {
   cannotMove: "Esta tarjeta viene de etiquetas de Docker o Kubernetes, así que su lugar se define allí.",
   lastDay: "Últimas 24 horas",
   chartView: "Gráficos",
+  globalChartView: "Ajustes globales de gráficos",
   chartLive: "En directo",
   hostsEvery: "Actualizar las lecturas",
   everyUsual: "Normal (Beszel una vez por minuto)",
   everyWord: "cada",
   hostsEveryHint:
-    "Para todos los equipos: procesador, memoria, temperatura, carga y gráficos en directo. Cuanto más corto, más trabajo para los equipos mientras la página está abierta.",
+    "Se aplica a todos los gráficos de SPDpage y lecturas de hosts. El historial depende de la fuente. Intervalos más cortos aumentan la carga.",
   liveSoon: "Esperando las primeras mediciones…",
   liveFailed: "Sin mediciones en directo: la conexión ha fallado. El motivo está en el registro del contenedor.",
   liveAccess:
@@ -684,7 +685,7 @@ export const text = {
   ext_recent: "Añadido recientemente",
   metricHistory: "Historial de métricas observadas",
   metricHistoryHint:
-    "Registra hasta 120 cambios en esta vista. Sin consultas en segundo plano ni historial guardado; elija un gráfico por métrica.",
+    "Sigue los ajustes globales de gráficos y registra cambios mientras la vista está abierta. Sin historial guardado; elija un gráfico por métrica.",
   metricHistoryUnavailable: "No hay una lectura numérica disponible en este momento.",
   ext_newMovies: "Películas añadidas recientemente",
   ext_newSeries: "Series añadidas recientemente",

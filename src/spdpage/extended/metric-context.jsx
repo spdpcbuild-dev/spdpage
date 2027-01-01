@@ -10,22 +10,35 @@ import {
   useState,
 } from "react";
 
+import { useChartPolicy } from "../chart-policy";
+
 import { appendMetric, metricFields, metricValue, selectedMetrics } from "./metric-history";
 
 const MetricContext = createContext(null);
 
 export function MetricHistoryProvider({ widget, children }) {
   const [history, setHistory] = useState({});
-  const record = useCallback((readings) => {
-    const at = Date.now();
-    setHistory((previous) => {
-      const dropped = Object.keys(previous).some((id) => !Object.hasOwn(readings, id));
-      const retained = dropped
-        ? Object.fromEntries(Object.entries(previous).filter(([id]) => Object.hasOwn(readings, id)))
-        : previous;
-      return Object.entries(readings).reduce((next, [id, value]) => appendMetric(next, id, value, at), retained);
-    });
-  }, []);
+  const { mode, seconds, refresh, sample } = useChartPolicy();
+  const policy = useMemo(
+    () => (mode === "legacy" ? null : { mode, seconds, refresh, sample }),
+    [mode, seconds, refresh, sample],
+  );
+  const record = useCallback(
+    (readings) => {
+      const at = Date.now();
+      setHistory((previous) => {
+        const dropped = Object.keys(previous).some((id) => !Object.hasOwn(readings, id));
+        const retained = dropped
+          ? Object.fromEntries(Object.entries(previous).filter(([id]) => Object.hasOwn(readings, id)))
+          : previous;
+        return Object.entries(readings).reduce(
+          (next, [id, value]) => appendMetric(next, id, value, at, policy),
+          retained,
+        );
+      });
+    },
+    [policy],
+  );
   const fields = useMemo(
     () =>
       Object.fromEntries(
@@ -36,7 +49,7 @@ export function MetricHistoryProvider({ widget, children }) {
       ),
     [widget.type, widget.metricHistory, widget.method],
   );
-  const context = useMemo(() => ({ fields, history, record }), [fields, history, record]);
+  const context = useMemo(() => ({ fields, history, record, policy }), [fields, history, record, policy]);
   return <MetricContext.Provider value={context}>{children}</MetricContext.Provider>;
 }
 

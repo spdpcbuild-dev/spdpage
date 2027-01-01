@@ -1425,6 +1425,42 @@ function Bookmarks() {
 
 const maxHosts = 10;
 
+function GlobalChartSettings() {
+  const text = useText();
+  const { active, appearance, change, save } = useAppearance();
+  if (!active) return null;
+  return (
+    <>
+      <h3 className="sp-divided">{text("globalChartView")}</h3>
+      <Choice
+        label={text("globalChartView")}
+        value={appearance.hostCharts}
+        options={[
+          ["day", text("lastDay")],
+          ["live", text("chartLive")],
+        ]}
+        onChange={(hostCharts) => {
+          change({ hostCharts });
+          save();
+        }}
+      />
+      <Select
+        label={text("hostsEvery")}
+        value={String(appearance.hostsEvery)}
+        options={[
+          ["0", text("everyUsual")],
+          ...Array.from({ length: 10 }, (_, index) => [String(index + 1), `${text("everyWord")} ${index + 1} s`]),
+        ]}
+        onChange={(value) => {
+          change({ hostsEvery: Number(value) });
+          save();
+        }}
+      />
+      <p className="sp-hint">{text("hostsEveryHint")}</p>
+    </>
+  );
+}
+
 function HostList() {
   const text = useText();
   const { data, run, go, busy } = useEditor();
@@ -1445,6 +1481,7 @@ function HostList() {
           <MdAdd />
           {text("addHost")}
         </button>
+        <GlobalChartSettings />
       </>
     );
   }
@@ -1460,33 +1497,9 @@ function HostList() {
       ) : (
         <p className="sp-hint">{text("errTooManyHosts")}</p>
       )}
+      <GlobalChartSettings />
       {active && appearance.hosts === "panel" && (
         <>
-          <Choice
-            label={text("chartView")}
-            value={appearance.hostCharts}
-            options={[
-              ["day", text("lastDay")],
-              ["live", text("chartLive")],
-            ]}
-            onChange={(hostCharts) => {
-              change({ hostCharts });
-              save();
-            }}
-          />
-          <Select
-            label={text("hostsEvery")}
-            value={String(appearance.hostsEvery)}
-            options={[
-              ["0", text("everyUsual")],
-              ...Array.from({ length: 10 }, (_, index) => [String(index + 1), `${text("everyWord")} ${index + 1} s`]),
-            ]}
-            onChange={(value) => {
-              change({ hostsEvery: Number(value) });
-              save();
-            }}
-          />
-          <p className="sp-hint">{text("hostsEveryHint")}</p>
           <Choice
             label={text("diskSpace")}
             value={appearance.diskSpace}

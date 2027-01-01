@@ -5,6 +5,7 @@ import { useCallback } from "react";
 import Block from "../components/block";
 import Container from "../components/container";
 
+import useGlancesChartSettings from "./chart-settings";
 import useDataPoints from "./use-data-points";
 
 import { parseVersionForUrl } from "utils/proxy/api-helpers";
@@ -22,7 +23,8 @@ export default function Component({ service }) {
   const { refreshInterval = defaultInterval(chart), pointsLimit = defaultPointsLimit, version = 3 } = widget;
   const widgetVersion = parseVersionForUrl(version, 3);
 
-  const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, { a: 0, b: 0 });
+  const settings = useGlancesChartSettings(chart, refreshInterval, pointsLimit);
+  const [dataPoints, addDataPoint] = useDataPoints(settings.pointsLimit, { a: 0, b: 0 }, settings.policy);
 
   const handleData = useCallback(
     (newData) => {
@@ -35,7 +37,7 @@ export default function Component({ service }) {
     service.widget,
     `${widgetVersion}/mem`,
     {
-      refreshInterval: Math.max(defaultInterval(chart), refreshInterval),
+      refreshInterval: Math.max(defaultInterval(chart), settings.refreshInterval),
     },
     { onSuccess: handleData },
   );

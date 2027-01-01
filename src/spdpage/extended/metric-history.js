@@ -271,11 +271,22 @@ export function metricValue(value, highlightValue, metricRaw) {
 
 export const HISTORY_LIMIT = 120;
 
-export function appendMetric(history, id, value, at) {
-  const samples = history[id] ?? [];
+export function appendMetric(history, id, value, at, policy = null) {
+  const previous = history[id] ?? [];
+  const samples = policy ? previous.filter((point) => point.at >= at - policy.seconds * 1000) : previous;
+  const limit = policy ? Math.max(2, Math.ceil((policy.seconds * 1000) / policy.sample)) : HISTORY_LIMIT;
   if ((!samples.length && value === null) || (samples.length && samples[samples.length - 1].value === value))
-    return history;
-  return { ...history, [id]: [...samples, { at, value }].slice(-HISTORY_LIMIT) };
+    return samples.length === previous.length ? history : { ...history, [id]: samples };
+  // Only actual changes observed by the provider are recorded. Bound successful
+  // changes to the common cadence, but never suppress an unavailable gap.
+  if (
+    policy &&
+    value !== null &&
+    samples.at(-1)?.value !== null &&
+    at - (samples.at(-1)?.at ?? -Infinity) < policy.sample * 0.9
+  )
+    return { ...history, [id]: [...samples.slice(0, -1), { at, value }].slice(-limit) };
+  return { ...history, [id]: [...samples, { at, value }].slice(-limit) };
 }
 
 // Plot only actual observed samples; the M commands explicitly break the line on unavailable data.

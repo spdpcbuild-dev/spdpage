@@ -25,7 +25,8 @@ on:
 permissions: {}
 concurrency:
   group: spdpage-image-${{ github.ref }}
-  cancel-in-progress: false
+  # A newer dev commit supersedes an unpublished development image; release channels remain serialized.
+  cancel-in-progress: ${{ github.ref == 'refs/heads/dev' }}
 
 jobs:
   check:

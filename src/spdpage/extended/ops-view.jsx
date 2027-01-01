@@ -1,5 +1,7 @@
 import { useTranslation } from "next-i18next/pages";
+import { useEffect, useState } from "react";
 
+import { useChartPolicy } from "../chart-policy";
 import useText from "../text";
 
 import { metricSeries } from "./metric-history";
@@ -39,7 +41,15 @@ const dots = {
 export default function OpsDetails({ widget }) {
   const { t } = useTranslation();
   const text = useText();
-  const data = useExtended(widget, 60_000);
+  const policy = useChartPolicy(undefined, 60_000);
+  const chartWanted = opsSelection(widget.type, widget.opsDetails).includes("response");
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!chartWanted) return undefined;
+    const timer = setInterval(() => setNow(Date.now()), policy.refresh);
+    return () => clearInterval(timer);
+  }, [chartWanted, policy.refresh]);
+  const data = useExtended(widget, chartWanted ? policy.refresh : 60_000);
   if (!data) return null;
   if (data.problem) return <Problem reason={data.problem} />;
   const label = (name) => opsLabel(name, text.language);
@@ -70,7 +80,6 @@ export default function OpsDetails({ widget }) {
   const displayName = (row) =>
     row.name || (Number.isInteger(row.id) ? `${label(row.kind)} ${row.id + 1}` : label(row.kind));
   const formatted = (field) => units[field.unit]?.(field.value);
-  const chartWanted = opsSelection(widget.type, widget.opsDetails).includes("response");
   return (
     <div className="sp-server-readings">
       {data.sections?.map((section) => (
@@ -109,7 +118,9 @@ export default function OpsDetails({ widget }) {
             section.rows
               .filter((row) => row.kind === "monitor")
               .map((row) => {
-                const series = metricSeries(row.samples ?? []);
+                const series = metricSeries(
+                  (row.samples ?? []).filter(({ at }) => policy.mode === "legacy" || at >= now - policy.seconds * 1000),
+                );
                 return (
                   <figure className="sp-peanut-chart" key={row.id}>
                     <figcaption>

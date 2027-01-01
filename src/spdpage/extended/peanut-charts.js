@@ -21,12 +21,12 @@ export const peanutChartCopy = {
     "Grafici in tempo reale",
   ],
   hint: [
-    "Live readings while this view is open, up to 120 samples (every 30 seconds). No older measurements are retrieved.",
-    "Odczyty na żywo podczas otwarcia widoku, do 120 próbek (co 30 sekund). Starsze pomiary nie są pobierane.",
-    "Live-Messwerte bei geöffneter Ansicht, bis zu 120 Werte (alle 30 Sekunden). Keine älteren Messwerte werden abgerufen.",
-    "Lecturas en directo con la vista abierta, hasta 120 muestras (cada 30 segundos). No se recuperan medidas anteriores.",
-    "Mesures en direct lorsque la vue est ouverte, jusqu’à 120 échantillons (toutes les 30 secondes). Aucune mesure antérieure n’est récupérée.",
-    "Misurazioni in tempo reale a vista aperta, fino a 120 campioni (ogni 30 secondi). Non vengono recuperate misure precedenti.",
+    "Uses the global chart settings. Actual readings while this view is open; earlier history is unavailable.",
+    "Korzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.",
+    "Verwendet die globalen Diagrammeinstellungen. Echte Messwerte bei geöffneter Ansicht; ältere Daten sind nicht verfügbar.",
+    "Utiliza los ajustes globales de gráficos. Lecturas reales con la vista abierta; no hay historial anterior.",
+    "Utilise les réglages globaux des graphiques. Mesures réelles lorsque la vue est ouverte ; historique antérieur indisponible.",
+    "Usa le impostazioni globali dei grafici. Misure reali a vista aperta; cronologia precedente non disponibile.",
   ],
   waiting: [
     "Waiting for readings",
@@ -65,15 +65,15 @@ export function peanutSample(data, at) {
   return Object.keys(values).length ? { at, values } : null;
 }
 
-export function appendPeanutSample(samples, data, at) {
+export function appendPeanutSample(samples, data, at, interval = 0, limit = PEANUT_LIMIT) {
   const sample = peanutSample(data, at);
-  if (!sample || (samples.length && samples.at(-1).at >= at)) return samples;
-  return [...samples.slice(-(PEANUT_LIMIT - 1)), sample];
+  if (!sample || (samples.length && (samples.at(-1).at >= at || at - samples.at(-1).at < interval))) return samples;
+  return [...samples.slice(-(limit - 1)), sample];
 }
 
 // The chart shows only real measurements, with time-proportional x positions and no line across
 // missing data or long pauses. Flat series still have a visible scale.
-export function peanutChartSeries(samples, id, width = 300, height = 80) {
+export function peanutChartSeries(samples, id, width = 300, height = 80, interval = PEANUT_INTERVAL) {
   const valid = samples.filter(({ values }) => Number.isFinite(values[id]));
   if (!valid.length) return null;
   const values = valid.map((sample) => sample.values[id]);
@@ -81,7 +81,7 @@ export function peanutChartSeries(samples, id, width = 300, height = 80) {
   const max = Math.max(...values);
   const first = samples[0].at;
   const last = samples.at(-1).at;
-  const duration = Math.max(last - first, PEANUT_INTERVAL);
+  const duration = Math.max(last - first, interval);
   const top = 5;
   let previous = null;
   const points = [];
@@ -93,7 +93,7 @@ export function peanutChartSeries(samples, id, width = 300, height = 80) {
     }
     const x = 4 + ((at - first) / duration) * (width - 8);
     const y = min === max ? height / 2 : top + ((max - reading[id]) / (max - min)) * (height - top * 2);
-    const connect = previous !== null && at - previous <= PEANUT_INTERVAL * 2;
+    const connect = previous !== null && at - previous <= interval * 2;
     path += `${connect ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)} `;
     points.push({ x, y, at });
     previous = at;

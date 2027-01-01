@@ -5,6 +5,7 @@ import { useCallback } from "react";
 import Block from "../components/block";
 import Container from "../components/container";
 
+import useGlancesChartSettings from "./chart-settings";
 import useDataPoints from "./use-data-points";
 
 import { parseVersionForUrl } from "utils/proxy/api-helpers";
@@ -25,11 +26,16 @@ export default function Component({ service }) {
   const widgetVersion = parseVersionForUrl(version, 3);
   const [, diskName] = widget.metric.split(":");
 
-  const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, {
-    read_bytes: 0,
-    write_bytes: 0,
-    time_since_update: 0,
-  });
+  const settings = useGlancesChartSettings(chart, refreshInterval, pointsLimit);
+  const [dataPoints, addDataPoint] = useDataPoints(
+    settings.pointsLimit,
+    {
+      read_bytes: 0,
+      write_bytes: 0,
+      time_since_update: 0,
+    },
+    settings.policy,
+  );
 
   const handleData = useCallback(
     (newData) => {
@@ -45,7 +51,7 @@ export default function Component({ service }) {
     service.widget,
     `${widgetVersion}/diskio`,
     {
-      refreshInterval: Math.max(defaultInterval, refreshInterval),
+      refreshInterval: Math.max(defaultInterval, settings.refreshInterval),
     },
     { onSuccess: handleData },
   );
