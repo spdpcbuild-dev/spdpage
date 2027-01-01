@@ -1,0 +1,303 @@
+{
+  "captures": [
+    {
+      "file": "caddy-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUPSTREAMS\n26\nCURRENT REQUESTS\n2\nFAILED REQUESTS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "plex-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nACTIVE STREAMS\n340\nALBUMS\n128\nMOVIES\n42\nTV SHOWS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "jellyfin-en-dark.webp",
+      "size": [
+        664,
+        164
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMOVIES\n42\nSERIES\n911\nEPISODES\n2,040\nSONGS\nDemo feature film (Demo viewer A)\n01:22:00\n/\n02:00:00",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "immich-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUSERS\n18,420\nPHOTOS\n420\nVIDEOS\n153.7 GiB\nSTORAGE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "photoprism-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nALBUMS\n18,420\nPHOTOS\n420\nVIDEOS\n12\nPEOPLE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "nextcloud-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFREE SPACE\n4\nACTIVE USERS\n18,420\nFILES\n12\nSHARED ITEMS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "homeassistant-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPEOPLE HOME\n2 / 4\nLIGHTS ON\n1 / 3\nSWITCHES ON",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "caddy-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUPSTREAMS\n26\nCURRENT REQUESTS\n2\nFAILED REQUESTS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "plex-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nACTIVE STREAMS\n340\nALBUMS\n128\nMOVIES\n42\nTV SHOWS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "jellyfin-en-light.webp",
+      "size": [
+        664,
+        164
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMOVIES\n42\nSERIES\n911\nEPISODES\n2,040\nSONGS\nDemo feature film (Demo viewer A)\n01:22:00\n/\n02:00:00",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "immich-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUSERS\n18,420\nPHOTOS\n420\nVIDEOS\n153.7 GiB\nSTORAGE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "photoprism-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nALBUMS\n18,420\nPHOTOS\n420\nVIDEOS\n12\nPEOPLE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "nextcloud-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFREE SPACE\n4\nACTIVE USERS\n18,420\nFILES\n12\nSHARED ITEMS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "homeassistant-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPEOPLE HOME\n2 / 4\nLIGHTS ON\n1 / 3\nSWITCHES ON",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "caddy-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nUPSTREAMS\n26\nAKTUALNE ZAPYTANIA\n2\nNIEUDANE ZAPYTANIA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "plex-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAKTYWNE STRUMIENIE\n340\nALBUMY\n128\nFILMY\n42\nSERIALE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "jellyfin-pl-dark.webp",
+      "size": [
+        664,
+        164
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFILMY\n42\nSERIALE\n911\nODCINKI\n2040\nPIOSENKI\nDemo feature film (Demo viewer A)\n01:22:00\n/\n02:00:00",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "immich-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUŻYTKOWNICY\n18 420\nZDJĘCIA\n420\nFILMY\n153,7 GiB\nPAMIĘĆ",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "photoprism-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nALBUMY\n18 420\nZDJĘCIA\n420\nPLIKI WIDEO\n12\nLUDZIE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "nextcloud-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWOLNA PRZESTRZEŃ\n4\nAKTYWNI UŻYTKOWNICY\n18 420\nPLIKI\n12\nUDOSTĘPNIONE ELEMENTY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "homeassistant-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDOM LUDZI\n2 / 4\nŚWIATŁA WŁĄCZONE\n1 / 3\nPRZEŁĄCZNIKI WŁĄCZONE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "caddy-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nUPSTREAMS\n26\nAKTUALNE ZAPYTANIA\n2\nNIEUDANE ZAPYTANIA",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "plex-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAKTYWNE STRUMIENIE\n340\nALBUMY\n128\nFILMY\n42\nSERIALE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "jellyfin-pl-light.webp",
+      "size": [
+        664,
+        164
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFILMY\n42\nSERIALE\n911\nODCINKI\n2040\nPIOSENKI\nDemo feature film (Demo viewer A)\n01:22:00\n/\n02:00:00",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "immich-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUŻYTKOWNICY\n18 420\nZDJĘCIA\n420\nFILMY\n153,7 GiB\nPAMIĘĆ",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "photoprism-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nALBUMY\n18 420\nZDJĘCIA\n420\nPLIKI WIDEO\n12\nLUDZIE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "nextcloud-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWOLNA PRZESTRZEŃ\n4\nAKTYWNI UŻYTKOWNICY\n18 420\nPLIKI\n12\nUDOSTĘPNIONE ELEMENTY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "homeassistant-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDOM LUDZI\n2 / 4\nŚWIATŁA WŁĄCZONE\n1 / 3\nPRZEŁĄCZNIKI WŁĄCZONE",
+      "theme": "theme-slate light"
+    }
+  ],
+  "routes": [
+    [
+      "Caddy",
+      "upstreams"
+    ],
+    [
+      "Home Assistant",
+      ""
+    ],
+    [
+      "Immich",
+      "statistics_v2"
+    ],
+    [
+      "Immich",
+      "version_v2"
+    ],
+    [
+      "Jellyfin",
+      "Count"
+    ],
+    [
+      "Jellyfin",
+      "Sessions"
+    ],
+    [
+      "Nextcloud",
+      "serverinfo"
+    ],
+    [
+      "PhotoPrism",
+      ""
+    ],
+    [
+      "Plex",
+      "unified"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": true,
+  "batch": "5",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null
+}
