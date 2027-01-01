@@ -5,7 +5,6 @@ import useText from "../text";
 
 import PeanutCharts from "./peanut-chart-view";
 import { appendPeanutSample, PEANUT_INTERVAL, selectedPeanutCharts } from "./peanut-charts";
-
 import {
   compactPeanutFields,
   peanutCopy,
