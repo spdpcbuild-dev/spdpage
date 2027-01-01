@@ -842,3 +842,62 @@ it("persists independent metric-history chart selection without changing configu
   expect(result.fields).toEqual(["uptime"]);
   expect(get("services.yaml")).toContain("url: http://fritz.box");
 });
+
+it("persists privacy opt-in and list count for RomM without exposing or altering a saved token", () => {
+  put(
+    "services.yaml",
+    "- Games:\n    - RomM:\n        href: http://romm.local\n        widget:\n          type: romm\n          url: http://romm.local\n          key: SECRET-ROMM\n          extended: true\n          showCount: 4\n          mediaDetails: ext_readingGamePlatforms\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(entry.widget.values.mediaDetails).toBe("ext_readingGamePlatforms");
+  expect(JSON.stringify(entry)).not.toContain("SECRET-ROMM");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: {
+          ...entry.widget.values,
+          showCount: "8",
+          mediaDetails: "ext_readingGamePlatforms,ext_readingNamedPlatforms",
+        },
+      },
+    },
+  });
+  expect(get("services.yaml")).toMatch(/showCount: 8/);
+  expect(get("services.yaml")).toContain("ext_readingGamePlatforms,ext_readingNamedPlatforms");
+  expect(get("services.yaml")).toContain("SECRET-ROMM");
+});
+
+it("round-trips extended operation switches and a numeric row limit for UptimeRobot without exposing the API key", () => {
+  put(
+    "services.yaml",
+    "- Monitoring:\n    - Robot:\n        widget:\n          type: uptimerobot\n          url: https://api.uptimerobot.com\n          key: SECRET-ROBOT\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(JSON.stringify(entry)).not.toContain("SECRET-ROBOT");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, opsDetails: "status,names,response", opsLimit: "12" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("opsDetails: status,names,response");
+  expect(yaml).toContain("opsLimit: 12");
+  expect(yaml).toContain("SECRET-ROBOT");
+  expect(edit.overview().services[0].items[0].widget.values.opsLimit).toBe("12");
+});

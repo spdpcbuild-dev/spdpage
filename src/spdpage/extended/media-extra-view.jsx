@@ -49,6 +49,8 @@ export default function MediaExtra({ widget }) {
   if (data.problem) return <Problem reason={data.problem} />;
   const label = (name) => (name.startsWith("ext_") ? text(name) : t(name));
   const value = (item) => {
+    if (item.format === "scanState")
+      return typeof item.value === "boolean" ? text(item.value ? "ext_readingScanning" : "ext_readingIdle") : null;
     if (!Number.isFinite(item.value)) return null;
     if (["ms", "kbps"].includes(item.format)) return `${t("common.number", { value: item.value })} ${item.format}`;
     if (item.format === "estimatedBytes") return `≈ ${t("common.bytes", { value: item.value })}`;
@@ -71,6 +73,12 @@ export default function MediaExtra({ widget }) {
       const summary = metrics(section.metrics);
       const entries = (section.rows ?? []).slice(0, count).map((item) => ({
         ...item,
+        name: item.dateISO
+          ? new Date(`${item.dateISO}T00:00:00Z`).toLocaleDateString(text.language, {
+              dateStyle: "medium",
+              timeZone: "UTC",
+            })
+          : (item.name ?? (item.nameKey ? `${text(item.nameKey)} #${item.number}` : null)),
         dot: widget.type === "jackett" && !enabled("ext_mediaIndexerStatus") ? undefined : item.dot,
         progress: widget.type === "tautulli" && !enabled("ext_mediaProgress") ? null : item.progress,
         note: [

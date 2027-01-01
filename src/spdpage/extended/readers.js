@@ -8,7 +8,10 @@ import { nextcloud, photoprism } from "./cloud";
 import { uptimekuma } from "./kuma";
 import { lidarr, radarr, seerr, sonarr } from "./library";
 import { bazarr, jackett, kavita, maintainerr, prowlarr, tautulli } from "./media-extra";
+import { networkExtraReaders } from "./network-extra-reader";
 import { networkReaders } from "./network-reader";
+import { opsReaders } from "./ops-reader";
+import { audiobookshelf, jellystat, komga, navidrome, romm } from "./reading-extra";
 import { speedtest } from "./speedtest";
 
 import { HOUR, MINUTE, ReaderError, SECOND } from "spdpage/gaming/reader";
@@ -303,6 +306,7 @@ const portainer = {
 
 export const readers = {
   ...backupReaders,
+  ...opsReaders,
   plex,
   jellyfin,
   emby: jellyfin,
@@ -318,6 +322,7 @@ export const readers = {
   seerr,
   overseerr: seerr, // earlier names of Seerr
   ...networkReaders,
+  ...networkExtraReaders,
   jellyseerr: seerr,
   bazarr,
   prowlarr,
@@ -325,4 +330,9 @@ export const readers = {
   maintainerr,
   tautulli,
   kavita,
+  audiobookshelf,
+  navidrome,
+  jellystat,
+  komga,
+  romm,
 };

@@ -29,9 +29,12 @@ export function MetricHistoryProvider({ widget, children }) {
   const fields = useMemo(
     () =>
       Object.fromEntries(
-        selectedMetrics(widget.type, widget.metricHistory).map((id) => [id, metricFields[widget.type][id]]),
+        selectedMetrics(widget.type, widget.metricHistory, widget.method).map((id) => [
+          id,
+          metricFields[widget.type][id],
+        ]),
       ),
-    [widget.type, widget.metricHistory],
+    [widget.type, widget.metricHistory, widget.method],
   );
   const context = useMemo(() => ({ fields, history, record }), [fields, history, record]);
   return <MetricContext.Provider value={context}>{children}</MetricContext.Provider>;

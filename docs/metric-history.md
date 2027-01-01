@@ -7,7 +7,7 @@ SPDpage's compact widgets already read numeric values from their configured serv
 ## Configuration
 
 1. Edit a shortcut and its widget with the pencil.
-2. Enable the extended view and switch individual charts on or off. By default the first two available chart options are selected.
+2. In Additional settings, select individual charts on or off; Standard view opens selected data in the preview, Extended view shows it permanently on the tile without opening the preview. By default the first two available chart options are selected.
 3. Save. The compact tile's values and their switches stay unchanged. A chart can use a value hidden in the compact tile, provided the widget's existing data supplies that field.
 
 Example in `services.yaml`:
@@ -67,10 +67,15 @@ Set `metricHistory: none` to disable all charts while retaining the extended vie
 | Unmanic | active/total workers and pending records from the existing request |
 | ESPHome | online, offline, not-online, unknown and total devices |
 | OctoPrint | actual tool and bed temperatures (°C), job completion (%) |
+| DiskStation | free volume size, CPU, memory and uptime |
+| QNAP | CPU, memory, temperature and selected volume/pool usage |
+| OpenMediaVault | service, SMART or download counts depending on selected RPC method |
+| TrueNAS | reported load, alert count and uptime; disk details in the separate v2 read-only view |
+| UniFi Drive | total, used and available storage |
 
 ## Scope and limitations
 
-- These are 154 chart fields for 40 widget types, with no change to compact layout or upstream queries. OctoPrint now retains a valid 0°C or 0% reading rather than treating it as missing. Existing dedicated extended views (for example Netdata, PeaNUT and Uptime Kuma) are independent.
+- These are 175 chart fields for 45 widget types, with no change to compact layout or upstream queries. OctoPrint now retains a valid 0°C or 0% reading rather than treating it as missing. Existing dedicated extended views (for example Netdata, PeaNUT and Uptime Kuma) are independent.
 - Charts show only finite, explicitly typed numeric measurements already supplied to the widget. Formatted strings, booleans, unsupported fields, account identifiers and credentials are not converted into chart data. Missing measurements are not replaced with zero.
 - Only a selected chart records observed value changes, with at most 120 retained changes or unavailable markers per field. Repeated identical values are not new observations. Time is the browser's observation time, **not** an upstream historical timestamp. The chart may start with a single actual point, and it breaks across missing readings. It is not a time-sampled monitoring database.
 - History is local to the mounted extended view. Closing the view, reloading the page, or turning off a chart discards that chart's observations. A dashboard and a details window are independent. If you change a service's connection settings, reopen the view to start a new history for that target.

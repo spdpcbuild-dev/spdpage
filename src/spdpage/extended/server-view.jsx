@@ -220,3 +220,26 @@ export function ScrutinyDetails({ widget }) {
       ),
   );
 }
+
+export function TrueNasDetails({ widget }) {
+  const supported = Number(widget.version ?? 1) >= 2;
+  const { data, error } = useWidgetAPI(widget, supported ? "disks" : "");
+  const { label, bytes, make, list } = useServerPresentation(widget);
+  if (!supported) return <p className="gaming-note">{label("truenasVersion")}</p>;
+  if (error || (data && !Array.isArray(data))) return <Problem reason="down" />;
+  if (!data) return null;
+  return list(
+    "drives",
+    data.map((disk) =>
+      make({
+        id: disk.name,
+        name: disk.name,
+        detail: {
+          model: disk.model,
+          type: disk.type === "UNKNOWN" ? undefined : disk.type,
+          capacity: bytes(disk.size),
+        },
+      }),
+    ),
+  );
+}

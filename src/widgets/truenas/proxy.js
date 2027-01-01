@@ -121,13 +121,15 @@ export default async function truenasProxyHandler(req, res, map) {
   }
 
   const version = Number(widget.version ?? 1);
+  if (endpoint === "disk" && !(version >= 2))
+    return res.status(400).json({ error: "Disk details require TrueNAS widget version 2" });
   if (Number.isNaN(version) || version < 2) {
     // Use legacy REST proxy for version 1
     return credentialedProxyHandler(req, res, map);
   }
 
   const mappingEntry = Object.values(widgets[widget.type].mappings).find((mapping) => mapping.endpoint === endpoint);
-  const wsMethod = mappingEntry.wsMethod;
+  const wsMethod = mappingEntry?.wsMethod;
 
   if (!wsMethod) {
     logger.debug("Missing wsMethod mapping for TrueNAS endpoint %s", endpoint);

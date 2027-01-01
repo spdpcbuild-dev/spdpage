@@ -25,10 +25,12 @@ import { backupCount, backupEnabled, backupLabel, backupOptions, backupTypes } f
 import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
 import { kumaEnabled, kumaHistoryCount, kumaOptions, kumaSwitches } from "../extended/kuma-settings";
 import { mediaExtraOptions, selectedMediaDetails } from "../extended/media-extra-settings";
-import { hasMetricHistory, metricFields, selectedMetrics, selectMetric } from "../extended/metric-history";
+import { hasMetricHistory, metricOptions, selectedMetrics, selectMetric } from "../extended/metric-history";
 import { metricLabel } from "../extended/metric-view";
 import NetdataEditor from "../extended/netdata-editor";
 import { networkCount, networkEnabled, networkOptions, networkSections } from "../extended/network-settings";
+import OpsEditor from "../extended/ops-editor";
+import { opsOptions, opsTypes } from "../extended/ops-settings";
 import { chartIds, peanutChartCopy, peanutChartSelection, selectedPeanutCharts } from "../extended/peanut-charts";
 import {
   peanutCopy,
@@ -553,6 +555,7 @@ function WidgetFields({ widget, onChange, identity }) {
   const added = integrations[widget.type];
   const own = [
     "extended",
+    ...(opsTypes.includes(widget.type) ? opsOptions : []),
     ...(hasMetricHistory(widget.type) ? ["metricHistory"] : []),
     "showCount",
     "mediaDetails",
@@ -698,12 +701,17 @@ function WidgetFields({ widget, onChange, identity }) {
               <legend>{text("metricHistory")}</legend>
               <p className="sp-hint">{text("metricHistoryHint")}</p>
               <div className="sp-checks">
-                {Object.keys(metricFields[widget.type]).map((id) => (
+                {metricOptions(widget.type, widget.values.method).map((id) => (
                   <Toggle
                     key={id}
-                    checked={selectedMetrics(widget.type, widget.values.metricHistory).includes(id)}
+                    checked={selectedMetrics(widget.type, widget.values.metricHistory, widget.values.method).includes(
+                      id,
+                    )}
                     onChange={(next) =>
-                      set("metricHistory", selectMetric(widget.type, widget.values.metricHistory, id, next))
+                      set(
+                        "metricHistory",
+                        selectMetric(widget.type, widget.values.metricHistory, id, next, widget.values.method),
+                      )
                     }
                   >
                     {metricLabel(t, id)}
@@ -923,6 +931,7 @@ function WidgetFields({ widget, onChange, identity }) {
               </div>
             </fieldset>
           )}
+          {opsTypes.includes(widget.type) && <OpsEditor type={widget.type} values={widget.values} set={set} />}
           {serverFields[widget.type] && (
             <ServerEditor identity={identity} type={widget.type} values={widget.values} set={set} />
           )}

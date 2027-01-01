@@ -1,4 +1,7 @@
+import { readingDefaults, readingOptions } from "./reading-extra-settings";
+
 export const mediaExtraOptions = {
+  ...readingOptions,
   bazarr: [
     "bazarr.missingEpisodes",
     "bazarr.missingMovies",
@@ -69,7 +72,7 @@ export const mediaExtraOptions = {
 export const mediaExtraTypes = Object.keys(mediaExtraOptions);
 export const selectedMediaDetails = (widget) =>
   widget.mediaDetails === undefined || widget.mediaDetails === ""
-    ? (mediaExtraOptions[widget.type] ?? [])
+    ? (readingDefaults[widget.type] ?? mediaExtraOptions[widget.type] ?? [])
     : String(widget.mediaDetails)
         .split(",")
         .filter((name) => (mediaExtraOptions[widget.type] ?? []).includes(name));

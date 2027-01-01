@@ -124,6 +124,12 @@
         "kind": "string",
         "example": "audiobookshelflapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["podcasts", "podcastsDuration", "books", "booksDuration"],
@@ -923,6 +929,12 @@
         "optional": true,
         "secret": true,
         "note": "optional, if using API key auth instead of username/password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -1629,6 +1641,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["dashboards", "datasources", "totalalerts", "alertstriggered"]
@@ -1701,6 +1719,12 @@
         "kind": "string",
         "example": "headscaleapiaccesstoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["name", "address", "last_seen", "status"],
@@ -2033,6 +2057,12 @@
         "example": "30",
         "optional": true,
         "note": "optional, defaults to 30"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["songs", "movies", "episodes", "other"],
@@ -2116,6 +2146,12 @@
         "optional": true,
         "secret": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["libraries", "series", "books"],
@@ -2155,6 +2191,12 @@
         "example": "true",
         "optional": true,
         "note": "optional, default: false"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "running", "stopped", "unhealthy", "unknown", "down", "servers", "stacks", "containers"],
@@ -2522,6 +2564,12 @@
         "name": "salt",
         "kind": "string",
         "example": "randomsalt"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -2568,6 +2616,12 @@
         "kind": "string",
         "example": "netbirdpersonalaccesstoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["online", "users", "login_expired"],
@@ -2727,6 +2781,12 @@
         "kind": "string",
         "example": "view_only_password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["enabled", "disabled", "total"],
@@ -3174,6 +3234,12 @@
         "optional": true,
         "secret": true,
         "note": "optional, in v6 can be your password or app password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["queries", "blocked", "blocked_percent", "gravity"]
@@ -3757,6 +3823,12 @@
         "example": "password",
         "secret": true,
         "note": "required if no token (v5.5.0+)"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["platforms", "totalRoms", "saves", "states", "screenshots", "totalfilesize"],
@@ -4333,6 +4405,12 @@
         "example": "LastDay",
         "optional": true,
         "note": "optional, defaults to LastHour"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -4419,6 +4497,12 @@
         "optional": true,
         "secret": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["routers", "services", "middleware"],
@@ -4523,6 +4607,12 @@
         "example": "scale",
         "optional": true,
         "note": "defaults to scale, must be set to 'core' if using enablePools with TrueNAS Core"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["load", "uptime", "alerts"],
@@ -4717,6 +4807,12 @@
         "kind": "string",
         "example": "uptimerobotapitoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "uptime", "lastDown", "downDuration", "sitesUp", "sitesDown"],
@@ -4956,6 +5052,12 @@
         "optional": true,
         "secret": true,
         "note": "optional, takes precedence over username/password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["monitoring", "updates"]

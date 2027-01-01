@@ -158,3 +158,11 @@ The third way is to change one line, `image`, to [SPDpage](../../README.md): it 
 ---
 
 Useful? You can [buy me a coffee](https://buymeacoffee.com/spdpc) ☕. Something does not work? [Write here](https://github.com/spdpcbuild-dev/spdpage/issues).
+
+[Storage appliances (DiskStation, QNAP, TrueNAS, OpenMediaVault, UniFi Drive)](storage-details.md) — extended details and observed charts.
+
+- [Extended DNS, proxy and mesh-network widgets](network-extra.md)
+
+- [Extended reading, statistics and ROM library widgets](reading-details.md)
+
+- [Extended operations monitoring widgets](ops-monitoring.md)

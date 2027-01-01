@@ -6,8 +6,15 @@ import { limitOf, serverChange, serverFields, serverLabel, serverSelection, spli
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
-const endpoints = { netmap: "devices", checkmk: "host_details", beszel: "systems", scrutiny: "summary" };
+const endpoints = {
+  truenas: "disks",
+  netmap: "devices",
+  checkmk: "host_details",
+  beszel: "systems",
+  scrutiny: "summary",
+};
 function choicesOf(type, data) {
+  if (type === "truenas" && Array.isArray(data)) return data.map((item) => [item.name, item.name]);
   if (type === "netmap" && Array.isArray(data))
     return data.map((item) => [item.device_id, item.display_name || item.hostname || item.ip_address]);
   if (type === "checkmk" && Array.isArray(data?.value))
@@ -24,7 +31,10 @@ export default function ServerEditor({ identity, type, values, set }) {
   const language = useText().language;
   const label = (name) => serverLabel(name, language);
   const fields = serverSelection(type, values.serverDetails);
-  const { data } = useWidgetAPI(identity ?? {}, identity ? endpoints[type] : "");
+  const { data } = useWidgetAPI(
+    identity ?? {},
+    identity && (type !== "truenas" || Number(values.version ?? 1) >= 2) ? endpoints[type] : "",
+  );
   const choices = choicesOf(type, data).filter(([id]) => id !== undefined && id !== null);
   const picked = split(values.serverSelection);
   return (

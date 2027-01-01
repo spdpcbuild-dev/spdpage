@@ -28,15 +28,24 @@ export default function Component({ service }) {
     return <Container service={service} error={error} />;
   }
 
+  const records = JSON.parse(data?.response?.output || "{}")?.data;
+  const complete =
+    Array.isArray(records) &&
+    records.every(
+      (record) =>
+        record &&
+        typeof record.monitor === "boolean" &&
+        (!record.monitor || (typeof record.overallstatus === "string" && record.overallstatus.length > 0)),
+    );
   const itemsWithData = items.map((item) => ({
     ...item,
-    number: item.getNumber(JSON.parse(data?.response?.output || "{}")?.data),
+    number: item.getNumber(records),
   }));
 
   return (
     <Container service={service}>
       {itemsWithData.map((e) => (
-        <Block key={e.label} label={e.label} value={e.number} />
+        <Block key={e.label} label={e.label} value={e.number} metricRaw={complete ? e.number : null} />
       ))}
     </Container>
   );

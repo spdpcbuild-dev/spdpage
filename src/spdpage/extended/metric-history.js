@@ -12,6 +12,27 @@ const transfer = { download: rate, upload: rate };
 const torrentTotals = { ...transfer, leech: number, seed: number };
 
 export const metricFields = {
+  diskstation: {
+    ...make("diskstation", { volumeAvailable: "common.bbytes", uptime: "common.duration" }),
+    ...make("resources", { cpu: percent, mem: percent }),
+  },
+  qnap: make("qnap", {
+    cpuUsage: percent,
+    memUsage: percent,
+    systemTempC: "celsius",
+    poolUsage: percent,
+    volumeUsage: percent,
+  }),
+  truenas: make("truenas", { load: number, alerts: number, uptime: "common.duration" }),
+  openmediavault: make("openmediavault", {
+    running: number,
+    stopped: number,
+    total: number,
+    passed: number,
+    failed: number,
+    downloading: number,
+  }),
+  unifi_drive: make("unifi_drive", { used: bytes, available: bytes, total: bytes }),
   arcane: make("arcane", {
     running: number,
     stopped: number,
@@ -118,18 +139,30 @@ export const metricFields = {
 
 export const hasMetricHistory = (type) => Object.hasOwn(metricFields, type);
 
-export function selectedMetrics(type, option) {
+// These providers expose mutually exclusive metrics depending on the configured method or volume.
+export function metricOptions(type, method) {
   const available = Object.keys(metricFields[type] ?? {});
+  if (type !== "openmediavault") return available;
+  const names = {
+    "services.getStatus": ["running", "stopped", "total"],
+    "smart.getListBg": ["passed", "failed"],
+    "downloader.getDownloadList": ["downloading", "total"],
+  }[method];
+  return names ? available.filter((id) => names.includes(id.split(".")[1])) : available;
+}
+
+export function selectedMetrics(type, option, method) {
+  const available = metricOptions(type, method);
   if (typeof option !== "string" || option === "") return available.slice(0, 2);
   return available.filter((field) => option.split(",").includes(field));
 }
 
-export function selectMetric(type, current, field, enabled) {
-  const selected = new Set(selectedMetrics(type, current));
+export function selectMetric(type, current, field, enabled, method) {
+  const selected = new Set(selectedMetrics(type, current, method));
   if (enabled) selected.add(field);
   else selected.delete(field);
   return (
-    Object.keys(metricFields[type] ?? {})
+    metricOptions(type, method)
       .filter((key) => selected.has(key))
       .join(",") || "none"
   );

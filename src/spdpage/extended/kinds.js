@@ -1,10 +1,14 @@
 import { backupTypes } from "./backup-settings";
 import { mediaExtraTypes } from "./media-extra-settings";
 import { hasMetricHistory } from "./metric-history";
+import { networkExtraTypes } from "./network-settings";
+import { opsTypes } from "./ops-settings";
 
 // Widgets of Homepage that have an extended look in SPDpage.
 export const extendedTypes = [
   ...backupTypes,
+  ...networkExtraTypes,
+  ...opsTypes,
   "plex",
   "jellyfin",
   "emby",
@@ -20,6 +24,7 @@ export const extendedTypes = [
   "checkmk",
   "beszel",
   "scrutiny",
+  "truenas",
   "portainer",
   "sonarr",
   "radarr",

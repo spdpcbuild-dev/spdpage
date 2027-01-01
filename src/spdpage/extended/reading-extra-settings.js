@@ -1,0 +1,66 @@
+// Named media / library sections are opt-in. The API reader enforces this too.
+export const readingOptions = {
+  audiobookshelf: [
+    "ext_readingSummary",
+    "ext_readingLibraries",
+    "ext_readingAudioTracks",
+    "ext_readingSize",
+    "ext_readingDuration",
+    "ext_readingItems",
+    "ext_readingNamedLibraries",
+    "ext_readingLongestTitles",
+    "ext_readingLargestTitles",
+  ],
+  navidrome: [
+    "ext_readingSummary",
+    "ext_readingLibraries",
+    "ext_readingStreams",
+    "ext_readingScanner",
+    "ext_readingScannedFiles",
+    "ext_readingScannedFolders",
+    "ext_readingNewestAlbums",
+    "ext_readingTracks",
+    "ext_readingDuration",
+    "ext_readingArtists",
+  ],
+  jellystat: ["ext_readingSummary", "ext_readingPlays", "ext_readingDuration", "ext_readingDaily"],
+  komga: [
+    "ext_readingSummary",
+    "ext_readingLibraries",
+    "ext_readingUnavailable",
+    "ext_readingNamedLibraries",
+    "ext_readingRecentSeries",
+    "ext_readingRecentBooks",
+    "ext_readingBooks",
+    "ext_readingPages",
+    "ext_readingSize",
+  ],
+  romm: [
+    "ext_readingSummary",
+    "romm.platforms",
+    "romm.totalRoms",
+    "romm.screenshots",
+    "romm.totalfilesize",
+    "ext_readingGamePlatforms",
+    "ext_readingNamedPlatforms",
+    "ext_readingFirmware",
+    "ext_readingSize",
+    "ext_readingGameCount",
+    "ext_readingPlayTime",
+  ],
+};
+export const readingTypes = Object.keys(readingOptions);
+const optIn = new Set([
+  "ext_readingNamedLibraries",
+  "ext_readingLongestTitles",
+  "ext_readingLargestTitles",
+  "ext_readingNewestAlbums",
+  "ext_readingArtists",
+  "ext_readingRecentSeries",
+  "ext_readingRecentBooks",
+  "ext_readingNamedPlatforms",
+  "ext_readingPlayTime",
+]);
+export const readingDefaults = Object.fromEntries(
+  Object.entries(readingOptions).map(([type, options]) => [type, options.filter((option) => !optIn.has(option))]),
+);

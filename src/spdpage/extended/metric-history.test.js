@@ -14,11 +14,11 @@ import {
 
 describe("audited metric chart selection", () => {
   it("only enables listed, separately reviewed widgets, leaving existing extended widgets alone", () => {
-    expect(Object.keys(metricFields)).toHaveLength(40);
-    expect(Object.values(metricFields).reduce((sum, fields) => sum + Object.keys(fields).length, 0)).toBe(154);
+    expect(Object.keys(metricFields)).toHaveLength(45);
+    expect(Object.values(metricFields).reduce((sum, fields) => sum + Object.keys(fields).length, 0)).toBe(175);
     for (const type of Object.keys(metricFields)) {
       expect(hasExtended(type)).toBe(true);
-      expect(extendedTypes).not.toContain(type);
+      if (type !== "truenas") expect(extendedTypes).not.toContain(type);
     }
     for (const type of [
       "customapi",

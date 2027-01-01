@@ -353,12 +353,13 @@ function compose(kind, entry, previous, title) {
     );
     kinds.extended = "boolean";
     kinds.showCount = "number";
+    if (["grafana", "dockhand", "komodo", "whatsupdocker", "uptimerobot"].includes(type)) kinds.opsLimit = "number";
     if (backupTypes.includes(type))
       backupOptions.forEach((name) => {
         kinds[name] = "boolean";
       });
     kinds.netdataPeriod = "number";
-    if (["netmap", "checkmk", "beszel", "scrutiny"].includes(type)) kinds.serverLimit = "number";
+    if (["netmap", "checkmk", "beszel", "scrutiny", "truenas"].includes(type)) kinds.serverLimit = "number";
     if (type === "uptimekuma") {
       kinds.kumaHistoryCount = "number";
       Object.keys(kumaSwitches).forEach((name) => (kinds[name] = "boolean"));

@@ -17,7 +17,7 @@ export default function MetricHistory({ widget }) {
   const text = useText();
   const { t } = useTranslation();
   const context = useMetricHistory();
-  const selected = selectedMetrics(widget.type, widget.metricHistory);
+  const selected = selectedMetrics(widget.type, widget.metricHistory, widget.method);
   if (!context || !selected.length) return null;
   const time = new Intl.DateTimeFormat(text.language, { timeStyle: "medium" });
   return (

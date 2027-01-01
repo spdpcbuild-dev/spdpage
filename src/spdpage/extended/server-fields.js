@@ -1,4 +1,12 @@
 const labels = {
+  truenasVersion: [
+    "Disk details require TrueNAS widget version 2.",
+    "Szczegóły dysków wymagają wersji 2 widżetu TrueNAS.",
+    "Laufwerksdetails benötigen TrueNAS-Widget-Version 2.",
+    "Los detalles de discos requieren la versión 2 del widget TrueNAS.",
+    "Les détails des disques nécessitent la version 2 du widget TrueNAS.",
+    "I dettagli dei dischi richiedono la versione 2 del widget TrueNAS.",
+  ],
   choose: [
     "Select entries (multiple)",
     "Wybierz pozycje (wielokrotny wybór)",
@@ -163,6 +171,7 @@ export function serverLabel(key, language) {
 }
 
 export const serverFields = {
+  truenas: ["model", "type", "capacity"],
   netmap: [
     "status",
     "ip",
@@ -198,6 +207,7 @@ export const serverFields = {
   scrutiny: ["status", "hosts", "model", "capacity", "firmware", "protocol", "temp", "hours", "checked", "history"],
 };
 const defaults = {
+  truenas: ["model", "type", "capacity"],
   netmap: ["status", "ip", "health", "latency", "uptime24"],
   checkmk: ["hosts", "services", "status", "output"],
   beszel: ["status", "cpu", "memory", "disk"],

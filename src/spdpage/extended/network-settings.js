@@ -1,4 +1,11 @@
+export const networkExtraTypes = ["pihole", "technitium", "traefik", "npm", "netbird", "headscale"];
 export const networkSections = {
+  pihole: ["networkDnsSummary", "networkDnsTypes", "networkDnsHistory"],
+  technitium: ["networkDnsSummary", "networkDnsHistory"],
+  traefik: ["networkProxyOverview", "networkProxyHosts", "networkProxyServices", "networkNames"],
+  npm: ["networkProxyHosts", "networkCertificates", "networkNames"],
+  netbird: ["networkDeviceSummary", "networkDeviceList", "networkNames"],
+  headscale: ["networkDeviceSummary", "networkDeviceList", "networkNames"],
   gitea: ["networkRepos", "networkActivity", "networkPrivateRepos"],
   caddy: ["networkUpstreams", "networkUpstreamAddresses"],
   adguard: ["networkFiltering", "networkClients", "networkQueries"],
@@ -12,7 +19,7 @@ export const networkOptions = (type) => [
 ];
 export const networkEnabled = (widget, name) =>
   widget[name] === undefined || widget[name] === ""
-    ? !["networkPrivateRepos", "networkUpstreamAddresses"].includes(name)
+    ? !["networkPrivateRepos", "networkUpstreamAddresses", "networkNames"].includes(name)
     : String(widget[name]) === "true";
 export const networkCount = (widget) => Math.min(20, Math.max(1, Math.floor(Number(widget.networkRowCount) || 5)));
 export const entityIds = (widget) =>

@@ -16,10 +16,14 @@ import Kuma from "./kuma-view";
 import { dayOf, Library, Requests } from "./library-view";
 import MediaExtra from "./media-extra-view";
 import NetdataDetails from "./netdata-view";
+import NetworkExtra from "./network-extra-view";
+import { networkExtraTypes } from "./network-settings";
 import NetworkDetails from "./network-view";
+import { opsTypes } from "./ops-settings";
+import OpsDetails from "./ops-view";
 import PeanutDetails from "./peanut-view";
 import { Rows } from "./rows";
-import { BeszelDetails, CheckmkDetails, NetmapDetails, ScrutinyDetails } from "./server-view";
+import { BeszelDetails, CheckmkDetails, NetmapDetails, ScrutinyDetails, TrueNasDetails } from "./server-view";
 import SpeedtestHistory from "./speedtest-view";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
@@ -301,7 +305,9 @@ function Cloud({ widget }) {
 }
 
 const views = {
+  ...Object.fromEntries(opsTypes.map((type) => [type, OpsDetails])),
   ...Object.fromEntries(backupTypes.map((type) => [type, BackupDetails])),
+  ...Object.fromEntries(networkExtraTypes.map((type) => [type, NetworkExtra])),
   plex: Media,
   jellyfin: Media,
   emby: Media,
@@ -317,6 +323,7 @@ const views = {
   checkmk: CheckmkDetails,
   beszel: BeszelDetails,
   scrutiny: ScrutinyDetails,
+  truenas: TrueNasDetails,
   portainer: Environments,
   sonarr: Library,
   radarr: Library,
@@ -335,6 +342,11 @@ const views = {
   maintainerr: MediaExtra,
   tautulli: MediaExtra,
   kavita: MediaExtra,
+  audiobookshelf: MediaExtra,
+  navidrome: MediaExtra,
+  jellystat: MediaExtra,
+  komga: MediaExtra,
+  romm: MediaExtra,
 };
 
 export { hasExtended };

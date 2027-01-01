@@ -334,6 +334,8 @@ export function cleanServiceGroups(groups) {
           // extended tiles of SPDpage
           extended,
           metricHistory,
+          opsDetails,
+          opsLimit,
           showCount,
           backupJobs,
           backupStores,
@@ -375,6 +377,16 @@ export function cleanServiceGroups(groups) {
           kumaUrl,
 
           // Network extended widget options
+          networkDnsSummary,
+          networkDnsTypes,
+          networkDnsHistory,
+          networkProxyOverview,
+          networkProxyHosts,
+          networkProxyServices,
+          networkCertificates,
+          networkDeviceSummary,
+          networkDeviceList,
+          networkNames,
           networkPrivateRepos,
           networkUpstreamAddresses,
           networkRepos,
@@ -593,8 +605,12 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
+        if (["grafana", "dockhand", "komodo", "whatsupdocker", "uptimerobot"].includes(type)) {
+          if (typeof opsDetails === "string") widget.opsDetails = opsDetails;
+          if (opsLimit !== undefined) widget.opsLimit = opsLimit;
+        }
         if (hasMetricHistory(type) && typeof metricHistory === "string")
-          widget.metricHistory = selectedMetrics(type, metricHistory).join(",") || "none";
+          widget.metricHistory = selectedMetrics(type, metricHistory, method).join(",") || "none";
         if (
           showCount !== undefined &&
           [
@@ -614,10 +630,15 @@ export function cleanServiceGroups(groups) {
             "maintainerr",
             "tautulli",
             "kavita",
+            "audiobookshelf",
+            "navidrome",
+            "jellystat",
+            "komga",
+            "romm",
           ].includes(type)
         )
           widget.showCount = showCount;
-        if (["netmap", "checkmk", "beszel", "scrutiny"].includes(type)) {
+        if (["netmap", "checkmk", "beszel", "scrutiny", "truenas"].includes(type)) {
           if (typeof serverDetails === "string") widget.serverDetails = serverDetails;
           if (typeof serverSelection === "string") widget.serverSelection = serverSelection;
           if (serverLimit !== undefined) widget.serverLimit = serverLimit;
@@ -631,7 +652,19 @@ export function cleanServiceGroups(groups) {
         }
         if (
           mediaDetails !== undefined &&
-          ["bazarr", "prowlarr", "jackett", "maintainerr", "tautulli", "kavita"].includes(type)
+          [
+            "bazarr",
+            "prowlarr",
+            "jackett",
+            "maintainerr",
+            "tautulli",
+            "kavita",
+            "audiobookshelf",
+            "navidrome",
+            "jellystat",
+            "komga",
+            "romm",
+          ].includes(type)
         )
           widget.mediaDetails = mediaDetails;
         if (type === "netdata") {
@@ -666,8 +699,32 @@ export function cleanServiceGroups(groups) {
             if (value !== undefined) widget[name] = value;
           });
         }
-        if (["gitea", "caddy", "adguard", "mikrotik", "homeassistant"].includes(type)) {
+        if (
+          [
+            "gitea",
+            "caddy",
+            "adguard",
+            "mikrotik",
+            "homeassistant",
+            "pihole",
+            "technitium",
+            "traefik",
+            "npm",
+            "netbird",
+            "headscale",
+          ].includes(type)
+        ) {
           const options = {
+            networkDnsSummary,
+            networkDnsTypes,
+            networkDnsHistory,
+            networkProxyOverview,
+            networkProxyHosts,
+            networkProxyServices,
+            networkCertificates,
+            networkDeviceSummary,
+            networkDeviceList,
+            networkNames,
             networkPrivateRepos,
             networkUpstreamAddresses,
             networkRepos,
