@@ -87,7 +87,7 @@ function RevalidateGallery() {
   return null;
 }
 async function setup() {
-  const { groups, types, language, mode, theme, settings, peanut_series } = await fetch("/gallery-fixture").then((r) => r.json());
+  const { groups, types, language, mode, theme, settings, peanut_series, compact: compactOnly } = await fetch("/gallery-fixture").then((r) => r.json());
   const common = await fetch(`/locales/${language}/common.json`).then((r) => r.json());
   await i18next.use(initReactI18next).init({
     lng: language, fallbackLng: "en", defaultNS: "common", resources: { [language]: { common } },
@@ -114,7 +114,7 @@ async function setup() {
 
   function Card({ name, widgetData, group }) {
     const widget = { type: widgetData.type, service_name: name, service_group: group, index: 0,
-      extended: true, url: "http://example.test", ...widgetData.options };
+      extended: !compactOnly, url: "http://example.test", ...widgetData.options };
     const Compact = compact[widget.type];
     const Detail = detail[widget.type];
     const icon = readable(widgetData.icon, mode);
@@ -128,7 +128,7 @@ async function setup() {
             <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">{language === "pl" ? "Dane testowe" : "Fixture data"}</p>
           </div>
         </div>
-        {settings === "netdata" && widget.type === "netdata" ? <NativeEditor widget={widget} /> : widget.type === "hbm" ? <MetricHistoryProvider widget={widget}>
+        {compactOnly ? <Compact service={{ name, widget }} /> : settings === "netdata" && widget.type === "netdata" ? <NativeEditor widget={widget} /> : widget.type === "hbm" ? <MetricHistoryProvider widget={widget}>
           <Compact service={{ name, widget }} />
           <div className="gaming sp-extended"><MetricHistory widget={widget} /></div>
         </MetricHistoryProvider> : <>

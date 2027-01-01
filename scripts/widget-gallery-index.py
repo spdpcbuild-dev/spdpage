@@ -20,7 +20,7 @@ def variant(folder, capture):
     if capture.get("settings_widget") or "editor" in folder.name:
         return "spdpage", "editor"
     if capture.get("mobile_widget") or folder.name.startswith("mobile-"):
-        return "spdpage", "mobile"
+        return "spdpage", "mobile-compact" if capture.get("compact") or folder.name.endswith("-compact") else "mobile"
     if capture.get("compact") or capture.get("compact_only") or folder.name.endswith("-compact"):
         return "spdpage", "compact"
     return "spdpage", "expanded"

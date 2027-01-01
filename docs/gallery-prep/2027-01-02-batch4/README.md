@@ -33,3 +33,7 @@ Optional native captures / Dodatkowe natywne zrzuty:
 python3 scripts/widget-gallery.py --components --batch 4 --settings-widget netdata . --out /tmp/spdpage-gallery-batch4-editor
 python3 scripts/widget-gallery.py --components --batch 4 --mobile-widget uptimekuma . --out /tmp/spdpage-gallery-batch4-mobile
 ```
+
+## Standard widget cards / Standardowe kafelki
+
+32 additional native captures: eight widgets × EN/PL × dark/light, using the shared compact layout from dev 42e9b6b and prepared commit a219abc. Fictional data; no extended details appear in compact mode. / 32 dodatkowe natywne rendery ośmiu widgetów w widoku standardowym, EN/PL i oba motywy. Dane testowe; bez szczegółów rozszerzonych.

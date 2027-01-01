@@ -2,14 +2,18 @@
   "schema": 1,
   "fixture_only": true,
   "publication": "prepared_not_published",
-  "image_count": 628,
+  "image_count": 668,
   "widget_count": 64,
-  "preferred_variant_count": 612,
+  "preferred_variant_count": 652,
   "preferred": {
     "adguard/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-dark.webp",
     "adguard/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-light.webp",
     "adguard/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-pl-dark.webp",
     "adguard/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-pl-light.webp",
+    "adguard/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-en-dark.webp",
+    "adguard/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-en-light.webp",
+    "adguard/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-pl-dark.webp",
+    "adguard/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-pl-light.webp",
     "adguard/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/adguard-en-dark.webp",
     "adguard/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/adguard-en-light.webp",
     "adguard/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/adguard-pl-dark.webp",
@@ -62,6 +66,10 @@
     "beszel/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/beszel-en-light.webp",
     "beszel/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/beszel-pl-dark.webp",
     "beszel/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/beszel-pl-light.webp",
+    "beszel/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-en-dark.webp",
+    "beszel/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-en-light.webp",
+    "beszel/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-pl-dark.webp",
+    "beszel/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-pl-light.webp",
     "beszel/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/beszel-en-dark.webp",
     "beszel/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/beszel-en-light.webp",
     "beszel/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/beszel-pl-dark.webp",
@@ -102,6 +110,10 @@
     "checkmk/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-en-light.webp",
     "checkmk/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-pl-dark.webp",
     "checkmk/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-pl-light.webp",
+    "checkmk/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-en-dark.webp",
+    "checkmk/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-en-light.webp",
+    "checkmk/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-pl-dark.webp",
+    "checkmk/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-pl-light.webp",
     "checkmk/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/checkmk-en-dark.webp",
     "checkmk/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/checkmk-en-light.webp",
     "checkmk/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/checkmk-pl-dark.webp",
@@ -162,6 +174,10 @@
     "gitea/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/gitea-en-light.webp",
     "gitea/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/gitea-pl-dark.webp",
     "gitea/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/gitea-pl-light.webp",
+    "gitea/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-en-dark.webp",
+    "gitea/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-en-light.webp",
+    "gitea/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-pl-dark.webp",
+    "gitea/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-pl-light.webp",
     "gitea/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/gitea-en-dark.webp",
     "gitea/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/gitea-en-light.webp",
     "gitea/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/gitea-pl-dark.webp",
@@ -322,6 +338,10 @@
     "netdata/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/netdata-en-light.webp",
     "netdata/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/netdata-pl-dark.webp",
     "netdata/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/netdata-pl-light.webp",
+    "netdata/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-en-dark.webp",
+    "netdata/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-en-light.webp",
+    "netdata/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-pl-dark.webp",
+    "netdata/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-pl-light.webp",
     "netdata/spdpage/editor/en/dark": "docs/gallery-prep/2027-01-02-hotfix/editor/netdata-en-dark.webp",
     "netdata/spdpage/editor/en/light": "docs/gallery-prep/2027-01-02-hotfix/editor/netdata-en-light.webp",
     "netdata/spdpage/editor/pl/dark": "docs/gallery-prep/2027-01-02-hotfix/editor/netdata-pl-dark.webp",
@@ -330,6 +350,14 @@
     "netdata/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-hotfix/widget/netdata-en-light.webp",
     "netdata/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-hotfix/widget/netdata-pl-dark.webp",
     "netdata/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-hotfix/widget/netdata-pl-light.webp",
+    "netdata/spdpage/mobile-compact/en/dark": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-en-dark.webp",
+    "netdata/spdpage/mobile-compact/en/light": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-en-light.webp",
+    "netdata/spdpage/mobile-compact/pl/dark": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-pl-dark.webp",
+    "netdata/spdpage/mobile-compact/pl/light": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-pl-light.webp",
+    "netdata/spdpage/mobile/en/dark": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-en-dark.webp",
+    "netdata/spdpage/mobile/en/light": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-en-light.webp",
+    "netdata/spdpage/mobile/pl/dark": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-pl-dark.webp",
+    "netdata/spdpage/mobile/pl/light": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-pl-light.webp",
     "netmap/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch5/spdpage/netmap-en-dark.webp",
     "netmap/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch5/spdpage/netmap-en-light.webp",
     "netmap/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch5/spdpage/netmap-pl-dark.webp",
@@ -418,6 +446,10 @@
     "portainer/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/portainer-en-light.webp",
     "portainer/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/portainer-pl-dark.webp",
     "portainer/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/portainer-pl-light.webp",
+    "portainer/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-en-dark.webp",
+    "portainer/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-en-light.webp",
+    "portainer/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-pl-dark.webp",
+    "portainer/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-pl-light.webp",
     "portainer/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/portainer-en-dark.webp",
     "portainer/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/portainer-en-light.webp",
     "portainer/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/portainer-pl-dark.webp",
@@ -474,6 +506,10 @@
     "scrutiny/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/scrutiny-en-light.webp",
     "scrutiny/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/scrutiny-pl-dark.webp",
     "scrutiny/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/scrutiny-pl-light.webp",
+    "scrutiny/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-en-dark.webp",
+    "scrutiny/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-en-light.webp",
+    "scrutiny/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-pl-dark.webp",
+    "scrutiny/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-pl-light.webp",
     "scrutiny/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/scrutiny-en-dark.webp",
     "scrutiny/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/scrutiny-en-light.webp",
     "scrutiny/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/scrutiny-pl-dark.webp",
@@ -578,6 +614,10 @@
     "uptimekuma/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/uptimekuma-en-light.webp",
     "uptimekuma/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/uptimekuma-pl-dark.webp",
     "uptimekuma/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/homepage/uptimekuma-pl-light.webp",
+    "uptimekuma/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-en-dark.webp",
+    "uptimekuma/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-en-light.webp",
+    "uptimekuma/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-pl-dark.webp",
+    "uptimekuma/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-pl-light.webp",
     "uptimekuma/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/uptimekuma-en-dark.webp",
     "uptimekuma/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/uptimekuma-en-light.webp",
     "uptimekuma/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/uptimekuma-pl-dark.webp",
@@ -4401,6 +4441,518 @@
       "language": "en",
       "scheme": "dark",
       "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "9d0f520364f5d42a3ed12dd5cd3f37f191e1cc2f3e1b7c8d540d7b477943f642",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "adguard",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "43ab11af2ae88a2c19f23d841caab46ff45a93b20007293fe18dee80c12ba7da",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "adguard",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "07d1fc9d18adabf351c592ab6caaf89fa0d175225854968f335231931a92d45f",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "adguard",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/adguard-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "ac5b61a46c3ae408823a9942fd506c6f800037e447bffd36823b32b781c91b26",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "beszel",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "6bc50faabfc407332495105303bf4bb3fe25cfa6827ed16a2b605dd2d2d8ac06",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "beszel",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "7da031a336cdf26fdfd562fe9f86f07f5fa615fd9f0c04645097ca6093fa04f7",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "beszel",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "332d874786e6af248360065895f1b8b23ceeb05b6fadbe35b3939977be009b6b",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "beszel",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/beszel-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "2615f2ed1d01d79c3f25c89821071a70eefaa198293c30ad8008ada51030b4e2",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "checkmk",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "a6b9b0c5ea12f6292059a7b5396e5392ff22de21744548319fd2f21c4662bc50",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "checkmk",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "0dc812b12fae1d3afc316420a8f4ec3c6381e07c6da07e5ef076b0fa1a53101d",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "checkmk",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "a23fc620032724704bd6ec2191c856374881fa6104b4311cb6be68a3d2584819",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "checkmk",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/checkmk-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "15964b28f0626aa5c778a37bf4d8c42701c08e1dedcb5f0753e0779996442eb5",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "gitea",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "3681db3b121e6f685e221112a465a7cc90ae2945ecb6664ee49f4233979283bf",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "gitea",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "b04e9297257be0b26d3a40e39c6e56b65d37dacb9e85288c5a54f39a69c0b42d",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "gitea",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "d62917207d66c4e17a68a5fa60bf28c42eb2f23719630cb179f94c6c8cffa29e",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "gitea",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/gitea-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "6206a30f2e610f646fce611c467cfde4de90467bd0c961ab4a0dda346ddec3cc",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        212
+      ],
+      "sha256": "7d982c2d3c62e2b179dcad161a7ff27779bab0e0816f356bd7ec3b2445d5e7cf",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        212
+      ],
+      "sha256": "d970fb45976c34f85ef8f21be7efbaa48a6fc13322295d5ec23f1834fd21017e",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        212
+      ],
+      "sha256": "01cfe58f1d9d6d52410764e266e5fbc6243bdbac8459735dc1fb2d9a52d40193",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/netdata-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        212
+      ],
+      "sha256": "c22d13fd4f031ebdc4a5c7d829a53d945930bbba6d7d755f9b7e48c214872756",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "portainer",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "9ffd743ee3e57c8196b55aad8e20d7003274ba8876a07db651792404d7d5c071",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "portainer",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "124f089c38e2cc389e1d69bb4bacdabd05fd9bed02bb82cda742fdd4b7bb49aa",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "portainer",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "5691467205efc450f821c1c318dd4aa29a894bb504682e635818bb7dd78c9c13",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "portainer",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/portainer-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "0b5bbd6a6f4a9be59dbf209c7a07071f61690f1fb382ab2e1bcfc37127ccc051",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "scrutiny",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "9b26193e44c0db0b64e4b3606eb4326244049fd626ad50b160e0eda94409d9e7",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "scrutiny",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "c3a1e1cf717b029dbcae3b84def9b1a71f797083717538ed5c5b9e6e41104d42",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "scrutiny",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "debf3c202f586e5d3cb8c3bbc1b417179e5420e89039597b62e2cb886a963501",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "scrutiny",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/scrutiny-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "79f79c605896364eb09fd95d07ffe7bc77e270741d3ac906419d2e54a732cd98",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "uptimekuma",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "c8cbd276c499cf578397b18cde3404cfdca85c0e0154ce3713d2c9b432b25ef5",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "uptimekuma",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "896a8292b8caf89aee7c2b1c459df1bd78f9c020ed8a2e919f42e59cf8a37f3e",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "uptimekuma",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "e573cc09f368ed307073f21d079845f9030c3b14de09537863dd76439f9cfe31",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "uptimekuma",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/uptimekuma-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "21cee8c25d21a912fe3b7cd0536efb5e8ab09e1716d59de9326befc6c712182a",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "adguard",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
       "view": "expanded",
       "path": "docs/gallery-prep/2027-01-02-batch4/spdpage/adguard-en-dark.webp",
       "capture": "docs/gallery-prep/2027-01-02-batch4/spdpage/capture.json",
@@ -5878,9 +6430,9 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2347
+        2324
       ],
-      "sha256": "915cc600c6662f6ecaee9928626e8eba999444b2471661f0d0b62f134cc12173",
+      "sha256": "8215f0204f1f2c351cdfe04ea665f242b3eab5c7c721ff9cea94fa4d52a1e2dc",
       "source": null,
       "fixture": true
     },
@@ -5894,9 +6446,9 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2347
+        2324
       ],
-      "sha256": "e3603bfa54c4b9a07afc0bb111587938033b098b81bf600ee2f133a76466bfa2",
+      "sha256": "fa3bb1e099c33caf00b311cf9b78b809a8bb870f948faf2fef31947d66f61356",
       "source": null,
       "fixture": true
     },
@@ -5910,9 +6462,9 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2347
+        2303
       ],
-      "sha256": "b4e66ba3b9af75e69a3cf7f8110ef32026e6e34c75c634dd504c251a6c3bfee0",
+      "sha256": "02d33eddb40a4ee3573b4ae69b6c3ee0cae7e8c1b1a4685f048c1a095e794c26",
       "source": null,
       "fixture": true
     },
@@ -5926,9 +6478,137 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2347
+        2303
       ],
-      "sha256": "5e4095a8f724c2a58b704becbd6122df941953bcf82262a519b68480b94bd630",
+      "sha256": "5548393279abc17dafec9c5cd951cfa35b1800fa455ea8823de144e5ee1d28c8",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "mobile-compact",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/capture.json",
+      "size": [
+        370,
+        212
+      ],
+      "sha256": "89a99b841a8540edc9093f9d3adebfc837a7930306a7f14eab210a071c228348",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "mobile-compact",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/capture.json",
+      "size": [
+        370,
+        212
+      ],
+      "sha256": "5d615aa2aa0eba17d0e242b61a4a08c2608d77c34cb26c0d4d2748f8bed66e74",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "mobile-compact",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/capture.json",
+      "size": [
+        370,
+        212
+      ],
+      "sha256": "96e573d24e690e9a1e5dff742e402f851312d205f1ff19a6fe5517834b877763",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "mobile-compact",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/netdata-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-compact/capture.json",
+      "size": [
+        370,
+        212
+      ],
+      "sha256": "9ed272b91f7339747fab4ee84405e25130c171e8d48cb8477bda9b951cede74b",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "mobile",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
+      "size": [
+        370,
+        877
+      ],
+      "sha256": "85854ccc04d717001a768be4e32b2dc6acb756ef3775a4c866d626ca1089a7dd",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "mobile",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
+      "size": [
+        370,
+        877
+      ],
+      "sha256": "c9bd74917e84b33c7352858f45b05892046a2934efa2d6365af3104b337e3283",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "mobile",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
+      "size": [
+        370,
+        877
+      ],
+      "sha256": "cbc9f3c1cf63dd928f881ab1115a1952baa77ecb2622f08ca810c748a192d025",
+      "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "netdata",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "mobile",
+      "path": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/netdata-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
+      "size": [
+        370,
+        877
+      ],
+      "sha256": "be32be9e9f3d6ae83c274ccbeec29589b4036d276d96836ec9ec5afcb35cffe8",
       "source": null,
       "fixture": true
     },
@@ -6006,9 +6686,9 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        1005
+        774
       ],
-      "sha256": "dc568be0298145d31d9887324bde2419ef0fa417b7003912c07d2e5e9f69381b",
+      "sha256": "498008a00d863ecbdf66f75d9458e0cb77e96f323fe429940bd861e21dc7f732",
       "source": null,
       "fixture": true
     },
@@ -6022,9 +6702,9 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        1005
+        774
       ],
-      "sha256": "b50f18be60203469d88775059ea22526c1d6da5af53532f662a41cccc1c4937f",
+      "sha256": "d6996763ca50a806d46d1a3aa2363814b3c20a33a1c604728c7fbe796c74a48f",
       "source": null,
       "fixture": true
     },
@@ -6038,9 +6718,9 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        1046
+        814
       ],
-      "sha256": "d0add18c2394e0f2c93fde8e39945a26d404ab24f1b21178b6668a7b244d4b3a",
+      "sha256": "380217490d922cf2a8719bb119bd40e11b32c8ce1f36f84fee9c5d463ad32c1a",
       "source": null,
       "fixture": true
     },
@@ -6054,9 +6734,9 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        1046
+        814
       ],
-      "sha256": "b9acc02a406c3fb1ab47de1299651db79ee0f5eb4a58b309a8bad78c4ed9eae7",
+      "sha256": "85de8c850326f64db35cb18e911951961d6e4029e6a643b37cc334045f1defbb",
       "source": null,
       "fixture": true
     },
