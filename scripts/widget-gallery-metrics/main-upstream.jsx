@@ -12,12 +12,20 @@ import Zabbix from "widgets/zabbix/component";
 import DownloadStation from "widgets/downloadstation/component";
 import SABnzbd from "widgets/sabnzbd/component";
 import BookOrbit from "widgets/bookorbit/component";
+import Homebox from "widgets/homebox/component";
+import Mealie from "widgets/mealie/component";
+import Paperless from "widgets/paperlessngx/component";
+import Plantit from "widgets/plantit/component";
+import Changedetection from "widgets/changedetectionio/component";
+import FreshRSS from "widgets/freshrss/component";
+import Miniflux from "widgets/miniflux/component";
+import Tandoor from "widgets/tandoor/component";
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit };
+const compact = { fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
 globalThis.React = React;
 
 async function setup() {

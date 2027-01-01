@@ -1,0 +1,483 @@
+[
+  {
+    "type": "homebox",
+    "name": "Homebox",
+    "icon": "homebox",
+    "options": {
+      "fields": [
+        "items",
+        "locations",
+        "labels"
+      ],
+      "metricHistory": "homebox.items,homebox.locations"
+    },
+    "steps": [
+      {
+        "": {
+          "items": 23,
+          "locations": 4,
+          "labels": 8,
+          "users": 2,
+          "totalWithWarranty": 5,
+          "totalValue": 0,
+          "currencyCode": "PLN"
+        }
+      },
+      {
+        "": {
+          "items": 25,
+          "locations": 5,
+          "labels": 8,
+          "users": 2,
+          "totalWithWarranty": 5,
+          "totalValue": 0,
+          "currencyCode": "PLN"
+        }
+      },
+      {
+        "": {
+          "items": 27,
+          "locations": 6,
+          "labels": 8,
+          "users": 2,
+          "totalWithWarranty": 5,
+          "totalValue": 0,
+          "currencyCode": "PLN"
+        }
+      }
+    ]
+  },
+  {
+    "type": "mealie",
+    "name": "Mealie",
+    "icon": "mealie",
+    "options": {
+      "fields": [
+        "recipes",
+        "users",
+        "categories",
+        "tags"
+      ],
+      "metricHistory": "mealie.recipes,mealie.categories",
+      "version": 1
+    },
+    "steps": [
+      {
+        "statisticsv1": {
+          "totalRecipes": 36,
+          "totalCategories": 5,
+          "totalTags": 12,
+          "totalUsers": 2
+        }
+      },
+      {
+        "statisticsv1": {
+          "totalRecipes": 39,
+          "totalCategories": 6,
+          "totalTags": 12,
+          "totalUsers": 2
+        }
+      },
+      {
+        "statisticsv1": {
+          "totalRecipes": 42,
+          "totalCategories": 7,
+          "totalTags": 12,
+          "totalUsers": 2
+        }
+      }
+    ]
+  },
+  {
+    "type": "paperlessngx",
+    "name": "Paperless-ngx",
+    "icon": "paperless-ngx",
+    "options": {
+      "fields": [
+        "inbox",
+        "total"
+      ],
+      "metricHistory": "paperlessngx.inbox,paperlessngx.total",
+      "knowledgeDetails": "tag_count,document_type_count,pdf,image"
+    },
+    "steps": [
+      {
+        "statistics": {
+          "documents_total": 220,
+          "documents_inbox": 8,
+          "tag_count": 14,
+          "document_type_count": 5,
+          "pdf": 170,
+          "image": 42,
+          "other": 8
+        }
+      },
+      {
+        "statistics": {
+          "documents_total": 223,
+          "documents_inbox": 6,
+          "tag_count": 14,
+          "document_type_count": 5,
+          "pdf": 173,
+          "image": 42,
+          "other": 8
+        }
+      },
+      {
+        "statistics": {
+          "documents_total": 226,
+          "documents_inbox": 4,
+          "tag_count": 14,
+          "document_type_count": 5,
+          "pdf": 176,
+          "image": 42,
+          "other": 8
+        }
+      }
+    ]
+  },
+  {
+    "type": "plantit",
+    "name": "Plant-it",
+    "icon": "plant-it",
+    "options": {
+      "fields": [
+        "plants",
+        "events",
+        "photos",
+        "species"
+      ],
+      "metricHistory": "plantit.plants,plantit.events"
+    },
+    "steps": [
+      {
+        "plantit": {
+          "plantCount": 12,
+          "diaryEntryCount": 28,
+          "imageCount": 17,
+          "botanicalInfoCount": 8
+        }
+      },
+      {
+        "plantit": {
+          "plantCount": 13,
+          "diaryEntryCount": 30,
+          "imageCount": 17,
+          "botanicalInfoCount": 8
+        }
+      },
+      {
+        "plantit": {
+          "plantCount": 14,
+          "diaryEntryCount": 32,
+          "imageCount": 17,
+          "botanicalInfoCount": 8
+        }
+      }
+    ]
+  },
+  {
+    "type": "changedetectionio",
+    "name": "Changedetection.io",
+    "icon": "changedetection",
+    "options": {
+      "fields": [
+        "diffsDetected",
+        "totalObserved"
+      ],
+      "metricHistory": "changedetectionio.diffsDetected,changedetectionio.totalObserved",
+      "knowledgeDetails": "active,paused,errors"
+    },
+    "steps": [
+      {
+        "info": {
+          "totalObserved": 8,
+          "diffsDetected": 2,
+          "active": 7,
+          "paused": 1,
+          "errors": 0
+        }
+      },
+      {
+        "info": {
+          "totalObserved": 10,
+          "diffsDetected": 3,
+          "active": 9,
+          "paused": 1,
+          "errors": 0
+        }
+      },
+      {
+        "info": {
+          "totalObserved": 12,
+          "diffsDetected": 4,
+          "active": 11,
+          "paused": 1,
+          "errors": 0
+        }
+      }
+    ],
+    "upstreamSteps": [
+      {
+        "info": {
+          "demo-0": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-1": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-2": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-3": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-4": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-5": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-6": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-7": {
+            "last_changed": 0,
+            "viewed": true
+          }
+        }
+      },
+      {
+        "info": {
+          "demo-0": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-1": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-2": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-3": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-4": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-5": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-6": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-7": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-8": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-9": {
+            "last_changed": 0,
+            "viewed": true
+          }
+        }
+      },
+      {
+        "info": {
+          "demo-0": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-1": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-2": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-3": {
+            "last_changed": 1,
+            "viewed": false
+          },
+          "demo-4": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-5": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-6": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-7": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-8": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-9": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-10": {
+            "last_changed": 0,
+            "viewed": true
+          },
+          "demo-11": {
+            "last_changed": 0,
+            "viewed": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "freshrss",
+    "name": "FreshRSS",
+    "icon": "freshrss",
+    "options": {
+      "fields": [
+        "unread",
+        "subscriptions"
+      ],
+      "metricHistory": "freshrss.unread,freshrss.subscriptions"
+    },
+    "steps": [
+      {
+        "info": {
+          "unread": 52,
+          "subscriptions": 11
+        }
+      },
+      {
+        "info": {
+          "unread": 45,
+          "subscriptions": 12
+        }
+      },
+      {
+        "info": {
+          "unread": 38,
+          "subscriptions": 13
+        }
+      }
+    ]
+  },
+  {
+    "type": "miniflux",
+    "name": "Miniflux",
+    "icon": "miniflux",
+    "options": {
+      "fields": [
+        "unread",
+        "read"
+      ],
+      "metricHistory": "miniflux.unread,miniflux.read",
+      "knowledgeDetails": "unreadFeeds,reportingFeeds"
+    },
+    "steps": [
+      {
+        "counters": {
+          "unread": 18,
+          "read": 112,
+          "unreadFeeds": 6,
+          "reportingFeeds": 9
+        }
+      },
+      {
+        "counters": {
+          "unread": 15,
+          "read": 115,
+          "unreadFeeds": 5,
+          "reportingFeeds": 9
+        }
+      },
+      {
+        "counters": {
+          "unread": 12,
+          "read": 118,
+          "unreadFeeds": 4,
+          "reportingFeeds": 9
+        }
+      }
+    ]
+  },
+  {
+    "type": "tandoor",
+    "name": "Tandoor",
+    "icon": "tandoor-recipes",
+    "options": {
+      "fields": [
+        "recipes",
+        "keywords",
+        "users"
+      ],
+      "metricHistory": "tandoor.recipes,tandoor.keywords"
+    },
+    "steps": [
+      {
+        "space": {
+          "results": [
+            {
+              "recipe_count": 24,
+              "user_count": 2
+            }
+          ]
+        },
+        "keyword": {
+          "count": 10,
+          "results": []
+        }
+      },
+      {
+        "space": {
+          "results": [
+            {
+              "recipe_count": 26,
+              "user_count": 2
+            }
+          ]
+        },
+        "keyword": {
+          "count": 11,
+          "results": []
+        }
+      },
+      {
+        "space": {
+          "results": [
+            {
+              "recipe_count": 28,
+              "user_count": 2
+            }
+          ]
+        },
+        "keyword": {
+          "count": 12,
+          "results": []
+        }
+      }
+    ]
+  }
+]

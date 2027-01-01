@@ -2,9 +2,9 @@
   "schema": 1,
   "fixture_only": true,
   "publication": "prepared_not_published",
-  "image_count": 532,
-  "widget_count": 56,
-  "preferred_variant_count": 516,
+  "image_count": 628,
+  "widget_count": 64,
+  "preferred_variant_count": 612,
   "preferred": {
     "adguard/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-dark.webp",
     "adguard/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-light.webp",
@@ -86,6 +86,18 @@
     "caddy/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch5/spdpage/caddy-en-light.webp",
     "caddy/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch5/spdpage/caddy-pl-dark.webp",
     "caddy/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-batch5/spdpage/caddy-pl-light.webp",
+    "changedetectionio/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-en-dark.webp",
+    "changedetectionio/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-en-light.webp",
+    "changedetectionio/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-pl-dark.webp",
+    "changedetectionio/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-pl-light.webp",
+    "changedetectionio/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-en-dark.webp",
+    "changedetectionio/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-en-light.webp",
+    "changedetectionio/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-pl-dark.webp",
+    "changedetectionio/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-pl-light.webp",
+    "changedetectionio/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-en-dark.webp",
+    "changedetectionio/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-en-light.webp",
+    "changedetectionio/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-pl-dark.webp",
+    "changedetectionio/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-pl-light.webp",
     "checkmk/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-en-dark.webp",
     "checkmk/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-en-light.webp",
     "checkmk/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-pl-dark.webp",
@@ -122,6 +134,18 @@
     "duplicati/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01/spdpage/duplicati-en-light.webp",
     "duplicati/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01/spdpage/duplicati-pl-dark.webp",
     "duplicati/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01/spdpage/duplicati-pl-light.webp",
+    "freshrss/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-en-dark.webp",
+    "freshrss/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-en-light.webp",
+    "freshrss/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-pl-dark.webp",
+    "freshrss/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-pl-light.webp",
+    "freshrss/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-en-dark.webp",
+    "freshrss/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-en-light.webp",
+    "freshrss/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-pl-dark.webp",
+    "freshrss/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-pl-light.webp",
+    "freshrss/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-en-dark.webp",
+    "freshrss/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-en-light.webp",
+    "freshrss/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-pl-dark.webp",
+    "freshrss/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-pl-light.webp",
     "fritzbox/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/fritzbox-en-dark.webp",
     "fritzbox/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-metrics/homepage/fritzbox-en-light.webp",
     "fritzbox/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/fritzbox-pl-dark.webp",
@@ -162,6 +186,18 @@
     "homeassistant/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch5/spdpage/homeassistant-en-light.webp",
     "homeassistant/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch5/spdpage/homeassistant-pl-dark.webp",
     "homeassistant/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-batch5/spdpage/homeassistant-pl-light.webp",
+    "homebox/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-en-dark.webp",
+    "homebox/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-en-light.webp",
+    "homebox/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-pl-dark.webp",
+    "homebox/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-pl-light.webp",
+    "homebox/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-en-dark.webp",
+    "homebox/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-en-light.webp",
+    "homebox/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-pl-dark.webp",
+    "homebox/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-pl-light.webp",
+    "homebox/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-en-dark.webp",
+    "homebox/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-en-light.webp",
+    "homebox/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-pl-dark.webp",
+    "homebox/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-pl-light.webp",
     "immich/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch5/homepage/immich-en-dark.webp",
     "immich/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch5/homepage/immich-en-light.webp",
     "immich/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch5/homepage/immich-pl-dark.webp",
@@ -250,6 +286,30 @@
     "maintainerr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/maintainerr-en-light.webp",
     "maintainerr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/maintainerr-pl-dark.webp",
     "maintainerr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/maintainerr-pl-light.webp",
+    "mealie/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-en-dark.webp",
+    "mealie/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-en-light.webp",
+    "mealie/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-pl-dark.webp",
+    "mealie/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-pl-light.webp",
+    "mealie/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-en-dark.webp",
+    "mealie/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-en-light.webp",
+    "mealie/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-pl-dark.webp",
+    "mealie/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-pl-light.webp",
+    "mealie/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-en-dark.webp",
+    "mealie/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-en-light.webp",
+    "mealie/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-pl-dark.webp",
+    "mealie/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-pl-light.webp",
+    "miniflux/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-en-dark.webp",
+    "miniflux/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-en-light.webp",
+    "miniflux/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-pl-dark.webp",
+    "miniflux/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-pl-light.webp",
+    "miniflux/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-en-dark.webp",
+    "miniflux/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-en-light.webp",
+    "miniflux/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-pl-dark.webp",
+    "miniflux/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-pl-light.webp",
+    "miniflux/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-en-dark.webp",
+    "miniflux/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-en-light.webp",
+    "miniflux/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-pl-dark.webp",
+    "miniflux/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-pl-light.webp",
     "netbird/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01/homepage/netbird-en-dark.webp",
     "netbird/homepage/compact/en/light": "docs/gallery-prep/2027-01-01/homepage/netbird-en-light.webp",
     "netbird/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01/homepage/netbird-pl-dark.webp",
@@ -298,6 +358,18 @@
     "opendtu/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/opendtu-en-light.webp",
     "opendtu/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch2/spdpage/opendtu-pl-dark.webp",
     "opendtu/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/opendtu-pl-light.webp",
+    "paperlessngx/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-en-dark.webp",
+    "paperlessngx/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-en-light.webp",
+    "paperlessngx/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-pl-dark.webp",
+    "paperlessngx/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-pl-light.webp",
+    "paperlessngx/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-en-dark.webp",
+    "paperlessngx/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-en-light.webp",
+    "paperlessngx/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-pl-dark.webp",
+    "paperlessngx/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-pl-light.webp",
+    "paperlessngx/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-en-dark.webp",
+    "paperlessngx/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-en-light.webp",
+    "paperlessngx/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-pl-dark.webp",
+    "paperlessngx/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-pl-light.webp",
     "peanut/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/peanut-en-dark.webp",
     "peanut/homepage/compact/en/light": "docs/gallery-prep/2027-01-01-batch3/homepage/peanut-en-light.webp",
     "peanut/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/peanut-pl-dark.webp",
@@ -322,6 +394,18 @@
     "pihole/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01/spdpage/pihole-en-light.webp",
     "pihole/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01/spdpage/pihole-pl-dark.webp",
     "pihole/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01/spdpage/pihole-pl-light.webp",
+    "plantit/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-en-dark.webp",
+    "plantit/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-en-light.webp",
+    "plantit/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-pl-dark.webp",
+    "plantit/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-pl-light.webp",
+    "plantit/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-en-dark.webp",
+    "plantit/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-en-light.webp",
+    "plantit/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-pl-dark.webp",
+    "plantit/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-pl-light.webp",
+    "plantit/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-en-dark.webp",
+    "plantit/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-en-light.webp",
+    "plantit/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-pl-dark.webp",
+    "plantit/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-pl-light.webp",
     "plex/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch5/homepage/plex-en-dark.webp",
     "plex/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch5/homepage/plex-en-light.webp",
     "plex/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch5/homepage/plex-pl-dark.webp",
@@ -442,6 +526,18 @@
     "syncthing/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-metrics/spdpage/syncthing-en-light.webp",
     "syncthing/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-metrics/spdpage/syncthing-pl-dark.webp",
     "syncthing/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-metrics/spdpage/syncthing-pl-light.webp",
+    "tandoor/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-en-dark.webp",
+    "tandoor/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-en-light.webp",
+    "tandoor/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-pl-dark.webp",
+    "tandoor/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-pl-light.webp",
+    "tandoor/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-en-dark.webp",
+    "tandoor/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-en-light.webp",
+    "tandoor/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-pl-dark.webp",
+    "tandoor/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-pl-light.webp",
+    "tandoor/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-en-dark.webp",
+    "tandoor/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-en-light.webp",
+    "tandoor/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-pl-dark.webp",
+    "tandoor/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-pl-light.webp",
     "tautulli/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-media/homepage/tautulli-en-dark.webp",
     "tautulli/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-media/homepage/tautulli-en-light.webp",
     "tautulli/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-media/homepage/tautulli-pl-dark.webp",
@@ -5962,6 +6058,1542 @@
       ],
       "sha256": "b9acc02a406c3fb1ab47de1299651db79ee0f5eb4a58b309a8bad78c4ed9eae7",
       "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "24dbe6a86c62df503334690302ab12be08dc462773250210a4dc53b6f654d41c",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "02e861b9211b8f52686413eeb88d91483414424ed4de1ffcf7dff05a62f9abae",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "70fb19a50018221ec8aff6104cfcf566a12cc160f5ea6dd13465a8e5abccc77b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "9db1f3a3900dae5b1f0ad90a854f7120bbe668641f002cc10870c2ed0c1e9765",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "07991fb15b724087a82acb091c40605e130ea696f221adb7841551cf4d759b04",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "b89ada8d66c796d3b5b2d8605df69e3a2b08bc859cc1b55dec786d9e47d13526",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "bf0968c5463e06688347ffefdc97900c6cc1dd35aaeb9f94506d19129719f051",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "bb90b4e41a0df3332dc5c10477e1ec81b816cafefc2c3cdc72ee8fe7e9525fae",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "dd40f8b23aafec2affe546db8ffc44f966f03539d3cb40cb8296d4838dad72bf",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "0c9158559247fc9dd919aa45c342e7ace63edfa54c764f8724fd41433005792c",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "a80dc3e2a8f48e9068148439099c4518328971299b7d4874eeb4f06ce3746a27",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/homebox-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "d88891761fbee829f63e6cbc6b23c828b8e8ee2108c707697300e8ea1c18378e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "483d973dec0c5818b540ed604f8a34b8fba6e38976c89c980af671efd0cccc10",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "e18c5f1e63a62e0863d217cea9f1a1d0c20267972d7771a083e61bdad8f1c303",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "f3d5f5ab55ed07cc2816fdb725fdd27ef863beafc7fd13c431a0bd6fa93213b6",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "bc7788c7bb1506eea3dca35b3b7123bb8a7a417069c2ea66fbd42e6468f19713",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "40612c78b2ce6f9881eb9d8ccd58bf29be9411d65f094470b37ba67369278d69",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ed0745581bbc444f9516d0f9195b8aa8c0750d9cf6e8fd5fa4628a7a5850f06c",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "76192286826ca0bcb4510674c146442885e689a06ddfa85d49e6aef6c7d79f6e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "21646ec90473b97272cb83e95d014630decd960e6340e9794b70c7ef71577d84",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "15a78a1ae8bcf3fe4a0754f0a8a10f18e4591d9d1b3deac08eb413a2ebef764b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "d06d6b2753dcd37bc7dc2b27eef951e1f56a072dcf22045a50b9a8becf82e2fb",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "989f5c36d95654479fed2b1c8acbb4b178ed25b3671e35f0ccc3e5a7e5676d4f",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/paperlessngx-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "66a961eee3a92ce3e076e030a35b663bf5e472b552f75100481bb6d61675cb9e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "be935a91fa7825a92c820024b7e2e51ea369f1d712b9b64060fa4e1097ae42ab",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "fac95e1c029823dea01c939e529ef42efc1f8df61073995e07757a18894b45f8",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ab637d63208fa9fa4573b54637c28e937743581ac4041e0053a571105d75499a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/plantit-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "601da59e60b211917137ec96190c160e9713e766ba9eefe0c37fe8cffdd1b52f",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "8f3c605aaea2202de40ab7191534cefdce3c0d38c9820ea87a99492a4cd74660",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2e4448a90cae12308f19edabe20d29b0cf6cf7c720b2927526781c11ba4e2399",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "d3ccc52c77ae37376a81721cb9d757d7bb7b38da7a99bbce7522ce3302210749",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/homepage/tandoor-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "22abc067dea89bb85acfeb5ddb20025766b2258ab75eefe1efb65e95b3fd0b19",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "0ec587966611612dce3f27b9b2d9257637efde9ae6d618ca9d29a4600713ffd7",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "241a1cb03b9d1274eb706bb297370e102557d1c10880729b9399d7f03e3f6ef2",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "fe83ba9eab5e676cbced2c83e5f2e78577e0e63d557f78f1a0161a5dfb7ce0a5",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/changedetectionio-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "4913eaedd27d537efbbe5a248642e394f1fd92137a78704a003802140f51dd27",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "9962b3d51ee0d96c3895b074223799f7d6dcf17348e3c3aa25451811ab5fae0c",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "ad6fa4614052e89261c3cf65a53e5d3c70d8bf8893907292d91e5333b9f9682a",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "76f41dcf4f893d2083bd585dd422921a7695187cf6cfba4a69aa486c96b8b83b",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/freshrss-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "e0de513262a66fa940669fcf8d39697c3d7099db708a5101651ece4fbfdd6a29",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "64dfb78f7bfa94f1fd74ddb023a64cb95824769bfcec658cd2a71d45db96e914",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "d77f48123b8a24f8ba6bf3901b86106592c236a7f94ecf7648baed20e9ce4d4b",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "261a63c4f9ce663b6713922579e631179ec8130cc1f0ed926595c1fb38cb82c4",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/homebox-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "9869b32cc0ee1013753d62c954c71a3b1ab89b2ed0d38ecbc53db5b97ad908cb",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "da7342fc9d760ea053d2d68175712259ad5022e6ffb4b496262b05fa87cc35b9",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "694f9b7ef4ba85944b6382132e1df481f4f8f05b277198bdada70bf4cbc38a85",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "5b852fbfdf20c110f2bb01d98c64c49879c04975623fd6ac6f1467b85305ac93",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/mealie-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "16adb396d7ea0fccf1909ccf3e2acdc7814cd650f67a165ba43ba410ffa60f5f",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "a11588ed152da942c93d7514d56b421c59aed8d4bbc5a5f08dbcb3570cb990d2",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "e92b5645658e0ff1a14b31aa8a8d8b4eb60ec6b3201f74f1dff1bf916d2bf3d5",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "74d74e41f5b9291995f1fd3fb1880d636663b2e218a4611468fbc2c4acbfe5e4",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/miniflux-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "f7790144bc2de6bdde0832bcc7c8e2c3b33a5ffda175e87ec6c63085491ce762",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "003f7d3b86dd5a941745b93ddaad9908fbc84b3a8541058ed3ec768b94337a52",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "bda28744802834475c79216b8467174af5b5913960a21149f86761ab482155a5",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "cfe55c4ded8f87b8ea98ea7b942c7823614e11bd39a2980ff0ae0321360b01d7",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/paperlessngx-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "63e16a4e99c3da04ef6d36db226bd86bee4769042b6a4e69b61a979d34eb3ddd",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "fdf495055354f2aa983633cd4dc0f3f81dccb820ac0ae20d5ae031830346c194",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "49f804683599b705b84e7b119a62baf3637560e2dfe14b16405165e6a95b159a",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "e86b291d265c85655dcf874bd54cd8071a4b7626534582378a2d1bee139b65ae",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/plantit-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "efbadd00d8fcaa8c34ffc3ba5f9a349dfae81354c072658d028299126ddc4bd4",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "03c9c19285482dd2d30e480d32c79e985d8d945c3b04db2758394d29befa08fb",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "968e21fa5b145a90d430768ceeb643543956ee4ebab8b1923968cbe66d27f11b",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "3b37e923c51c8eceb51d2da2d2c7639b669326ad1de5cf1c1c0b20d22d20ecf8",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/tandoor-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-compact/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "0a96429dc27df63f5ec5c704d8f4c693e8262a99315d385a0f0249e27e07171e",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "104d947a0185b638a5283fb8da2c1025a3a6e60362fdc382cfbdf4215b2bbc10",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "4f3b9bc11f81a04fb09b4ffb0e9fbc5ec36fdad0b933f09dce3457072653fd0c",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "b511fa5e327b61c20da89d5969259170b93d9c157922ba4b40dcd280b96127bd",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "changedetectionio",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "955f75a54cc9a9afbb4e3088765bf8830d2b36da3ffabc88b44dd5c849433409",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "ab35e3295011471b4dd753d2b980b95f4eae3858132952d8e6e090b08d6c17a9",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "7e7ddb3502210535a4390dbd6322858037f14b6736a08886507a51fffbf61e4f",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "4ce5e0ca79267cb830ae45500a1d190d80170f6eaeb07526df8b93d5a5163d48",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "freshrss",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/freshrss-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "e0a57ad3efcb2b010cd378bb06c733c12e5e964fadc8baf318ecd471697f6c25",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "d2d3d5a9b09afa7f09eb9dfd9eaf889daaefa058bc82c615a23050fc12a88c9c",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "2d17ac56477fafeb549aef0480e3700bd9457c40108ba7004c79b893913d3276",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "fbdb2a7f1089cb57dd2b314bab4f4329e23a0671261025bc0e3c201a40854082",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "homebox",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/homebox-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "68540b4a2432769d0768c5ca740413ead63e17577fda0c2d630cf9296f47f68e",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "dfec752268676250a460df374488223983eb5ebc920c66d652ad24f2bd1d196b",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "8bfb3940cdb8811929a8a474193763b63f62d5d122542eb3219515a6bf66c8ed",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "b504731ed6da0396b9dab14bbd1909dadb5db3997c3164c344a84024ec538c68",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "mealie",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "b11649718b43c76dfba5f3d017f5f1d5d9e33fd06669f01177c0e27b059f948f",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        452
+      ],
+      "sha256": "e5788bcefaec4fb7f306ae3e29f8ab3720d2d55431f7756608b70e70f2f3126f",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        452
+      ],
+      "sha256": "4f2275f6b9e99575abea127e5661e52417ad7de386138d21605660f7f2ff6d96",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        452
+      ],
+      "sha256": "0ad9334542e193d6225b9d2cdbe1521e1c0555cf73120c6a956f98d925122dc3",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "miniflux",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        452
+      ],
+      "sha256": "8852b821b00a7d32653627427232184d6190b4fd8af30c25a79601f43f3cb882",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "a0c7401f9b322ef0626078d5a952801ec2702cd18cde8af75e6f871090bcd0df",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "af6c23b9f0861467bc94fc19f9debe88eb56ae7af64870f7504f98bedf2dc909",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "ebb85b787b0260e4bdd911c68906649a6e9f429b82da1f4c24ef6c5a497c232c",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "paperlessngx",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/paperlessngx-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        453
+      ],
+      "sha256": "08fe6a652625d6e48bfe9c5d5c7a26898e5079f8765915be9b5fc46c65894445",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "340f35063ca0e701611c9c52ef9c94590bf76c42e962ce49a9b49ce5173e27ef",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "5548305d9e639cdaa59e73ff7ebe3d1c55ccb273242eb5b42369fb71b7c48bf3",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "1cb48ec77d2728c15d944777f387138ef68668870f3358065cdcdf7d6d78bdbc",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "plantit",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/plantit-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "0bf0149c5c0cf95fe6c8a61a12c03e8ff46ba815a8d906e62ab914afaf8ae637",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "8af7194f83ede94da27f1f129c95d3540fa1d04f0e009bd29a057fcf2c8c9b9d",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "7da03353d7c31dc45c2cd13b6625791c48e79b2bb61aa3359d2c2c26582ee6a3",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "9135e164fe39b50996930cccde078b560bc9c728d3388a9d3ca2355deb229c9c",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
+      "fixture": true
+    },
+    {
+      "widget": "tandoor",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/tandoor-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "7e1e504efaadc61aa2ec6a065d747dc569d6a679a2ab2834f526c181f6bfeb96",
+      "source": "6f71a433bfed3d5b27b7ec8fd037c090e01bae09",
       "fixture": true
     },
     {

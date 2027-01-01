@@ -26,12 +26,17 @@ parser.add_argument("--compact", action="store_true", help="Capture SPDpage comp
 parser.add_argument("--icon-root", type=Path)
 parser.add_argument("--port", type=int, default=3998)
 parser.add_argument("--widget")
+parser.add_argument("--fixtures", type=Path, help="Alternative audited fixture catalogue")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 assets = args.icon_root or root / "public/spdpage/icons"
 icon_index = json.loads((assets / "index.json").read_text())
 icon_pack = assets / "pack.bin"
-widgets = json.loads((Path(__file__).parent / "fixtures.json").read_text())
+widgets = json.loads((args.fixtures or Path(__file__).parent / "fixtures.json").read_text())
+if args.upstream:
+    for item in widgets:
+        if "upstreamSteps" in item:
+            item["steps"] = item["upstreamSteps"]
 if args.widget:
     widgets = [w for w in widgets if w["type"] == args.widget]
 assert widgets
@@ -130,6 +135,9 @@ with (out / "server.log").open("w") as log:
                         else:
                             title="Historia obserwowanych parametrów" if language=="pl" else "Observed metric history"
                             assert card.get_by_text(title,exact=True).count()==1
+                            if w["options"].get("knowledgeDetails"):
+                                detail = "Szczegóły zbiorcze" if language=="pl" else "Aggregate details"
+                                assert card.get_by_text(detail,exact=True).count()==1
                         card.scroll_into_view_if_needed()
                         page.mouse.move(0,0)
                         page.wait_for_timeout(100)
@@ -153,6 +161,7 @@ with (out / "server.log").open("w") as log:
         (out/"capture.json").write_text(json.dumps({
             "captures":captures,"routes":sorted(seen),"unknown":unknown,"errors":errors,
             "fixture_clock":clock.isoformat(),"steps_seconds":[0,30,60],"upstream":args.upstream, "compact":args.compact,
+            "catalogue": (args.fixtures.name if args.fixtures else "fixtures.json"),
             "source":subprocess.check_output(["git","rev-parse","HEAD"], cwd=root,text=True).strip(),
         },ensure_ascii=False,indent=2)+"\n")
 print(f"Captured {len(captures)} native widget cards in {out}")
