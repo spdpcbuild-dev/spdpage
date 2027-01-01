@@ -2803,37 +2803,123 @@ html:is(.light, .scheme-light) .sp-widget-mode {
   border-radius: 12px;
   background: rgb(var(--sp-tile));
 }
-.sp-group > summary,
+.sp-group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 3px 10px;
+}
+.sp-group[data-open="true"] > .sp-group-head {
+  border-bottom: 1px solid rgb(var(--sp-line));
+}
+.sp-group-left,
+.sp-group-name,
+.sp-group-order,
+.sp-group-count {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+}
+.sp-group-name {
+  min-height: 44px;
+  font-weight: 600;
+  text-align: left;
+}
+.sp-group-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-group-name > :first-child:not(span) {
+  flex: none;
+}
+.sp-group-edit {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  min-height: 44px;
+  padding-inline: 5px;
+  color: rgb(var(--sp-ink));
+  border-radius: 6px;
+  font-size: 13px;
+}
+.sp-group-edit:hover {
+  background: rgb(var(--sp-tile-hover));
+}
+.sp-group-edit svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.sp-group-order {
+  justify-content: center;
+  gap: 0;
+}
+.sp-group-count {
+  justify-self: end;
+  justify-content: end;
+  min-height: 44px;
+  padding-inline: 5px;
+}
+.sp-group-count svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.15s;
+}
+.sp-group[data-open="true"] .sp-group-count svg {
+  transform: rotate(90deg);
+}
+.sp-group-content:not([hidden]) {
+  padding: 3px 10px 10px;
+}
+.sp-group-content > .sp-button {
+  margin-top: 6px;
+}
+.sp-group {
+  container-type: inline-size;
+}
+@container (max-width: 590px) {
+  .sp-group-edit > span {
+    display: none;
+  }
+  .sp-group-edit {
+    padding-inline: 8px;
+  }
+}
+@container (max-width: 370px) {
+  .sp-group-head {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  .sp-group-left {
+    gap: 2px;
+  }
+  .sp-group-order > .sp-icon-button {
+    width: 36px;
+  }
+}
 .sp-list summary {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 0 4px;
   font-weight: 600;
   cursor: pointer;
   list-style: none;
 }
-.sp-group > summary > span:not(.sp-drawn) {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.sp-group > summary::after,
 .sp-list summary::after {
   content: "›";
   font-size: 22px;
   transition: transform 0.15s;
 }
-.sp-group[open] > summary::after,
 .sp-list details[open] > summary::after {
   transform: rotate(90deg);
-}
-.sp-group > :not(summary) {
-  margin: 0 10px 10px;
-}
-.sp-list summary {
-  padding: 0 4px;
 }
 .sp-list details {
   padding-left: 10px;
