@@ -54,7 +54,7 @@ TYPES = {
         "series/demo-node/system.cpu":{**cpu,"points":[[1798790400,24,7],[1798792200,13,4],[1798794000,15,6]],"latest":{"user":15,"system":6}}},
       "expected":["Monitored hosts","Monitorowane hosty"]},
  "Uptime Kuma":{"type":"uptimekuma","icon":"uptime-kuma","options":{"kumaChart":True,"kumaHistory":True},
-      "compact":{"status_page":{"publicGroupList":[{"id":1,"name":"Demo infrastructure","monitorList":monitors}],"incident":{**inc,"style":"danger"}},
+      "compact":{"status_page":{"publicGroupList":[{"id":1,"name":"Demo infrastructure","monitorList":monitors}],"incident":{**inc,"createdDate":C,"style":"danger"}},
                  "heartbeat":{"heartbeatList":{"1":heartbeat(history),"2":heartbeat(failed)},"uptimeList":{"1_24":1,"2_24":.96}}},
       "extended":{"groups":[{"id":1,"name":"Demo infrastructure","monitors":monitors}],"incidents":[inc],"maintenance":[]},
       "expected":["Demo infrastructure","Demo infrastructure"]},
