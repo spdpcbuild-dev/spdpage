@@ -6,7 +6,7 @@ import { episode, forget, image, json, keep, mixed, share, two, words } from "./
 import { nextcloud, photoprism } from "./cloud";
 import { lidarr, radarr, seerr, sonarr } from "./library";
 
-import { HOUR, MINUTE, SECOND } from "spdpage/gaming/reader";
+import { HOUR, MINUTE, ReaderError, SECOND } from "spdpage/gaming/reader";
 
 export { forget };
 
@@ -238,15 +238,16 @@ const portainer = {
         portainerGet(widget, "/endpoints?excludeSnapshotRaw=true"),
         portainerGet(widget, "/stacks").catch(() => []),
       ]);
+      if (!Array.isArray(environments)) throw new ReaderError("missing");
       const list = await Promise.all(
-        (Array.isArray(environments) ? environments : []).slice(0, 10).map(async (environment) => {
+        environments.map(async (environment, index) => {
           const { Id: id, Name: name, Status, Type, Snapshots } = environment;
           const snapshot = Snapshots?.[0] ?? {};
           // Fresh numbers come from Docker itself; when that fails, those Portainer noted last are still good.
           const containers = DOCKER.includes(Type)
             ? await portainerGet(widget, `/endpoints/${id}/docker/containers/json?all=1`).catch(() => null)
             : null;
-          const images = DOCKER.includes(Type)
+          const images = DOCKER.includes(Type) && index < 10
             ? await keep(widget, `images:${id}`, 10 * MINUTE, () =>
                 portainerGet(widget, `/docker/${id}/dashboard`),
               ).catch(() => null)
@@ -257,6 +258,8 @@ const portainer = {
             id,
             name,
             online: known ? true : Status === 1,
+            docker: DOCKER.includes(Type),
+            stopped: count("exited") ?? snapshot.StoppedContainerCount ?? null,
             running: count("running") ?? snapshot.RunningContainerCount ?? null,
             total: known?.length ?? snapshot.ContainerCount ?? null,
             stacks: stacks.filter(({ EndpointId }) => EndpointId === id).length || (snapshot.StackCount ?? 0),
@@ -276,8 +279,15 @@ const portainer = {
       const troubled = list
         .flatMap((environment) => environment.troubled)
         .sort((a, b) => troubles.indexOf(a.reason) - troubles.indexOf(b.reason) || a.name.localeCompare(b.name));
+      const docker = list.filter((environment) => environment.docker);
+      // Do not show a partial total as if it covered all Docker environments.
+      const sum = (field) =>
+        docker.every((environment) => Number.isFinite(environment[field]))
+          ? docker.reduce((total, environment) => total + environment[field], 0)
+          : null;
       return {
-        environments: list.map(({ troubled: own, ...environment }) => environment),
+        numbers: { running: sum("running"), stopped: sum("stopped"), total: sum("total") },
+        environments: list.slice(0, 10).map(({ troubled: own, ...environment }) => environment),
         troubled: troubled.slice(0, 8),
         stoppedStacks: stacks.filter(({ Status }) => Status === 2).map(({ Id, Name }) => ({ id: Id, name: Name })),
       };

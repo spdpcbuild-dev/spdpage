@@ -30,7 +30,7 @@ const containers = [
 ];
 let server;
 let asked;
-const serve = async ({ login, stream = true } = {}) => {
+const serve = async ({ login, stream = true, accepted = "username=me&password=p%26w" } = {}) => {
   asked = [];
   server = createServer((req, res) => {
     asked.push(req.url);
@@ -38,7 +38,7 @@ const serve = async ({ login, stream = true } = {}) => {
       let body = "";
       req.on("data", (chunk) => (body += chunk));
       req.on("end", () => {
-        const good = body === "username=me&password=p%26w";
+        const good = body === accepted;
         res.writeHead(good ? 200 : 401, good ? { "Set-Cookie": "jwt=token1; Path=/; HttpOnly" } : {});
         res.end();
       });
@@ -112,6 +112,22 @@ describe("Dozzle", () => {
     expect(await reasonOf(readDozzle({ url, username: "me" }))).toBe("key");
     expect(await reasonOf(readDozzle({ url, password: "p&w" }))).toBe("key");
     expect(asked).toHaveLength(0);
+  });
+
+  it("rejects missing credentials even after caching a successful authenticated result", async () => {
+    const url = await serve({ login: true, accepted: "username=me&password=undefined" });
+    expect((await readDozzle({ url, username: "me", password: "undefined" })).numbers.running).toBe(2);
+    const requests = asked.length;
+    expect(await reasonOf(readDozzle({ url, username: "me" }))).toBe("key");
+    expect(await reasonOf(readDozzle({ url, username: "me", password: "" }))).toBe("key");
+    expect(asked).toHaveLength(requests);
+  });
+
+  it("does not share cached results between different credentials containing a separator", async () => {
+    const url = await serve({ login: true, accepted: "username=me%7Cpart&password=pass" });
+    expect((await readDozzle({ url, username: "me|part", password: "pass" })).numbers.running).toBe(2);
+    expect(await reasonOf(readDozzle({ url, username: "me", password: "part|pass" }))).toBe("key");
+    expect(asked.filter((path) => path === "/api/token")).toHaveLength(2);
   });
 
   it("names the reason", async () => {

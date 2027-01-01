@@ -6,20 +6,20 @@
 
 Every environment of this Portainer with running and all containers, stacks and the size of images; below, containers that are unhealthy, restarting or stopped, and stopped stacks.
 
-This is the extended look of a [widget of Homepage](https://gethomepage.dev/widgets/services/portainer/): the address, the key and the numbers stay the same.
+This is the extended look of a [widget of Homepage](https://gethomepage.dev/widgets/services/portainer/): the address and key stay the same, but the extended view totals all visible Docker environments.
 
 ## What it shows
 
 | Part               | What it shows                                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| Numbers (`fields`) | `running`, `stopped`, `total` of the environment given as `env`                                                                 |
+| Numbers (`fields`) | `running`, `stopped`, `total` across all Docker environments in extended view, or the configured `env` in basic view                                                                 |
 | Environments       | up to ten: whether each answers, running and all containers, stacks, the size of images                                         |
 | Need a look        | up to eight containers that are unhealthy, restarting, dead, paused or stopped, with the state Docker gives, and stopped stacks |
 
 ## In SPDpage
 
 1. In Portainer open **My account > Access tokens**, add a token and copy it at once: it is shown only then. The tile sees the environments its owner sees.
-2. Open the environment and read its number from the address: in `#!/2/docker/dashboard` it is `2`. The numbers at the top of the tile count this one.
+2. Open the environment and read its number from the address: in `#!/2/docker/dashboard` it is `2`. The ID applies to the basic view; extended view totals all Docker environments visible to the token.
 3. Set **Widget** to **Portainer** and enter the address, the number as `env` and the token.
 4. Set **Look of the tile** to **Extended: lists and pictures**.
 

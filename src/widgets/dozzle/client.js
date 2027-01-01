@@ -12,12 +12,12 @@ const wanted = /(?:^|\n)event: ?containers-changed\r?\ndata: ?([^\n]*?)\r?\n\r?\
 
 function reader({ url, username, password }) {
   const base = baseOf(url);
-  const place = mark(`${base}|${username}|${password}`);
+  if (!String(username ?? "").trim() || !password) throw new ReaderError("key");
+  const place = mark(JSON.stringify([base, username, password]));
   const keep = (name, life, work) => network.remember(`${place}:${name}`, life, work);
 
   const login = () =>
     keep("session", 12 * HOUR, async () => {
-      if (!String(username ?? "").trim() || !password) throw new ReaderError("key");
       const { status, headers } = await askLocal(`${base}/api/token`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -80,7 +80,7 @@ export async function readDozzle(widget, rows = ROWS) {
   const read = reader(widget);
   const containers = (await read.containers()) ?? [];
   // Asking registries takes long, so the tile does not wait for it; the number comes with one of the next readings.
-  const id = mark(`${widget.url}|${widget.username}|${widget.password}`);
+  const id = mark(JSON.stringify([widget.url, widget.username, widget.password]));
   let checks = pending.get(id)?.value ?? null;
   const asked = read.updates().then(
     (value) => pending.set(id, { value: Array.isArray(value) ? value : [] }),

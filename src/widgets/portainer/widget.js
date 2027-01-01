@@ -1,3 +1,5 @@
+import portainerSummaryProxy from "./proxy";
+
 import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
 
 const widget = {
@@ -5,6 +7,10 @@ const widget = {
   proxyHandler: credentialedProxyHandler,
 
   mappings: {
+    "docker/summary": {
+      endpoint: "summary",
+      proxyHandler: portainerSummaryProxy,
+    },
     "docker/containers": {
       endpoint: "endpoints/{env}/docker/containers/json",
       params: ["all"],

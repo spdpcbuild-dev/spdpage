@@ -44,6 +44,34 @@ describe("widgets/portainer/component", () => {
     expectBlockValue(container, "portainer.total", 3);
   });
 
+  it("renders aggregate counts for an extended Portainer tile", () => {
+    useWidgetAPI.mockImplementation((_widget, endpoint) =>
+      endpoint === "docker/summary"
+        ? { data: { running: 63, stopped: 2, total: 65 } }
+        : { data: undefined },
+    );
+    const service = { widget: { type: "portainer", extended: true, env: 1 } };
+    const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
+
+    expectBlockValue(container, "portainer.running", 63);
+    expectBlockValue(container, "portainer.stopped", 2);
+    expectBlockValue(container, "portainer.total", 65);
+    expect(useWidgetAPI.mock.calls.some(([, endpoint]) => endpoint === "docker/containers")).toBe(false);
+  });
+
+  it("renders unknown aggregate counts as dashes, not as zero", () => {
+    useWidgetAPI.mockImplementation((_widget, endpoint) =>
+      endpoint === "docker/summary"
+        ? { data: { running: null, stopped: null, total: 65 } }
+        : { data: undefined },
+    );
+    const service = { widget: { type: "portainer", extended: "true", env: 1 } };
+    const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
+
+    expectBlockValue(container, "portainer.running", "-");
+    expectBlockValue(container, "portainer.total", 65);
+  });
+
   it("renders kubernetes placeholders when enabled", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
 

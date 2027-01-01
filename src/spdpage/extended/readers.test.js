@@ -175,7 +175,7 @@ describe("extended tiles", () => {
       if (path.startsWith("/api/endpoints?"))
         return [
           { Id: 1, Name: "main", Type: 1, Status: 1, Snapshots: [{ StackCount: 9 }] },
-          { Id: 2, Name: "away", Type: 4, Status: 2, Snapshots: [{ RunningContainerCount: 3, ContainerCount: 4 }] },
+          { Id: 2, Name: "away", Type: 4, Status: 2, Snapshots: [{ RunningContainerCount: 3, StoppedContainerCount: 1, ContainerCount: 4 }] },
         ];
       if (path === "/api/stacks")
         return [
@@ -192,15 +192,53 @@ describe("extended tiles", () => {
       return 502;
     });
     const data = await readers.portainer.read({ type: "portainer", url, key: "k" });
+    expect(data.numbers).toEqual({ running: 5, stopped: 2, total: 7 });
     expect(data.environments).toEqual([
-      { id: 1, name: "main", online: true, running: 2, total: 3, stacks: 2, images: 1000 },
-      { id: 2, name: "away", online: false, running: 3, total: 4, stacks: 0, images: null },
+      { id: 1, name: "main", online: true, docker: true, running: 2, stopped: 1, total: 3, stacks: 2, images: 1000 },
+      { id: 2, name: "away", online: false, docker: true, running: 3, stopped: 1, total: 4, stacks: 0, images: null },
     ]);
     expect(data.troubled.map(({ name, reason }) => [name, reason])).toEqual([
       ["db", "unhealthy"],
       ["job", "stopped"],
     ]);
     expect(data.stoppedStacks).toEqual([{ id: 2, name: "old" }]);
+  });
+
+  it("counts Docker environments beyond the displayed ten but excludes Kubernetes", async () => {
+    const url = await serve(({ url: path }) => {
+      if (path.startsWith("/api/endpoints?"))
+        return Array.from({ length: 12 }, (_, index) => ({
+          Id: index + 1,
+          Name: `node-${index + 1}`,
+          Type: index === 11 ? 5 : 2,
+          Status: 1,
+          Snapshots: [{ RunningContainerCount: 100, StoppedContainerCount: 100, ContainerCount: 200 }],
+        }));
+      if (path.includes("/docker/containers/json"))
+        return [
+          { Id: "active", Names: ["/active"], State: "running" },
+          { Id: "stopped", Names: ["/stopped"], State: "exited" },
+        ];
+      return [];
+    });
+    const data = await readers.portainer.read({ type: "portainer", url, key: "k" });
+    expect(data.numbers).toEqual({ running: 11, stopped: 11, total: 22 });
+    expect(data.environments).toHaveLength(10);
+  });
+
+  it("does not present partial container counts as the total of all environments", async () => {
+    const url = await serve(({ url: path }) => {
+      if (path.startsWith("/api/endpoints?"))
+        return [
+          { Id: 1, Name: "main", Type: 1, Status: 1 },
+          { Id: 2, Name: "offline", Type: 2, Status: 2, Snapshots: [{ ContainerCount: 5 }] },
+        ];
+      if (path.startsWith("/api/endpoints/1/docker")) return [{ State: "running" }];
+      if (path.startsWith("/api/endpoints/2/docker")) return 502;
+      return [];
+    });
+    const data = await readers.portainer.read({ type: "portainer", url, key: "k" });
+    expect(data.numbers).toEqual({ running: null, stopped: null, total: 6 });
   });
 
   it("puts a season of Sonarr into one download and shows what is coming", async () => {

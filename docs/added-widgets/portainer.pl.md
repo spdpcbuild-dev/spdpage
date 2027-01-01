@@ -6,20 +6,20 @@
 
 Wszystkie środowiska tego Portainera z liczbą działających i wszystkich kontenerów, stackami i rozmiarem obrazów; niżej kontenery niezdrowe, restartujące się lub zatrzymane oraz zatrzymane stacki.
 
-To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/services/portainer/): adres, klucz i liczby zostają te same.
+To rozszerzony wygląd [widgetu z Homepage](https://gethomepage.dev/widgets/services/portainer/): adres i klucz zostają te same, ale w widoku rozszerzonym liczniki sumują wszystkie widoczne środowiska Docker.
 
 ## Co pokazuje
 
 | Część             | Co pokazuje                                                                                                                                           |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Liczby (`fields`) | `running`, `stopped`, `total` ze środowiska podanego jako `env`                                                                                       |
+| Liczby (`fields`) | `running`, `stopped`, `total` ze wszystkich środowisk Docker w widoku rozszerzonym, z `env` w widoku podstawowym                                                                                       |
 | Środowiska        | do dziesięciu: czy odpowiada, działające i wszystkie kontenery, stacki, rozmiar obrazów                                                               |
 | Wymagają uwagi    | do ośmiu kontenerów niezdrowych, restartujących się, martwych, wstrzymanych lub zatrzymanych, ze stanem podanym przez Dockera, oraz zatrzymane stacki |
 
 ## W SPDpage
 
 1. W Portainerze otwórz **My account > Access tokens**, dodaj token i od razu go skopiuj: widać go tylko wtedy. Kafel widzi te środowiska, które widzi właściciel tokenu.
-2. Otwórz środowisko i odczytaj jego numer z adresu: w `#!/2/docker/dashboard` jest to `2`. Liczby u góry kafla dotyczą właśnie jego.
+2. Otwórz środowisko i odczytaj jego numer z adresu: w `#!/2/docker/dashboard` jest to `2`. ID obowiązuje w widoku podstawowym; widok rozszerzony sumuje wszystkie środowiska Docker dostępne dla tokenu.
 3. Ustaw **Widget** na **Portainer** i wpisz adres, numer jako `env` oraz token.
 4. Ustaw **Wygląd kafla** na **Rozszerzony: listy i obrazki**.
 
