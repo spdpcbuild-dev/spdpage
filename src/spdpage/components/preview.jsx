@@ -212,7 +212,7 @@ export function usePreview({ service, groupName, on, target }) {
   const [open, setOpen] = useState(null); // "click" or "hover"
   const card = useRef(null);
   const timer = useRef(null);
-  // Without the window there is nowhere else to show the rest, so the tile keeps everything.
+  // The preview is optional; the editor’s explicit standard/extended choice remains independent.
   const basic = on && active && service.widgets?.length > 0 && appearance.preview !== "off";
   const mode = basic && !editing ? appearance.preview : "off";
   const close = useCallback(() => setOpen(null), []);

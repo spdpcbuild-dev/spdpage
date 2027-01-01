@@ -221,49 +221,83 @@ function Groups({ kind, page }) {
     run({ action: "order", names });
   };
 
-  return groups.map((group, index) => (
-    <details key={group.name} className="sp-group" open={view.group === group.name}>
-      <summary
-        onClick={(event) => {
-          // One section at a time is unfolded, and going back folds it.
-          event.preventDefault();
-          go({ page: view.page, group: view.group === group.name ? undefined : group.name });
-        }}
-      >
-        {data.layout[group.name]?.icon && (
-          <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
-        )}
-        <span>{group.name}</span>
-        <small>{group.items.length}</small>
-      </summary>
-      <div className="sp-row">
-        <button type="button" className="sp-button" onClick={() => go({ page: "group", kind, entry: group })}>
-          <MdEdit />
-          {text("groupLook")}
-        </button>
-        <button
-          type="button"
-          className="sp-icon-button"
-          aria-label={`${text("moveUp")}: ${group.name}`}
-          disabled={busy || index === 0}
-          onClick={() => move(index, -1)}
-        >
-          <MdArrowUpward />
-        </button>
-        <button
-          type="button"
-          className="sp-icon-button"
-          aria-label={`${text("moveDown")}: ${group.name}`}
-          disabled={busy || index === groups.length - 1}
-          onClick={() => move(index, 1)}
-        >
-          <MdArrowDownward />
-        </button>
+  const groupId = useId();
+  return groups.map((group, index) => {
+    const open = view.group === group.name;
+    const contentId = `${groupId}-${index}`;
+    // One section at a time is unfolded; going back folds it.
+    const toggle = () => go({ page: view.page, group: open ? undefined : group.name });
+    return (
+      <div key={group.name} className="sp-group" data-open={open}>
+        <div className="sp-group-head">
+          <div className="sp-group-left">
+            <button
+              type="button"
+              className="sp-group-name"
+              title={group.name}
+              aria-expanded={open}
+              aria-controls={contentId}
+              onClick={toggle}
+            >
+              {data.layout[group.name]?.icon && (
+                <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
+              )}
+              <span>{group.name}</span>
+            </button>
+            <button
+              type="button"
+              className="sp-button sp-group-edit"
+              aria-label={`${text("groupLook")}: ${group.name}`}
+              title={text("groupLook")}
+              onClick={() => go({ page: "group", kind, entry: group })}
+            >
+              <MdEdit aria-hidden="true" />
+              <span>{text("groupLook")}</span>
+            </button>
+          </div>
+          <div className="sp-group-order">
+            <button
+              type="button"
+              className="sp-icon-button"
+              aria-label={`${text("moveUp")}: ${group.name}`}
+              disabled={busy || index === 0}
+              onClick={() => move(index, -1)}
+            >
+              <MdArrowUpward aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="sp-icon-button"
+              aria-label={`${text("moveDown")}: ${group.name}`}
+              disabled={busy || index === groups.length - 1}
+              onClick={() => move(index, 1)}
+            >
+              <MdArrowDownward aria-hidden="true" />
+            </button>
+          </div>
+          <button
+            type="button"
+            className="sp-group-count"
+            aria-label={`${group.name} (${group.items.length})`}
+            aria-expanded={open}
+            aria-controls={contentId}
+            onClick={toggle}
+          >
+            <small>{group.items.length}</small>
+            <MdChevronRight aria-hidden="true" />
+          </button>
+        </div>
+        <div id={contentId} className="sp-group-content" hidden={!open}>
+          {open && (
+            <>
+              <Entries kind={kind} items={group.items} page={page} />
+              <AddEntry kind={kind} parent={group.path} page={page} />
+            </>
+          )}
+        </div>
       </div>
-      <Entries kind={kind} items={group.items} page={page} />
-      <AddEntry kind={kind} parent={group.path} page={page} />
-    </details>
-  ));
+    );
+  });
 }
 
 function Home() {
@@ -613,14 +647,22 @@ function WidgetFields({ widget, onChange, identity }) {
         );
       })}
       {more && (
-        <div>
-          <Toggle
-            checked={extended}
-            onChange={(next) => set("extended", next ? "true" : hasLists(widget.type) ? "false" : "")}
+        <div className="sp-widget-mode">
+          <button
+            type="button"
+            role="switch"
+            className="sp-switch sp-widget-mode-switch"
+            aria-label={text("look_extended")}
+            aria-checked={extended}
+            onClick={() => set("extended", !extended ? "true" : hasLists(widget.type) ? "false" : "")}
           >
-            {text("look_more")}
-          </Toggle>
-          <p className="sp-hint">{text(extended || !windowed ? "look_moreOn" : "look_moreOff")}</p>
+            <span className="sp-mode-standard">{text("look_standard")}</span>
+            <i aria-hidden="true" />
+            <span className="sp-mode-extended">{text("look_extended")}</span>
+          </button>
+          <p className="sp-hint">
+            {text(extended ? "look_moreOn" : windowed ? "look_moreOff" : "look_standardNoPreview")}
+          </p>
         </div>
       )}
       {extended && hasMetricHistory(widget.type) && (

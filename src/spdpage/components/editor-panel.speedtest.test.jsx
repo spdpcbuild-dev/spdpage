@@ -48,4 +48,13 @@ it("offers every whole number 1–10 for the extended Speedtest Tracker", () => 
   expect(field.value).toBe("3");
   fireEvent.change(field, { target: { value: "9" } });
   expect(field.value).toBe("9");
+  const mode = screen.getByRole("switch", { name: "Widok rozszerzony" });
+  expect(screen.getByText("Widok standardowy")).toBeInTheDocument();
+  expect(mode).toHaveAttribute("aria-checked", "true");
+  fireEvent.click(mode);
+  expect(mode).toHaveAttribute("aria-checked", "false");
+  expect(screen.queryByLabelText("Liczba ostatnich pomiarów")).toBeNull();
+  fireEvent.click(mode);
+  expect(mode).toHaveAttribute("aria-checked", "true");
+  expect(screen.getByLabelText("Liczba ostatnich pomiarów").value).toBe("9");
 });
