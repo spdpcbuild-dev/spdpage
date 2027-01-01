@@ -6,7 +6,7 @@
         664,
         128
       ],
-      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDown\n2.2 MB/s\nUp",
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDownload\n2.2 MB/s\nUpload",
       "chart_points": 0
     },
     {
@@ -78,7 +78,7 @@
         664,
         128
       ],
-      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDown\n2.2 MB/s\nUp",
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDownload\n2.2 MB/s\nUpload",
       "chart_points": 0
     },
     {
@@ -150,7 +150,7 @@
         664,
         128
       ],
-      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nNie działa\n2,2 MB/s\nDziała",
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nPobieranie\n2,2 MB/s\nWysyłanie",
       "chart_points": 0
     },
     {
@@ -222,7 +222,7 @@
         664,
         128
       ],
-      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nNie działa\n2,2 MB/s\nDziała",
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nPobieranie\n2,2 MB/s\nWysyłanie",
       "chart_points": 0
     },
     {
@@ -581,5 +581,5 @@
   ],
   "upstream": false,
   "compact": true,
-  "source": "3663f2e7869b218739e08d6e3df230e995167803"
+  "source": "00ad27fdbb33efa95b196ba378925df3c9668db4"
 }

@@ -189,7 +189,7 @@
         "maxDown": "Réception max",
         "maxUp": "Envoi max",
         "down": "Réception",
-        "up": "En ligne",
+        "up": "Envoi",
         "received": "Reçu",
         "sent": "Envoyé",
         "externalIPAddress": "IP externe",

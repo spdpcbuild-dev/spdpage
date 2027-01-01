@@ -6,7 +6,7 @@ No network/service credentials are used; non-local browser traffic is aborted.
 Requires Playwright, Pillow and PyYAML. Chromium path may be set via CHROMIUM.
 """
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import subprocess
@@ -30,6 +30,7 @@ selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
 selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
 selection.add_argument("--settings-widget", choices=("netdata",), help="Capture a real Netdata configuration editor in batch 4")
+parser.add_argument("--peanut-series", action="store_true", help="Capture actual PeaNUT fixture observations over three timed reads")
 parser.add_argument("--upstream", action="store_true", help="Capture unmodified Homepage compact widgets")
 parser.add_argument("--components", action="store_true", help="Run selected genuine components in the lightweight Vite harness")
 parser.add_argument("--icon-root", type=Path, help="SPDpage packed icon directory for offline upstream comparison")
@@ -194,8 +195,12 @@ if args.upstream:
     # The pinned Homepage has no HBM service widget; do not synthesize a counterpart.
     types = {name: item for name, item in types.items() if item.get("upstream", True)}
 
+if args.peanut_series and (not args.components or args.upstream or args.batch != "3" or args.widget != "peanut"):
+    parser.error("--peanut-series requires --components --batch 3 --widget peanut")
 if args.settings_widget and (not args.components or args.upstream or args.batch != "4"):
     parser.error("--settings-widget requires --components --batch 4 and SPDpage")
+if args.peanut_series:
+    types["PeaNUT"]["options"]["peanutCharts"] = "ups.load,input.voltage,output.voltage,ups.realpower"
 if args.widget or args.mobile_widget or args.settings_widget:
     types = {name: item for name, item in types.items() if item["type"] == (args.widget or args.mobile_widget or args.settings_widget)}
     if len(types) != 1:
@@ -217,6 +222,7 @@ def main():
     seen = set()
     errors = []
     scene = {}
+    series_seen = set()
     summaries = []
     with tempfile.TemporaryDirectory(prefix="spd-widget-gallery-") as directory:
         config = Path(directory)
@@ -267,6 +273,13 @@ def main():
                 name, endpoint = q.get("service"), q.get("endpoint", "")
                 if name in types and endpoint in types[name]["compact"]:
                     seen.add((name, endpoint))
+                    if args.peanut_series and name == "PeaNUT" and endpoint == "devices":
+                        payload = dict(types[name]["compact"][endpoint])
+                        step = scene["peanut_step"]
+                        payload.update({"ups.load": [24, 27, 21][step], "ups.realpower": [145, 161, 130][step],
+                                        "input.voltage": [231.2, 230.8, 231.7][step], "output.voltage": [230.1, 229.8, 230.2][step]})
+                        series_seen.add((scene["language"], scene["mode"], step))
+                        return route.fulfill(json=payload)
                     return route.fulfill(json=types[name]["compact"][endpoint])
                 if not args.upstream and name in types and endpoint in types[name].get("detail_proxy", {}):
                     seen.add((name, endpoint))
@@ -324,17 +337,31 @@ def main():
                         config_settings.update(language=language, theme=mode)
                         write("settings.yaml", config_settings)
                         (config / "spdpage" / "appearance.json").write_text(json.dumps({"theme": theme, "status": "hide"}))
-                        scene.update(language=language, mode=mode, theme=theme, settings=args.settings_widget)
+                        scene.update(language=language, mode=mode, theme=theme, settings=args.settings_widget, peanut_series=args.peanut_series, peanut_step=0)
                         context = browser.new_context(viewport={"width": 390 if args.mobile_widget else 1440, "height": 844 if args.mobile_widget else 1000}, color_scheme=mode,
                                                       reduced_motion="reduce", locale="pl-PL" if language == "pl" else "en-GB",
                                                       timezone_id="UTC")
                         context.route("**/*", mock)
                         page = context.new_page()
-                        page.clock.set_fixed_time(datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc))
+                        fixture_time = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)
+                        page.clock.set_fixed_time(fixture_time)
                         page.on("pageerror", lambda error: errors.append(str(error)))
                         page.goto(base + ("/scripts/widget-gallery-ui/index.html" if args.components else ""), timeout=180_000)
                         page.wait_for_selector("#services")
                         page.evaluate("document.fonts.ready")
+                        if args.peanut_series:
+                            def wait_points(count):
+                                page.wait_for_function(
+                                    """(count) => {
+                                      const charts = [...document.querySelectorAll('.sp-peanut-chart')];
+                                      return charts.length === 4 && charts.every(chart => chart.querySelectorAll('circle').length === count);
+                                    }""", arg=count, timeout=30000)
+                            wait_points(1)
+                            for step in (1, 2):
+                                scene["peanut_step"] = step
+                                page.clock.set_fixed_time(fixture_time + timedelta(seconds=2*step))
+                                page.evaluate("window.advanceGallery()")
+                                wait_points(step + 1)
                         # Capture native cards only after a real expected detail label appears.
                         for name, item in types.items():
                             card = page.locator("li.service", has=page.locator(".service-name", has_text=name)).first.locator(".service-card")
@@ -371,6 +398,9 @@ def main():
                                               "text": card.inner_text(), "theme": page.locator("html").get_attribute("class")})
                         context.close()
                 browser.close()
+            if args.peanut_series:
+                expected_series = {(l, m, step) for l in ("en", "pl") for m in ("dark", "light") for step in (0, 1, 2)}
+                assert expected_series == series_seen, expected_series - series_seen
             if unknown or errors:
                 raise RuntimeError(f"Unspecified fixture routes: {unknown}; browser errors: {errors}")
             expected_routes = set((name, endpoint) for name, item in types.items() for endpoint in item["compact"]
@@ -395,7 +425,7 @@ def main():
                 proc.kill()
             log.close()
             (out / "capture.json").write_text(json.dumps({"captures": summaries, "routes": sorted(seen),
-                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "batch": args.batch, "mobile_widget": args.mobile_widget, "widget": args.widget, "settings_widget": args.settings_widget}, ensure_ascii=False, indent=2))
+                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "batch": args.batch, "mobile_widget": args.mobile_widget, "widget": args.widget, "settings_widget": args.settings_widget, "peanut_series": args.peanut_series, "peanut_steps": sorted(series_seen)}, ensure_ascii=False, indent=2))
     print(f"Captured {len(summaries)} widget pictures in {out}")
 
 

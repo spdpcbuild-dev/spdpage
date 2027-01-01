@@ -89,7 +89,7 @@ async function setup() {
   createRoot(document.querySelector("#root")).render(
     <I18nextProvider i18n={i18next}>
       <SettingsProvider initialSettings={{}}>
-        <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color" } }}>
+        <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color", hostCharts: "live", hostsEvery: 2 } }}>
           <SWRConfig value={{ fetcher: (url) => fetch(url).then((response) => response.json()), dedupingInterval: 0, shouldRetryOnError: false, revalidateOnFocus: false, revalidateOnReconnect: false }}>
             <Revalidate />
             <main id="services"><ul className="fixture-group">{widgets.map((item) => <Card key={item.type} item={item} />)}</ul></main>

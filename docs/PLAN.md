@@ -697,3 +697,5 @@ Zrobione i opublikowane 29 grudnia 2026 o 22:34 pod tym samym numerem, `latest` 
 - **DEV image queue / kolejka obrazu:** newer dev commits cancel superseded in-progress development builds; beta/latest release concurrency and publication guards remain unchanged. / Nowszy commit dev anuluje zastąpioną budowę deweloperską; kolejka i zabezpieczenia publikacji beta/latest bez zmian.
 
 2027-01-02: Common native chart controls reuse hostCharts and hostsEvery for host, Netdata, PeaNUT, Kuma and Glances charts. Removed unsupported ambient temperature/humidity switches from PeaNUT; no fabricated history. / Wspólne ustawienia wykresów dla hostów, Netdata, PeaNUT, Kuma i Glances; usunięto dwie opcje otoczenia UPS.
+
+2027-01-02 00:33 CET: isolated widget-expansion-prep gallery verification: global live chart fixtures refreshed, FRITZ!Box clear transfer labels (EN/PL/DE/ES/FR/IT), local time-axis seconds and global clock preference, prepared gallery inventory (532 captures/56 widgets). / Wyłącznie gałąź przygotowawcza: odświeżona galeria wykresów, tłumaczenia FRITZ!Box, sekundy i format czasu na żywo, indeks galerii.

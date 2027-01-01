@@ -12,3 +12,11 @@ python3 scripts/widget-gallery.py --components --batch 4 --settings-widget netda
 # Netdata: galeria po poprawkach
 
 Osiem rzeczywistych renderów natywnych komponentów React (widget i ustawienia × EN/PL × jasny/ciemny) po wprowadzeniu globalnych ustawień wykresów, wykrywania hostów i szybkiego wyboru RX/TX. Cztery przykładowe hosty i wszystkie wartości pochodzą z fikcyjnych odpowiedzi testowych: bez danych użytkownika, adresów lub danych dostępowych. Test przechwytywania sprawdza wymagane zapytania, tłumaczenia nagłówków i brak błędów przeglądarki. Wykrywanie hostów z API pokrywają osobne testy fixture. Dopracowano także dwukolumnowe opcje i tłumaczenia typowych wymiarów CPU/RAM/dysku w przygotowywanej gałęzi. Witryna pozostaje bez zmian.
+
+## PeaNUT live mode / PeaNUT na żywo
+
+Four additional EN/PL × dark/light native captures use three separate fixture API reads at 0, 2 and 4 seconds; all four UPS charts are checked for three real observations. Seconds are visible in live axes, and no ambient options or simulated historical data were added. Source base `00ad27fdbb33efa95b196ba378925df3c9668db4` plus the shared-clock formatting and harness refresh in this update. / Cztery zrzuty EN/PL × jasny/ciemny, trzy odczyty fixture co 2 s, cztery wykresy. Oś czasu pokazuje sekundy; bez sztucznej historii i opcji otoczenia.
+
+```sh
+python3 scripts/widget-gallery.py --components --batch 3 --widget peanut --peanut-series . --out /tmp/peanut
+```

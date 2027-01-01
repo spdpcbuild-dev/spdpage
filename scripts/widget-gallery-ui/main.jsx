@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import i18next from "i18next";
 import { initReactI18next, I18nextProvider } from "react-i18next";
-import { SWRConfig } from "swr";
+import { SWRConfig, useSWRConfig } from "swr";
 import { AppearanceContext } from "spdpage/context";
 import { SettingsProvider } from "utils/contexts/settings";
 import BackupDetails from "spdpage/extended/backup-view";
@@ -78,8 +78,16 @@ const detail = { caddy: NetworkDetails, plex: Extended, jellyfin: Extended, immi
 
 globalThis.React = React;
 
+function RevalidateGallery() {
+  const { mutate } = useSWRConfig();
+  React.useEffect(() => {
+    window.advanceGallery = () => mutate((key) => typeof key === "string" && key.startsWith("/api/services/proxy?"));
+    return () => { delete window.advanceGallery; };
+  }, [mutate]);
+  return null;
+}
 async function setup() {
-  const { groups, types, language, mode, theme, settings } = await fetch("/gallery-fixture").then((r) => r.json());
+  const { groups, types, language, mode, theme, settings, peanut_series } = await fetch("/gallery-fixture").then((r) => r.json());
   const common = await fetch(`/locales/${language}/common.json`).then((r) => r.json());
   await i18next.use(initReactI18next).init({
     lng: language, fallbackLng: "en", defaultNS: "common", resources: { [language]: { common } },
@@ -133,8 +141,9 @@ async function setup() {
   createRoot(document.querySelector("#root")).render(
     <I18nextProvider i18n={i18next}>
       <SettingsProvider initialSettings={{}}>
-        <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color", hostCharts: "day", hostsEvery: 0 } }}>
-          <SWRConfig value={{ fetcher: (url) => fetch(url).then((r) => r.json()), dedupingInterval: 1000, shouldRetryOnError: false }}>
+        <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color", hostCharts: peanut_series ? "live" : "day", hostsEvery: peanut_series ? 2 : 0 } }}>
+          <SWRConfig value={{ fetcher: (url) => fetch(url).then((r) => r.json()), dedupingInterval: peanut_series ? 0 : 1000, shouldRetryOnError: false }}>
+            {peanut_series && <RevalidateGallery />}
             <main id="services">{Object.entries(groups).map(([group, names]) =>
               <ul className="fixture-group" key={group}>{names.map((name) => <Card key={name} name={name} group={group} widgetData={types[name]} />)}</ul>
             )}</main>

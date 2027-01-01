@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useChartPolicy } from "../chart-policy";
+import useClock from "../clock";
 import useText from "../text";
 
 import { chartPageSize, localNode, netdataPeriod, netdataText, selectedHosts, visibleChoices } from "./netdata";
@@ -29,6 +30,7 @@ export function historyPath(points, index, range) {
   return path.trim();
 }
 function Metric({ widget, choice, period, refresh, text, locale }) {
+  const hours = useClock();
   const [dimensionPage, setDimensionPage] = useState(0);
   const { data, error } = useNetdata(
     widget,
@@ -61,7 +63,11 @@ function Metric({ widget, choice, period, refresh, text, locale }) {
   const format = (v) =>
     Number.isFinite(v) ? new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(v) : "—";
   const time = (v) =>
-    new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(v * 1000));
+    new Intl.DateTimeFormat(locale, {
+      dateStyle: "short",
+      timeStyle: period <= 600 ? "medium" : "short",
+      ...hours,
+    }).format(new Date(v * 1000));
   return (
     <figure className="sp-netdata-chart">
       <figcaption title={data.id}>{metricName(data, locale)}</figcaption>
