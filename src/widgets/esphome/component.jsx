@@ -36,13 +36,38 @@ export default function Component({ service: configuredService }) {
   const offline = Object.entries(resultData).filter(([, v]) => v === false).length;
   const unknown = Object.entries(resultData).filter(([, v]) => v === null).length;
 
+  const validStatuses =
+    typeof resultData === "object" &&
+    !Array.isArray(resultData) &&
+    Object.values(resultData).every((status) => status === true || status === false || status === null);
+
   return (
     <Container service={service}>
-      <Block label="esphome.online" value={t("common.number", { value: online })} />
-      <Block label="esphome.offline" value={t("common.number", { value: offline })} />
-      <Block label="esphome.offline_alt" value={t("common.number", { value: notOnline })} />
-      <Block label="esphome.unknown" value={t("common.number", { value: unknown })} />
-      <Block label="esphome.total" value={t("common.number", { value: total })} />
+      <Block
+        label="esphome.online"
+        metricRaw={validStatuses ? online : null}
+        value={t("common.number", { value: online })}
+      />
+      <Block
+        label="esphome.offline"
+        metricRaw={validStatuses ? offline : null}
+        value={t("common.number", { value: offline })}
+      />
+      <Block
+        label="esphome.offline_alt"
+        metricRaw={validStatuses ? notOnline : null}
+        value={t("common.number", { value: notOnline })}
+      />
+      <Block
+        label="esphome.unknown"
+        metricRaw={validStatuses ? unknown : null}
+        value={t("common.number", { value: unknown })}
+      />
+      <Block
+        label="esphome.total"
+        metricRaw={validStatuses ? total : null}
+        value={t("common.number", { value: total })}
+      />
     </Container>
   );
 }

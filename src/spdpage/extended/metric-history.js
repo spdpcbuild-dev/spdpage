@@ -102,6 +102,18 @@ export const metricFields = {
     average: number,
     high: number,
   }),
+  autobrr: make("autobrr", { approvedPushes: number, rejectedPushes: number, filters: number, indexers: number }),
+  develancacheui: make("develancacheui", { cachehitbytes: bytes, cachemissbytes: bytes }),
+  downloadstation: make("downloadstation", torrentTotals),
+  fileflows: make("fileflows", { queue: number, processing: number, processed: number, failed: number }),
+  medusa: make("medusa", { wanted: number, queued: number, series: number }),
+  mylar: make("mylar", { series: number, issues: number, wanted: number }),
+  readarr: make("readarr", { wanted: number, queued: number, books: number }),
+  slskd: make("slskd", { downloads: number, uploads: number, sharedFiles: number }),
+  sportarr: make("sportarr", { wanted: number, queued: number, leagues: number }),
+  unmanic: make("unmanic", { active_workers: number, total_workers: number, records_total: number }),
+  esphome: make("esphome", { online: number, offline: number, offline_alt: number, unknown: number, total: number }),
+  octoprint: make("octoprint", { temp_tool: "celsius", temp_bed: "celsius", job_completion: percent }),
 };
 
 export const hasMetricHistory = (type) => Object.hasOwn(metricFields, type);

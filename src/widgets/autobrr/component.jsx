@@ -31,10 +31,26 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="autobrr.approvedPushes" value={t("common.number", { value: statsData.push_approved_count })} />
-      <Block label="autobrr.rejectedPushes" value={t("common.number", { value: statsData.push_rejected_count })} />
-      <Block label="autobrr.filters" value={t("common.number", { value: filtersData.length })} />
-      <Block label="autobrr.indexers" value={t("common.number", { value: indexersData.length })} />
+      <Block
+        label="autobrr.approvedPushes"
+        metricRaw={statsData.push_approved_count ?? null}
+        value={t("common.number", { value: statsData.push_approved_count })}
+      />
+      <Block
+        label="autobrr.rejectedPushes"
+        metricRaw={statsData.push_rejected_count ?? null}
+        value={t("common.number", { value: statsData.push_rejected_count })}
+      />
+      <Block
+        label="autobrr.filters"
+        metricRaw={Array.isArray(filtersData) ? filtersData.length : null}
+        value={t("common.number", { value: filtersData.length })}
+      />
+      <Block
+        label="autobrr.indexers"
+        metricRaw={Array.isArray(indexersData) ? indexersData.length : null}
+        value={t("common.number", { value: indexersData.length })}
+      />
     </Container>
   );
 }

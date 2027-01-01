@@ -42,9 +42,21 @@ export default function Component({ service: configuredService }) {
         label="slskd.updateStatus"
         value={appData.version?.isUpdateAvailable ? t("slskd.update_yes") : t("slskd.update_no")}
       />
-      <Block label="slskd.downloads" value={t("common.number", { value: downData.length ?? 0 })} />
-      <Block label="slskd.uploads" value={t("common.number", { value: upData.length ?? 0 })} />
-      <Block label="slskd.sharedFiles" value={t("common.number", { value: appData.shares?.files ?? 0 })} />
+      <Block
+        label="slskd.downloads"
+        metricRaw={Array.isArray(downData) ? downData.length : null}
+        value={t("common.number", { value: downData.length ?? 0 })}
+      />
+      <Block
+        label="slskd.uploads"
+        metricRaw={Array.isArray(upData) ? upData.length : null}
+        value={t("common.number", { value: upData.length ?? 0 })}
+      />
+      <Block
+        label="slskd.sharedFiles"
+        metricRaw={appData.shares?.files ?? null}
+        value={t("common.number", { value: appData.shares?.files ?? 0 })}
+      />
     </Container>
   );
 }

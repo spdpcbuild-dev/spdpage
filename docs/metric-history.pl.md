@@ -51,12 +51,30 @@ Ustaw `metricHistory: none`, aby wyłączyć wszystkie wykresy i zachować widok
 | Tdarr | zaoszczędzone miejsce |
 | JDownloader | całkowity i pozostały rozmiar pobierania, prędkość pobierania, liczba pobrań |
 | ruTorrent | aktywne torrenty, prędkość pobierania i wysyłania |
+| Syncthing | synchronizacja, połączeni partnerzy, błędy i miejsce |
+| Argo CD | aplikacje; zsynchronizowane, niezsynchronizowane i liczby stanów zdrowia |
+| Watchtower | liczba przeskanowanych, zaktualizowanych i błędnych kontenerów |
+| Zabbix | liczby wyzwalaczy według poziomu ważności |
+| Autobrr | zaakceptowane i odrzucone wysłania, liczby filtrów i indeksatorów |
+| DevelancacheUI | bajty trafień i chybień pamięci podręcznej |
+| Download Station | prędkości pobierania/wysyłania oraz liczby nieukończonych/ukończonych zadań |
+| FileFlows | pliki w kolejce, przetwarzane i przetworzone; liczba błędnych wyłącznie w API v2 |
+| Medusa | liczba przyszłych odcinków, odcinków w kolejce i aktywnych seriali |
+| Mylar | serie, wszystkie zeszyty i poszukiwane zeszyty |
+| Readarr | książki poszukiwane, w kolejce i dostępne |
+| slskd | liczby wpisów pobierania/wysyłania z API, udostępnione pliki |
+| Sportarr | liczby poszukiwanych, oczekujących i lig |
+| Unmanic | aktywni/wszyscy pracownicy i oczekujące rekordy z istniejącego zapytania |
+| ESPHome | urządzenia online, offline, poza online, nieznane i wszystkie |
+| OctoPrint | rzeczywiste temperatury narzędzia i stołu (°C), ukończenie wydruku (%) |
 
 ## Zakres i ograniczenia
 
-- Są to 93 pola wykresów dla 24 typów widgetów, bez zmian kompaktowych wartości i zapytań do usług. Istniejące dedykowane widoki rozszerzone (np. Netdata, PeaNUT i Uptime Kuma) działają niezależnie.
+- Są to 154 pola wykresów dla 40 typów widgetów, bez zmian zapytań do usług i układu kompaktowego. OctoPrint zachowuje teraz prawidłowy odczyt 0°C lub 0% zamiast traktować go jako brak danych. Istniejące dedykowane widoki rozszerzone (np. Netdata, PeaNUT i Uptime Kuma) działają niezależnie.
 - Wykresy pokazują wyłącznie skończone, jawnie liczbowe odczyty już dostarczone do widgetu. Sformatowane ciągi znaków, wartości logiczne, nieobsługiwane pola, identyfikatory kont i dane dostępowe nie są przekształcane w dane wykresu. Brak odczytu nie jest zastępowany zerem.
 - Tylko zaznaczony wykres zapisuje obserwowane zmiany wartości, maksymalnie 120 zmian lub znaczników niedostępności na pole. Powtórzenie identycznej wartości nie jest nową obserwacją. Czas oznacza moment obserwacji w przeglądarce, **nie** historyczny znacznik czasu z API. Wykres może rozpocząć się od jednego rzeczywistego punktu i ma przerwy w okresach niedostępności odczytów. Nie zastępuje bazy monitoringu z próbkowaniem czasu.
 - Historia pozostaje lokalna dla otwartego widoku rozszerzonego. Zamknięcie widoku, odświeżenie strony lub wyłączenie wykresu usuwa jego obserwacje. Pulpit i okno szczegółów są niezależne. Po zmianie ustawień połączenia z usługą otwórz widok ponownie, aby rozpocząć nową historię dla tego źródła.
 - Bez dodatkowego odpytywania, ciasteczek, pamięci lokalnej, zapisu na serwerze i rejestrowania przy zamkniętej stronie. Częstotliwość odświeżania pozostaje taka jak w kompaktowym widgecie. Jeśli opcja widgetu całkowicie pomija pole (np. opcjonalny odczyt dysku pfSense), włącz odpowiednie pole, aby otrzymać pomiary. FRITZ!Box wymaga włączonego przynajmniej jednego pola z danej grupy SOAP (np. odebrane bajty aktywują grupę transferu). Ścisłe, nieujemne liczby całkowite z protokołu SOAP są typowane przez istniejący proxy FRITZ!Box; ciągi znaków z liczbami z innych API celowo pozostają niedostępne.
 - Funkcja historii obserwowanych parametrów jest częścią SPDpage, a nie samodzielnego dodatku do Homepage.
+
+Dane z kolejki Unmanic mogą pojawić się jako pojedynczy punkt, ponieważ istniejący widget odczytuje tę kolejkę przy otwarciu widoku. W Download Station brak któregokolwiek składowego odczytu transferu lub rozmiaru nie jest zastępowany zerem. FileFlows v1 nie zgłasza liczby błędów; pole błędów pozostaje niedostępne.

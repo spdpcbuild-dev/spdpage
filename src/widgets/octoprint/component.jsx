@@ -29,7 +29,7 @@ export default function Component({ service }) {
   const tempTool = printerStats?.temperature?.tool0?.actual;
   const tempBed = printerStats?.temperature?.bed?.actual;
 
-  if (!printerStats || !state || !tempTool || !tempBed) {
+  if (!printerStats || !state || (!tempTool && tempTool !== 0) || (!tempBed && tempBed !== 0)) {
     return (
       <Container service={service}>
         <Block label="octoprint.printer_state" />
@@ -42,7 +42,7 @@ export default function Component({ service }) {
   if (printingStateFalgs.includes(state)) {
     const completion = jobStats?.progress?.completion;
 
-    if (!jobStats || !completion) {
+    if (!jobStats || (!completion && completion !== 0)) {
       return (
         <Container service={service}>
           <Block label="octoprint.printer_state" />
@@ -56,9 +56,21 @@ export default function Component({ service }) {
     return (
       <Container service={service}>
         <Block label="octoprint.printer_state" value={printerStats.state.text} />
-        <Block label="octoprint.temp_tool" value={`${printerStats.temperature.tool0.actual} °C`} />
-        <Block label="octoprint.temp_bed" value={`${printerStats.temperature.bed.actual} °C`} />
-        <Block label="octoprint.job_completion" value={`${completion.toFixed(2)}%`} />
+        <Block
+          label="octoprint.temp_tool"
+          metricRaw={tempTool ?? null}
+          value={`${printerStats.temperature.tool0.actual} °C`}
+        />
+        <Block
+          label="octoprint.temp_bed"
+          metricRaw={tempBed ?? null}
+          value={`${printerStats.temperature.bed.actual} °C`}
+        />
+        <Block
+          label="octoprint.job_completion"
+          metricRaw={Number.isFinite(completion) && completion >= 0 && completion <= 100 ? completion : null}
+          value={`${completion.toFixed(2)}%`}
+        />
       </Container>
     );
   }
@@ -66,8 +78,16 @@ export default function Component({ service }) {
   return (
     <Container service={service}>
       <Block label="octoprint.printer_state" value={printerStats.state.text} />
-      <Block label="octoprint.temp_tool" value={`${printerStats.temperature.tool0.actual} °C`} />
-      <Block label="octoprint.temp_bed" value={`${printerStats.temperature.bed.actual} °C`} />
+      <Block
+        label="octoprint.temp_tool"
+        metricRaw={tempTool ?? null}
+        value={`${printerStats.temperature.tool0.actual} °C`}
+      />
+      <Block
+        label="octoprint.temp_bed"
+        metricRaw={tempBed ?? null}
+        value={`${printerStats.temperature.bed.actual} °C`}
+      />
     </Container>
   );
 }

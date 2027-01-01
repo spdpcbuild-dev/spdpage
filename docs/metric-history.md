@@ -51,12 +51,30 @@ Set `metricHistory: none` to disable all charts while retaining the extended vie
 | Tdarr | saved storage |
 | JDownloader | total and remaining download size, download speed, download count |
 | ruTorrent | active torrents, download and upload rates |
+| Syncthing | completion, connected peers, errors and storage |
+| Argo CD | applications; synced, out-of-sync and health counts |
+| Watchtower | scanned, updated and failed container counts |
+| Zabbix | trigger counts by severity |
+| Autobrr | approved and rejected pushes, filter and indexer counts |
+| DevelancacheUI | cache hit and miss bytes |
+| Download Station | download/upload rates and incomplete/completed task counts |
+| FileFlows | queued, processing and processed files; failed count in API v2 only |
+| Medusa | future episode count, queued episodes, active series |
+| Mylar | series, total issues and wanted issues |
+| Readarr | wanted, queued and available books |
+| slskd | download/upload API entry counts, shared files |
+| Sportarr | wanted, queued and league counts |
+| Unmanic | active/total workers and pending records from the existing request |
+| ESPHome | online, offline, not-online, unknown and total devices |
+| OctoPrint | actual tool and bed temperatures (°C), job completion (%) |
 
 ## Scope and limitations
 
-- These are 93 chart fields for 24 widget types, with no change to the compact values or upstream queries. Existing dedicated extended views (for example Netdata, PeaNUT and Uptime Kuma) are independent.
+- These are 154 chart fields for 40 widget types, with no change to compact layout or upstream queries. OctoPrint now retains a valid 0°C or 0% reading rather than treating it as missing. Existing dedicated extended views (for example Netdata, PeaNUT and Uptime Kuma) are independent.
 - Charts show only finite, explicitly typed numeric measurements already supplied to the widget. Formatted strings, booleans, unsupported fields, account identifiers and credentials are not converted into chart data. Missing measurements are not replaced with zero.
 - Only a selected chart records observed value changes, with at most 120 retained changes or unavailable markers per field. Repeated identical values are not new observations. Time is the browser's observation time, **not** an upstream historical timestamp. The chart may start with a single actual point, and it breaks across missing readings. It is not a time-sampled monitoring database.
 - History is local to the mounted extended view. Closing the view, reloading the page, or turning off a chart discards that chart's observations. A dashboard and a details window are independent. If you change a service's connection settings, reopen the view to start a new history for that target.
 - No extra polling, cookies, local storage, server storage, or recording while the page is closed. Refresh frequency is the compact widget's existing behavior. If a widget option suppresses a field entirely (for example pfSense's optional disk reading), enable the corresponding widget field to obtain measurements. FRITZ!Box needs at least one enabled compact field in the corresponding SOAP group (for example received bytes activates the transfer group). Its existing proxy types only exact unsigned decimal SOAP readings; numeric strings from other providers remain unavailable by design.
 - The observed metric history feature is part of SPDpage, not the standalone Homepage widget add-on.
+
+Unmanic pending totals may appear as a single point because the existing widget reads its queue on mount. In Download Station, an absent constituent transfer or size reading is not substituted with zero. FileFlows v1 does not report failed counts; that chart remains unavailable.

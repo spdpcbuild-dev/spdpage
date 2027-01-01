@@ -128,34 +128,34 @@ Current `src/widgets/<type>/widget.js` static endpoint mappings (dynamic paths h
 
 | Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
 |---|---|---|---|---|
-| `autobrr` | C | approvedPushes, rejectedPushes, filters, indexers | `release/stats`, `filters`, `release/indexers` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `autobrr` | M | approvedPushes, rejectedPushes, filters, indexers | `release/stats`, `filters`, `release/indexers` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `bazarr` | S | missingEpisodes, missingMovies | `movies`, `episodes` | missing subtitle totals; request bounded wanted-title/language rows only after verifying unprojected response |
 | `deluge` | M | leech, download, seed, upload | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
-| `develancacheui` | C | cachehitbytes, cachemissbytes | `DownloadStats/GetTotalDownloadStats` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
-| `downloadstation` | C | leech, download, seed, upload | `list` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
-| `fileflows` | C | queue, processing, processed, time | `api/status`, `webhook/fenrus` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `develancacheui` | M | cachehitbytes, cachemissbytes | `DownloadStats/GetTotalDownloadStats` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `downloadstation` | M | leech, download, seed, upload | `list` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `fileflows` | M | queue, processing, processed, time | `api/status`, `webhook/fenrus` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `flood` | M | leech, download, seed, upload | `torrents` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `jackett` | S | configured, errored | `indexers` | indexer list and health/error status if present; never expose keys or tracker credentials |
 | `jdownloader` | M | downloadCount, downloadTotalBytes, downloadBytesRemaining, downloadSpeed | `/` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `lidarr` | E | wanted, missing, queued, artists | `artist`, `wanted/missing`, `queue/status`, `calendar` | Maintain, regress, and add fields only when source is verified. |
 | `maintainerr` | S | itemsHandled, episodesHandled, moviesHandled, showsHandled, seasonsHandled, reclaimable, movieReclaimable, showReclaimable, totalCapacity | — | handled/reclaimable totals; verify item and rule summary available read-only, no deletion/cleanup controls |
-| `medusa` | C | wanted, queued, series | `?cmd=shows.stats`, `?cmd=future` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
-| `mylar` | C | series, issues, wanted | `getIndex`, `seriesjsonListing`, `getWanted` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `medusa` | M | wanted, queued, series | `?cmd=shows.stats`, `?cmd=future` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `mylar` | M | series, issues, wanted | `getIndex`, `seriesjsonListing`, `getWanted` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `nzbget` | M | rate, remaining, downloaded | `status` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `prowlarr` | S | numberOfGrabs, numberOfQueries, numberOfFailGrabs, numberOfFailQueries | `indexer`, `indexerstats` | queries/grabs/failures; validate per-indexer statistics and bounded history without search terms |
 | `pyload` | M | speed, active, queue, total | `statusServer` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `qbittorrent` | E | leech, complete, seed, download, upload | `torrents/info` | Maintain, regress, and add fields only when source is verified. |
 | `qui` | M | leech, download, seed, upload, total, errored, ratio, freeSpace | `instances/{instance}/torrents?limit=1`, `torrents/cross-instance?limit=1` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `radarr` | E | wanted, missing, queued, movies | `movie`, `queue/status`, `queue/details`, `calendar` | Maintain, regress, and add fields only when source is verified. |
-| `readarr` | C | wanted, queued, books | `book`, `queue/status`, `wanted/missing`, `calendar` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `readarr` | M | wanted, queued, books | `book`, `queue/status`, `wanted/missing`, `calendar` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `rutorrent` | M | active, upload, download | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `sabnzbd` | C | rate, queue, timeleft | `queue` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
-| `slskd` | C | slskStatus, updateStatus, downloads, uploads, sharedFiles | `application`, `transfers/downloads`, `transfers/uploads` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `slskd` | M | slskStatus, updateStatus, downloads, uploads, sharedFiles | `application`, `transfers/downloads`, `transfers/uploads` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `sonarr` | E | wanted, missing, queued, series | `series`, `queue`, `wanted/missing`, `queue/details`, `calendar` | Maintain, regress, and add fields only when source is verified. |
-| `sportarr` | C | wanted, queued, leagues | `wanted/missing`, `queue`, `leagues` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `sportarr` | M | wanted, queued, leagues | `wanted/missing`, `queue`, `leagues` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `tdarr` | M | queue, processed, errored, saved | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 | `transmission` | M | leech, download, seed, upload | — | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
-| `unmanic` | C | active_workers, total_workers, records_total | `workers/status`, `pending/tasks` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
+| `unmanic` | M | active_workers, total_workers, records_total | `workers/status`, `pending/tasks` | Queue, progress, ETA, error/paused state, recent completions when returned; bounded list length and user opt-in for item titles. |
 
 #### Libraries, streams & media requests
 
@@ -193,13 +193,13 @@ Current `src/widgets/<type>/widget.js` static endpoint mappings (dynamic paths h
 
 | Widget | Status | Existing compact field keys | Existing static endpoints | Detail proposal / validation target |
 |---|---|---|---|---|
-| `esphome` | C | total, online, offline, offline_alt, unknown | — | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `esphome` | M | total, online, offline, offline_alt, unknown | — | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
 | `evcc` | M | pv_power, grid_power, home_power, charge_power | `state` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
 | `frigate` | C | cameras, uptime, version | — | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
 | `homeassistant` | S | people_home, lights_on, switches_on | — | domain/entity state summaries; explicit entity selection; no person tracking or control actions |
 | `homebridge` | C | updates, child_bridges | `/` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
 | `moonraker` | C | printer_state, print_status, print_progress, layers | `print_stats`, `display_status`, `webhooks` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
-| `octoprint` | C | printer_state, temp_tool, temp_bed, job_completion | `printer`, `job` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
+| `octoprint` | M | printer_state, temp_tool, temp_bed, job_completion | `printer`, `job` | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
 | `opendtu` | C | yieldDay, relativePower, absolutePower, limit | — | Device/state rows, live telemetry, alerts and sampled charts with timestamps; no remote switching or printer control. |
 | `spoolman` | U | — | `spool` | existing spool mapping; bounded remaining-weight/material rows where returned |
 
@@ -395,34 +395,34 @@ Jawne rejestracje rozszerzeń: `plex`, `jellyfin`, `emby`, `immich`, `photoprism
 
 | Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
 |---|---|---|---|---|
-| `autobrr` | C | approvedPushes, rejectedPushes, filters, indexers | `release/stats`, `filters`, `release/indexers` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `autobrr` | M | approvedPushes, rejectedPushes, filters, indexers | `release/stats`, `filters`, `release/indexers` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `bazarr` | S | missingEpisodes, missingMovies | `movies`, `episodes` | liczba braków napisów; ograniczona lista tytułów/języków dopiero po weryfikacji pełnej odpowiedzi |
 | `deluge` | M | leech, download, seed, upload | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
-| `develancacheui` | C | cachehitbytes, cachemissbytes | `DownloadStats/GetTotalDownloadStats` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
-| `downloadstation` | C | leech, download, seed, upload | `list` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
-| `fileflows` | C | queue, processing, processed, time | `api/status`, `webhook/fenrus` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `develancacheui` | M | cachehitbytes, cachemissbytes | `DownloadStats/GetTotalDownloadStats` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `downloadstation` | M | leech, download, seed, upload | `list` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `fileflows` | M | queue, processing, processed, time | `api/status`, `webhook/fenrus` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `flood` | M | leech, download, seed, upload | `torrents` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `jackett` | S | configured, errored | `indexers` | listę indekserów i status/błąd jeśli dostępny; bez kluczy i danych logowania trackerów |
 | `jdownloader` | M | downloadCount, downloadTotalBytes, downloadBytesRemaining, downloadSpeed | `/` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `lidarr` | E | wanted, missing, queued, artists | `artist`, `wanted/missing`, `queue/status`, `calendar` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
 | `maintainerr` | S | itemsHandled, episodesHandled, moviesHandled, showsHandled, seasonsHandled, reclaimable, movieReclaimable, showReclaimable, totalCapacity | — | liczniki przetworzenia/miejsca do odzyskania; zweryfikuj listę pozycji/reguł tylko do odczytu, bez usuwania |
-| `medusa` | C | wanted, queued, series | `?cmd=shows.stats`, `?cmd=future` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
-| `mylar` | C | series, issues, wanted | `getIndex`, `seriesjsonListing`, `getWanted` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `medusa` | M | wanted, queued, series | `?cmd=shows.stats`, `?cmd=future` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `mylar` | M | series, issues, wanted | `getIndex`, `seriesjsonListing`, `getWanted` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `nzbget` | M | rate, remaining, downloaded | `status` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `prowlarr` | S | numberOfGrabs, numberOfQueries, numberOfFailGrabs, numberOfFailQueries | `indexer`, `indexerstats` | zapytania/pobrania/błędy; zweryfikuj statystyki per indekser i ograniczoną historię bez fraz wyszukiwania |
 | `pyload` | M | speed, active, queue, total | `statusServer` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `qbittorrent` | E | leech, complete, seed, download, upload | `torrents/info` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
 | `qui` | M | leech, download, seed, upload, total, errored, ratio, freeSpace | `instances/{instance}/torrents?limit=1`, `torrents/cross-instance?limit=1` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `radarr` | E | wanted, missing, queued, movies | `movie`, `queue/status`, `queue/details`, `calendar` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
-| `readarr` | C | wanted, queued, books | `book`, `queue/status`, `wanted/missing`, `calendar` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `readarr` | M | wanted, queued, books | `book`, `queue/status`, `wanted/missing`, `calendar` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `rutorrent` | M | active, upload, download | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `sabnzbd` | C | rate, queue, timeleft | `queue` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
-| `slskd` | C | slskStatus, updateStatus, downloads, uploads, sharedFiles | `application`, `transfers/downloads`, `transfers/uploads` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `slskd` | M | slskStatus, updateStatus, downloads, uploads, sharedFiles | `application`, `transfers/downloads`, `transfers/uploads` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `sonarr` | E | wanted, missing, queued, series | `series`, `queue`, `wanted/missing`, `queue/details`, `calendar` | Utrzymanie i regresja; nowe pola dopiero po potwierdzeniu źródła. |
-| `sportarr` | C | wanted, queued, leagues | `wanted/missing`, `queue`, `leagues` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `sportarr` | M | wanted, queued, leagues | `wanted/missing`, `queue`, `leagues` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `tdarr` | M | queue, processed, errored, saved | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 | `transmission` | M | leech, download, seed, upload | — | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
-| `unmanic` | C | active_workers, total_workers, records_total | `workers/status`, `pending/tasks` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
+| `unmanic` | M | active_workers, total_workers, records_total | `workers/status`, `pending/tasks` | Kolejka, postęp, ETA, błędy/wstrzymanie, ostatnie ukończone jeśli dostępne; limit listy, tytuły opcjonalne. |
 
 #### Biblioteki, transmisje i zamówienia multimediów
 
@@ -460,13 +460,13 @@ Jawne rejestracje rozszerzeń: `plex`, `jellyfin`, `emby`, `immich`, `photoprism
 
 | Widget | Stan | Obecne klucze pól kompaktowych | Istniejące statyczne endpointy | Propozycja szczegółów / weryfikacja |
 |---|---|---|---|---|
-| `esphome` | C | total, online, offline, offline_alt, unknown | — | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `esphome` | M | total, online, offline, offline_alt, unknown | — | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
 | `evcc` | M | pv_power, grid_power, home_power, charge_power | `state` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
 | `frigate` | C | cameras, uptime, version | — | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
 | `homeassistant` | S | people_home, lights_on, switches_on | — | podsumowania stanów domen/encji; jawny wybór encji; bez śledzenia ludzi i sterowania |
 | `homebridge` | C | updates, child_bridges | `/` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
 | `moonraker` | C | printer_state, print_status, print_progress, layers | `print_stats`, `display_status`, `webhooks` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
-| `octoprint` | C | printer_state, temp_tool, temp_bed, job_completion | `printer`, `job` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
+| `octoprint` | M | printer_state, temp_tool, temp_bed, job_completion | `printer`, `job` | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
 | `opendtu` | C | yieldDay, relativePower, absolutePower, limit | — | Urządzenia/stany, bieżąca telemetria, alarmy i próbkowane wykresy ze znacznikami czasu; bez zdalnego przełączania i sterowania drukarką. |
 | `spoolman` | U | — | `spool` | istniejące mapowanie szpul; ograniczona lista masy/materiału jeśli dostępna |
 
@@ -580,3 +580,7 @@ Section edit control refinement: no surrounding frame or fill in the idle state;
 **PL:** Po odbiorze nowej partii odświeżyć galerię oraz istniejące [porównanie z Homepage](https://spdpcbuild-dev.github.io/spdpage/pl/homepage/) w EN i PL. Te same nieprywatne dane testowe dla zgodnej przypiętej wersji Homepage i odebranego SPDpage, prawdziwe zrzuty, porównywalny viewport/motyw, kompaktowy i rozszerzony wariant tam, gdzie ma sens; jasna adnotacja o danych testowych. Zaktualizować tabelę i liczniki na podstawie audytu, rozróżnić widgety wspólne, nowe, rzeczywiście rozszerzone i wykresy odczytów sesji. Opisać konfigurację GUI, zgodność YAML i niezależny wybór danych bez niepotwierdzonych twierdzeń o Homepage. Funkcje planowane na 1.1.1 nie są funkcjami wydanymi. Przed publikacją test EN/PL, jasny/ciemny, przełączanie, rzeczywiste zrzuty, linki i układ; zachować dotychczasowe zasady wydawnicze. Rozszerzyć istniejące `scripts/screenshots.py`, `website/build.mjs`, `website/text.mjs` i testy przeglądarkowe o automatyczne zrzuty per widget z fixture, zamiast ręcznie rysować każdą grafikę.
 
 **22:25 CET — shared configuration verified / Weryfikacja wspólnej konfiguracji:** 41 targeted regression tests + five representative standard-view editor cases (network, backup, media, numeric history and server widgets) passed; lint passed. The accepted dropdown and inline Save, separated always-accessible additional options, consistent Netdata/server controls and suppression of the preview for expanded cards apply to the preparation batch as well. / 41 testów regresji i pięć reprezentatywnych przypadków edytora w widoku standardowym (sieć, backup, multimedia, historia liczbowa, serwery) zaliczone; lint zaliczony. Zatwierdzona lista wyboru i „Zapisz”, wydzielone i zawsze dostępne dodatkowe opcje, wspólne kontrolki Netdata/serwerów i blokada podglądu przy rozszerzonym kaflu obowiązują też następną partię.
+
+**22:34 CET — download and automation charts / wykresy pobierania i automatyzacji:** 12 further catalog widgets (Autobrr, DevelancacheUI, Download Station, FileFlows, Medusa, Mylar, Readarr, slskd, Sportarr, Unmanic, ESPHome, OctoPrint) now expose independently selectable session charts using existing read results only; no additional API queries or invented historic data. 40 new fields (154 total, 39 catalog widgets and runtime Docker). 66 focused tests, 192 regression tests, ESLint all changed files passed. Real service acceptance remains open. / 12 kolejnych widgetów katalogowych, 40 nowych parametrów (łącznie 154, 39 widgetów katalogowych i Docker poza katalogiem). Wykresy korzystają wyłącznie z istniejących rzeczywistych odczytów, bez dodatkowych zapytań i sztucznej historii. 66 testów celowanych, 192 regresyjne oraz lint przeszły. Odbiór rzeczywistych usług otwarty.
+
+**Prepared tally / Stan przygotowań:** 59 catalogue extensions (20 specialist + 39 chart-based); 86/177 catalogue entries have existing or prepared extended views, not all live-tested. / 59 rozszerzeń przygotowanych (20 specjalistycznych + 39 wykresowych); 86/177 pozycji posiada istniejący lub przygotowany tryb rozszerzony, nie wszystkie sprawdzone na rzeczywistych usługach.

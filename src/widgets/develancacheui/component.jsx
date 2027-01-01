@@ -28,10 +28,12 @@ export default function Component({ service }) {
     <Container service={service}>
       <Block
         label="develancacheui.cachehitbytes"
+        metricRaw={downloadStatsData.totalCacheHitBytes ?? null}
         value={t("common.bytes", { value: downloadStatsData.totalCacheHitBytes })}
       />
       <Block
         label="develancacheui.cachemissbytes"
+        metricRaw={downloadStatsData.totalCacheMissBytes ?? null}
         value={t("common.bytes", { value: downloadStatsData.totalCacheMissBytes })}
       />
     </Container>

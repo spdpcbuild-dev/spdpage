@@ -32,9 +32,21 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="mylar.series" value={t("common.number", { value: seriesData.data.length })} />
-      <Block label="mylar.issues" value={t("common.number", { value: totalIssues })} />
-      <Block label="mylar.wanted" value={t("common.number", { value: wantedData.issues.length })} />
+      <Block
+        label="mylar.series"
+        metricRaw={Array.isArray(seriesData.data) ? seriesData.data.length : null}
+        value={t("common.number", { value: seriesData.data.length })}
+      />
+      <Block
+        label="mylar.issues"
+        metricRaw={issuesData.data.every((series) => Number.isFinite(series.totalIssues)) ? totalIssues : null}
+        value={t("common.number", { value: totalIssues })}
+      />
+      <Block
+        label="mylar.wanted"
+        metricRaw={Array.isArray(wantedData.issues) ? wantedData.issues.length : null}
+        value={t("common.number", { value: wantedData.issues.length })}
+      />
     </Container>
   );
 }

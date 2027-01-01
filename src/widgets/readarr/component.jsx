@@ -30,9 +30,21 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="readarr.wanted" value={t("common.number", { value: wantedData.totalRecords })} />
-      <Block label="readarr.queued" value={t("common.number", { value: queueData.totalCount })} />
-      <Block label="readarr.books" value={t("common.number", { value: booksData.have })} />
+      <Block
+        label="readarr.wanted"
+        metricRaw={wantedData.totalRecords ?? null}
+        value={t("common.number", { value: wantedData.totalRecords })}
+      />
+      <Block
+        label="readarr.queued"
+        metricRaw={queueData.totalCount ?? null}
+        value={t("common.number", { value: queueData.totalCount })}
+      />
+      <Block
+        label="readarr.books"
+        metricRaw={booksData.have ?? null}
+        value={t("common.number", { value: booksData.have })}
+      />
     </Container>
   );
 }

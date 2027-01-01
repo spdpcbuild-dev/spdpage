@@ -30,19 +30,47 @@ export default function Component({ service }) {
   if (version === 2) {
     return (
       <Container service={service}>
-        <Block label="fileflows.queue" value={t("common.number", { value: fileflowsData.Unprocessed })} />
-        <Block label="fileflows.processing" value={t("common.number", { value: fileflowsData.Processing })} />
-        <Block label="fileflows.processed" value={t("common.number", { value: fileflowsData.Processed })} />
-        <Block label="fileflows.failed" value={t("common.number", { value: fileflowsData.Failed })} />
+        <Block
+          label="fileflows.queue"
+          metricRaw={fileflowsData.Unprocessed ?? null}
+          value={t("common.number", { value: fileflowsData.Unprocessed })}
+        />
+        <Block
+          label="fileflows.processing"
+          metricRaw={fileflowsData.Processing ?? null}
+          value={t("common.number", { value: fileflowsData.Processing })}
+        />
+        <Block
+          label="fileflows.processed"
+          metricRaw={fileflowsData.Processed ?? null}
+          value={t("common.number", { value: fileflowsData.Processed })}
+        />
+        <Block
+          label="fileflows.failed"
+          metricRaw={fileflowsData.Failed ?? null}
+          value={t("common.number", { value: fileflowsData.Failed })}
+        />
       </Container>
     );
   }
 
   return (
     <Container service={service}>
-      <Block label="fileflows.queue" value={t("common.number", { value: fileflowsData.queue })} />
-      <Block label="fileflows.processing" value={t("common.number", { value: fileflowsData.processing })} />
-      <Block label="fileflows.processed" value={t("common.number", { value: fileflowsData.processed })} />
+      <Block
+        label="fileflows.queue"
+        metricRaw={fileflowsData.queue ?? null}
+        value={t("common.number", { value: fileflowsData.queue })}
+      />
+      <Block
+        label="fileflows.processing"
+        metricRaw={fileflowsData.processing ?? null}
+        value={t("common.number", { value: fileflowsData.processing })}
+      />
+      <Block
+        label="fileflows.processed"
+        metricRaw={fileflowsData.processed ?? null}
+        value={t("common.number", { value: fileflowsData.processed })}
+      />
       <Block label="fileflows.time" value={fileflowsData.time?.length ? fileflowsData.time : "0:00"} />
     </Container>
   );

@@ -14,8 +14,8 @@ import {
 
 describe("audited metric chart selection", () => {
   it("only enables listed, separately reviewed widgets, leaving existing extended widgets alone", () => {
-    expect(Object.keys(metricFields)).toHaveLength(28);
-    expect(Object.values(metricFields).reduce((sum, fields) => sum + Object.keys(fields).length, 0)).toBe(114);
+    expect(Object.keys(metricFields)).toHaveLength(40);
+    expect(Object.values(metricFields).reduce((sum, fields) => sum + Object.keys(fields).length, 0)).toBe(154);
     for (const type of Object.keys(metricFields)) {
       expect(hasExtended(type)).toBe(true);
       expect(extendedTypes).not.toContain(type);
