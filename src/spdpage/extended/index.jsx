@@ -161,6 +161,10 @@ export function inOrder(torrents, by) {
   return all.sort((a, b) => waits(a) - waits(b) || bySpeed(a, b) || byProgress(a, b));
 }
 
+// Preserve floor semantics, correcting tiny binary rounding errors for exact integer percentages.
+export const downloadPercent = (progress) =>
+  Number.isFinite(progress) ? Math.min(100, Math.max(0, Math.floor(progress * 100 + 1e-10))) : null;
+
 // The list is the one the widget reads anyway, so this asks nothing more.
 function Downloads({ widget }) {
   const text = useText();
@@ -192,7 +196,7 @@ function Downloads({ widget }) {
             .filter(Boolean)
             .join(" · "),
           progress: item.progress * 100,
-          detail: `${Math.floor(item.progress * 100)}%`,
+          detail: downloadPercent(item.progress) !== null ? `${downloadPercent(item.progress)}%` : undefined,
         }))}
       />
       <Rows
