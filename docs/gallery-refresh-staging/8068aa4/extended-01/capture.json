@@ -1,0 +1,1015 @@
+{
+  "captures": [
+    {
+      "file": "duplicati-en-dark.webp",
+      "size": [
+        664,
+        326
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJobs\n2 days ago\nLast Run\n10 hours ago\nNext Run\n0\nErrors\nBackup jobs\nDocuments\nRunning\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nStored: 28 GB\nArchive\nNotifications · Warnings: 1 · Notifications · Errors: 0\nStored: 92 GB\nPhotos\nNotifications · Warnings: 0 · Notifications · Errors: 0\nLast: 12/31/26, 10:00 PM",
+      "sha256": "733272110861176b546835200c3a02f2019a742a1b7e779a649599110abf15f0",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-en-dark.webp",
+      "size": [
+        664,
+        324
+      ],
+      "text": "Crowdsec\n\nFixture data\n\n4\nAlerts\n2\nBans\nAlerts in last 24h (up to 500)\nAlerts returned\n4\nSimulated alerts (returned)\n0\nEvents (returned alerts)\n18\nAlert scenarios (returned alerts)\ncrowdsecurity/ssh-bf\n3\ncrowdsecurity/http-probing\n1",
+      "sha256": "10168f01037c81ba23a470d8fdf82882219373ae01ac80ad574f166487da59c6",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-en-dark.webp",
+      "size": [
+        664,
+        423
+      ],
+      "text": "Cloudflare Tunnels\n\nFixture data\n\nHealthy\nStatus\n203.0.113.10\nOrigin IP\nTunnel summary (returned data)\nTunnel status\nHealthy\nConnectors returned\n1\nConnections returned\n2\nActive connections (returned)\n2\nPending reconnect (returned)\n0\nTunnel connections\nWAW\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM\nFRA\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM",
+      "sha256": "01b2630b6c9b76810da2f1fc82793253f258f1dd6044275bc0626119648db92a",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-en-dark.webp",
+      "size": [
+        664,
+        247
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory\nEnvironments\nEnvironment 1\nTotal: 12 · Running: 10 · Stopped: 2 · Paused: 0 · Updates: 3 · CPU: 7.5% · Memory: 42.2% · Images: 15 · Volumes: 9 · Networks: 5 · Stacks: 5 · Today: 21\nUp",
+      "sha256": "f1d4e623f46a3d794b5bacd73329d7a4a31f5aadbe92c315592b4fa8d7a96966",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "frigate-en-dark.webp",
+      "size": [
+        664,
+        482
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion\nInventory counts\nDetection FPS (aggregate)\n15.2 FPS\nService uptime\n1d\nVersion\n0.16.0\nDetectors\nDetector 1\nInference time: 12.5 ms · Temperature: 54 °C · CPU: 3.1% · Memory: 2.4%\nStorage sizes\nStorage device 1\nTotal: 214.7 GB · Used: 85.9 GB · Free: 128.8 GB\nGPU\nGPU 1\nGPU: 14.5% · Memory: 18.1%",
+      "sha256": "9b3062b05875f2aa110d0110cd52ed7c49a62797217195bf864dd21da5150333",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-en-dark.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\ntranscoding\n38 min\nRecently added\nS\nSample documentary\n22 hours ago\nS\nSample series\n1 day ago",
+      "sha256": "30dab1f56f0ecb57d58f46a74a20077c2254a23f31d79ffe83addb54b77fbcc7",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-en-dark.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Coin Market Cap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%\n1 hour\n0.12%\n24 hours\n1.25%\n7 days\n-2.40%\n30 days\n4.60%",
+      "sha256": "3e703d515a772345e7538a1af25419a9ee180e7496408d25c94d41737986d5a9",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ESPHome\n\nFixture data\n\n20\nOnline\n1\nOffline\n0\nUnknown\n21\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nOnline\n20\n15 – 20\n8:00:00 AM – 8:01:00 AM\nOffline\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM\nUnknown\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "335a360cb5f050d7177a6ca49bc969d3d3da966e7cb70e9ecdc398f171a0b36d",
+      "icon": "esphome",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "FreshRSS\n\nFixture data\n\n38\nUnread\n13\nSubscriptions\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n38\n38 – 52\n8:00:00 AM – 8:01:00 AM\nSubscriptions\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "21b57d322245d76c4ed61cc0f949d1d5233052f806c44fe56297711224d7078f",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Synology Disk Station\n\nFixture data\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n2 TiB\n2 TiB – 2 TiB\n8:00:00 AM – 8:01:00 AM\nCPU\n21%\n21% – 48%\n8:00:00 AM – 8:01:00 AM\nMEM\n56%\n54% – 59%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "7ef457a1a8578663a6961c3ab4fd8a5544793b1be4619bffde535a640e61e8e2",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Filebrowser\n\nFixture data\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n582 GB\n582 GB – 584 GB\n8:00:00 AM – 8:01:00 AM\nUsed\n418 GB\n416 GB – 418 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "33888fbc0c91905591ccc2461663a1d5915b7b1d3e75723ab9f5f7d3ea04ff2d",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "EVCC\n\nFixture data\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nProduction\n3,200 W\n3,200 W – 3,200 W\n8:01:00 AM – 8:01:00 AM\nGrid\n900 W\n900 W – 900 W\n8:01:00 AM – 8:01:00 AM\nConsumption\n1,300 W\n1,300 W – 1,300 W\n8:01:00 AM – 8:01:00 AM\nCharger\n2,800 W\n2,800 W – 2,800 W\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "f76bba6c1d635d4fb287fc9fbf01c45fd1d1740f6a81837c6313969811b5b8e9",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDownload\n2.2 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n32.00 MB/s\n32.00 MB/s – 32.00 MB/s\n8:01:00 AM – 8:01:00 AM\nUpload\n2.20 MB/s\n2.20 MB/s – 2.20 MB/s\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "c303e38e04221a3ea5a4f062b2adb9b40a8c38b73a277ec77440472f90e77324",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Synology Download Station\n\nFixture data\n\n1\nLeech\n12 MB/s\nDownload\n3\nSeed\n2 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n12.00 MB/s\n12.00 MB/s – 12.00 MB/s\n8:01:00 AM – 8:01:00 AM\nUpload\n1.80 MB/s\n1.80 MB/s – 1.80 MB/s\n8:01:00 AM – 8:01:00 AM\nLeech\n1\n1 – 1\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "2efa9d05dc84999a95b732ca73a038ebd063b66ac9d6c2b7686ef320758f9399",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "DeveLanCacheUI\n\nFixture data\n\n83.8 GB\nCache Hit Bytes\n27.9 GB\nCache Miss Bytes\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCache Hit Bytes\n83.75 GB\n83.75 GB – 83.75 GB\n8:01:00 AM – 8:01:00 AM\nCache Miss Bytes\n27.92 GB\n27.92 GB – 27.92 GB\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "20f399024048b6112a63f2a7f82c4ab47decde1cece07127d83a2bf93aa27df3",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Fileflows\n\nFixture data\n\n14\nQueue\n2\nProcessing\n178\nProcessed\n1\nFailed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nQueue\n14\n14 – 14\n8:01:00 AM – 8:01:00 AM\nProcessed\n178\n178 – 178\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "109a02fbe572c7c2048cce4fbdba98c80f4b58858406104cf159ff0e825224af",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Deluge\n\nFixture data\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n9.44 MB/s\n9.44 MB/s – 9.44 MB/s\n8:01:00 AM – 8:01:00 AM\nUpload\n1.16 MB/s\n1.16 MB/s – 1.16 MB/s\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "045fe543eb432c338b5176bec4298955d959d2254e8bb09cc8d58aa58060b318",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Flood\n\nFixture data\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n7.34 MB/s\n7.34 MB/s – 7.34 MB/s\n8:01:00 AM – 8:01:00 AM\nUpload\n1.10 MB/s\n1.10 MB/s – 1.10 MB/s\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "0cfc55afe7578dbb6b001bea1184205c1449df2aabf5a1575ca8229b988cf7b3",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "dispatcharr-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Dispatcharr\n\nFixture data\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n4\n4 – 4\n8:01:00 AM – 8:01:00 AM\nClients\n6\n6 – 6\n8:01:00 AM – 8:01:00 AM\nChannels\n40\n40 – 40\n8:01:00 AM – 8:01:00 AM\nAggregate stream bitrate\n14.00 Mbit/s\n14.00 Mbit/s – 14.00 Mbit/s\n8:01:00 AM – 8:01:00 AM",
+      "sha256": "c1b148c98c789ebcb68a5dda372ffca582f85072abe0678b95c524d1f86988eb",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-en-dark.webp",
+      "size": [
+        664,
+        384
+      ],
+      "text": "Dozzle\n\nFixture data\n\n24\nRunning\n2\nStopped\n1\nFailing\n3\nAvailable updates\nNeed a look\ndemo-web\nHost A\nstopped\nAvailable updates\ndemo-db\nHost A · db:1\n1 → 2\nBusiest now\ndemo-api\nHost B · RAM 512 MiB\nCPU 40%",
+      "sha256": "4a522367f791259fb6bd35e5dcf5a81d89470055ae6a0c550cd4c4067aad413a",
+      "icon": "dozzle",
+      "extendedSupported": true
+    },
+    {
+      "file": "duplicati-en-light.webp",
+      "size": [
+        664,
+        326
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJobs\n2 days ago\nLast Run\n10 hours ago\nNext Run\n0\nErrors\nBackup jobs\nDocuments\nRunning\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nStored: 28 GB\nArchive\nNotifications · Warnings: 1 · Notifications · Errors: 0\nStored: 92 GB\nPhotos\nNotifications · Warnings: 0 · Notifications · Errors: 0\nLast: 12/31/26, 10:00 PM",
+      "sha256": "45d5ff45395d0d30141709cd1e013e1c2db80d3fd170a9c4416652c89e42f6e0",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-en-light.webp",
+      "size": [
+        664,
+        324
+      ],
+      "text": "Crowdsec\n\nFixture data\n\n4\nAlerts\n2\nBans\nAlerts in last 24h (up to 500)\nAlerts returned\n4\nSimulated alerts (returned)\n0\nEvents (returned alerts)\n18\nAlert scenarios (returned alerts)\ncrowdsecurity/ssh-bf\n3\ncrowdsecurity/http-probing\n1",
+      "sha256": "848720f61c351210e04454b7bfc37ddbe0bdf0d3221bb0ab698f4f042019dea8",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-en-light.webp",
+      "size": [
+        664,
+        423
+      ],
+      "text": "Cloudflare Tunnels\n\nFixture data\n\nHealthy\nStatus\n203.0.113.10\nOrigin IP\nTunnel summary (returned data)\nTunnel status\nHealthy\nConnectors returned\n1\nConnections returned\n2\nActive connections (returned)\n2\nPending reconnect (returned)\n0\nTunnel connections\nWAW\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM\nFRA\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM",
+      "sha256": "aa20920a18b605362129530df44e54368c27f35f9a7309cfdc2616bb23bf70d6",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-en-light.webp",
+      "size": [
+        664,
+        247
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory\nEnvironments\nEnvironment 1\nTotal: 12 · Running: 10 · Stopped: 2 · Paused: 0 · Updates: 3 · CPU: 7.5% · Memory: 42.2% · Images: 15 · Volumes: 9 · Networks: 5 · Stacks: 5 · Today: 21\nUp",
+      "sha256": "1181238d838463ae3473065435717f8a74b4c34b9ec4f1938338509c179d95e8",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "frigate-en-light.webp",
+      "size": [
+        664,
+        482
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion\nInventory counts\nDetection FPS (aggregate)\n15.2 FPS\nService uptime\n1d\nVersion\n0.16.0\nDetectors\nDetector 1\nInference time: 12.5 ms · Temperature: 54 °C · CPU: 3.1% · Memory: 2.4%\nStorage sizes\nStorage device 1\nTotal: 214.7 GB · Used: 85.9 GB · Free: 128.8 GB\nGPU\nGPU 1\nGPU: 14.5% · Memory: 18.1%",
+      "sha256": "f153b4b1a4f60b1a1841775b4489eadec7a8af331fcc36d56fe4efa8bf3238d8",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-en-light.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\ntranscoding\n38 min\nRecently added\nS\nSample documentary\n22 hours ago\nS\nSample series\n1 day ago",
+      "sha256": "c430ff46c44794ae05e29e5c13f98d2867d35e14d7aad7bb93ebb362d003fab8",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-en-light.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Coin Market Cap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%\n1 hour\n0.12%\n24 hours\n1.25%\n7 days\n-2.40%\n30 days\n4.60%",
+      "sha256": "6bef7687f569cfba989c81d4f98132dc4b2e4b550cd2974be01da1fbdaf0b568",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ESPHome\n\nFixture data\n\n20\nOnline\n1\nOffline\n0\nUnknown\n21\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nOnline\n20\n15 – 20\n8:00:00 AM – 8:01:00 AM\nOffline\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM\nUnknown\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "720ec46c678f9cc06a0c01b8c02923256e42db45e56d50797ea7973c676b37d9",
+      "icon": "esphome",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "FreshRSS\n\nFixture data\n\n38\nUnread\n13\nSubscriptions\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n38\n38 – 52\n8:00:00 AM – 8:01:00 AM\nSubscriptions\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e7b42f4d86e718f2a7a95e20c127b14424a5cf1bc1fe8222dc5eec4646203b47",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Synology Disk Station\n\nFixture data\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n2 TiB\n2 TiB – 2 TiB\n8:00:00 AM – 8:01:00 AM\nCPU\n21%\n21% – 48%\n8:00:00 AM – 8:01:00 AM\nMEM\n56%\n54% – 59%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "515f2db074a15e82b1a53d7734ba67dfff8446b5d4e1efb0d8de3556a091c2b6",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Filebrowser\n\nFixture data\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n582 GB\n582 GB – 584 GB\n8:00:00 AM – 8:01:00 AM\nUsed\n418 GB\n416 GB – 418 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "8cd1247ca3001d8dd01aab4e5faf5773c9a8e575d29905d578b5285e04608030",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "EVCC\n\nFixture data\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nProduction\n3,200 W\n2,200 W – 3,200 W\n8:00:00 AM – 8:01:00 AM\nGrid\n900 W\n800 W – 1,000 W\n8:00:00 AM – 8:01:00 AM\nConsumption\n1,300 W\n1,000 W – 1,300 W\n8:00:00 AM – 8:01:00 AM\nCharger\n2,800 W\n2,000 W – 2,800 W\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "20b27cb29edbd4cacb413bf28feb85d04fef63b214548dc4c673a808cb4d8d1a",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDownload\n2.2 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n32.00 MB/s\n22.50 MB/s – 48.50 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n2.20 MB/s\n2.20 MB/s – 8.30 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "44bc483dee52e331c7d604e9a195b7604566ff542acaa980d75d592a8db8ce5e",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Synology Download Station\n\nFixture data\n\n1\nLeech\n12 MB/s\nDownload\n3\nSeed\n2 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n12.00 MB/s\n12.00 MB/s – 28.00 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.80 MB/s\n1.80 MB/s – 3.60 MB/s\n8:00:00 AM – 8:01:00 AM\nLeech\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "6a6a1b41ee8c060566d0d62d313a0177766ef46b9dbdc0120f1862262972bf11",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "DeveLanCacheUI\n\nFixture data\n\n83.8 GB\nCache Hit Bytes\n27.9 GB\nCache Miss Bytes\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCache Hit Bytes\n83.75 GB\n81.6 GB – 83.75 GB\n8:00:00 AM – 8:01:00 AM\nCache Miss Bytes\n27.92 GB\n25.77 GB – 27.92 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "c0d8979eb91b352072e47aa814c41793a783f58adeb44445c74769894da66c0a",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Fileflows\n\nFixture data\n\n14\nQueue\n2\nProcessing\n178\nProcessed\n1\nFailed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nQueue\n14\n14 – 16\n8:00:00 AM – 8:01:00 AM\nProcessed\n178\n176 – 178\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "5061718ab71930439c6eda0e6786ba0533cd3453f595c3947061309ee7e69edf",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Deluge\n\nFixture data\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n9.44 MB/s\n7.34 MB/s – 9.44 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.16 MB/s\n900.00 kB/s – 1.16 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "4d2293f462b77ec25309c87375add054f020ec244bd6178aed355fb9fdade19f",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Flood\n\nFixture data\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n7.34 MB/s\n5.24 MB/s – 7.34 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.10 MB/s\n1.00 MB/s – 1.10 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "25116af971dbfac45543597cc1d2e988da2dcc8d615300b26c515fcbfdc7f885",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "dispatcharr-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Dispatcharr\n\nFixture data\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nClients\n6\n3 – 6\n8:00:00 AM – 8:01:00 AM\nChannels\n40\n38 – 40\n8:00:00 AM – 8:01:00 AM\nAggregate stream bitrate\n14.00 Mbit/s\n7.00 Mbit/s – 14.00 Mbit/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "ec0b6e309a8dddaf41d4c5ef4d7b6448c1c21b929911e073f66abc229747550c",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-en-light.webp",
+      "size": [
+        664,
+        384
+      ],
+      "text": "Dozzle\n\nFixture data\n\n24\nRunning\n2\nStopped\n1\nFailing\n3\nAvailable updates\nNeed a look\ndemo-web\nHost A\nstopped\nAvailable updates\ndemo-db\nHost A · db:1\n1 → 2\nBusiest now\ndemo-api\nHost B · RAM 512 MiB\nCPU 40%",
+      "sha256": "db8b74fbc60e71ede6f564e796a94cf5c2be38b0e2f5c1c28852180c6e029ca3",
+      "icon": "dozzle",
+      "extendedSupported": true
+    },
+    {
+      "file": "duplicati-pl-dark.webp",
+      "size": [
+        664,
+        343
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n2 dni temu\nOstatnie uruchomienie\n10 godzin temu\nNastępne uruchomienie\n0\nBłędy\nZadania kopii\nDocuments\nW toku\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nZapisano: 28 GB\nArchive\nPowiadomienia · Ostrzeżenia: 1 · Powiadomienia · Błędy: 0\nZapisano: 92 GB\nPhotos\nPowiadomienia · Ostrzeżenia: 0 · Powiadomienia · Błędy: 0\nOstatnia: 31.12.2026, 22:00",
+      "sha256": "a1285330362ee26fc28c1a1de3ee142f158996d97308e8e9ddcae70272a9b279",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-pl-dark.webp",
+      "size": [
+        664,
+        324
+      ],
+      "text": "Crowdsec\n\nDane testowe\n\n4\nAlerty\n2\nBany\nAlerty z ostatnich 24 h (do 500)\nZwrócone alerty\n4\nSymulowane alerty (zwrócone)\n0\nZdarzenia (zwrócone alerty)\n18\nScenariusze alertów (zwrócone alerty)\ncrowdsecurity/ssh-bf\n3\ncrowdsecurity/http-probing\n1",
+      "sha256": "4e3c19d6eb8e8dfd30b9609d3df9a37d450768ce3bcb23bc57ded362e65d75fc",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-pl-dark.webp",
+      "size": [
+        664,
+        441
+      ],
+      "text": "Cloudflare Tunnels\n\nDane testowe\n\nHealthy\nStatus\n203.0.113.10\nIP Źródła\nPodsumowanie tunelu (zwrócone dane)\nStan tunelu\nPrawidłowe\nZwrócone konektory\n1\nZwrócone połączenia\n2\nAktywne połączenia (zwrócone)\n2\nOczekujące na ponowne połączenie (zwrócone)\n0\nPołączenia tunelu\nWAW\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00\nFRA\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00",
+      "sha256": "fadc69dffcabb856157eb60bca619a9311fd012952ac49ad7fd0e72a8364b152",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-pl-dark.webp",
+      "size": [
+        664,
+        264
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć\nŚrodowiska\nŚrodowisko 1\nŁącznie: 12 · Uruchomione: 10 · Zatrzymane: 2 · Wstrzymane: 0 · Aktualizacje: 3 · CPU: 7,5% · Pamięć: 42,2% · Obrazy: 15 · Wolumeny: 9 · Sieci: 5 · Stacki: 5 · Dzisiaj: 21\nDostępny",
+      "sha256": "79c0037892816e3607a97c9e38c5ee9c9d499cedd004a24bf0aaf73281daf9c1",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "frigate-pl-dark.webp",
+      "size": [
+        664,
+        482
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja\nLiczniki zasobów\nDetekcja FPS (łącznie)\n15,2 FPS\nCzas działania usługi\n1d\nWersja\n0.16.0\nDetektory\nDetektor 1\nCzas wnioskowania: 12,5 ms · Temperatura: 54 °C · CPU: 3,1% · Pamięć: 2,4%\nRozmiary danych\nNośnik danych 1\nŁącznie: 214,7 GB · Użyte: 85,9 GB · Wolne: 128,8 GB\nGPU\nGPU 1\nGPU: 14,5% · Pamięć: 18,1%",
+      "sha256": "e727cd7873e742edb3796024772e9110a2b0145eb1fb02bea4f8ad9d32a55637",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-pl-dark.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\ntranskodowanie\n38 min\nOstatnio dodane\nS\nSample documentary\n22 godziny temu\nS\nSample series\n1 dzień temu",
+      "sha256": "a17512bdb7d51f14a021d37b0ba317c4197a81cf81574b7e8a8c05845f31979e",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-pl-dark.webp",
+      "size": [
+        664,
+        148
+      ],
+      "text": "Coin Market Cap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%\n1 godzina\n0,12%\n24 godziny\n1,25%\n7 dni\n-2,40%\n30 dni\n4,60%",
+      "sha256": "d2e5ddf5c378e828b745ae90785fe5b08781318cd8b105c6f40fb446ad9499e6",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ESPHome\n\nDane testowe\n\n20\nDostępny\n1\nNiedostępny\n0\nNieznany\n21\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępny\n20\n15 – 20\n08:00:00 – 08:01:00\nNiedostępny\n1\n1 – 3\n08:00:00 – 08:01:00\nNieznany\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "6ed13d9c67a895abdb11c72f6761070e8993c6e8d25fac1e51f2eca6a236c034",
+      "icon": "esphome",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "FreshRSS\n\nDane testowe\n\n38\nNieprzeczytane\n13\nSubskrypcje\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n38\n38 – 52\n08:00:00 – 08:01:00\nSubskrypcje\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "sha256": "7ddb1482e9c74e5aec9582ce674d6c50a28a4c730c1b2bdd4727d4664d6c1a0d",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Synology Disk Station\n\nDane testowe\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n2 TiB\n2 TiB – 2 TiB\n08:00:00 – 08:01:00\nProcesor\n21%\n21% – 48%\n08:00:00 – 08:01:00\nRAM\n56%\n54% – 59%\n08:00:00 – 08:01:00",
+      "sha256": "6f15d4c2fa702eeb15b4e82525c959a2d975688a75975e115c7c85b14c3750d6",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Filebrowser\n\nDane testowe\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n582 GB\n582 GB – 584 GB\n08:00:00 – 08:01:00\nUżyte\n418 GB\n416 GB – 418 GB\n08:00:00 – 08:01:00",
+      "sha256": "03d9adf5d9360098917ad5b649d2539e5f8e260b3dcae7e5c7c9add62a17452f",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "EVCC\n\nDane testowe\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProdukcja\n3200 W\n2200 W – 3200 W\n08:00:00 – 08:01:00\nSiatka\n900 W\n800 W – 1000 W\n08:00:00 – 08:01:00\nZużycie\n1300 W\n1000 W – 1300 W\n08:00:00 – 08:01:00\nŁadowarka\n2800 W\n2000 W – 2800 W\n08:00:00 – 08:01:00",
+      "sha256": "0425f246e5947497ab3f90a75b017d09ef4a2253cd9379683e4ce9240992e7b6",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nPobieranie\n2,2 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n32,00 MB/s\n22,50 MB/s – 48,50 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n2,20 MB/s\n2,20 MB/s – 8,30 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "28b4137a030ffc22de0ccec2834cd9cac947569769b7108c068afc4067e95f98",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Synology Download Station\n\nDane testowe\n\n1\nPobierane\n12 MB/s\nPobieranie\n3\nUdostępnianie\n2 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n12,00 MB/s\n12,00 MB/s – 28,00 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,80 MB/s\n1,80 MB/s – 3,60 MB/s\n08:00:00 – 08:01:00\nPobierane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "b6cc40fb262d6d0f6630a4981b8455c1c1eb6d456b4c1f61864d9dd756eae8de",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "DeveLanCacheUI\n\nDane testowe\n\n83,8 GB\nTrafienia w cache'u\n27,9 GB\nStraty cache'u\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nTrafienia w cache'u\n83,75 GB\n81,6 GB – 83,75 GB\n08:00:00 – 08:01:00\nStraty cache'u\n27,92 GB\n25,77 GB – 27,92 GB\n08:00:00 – 08:01:00",
+      "sha256": "80878fd65c782bce6cf59477710d5df4e2d1e9b408864492cf4b95d7503cdff8",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Fileflows\n\nDane testowe\n\n14\nW kolejce\n2\nPrzetwarzane\n178\nPrzetworzone\n1\nNiepowodzenie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nW kolejce\n14\n14 – 16\n08:00:00 – 08:01:00\nPrzetworzone\n178\n176 – 178\n08:00:00 – 08:01:00",
+      "sha256": "37220fe4e8e06c5fc27c48ddc183bf125e947b18af92e73219e7a037d9d75824",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Deluge\n\nDane testowe\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n9,44 MB/s\n7,34 MB/s – 9,44 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,16 MB/s\n900,00 kB/s – 1,16 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "286cc3ab8449180a9e9f4f1fb481f58118a954852a5570109c5ed2b726f8cc27",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Flood\n\nDane testowe\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n7,34 MB/s\n5,24 MB/s – 7,34 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,10 MB/s\n1,00 MB/s – 1,10 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "0843921ac41fe154a3a147b9c1800e3733ea5973400147b1ab781c33b8be84a3",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "dispatcharr-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Dispatcharr\n\nDane testowe\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n4\n2 – 4\n08:00:00 – 08:01:00\nKlienci\n6\n3 – 6\n08:00:00 – 08:01:00\nKanały\n40\n38 – 40\n08:00:00 – 08:01:00\nŁączna przepływność strumieni\n14,00 Mbit/s\n7,00 Mbit/s – 14,00 Mbit/s\n08:00:00 – 08:01:00",
+      "sha256": "17759449e73d6a92a3762620f73c767a659419eb0a3641a64f167eb06e904c57",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-pl-dark.webp",
+      "size": [
+        664,
+        385
+      ],
+      "text": "Dozzle\n\nDane testowe\n\n24\nDziała\n2\nZatrzymane\n1\nNiesprawne\n3\nDostępne aktualizacje\nWymagają uwagi\ndemo-web\nHost A\nzatrzymany\nDostępne aktualizacje\ndemo-db\nHost A · db:1\n1 → 2\nNajbardziej zajęte\ndemo-api\nHost B · RAM 512 MiB\nCPU 40%",
+      "sha256": "64dcae24d9e4a2b4af42bf39386aac768a141c59c9a494633b4acedb74cbe0ba",
+      "icon": "dozzle",
+      "extendedSupported": true
+    },
+    {
+      "file": "duplicati-pl-light.webp",
+      "size": [
+        664,
+        343
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n2 dni temu\nOstatnie uruchomienie\n10 godzin temu\nNastępne uruchomienie\n0\nBłędy\nZadania kopii\nDocuments\nW toku\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nZapisano: 28 GB\nArchive\nPowiadomienia · Ostrzeżenia: 1 · Powiadomienia · Błędy: 0\nZapisano: 92 GB\nPhotos\nPowiadomienia · Ostrzeżenia: 0 · Powiadomienia · Błędy: 0\nOstatnia: 31.12.2026, 22:00",
+      "sha256": "df2bc86e247972f26104d9cdfa8d423e68c7a5cefa09f4709d849e547126bc85",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-pl-light.webp",
+      "size": [
+        664,
+        324
+      ],
+      "text": "Crowdsec\n\nDane testowe\n\n4\nAlerty\n2\nBany\nAlerty z ostatnich 24 h (do 500)\nZwrócone alerty\n4\nSymulowane alerty (zwrócone)\n0\nZdarzenia (zwrócone alerty)\n18\nScenariusze alertów (zwrócone alerty)\ncrowdsecurity/ssh-bf\n3\ncrowdsecurity/http-probing\n1",
+      "sha256": "d37a529ba38f16e10f1eb9cb033889204e49bff57cbdc6c498c63b5a6839e8ba",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-pl-light.webp",
+      "size": [
+        664,
+        441
+      ],
+      "text": "Cloudflare Tunnels\n\nDane testowe\n\nHealthy\nStatus\n203.0.113.10\nIP Źródła\nPodsumowanie tunelu (zwrócone dane)\nStan tunelu\nPrawidłowe\nZwrócone konektory\n1\nZwrócone połączenia\n2\nAktywne połączenia (zwrócone)\n2\nOczekujące na ponowne połączenie (zwrócone)\n0\nPołączenia tunelu\nWAW\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00\nFRA\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00",
+      "sha256": "a5c7983b7eba425648503a2ce864630ee0102d9502792d49719eb7803737790c",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-pl-light.webp",
+      "size": [
+        664,
+        264
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć\nŚrodowiska\nŚrodowisko 1\nŁącznie: 12 · Uruchomione: 10 · Zatrzymane: 2 · Wstrzymane: 0 · Aktualizacje: 3 · CPU: 7,5% · Pamięć: 42,2% · Obrazy: 15 · Wolumeny: 9 · Sieci: 5 · Stacki: 5 · Dzisiaj: 21\nDostępny",
+      "sha256": "11329618f8e40e7acdf6ebd2ac96640550180d1228de76313efb28ff41ac9e77",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "frigate-pl-light.webp",
+      "size": [
+        664,
+        482
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja\nLiczniki zasobów\nDetekcja FPS (łącznie)\n15,2 FPS\nCzas działania usługi\n1d\nWersja\n0.16.0\nDetektory\nDetektor 1\nCzas wnioskowania: 12,5 ms · Temperatura: 54 °C · CPU: 3,1% · Pamięć: 2,4%\nRozmiary danych\nNośnik danych 1\nŁącznie: 214,7 GB · Użyte: 85,9 GB · Wolne: 128,8 GB\nGPU\nGPU 1\nGPU: 14,5% · Pamięć: 18,1%",
+      "sha256": "3171cfc69519a2b1029c47752278a7ec2324a14f60a803f711b2ea255ed96dce",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-pl-light.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\ntranskodowanie\n38 min\nOstatnio dodane\nS\nSample documentary\n22 godziny temu\nS\nSample series\n1 dzień temu",
+      "sha256": "e70b2ea2aff7334cc40dc09be5fb4061d2c58ac8e9ee9dc815f48eaef46b8eb8",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-pl-light.webp",
+      "size": [
+        664,
+        148
+      ],
+      "text": "Coin Market Cap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%\n1 godzina\n0,12%\n24 godziny\n1,25%\n7 dni\n-2,40%\n30 dni\n4,60%",
+      "sha256": "8bdf7c37d41684423e7ae3c689d90c83cd0b673399562941bd7bbd78e646e389",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ESPHome\n\nDane testowe\n\n20\nDostępny\n1\nNiedostępny\n0\nNieznany\n21\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępny\n20\n15 – 20\n08:00:00 – 08:01:00\nNiedostępny\n1\n1 – 3\n08:00:00 – 08:01:00\nNieznany\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "9fb2a0ba81ae99d3699ce55d601a52f38e08f6bb3cc88f361ec8cca468d10ced",
+      "icon": "esphome",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "FreshRSS\n\nDane testowe\n\n38\nNieprzeczytane\n13\nSubskrypcje\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n38\n38 – 52\n08:00:00 – 08:01:00\nSubskrypcje\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "sha256": "767162be4cf685785fe99d9cb96062c915f42cc183565709ec8da90825861428",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Synology Disk Station\n\nDane testowe\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n2 TiB\n2 TiB – 2 TiB\n08:00:00 – 08:01:00\nProcesor\n21%\n21% – 48%\n08:00:00 – 08:01:00\nRAM\n56%\n54% – 59%\n08:00:00 – 08:01:00",
+      "sha256": "b18e80c76c2297f6dab158e9758b15a1e41400b8a232c098e7bf6f4dbe0f58a7",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Filebrowser\n\nDane testowe\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n582 GB\n582 GB – 584 GB\n08:00:00 – 08:01:00\nUżyte\n418 GB\n416 GB – 418 GB\n08:00:00 – 08:01:00",
+      "sha256": "4a36dc2cb960274174ec098dd11ca06df6de869b5be55bc97fab4d372bc235ea",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "EVCC\n\nDane testowe\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProdukcja\n3200 W\n2200 W – 3200 W\n08:00:00 – 08:01:00\nSiatka\n900 W\n800 W – 1000 W\n08:00:00 – 08:01:00\nZużycie\n1300 W\n1000 W – 1300 W\n08:00:00 – 08:01:00\nŁadowarka\n2800 W\n2000 W – 2800 W\n08:00:00 – 08:01:00",
+      "sha256": "52882ef5300cdba4a0fe947ac69a61df8f38b0febad377d644ccf5907887643e",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nPobieranie\n2,2 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n32,00 MB/s\n22,50 MB/s – 48,50 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n2,20 MB/s\n2,20 MB/s – 8,30 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "fdb64ef3ec6afae7d62cec3844a4b46af4be9d9b24ec88f5f277b298921b4dff",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Synology Download Station\n\nDane testowe\n\n1\nPobierane\n12 MB/s\nPobieranie\n3\nUdostępnianie\n2 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n12,00 MB/s\n12,00 MB/s – 28,00 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,80 MB/s\n1,80 MB/s – 3,60 MB/s\n08:00:00 – 08:01:00\nPobierane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "7541d307f0c451daa1f83ac3ce93f9cecdb30a2aa9611fc2874e1379409de66e",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "DeveLanCacheUI\n\nDane testowe\n\n83,8 GB\nTrafienia w cache'u\n27,9 GB\nStraty cache'u\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nTrafienia w cache'u\n83,75 GB\n81,6 GB – 83,75 GB\n08:00:00 – 08:01:00\nStraty cache'u\n27,92 GB\n25,77 GB – 27,92 GB\n08:00:00 – 08:01:00",
+      "sha256": "23d8092b808d673cb75103a7c5cab9d1ac2c7170a2fce8f335e0dd82e8be26b8",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Fileflows\n\nDane testowe\n\n14\nW kolejce\n2\nPrzetwarzane\n178\nPrzetworzone\n1\nNiepowodzenie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nW kolejce\n14\n14 – 16\n08:00:00 – 08:01:00\nPrzetworzone\n178\n176 – 178\n08:00:00 – 08:01:00",
+      "sha256": "97c0debb1343f1740bf5fded09cc01f2c8b03b97457d69d06f14f8211336ccdd",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Deluge\n\nDane testowe\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n9,44 MB/s\n7,34 MB/s – 9,44 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,16 MB/s\n900,00 kB/s – 1,16 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "5d83af66b7bf4f020e027d4b533a8c1533f4930138f94bbc7a8f4d31ab42f1a2",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Flood\n\nDane testowe\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n7,34 MB/s\n5,24 MB/s – 7,34 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,10 MB/s\n1,00 MB/s – 1,10 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "88e20067acde74eb2d0d32e0f52286e025622e521aa27a0d6a17b7d6cc9a6be4",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "dispatcharr-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Dispatcharr\n\nDane testowe\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n4\n2 – 4\n08:00:00 – 08:01:00\nKlienci\n6\n3 – 6\n08:00:00 – 08:01:00\nKanały\n40\n38 – 40\n08:00:00 – 08:01:00\nŁączna przepływność strumieni\n14,00 Mbit/s\n7,00 Mbit/s – 14,00 Mbit/s\n08:00:00 – 08:01:00",
+      "sha256": "7bfcca509a43d61d8b7b0842cac37ee87526174f3d87c12736f2e6fd5aacd677",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-pl-light.webp",
+      "size": [
+        664,
+        385
+      ],
+      "text": "Dozzle\n\nDane testowe\n\n24\nDziała\n2\nZatrzymane\n1\nNiesprawne\n3\nDostępne aktualizacje\nWymagają uwagi\ndemo-web\nHost A\nzatrzymany\nDostępne aktualizacje\ndemo-db\nHost A · db:1\n1 → 2\nNajbardziej zajęte\ndemo-api\nHost B · RAM 512 MiB\nCPU 40%",
+      "sha256": "02dcc6ba6f26051b7a596675954cb0eb2a8a365c7f667a9e6dd58d8cc0ded1cb",
+      "icon": "dozzle",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Cloudflare Tunnels",
+      "cfd_tunnel"
+    ],
+    [
+      "Cloudflare Tunnels",
+      "connections"
+    ],
+    [
+      "Cloudflare Tunnels",
+      "extended"
+    ],
+    [
+      "Coin Market Cap",
+      "v1/cryptocurrency/quotes/latest"
+    ],
+    [
+      "Crowdsec",
+      "alerts"
+    ],
+    [
+      "Crowdsec",
+      "bans"
+    ],
+    [
+      "Crowdsec",
+      "extended"
+    ],
+    [
+      "Deluge",
+      ""
+    ],
+    [
+      "DeveLanCacheUI",
+      "stats"
+    ],
+    [
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "Dockhand",
+      "dashboard/stats"
+    ],
+    [
+      "Dockhand",
+      "extended"
+    ],
+    [
+      "Dozzle",
+      "summary"
+    ],
+    [
+      "Duplicati",
+      ""
+    ],
+    [
+      "Duplicati",
+      "extended"
+    ],
+    [
+      "ESPHome",
+      ""
+    ],
+    [
+      "EVCC",
+      "state"
+    ],
+    [
+      "Emby",
+      "Count"
+    ],
+    [
+      "Emby",
+      "extended"
+    ],
+    [
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "Filebrowser",
+      "usage"
+    ],
+    [
+      "Fileflows",
+      "status_v2"
+    ],
+    [
+      "Flood",
+      "torrents"
+    ],
+    [
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "Frigate",
+      "extended"
+    ],
+    [
+      "Frigate",
+      "stats"
+    ],
+    [
+      "Synology Disk Station",
+      "system_info"
+    ],
+    [
+      "Synology Disk Station",
+      "system_storage"
+    ],
+    [
+      "Synology Disk Station",
+      "utilization"
+    ],
+    [
+      "Synology Download Station",
+      "list"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}

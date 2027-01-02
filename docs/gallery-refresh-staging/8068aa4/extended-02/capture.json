@@ -1,0 +1,1055 @@
+{
+  "captures": [
+    {
+      "file": "grafana-en-dark.webp",
+      "size": [
+        664,
+        418
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered\nInventory counts\nDashboards\n12\nData sources\n4\nAlert rules\n8\nAlert states\nActive\n1\nSuppressed\n2\nAlert list\nAlert 1\nStarted: 1/1/2027, 8:00:00 AM\nActive\nAlert 2\nSuppressed",
+      "sha256": "09578bf7474d413d27f3f27adfe4744dca30a1c4c6e04d02422a9439e7e703fa",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-en-dark.webp",
+      "size": [
+        664,
+        398
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSuccessful\n18\n18 – 18\n8:00:00 AM – 8:00:00 AM\nWarnings\n2\n2 – 2\n8:00:00 AM – 8:00:00 AM",
+      "sha256": "4f0ee209761bc662c5ba06d1474c81ea07b9d18c2b984b7614c976551c508794",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-en-dark.webp",
+      "size": [
+        664,
+        278
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNotifications\n2\nIssues\n1\nPull Requests\n3\nRepositories\nRepositories\ndemo/public-a\n1 day ago\nIssues: 2 · Pull requests: 1\ndemo/public-b\n2 days ago\nIssues: 0 · Pull requests: 0\nRepository activity\nVersion\n1.25.0\nLast repository update\n1 day ago",
+      "sha256": "93cb815f51ec00d92a863f2710607cfa20e1a83afd84e8e28acfd99c77dd83eb",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-en-dark.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage\nOn this day\n2024",
+      "sha256": "8df52d50658b4d4c6daedb122f8cf21ce6e8d52456ffec4762958fdd2fbb67d0",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-en-dark.webp",
+      "size": [
+        664,
+        243
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On\nSelected entity states\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "sha256": "dfdbeefe5c51f9ea4c52c504044bd6e2dc6fdff2d4ccdd41ee50765b516f492a",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    },
+    {
+      "file": "headscale-en-dark.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n22 hours ago\nLast Seen\nOnline\nStatus\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLast seen: 1/1/27, 10:00 AM\nOffline · Expires: 2/1/27, 12:00 AM · Approved routes: 0\nDevice 2\nLast seen: 1/1/27, 10:00 AM\nOnline · Expires: 2/1/27, 12:00 AM · Approved routes: 1",
+      "sha256": "51a9e0595f2a495227d159af40f76db9517dfb04ffcd0cdd0ac0d15eb0590de8",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-en-dark.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPublic IP\nMasovia\nRegion\nPoland\nCountry\nVPN and DNS services\nVPN\nRunning\nDNS service\nRunning\nVPN exit location\nCountry\nPoland\nRegion\nMasovia\nForwarded port count\nForwarded ports\n1",
+      "sha256": "a2e27dff14b21bda910e8bc87165ad11117299d42e503a8c704951293c109d58",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-en-dark.webp",
+      "size": [
+        664,
+        574
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges\nBridge and updates\nUp\n1\nBridge update pending\n0\nPlugin counts\nInstalled plugins\n6\nUpdates\n1\nReturned child bridges\nTotal\n3\nOK\n2\nPending\n0\nDown\n1\nUnknown\n0\nPairing counts\nPaired\n2\nUnpaired\n1\nUnknown\n0",
+      "sha256": "8f2d8a2b8a7c76cc6d8048dbb47fdce4141311c4cdf4ec8c953e664145520029",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-en-dark.webp",
+      "size": [
+        664,
+        563
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages\nApplications\nApplications\n3\nClients\nClients\n2\nReturned message page\nMessages\n5\nMore messages exist\nNo\nPriority counts (page)\nPriority\nPriority: 0 · Messages: 2\nPriority\nPriority: 5 · Messages: 3\nMessage activity (page)\nMessages in last 24h (page)\n2\nMessages in last 7d (page)\n5\nSending apps (page)\n3",
+      "sha256": "56829fb32943fb5b3543b7c2d2d534a22fe9384db093a7fe69d4579a583f768e",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-en-dark.webp",
+      "size": [
+        664,
+        638
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used\nCPU breakdown\nUser time\n16%\nSystem time\n6%\nI/O wait\n2%\nStolen CPU time\n0%\nMemory details\nTotal\n17.2 GB\nAvailable memory\n9.7 GB\nFree\n4.3 GB\nCached\n5.4 GB\nBuffers\n100 MB\nUsed\n7.5 GB\nUsage\n43.75%\nFilesystems\nFilesystem 1\nTotal: 536.9 GB · Used: 236.2 GB · Free: 300.6 GB · Usage: 44%\nNetwork throughput\nInterface 1\nReceive: 4 MB/s · Transmit: 1 MB/s",
+      "sha256": "cc9e8a5c38b7b66474738cd23a83c83a00233062c3a613b95529543f6b691f0f",
+      "icon": "glances",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-en-dark.webp",
+      "size": [
+        664,
+        214
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nConfigured\n1\nErrored\nIndexer details\nDemo indexer A\nNo reported error · Indexer type: public · Indexer language: en\nDemo indexer B\nReported error · Indexer type: private · Indexer language: pl",
+      "sha256": "1224d2c9df737f81921da427c46a61b80b24813a44e32cc83b783cf8d2f051bd",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitlab-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Gitlab\n\nFixture data\n\n9\nGroups\n96\nIssues\n16\nMerge Requests\n25\nProjects\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nProjects\n25\n23 – 25\n8:00:00 AM – 8:01:00 AM\nMerge Requests\n16\n14 – 16\n8:00:00 AM – 8:01:00 AM\nIssues\n96\n91 – 96\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "200d28c6ed14792609b327601dc36995380af1225dd4b85ca3b0139274fd4f5f",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "HDHomerun\n\nFixture data\n\n26\nChannels\n10\nHD\n94\nStrength\n97\nQuality\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nChannels\n26\n24 – 26\n8:00:00 AM – 8:01:00 AM\nHD\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "1b831840084494d36de4bbc02fb72a3745c98831f84eabea12a048d0357ea89e",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Homebox\n\nFixture data\n\n27\nItems\n6\nLocations\n8\nLabels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nItems\n27\n23 – 27\n8:00:00 AM – 8:01:00 AM\nLocations\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "9243f983b32cdf90b9accd160be990a4a12184aa46b759a518db7bd5b31a4e20",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Gatus\n\nFixture data\n\n4\nSites Up\n0\nSites Down\n75%\nUptime\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUptime\n75%\n75% – 91.7%\n8:00:00 AM – 8:01:00 AM\nSites Up\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nSites Down\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "dda6d9ba6461aa086023e4dcfa75791212b1e3be8c278b12bbbdf6922ec45eec",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Health checks\n\nFixture data\n\n10\nUp\n0\nDown\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUp\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nDown\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "00f769dc54704f790728ddec5c2ee44604dbb5c5e38956e5c23f28b355d1fa3a",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "GameDig\n\nFixture data\n\n10\nPlayers\n24\nMax players\n2\nBots\n34 ms\nPing\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlayers\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nPing\n34 ms\n28 ms – 34 ms\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "db9a81523d4bed5440b4357d93fae17594ba1069d5087ea69463910e879a2df9",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "JDownloader\n\nFixture data\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRemaining\n3.06 GB\n3.06 GB – 3.36 GB\n8:00:00 AM – 8:01:00 AM\nSpeed\n5.24 MB/s\n3.15 MB/s – 5.24 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "827d36bdba85b3aebbce0352257028d260665a22a83b942f9f344ed77a6e96d1",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ghostfolio\n\nFixture data\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nToday\n1.1%\n1.1% – 1.6%\n8:00:00 AM – 8:01:00 AM\nOne year\n7%\n7% – 7.5%\n8:00:00 AM – 8:01:00 AM\nAll time\n12.3%\n12.3% – 12.8%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "00d964b6b1e70351a41835a92c152cb45a634e010d92c153a26a979ea4fdda8c",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-en-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "GOG\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n133\nGames\n812\nHours played\n415\nAchievements\nRecently played\nDeep Rally\n1 h\nFriends\nA\nAda\nOnline",
+      "sha256": "13d8f4f91b774d8ffa8627a763ce53021e0024c0264eb5c3dde109a2a946fab6",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "grafana-en-light.webp",
+      "size": [
+        664,
+        418
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered\nInventory counts\nDashboards\n12\nData sources\n4\nAlert rules\n8\nAlert states\nActive\n1\nSuppressed\n2\nAlert list\nAlert 1\nStarted: 1/1/2027, 8:00:00 AM\nActive\nAlert 2\nSuppressed",
+      "sha256": "9729200b2391ad47f50ca7bf9de826d433f0d7fa4689a2b4069a68fb1c2a4c00",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-en-light.webp",
+      "size": [
+        664,
+        398
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSuccessful\n18\n18 – 18\n8:00:00 AM – 8:00:00 AM\nWarnings\n2\n2 – 2\n8:00:00 AM – 8:00:00 AM",
+      "sha256": "e58e9bc1b2f498157757d111659c486eb9c21ec5c84b20d74c6dc4940095dd12",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-en-light.webp",
+      "size": [
+        664,
+        278
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNotifications\n2\nIssues\n1\nPull Requests\n3\nRepositories\nRepositories\ndemo/public-a\n1 day ago\nIssues: 2 · Pull requests: 1\ndemo/public-b\n2 days ago\nIssues: 0 · Pull requests: 0\nRepository activity\nVersion\n1.25.0\nLast repository update\n1 day ago",
+      "sha256": "3711cdcc96870a4f1e4151369eab79101e8c0785f7c7f3fa63547db3da3a925f",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-en-light.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage\nOn this day\n2024",
+      "sha256": "a593b50f533e1f3f21a10e78cd46cfaf19bc832a857f92c1a3616b8d2c79af98",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-en-light.webp",
+      "size": [
+        664,
+        243
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On\nSelected entity states\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "sha256": "61faf68b214a9a40f001663d18a3d8157bd33909788d03884c2f9e0c28a4194d",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    },
+    {
+      "file": "headscale-en-light.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n22 hours ago\nLast Seen\nOnline\nStatus\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLast seen: 1/1/27, 10:00 AM\nOffline · Expires: 2/1/27, 12:00 AM · Approved routes: 0\nDevice 2\nLast seen: 1/1/27, 10:00 AM\nOnline · Expires: 2/1/27, 12:00 AM · Approved routes: 1",
+      "sha256": "773d7d24ccc18cddb3419ab6d44a25f6a38dd780db732d9e7bb396b745b6b9bf",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-en-light.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPublic IP\nMasovia\nRegion\nPoland\nCountry\nVPN and DNS services\nVPN\nRunning\nDNS service\nRunning\nVPN exit location\nCountry\nPoland\nRegion\nMasovia\nForwarded port count\nForwarded ports\n1",
+      "sha256": "d683ab525ee312209584b319e1e45ded7b6e6bd2b008676d4ccb3e3b0e8cffcd",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-en-light.webp",
+      "size": [
+        664,
+        574
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges\nBridge and updates\nUp\n1\nBridge update pending\n0\nPlugin counts\nInstalled plugins\n6\nUpdates\n1\nReturned child bridges\nTotal\n3\nOK\n2\nPending\n0\nDown\n1\nUnknown\n0\nPairing counts\nPaired\n2\nUnpaired\n1\nUnknown\n0",
+      "sha256": "aaf2182d176db41b8a470976a34f055e972177190430d96420658e8e65100927",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-en-light.webp",
+      "size": [
+        664,
+        563
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages\nApplications\nApplications\n3\nClients\nClients\n2\nReturned message page\nMessages\n5\nMore messages exist\nNo\nPriority counts (page)\nPriority\nPriority: 0 · Messages: 2\nPriority\nPriority: 5 · Messages: 3\nMessage activity (page)\nMessages in last 24h (page)\n2\nMessages in last 7d (page)\n5\nSending apps (page)\n3",
+      "sha256": "9269d5727ec30da0390b9dad348e1665afaa0449751a986f2a570bf64028dcb0",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-en-light.webp",
+      "size": [
+        664,
+        638
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used\nCPU breakdown\nUser time\n16%\nSystem time\n6%\nI/O wait\n2%\nStolen CPU time\n0%\nMemory details\nTotal\n17.2 GB\nAvailable memory\n9.7 GB\nFree\n4.3 GB\nCached\n5.4 GB\nBuffers\n100 MB\nUsed\n7.5 GB\nUsage\n43.75%\nFilesystems\nFilesystem 1\nTotal: 536.9 GB · Used: 236.2 GB · Free: 300.6 GB · Usage: 44%\nNetwork throughput\nInterface 1\nReceive: 4 MB/s · Transmit: 1 MB/s",
+      "sha256": "477bdc580ecbe6faf57cdc16665b2e2464308c50a0f38fff9af7af4dc62083a9",
+      "icon": "glances",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-en-light.webp",
+      "size": [
+        664,
+        214
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nConfigured\n1\nErrored\nIndexer details\nDemo indexer A\nNo reported error · Indexer type: public · Indexer language: en\nDemo indexer B\nReported error · Indexer type: private · Indexer language: pl",
+      "sha256": "5b90cb813c40856168721ac0ece07db3b83c7a95bee524de0deed952b333bee0",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitlab-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Gitlab\n\nFixture data\n\n9\nGroups\n96\nIssues\n16\nMerge Requests\n25\nProjects\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nProjects\n25\n23 – 25\n8:00:00 AM – 8:01:00 AM\nMerge Requests\n16\n14 – 16\n8:00:00 AM – 8:01:00 AM\nIssues\n96\n91 – 96\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0acdc3aa8443f1c7a378594d9bcca617fce16eeef287016ea64c52252cbd95d3",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "HDHomerun\n\nFixture data\n\n26\nChannels\n10\nHD\n94\nStrength\n97\nQuality\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nChannels\n26\n24 – 26\n8:00:00 AM – 8:00:30 AM\nHD\n10\n8 – 10\n8:00:00 AM – 8:00:30 AM",
+      "sha256": "e6d6396c4e367b76da9faff8757f932d4ab067da2f05657c456d235c5cce5d02",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Homebox\n\nFixture data\n\n27\nItems\n6\nLocations\n8\nLabels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nItems\n27\n23 – 27\n8:00:00 AM – 8:01:00 AM\nLocations\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "847e29bde38b75e010137fb26208624b03069fe5c3600a339774410006ffe783",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Gatus\n\nFixture data\n\n4\nSites Up\n0\nSites Down\n75%\nUptime\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUptime\n75%\n75% – 91.7%\n8:00:00 AM – 8:01:00 AM\nSites Up\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nSites Down\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "05fa222263009e2709d2de5cd77bc0574d0b82a9a681b4fc78b691bb3c5d3008",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Health checks\n\nFixture data\n\n10\nUp\n0\nDown\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUp\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nDown\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e2e5e2afca8f38550ac7bd598936871c9974040620f1ef945ae6b62d211b989f",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "GameDig\n\nFixture data\n\n10\nPlayers\n24\nMax players\n2\nBots\n34 ms\nPing\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlayers\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nPing\n34 ms\n28 ms – 34 ms\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "ce0837b98fb048950b0deb118b9b4cdaed39a07a9f6a0c6456e9397dc339a94e",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "JDownloader\n\nFixture data\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRemaining\n3.06 GB\n3.06 GB – 3.36 GB\n8:00:00 AM – 8:01:00 AM\nSpeed\n5.24 MB/s\n3.15 MB/s – 5.24 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "ce23e7d76d309a1bf9596396a15399955027c1ec87bfd0cfb2b42db4998c78b4",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ghostfolio\n\nFixture data\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nToday\n1.1%\n1.1% – 1.6%\n8:00:00 AM – 8:01:00 AM\nOne year\n7%\n7% – 7.5%\n8:00:00 AM – 8:01:00 AM\nAll time\n12.3%\n12.3% – 12.8%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "5f8304c28bed82a2e2b723b4e33869facd38204f50d86af50bcd066b99006e90",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-en-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "GOG\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n133\nGames\n812\nHours played\n415\nAchievements\nRecently played\nDeep Rally\n1 h\nFriends\nA\nAda\nOnline",
+      "sha256": "162847494dc2eaceaa6503455fa3c3685f071cfdd9f49b006c0fd8f30550f8ba",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "grafana-pl-dark.webp",
+      "size": [
+        664,
+        418
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty\nLiczniki zasobów\nPulpity\n12\nŹródła danych\n4\nReguły alertów\n8\nStany alertów\nAktywny\n1\nWyciszony\n2\nLista alertów\nAlert 1\nRozpoczęto: 1.01.2027, 08:00:00\nAktywny\nAlert 2\nWyciszony",
+      "sha256": "a0d24656703e4903c03a800007680abca7be9dadf11e655f560fe6db3b7fe72e",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-pl-dark.webp",
+      "size": [
+        664,
+        398
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUdane\n18\n18 – 18\n08:00:00 – 08:00:00\nOstrzeżenia\n2\n2 – 2\n08:00:00 – 08:00:00",
+      "sha256": "03583c71fcf6e1f64d9f8dc6c74803b3af55713e34d44271283d3711902a0fb3",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-pl-dark.webp",
+      "size": [
+        664,
+        299
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPowiadomienia\n2\nZgłoszenia\n1\nŻądania Pull\n3\nRepozytoria\nRepozytoria\ndemo/public-a\n1 dzień temu\nZgłoszenia: 2 · Pull requesty: 1\ndemo/public-b\n2 dni temu\nZgłoszenia: 0 · Pull requesty: 0\nAktywność repozytoriów\nWersja\n1.25.0\nOstatnia aktualizacja repozytorium\n1 dzień temu",
+      "sha256": "68cc7831528564818248fea0bfaf5e4a65f0df49ad0f2e437e5f1988ca82c00f",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-pl-dark.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć\nTego dnia\n2024",
+      "sha256": "a1d72926d033b0b900994570b070339e7d2cb78dfaacf081ba8d6f756cab2021",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-pl-dark.webp",
+      "size": [
+        664,
+        244
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone\nStany wybranych encji\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "sha256": "5adcc3b67cdc2b95fd929e0731f94c4717dd140f1838d5ae11c9d50790d27ed8",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    },
+    {
+      "file": "headscale-pl-dark.webp",
+      "size": [
+        664,
+        346
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n22 godziny temu\nOstatnio dostępny\nDostępny\nStatus\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nOstatnio widziany: 1.01.2027, 10:00\nOffline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 0\nUrządzenie 2\nOstatnio widziany: 1.01.2027, 10:00\nOnline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 1",
+      "sha256": "43ca03f8447c4afa296517a94144795cca3dfbe561b6c924191b0070d60f1f8a",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-pl-dark.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nAdres publiczny\nMasovia\nRegion\nPoland\nPaństwo\nUsługi VPN i DNS\nVPN\nUruchomione\nUsługa DNS\nUruchomione\nLokalizacja wyjścia VPN\nKraj\nPoland\nRegion\nMasovia\nLiczba przekazanych portów\nPrzekazane porty\n1",
+      "sha256": "c6e642031778c7e0dc15e602ca19f787ddf85626d06db83c1a6951706fdde1f0",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-pl-dark.webp",
+      "size": [
+        664,
+        593
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne\nMostek i aktualizacje\nDostępny\n1\nOczekująca aktualizacja mostka\n0\nLiczniki wtyczek\nZainstalowane wtyczki\n6\nAktualizacje\n1\nZwrócone mostki podrzędne\nŁącznie\n3\nOK\n2\nOczekujące\n0\nNiedostępny\n1\nNieznane\n0\nLiczniki parowania\nSparowane\n2\nNiesparowane\n1\nNieznane\n0",
+      "sha256": "a0084aa6a27cb4b4e690c9619ce73943f28f76e9dc9a2dfeee040765f2e05fd9",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-pl-dark.webp",
+      "size": [
+        664,
+        581
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości\nAplikacje\nAplikacje\n3\nKlienci\nKlienci\n2\nZwrócona strona wiadomości\nWiadomości\n5\nSą dalsze wiadomości\nNie\nLiczby wg priorytetu (strona)\nPriorytet\nPriorytet: 0 · Wiadomości: 2\nPriorytet\nPriorytet: 5 · Wiadomości: 3\nAktywność wiadomości (strona)\nWiadomości z 24 h (strona)\n2\nWiadomości z 7 dni (strona)\n5\nAplikacje wysyłające (strona)\n3",
+      "sha256": "d74189e58dc33cc75d0a6a8a9235a29ef1d0afb6ae5d1685c4d8ec6acaafdc17",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-pl-dark.webp",
+      "size": [
+        664,
+        639
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte\nSzczegóły CPU\nCzas użytkownika\n16%\nCzas systemowy\n6%\nOczekiwanie I/O\n2%\nCzas CPU przejęty przez hypervisor\n0%\nSzczegóły pamięci\nŁącznie\n17,2 GB\nDostępna pamięć\n9,7 GB\nWolne\n4,3 GB\nPamięć podręczna\n5,4 GB\nBufory\n100 MB\nUżyte\n7,5 GB\nUżycie\n43,75%\nSystemy plików\nSystem plików 1\nŁącznie: 536,9 GB · Użyte: 236,2 GB · Wolne: 300,6 GB · Użycie: 44%\nPrzepływność sieci\nInterfejs 1\nOdbieranie: 4 MB/s · Wysyłanie: 1 MB/s",
+      "sha256": "d827b06f235d0e624b555417819909483c8dca3ba9b7e5b9c491b9969f85908b",
+      "icon": "glances",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-pl-dark.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSkonfigurowane\n1\nZ błędami\nSzczegóły indeksatorów\nDemo indexer A\nBrak zgłoszonego błędu · Typ indeksatora: public · Język indeksatora: en\nDemo indexer B\nZgłoszony błąd · Typ indeksatora: private · Język indeksatora: pl",
+      "sha256": "6ca1bb1c8f7d94056c756d6c9831e27ae729dc7def6f8e64e3ba2f1e58c5f666",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitlab-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Gitlab\n\nDane testowe\n\n9\nGrupy\n96\nZgłoszenia\n16\nŻądania scaleń\n25\nProjekty\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProjekty\n25\n23 – 25\n08:00:00 – 08:01:00\nŻądania scaleń\n16\n14 – 16\n08:00:00 – 08:01:00\nZgłoszenia\n96\n91 – 96\n08:00:00 – 08:01:00",
+      "sha256": "1737d8e508d904ca5864e3544e6bb2f6b1b2d1c640e143dcd95c9089ff6c1878",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "HDHomerun\n\nDane testowe\n\n26\nKanały\n10\nHD\n94\nSiła sygnału\n97\nJakość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nKanały\n26\n24 – 26\n08:00:00 – 08:01:00\nHD\n10\n8 – 10\n08:00:00 – 08:01:00",
+      "sha256": "ec65708d1be228c651f7e13e7fda8d3fa1c03b0817afb1f21efad23f74d96bd1",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Homebox\n\nDane testowe\n\n27\nElementy\n6\nLokalizacje\n8\nEtykiety\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nElementy\n27\n23 – 27\n08:00:00 – 08:01:00\nLokalizacje\n6\n4 – 6\n08:00:00 – 08:01:00",
+      "sha256": "555733dbecaec9b1876742954564a1ee1ef3aeb8a3b613fcc61d4204711a246d",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Gatus\n\nDane testowe\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCzas działania\n75%\n75% – 91,7%\n08:00:00 – 08:01:00\nDziałające strony\n4\n2 – 4\n08:00:00 – 08:01:00\nNiedziałające strony\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "80726df48ae1fa27b15b2b6a9e26af5299d3b309ca4e42e452cb2adaabb99305",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Health checks\n\nDane testowe\n\n10\nDziała\n0\nNie działa\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n10\n8 – 10\n08:00:00 – 08:01:00\nNie działa\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "77dfd8acf6314aa535fcfc71c6bbbd5165a407a97120a7e411e8a6766dccfdec",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "GameDig\n\nDane testowe\n\n10\nGracze\n24\nMaksymalna ilość graczy\n2\nBoty\n34 ms\nPing\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nGracze\n10\n8 – 10\n08:00:00 – 08:01:00\nPing\n34 ms\n28 ms – 34 ms\n08:00:00 – 08:01:00",
+      "sha256": "30818400de4845f9f3ffc384eaf3c16be9b87424b24970b368391919ae6a6a50",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "JDownloader\n\nDane testowe\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPozostało\n3,06 GB\n3,06 GB – 3,36 GB\n08:00:00 – 08:01:00\nPrędkość\n5,24 MB/s\n3,15 MB/s – 5,24 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "090a4b52a19a0a776ff38a8aa3b5554a6c95eadf78a97f61bbef58a30c4bd69f",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ghostfolio\n\nDane testowe\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDzisiaj\n1,1%\n1,1% – 1,6%\n08:00:00 – 08:01:00\nRok\n7%\n7% – 7,5%\n08:00:00 – 08:01:00\nOd początku\n12,3%\n12,3% – 12,8%\n08:00:00 – 08:01:00",
+      "sha256": "dae5d9262991c757694c0a2b1501ffaf3ee030a31d9997e708fcc4c4e0f8bd44",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-pl-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "GOG\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n133\nGry\n812\nGodziny gry\n415\nOsiągnięcia\nOstatnio grane\nDeep Rally\n1 godz.\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "9d62ca1f1dcb24ceb609ef4fdbc350bcc6cedfc6b2bf3037bda02ee7bf7cda74",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "grafana-pl-light.webp",
+      "size": [
+        664,
+        418
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty\nLiczniki zasobów\nPulpity\n12\nŹródła danych\n4\nReguły alertów\n8\nStany alertów\nAktywny\n1\nWyciszony\n2\nLista alertów\nAlert 1\nRozpoczęto: 1.01.2027, 08:00:00\nAktywny\nAlert 2\nWyciszony",
+      "sha256": "7093a1eade1af88340699e73eff14ed4e50f898a907eecd6b77441ce30669783",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-pl-light.webp",
+      "size": [
+        664,
+        398
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUdane\n18\n18 – 18\n08:00:00 – 08:00:00\nOstrzeżenia\n2\n2 – 2\n08:00:00 – 08:00:00",
+      "sha256": "31bf18f741626938017d91d930e67d736a56b8aacab6899408245885bd0cef9c",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-pl-light.webp",
+      "size": [
+        664,
+        299
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPowiadomienia\n2\nZgłoszenia\n1\nŻądania Pull\n3\nRepozytoria\nRepozytoria\ndemo/public-a\n1 dzień temu\nZgłoszenia: 2 · Pull requesty: 1\ndemo/public-b\n2 dni temu\nZgłoszenia: 0 · Pull requesty: 0\nAktywność repozytoriów\nWersja\n1.25.0\nOstatnia aktualizacja repozytorium\n1 dzień temu",
+      "sha256": "429d3c8be72589f7358f1ae5374246f0bb7ac9d596c4734efb7a09f6d67c4e51",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-pl-light.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć\nTego dnia\n2024",
+      "sha256": "ac08ad2e9c5090161ee7273d710bd2e7b6e3bd17d041a4b00960323598cba30c",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-pl-light.webp",
+      "size": [
+        664,
+        244
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone\nStany wybranych encji\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "sha256": "e5a80a650e15e1af4b07ba413b3c7b52cab2b11f0f26e73990edad4a17bfb9a5",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    },
+    {
+      "file": "headscale-pl-light.webp",
+      "size": [
+        664,
+        346
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n22 godziny temu\nOstatnio dostępny\nDostępny\nStatus\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nOstatnio widziany: 1.01.2027, 10:00\nOffline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 0\nUrządzenie 2\nOstatnio widziany: 1.01.2027, 10:00\nOnline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 1",
+      "sha256": "46edae3d122d1c5bc12c01c4e5a9bdd969d3b07a7e0d388bcf4923c70a470fdf",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-pl-light.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nAdres publiczny\nMasovia\nRegion\nPoland\nPaństwo\nUsługi VPN i DNS\nVPN\nUruchomione\nUsługa DNS\nUruchomione\nLokalizacja wyjścia VPN\nKraj\nPoland\nRegion\nMasovia\nLiczba przekazanych portów\nPrzekazane porty\n1",
+      "sha256": "88caa8f0c769c353e0d4c21082f7756cdc1fe2aead44d4594b2788cecf88bb89",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-pl-light.webp",
+      "size": [
+        664,
+        593
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne\nMostek i aktualizacje\nDostępny\n1\nOczekująca aktualizacja mostka\n0\nLiczniki wtyczek\nZainstalowane wtyczki\n6\nAktualizacje\n1\nZwrócone mostki podrzędne\nŁącznie\n3\nOK\n2\nOczekujące\n0\nNiedostępny\n1\nNieznane\n0\nLiczniki parowania\nSparowane\n2\nNiesparowane\n1\nNieznane\n0",
+      "sha256": "4346f76c2f06a8847c7509785b03b6c6c47b9b77a7887a085b7a2cb70bf304df",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-pl-light.webp",
+      "size": [
+        664,
+        581
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości\nAplikacje\nAplikacje\n3\nKlienci\nKlienci\n2\nZwrócona strona wiadomości\nWiadomości\n5\nSą dalsze wiadomości\nNie\nLiczby wg priorytetu (strona)\nPriorytet\nPriorytet: 0 · Wiadomości: 2\nPriorytet\nPriorytet: 5 · Wiadomości: 3\nAktywność wiadomości (strona)\nWiadomości z 24 h (strona)\n2\nWiadomości z 7 dni (strona)\n5\nAplikacje wysyłające (strona)\n3",
+      "sha256": "29815a445d15b0a4515a62cb3f341e93246f7e82b0a65c557f6281d981037ffe",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-pl-light.webp",
+      "size": [
+        664,
+        639
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte\nSzczegóły CPU\nCzas użytkownika\n16%\nCzas systemowy\n6%\nOczekiwanie I/O\n2%\nCzas CPU przejęty przez hypervisor\n0%\nSzczegóły pamięci\nŁącznie\n17,2 GB\nDostępna pamięć\n9,7 GB\nWolne\n4,3 GB\nPamięć podręczna\n5,4 GB\nBufory\n100 MB\nUżyte\n7,5 GB\nUżycie\n43,75%\nSystemy plików\nSystem plików 1\nŁącznie: 536,9 GB · Użyte: 236,2 GB · Wolne: 300,6 GB · Użycie: 44%\nPrzepływność sieci\nInterfejs 1\nOdbieranie: 4 MB/s · Wysyłanie: 1 MB/s",
+      "sha256": "124bcfe7fdcd2cb0dbf04c637a7f8be88cb0bed7a8e809d14aa7050949860bb8",
+      "icon": "glances",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-pl-light.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSkonfigurowane\n1\nZ błędami\nSzczegóły indeksatorów\nDemo indexer A\nBrak zgłoszonego błędu · Typ indeksatora: public · Język indeksatora: en\nDemo indexer B\nZgłoszony błąd · Typ indeksatora: private · Język indeksatora: pl",
+      "sha256": "c721846fb568573773b87a4927f4d2945a88b2a904a4e35468aaa2a2412178c3",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitlab-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Gitlab\n\nDane testowe\n\n9\nGrupy\n96\nZgłoszenia\n16\nŻądania scaleń\n25\nProjekty\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProjekty\n25\n23 – 25\n08:00:00 – 08:01:00\nŻądania scaleń\n16\n14 – 16\n08:00:00 – 08:01:00\nZgłoszenia\n96\n91 – 96\n08:00:00 – 08:01:00",
+      "sha256": "be7c5866c456c7bad69039fbe2730b0d672c73bf93da39b5c5cdd44108d5613f",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "HDHomerun\n\nDane testowe\n\n26\nKanały\n10\nHD\n94\nSiła sygnału\n97\nJakość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nKanały\n26\n24 – 26\n08:00:00 – 08:01:00\nHD\n10\n8 – 10\n08:00:00 – 08:01:00",
+      "sha256": "5578e76be728a873815c030d99ac5f133d60cbf9636c7f9954fd3d0bf651b611",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Homebox\n\nDane testowe\n\n27\nElementy\n6\nLokalizacje\n8\nEtykiety\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nElementy\n27\n23 – 27\n08:00:00 – 08:01:00\nLokalizacje\n6\n4 – 6\n08:00:00 – 08:01:00",
+      "sha256": "4e8d291daa39f6e4e4522e80fc628a5e21d74d516b9074e19d8fd3e896ea24a7",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Gatus\n\nDane testowe\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCzas działania\n75%\n75% – 91,7%\n08:00:00 – 08:01:00\nDziałające strony\n4\n2 – 4\n08:00:00 – 08:01:00\nNiedziałające strony\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "fe107ff2858fccf24b3d480419e3e44409da7fe5ffaedbf0c4b3d0fb5267cf65",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Health checks\n\nDane testowe\n\n10\nDziała\n0\nNie działa\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n10\n8 – 10\n08:00:00 – 08:01:00\nNie działa\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "ae56452c73a4d665710045d4b122210927a94c8ea66ae898b5cd7d97140b86d7",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "GameDig\n\nDane testowe\n\n10\nGracze\n24\nMaksymalna ilość graczy\n2\nBoty\n34 ms\nPing\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nGracze\n10\n8 – 10\n08:00:00 – 08:01:00\nPing\n34 ms\n28 ms – 34 ms\n08:00:00 – 08:01:00",
+      "sha256": "f60c376c616c63e8e377d00fddcf377af0baa675c090c58fbbc839722900cbdb",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "JDownloader\n\nDane testowe\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPozostało\n3,06 GB\n3,06 GB – 3,36 GB\n08:00:00 – 08:01:00\nPrędkość\n5,24 MB/s\n3,15 MB/s – 5,24 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "50c1f1d1d7326d99aeade51413175998e9d5fe4f5d31186ccc3e5803bc9d0380",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ghostfolio\n\nDane testowe\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDzisiaj\n1,1%\n1,1% – 1,6%\n08:00:00 – 08:01:00\nRok\n7%\n7% – 7,5%\n08:00:00 – 08:01:00\nOd początku\n12,3%\n12,3% – 12,8%\n08:00:00 – 08:01:00",
+      "sha256": "37934ae6254591b72ff70d9d1791c9f498fef2b9239c66d71ac3d14f40fc21e5",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-pl-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "GOG\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n133\nGry\n812\nGodziny gry\n415\nOsiągnięcia\nOstatnio grane\nDeep Rally\n1 godz.\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "a902da67884afeac26068093b5a9b244358e08d4b8464685ebb3e38cae2d2ad6",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "GOG",
+      "summary"
+    ],
+    [
+      "GameDig",
+      "status"
+    ],
+    [
+      "Gatus",
+      "status"
+    ],
+    [
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "Gitea",
+      "extended"
+    ],
+    [
+      "Gitea",
+      "issues"
+    ],
+    [
+      "Gitea",
+      "notifications"
+    ],
+    [
+      "Gitea",
+      "pulls"
+    ],
+    [
+      "Gitea",
+      "repositories"
+    ],
+    [
+      "Gitlab",
+      "counts"
+    ],
+    [
+      "Glances",
+      "3/cpu"
+    ],
+    [
+      "Glances",
+      "3/quicklook"
+    ],
+    [
+      "Glances",
+      "extended"
+    ],
+    [
+      "Gluetun",
+      "extended"
+    ],
+    [
+      "Gluetun",
+      "ip"
+    ],
+    [
+      "Gotify",
+      "application"
+    ],
+    [
+      "Gotify",
+      "client"
+    ],
+    [
+      "Gotify",
+      "extended"
+    ],
+    [
+      "Gotify",
+      "message"
+    ],
+    [
+      "Grafana",
+      "extended"
+    ],
+    [
+      "Grafana",
+      "grafana"
+    ],
+    [
+      "Grafana",
+      "stats"
+    ],
+    [
+      "HBM (HomeLab Backup Manager)",
+      "summary"
+    ],
+    [
+      "HDHomerun",
+      "lineup"
+    ],
+    [
+      "HDHomerun",
+      "status"
+    ],
+    [
+      "Headscale",
+      "extended"
+    ],
+    [
+      "Headscale",
+      "node"
+    ],
+    [
+      "Health checks",
+      "checks"
+    ],
+    [
+      "Home Assistant",
+      ""
+    ],
+    [
+      "Home Assistant",
+      "extended"
+    ],
+    [
+      "Homebox",
+      ""
+    ],
+    [
+      "Homebridge",
+      "extended"
+    ],
+    [
+      "Homebridge",
+      "info"
+    ],
+    [
+      "Immich",
+      "extended"
+    ],
+    [
+      "Immich",
+      "statistics_v2"
+    ],
+    [
+      "Immich",
+      "version_v2"
+    ],
+    [
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "Jackett",
+      "extended"
+    ],
+    [
+      "Jackett",
+      "indexers"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}
