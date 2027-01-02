@@ -10,6 +10,7 @@ import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
 import { displayOrder } from "spdpage/order";
+import { sectionDisplay, sectionDisplayOptions } from "spdpage/section-display";
 import { close, historyEntries, open, readRaw, revision, structured, writeFiles } from "spdpage/server/config-files";
 import { EditError, parse, print, protect, unprotect } from "spdpage/server/yaml-text";
 import options from "spdpage/widget-options.json";
@@ -233,7 +234,9 @@ export function overview() {
   try {
     const settings = parse(open("settings.yaml").text);
     const values = settings.toJS();
-    result.general = split(isObject(values) ? decode(values) : {}, generalFields).main;
+    const source = isObject(values) ? decode(values) : {};
+    result.general = split(source, generalFields).main;
+    result.general.sectionDisplay = sectionDisplay(source);
     const layout = layoutMap(settings, false);
     layout?.items.forEach((pair) => {
       const name = unprotect(String(pair.key?.value ?? pair.key));
@@ -598,8 +601,25 @@ function editSettings(document, change) {
     if (document.contents === null) document.contents = new YAMLMap();
     if (!isMap(document.contents)) throw new EditError("shape");
     const before = decode(document.toJS());
+    if ("sectionDisplay" in change.values) {
+      const mode = change.values.sectionDisplay;
+      if (!sectionDisplayOptions.includes(mode)) throw new EditError("shape");
+      if (mode !== sectionDisplay(before)) {
+        const flags = { disableCollapse: mode === "expanded", hideSectionSwitches: mode === "headers" };
+        // Do not add a false setting where it was absent; keep existing keys/comments when updating.
+        Object.entries(flags).forEach(([name, value]) => {
+          if (before[name] !== value && (value || before[name] !== undefined)) document.set(name, value);
+        });
+      }
+    } else if (typeof change.values.disableCollapse === "string") {
+      // Compatibility with a page still open from an earlier version of SPDpage.
+      const value = change.values.disableCollapse.trim();
+      if (value === "") document.delete("disableCollapse");
+      else if (value === "true" || value === "false") document.set("disableCollapse", value === "true");
+      else throw new EditError("shape");
+    }
     generalFields
-      .filter(({ name }) => typeof change.values[name] === "string")
+      .filter(({ name }) => name !== "sectionDisplay" && typeof change.values[name] === "string")
       .forEach(({ name, kind }) => {
         const value = change.values[name].trim();
         const path = name.split(".");

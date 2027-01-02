@@ -27,6 +27,73 @@ def port():
         return sock.getsockname()[1]
 
 
+def verify_group_rows(rows, menu=False):
+    """Fixed positions are independent of group name length and expansion state."""
+    order_selector = ".sp-menu-group-order" if menu else ".sp-group-order"
+    name_selector = ".sp-menu-group-label" if menu else ".sp-group-name"
+    controls_at_right = []
+    for row in rows.all():
+        bounds = row.bounding_box()
+        name = row.locator(name_selector).bounding_box()
+        order = row.locator(order_selector).bounding_box()
+        counter = row.locator(".sp-group-count")
+        count = counter.bounding_box()
+        assert name["x"] + name["width"] <= order["x"] + 1
+        assert order["x"] + order["width"] <= count["x"] + 1
+        assert bounds["x"] + bounds["width"] - count["x"] - count["width"] <= 12
+        assert counter.evaluate("node => getComputedStyle(node, '::before').width === '1px'")
+        assert row.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+        assert abs(bounds["y"] + bounds["height"] / 2 - order["y"] - order["height"] / 2) <= 2
+        arrows = row.locator(order_selector + " > button.sp-icon-button").all()
+        arrow_boxes = [button.bounding_box() for button in arrows]
+        assert len(arrow_boxes) == 2 and abs(arrow_boxes[0]["y"] - arrow_boxes[1]["y"]) <= 1
+        assert abs(arrow_boxes[0]["x"] + arrow_boxes[0]["width"] - arrow_boxes[1]["x"]) <= 1
+        positions = [box["x"] - bounds["x"] for box in arrow_boxes] + [count["x"] - bounds["x"]]
+        if not menu:
+            edit = row.locator(".sp-group-edit").bounding_box()
+            assert edit["x"] + edit["width"] <= arrow_boxes[0]["x"] + 1
+            positions.append(edit["x"] - bounds["x"])
+        controls_at_right.append(positions)
+    for positions in controls_at_right[1:]:
+        assert all(abs(a - b) <= 1 for a, b in zip(controls_at_right[0], positions))
+
+
+def verify_editor_docking(page, panel):
+    """Drag the real editor through floating, left and right docks; preview and final width agree."""
+    def dock_width():
+        return panel.evaluate("node => Math.min(innerWidth, 546 * Number(getComputedStyle(node).zoom || 1))")
+
+    def drag(x, y, snap=None):
+        head = panel.locator("h2").bounding_box()
+        page.mouse.move(head["x"] + head["width"] / 2, head["y"] + head["height"] / 2)
+        page.mouse.down()
+        page.mouse.move(x, y, steps=8)
+        if snap:
+            expect_snap = page.locator("html")
+            assert expect_snap.get_attribute("data-sp-snap") == snap
+            assert expect_snap.get_attribute("data-sp-snap-editor") == "true"
+            preview = expect_snap.evaluate("node => parseFloat(getComputedStyle(node, '::after').width)")
+            assert abs(preview - dock_width()) <= 2
+        page.mouse.up()
+        page.wait_for_timeout(100)
+        assert panel.get_attribute("data-side") == (snap or "none")
+        if snap:
+            box = panel.bounding_box()
+            assert abs(box["width"] - dock_width()) <= 2
+            assert abs(box["x"] - (0 if snap == "left" else page.viewport_size["width"] - box["width"])) <= 2
+        else:
+            assert panel.locator(".sp-stretch[data-edge='rb']").count() == 1
+        verify_group_rows(panel.locator(".sp-group-head"))
+
+    # Begin in the original right dock and retain its remembered floating geometry.
+    assert panel.get_attribute("data-side") == "right"
+    assert abs(panel.bounding_box()["width"] - dock_width()) <= 2
+    drag(page.viewport_size["width"] / 2, 100)
+    drag(8, 100, "left")
+    drag(page.viewport_size["width"] / 2, 100)
+    drag(page.viewport_size["width"] - 8, 100, "right")
+
+
 def verify(page, url, switch_case, config, appearance, width):
     (config / "spdpage" / "appearance.json").write_text(json.dumps(appearance))
     page.set_viewport_size({"width": width, "height": 844 if width < 800 else 900})
@@ -87,17 +154,15 @@ def verify(page, url, switch_case, config, appearance, width):
     form.get_by_role("button", name="Back", exact=True).click()
     listing = page.locator("aside.sp-editor[data-page='bookmarks']")
     listing.wait_for()
+    verify_group_rows(listing.locator(".sp-group-head"))
     if switch_case == "single" and width > 800:
+        verify_editor_docking(page, listing)
         # Going back from a bookmark shows its section unfolded.
         group = listing.locator(".sp-group[data-open='true']").filter(has_text="Media")
         assert group.count() == 1
         header = group.locator(".sp-group-head")
         assert header.get_by_role("button", name="Media", exact=True).get_attribute("aria-expanded") == "true"
         assert header.get_by_role("button", name="Name and icon: Media").count() == 1
-        head_box = header.bounding_box()
-        order_box = header.locator(".sp-group-order").bounding_box()
-        if head_box["width"] > 370:
-            assert abs(head_box["x"] + head_box["width"] / 2 - order_box["x"] - order_box["width"] / 2) <= 2
         assert header.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
         assert header.evaluate("node => parseFloat(getComputedStyle(node).borderBottomWidth) > 0")
         assert header.locator(".sp-group-edit").evaluate("node => parseFloat(getComputedStyle(node).borderTopWidth) == 0")
@@ -121,17 +186,11 @@ def verify(page, url, switch_case, config, appearance, width):
         menu_settings.wait_for()
         groups = menu_settings.locator(".sp-menu-group")
         assert groups.count() == 2
+        verify_group_rows(groups.locator(":scope > summary"), menu=True)
         for group in groups.all():
-            head = group.locator(":scope > summary")
-            order_controls = head.locator(".sp-menu-group-order")
-            bounds, controls = head.bounding_box(), order_controls.bounding_box()
+            bounds = group.locator(":scope > summary").bounding_box()
             assert bounds["height"] <= 60, (width, bounds)
-            assert abs(bounds["y"] + bounds["height"] / 2 - controls["y"] - controls["height"] / 2) <= 2
-            if bounds["width"] > 370:
-                assert abs(bounds["x"] + bounds["width"] / 2 - controls["x"] - controls["width"] / 2) <= 2
-            assert head.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
-            arrow_boxes = [button.bounding_box() for button in order_controls.get_by_role("button").all()]
-            assert len(arrow_boxes) == 2 and abs(arrow_boxes[0]["y"] - arrow_boxes[1]["y"]) <= 1
+            assert int(group.locator(".sp-menu-group-count small").text_content()) == group.locator(".sp-list li").count()
         first = groups.first
         first.locator(".sp-menu-group-label").click()
         assert first.get_attribute("open") is not None
@@ -146,6 +205,62 @@ def verify(page, url, switch_case, config, appearance, width):
     print(f"PASS {switch_case} {width}")
 
 
+def verify_section_display(page, url, config, settings, width):
+    """Exercise all three choices via the real page settings and the visible dashboard."""
+    dump(config / "settings.yaml", {**settings, "language": "en", "disableCollapse": False, "hideSectionSwitches": False})
+    (config / "spdpage" / "appearance.json").write_text(json.dumps({
+        "theme": "nebula", "hosts": "classic", "bookmarks": "bottom", "layout": "columns",
+    }))
+    assert page.request.get(url + "/api/revalidate").ok
+    page.set_viewport_size({"width": width, "height": 900 if width > 800 else 844})
+    page.goto(url, wait_until="networkidle")
+    page.evaluate("localStorage.removeItem('spdpage-sections')")
+    page.reload(wait_until="networkidle")
+    heading = page.locator('.sp-section[data-group="Services"] h2 button')
+    switches = page.locator(".sp-switches")
+    switches.wait_for()
+    heading.wait_for()
+    assert heading.get_attribute("aria-expanded") == "true"
+    heading.click()
+    assert heading.get_attribute("aria-expanded") == "false"
+
+    def change_mode(current, next_mode):
+        page.get_by_role("button", name="Settings", exact=True).click()
+        panel = page.get_by_role("dialog", name="Settings")
+        panel.get_by_role("button", name="Page settings", exact=True).click()
+        select = panel.get_by_role("combobox", name="Section display", exact=True)
+        select.wait_for()
+        assert select.input_value() == current
+        assert select.locator("option").all_text_contents() == [
+            "Collapsible – with switch panel", "Collapsible – without switch panel", "Always expanded",
+        ]
+        select.select_option(next_mode)
+        panel.get_by_role("button", name="Save", exact=True).click()
+        panel.get_by_text("Saved for all your devices", exact=True).first.wait_for()
+        panel.get_by_role("button", name="Close", exact=True).click()
+        panel.wait_for(state="hidden")
+
+    change_mode("switches", "headers")
+    switches.wait_for(state="hidden")
+    assert heading.get_attribute("aria-expanded") == "false"
+    heading.click()
+    assert heading.get_attribute("aria-expanded") == "true"
+    heading.click()
+    assert heading.get_attribute("aria-expanded") == "false"
+    assert yaml.safe_load((config / "settings.yaml").read_text())["hideSectionSwitches"] is True
+
+    change_mode("headers", "expanded")
+    assert heading.get_attribute("aria-expanded") == "true"
+    assert heading.is_disabled()
+    assert not switches.count()
+    assert yaml.safe_load((config / "settings.yaml").read_text())["disableCollapse"] is True
+    change_mode("expanded", "switches")
+    switches.wait_for()
+    assert not heading.is_disabled()
+    assert heading.get_attribute("aria-expanded") == "false"
+    print(f"PASS section display modes, persisted flags and remembered folds {width}")
+
+
 def main(server, proposals_only=False):
     with tempfile.TemporaryDirectory(prefix="spdpage-bookmark-smoke-") as work:
         config = Path(work)
@@ -155,7 +270,7 @@ def main(server, proposals_only=False):
                 {"Photos": [{"abbr": "PH", "href": "https://photos.example.invalid", "comment": "192.0.2.1:8080"}]},
                 {"Radio": [{"abbr": "RA", "href": "https://radio.example.invalid"}]},
             ]},
-            {"Other": [{"Other link": [{"abbr": "OT", "href": "https://other.example.invalid"}]}]},
+            {"Other tools and applications": [{"Other link": [{"abbr": "OT", "href": "https://other.example.invalid"}]}]},
         ])
         dump(config / "widgets.yaml", [])
         dump(config / "settings.yaml", {"title": "Bookmark acceptance", "language": "en", "hideVersion": True, "theme": "dark"})
@@ -297,6 +412,9 @@ def main(server, proposals_only=False):
                         settings_panel.get_by_role("button", name="Close", exact=True).click()
                         settings_panel.wait_for(state="hidden")
                         print(f"PASS proposal settings page, horizontal separator and shared scroll {width}")
+                    if not proposals_only:
+                        for width in [1440, 390, 320]:
+                            verify_section_display(page, url, config, settings, width)
                     assert not errors, errors
                     browser.close()
             finally:

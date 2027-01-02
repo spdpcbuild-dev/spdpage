@@ -251,20 +251,20 @@ function Groups({ kind, page }) {
     return (
       <div key={group.name} className="sp-group" data-open={open}>
         <div className="sp-group-head">
-          <div className="sp-group-left">
-            <button
-              type="button"
-              className="sp-group-name"
-              title={group.name}
-              aria-expanded={open}
-              aria-controls={contentId}
-              onClick={toggle}
-            >
-              {data.layout[group.name]?.icon && (
-                <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
-              )}
-              <span>{group.name}</span>
-            </button>
+          <button
+            type="button"
+            className="sp-group-name"
+            title={group.name}
+            aria-expanded={open}
+            aria-controls={contentId}
+            onClick={toggle}
+          >
+            {data.layout[group.name]?.icon && (
+              <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
+            )}
+            <span className="sp-group-name-text">{group.name}</span>
+          </button>
+          <div className="sp-group-order">
             <button
               type="button"
               className="sp-group-edit"
@@ -273,10 +273,7 @@ function Groups({ kind, page }) {
               onClick={() => go({ page: "group", kind, entry: group })}
             >
               <MdEdit aria-hidden="true" />
-              <span>{text("groupLook")}</span>
             </button>
-          </div>
-          <div className="sp-group-order">
             <button
               type="button"
               className="sp-icon-button"
@@ -1381,6 +1378,10 @@ function MenuSettings() {
                 set({ menuOrder: { ...order, groups: swapped(groups, index, by) } }),
               )}
             </span>
+            <span className="sp-group-count sp-menu-group-count">
+              <small>{group.bookmarks.length}</small>
+              <MdChevronRight aria-hidden="true" />
+            </span>
           </summary>
           <ul className="sp-list">
             {group.bookmarks.map((link, place) => (
@@ -1728,7 +1729,7 @@ function HostForm() {
 
 export function FormFields({ fields, values, onChange }) {
   const text = useText();
-  return fields.map(({ name, label, options, kind, secret, example }) => {
+  return fields.map(({ name, label, options, kind, secret, example, choiceOnly }) => {
     const shared = {
       label: say(label, text.language),
       value: values[name] ?? "",
@@ -1739,12 +1740,18 @@ export function FormFields({ fields, values, onChange }) {
       return <BooleanField key={name} {...shared} />;
     const choices = kind === "boolean" ? ["true", "false"] : options;
     if (!choices) return <Field key={name} {...shared} placeholder={example} />;
-    const known = shared.value === "" || choices.includes(shared.value) ? choices : [...choices, shared.value];
+    const known =
+      choiceOnly || shared.value === "" || choices.includes(shared.value) ? choices : [...choices, shared.value];
+    const value = choiceOnly && !known.includes(shared.value) ? known[0] : shared.value;
     return (
       <Select
         key={name}
         {...shared}
-        options={[["", text("asDefault")], ...known.map((option) => [option, optionName(option, name, text.language)])]}
+        value={value}
+        options={[
+          ...(choiceOnly ? [] : [["", text("asDefault")]]),
+          ...known.map((option) => [option, optionName(option, name, text.language)]),
+        ]}
       />
     );
   });

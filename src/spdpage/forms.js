@@ -2,6 +2,7 @@
 // A name with a dot is a value one level deeper: "format.dateStyle". Texts are [English, Polish];
 // the other languages find theirs by the English one, in languages/*.js.
 import { translations } from "./languages";
+import { sectionDisplayOptions } from "./section-display";
 
 const yesNo = "boolean";
 const sizes = ["xs", "sm", "md", "xl", "2xl", "3xl", "4xl"];
@@ -151,7 +152,12 @@ export const generalFields = [
     kind: yesNo,
     label: ["Sections folded when the page opens", "Sekcje zwinięte po otwarciu strony"],
   },
-  { name: "disableCollapse", kind: yesNo, label: ["Sections cannot be folded", "Sekcji nie da się zwijać"] },
+  {
+    name: "sectionDisplay",
+    options: sectionDisplayOptions,
+    choiceOnly: true,
+    label: ["Section display", "Wyświetlanie Sekcji"],
+  },
   {
     name: "bookmarksStyle",
     elsewhere: true,
@@ -178,6 +184,12 @@ export const generalFields = [
   { name: "disableUpdateCheck", kind: yesNo, label: ["Do not check for updates", "Nie sprawdzaj aktualizacji"] },
   { name: "disableIndexing", kind: yesNo, label: ["Keep search engines away", "Ukryj przed wyszukiwarkami"] },
 ];
+
+const sectionDisplayNames = {
+  switches: ["Collapsible – with switch panel", "Zwijane – z panelem przełączników"],
+  headers: ["Collapsible – without switch panel", "Zwijane – bez panelu przełączników"],
+  expanded: ["Always expanded", "Zawsze rozwinięte"],
+};
 
 const names = {
   _blank: ["a new tab", "nowej karcie"],
@@ -221,6 +233,7 @@ export const languageOptions = (partly) =>
 
 export function optionName(option, field, language) {
   if (field === "language") return languageName(option);
+  if (field === "sectionDisplay" && sectionDisplayNames[option]) return say(sectionDisplayNames[option], language);
   return names[option] ? say(names[option], language) : option;
 }
 

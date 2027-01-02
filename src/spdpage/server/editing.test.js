@@ -385,7 +385,11 @@ describe("forms for the header and the page", () => {
       "settings.yaml",
       "# mine\ntitle: Old # name\nproviders:\n  weatherapi: SECRETKEY\nquicklaunch:\n  hideInternetSearch: true\nlayout:\n  Media:\n    style: row\n",
     );
-    expect(edit.overview().general).toEqual({ title: "Old", "quicklaunch.hideInternetSearch": "true" });
+    expect(edit.overview().general).toEqual({
+      title: "Old",
+      "quicklaunch.hideInternetSearch": "true",
+      sectionDisplay: "switches",
+    });
     change({
       action: "general",
       values: {
@@ -403,6 +407,41 @@ describe("forms for the header and the page", () => {
     expect(text).not.toContain("quicklaunch");
     expect(text).not.toContain("bad");
     expect(text).toContain("Media:\n    style: row");
+  });
+
+  it("changes the section display using compatible YAML flags and preserves independent collapse defaults", () => {
+    put(
+      "settings.yaml",
+      "# mine\ndisableCollapse: true # original\ngroupsInitiallyCollapsed: true\nlayout:\n  Media:\n    initiallyCollapsed: true\n",
+    );
+    expect(edit.overview().general.sectionDisplay).toBe("expanded");
+    change({ action: "general", values: { sectionDisplay: "headers" } });
+    expect(get("settings.yaml")).toContain("disableCollapse: false # original");
+    expect(get("settings.yaml")).toContain("hideSectionSwitches: true");
+    expect(edit.overview().general.sectionDisplay).toBe("headers");
+    expect(get("settings.yaml")).toContain("groupsInitiallyCollapsed: true");
+    expect(get("settings.yaml")).toContain("    initiallyCollapsed: true");
+
+    change({ action: "general", values: { sectionDisplay: "switches" } });
+    expect(edit.overview().general.sectionDisplay).toBe("switches");
+    expect(get("settings.yaml")).toContain("hideSectionSwitches: false");
+    change({ action: "general", values: { sectionDisplay: "expanded" } });
+    expect(edit.overview().general.sectionDisplay).toBe("expanded");
+    expect(get("settings.yaml")).toContain("disableCollapse: true # original");
+    expect(get("settings.yaml")).not.toContain("sectionDisplay:");
+  });
+
+  it("does not rewrite legacy flags on an unrelated save and rejects an invalid mode", () => {
+    put("settings.yaml", "# old\ndisableCollapse: true\n");
+    change({ action: "general", values: { sectionDisplay: "expanded", title: "Other" } });
+    expect(get("settings.yaml")).toBe("# old\ndisableCollapse: true\ntitle: Other\n");
+    const previous = get("settings.yaml");
+    expect(reason(() => change({ action: "general", values: { sectionDisplay: "unknown" } }))).toBe("shape");
+    expect(get("settings.yaml")).toBe(previous);
+    put("settings.yaml", "# default\n");
+    change({ action: "general", values: { sectionDisplay: "switches", title: "Other" } });
+    expect(get("settings.yaml")).toContain("title: Other");
+    expect(get("settings.yaml")).not.toMatch(/disableCollapse|hideSectionSwitches|sectionDisplay/);
   });
 
   it("starts from an empty settings file", () => {

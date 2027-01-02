@@ -96,6 +96,27 @@ describe("floating editor and settings geometry", () => {
     expect(frame(settings).dataset.side).toBe("none");
   });
 
+  it.each([editor, settings])("uses the wider dock preview only for %s and cleans it", (name) => {
+    remember(name, saved);
+    render(<Panel name={name} />);
+    vi.spyOn(frame(name), "getBoundingClientRect").mockReturnValue(saved);
+    const head = screen.getByTestId(`${name}-head`);
+    const root = document.documentElement;
+    fireEvent.pointerDown(head, { button: 0, clientX: 130, clientY: 120 });
+    fireEvent.pointerMove(window, { clientX: 10, clientY: 150 });
+    expect(root.dataset.spSnap).toBe("left");
+    expect(root.dataset.spSnapEditor).toBe(name === editor ? "true" : undefined);
+    fireEvent.pointerMove(window, { clientX: 800, clientY: 150 });
+    expect(root.dataset.spSnap).toBeUndefined();
+    expect(root.dataset.spSnapEditor).toBeUndefined();
+    fireEvent.pointerMove(window, { clientX: 1590, clientY: 150 });
+    expect(root.dataset.spSnap).toBe("right");
+    fireEvent.pointerUp(window);
+    expect(root.dataset.spSnap).toBeUndefined();
+    expect(root.dataset.spSnapEditor).toBeUndefined();
+    expect(frame(name).dataset.side).toBe("right");
+  });
+
   it("fits a smaller desktop and restores the original size on return", () => {
     const large = { ...saved, left: 600, top: 400, width: 900, height: 550 };
     remember(settings, large);

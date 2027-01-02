@@ -36,7 +36,15 @@ it("keeps section name, edit, order and expansion controls together above the li
   expect(within(header).getByRole("button", { name: "Services (1)" })).toHaveAttribute("aria-expanded", "true");
   expect(within(header).getByRole("button", { name: "Przesuń wyżej: Services" })).toBeDisabled();
   const move = within(header).getByRole("button", { name: "Przesuń niżej: Services" });
-  expect(move.closest(".sp-group-order")).toBeTruthy();
+  const controls = move.closest(".sp-group-order");
+  expect(controls).toBeTruthy();
+  expect([...controls.children].map((button) => button.getAttribute("aria-label"))).toEqual([
+    "Nazwa i ikona: Services",
+    "Przesuń wyżej: Services",
+    "Przesuń niżej: Services",
+  ]);
+  expect(controls.previousElementSibling).toBe(within(header).getByRole("button", { name: "Services" }));
+  expect(controls.nextElementSibling).toBe(within(header).getByRole("button", { name: "Services (1)" }));
   fireEvent.click(move);
   expect(run).toHaveBeenCalledWith({ action: "order", names: ["Tools", "Services"] });
   expect(go).not.toHaveBeenCalled();
@@ -104,7 +112,11 @@ describe("settings of a single bookmarks menu", () => {
     const down = screen.getByRole("button", { name: "Przesuń niżej: Media" });
     const row = down.closest("summary");
     expect(row.querySelector(".sp-menu-group-label")).toHaveTextContent("Media");
-    expect(row.querySelector(".sp-menu-group-order")).toContainElement(down);
+    const controls = row.querySelector(".sp-menu-group-order");
+    expect(controls).toContainElement(down);
+    expect(controls.previousElementSibling).toBe(row.querySelector(".sp-menu-group-label"));
+    expect(controls.nextElementSibling).toBe(row.querySelector(".sp-menu-group-count"));
+    expect(controls.nextElementSibling).toHaveTextContent("0");
     expect(within(row).getByRole("button", { name: "Przesuń wyżej: Media" })).toBeDisabled();
     fireEvent.click(down);
     expect(change).toHaveBeenCalledWith({ menuOrder: { groups: ["Tools", "Media"], links: {} } });

@@ -42,6 +42,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
   const cancelGesture = useRef(null);
   const windowKey = `${storageKey}-window`;
   const settings = storageKey === "spdpage-settings-side";
+  const editor = storageKey === "spdpage-editor-side";
   const notebook = storageKey === "spdpage-notebook";
   const proposals = storageKey === "spdpage-proposals";
   const floatingOnly = notebook || proposals;
@@ -148,8 +149,13 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
           snap = clientX < SNAP * 2 || left < -SNAP ? "left" : null;
           if (clientX > window.innerWidth - SNAP * 2 || left + box.width > window.innerWidth + SNAP) snap = "right";
           if (floatingOnly) snap = null;
-          if (snap) root.dataset.spSnap = snap;
-          else delete root.dataset.spSnap;
+          if (snap) {
+            root.dataset.spSnap = snap;
+            if (editor) root.dataset.spSnapEditor = "true";
+          } else {
+            delete root.dataset.spSnap;
+            delete root.dataset.spSnapEditor;
+          }
           next = fit({ ...box, left, top: clientY - grip.y }, zoom, least, minHeight);
         }
         setPlace(next);
@@ -159,6 +165,7 @@ export default function useMovePanel(panel, open, storageKey = "spdpage-editor-s
         window.removeEventListener("pointerup", end);
         window.removeEventListener("pointercancel", end);
         delete root.dataset.spSnap;
+        delete root.dataset.spSnapEditor;
         cancelGesture.current = null;
       };
       const end = (endEvent) => {

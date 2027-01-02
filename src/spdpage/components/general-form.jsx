@@ -1,12 +1,13 @@
 import { useEditor } from "../editor-context";
 import { generalFields } from "../forms";
+import { sectionDisplay } from "../section-display";
 import useText from "../text";
 
 import { FormFields } from "./editor-panel";
 import { SaveUndo } from "./fields";
 import useSavedForm from "./use-saved-form";
 
-const read = (data) => data.general;
+const read = (data) => ({ sectionDisplay: sectionDisplay(data.general), ...data.general });
 
 // The options of settings.yaml.
 export default function GeneralForm() {

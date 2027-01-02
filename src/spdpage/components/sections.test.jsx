@@ -89,6 +89,47 @@ describe("Sections", () => {
     expect(container.querySelector(".sp-switches > button .sp-count").textContent).toBe("1/2");
   });
 
+  it("hides only the switch panel while headers keep folding sections", () => {
+    const { container } = show({ hideSectionSwitches: true }, "bottom");
+    expect(container.querySelector(".sp-switches")).toBeNull();
+    const media = container.querySelector('[data-group="Media"] h2 button');
+    expect(media).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(media);
+    expect(screen.queryByText("Plex")).toBeNull();
+    expect(media).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(media);
+    expect(screen.getByText("Plex")).toBeTruthy();
+    expect(screen.getByText("GitHub")).toBeTruthy();
+  });
+
+  it("preserves remembered folds when selecting always expanded and returning to either collapsible mode", () => {
+    const body = (settings) => (
+      <AppearanceContext.Provider value={{ active: true, appearance: { bookmarks: "bottom", linksView: "small" } }}>
+        <Sections groups={groups} bookmarks={[groups[2]]} settings={settings} />
+      </AppearanceContext.Provider>
+    );
+    const { container, rerender } = render(body({}));
+    const mediaHeader = () => container.querySelector('[data-group="Media"] h2 button');
+    fireEvent.click(mediaHeader());
+    expect(screen.queryByText("Plex")).toBeNull();
+    const stored = localStorage.getItem("spdpage-sections");
+    rerender(body({ disableCollapse: true }));
+    expect(container.querySelector(".sp-switches")).toBeNull();
+    expect(mediaHeader()).toBeDisabled();
+    expect(mediaHeader()).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Plex")).toBeTruthy();
+    expect(screen.getByText("AdGuard")).toBeTruthy();
+    expect(screen.getByText("GitHub")).toBeTruthy();
+    expect(localStorage.getItem("spdpage-sections")).toBe(stored);
+    rerender(body({ hideSectionSwitches: true }));
+    expect(mediaHeader()).not.toBeDisabled();
+    expect(mediaHeader()).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("Plex")).toBeNull();
+    rerender(body({}));
+    expect(container.querySelector(".sp-switches")).toBeTruthy();
+    expect(mediaHeader()).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("respects disableCollapse and header: false", () => {
     const { container } = show({ disableCollapse: true, layout: { Media: { header: false } } });
     expect(container.querySelector(".sp-switches")).toBeNull();

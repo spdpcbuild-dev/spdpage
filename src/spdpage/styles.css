@@ -1704,6 +1704,10 @@ html:not(.spdpage) {
     border-left: 0;
     box-shadow: 20px 0 60px rgb(0 0 0 / 0.4);
   }
+  /* Only the editor gets a wider dock; Settings and floating geometry stay independent. */
+  .sp-editor:not([data-side="none"]) {
+    width: min(546px, calc(100vw / var(--sp-scale, 1)));
+  }
   .sp-panel[data-side="none"] {
     inset: var(--sp-top) auto auto var(--sp-left);
     display: flex;
@@ -1750,6 +1754,10 @@ html:not(.spdpage) {
     background: rgb(var(--sp-accent) / 0.18);
     border: 2px solid rgb(var(--sp-accent));
     pointer-events: none;
+  }
+  [data-sp-snap][data-sp-snap-editor="true"]::after {
+    box-sizing: border-box;
+    width: min(calc(546px * var(--sp-scale, 1)), 100vw);
   }
   [data-sp-snap="left"]::after {
     left: 0;
@@ -2888,14 +2896,17 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   border-radius: 12px;
   background: rgb(var(--sp-tile));
 }
-/* Keep the menu-only group ordering controls on one compact header row. */
+/* Names take all free space; right-aligned controls never move with name length. */
+.sp-group-head,
 .sp-menu-group > summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto 72px;
   align-items: center;
   gap: 4px;
   min-height: 48px;
   padding: 3px 10px;
+}
+.sp-menu-group > summary {
   font-weight: 600;
   cursor: pointer;
   list-style: none;
@@ -2903,63 +2914,14 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
 .sp-menu-group > summary::-webkit-details-marker {
   display: none;
 }
-.sp-menu-group-label,
-.sp-menu-group-order {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  gap: 5px;
-}
-.sp-menu-group-label > :not(.sp-menu-group-name) {
-  flex: none;
-}
-.sp-menu-group-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.sp-menu-group-order {
-  justify-content: center;
-  gap: 0;
-}
-.sp-menu-group > summary::after {
-  content: "›";
-  justify-self: end;
-  font-size: 22px;
-  transition: transform 0.15s;
-}
+.sp-group[data-open="true"] > .sp-group-head,
 .sp-menu-group[open] > summary {
   border-bottom: 1px solid rgb(var(--sp-line));
 }
-.sp-menu-group[open] > summary::after {
-  transform: rotate(90deg);
-}
-.sp-menu-group > .sp-list {
-  padding: 3px 10px 10px;
-}
-@container (max-width: 370px) {
-  .sp-menu-group > summary {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 2px;
-    padding-inline: 5px;
-  }
-  .sp-menu-group-order > .sp-icon-button {
-    width: 36px;
-  }
-}
-.sp-group-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 4px;
-  min-height: 48px;
-  padding: 3px 10px;
-}
-.sp-group[data-open="true"] > .sp-group-head {
-  border-bottom: 1px solid rgb(var(--sp-line));
-}
-.sp-group-left,
 .sp-group-name,
+.sp-menu-group-label,
 .sp-group-order,
+.sp-menu-group-order,
 .sp-group-count {
   display: flex;
   align-items: center;
@@ -2967,28 +2929,32 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   gap: 5px;
 }
 .sp-group-name {
+  width: 100%;
   min-height: 44px;
   font-weight: 600;
   text-align: left;
 }
-.sp-group-name span {
+.sp-group-name-text,
+.sp-menu-group-name {
+  display: -webkit-box;
+  min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
-.sp-group-name > :first-child:not(span) {
+.sp-group-name > :not(.sp-group-name-text),
+.sp-menu-group-label > :not(.sp-menu-group-name) {
   flex: none;
 }
 .sp-group-edit {
-  display: inline-flex;
-  align-items: center;
+  display: grid;
+  place-items: center;
   flex: none;
-  gap: 5px;
+  width: 32px;
   min-height: 44px;
-  padding-inline: 5px;
   color: rgb(var(--sp-ink));
   border-radius: 6px;
-  font-size: 13px;
 }
 .sp-group-edit:hover {
   background: rgb(var(--sp-tile-hover));
@@ -2998,24 +2964,47 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   width: 18px;
   height: 18px;
 }
-.sp-group-order {
-  justify-content: center;
+.sp-group-order,
+.sp-menu-group-order {
+  justify-content: end;
   gap: 0;
 }
+.sp-group-order > .sp-icon-button,
+.sp-menu-group-order > .sp-icon-button {
+  width: 30px;
+}
 .sp-group-count {
-  justify-self: end;
+  position: relative;
+  width: 100%;
   justify-content: end;
+  gap: 6px;
   min-height: 44px;
-  padding-inline: 5px;
+  padding-inline: 8px 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sp-group-count::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 0;
+  width: 1px;
+  background: rgb(var(--sp-line));
+}
+.sp-group-count small {
+  min-width: 3ch;
+  text-align: center;
 }
 .sp-group-count svg {
+  flex: none;
   width: 20px;
   height: 20px;
   transition: transform 0.15s;
 }
-.sp-group[data-open="true"] .sp-group-count svg {
+.sp-group[data-open="true"] .sp-group-count svg,
+.sp-menu-group[open] > summary .sp-menu-group-count svg {
   transform: rotate(90deg);
 }
+.sp-menu-group > .sp-list,
 .sp-group-content:not([hidden]) {
   padding: 3px 10px 10px;
 }
@@ -3025,25 +3014,21 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
 .sp-group {
   container-type: inline-size;
 }
-@container (max-width: 590px) {
-  .sp-group-edit > span {
-    display: none;
-  }
-  .sp-group-edit {
-    padding-inline: 8px;
-  }
-}
 @container (max-width: 370px) {
-  .sp-group-head {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+  .sp-group-head,
+  .sp-menu-group > summary {
+    grid-template-columns: minmax(0, 1fr) auto 58px;
     gap: 2px;
     padding-inline: 5px;
   }
-  .sp-group-left {
-    gap: 2px;
+  .sp-group-count {
+    padding-inline-start: 4px;
+    gap: 3px;
   }
-  .sp-group-order > .sp-icon-button {
-    width: 36px;
+  .sp-group-order > .sp-icon-button,
+  .sp-menu-group-order > .sp-icon-button,
+  .sp-group-edit {
+    width: 28px;
   }
 }
 .sp-list summary {

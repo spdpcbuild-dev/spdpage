@@ -8,6 +8,7 @@ import useColumns from "../columns";
 import { useAppearance } from "../context";
 import { useEditor } from "../editor-context";
 import { SizedContext } from "../extended/full";
+import { sectionDisplay } from "../section-display";
 import useText from "../text";
 
 import { BookmarkEditSwitch, useBookmarkEditing } from "./bookmark-controls";
@@ -95,7 +96,8 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
   };
 
   const layoutOf = (name) => settings.layout?.[name] ?? {};
-  const fixed = (name) => settings.disableCollapse || layoutOf(name).header === false;
+  const mode = sectionDisplay(settings);
+  const fixed = (name) => mode === "expanded" || layoutOf(name).header === false;
   const isOpen = (name) =>
     fixed(name) ||
     (changed[name] ?? !(layoutOf(name).initiallyCollapsed ?? settings.groupsInitiallyCollapsed ?? false));
@@ -236,7 +238,7 @@ export default function Sections({ groups, bookmarks = [], settings, hosts }) {
           )}
         </div>
       )}
-      {foldable.length > 1 && (
+      {mode === "switches" && foldable.length > 1 && (
         <div className="sp-switches">
           {/* Only on narrow screens; wider ones show the switches in a row */}
           <button type="button" className="sp-button" aria-expanded={menu} onClick={() => setMenu(!menu)}>
