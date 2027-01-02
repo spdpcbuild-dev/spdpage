@@ -66,6 +66,25 @@ describe("languages", () => {
     }
   });
 
+  it.each([
+    ["en", "Gear > Page settings > Global chart settings", "Edit > Bookmark settings", "Edit > Hosts and disks"],
+    [
+      "pl",
+      "Koło zębate > Ustawienia strony > Globalne ustawienia wykresów",
+      "Edytuj > Ustawienia Zakładek",
+      "Edytuj > Hosty i dyski",
+    ],
+  ])("documents global chart controls under page settings, not hosts, in %s", (language, charts, bookmarks, hosts) => {
+    const source = filled(readFileSync(manuals[language], "utf8"), language);
+    const section = (heading) => source.split(`### ${heading}\n\n`)[1]?.split("\n\n### ")[0] ?? "";
+    expect(section(charts)).toContain("`hostCharts`");
+    expect(section(charts)).toContain("`hostsEvery`");
+    expect(section(bookmarks)).toContain("`linksView`");
+    expect(section(hosts)).toContain("`diskSpace`");
+    expect(section(hosts)).not.toContain("`hostCharts`");
+    expect(section(hosts)).not.toContain("`hostsEvery`");
+  });
+
   it("has the manuals and the descriptions of releases in both languages, as the project page needs them", () => {
     const shape = (text) => ({
       headings: [...text.matchAll(/^#+ /gm)].map(([mark]) => mark),
