@@ -1,10 +1,10 @@
-import { useId, useRef, useState } from "react";
+import { useState } from "react";
 
 import { useChartPolicy } from "../chart-policy";
 import useClock from "../clock";
 import useText from "../text";
 
-import { chartPageSize, localNode, netdataPeriod, netdataText, selectedHosts, visibleChoices } from "./netdata";
+import { chartPageSize, localChoices, netdataPeriod, netdataText } from "./netdata";
 import { isTrafficMetric, metricName, trafficDimension, trafficValue } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
 import { NetdataPager } from "./netdata-editor";
@@ -143,108 +143,27 @@ export default function NetdataDetails({ widget }) {
   const locale = useText().language;
   const policy = useChartPolicy(netdataPeriod(widget.netdataPeriod), 30_000);
   const text = (key) => netdataText(locale, key);
-  const [picked, setPicked] = useState(null);
   const [requestedPage, setPage] = useState(0);
-  const tabPrefix = useId();
-  const tabs = useRef([]);
-  const { data: inventory, error } = useNetdata(widget, "hosts", {}, 30_000);
-  const hosts = selectedHosts(widget.netdataHosts);
-  const active = hosts.includes(picked) ? picked : hosts[0];
-  const choices = visibleChoices(widget, active);
+  const choices = localChoices(widget);
   const page = Math.min(requestedPage, Math.max(0, Math.ceil(choices.length / chartPageSize) - 1));
   const visible = choices.slice(page * chartPageSize, (page + 1) * chartPageSize);
-  const nodes = !error && Array.isArray(inventory) ? inventory : [];
-  const nodeOf = (id) => nodes.find((host) => host.id === id);
-  const name = (id) => {
-    const value = nodeOf(id)?.name;
-    return !value || value === localNode ? (id === localNode ? text("local") : id) : value;
-  };
-  const state = (id) => nodeOf(id)?.state ?? "unknown";
-  const activeIndex = hosts.indexOf(active);
-  const select = (index, focus = false) => {
-    setPicked(hosts[index]);
-    setPage(0);
-    if (focus) tabs.current[index]?.focus();
-  };
-  const onKey = (event, index) => {
-    const next = {
-      ArrowLeft: (index + hosts.length - 1) % hosts.length,
-      ArrowRight: (index + 1) % hosts.length,
-      Home: 0,
-      End: hosts.length - 1,
-    }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    select(next, true);
-  };
-  const unavailable = Boolean(error || (Array.isArray(inventory) && (!nodeOf(active) || state(active) === "offline")));
   return (
     <section className="sp-netdata-details">
-      <h4>{text("hosts")}</h4>
-      {!hosts.length && <p>{text("noHosts")}</p>}
-      <div className="sp-netdata-tabs" role="tablist" aria-label={text("hosts")}>
-        {hosts.map((id, index) => (
-          <button
-            type="button"
-            className="sp-netdata-tab"
-            key={id}
-            role="tab"
-            aria-label={`${name(id)} ${text(state(id))}`}
-            id={`${tabPrefix}-tab-${index}`}
-            aria-controls={`${tabPrefix}-panel`}
-            aria-selected={id === active}
-            tabIndex={id === active ? 0 : -1}
-            ref={(element) => {
-              tabs.current[index] = element;
-            }}
-            onClick={() => select(index)}
-            onKeyDown={(event) => onKey(event, index)}
-          >
-            <span className="sp-netdata-tab-name">{name(id)}</span>
-            <small data-state={state(id)}>
-              <span aria-hidden="true" />
-              {text(state(id))}
-            </small>
-          </button>
+      {!choices.length && <p>{text("noSelection")}</p>}
+      <div className="sp-netdata-grid">
+        {visible.map((choice) => (
+          <Metric
+            key={choice.key}
+            widget={widget}
+            choice={choice}
+            period={policy.seconds}
+            refresh={policy.refresh}
+            text={text}
+            locale={locale}
+          />
         ))}
       </div>
-      {active && (
-        <section
-          key={active}
-          role="tabpanel"
-          className="sp-netdata-tab-panel"
-          id={`${tabPrefix}-panel`}
-          aria-labelledby={`${tabPrefix}-tab-${activeIndex}`}
-        >
-          <p className="sp-netdata-template-note">{text("sharedMetrics")}</p>
-          {!choices.length && <p>{text("noSelection")}</p>}
-          {unavailable && <p className="sp-netdata-unavailable">{text("unavailable")}</p>}
-          {!inventory && !error && <p>{text("loading")}</p>}
-          <div className="sp-netdata-grid">
-            {visible.map((choice) =>
-              unavailable || !inventory ? (
-                <figure className="sp-netdata-chart" key={choice.key}>
-                  <figcaption title={choice.chart}>
-                    {metricName({ id: choice.chart, context: choice.chart }, locale)}
-                  </figcaption>
-                  <p>{text(unavailable ? "unavailable" : "loading")}</p>
-                </figure>
-              ) : (
-                <Metric
-                  key={choice.key}
-                  widget={widget}
-                  choice={choice}
-                  period={policy.seconds}
-                  refresh={policy.refresh}
-                  text={text}
-                  locale={locale}
-                />
-              ),
-            )}
-          </div>
-          <NetdataPager page={page} count={choices.length} size={chartPageSize} setPage={setPage} text={text} />
-        </section>
-      )}
+      <NetdataPager page={page} count={choices.length} size={chartPageSize} setPage={setPage} text={text} />
     </section>
   );
 }

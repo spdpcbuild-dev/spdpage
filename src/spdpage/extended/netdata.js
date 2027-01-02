@@ -60,6 +60,8 @@ export function visibleChoices(values, host = selectedHosts(values.netdataHosts)
     history: charts.has(chart),
   }));
 }
+// Ignore former host selections while retaining all saved metric IDs.
+export const localChoices = (values) => visibleChoices({ ...values, netdataHosts: undefined }, localNode);
 export function filteredCatalog(charts, search = "") {
   const query = search.trim().toLocaleLowerCase();
   return charts.filter(({ id, title, family, context, dimensions }) =>
@@ -71,6 +73,14 @@ export function netdataText(locale, key) {
   return (copy[key] ?? [key])[Math.max(0, languages.indexOf(String(locale).toLowerCase().split(/[-_]/)[0]))] ?? key;
 }
 const copy = {
+  localHint: [
+    "Metrics are discovered automatically from the configured local Netdata Agent.",
+    "Mierniki są automatycznie wykrywane z lokalnego Agenta Netdata pod skonfigurowanym adresem.",
+    "Metriken werden automatisch vom konfigurierten lokalen Netdata-Agent erkannt.",
+    "Las métricas se detectan automáticamente en el agente Netdata local configurado.",
+    "Les métriques sont détectées automatiquement sur l’Agent Netdata local configuré.",
+    "Le metriche sono rilevate automaticamente dall’Agent Netdata locale configurato.",
+  ],
   sharedMetrics: [
     "Shared metric selection for all hosts",
     "Wspólny wybór mierników dla wszystkich hostów",
@@ -269,8 +279,8 @@ const copy = {
   loading: ["Loading", "Wczytywanie", "Wird geladen", "Cargando", "Chargement", "Caricamento"],
   unavailable: ["Unavailable", "Niedostępne", "Nicht verfügbar", "No disponible", "Indisponible", "Non disponibile"],
   save: [
-    "Save this service first, then reopen its editor to discover hosts and metrics.",
-    "Najpierw zapisz usługę, potem otwórz jej edytor, aby wykryć hosty i metryki.",
+    "Save this service first, then reopen its editor to discover local metrics.",
+    "Najpierw zapisz usługę, potem otwórz jej edytor, aby wykryć lokalne mierniki.",
     "Dienst zuerst speichern, dann Editor erneut öffnen.",
     "Guarda el servicio y vuelve a abrir el editor.",
     "Enregistrez le service puis rouvrez son éditeur.",
