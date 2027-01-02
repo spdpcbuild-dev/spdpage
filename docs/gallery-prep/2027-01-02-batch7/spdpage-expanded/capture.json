@@ -1,0 +1,559 @@
+{
+  "captures": [
+    {
+      "file": "apcups-en-dark.webp",
+      "size": [
+        664,
+        294
+      ],
+      "text": "APC UPS\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left\nUPS readings\nUPS readings\nBattery charge: 100% · Load: 24% · Remaining runtime: 32m · Input voltage: 231 V · Output voltage: 230 V · Battery voltage: 13.6 V · Frequency: 50 Hz · Temperature: 26 °C · Rated power: 600 W · Time on battery:\nOnline",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "dockhand-en-dark.webp",
+      "size": [
+        664,
+        260
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory\nEnvironments\nEnvironment 1\nTotal: 12 · Running: 10 · Stopped: 2 · Paused: 0 · Updates: 3 · CPU: 7.5% · Memory: 42.2% · Images: 15 · Volumes: 9 · Networks: 5 · Stacks: 5 · Today: 21\nUp",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "whatsupdocker-en-dark.webp",
+      "size": [
+        664,
+        373
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates\nContainers\nContainer 1\nStatus: Running · Current: 1.2.0 · Candidate: 1.3.0 · Update type: Tag · Detected: 1/1/2027, 10:00:00 AM\nUpdate available\nContainer 2\nStatus: Running · Current: 2.1.0 · Candidate: 2.1.0\nNo update reported\nContainer 3\nStatus: Stopped · Current: 3.0.0\nUnknown",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 3
+    },
+    {
+      "file": "pulse-en-dark.webp",
+      "size": [
+        664,
+        633
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs\nResources by type\nTotal\n32\nAgents / hosts\n3\nVirtual machines\n8\nSystem containers\n12\nDocker resources\n9\nResources by state\nOnline\n3\nRunning\n25\nStopped\n4\nResources by source\nProxmox\n23\nDocker\n9\nHealth verdicts\nActive alerts\n1\nOK\n27\nNeeds attention\n4\nCritical\n1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 14
+    },
+    {
+      "file": "homebridge-en-dark.webp",
+      "size": [
+        664,
+        588
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges\nBridge and updates\nUp\n1\nBridge update pending\n0\nPlugin counts\nInstalled plugins\n6\nUpdates\n1\nReturned child bridges\nTotal\n3\nOK\n2\nPending\n0\nDown\n1\nUnknown\n0\nPairing counts\nPaired\n2\nUnpaired\n1\nUnknown\n0",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 12
+    },
+    {
+      "file": "gotify-en-dark.webp",
+      "size": [
+        664,
+        576
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages\nApplications\nApplications\n3\nClients\nClients\n2\nReturned message page\nMessages\n5\nMore messages exist\nNo\nPriority counts (page)\nPriority\nPriority: 0 · Messages: 2\nPriority\nPriority: 5 · Messages: 3\nMessage activity (page)\nMessages in last 24h (page)\n2\nMessages in last 7d (page)\n5\nSending apps (page)\n3",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 9
+    },
+    {
+      "file": "glances-en-dark.webp",
+      "size": [
+        664,
+        639
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used\nCPU breakdown\nUser time\n16%\nSystem time\n6%\nI/O wait\n2%\nStolen CPU time\n0%\nMemory details\nTotal\n17.2 GB\nAvailable memory\n9.7 GB\nFree\n4.3 GB\nCached\n5.4 GB\nBuffers\n100 MB\nUsed\n7.5 GB\nUsage\n43.75%\nFilesystems\nFilesystem 1\nTotal: 536.9 GB · Used: 236.2 GB · Free: 300.6 GB · Usage: 44%\nNetwork throughput\nInterface 1\nReceive: 4 MB/s · Transmit: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 13
+    },
+    {
+      "file": "frigate-en-dark.webp",
+      "size": [
+        664,
+        496
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion\nInventory counts\nDetection FPS (aggregate)\n15.2 FPS\nService uptime\n1d\nVersion\n0.16.0\nDetectors\nDetector 1\nInference time: 12.5 ms · Temperature: 54 °C · CPU: 3.1% · Memory: 2.4%\nStorage sizes\nStorage device 1\nTotal: 214.7 GB · Used: 85.9 GB · Free: 128.8 GB\nGPU\nGPU 1\nGPU: 14.5% · Memory: 18.1%",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 6
+    },
+    {
+      "file": "moonraker-en-dark.webp",
+      "size": [
+        664,
+        374
+      ],
+      "text": "Moonraker\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status\nPrinter readings\nPrinter readings\nProgress: 35% · Current layer: 42 · Total layers: 120 · Printing time: 1h · Total job time: 1h · Filament used: 5.2 m · Fan speed: 65%\nPrinting\nNozzle\nTemperature: 205 °C · Target: 205 °C\nHeated bed\nTemperature: 60 °C · Target: 60 °C",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "pterodactyl-en-dark.webp",
+      "size": [
+        664,
+        412
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers\nNodes (returned)\nNode 1\nServers: 3 · Configured RAM allocation: 4.3 GB · Configured RAM capacity: 8.6 GB · Configured disk allocation: 32.2 GB · Configured disk capacity: 64.4 GB · RAM overallocation: Unlimited · Disk overallocation: 0%\nConfigured\nNode 2\nServers: 2 · Configured RAM allocation: 2.1 GB · Configured RAM capacity: 4.3 GB · Configured disk allocation: 10.7 GB · Configured disk capacity: 32.2 GB\nMaintenance",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 2
+    },
+    {
+      "file": "apcups-en-light.webp",
+      "size": [
+        664,
+        294
+      ],
+      "text": "APC UPS\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left\nUPS readings\nUPS readings\nBattery charge: 100% · Load: 24% · Remaining runtime: 32m · Input voltage: 231 V · Output voltage: 230 V · Battery voltage: 13.6 V · Frequency: 50 Hz · Temperature: 26 °C · Rated power: 600 W · Time on battery:\nOnline",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "dockhand-en-light.webp",
+      "size": [
+        664,
+        260
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory\nEnvironments\nEnvironment 1\nTotal: 12 · Running: 10 · Stopped: 2 · Paused: 0 · Updates: 3 · CPU: 7.5% · Memory: 42.2% · Images: 15 · Volumes: 9 · Networks: 5 · Stacks: 5 · Today: 21\nUp",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "whatsupdocker-en-light.webp",
+      "size": [
+        664,
+        373
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates\nContainers\nContainer 1\nStatus: Running · Current: 1.2.0 · Candidate: 1.3.0 · Update type: Tag · Detected: 1/1/2027, 10:00:00 AM\nUpdate available\nContainer 2\nStatus: Running · Current: 2.1.0 · Candidate: 2.1.0\nNo update reported\nContainer 3\nStatus: Stopped · Current: 3.0.0\nUnknown",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 3
+    },
+    {
+      "file": "pulse-en-light.webp",
+      "size": [
+        664,
+        633
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs\nResources by type\nTotal\n32\nAgents / hosts\n3\nVirtual machines\n8\nSystem containers\n12\nDocker resources\n9\nResources by state\nOnline\n3\nRunning\n25\nStopped\n4\nResources by source\nProxmox\n23\nDocker\n9\nHealth verdicts\nActive alerts\n1\nOK\n27\nNeeds attention\n4\nCritical\n1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 14
+    },
+    {
+      "file": "homebridge-en-light.webp",
+      "size": [
+        664,
+        588
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges\nBridge and updates\nUp\n1\nBridge update pending\n0\nPlugin counts\nInstalled plugins\n6\nUpdates\n1\nReturned child bridges\nTotal\n3\nOK\n2\nPending\n0\nDown\n1\nUnknown\n0\nPairing counts\nPaired\n2\nUnpaired\n1\nUnknown\n0",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 12
+    },
+    {
+      "file": "gotify-en-light.webp",
+      "size": [
+        664,
+        576
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages\nApplications\nApplications\n3\nClients\nClients\n2\nReturned message page\nMessages\n5\nMore messages exist\nNo\nPriority counts (page)\nPriority\nPriority: 0 · Messages: 2\nPriority\nPriority: 5 · Messages: 3\nMessage activity (page)\nMessages in last 24h (page)\n2\nMessages in last 7d (page)\n5\nSending apps (page)\n3",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 9
+    },
+    {
+      "file": "glances-en-light.webp",
+      "size": [
+        664,
+        639
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used\nCPU breakdown\nUser time\n16%\nSystem time\n6%\nI/O wait\n2%\nStolen CPU time\n0%\nMemory details\nTotal\n17.2 GB\nAvailable memory\n9.7 GB\nFree\n4.3 GB\nCached\n5.4 GB\nBuffers\n100 MB\nUsed\n7.5 GB\nUsage\n43.75%\nFilesystems\nFilesystem 1\nTotal: 536.9 GB · Used: 236.2 GB · Free: 300.6 GB · Usage: 44%\nNetwork throughput\nInterface 1\nReceive: 4 MB/s · Transmit: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 13
+    },
+    {
+      "file": "frigate-en-light.webp",
+      "size": [
+        664,
+        496
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion\nInventory counts\nDetection FPS (aggregate)\n15.2 FPS\nService uptime\n1d\nVersion\n0.16.0\nDetectors\nDetector 1\nInference time: 12.5 ms · Temperature: 54 °C · CPU: 3.1% · Memory: 2.4%\nStorage sizes\nStorage device 1\nTotal: 214.7 GB · Used: 85.9 GB · Free: 128.8 GB\nGPU\nGPU 1\nGPU: 14.5% · Memory: 18.1%",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 6
+    },
+    {
+      "file": "moonraker-en-light.webp",
+      "size": [
+        664,
+        374
+      ],
+      "text": "Moonraker\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status\nPrinter readings\nPrinter readings\nProgress: 35% · Current layer: 42 · Total layers: 120 · Printing time: 1h · Total job time: 1h · Filament used: 5.2 m · Fan speed: 65%\nPrinting\nNozzle\nTemperature: 205 °C · Target: 205 °C\nHeated bed\nTemperature: 60 °C · Target: 60 °C",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "pterodactyl-en-light.webp",
+      "size": [
+        664,
+        412
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers\nNodes (returned)\nNode 1\nServers: 3 · Configured RAM allocation: 4.3 GB · Configured RAM capacity: 8.6 GB · Configured disk allocation: 32.2 GB · Configured disk capacity: 64.4 GB · RAM overallocation: Unlimited · Disk overallocation: 0%\nConfigured\nNode 2\nServers: 2 · Configured RAM allocation: 2.1 GB · Configured RAM capacity: 4.3 GB · Configured disk allocation: 10.7 GB · Configured disk capacity: 32.2 GB\nMaintenance",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 2
+    },
+    {
+      "file": "apcups-pl-dark.webp",
+      "size": [
+        664,
+        311
+      ],
+      "text": "APC UPS\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas\nOdczyty UPS\nOdczyty UPS\nNaładowanie akumulatora: 100% · Obciążenie: 24% · Pozostały czas pracy: 32m · Napięcie wejściowe: 231 V · Napięcie wyjściowe: 230 V · Napięcie akumulatora: 13,6 V · Częstotliwość: 50 Hz · Temperatura: 26 °C · Moc znamionowa: 600 W · Czas na akumulatorze:\nDostępny",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "dockhand-pl-dark.webp",
+      "size": [
+        664,
+        277
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć\nŚrodowiska\nŚrodowisko 1\nŁącznie: 12 · Uruchomione: 10 · Zatrzymane: 2 · Wstrzymane: 0 · Aktualizacje: 3 · CPU: 7,5% · Pamięć: 42,2% · Obrazy: 15 · Wolumeny: 9 · Sieci: 5 · Stacki: 5 · Dzisiaj: 21\nDostępny",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "whatsupdocker-pl-dark.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje\nKontenery\nKontener 1\nStan: Uruchomione · Obecna: 1.2.0 · Kandydat: 1.3.0 · Typ aktualizacji: Tag · Wykryto: 1.01.2027, 10:00:00\nDostępna aktualizacja\nKontener 2\nStan: Uruchomione · Obecna: 2.1.0 · Kandydat: 2.1.0\nNie zgłoszono aktualizacji\nKontener 3\nStan: Zatrzymane · Obecna: 3.0.0\nNieznane",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 3
+    },
+    {
+      "file": "pulse-pl-dark.webp",
+      "size": [
+        664,
+        634
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC\nZasoby wg typu\nŁącznie\n32\nAgenty / hosty\n3\nMaszyny wirtualne\n8\nKontenery systemowe\n12\nZasoby Dockera\n9\nZasoby wg stanu\nDostępny\n3\nUruchomione\n25\nZatrzymane\n4\nZasoby wg źródła\nProxmox\n23\nDocker\n9\nOcena kondycji\nAktywne alerty\n1\nOK\n27\nWymaga uwagi\n4\nKrytyczny\n1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 14
+    },
+    {
+      "file": "homebridge-pl-dark.webp",
+      "size": [
+        664,
+        606
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne\nMostek i aktualizacje\nDostępny\n1\nOczekująca aktualizacja mostka\n0\nLiczniki wtyczek\nZainstalowane wtyczki\n6\nAktualizacje\n1\nZwrócone mostki podrzędne\nŁącznie\n3\nOK\n2\nOczekujące\n0\nNiedostępny\n1\nNieznane\n0\nLiczniki parowania\nSparowane\n2\nNiesparowane\n1\nNieznane\n0",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 12
+    },
+    {
+      "file": "gotify-pl-dark.webp",
+      "size": [
+        664,
+        594
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości\nAplikacje\nAplikacje\n3\nKlienci\nKlienci\n2\nZwrócona strona wiadomości\nWiadomości\n5\nSą dalsze wiadomości\nNie\nLiczby wg priorytetu (strona)\nPriorytet\nPriorytet: 0 · Wiadomości: 2\nPriorytet\nPriorytet: 5 · Wiadomości: 3\nAktywność wiadomości (strona)\nWiadomości z 24 h (strona)\n2\nWiadomości z 7 dni (strona)\n5\nAplikacje wysyłające (strona)\n3",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 9
+    },
+    {
+      "file": "glances-pl-dark.webp",
+      "size": [
+        664,
+        639
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte\nSzczegóły CPU\nCzas użytkownika\n16%\nCzas systemowy\n6%\nOczekiwanie I/O\n2%\nCzas CPU przejęty przez hypervisor\n0%\nSzczegóły pamięci\nŁącznie\n17,2 GB\nDostępna pamięć\n9,7 GB\nWolne\n4,3 GB\nPamięć podręczna\n5,4 GB\nBufory\n100 MB\nUżyte\n7,5 GB\nUżycie\n43,75%\nSystemy plików\nSystem plików 1\nŁącznie: 536,9 GB · Użyte: 236,2 GB · Wolne: 300,6 GB · Użycie: 44%\nPrzepływność sieci\nInterfejs 1\nOdbieranie: 4 MB/s · Wysyłanie: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 13
+    },
+    {
+      "file": "frigate-pl-dark.webp",
+      "size": [
+        664,
+        496
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja\nLiczniki zasobów\nDetekcja FPS (łącznie)\n15,2 FPS\nCzas działania usługi\n1d\nWersja\n0.16.0\nDetektory\nDetektor 1\nCzas wnioskowania: 12,5 ms · Temperatura: 54 °C · CPU: 3,1% · Pamięć: 2,4%\nRozmiary danych\nNośnik danych 1\nŁącznie: 214,7 GB · Użyte: 85,9 GB · Wolne: 128,8 GB\nGPU\nGPU 1\nGPU: 14,5% · Pamięć: 18,1%",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 6
+    },
+    {
+      "file": "moonraker-pl-dark.webp",
+      "size": [
+        664,
+        391
+      ],
+      "text": "Moonraker\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku\nOdczyty drukarki\nOdczyty drukarki\nPostęp: 35% · Aktualna warstwa: 42 · Liczba warstw: 120 · Czas druku: 1g · Całkowity czas zadania: 1g · Zużyty filament: 5,2 m · Prędkość wentylatora: 65%\nDrukowanie\nDysza\nTemperatura: 205 °C · Cel: 205 °C\nStół grzewczy\nTemperatura: 60 °C · Cel: 60 °C",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "pterodactyl-pl-dark.webp",
+      "size": [
+        664,
+        429
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery\nWęzły (zwrócone)\nWęzeł 1\nSerwery: 3 · Przydział RAM: 4,3 GB · Skonfigurowana pojemność RAM: 8,6 GB · Przydział dysku: 32,2 GB · Skonfigurowana pojemność dysku: 64,4 GB · Nadsubskrypcja RAM: Bez limitu · Nadsubskrypcja dysku: 0%\nSkonfigurowany\nWęzeł 2\nSerwery: 2 · Przydział RAM: 2,1 GB · Skonfigurowana pojemność RAM: 4,3 GB · Przydział dysku: 10,7 GB · Skonfigurowana pojemność dysku: 32,2 GB\nKonserwacja",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 2
+    },
+    {
+      "file": "apcups-pl-light.webp",
+      "size": [
+        664,
+        311
+      ],
+      "text": "APC UPS\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas\nOdczyty UPS\nOdczyty UPS\nNaładowanie akumulatora: 100% · Obciążenie: 24% · Pozostały czas pracy: 32m · Napięcie wejściowe: 231 V · Napięcie wyjściowe: 230 V · Napięcie akumulatora: 13,6 V · Częstotliwość: 50 Hz · Temperatura: 26 °C · Moc znamionowa: 600 W · Czas na akumulatorze:\nDostępny",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "dockhand-pl-light.webp",
+      "size": [
+        664,
+        277
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć\nŚrodowiska\nŚrodowisko 1\nŁącznie: 12 · Uruchomione: 10 · Zatrzymane: 2 · Wstrzymane: 0 · Aktualizacje: 3 · CPU: 7,5% · Pamięć: 42,2% · Obrazy: 15 · Wolumeny: 9 · Sieci: 5 · Stacki: 5 · Dzisiaj: 21\nDostępny",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 1
+    },
+    {
+      "file": "whatsupdocker-pl-light.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje\nKontenery\nKontener 1\nStan: Uruchomione · Obecna: 1.2.0 · Kandydat: 1.3.0 · Typ aktualizacji: Tag · Wykryto: 1.01.2027, 10:00:00\nDostępna aktualizacja\nKontener 2\nStan: Uruchomione · Obecna: 2.1.0 · Kandydat: 2.1.0\nNie zgłoszono aktualizacji\nKontener 3\nStan: Zatrzymane · Obecna: 3.0.0\nNieznane",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 3
+    },
+    {
+      "file": "pulse-pl-light.webp",
+      "size": [
+        664,
+        634
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC\nZasoby wg typu\nŁącznie\n32\nAgenty / hosty\n3\nMaszyny wirtualne\n8\nKontenery systemowe\n12\nZasoby Dockera\n9\nZasoby wg stanu\nDostępny\n3\nUruchomione\n25\nZatrzymane\n4\nZasoby wg źródła\nProxmox\n23\nDocker\n9\nOcena kondycji\nAktywne alerty\n1\nOK\n27\nWymaga uwagi\n4\nKrytyczny\n1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 14
+    },
+    {
+      "file": "homebridge-pl-light.webp",
+      "size": [
+        664,
+        606
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne\nMostek i aktualizacje\nDostępny\n1\nOczekująca aktualizacja mostka\n0\nLiczniki wtyczek\nZainstalowane wtyczki\n6\nAktualizacje\n1\nZwrócone mostki podrzędne\nŁącznie\n3\nOK\n2\nOczekujące\n0\nNiedostępny\n1\nNieznane\n0\nLiczniki parowania\nSparowane\n2\nNiesparowane\n1\nNieznane\n0",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 12
+    },
+    {
+      "file": "gotify-pl-light.webp",
+      "size": [
+        664,
+        594
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości\nAplikacje\nAplikacje\n3\nKlienci\nKlienci\n2\nZwrócona strona wiadomości\nWiadomości\n5\nSą dalsze wiadomości\nNie\nLiczby wg priorytetu (strona)\nPriorytet\nPriorytet: 0 · Wiadomości: 2\nPriorytet\nPriorytet: 5 · Wiadomości: 3\nAktywność wiadomości (strona)\nWiadomości z 24 h (strona)\n2\nWiadomości z 7 dni (strona)\n5\nAplikacje wysyłające (strona)\n3",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 9
+    },
+    {
+      "file": "glances-pl-light.webp",
+      "size": [
+        664,
+        639
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte\nSzczegóły CPU\nCzas użytkownika\n16%\nCzas systemowy\n6%\nOczekiwanie I/O\n2%\nCzas CPU przejęty przez hypervisor\n0%\nSzczegóły pamięci\nŁącznie\n17,2 GB\nDostępna pamięć\n9,7 GB\nWolne\n4,3 GB\nPamięć podręczna\n5,4 GB\nBufory\n100 MB\nUżyte\n7,5 GB\nUżycie\n43,75%\nSystemy plików\nSystem plików 1\nŁącznie: 536,9 GB · Użyte: 236,2 GB · Wolne: 300,6 GB · Użycie: 44%\nPrzepływność sieci\nInterfejs 1\nOdbieranie: 4 MB/s · Wysyłanie: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 13
+    },
+    {
+      "file": "frigate-pl-light.webp",
+      "size": [
+        664,
+        496
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja\nLiczniki zasobów\nDetekcja FPS (łącznie)\n15,2 FPS\nCzas działania usługi\n1d\nWersja\n0.16.0\nDetektory\nDetektor 1\nCzas wnioskowania: 12,5 ms · Temperatura: 54 °C · CPU: 3,1% · Pamięć: 2,4%\nRozmiary danych\nNośnik danych 1\nŁącznie: 214,7 GB · Użyte: 85,9 GB · Wolne: 128,8 GB\nGPU\nGPU 1\nGPU: 14,5% · Pamięć: 18,1%",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 6
+    },
+    {
+      "file": "moonraker-pl-light.webp",
+      "size": [
+        664,
+        391
+      ],
+      "text": "Moonraker\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku\nOdczyty drukarki\nOdczyty drukarki\nPostęp: 35% · Aktualna warstwa: 42 · Liczba warstw: 120 · Czas druku: 1g · Całkowity czas zadania: 1g · Zużyty filament: 5,2 m · Prędkość wentylatora: 65%\nDrukowanie\nDysza\nTemperatura: 205 °C · Cel: 205 °C\nStół grzewczy\nTemperatura: 60 °C · Cel: 60 °C",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "pterodactyl-pl-light.webp",
+      "size": [
+        664,
+        429
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery\nWęzły (zwrócone)\nWęzeł 1\nSerwery: 3 · Przydział RAM: 4,3 GB · Skonfigurowana pojemność RAM: 8,6 GB · Przydział dysku: 32,2 GB · Skonfigurowana pojemność dysku: 64,4 GB · Nadsubskrypcja RAM: Bez limitu · Nadsubskrypcja dysku: 0%\nSkonfigurowany\nWęzeł 2\nSerwery: 2 · Przydział RAM: 2,1 GB · Skonfigurowana pojemność RAM: 4,3 GB · Przydział dysku: 10,7 GB · Skonfigurowana pojemność dysku: 32,2 GB\nKonserwacja",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 2
+    }
+  ],
+  "routes": [
+    [
+      "APC UPS",
+      ""
+    ],
+    [
+      "APC UPS",
+      "extended"
+    ],
+    [
+      "Dockhand",
+      "dashboard/stats"
+    ],
+    [
+      "Dockhand",
+      "extended"
+    ],
+    [
+      "Frigate",
+      "extended"
+    ],
+    [
+      "Frigate",
+      "stats"
+    ],
+    [
+      "Glances",
+      "3/cpu"
+    ],
+    [
+      "Glances",
+      "3/quicklook"
+    ],
+    [
+      "Glances",
+      "extended"
+    ],
+    [
+      "Gotify",
+      "application"
+    ],
+    [
+      "Gotify",
+      "client"
+    ],
+    [
+      "Gotify",
+      "extended"
+    ],
+    [
+      "Gotify",
+      "message"
+    ],
+    [
+      "Homebridge",
+      "extended"
+    ],
+    [
+      "Homebridge",
+      "info"
+    ],
+    [
+      "Moonraker",
+      "display_status"
+    ],
+    [
+      "Moonraker",
+      "extended"
+    ],
+    [
+      "Moonraker",
+      "print_stats"
+    ],
+    [
+      "Moonraker",
+      "webhooks"
+    ],
+    [
+      "Pterodactyl",
+      "extended"
+    ],
+    [
+      "Pterodactyl",
+      "nodes"
+    ],
+    [
+      "Pulse",
+      "extended"
+    ],
+    [
+      "Pulse",
+      "summary"
+    ],
+    [
+      "What's Up Docker",
+      "containers"
+    ],
+    [
+      "What's Up Docker",
+      "extended"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "7",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "6e88de6e85dafd2178c885b7e21875caedac4852"
+}

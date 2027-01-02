@@ -153,3 +153,7 @@ Podmieniono 220 natywnych zrzutów partii 3, 4 i 5 oraz preferowanych wariantów
 ## 2027-01-02, 06:33 CET: shared-row refresh / odświeżenie wspólnych wierszy
 
 Replaced 196 native expanded images in numbered batches 1–5, preferred qBittorrent correction and media; verified 736 counter pairs and 648 extended rows, expected routes and no unexpected/browser errors. Index/checksums pass, source 3380f5b with row wrapping fix. Older preferred expanded cards affected by shared Rows have now been refreshed; compact, upstream, metric and unrelated mobile captures unchanged. Inventory remains 1732/141/1716. / Podmieniono 196 natywnych zrzutów partii 1–5, poprawki qBittorrent i multimediów; 736 kontroli liczników i 648 wierszy, wszystkie trasy, bez błędów. Sumy i indeks zaliczone, rewizja 3380f5b. Dotychczasowe preferowane rozszerzenia korzystające ze wspólnych wierszy po poprawce. Standard, Homepage, mierniki i pozostałe mobilne bez zmian. Indeks 1732/141/1716.
+
+## 2027-01-02, 06:42 CET: operational telemetry / telemetria operacyjna
+
+[Batch 7 gallery](gallery-prep/2027-01-02-batch7/README.md): 124 additional actual fixture renders for ten types, 216 counter and 308 row checks, no unexpected or browser errors. Glances contained compact value above details; isolated regression 3121/3121. Inventory 1856/151/1840. / 124 kolejne rzeczywiste rendery danych testowych 10 typów, 216 kontroli liczników i 308 wierszy, bez błędów. Kompakt Glances nad szczegółami; izolowana regresja 3121/3121. Indeks 1856/151/1840. Bez publikacji.

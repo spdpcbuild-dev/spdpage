@@ -21,6 +21,15 @@ describe("widgets/glances/components/container", () => {
     expect(document.querySelector(".h-\\[68px\\]")).toBeTruthy();
   });
 
+  it("marks the chartless compact layout for containment in an extended card", () => {
+    const { container } = renderWithProviders(
+      <Container chart={false}><div>compact reading</div></Container>,
+      { settings: { hideErrors: false } },
+    );
+    expect(container.querySelector(".sp-glances-container:not(.chart)")).toBeTruthy();
+    expect(screen.getByText("compact reading")).toBeInTheDocument();
+  });
+
   it("renders nothing when error is present and errors are hidden", () => {
     const { container } = renderWithProviders(<Container error={{ message: "nope" }} widget={{ hideErrors: true }} />, {
       settings: { hideErrors: true },

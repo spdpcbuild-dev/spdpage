@@ -1,0 +1,519 @@
+{
+  "captures": [
+    {
+      "file": "apcups-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "APC UPS\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "dockhand-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "whatsupdocker-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 0
+    },
+    {
+      "file": "pulse-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "homebridge-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "gotify-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "glances-en-dark.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "frigate-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "moonraker-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "pterodactyl-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 0
+    },
+    {
+      "file": "apcups-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "APC UPS\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "dockhand-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "whatsupdocker-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 0
+    },
+    {
+      "file": "pulse-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "homebridge-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "gotify-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "glances-en-light.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "frigate-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "moonraker-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "pterodactyl-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 0
+    },
+    {
+      "file": "apcups-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "APC UPS\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "dockhand-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "whatsupdocker-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 0
+    },
+    {
+      "file": "pulse-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "homebridge-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "gotify-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "glances-pl-dark.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "frigate-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "moonraker-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "pterodactyl-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 0
+    },
+    {
+      "file": "apcups-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "APC UPS\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "dockhand-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "whatsupdocker-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 0
+    },
+    {
+      "file": "pulse-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "homebridge-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "gotify-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "glances-pl-light.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "frigate-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "moonraker-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 0
+    },
+    {
+      "file": "pterodactyl-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 0
+    }
+  ],
+  "routes": [
+    [
+      "APC UPS",
+      ""
+    ],
+    [
+      "Dockhand",
+      "dashboard/stats"
+    ],
+    [
+      "Frigate",
+      "stats"
+    ],
+    [
+      "Glances",
+      "3/cpu"
+    ],
+    [
+      "Glances",
+      "3/quicklook"
+    ],
+    [
+      "Gotify",
+      "application"
+    ],
+    [
+      "Gotify",
+      "client"
+    ],
+    [
+      "Gotify",
+      "message"
+    ],
+    [
+      "Homebridge",
+      "info"
+    ],
+    [
+      "Moonraker",
+      "display_status"
+    ],
+    [
+      "Moonraker",
+      "print_stats"
+    ],
+    [
+      "Moonraker",
+      "webhooks"
+    ],
+    [
+      "Pterodactyl",
+      "nodes"
+    ],
+    [
+      "Pulse",
+      "summary"
+    ],
+    [
+      "What's Up Docker",
+      "containers"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": true,
+  "batch": "7",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "6e88de6e85dafd2178c885b7e21875caedac4852"
+}

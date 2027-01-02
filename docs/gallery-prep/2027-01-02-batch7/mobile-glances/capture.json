@@ -1,0 +1,75 @@
+{
+  "captures": [
+    {
+      "file": "glances-en-dark.webp",
+      "size": [
+        370,
+        884
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used\nCPU breakdown\nUser time\n16%\nSystem time\n6%\nI/O wait\n2%\nStolen CPU time\n0%\nMemory details\nTotal\n17.2 GB\nAvailable memory\n9.7 GB\nFree\n4.3 GB\nCached\n5.4 GB\nBuffers\n100 MB\nUsed\n7.5 GB\nUsage\n43.75%\nFilesystems\nFilesystem 1\nTotal: 536.9 GB · Used: 236.2 GB · Free: 300.6 GB · Usage: 44%\nNetwork throughput\nInterface 1\nReceive: 4 MB/s · Transmit: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 13
+    },
+    {
+      "file": "glances-en-light.webp",
+      "size": [
+        370,
+        884
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used\nCPU breakdown\nUser time\n16%\nSystem time\n6%\nI/O wait\n2%\nStolen CPU time\n0%\nMemory details\nTotal\n17.2 GB\nAvailable memory\n9.7 GB\nFree\n4.3 GB\nCached\n5.4 GB\nBuffers\n100 MB\nUsed\n7.5 GB\nUsage\n43.75%\nFilesystems\nFilesystem 1\nTotal: 536.9 GB · Used: 236.2 GB · Free: 300.6 GB · Usage: 44%\nNetwork throughput\nInterface 1\nReceive: 4 MB/s · Transmit: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 13
+    },
+    {
+      "file": "glances-pl-dark.webp",
+      "size": [
+        370,
+        884
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte\nSzczegóły CPU\nCzas użytkownika\n16%\nCzas systemowy\n6%\nOczekiwanie I/O\n2%\nCzas CPU przejęty przez hypervisor\n0%\nSzczegóły pamięci\nŁącznie\n17,2 GB\nDostępna pamięć\n9,7 GB\nWolne\n4,3 GB\nPamięć podręczna\n5,4 GB\nBufory\n100 MB\nUżyte\n7,5 GB\nUżycie\n43,75%\nSystemy plików\nSystem plików 1\nŁącznie: 536,9 GB · Użyte: 236,2 GB · Wolne: 300,6 GB · Użycie: 44%\nPrzepływność sieci\nInterfejs 1\nOdbieranie: 4 MB/s · Wysyłanie: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 13
+    },
+    {
+      "file": "glances-pl-light.webp",
+      "size": [
+        370,
+        884
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte\nSzczegóły CPU\nCzas użytkownika\n16%\nCzas systemowy\n6%\nOczekiwanie I/O\n2%\nCzas CPU przejęty przez hypervisor\n0%\nSzczegóły pamięci\nŁącznie\n17,2 GB\nDostępna pamięć\n9,7 GB\nWolne\n4,3 GB\nPamięć podręczna\n5,4 GB\nBufory\n100 MB\nUżyte\n7,5 GB\nUżycie\n43,75%\nSystemy plików\nSystem plików 1\nŁącznie: 536,9 GB · Użyte: 236,2 GB · Wolne: 300,6 GB · Użycie: 44%\nPrzepływność sieci\nInterfejs 1\nOdbieranie: 4 MB/s · Wysyłanie: 1 MB/s",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 13
+    }
+  ],
+  "routes": [
+    [
+      "Glances",
+      "3/cpu"
+    ],
+    [
+      "Glances",
+      "3/quicklook"
+    ],
+    [
+      "Glances",
+      "extended"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "7",
+  "mobile_widget": "glances",
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "6e88de6e85dafd2178c885b7e21875caedac4852"
+}

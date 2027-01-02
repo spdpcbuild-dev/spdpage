@@ -25,7 +25,7 @@ parser.add_argument("--dev", action="store_true")
 parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--port", type=int, default=3997)
-parser.add_argument("--batch", choices=("1", "2", "3", "4", "5", "6"), default="1", help="Preserve the original gallery; opt into batches 2–6")
+parser.add_argument("--batch", choices=("1", "2", "3", "4", "5", "6", "7"), default="1", help="Preserve the original gallery; opt into batches 2–7")
 selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
 selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
@@ -197,9 +197,14 @@ if args.batch == "6":
 
     types, groups = TYPES, GROUPS
 
+if args.batch == "7":
+    from widget_gallery_batch7 import TYPES, GROUPS
+
+    types, groups = TYPES, GROUPS
+
 if args.upstream:
     # The pinned Homepage has no HBM service widget; do not synthesize a counterpart.
-    types = {name: item for name, item in types.items() if item.get("upstream", True)}
+    types = {name: {**item, "compact": item.get("upstream_compact", item["compact"])} for name, item in types.items() if item.get("upstream", True)}
 
 if args.peanut_series and (not args.components or args.upstream or args.compact or args.batch != "3" or args.widget != "peanut"):
     parser.error("--peanut-series requires --components --batch 3 --widget peanut")
@@ -373,8 +378,11 @@ def main():
                             card = page.locator("li.service", has=page.locator(".service-name", has_text=name)).first.locator(".service-card")
                             if args.upstream or args.compact:
                                 # Compact calls must have completed; no extended section is expected.
-                                card.locator(".service-block-value").first.wait_for(timeout=20_000)
-                                page.wait_for_function("(name) => [...document.querySelectorAll('li.service')].some((el) => el.dataset.name === name && [...el.querySelectorAll('.service-block-value')].some((value) => value.textContent.trim() !== '-'))", arg=name, timeout=20_000)
+                                if item.get("compact_expected"):
+                                    card.get_by_text(item["compact_expected"][language == "pl"], exact=True).first.wait_for(timeout=20_000)
+                                else:
+                                    card.locator(".service-block-value").first.wait_for(timeout=20_000)
+                                    page.wait_for_function("(name) => [...document.querySelectorAll('li.service')].some((el) => el.dataset.name === name && [...el.querySelectorAll('.service-block-value')].some((value) => value.textContent.trim() !== '-'))", arg=name, timeout=20_000)
                                 assert card.locator(".sp-extended").count() == 0
                             else:
                                 heading = (["Available metrics", "Dostępne metryki"] if args.settings_widget else item["expected"])[language == "pl"]
@@ -385,6 +393,15 @@ def main():
                                     assert card.locator('option[value="cpu"]').count() == 1
                                     assert card.get_by_text("Additional Netdata agents" if language == "en" else "Dodatkowe agenty Netdata").count() == 0
                                     assert card.get_by_text("Browse host catalog" if language == "en" else "Przeglądaj katalog hosta").count() == 0
+                            if not args.upstream and not args.compact and item["type"] == "glances":
+                                card.get_by_text(item["compact_expected"][language == "pl"], exact=True).first.wait_for(timeout=20_000)
+                                placement = card.evaluate("""card => {
+                                  const compact = card.querySelector('.sp-glances-container');
+                                  const detail = card.querySelector('.sp-extended');
+                                  const bottom = detail.getBoundingClientRect().top;
+                                  return [...compact.children].filter(el => el.classList.contains('z-20')).every(el => el.getBoundingClientRect().bottom <= bottom+1);
+                                }""")
+                                assert placement, "Glances compact reading overlaps extended details"
                             if not args.upstream and not args.compact and not args.settings_widget and item["type"] == "netdata":
                                 assert card.get_by_role("tab").count() == 0
                                 assert card.locator(".sp-netdata-chart").count() == 3
