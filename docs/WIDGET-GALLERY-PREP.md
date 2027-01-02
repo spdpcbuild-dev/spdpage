@@ -109,3 +109,7 @@ All five numbered native gallery batches now include standard cards: 160 compact
 ## 2027-01-02: download and processing observations / pobieranie i przetwarzanie
 
 [Native gallery batch](gallery-prep/2027-01-02-downloads/README.md): 192 captures across sixteen additional types in SPDpage standard/extended and pinned Homepage standard, both languages and themes. All expanded charts have three fixture observations; browser routes, labels and checksum manifests verified. Gallery now 1180 screenshots, 96 widget types, 1164 preferred variants. / 192 natywne rendery 16 dodatkowych typów w trzech wariantach, dwóch językach i motywach. Sprawdzono trzy obserwacje każdego wykresu, trasy, etykiety i sumy kontrolne; indeks 1180 obrazów, 96 typów, 1164 warianty.
+
+2027-01-02 02:33 CET: Netdata prior expanded and editor captures have historical host tabs and selection; do not promote those variants. Regenerate native local-only captures following DEV 79142e7 before release. / Poprzednie zrzuty rozszerzenia i edytora Netdata przedstawiają dawny wybór hostów; odtworzyć zrzuty lokalnego Agenta przed publikacją.
+
+02:35 CET: replaced twelve preferred Netdata captures after local-Agent-only simplification; desktop widget, settings and mobile extended in EN/PL and both themes, local-only routes and no host tabs, 83 focused tests passed. Earlier batch4 images remain historical. / Podmieniono dwanaście preferowanych zrzutów Netdata, bez wyboru hosta, dwie wersje językowe i dwa motywy; 83 testy celowane zaliczone.

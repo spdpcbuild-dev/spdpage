@@ -1,3 +1,4 @@
+import { localNode } from "spdpage/extended/netdata";
 import { netdataCatalog, netdataHosts, netdataSeries, netdataSummary } from "spdpage/extended/netdata-reader";
 import { ReaderError } from "spdpage/gaming/reader";
 import { withAuth } from "utils/auth";
@@ -20,10 +21,13 @@ export async function handler(req, res) {
   if (widget?.type !== "netdata") return res.status(404).end();
   res.setHeader("Cache-Control", "no-store");
   try {
-    if (mode === "hosts") return res.json(await netdataHosts(widget));
+    if (mode === "hosts") {
+      const nodes = await netdataHosts({ ...widget, netdataAgents: undefined, netdataHosts: undefined });
+      return res.json(nodes.filter(({ id }) => id === localNode));
+    }
     if (mode === "summary") return res.json(await netdataSummary(widget));
-    if (mode === "catalog" && typeof host === "string") return res.json(await netdataCatalog(widget, host));
-    if (mode === "series" && typeof host === "string" && typeof chart === "string") {
+    if (mode === "catalog" && host === localNode) return res.json(await netdataCatalog(widget, host));
+    if (mode === "series" && host === localNode && typeof chart === "string") {
       const series = await netdataSeries(widget, host, chart, history === "true", period);
       if (history === "true" && reading === "true") {
         try {

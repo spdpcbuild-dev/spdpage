@@ -13,4 +13,4 @@ widget:
   url: http://netdata.host.or.ip
 ```
 
-SPDpage adds optional extended host selection, metric catalog and history: [English](../../added-widgets/netdata.md) · [Polski](../../added-widgets/netdata.pl.md).
+SPDpage adds optional extended local metric catalog and history: [English](../../added-widgets/netdata.md) · [Polski](../../added-widgets/netdata.pl.md).

@@ -20,7 +20,7 @@ const nodes = [
 ];
 const metrics = [{ id: "system.cpu", title: "CPU usage", units: "%", dimensions: ["user"] }];
 
-it("shows host selection and chart options in standard mode and retains them when changing view", () => {
+it("shows local chart options in standard mode and retains them when changing view", () => {
   useNetdata.mockImplementation((_identity, mode) => ({ data: mode === "hosts" ? nodes : metrics }));
   const view = {
     page: "service",
@@ -59,16 +59,15 @@ it("shows host selection and chart options in standard mode and retains them whe
   expect(unit.value).toBe("MB/s");
   expect(screen.getByRole("switch", { name: "netdata.rx" })).toBeChecked();
   expect(screen.getByRole("switch", { name: "netdata.tx" })).toBeChecked();
-  const child = screen.getByRole("switch", { name: "Child · Online" });
-  fireEvent.click(child);
-  expect(child).toBeChecked();
+  expect(screen.queryByRole("switch", { name: "Child · Online" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("combobox", { name: "Przeglądaj katalog hosta" })).not.toBeInTheDocument();
   const cpu = () => within(screen.getByText("Wykorzystanie procesora").closest(".sp-netdata-metric-option"));
   const chart = cpu().getByRole("switch", { name: "Wykres historyczny" });
   fireEvent.click(chart);
   expect(chart).toBeChecked();
   fireEvent.change(mode, { target: { value: "extended" } });
   expect(mode.value).toBe("extended");
-  expect(screen.getByRole("switch", { name: "Child · Online" })).toBeChecked();
+  expect(screen.queryByRole("switch", { name: "Child · Online" })).not.toBeInTheDocument();
   expect(cpu().getByRole("switch", { name: "Wykres historyczny" })).toBeChecked();
   fireEvent.change(mode, { target: { value: "standard" } });
   expect(mode.value).toBe("standard");

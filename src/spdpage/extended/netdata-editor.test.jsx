@@ -22,8 +22,8 @@ metrics.push(
   { id: "system.ram", context: "system.ram", title: "RAM usage", units: "MiB" },
 );
 useNetdata.mockImplementation((widget, mode) => ({ data: mode === "hosts" ? nodes : metrics }));
-function TestEditor() {
-  const [values, setValues] = useState({});
+function TestEditor({ initial = {} }) {
+  const [values, setValues] = useState(initial);
   return (
     <LanguageContext.Provider value="pl">
       <NetdataEditor
@@ -35,13 +35,13 @@ function TestEditor() {
     </LanguageContext.Provider>
   );
 }
-it("multiselects hosts, accesses any metric by search and independent reading/chart switches", () => {
-  render(<TestEditor />);
-  fireEvent.click(screen.getByRole("switch", { name: "Child · Offline" }));
-  fireEvent.click(screen.getByRole("switch", { name: "Other · Online" }));
-  expect(screen.getByTestId("config").textContent).toContain("child");
-  expect(screen.getByTestId("config").textContent).toContain("other");
-  fireEvent.change(screen.getByRole("combobox", { name: "Przeglądaj katalog hosta" }), { target: { value: "child" } });
+it("discovers only the local catalog and exposes independent reading/chart switches", () => {
+  useNetdata.mockClear();
+  render(<TestEditor initial={{ netdataHosts: '["child"]', netdataAgents: "Other = http://192.168.10.2:19999" }} />);
+  expect(screen.queryByRole("switch", { name: "Child · Offline" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("combobox", { name: "Przeglądaj katalog hosta" })).not.toBeInTheDocument();
+  expect(screen.queryByText("Dodatkowe agenty Netdata")).not.toBeInTheDocument();
+  expect(useNetdata.mock.calls.every((call) => call[1] === "catalog" && call[2].host === "@local")).toBe(true);
   expect(screen.queryByText("Metric 98")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("switch", { name: /Pokaż pełny katalog/ }));
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "chart.98" } });
@@ -51,7 +51,7 @@ it("multiselects hosts, accesses any metric by search and independent reading/ch
   fireEvent.click(screen.getByRole("switch", { name: "Aktualny odczyt" }));
   fireEvent.click(screen.getByRole("switch", { name: "Wykres historyczny" }));
   const saved = JSON.parse(screen.getByTestId("config").textContent);
-  expect(JSON.parse(saved.netdataHosts)).toEqual(["@local", "child", "other"]);
+  expect(JSON.parse(saved.netdataHosts)).toEqual(["child"]); // backwards-compatible, ignored
   expect(JSON.parse(saved.netdataReadings)).toContain("chart.98");
   expect(JSON.parse(saved.netdataCharts)).toEqual(["chart.98"]);
 });
@@ -100,15 +100,18 @@ it("shows host-wide and per-interface RX/TX in the regular network category", ()
   expect(JSON.parse(JSON.parse(screen.getByTestId("config").textContent).netdataCharts)).toEqual(["net.eth0"]);
 });
 
-it("inherits shared checkboxes after switching catalog or adding a new host", () => {
-  useNetdata.mockImplementation((_widget, mode) => ({ data: mode === "hosts" ? nodes : metrics }));
-  render(<TestEditor />);
+it("retains legacy host-scoped metric ids in the local catalog", () => {
+  useNetdata.mockImplementation(() => ({ data: metrics }));
+  render(
+    <TestEditor
+      initial={{
+        netdataHosts: '["other"]',
+        netdataReadings: JSON.stringify([JSON.stringify(["other", "system.cpu"])]),
+      }}
+    />,
+  );
   const cpu = screen.getByText("Wykorzystanie procesora").closest(".sp-netdata-metric-option");
+  expect(within(cpu).getByRole("switch", { name: "Aktualny odczyt" })).toHaveAttribute("aria-checked", "true");
   fireEvent.click(within(cpu).getByRole("switch", { name: "Wykres historyczny" }));
-  fireEvent.click(screen.getByRole("switch", { name: "Other · Online" }));
-  fireEvent.change(screen.getByRole("combobox", { name: "Przeglądaj katalog hosta" }), { target: { value: "other" } });
-  const inherited = screen.getByText("Wykorzystanie procesora").closest(".sp-netdata-metric-option");
-  expect(within(inherited).getByRole("switch", { name: "Aktualny odczyt" })).toHaveAttribute("aria-checked", "true");
-  expect(within(inherited).getByRole("switch", { name: "Wykres historyczny" })).toHaveAttribute("aria-checked", "true");
   expect(JSON.parse(JSON.parse(screen.getByTestId("config").textContent).netdataCharts)).toEqual(["system.cpu"]);
 });

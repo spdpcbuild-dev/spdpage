@@ -1,12 +1,12 @@
 **English** | Polski below
 
-# Netdata: hotfix gallery
+# Netdata: local Agent gallery
 
-Sixteen native React captures after the shared standard-grid and Netdata host-tab hotfix (desktop widget/settings, compact mobile and expanded mobile × EN/PL × dark/light). Source: prepared commit a219abc6e9eb7e1b4c59b3cda559f379f044373c, synchronized with dev 42e9b6b2dce853a5719738b99e3d4bc6702c4b69, plus capture harness changes. All values and four host names are fixtures. The compact card shows current RX/TX in MB/s; the expanded card switches between hosts with shared metric settings and an explicitly offline host. No real account data or addresses. The capture checks the host routes, localized labels, valid frames and absence of browser errors. Separate tests cover API discovery and unit conversion. No website publication.
+Sixteen native React capture variants: desktop widget and settings, mobile standard and expanded, EN/PL × dark/light. Twelve updated after local-only DEV 79142e701c1f2deda733ab408fc97af40e4ede6e (prepared base ae1a4c227419912c18c40c3003340e654acf93ac plus synchronized code and updated harness); four prior mobile standard captures remain valid and unchanged. All values are fictional. Host tabs, picker and extra-agent editor are absent; metrics are discovered from the configured local Agent. Compact and extended RX/TX show consistent fixture values. Tests assert local-only routes, chart count, localization and absence of browser errors.
 
-# Netdata: galeria po poprawkach
+# Netdata: galeria lokalnego Agenta
 
-Szesnaście rzeczywistych renderów React: widget i ustawienia na desktopie oraz widok standardowy i rozszerzony na urządzeniu mobilnym, w EN/PL i jasnym/ciemnym motywie. Wartości i cztery hosty są testowe. Aktualne RX/TX w MB/s, karty hostów ze wspólnymi ustawieniami i stan offline. Test przechwytywania sprawdza zapytania hostów, tłumaczenia, poprawność renderów i brak błędów przeglądarki. Bez publikacji witryny.
+Szesnaście natywnych renderów w EN/PL i dwóch motywach; dwanaście aktualnych z widoku rozszerzonego desktop/mobile i edytora, cztery wcześniejsze standardowe mobilne pozostają aktualne. Dane testowe; usunięto zakładki, wybór hosta i dodatkowych agentów. Odczyty RX/TX spójne między standardem i rozszerzeniem. Sprawdzone lokalne trasy, liczba wykresów, tłumaczenia i brak błędów przeglądarki. Bez publikacji witryny.
 
 ## PeaNUT live mode / PeaNUT na żywo
 

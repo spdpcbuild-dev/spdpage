@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { AppearanceContext } from "../context";
 import { LanguageContext } from "../text";
@@ -23,38 +23,26 @@ useNetdata.mockImplementation((w, mode) => ({
           ],
         },
 }));
-it("queries only the active host and current page; offline and absent host values are unavailable", () => {
+it("queries only local metrics, pages charts and ignores saved legacy host selections", () => {
   useNetdata.mockClear();
-  const charts = ["@local", "child"].flatMap((host) =>
-    ["a", "b", "c", "d", "e"].map((chart) => JSON.stringify([host, chart])),
-  );
+  const charts = ["a", "b", "c", "d", "e"].map((chart) => JSON.stringify(["child", chart]));
   render(
     <LanguageContext.Provider value="pl">
       <NetdataDetails
         widget={{
-          netdataHosts: JSON.stringify(["@local", "child", "absent"]),
+          netdataHosts: '["child","absent"]',
           netdataReadings: JSON.stringify(charts),
           netdataCharts: JSON.stringify(charts),
         }}
       />
     </LanguageContext.Provider>,
   );
-  expect(screen.getByRole("tab", { name: "Parent Online" })).toHaveAttribute("aria-selected", "true");
+  expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+  expect(screen.queryByText("Child")).not.toBeInTheDocument();
   expect(screen.getAllByRole("img", { name: "CPU" })).toHaveLength(4);
-  expect(useNetdata.mock.calls.filter((call) => call[1] === "series").every((call) => call[2].host === "@local")).toBe(
-    true,
-  );
+  expect(useNetdata.mock.calls.every((call) => call[1] === "series" && call[2].host === "@local")).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "Następna" }));
   expect(screen.getAllByRole("img", { name: "CPU" })).toHaveLength(1);
-  useNetdata.mockClear();
-  fireEvent.click(screen.getByRole("tab", { name: "Child Offline" }));
-  expect(screen.getByRole("tab", { name: "Child Offline" })).toHaveAttribute("aria-selected", "true");
-  expect(screen.queryAllByRole("img")).toHaveLength(0);
-  expect(within(screen.getByRole("tabpanel")).getAllByText("Niedostępne")).toHaveLength(5);
-  expect(useNetdata.mock.calls.filter((call) => call[1] === "series")).toHaveLength(0);
-  fireEvent.keyDown(screen.getByRole("tab", { name: "Child Offline" }), { key: "ArrowRight" });
-  expect(screen.getByRole("tab", { name: "absent Nieznany" })).toHaveAttribute("aria-selected", "true");
-  expect(screen.queryAllByRole("img")).toHaveLength(0);
 });
 it("draws actual sample positions and breaks on missing data", () => {
   expect(
@@ -138,21 +126,15 @@ it("uses the chosen byte unit for current readings and historical axes", () => {
   expect(screen.getByText("0,5 – 2 MB/s")).toBeInTheDocument();
 });
 
-it("switches online hosts, loads only the same shared metrics for the selected host, and shows missing chart", () => {
+it("shows a missing local chart as unavailable without switching to legacy remote hosts", () => {
   useNetdata.mockImplementation((_w, mode, q) =>
-    mode === "hosts"
-      ? {
-          data: [
-            { id: "@local", name: "Parent", state: "online" },
-            { id: "pc", name: "PC", state: "online" },
-          ],
-        }
-      : q.host === "pc" && q.chart === "system.cpu"
-        ? { data: { problem: "unavailable" } }
-        : { data: { id: q.chart, context: q.chart, units: "%", dimensions: ["user"], points: [[100, 10]] } },
+    mode === "series" && q.chart === "system.cpu"
+      ? { data: { problem: "unavailable" } }
+      : { data: { id: q.chart, context: q.chart, units: "%", dimensions: ["user"], points: [[100, 10]] } },
   );
+  useNetdata.mockClear();
   const values = {
-    netdataHosts: '["@local","pc"]',
+    netdataHosts: '["pc"]',
     netdataReadings: '["system.cpu","system.ram"]',
     netdataCharts: '["system.cpu","system.ram"]',
   };
@@ -161,14 +143,10 @@ it("switches online hosts, loads only the same shared metrics for the selected h
       <NetdataDetails widget={values} />
     </LanguageContext.Provider>,
   );
-  useNetdata.mockClear();
-  fireEvent.click(screen.getByRole("tab", { name: "PC Online" }));
-  expect(screen.getByRole("tab", { name: "PC Online" })).toHaveAttribute("aria-selected", "true");
   expect(screen.getByText("Niedostępne")).toBeInTheDocument();
   expect(screen.queryAllByRole("img")).toHaveLength(1);
-  const calls = useNetdata.mock.calls.filter((c) => c[1] === "series");
-  expect(calls.map((c) => [c[2].host, c[2].chart])).toEqual([
-    ["pc", "system.cpu"],
-    ["pc", "system.ram"],
+  expect(useNetdata.mock.calls.map((c) => [c[2].host, c[2].chart])).toEqual([
+    ["@local", "system.cpu"],
+    ["@local", "system.ram"],
   ]);
 });

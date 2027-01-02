@@ -225,7 +225,7 @@ def main():
                 expected_routes |= {(name, endpoint) for name, item in types.items() for endpoint in item.get("detail_proxy", {})}
                 expected_routes |= {(name, "netdata/" + endpoint) for name, item in types.items() for endpoint in item.get("netdata", {}) if not endpoint.startswith("catalog/")}
                 if args.settings_widget:
-                    expected_routes = {("Netdata", "netdata/hosts"), ("Netdata", "netdata/catalog/@local")}
+                    expected_routes = {("Netdata", "netdata/catalog/@local")}
             missing = expected_routes - seen
             if missing:
                 raise RuntimeError(f"Fixture was never requested: {missing}")

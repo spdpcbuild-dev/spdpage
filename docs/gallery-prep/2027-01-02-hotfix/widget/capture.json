@@ -4,36 +4,36 @@
       "file": "netdata-en-dark.webp",
       "size": [
         664,
-        774
+        654
       ],
-      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)\nMonitored hosts\nDemo parent\nOnline\nDemo child\nOnline\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\n\nShared metric selection for all hosts\n\nCPU utilization\n%\nUser processes\n17 %\nSystem processes\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nUser processes\n●\nSystem processes\nRAM usage\nMiB\nUsed\n7,808 MiB\nFree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nMB/s\nIncoming (RX)\n0.03 MB/s\nOutgoing (TX)\n0.01 MB/s\n0.01 – 0.04 MB/s\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)",
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)\nCPU utilization\n%\nUser processes\n17 %\nSystem processes\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nUser processes\n●\nSystem processes\nRAM usage\nMiB\nUsed\n7,808 MiB\nFree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nMB/s\nIncoming (RX)\n21 MB/s\nOutgoing (TX)\n8.5 MB/s\n8 – 27.5 MB/s\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)",
       "theme": "spdpage theme-slate scheme-dark dark"
     },
     {
       "file": "netdata-en-light.webp",
       "size": [
         664,
-        774
+        654
       ],
-      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)\nMonitored hosts\nDemo parent\nOnline\nDemo child\nOnline\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\n\nShared metric selection for all hosts\n\nCPU utilization\n%\nUser processes\n17 %\nSystem processes\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nUser processes\n●\nSystem processes\nRAM usage\nMiB\nUsed\n7,808 MiB\nFree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nMB/s\nIncoming (RX)\n0.03 MB/s\nOutgoing (TX)\n0.01 MB/s\n0.01 – 0.04 MB/s\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)",
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)\nCPU utilization\n%\nUser processes\n17 %\nSystem processes\n5.4 %\n3 – 17 %\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nUser processes\n●\nSystem processes\nRAM usage\nMiB\nUsed\n7,808 MiB\nFree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nMB/s\nIncoming (RX)\n21 MB/s\nOutgoing (TX)\n8.5 MB/s\n8 – 27.5 MB/s\n1/1/27, 8:00 AM – 1/1/27, 9:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)",
       "theme": "spdpage theme-slate scheme-light light"
     },
     {
       "file": "netdata-pl-dark.webp",
       "size": [
         664,
-        814
+        694
       ],
-      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)\nMonitorowane hosty\nDemo parent\nOnline\nDemo child\nOnline\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\n\nWspólny wybór mierników dla wszystkich hostów\n\nWykorzystanie procesora\n%\nProcesy użytkownika\n17 %\nProcesy systemowe\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nProcesy użytkownika\n●\nProcesy systemowe\nWykorzystanie pamięci RAM\nMiB\nZajęte\n7808 MiB\nWolne\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nMB/s\nRuch przychodzący (RX)\n0,03 MB/s\nRuch wychodzący (TX)\n0,01 MB/s\n0,01 – 0,04 MB/s\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)",
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)\nWykorzystanie procesora\n%\nProcesy użytkownika\n17 %\nProcesy systemowe\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nProcesy użytkownika\n●\nProcesy systemowe\nWykorzystanie pamięci RAM\nMiB\nZajęte\n7808 MiB\nWolne\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nMB/s\nRuch przychodzący (RX)\n21 MB/s\nRuch wychodzący (TX)\n8,5 MB/s\n8 – 27,5 MB/s\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)",
       "theme": "spdpage theme-slate scheme-dark dark"
     },
     {
       "file": "netdata-pl-light.webp",
       "size": [
         664,
-        814
+        694
       ],
-      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)\nMonitorowane hosty\nDemo parent\nOnline\nDemo child\nOnline\nDemo Windows desktop\nOnline\nDemo Windows laptop\nOffline\n\nWspólny wybór mierników dla wszystkich hostów\n\nWykorzystanie procesora\n%\nProcesy użytkownika\n17 %\nProcesy systemowe\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nProcesy użytkownika\n●\nProcesy systemowe\nWykorzystanie pamięci RAM\nMiB\nZajęte\n7808 MiB\nWolne\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nMB/s\nRuch przychodzący (RX)\n0,03 MB/s\nRuch wychodzący (TX)\n0,01 MB/s\n0,01 – 0,04 MB/s\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)",
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)\nWykorzystanie procesora\n%\nProcesy użytkownika\n17 %\nProcesy systemowe\n5,4 %\n3 – 17 %\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nProcesy użytkownika\n●\nProcesy systemowe\nWykorzystanie pamięci RAM\nMiB\nZajęte\n7808 MiB\nWolne\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nMB/s\nRuch przychodzący (RX)\n21 MB/s\nRuch wychodzący (TX)\n8,5 MB/s\n8 – 27,5 MB/s\n1.01.2027, 08:00 – 1.01.2027, 09:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)",
       "theme": "spdpage theme-slate scheme-light light"
     }
   ],
@@ -41,10 +41,6 @@
     [
       "Netdata",
       "info"
-    ],
-    [
-      "Netdata",
-      "netdata/hosts"
     ],
     [
       "Netdata",
@@ -57,30 +53,6 @@
     [
       "Netdata",
       "netdata/series/@local/system.ram"
-    ],
-    [
-      "Netdata",
-      "netdata/series/demo-desktop/system.cpu"
-    ],
-    [
-      "Netdata",
-      "netdata/series/demo-desktop/system.net"
-    ],
-    [
-      "Netdata",
-      "netdata/series/demo-desktop/system.ram"
-    ],
-    [
-      "Netdata",
-      "netdata/series/demo-node/system.cpu"
-    ],
-    [
-      "Netdata",
-      "netdata/series/demo-node/system.net"
-    ],
-    [
-      "Netdata",
-      "netdata/series/demo-node/system.ram"
     ],
     [
       "Netdata",
@@ -98,5 +70,7 @@
   "widget": "netdata",
   "settings_widget": null,
   "peanut_series": false,
-  "peanut_steps": []
+  "peanut_steps": [],
+  "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
+  "synchronized_dev": "79142e701c1f2deda733ab408fc97af40e4ede6e"
 }

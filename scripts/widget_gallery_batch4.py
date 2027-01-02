@@ -49,19 +49,11 @@ h2=checkrow("b",name="Demo host B",state=1,last_check=C,plugin_output="Sample un
 s1=checkrow("s1",host_name="Demo host A",description="Filesystem",state=0,last_check=C,plugin_output="Sample OK")
 s2=checkrow("s2",host_name="Demo host A",description="Memory",state=1,last_check=C,plugin_output="Sample warning")
 TYPES = {
- "Netdata":{"type":"netdata","icon":"netdata","options":{"netdataHosts":json.dumps(["@local","demo-node","demo-desktop","demo-laptop"]),
-      "netdataReadings":json.dumps(["system.cpu","system.ram","system.net"]),"netdataCharts":json.dumps(["system.cpu","system.net"]), "netdataTrafficUnit":"MB/s"},
-      "compact":{"info":{"alarms":{"warning":2,"critical":1}}},"netdata":{"summary":{"cpu":22.4,"ram":48.8,"rx":168000000,"tx":68000000},"hosts":hosts,
-        "catalog/@local":catalog,"series/@local/system.cpu":{**cpu,"points":cpu_points,"latest":{"user":17,"system":5.4}},
+ "Netdata":{"type":"netdata","icon":"netdata","options":{"netdataReadings":json.dumps(["system.cpu","system.ram","system.net"]),"netdataCharts":json.dumps(["system.cpu","system.net"]), "netdataTrafficUnit":"MB/s"},
+      "compact":{"info":{"alarms":{"warning":2,"critical":1}}},"netdata":{"summary":{"cpu":22.4,"ram":48.8,"rx":168000000,"tx":68000000},"catalog/@local":catalog,"series/@local/system.cpu":{**cpu,"points":cpu_points,"latest":{"user":17,"system":5.4}},
         "series/@local/system.ram":{**ram,"points":[[1798794000,7808,8192]],"latest":{"used":7808,"free":8192}},
-        "series/@local/system.net":{**traffic,"points":[[1798790400,145,-64],[1798792200,320,-102],[1798794000,210,-85]],"latest":{"received":210,"sent":-85}},
-        "series/demo-node/system.cpu":{**cpu,"points":[[1798790400,24,7],[1798792200,13,4],[1798794000,15,6]],"latest":{"user":15,"system":6}},
-        "series/demo-node/system.ram":{**ram,"points":[[1798794000,3500,4680]],"latest":{"used":3500,"free":4680}},
-        "series/demo-node/system.net":{**traffic,"points":[[1798790400,120000,-24000],[1798792200,140000,-42000],[1798794000,130000,-20000]],"latest":{"received":130000,"sent":-20000}},
-        "series/demo-desktop/system.cpu":{**cpu,"points":[[1798790400,18,3],[1798792200,12,2],[1798794000,10,3]],"latest":{"user":10,"system":3}},
-        "series/demo-desktop/system.ram":{**ram,"points":[[1798794000,12600,20168]],"latest":{"used":12600,"free":20168}},
-        "series/demo-desktop/system.net":{**traffic,"points":[[1798790400,160000,-48000],[1798792200,190000,-47000],[1798794000,168000,-42000]],"latest":{"received":168000,"sent":-42000}}},
-      "expected":["Monitored hosts","Monitorowane hosty"]},
+        "series/@local/system.net":{**traffic,"points":[[1798790400,145000,-64000],[1798792200,220000,-102000],[1798794000,168000,-68000]],"latest":{"received":168000,"sent":-68000}}}, "expected":["CPU utilization","Wykorzystanie procesora"]},
+
  "Uptime Kuma":{"type":"uptimekuma","icon":"uptime-kuma","options":{"kumaChart":True,"kumaHistory":True},
       "compact":{"status_page":{"publicGroupList":[{"id":1,"name":"Demo infrastructure","monitorList":monitors}],"incident":{**inc,"createdDate":C,"style":"danger"}},
                  "heartbeat":{"heartbeatList":{"1":heartbeat(history),"2":heartbeat(failed)},"uptimeList":{"1_24":1,"2_24":.96}}},

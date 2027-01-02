@@ -378,13 +378,11 @@ def main():
                                     card.locator(".sp-netdata-category").first.wait_for(timeout=20_000)
                                     card.locator(".sp-netdata-metric-option").first.wait_for(timeout=20_000)
                                     assert card.locator('option[value="cpu"]').count() == 1
+                                    assert card.get_by_text("Additional Netdata agents" if language == "en" else "Dodatkowe agenty Netdata").count() == 0
+                                    assert card.get_by_text("Browse host catalog" if language == "en" else "Przeglądaj katalog hosta").count() == 0
                             if not args.upstream and not args.compact and not args.settings_widget and item["type"] == "netdata":
-                                tabs = card.get_by_role("tab")
-                                for tab_index in range(tabs.count()):
-                                    tabs.nth(tab_index).click()
-                                    page.wait_for_timeout(350)
-                                tabs.first.click()
-                                page.wait_for_timeout(350)
+                                assert card.get_by_role("tab").count() == 0
+                                assert card.locator(".sp-netdata-chart").count() == 3
                             card.scroll_into_view_if_needed()
                             if not args.upstream and not args.compact and item.get("fixture_image"):
                                 image = card.locator('.sp-photos img').first
@@ -423,7 +421,7 @@ def main():
                 expected_routes |= {(name, endpoint) for name, item in types.items() for endpoint in item.get("detail_proxy", {})}
                 expected_routes |= {(name, "netdata/" + endpoint) for name, item in types.items() for endpoint in item.get("netdata", {}) if not endpoint.startswith("catalog/")}
                 if args.settings_widget:
-                    expected_routes = {("Netdata", "netdata/hosts"), ("Netdata", "netdata/catalog/@local")}
+                    expected_routes = {("Netdata", "netdata/catalog/@local")}
             missing = expected_routes - seen
             if missing:
                 raise RuntimeError(f"Fixture was never requested: {missing}")

@@ -10014,10 +10014,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2324
+        1734
       ],
-      "sha256": "8215f0204f1f2c351cdfe04ea665f242b3eab5c7c721ff9cea94fa4d52a1e2dc",
-      "source": null,
+      "sha256": "a19d10329320979ddae8cf7bc9c120e6306c04c79de268b6b6eccc5c18b45ea3",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10030,10 +10030,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2324
+        1734
       ],
-      "sha256": "fa3bb1e099c33caf00b311cf9b78b809a8bb870f948faf2fef31947d66f61356",
-      "source": null,
+      "sha256": "0619da92b0335723bd81e8b1eabdc2ef0082ea3e7012b175af133f375d102f41",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10046,10 +10046,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2303
+        1734
       ],
-      "sha256": "02d33eddb40a4ee3573b4ae69b6c3ee0cae7e8c1b1a4685f048c1a095e794c26",
-      "source": null,
+      "sha256": "05c9525be15ed508ffdecb101204b0e505dd6e960854b5fbc8e64b8661374f31",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10062,10 +10062,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/editor/capture.json",
       "size": [
         664,
-        2303
+        1734
       ],
-      "sha256": "5548393279abc17dafec9c5cd951cfa35b1800fa455ea8823de144e5ee1d28c8",
-      "source": null,
+      "sha256": "2eee1a58793267a00fb2cf6383478375ac4d27b2b1951bd605a9ef622af2dac1",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10142,10 +10142,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
       "size": [
         370,
-        877
+        759
       ],
-      "sha256": "85854ccc04d717001a768be4e32b2dc6acb756ef3775a4c866d626ca1089a7dd",
-      "source": null,
+      "sha256": "fde779d1c783fd8402f252f2fc6ec65ea0d9f70ff69f1957d773882239e6187a",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10158,10 +10158,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
       "size": [
         370,
-        877
+        759
       ],
-      "sha256": "c9bd74917e84b33c7352858f45b05892046a2934efa2d6365af3104b337e3283",
-      "source": null,
+      "sha256": "7c2914966e036e8a243133bf97f5b131872658edb4a4b6e685930087fd3b56a9",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10174,10 +10174,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
       "size": [
         370,
-        877
+        759
       ],
-      "sha256": "cbc9f3c1cf63dd928f881ab1115a1952baa77ecb2622f08ca810c748a192d025",
-      "source": null,
+      "sha256": "06d86713869e9829115b994cb46a496d5b706a3f678c1341ddec11585bff81e9",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10190,10 +10190,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/mobile-expanded/capture.json",
       "size": [
         370,
-        877
+        759
       ],
-      "sha256": "be32be9e9f3d6ae83c274ccbeec29589b4036d276d96836ec9ec5afcb35cffe8",
-      "source": null,
+      "sha256": "c8f1cdacc3317c0702fbe674a104bd0327bd8c88e89c72f718cd311c87f8de38",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10270,10 +10270,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        774
+        654
       ],
-      "sha256": "498008a00d863ecbdf66f75d9458e0cb77e96f323fe429940bd861e21dc7f732",
-      "source": null,
+      "sha256": "d6df9da1e48a12153b152564786ae6c269b61ac6db1c75bd28ce7e254a4057af",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10286,10 +10286,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        774
+        654
       ],
-      "sha256": "d6996763ca50a806d46d1a3aa2363814b3c20a33a1c604728c7fbe796c74a48f",
-      "source": null,
+      "sha256": "d72211d880e3be3a660b809e351b3044cbea4d64a304b5c94a445e96d5c57e13",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10302,10 +10302,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        814
+        694
       ],
-      "sha256": "380217490d922cf2a8719bb119bd40e11b32c8ce1f36f84fee9c5d463ad32c1a",
-      "source": null,
+      "sha256": "52c47f52d65b4cc4bd8fbe8c7662006f3844ec839260d792cbaf1f08a07b3be1",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
@@ -10318,10 +10318,10 @@
       "capture": "docs/gallery-prep/2027-01-02-hotfix/widget/capture.json",
       "size": [
         664,
-        814
+        694
       ],
-      "sha256": "85de8c850326f64db35cb18e911951961d6e4029e6a643b37cc334045f1defbb",
-      "source": null,
+      "sha256": "ea3faf005b4ca1c6c1b951c6e4cf4e4e41b531abcbdb37f0e300d046c56b5885",
+      "source": "ae1a4c227419912c18c40c3003340e654acf93ac",
       "fixture": true
     },
     {
