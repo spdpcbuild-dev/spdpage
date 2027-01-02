@@ -96,6 +96,7 @@ function naturalWidths(current, blocks, width) {
   const probe = current.cloneNode(true);
   probe.removeAttribute("id");
   probe.removeAttribute("data-sp-balanced");
+  probe.removeAttribute("data-sp-counters");
   probe.querySelectorAll("[id]").forEach((item) => item.removeAttribute("id"));
   probe.setAttribute("aria-hidden", "true");
   probe.setAttribute("inert", "");
@@ -156,6 +157,7 @@ export default function useGrid(options) {
     };
     const clearGrid = () => {
       current.removeAttribute("data-sp-balanced");
+      current.removeAttribute("data-sp-counters");
       current.style.display = "";
       current.style.gridTemplateColumns = "";
       current.style.removeProperty("--sp-grown");
@@ -169,7 +171,7 @@ export default function useGrid(options) {
       if (!blocks.length || !blocks.every((block) => block.classList.contains("service-block"))) {
         // Some compact widgets have a plain counter while loading, but render custom
         // rows afterwards. Keep their custom layout, never leave the old grid attached.
-        if (standard && current.hasAttribute("data-sp-balanced")) clearGrid();
+        if (current.hasAttribute("data-sp-counters")) clearGrid();
         return;
       }
       lastWidth = width;
@@ -179,6 +181,7 @@ export default function useGrid(options) {
         : placesFor(widths, width - GAP, { four, grouped });
       if (standard && current.getAttribute("data-sp-balanced") !== (grouped || "standard"))
         current.setAttribute("data-sp-balanced", grouped || "standard");
+      if (!current.hasAttribute("data-sp-counters")) current.setAttribute("data-sp-counters", "");
       const template = `repeat(${columns}, minmax(0, 1fr))`;
       if (current.style.display !== "grid") current.style.display = "grid";
       if (current.style.gridTemplateColumns !== template) current.style.gridTemplateColumns = template;
