@@ -4,289 +4,321 @@
       "file": "hbm-en-dark.webp",
       "size": [
         664,
-        419
+        424
       ],
-      "text": "HBM\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nSuccessful\n18\n18 – 18\n12:00:00 PM – 12:00:00 PM\nFailed\n1\n1 – 1\n12:00:00 PM – 12:00:00 PM",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "text": "HBM\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSuccessful\n18\n18 – 18\n12:00:00 PM – 12:00:00 PM\nFailed\n1\n1 – 1\n12:00:00 PM – 12:00:00 PM",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 7
     },
     {
       "file": "qbittorrent-en-dark.webp",
       "size": [
         664,
-        296
+        299
       ],
-      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n57%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n4 hours ago\n476.8 MiB\nDemo documentation\n1 day ago\n143.1 MiB",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n58%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n4 hours ago\n476.8 MiB\nDemo documentation\n1 day ago\n143.1 MiB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 5
     },
     {
       "file": "sonarr-en-dark.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Sonarr\n\nFixture data\n\n4\nWanted\n4\nMissing\n2\nQueued\n2\nSeries\nDownloading\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nneeds a look\n10%\nComing soon\nS\nSample series A\nS02E04\nin 2 days · 6:00 PM\nJan 3\nS\nSample series B\nS01E09\nin 4 days · 1:00 PM · downloaded\nJan 5",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "radarr-en-dark.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Radarr\n\nFixture data\n\n5\nWanted\n8\nMissing\n1\nQueued\n128\nMovies\nDownloading\nS\nSample movie A\n2026\n3m\n75%\nComing soon\nS\nSample movie B\n2027\nin 2 days · digital release\nJan 3\nS\nSample movie C\n2027\nin 7 days · downloaded\nJan 8",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "lidarr-en-dark.webp",
       "size": [
         664,
-        330
+        332
       ],
       "text": "Lidarr\n\nFixture data\n\n2\nWanted\n5\nMissing\n1\nQueued\n2\nArtists\nDownloading\nS\nSample artist A\nSample album A\n1m30s\n42%\nComing soon\nS\nSample artist B\nSample album B\nin 2 days\nJan 3\nS\nSample artist C\nSample album C\nin 11 days · downloaded\nJan 12",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "seerr-en-dark.webp",
       "size": [
         664,
-        336
+        338
       ],
       "text": "Seerr\n\nFixture data\n\n2\nPending\n5\nApproved\n12\nCompleted\n3\nProcessing\n1 / 3\nOpen Issues\nWaiting for approval\nS\nSample movie A\n2027\nDemo user 1 · 4 hours ago\nS\nSample series B\n2027 · S1\nDemo user 2 · 14 hours ago\nLatest requests\nS\nSample series C\navailable · 2026 · S2\nDemo user 1 · 14 hours ago\nS\nSample movie D\nin progress · 2026\nDemo user 2 · 14 hours ago",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 5
     },
     {
       "file": "speedtest-en-dark.webp",
       "size": [
         664,
-        457
+        460
       ],
       "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing\nRecent measurements\n#101\nCompleted\n1/1/27, 8:00 AM\nServer: Demo server A (#100)\nDownload\n936 Mbit/s\nUpload\n308 Mbit/s\nPing\n4.2 ms\nPacket loss\n0 %\n#100\nCompleted\n12/31/26, 10:00 PM\nServer: Demo server B (#101)\nDownload\n902.4 Mbit/s\nUpload\n292.8 Mbit/s\nPing\n5.1 ms\nPacket loss\n0.1 %\n#99\nFailed\n12/31/26, 8:00 PM\nServer: —\nDownload\n—\nUpload\n—\nPing\n—\nPacket loss\n—",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
     },
     {
       "file": "peanut-en-dark.webp",
       "size": [
         664,
-        794
+        797
       ],
-      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nLive readings while this view is open, up to 120 samples (every 30 seconds). No older measurements are retrieved.\n\nUPS load\n24 %\n24 – 24 %\n12:00 PM – 12:00 PM\nOutput power\n145 W\n145 – 145 W\n12:00 PM – 12:00 PM",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nUses the global chart settings. Actual readings while this view is open; earlier history is unavailable.\n\nUPS load\n24 %\n24 – 24 %\n12:00 PM – 12:00 PM\nOutput power\n145 W\n145 – 145 W\n12:00 PM – 12:00 PM",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "hbm-en-light.webp",
       "size": [
         664,
-        419
+        424
       ],
-      "text": "HBM\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules\nObserved metric history\n\nRecords up to 120 changes reported in this view. No background polling or saved history; choose a chart per metric.\n\nSuccessful\n18\n18 – 18\n12:00:00 PM – 12:00:00 PM\nFailed\n1\n1 – 1\n12:00:00 PM – 12:00:00 PM",
-      "theme": "spdpage theme-slate scheme-light light"
+      "text": "HBM\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSuccessful\n18\n18 – 18\n12:00:00 PM – 12:00:00 PM\nFailed\n1\n1 – 1\n12:00:00 PM – 12:00:00 PM",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 7
     },
     {
       "file": "qbittorrent-en-light.webp",
       "size": [
         664,
-        296
+        299
       ],
-      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n57%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n4 hours ago\n476.8 MiB\nDemo documentation\n1 day ago\n143.1 MiB",
-      "theme": "spdpage theme-slate scheme-light light"
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n58%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n4 hours ago\n476.8 MiB\nDemo documentation\n1 day ago\n143.1 MiB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 5
     },
     {
       "file": "sonarr-en-light.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Sonarr\n\nFixture data\n\n4\nWanted\n4\nMissing\n2\nQueued\n2\nSeries\nDownloading\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nneeds a look\n10%\nComing soon\nS\nSample series A\nS02E04\nin 2 days · 6:00 PM\nJan 3\nS\nSample series B\nS01E09\nin 4 days · 1:00 PM · downloaded\nJan 5",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "radarr-en-light.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Radarr\n\nFixture data\n\n5\nWanted\n8\nMissing\n1\nQueued\n128\nMovies\nDownloading\nS\nSample movie A\n2026\n3m\n75%\nComing soon\nS\nSample movie B\n2027\nin 2 days · digital release\nJan 3\nS\nSample movie C\n2027\nin 7 days · downloaded\nJan 8",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "lidarr-en-light.webp",
       "size": [
         664,
-        330
+        332
       ],
       "text": "Lidarr\n\nFixture data\n\n2\nWanted\n5\nMissing\n1\nQueued\n2\nArtists\nDownloading\nS\nSample artist A\nSample album A\n1m30s\n42%\nComing soon\nS\nSample artist B\nSample album B\nin 2 days\nJan 3\nS\nSample artist C\nSample album C\nin 11 days · downloaded\nJan 12",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "seerr-en-light.webp",
       "size": [
         664,
-        336
+        338
       ],
       "text": "Seerr\n\nFixture data\n\n2\nPending\n5\nApproved\n12\nCompleted\n3\nProcessing\n1 / 3\nOpen Issues\nWaiting for approval\nS\nSample movie A\n2027\nDemo user 1 · 4 hours ago\nS\nSample series B\n2027 · S1\nDemo user 2 · 14 hours ago\nLatest requests\nS\nSample series C\navailable · 2026 · S2\nDemo user 1 · 14 hours ago\nS\nSample movie D\nin progress · 2026\nDemo user 2 · 14 hours ago",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 5
     },
     {
       "file": "speedtest-en-light.webp",
       "size": [
         664,
-        457
+        460
       ],
       "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing\nRecent measurements\n#101\nCompleted\n1/1/27, 8:00 AM\nServer: Demo server A (#100)\nDownload\n936 Mbit/s\nUpload\n308 Mbit/s\nPing\n4.2 ms\nPacket loss\n0 %\n#100\nCompleted\n12/31/26, 10:00 PM\nServer: Demo server B (#101)\nDownload\n902.4 Mbit/s\nUpload\n292.8 Mbit/s\nPing\n5.1 ms\nPacket loss\n0.1 %\n#99\nFailed\n12/31/26, 8:00 PM\nServer: —\nDownload\n—\nUpload\n—\nPing\n—\nPacket loss\n—",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
     },
     {
       "file": "peanut-en-light.webp",
       "size": [
         664,
-        794
+        797
       ],
-      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nLive readings while this view is open, up to 120 samples (every 30 seconds). No older measurements are retrieved.\n\nUPS load\n24 %\n24 – 24 %\n12:00 PM – 12:00 PM\nOutput power\n145 W\n145 – 145 W\n12:00 PM – 12:00 PM",
-      "theme": "spdpage theme-slate scheme-light light"
+      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nUses the global chart settings. Actual readings while this view is open; earlier history is unavailable.\n\nUPS load\n24 %\n24 – 24 %\n12:00 PM – 12:00 PM\nOutput power\n145 W\n145 – 145 W\n12:00 PM – 12:00 PM",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "hbm-pl-dark.webp",
       "size": [
         664,
-        419
+        424
       ],
-      "text": "HBM\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nUdane\n18\n18 – 18\n12:00:00 – 12:00:00\nNieudane\n1\n1 – 1\n12:00:00 – 12:00:00",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "text": "HBM\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUdane\n18\n18 – 18\n12:00:00 – 12:00:00\nNieudane\n1\n1 – 1\n12:00:00 – 12:00:00",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 7
     },
     {
       "file": "qbittorrent-pl-dark.webp",
       "size": [
         664,
-        296
+        299
       ],
-      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n57%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n4 godziny temu\n476,8 MiB\nDemo documentation\n1 dzień temu\n143,1 MiB",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n58%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n4 godziny temu\n476,8 MiB\nDemo documentation\n1 dzień temu\n143,1 MiB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 5
     },
     {
       "file": "sonarr-pl-dark.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Sonarr\n\nDane testowe\n\n4\nPoszukiwane\n4\nBrakujące\n2\nW kolejce\n2\nSeriale\nPobierane\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nwymaga uwagi\n10%\nNadchodzi\nS\nSample series A\nS02E04\npojutrze · 18:00\n3 sty\nS\nSample series B\nS01E09\nza 4 dni · 13:00 · pobrane\n5 sty",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "radarr-pl-dark.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Radarr\n\nDane testowe\n\n5\nPoszukiwane\n8\nBrakujące\n1\nW kolejce\n128\nFilmy\nPobierane\nS\nSample movie A\n2026\n3m\n75%\nNadchodzi\nS\nSample movie B\n2027\npojutrze · premiera cyfrowa\n3 sty\nS\nSample movie C\n2027\nza 7 dni · pobrane\n8 sty",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "lidarr-pl-dark.webp",
       "size": [
         664,
-        330
+        332
       ],
       "text": "Lidarr\n\nDane testowe\n\n2\nPoszukiwane\n5\nBrakujące\n1\nW kolejce\n2\nArtyści\nPobierane\nS\nSample artist A\nSample album A\n1m30s\n42%\nNadchodzi\nS\nSample artist B\nSample album B\npojutrze\n3 sty\nS\nSample artist C\nSample album C\nza 11 dni · pobrane\n12 sty",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "seerr-pl-dark.webp",
       "size": [
         664,
-        353
+        338
       ],
       "text": "Seerr\n\nDane testowe\n\n2\nOczekujące\n5\nZaakceptowane\n12\nUkończone\n3\nPrzetwarzane\n1 / 3\nOtwarte zgłoszenia\nCzekają na zgodę\nS\nSample movie A\n2027\nDemo user 1 · 4 godziny temu\nS\nSample series B\n2027 · S1\nDemo user 2 · 14 godzin temu\nOstatnie prośby\nS\nSample series C\ndostępne · 2026 · S2\nDemo user 1 · 14 godzin temu\nS\nSample movie D\nw toku · 2026\nDemo user 2 · 14 godzin temu",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 5
     },
     {
       "file": "speedtest-pl-dark.webp",
       "size": [
         664,
-        457
+        460
       ],
       "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing\nOstatnie pomiary\n#101\nUkończony\n1.01.2027, 08:00\nSerwer: Demo server A (#100)\nPobieranie\n936 Mbit/s\nWysyłanie\n308 Mbit/s\nPing\n4,2 ms\nUtrata pakietów\n0 %\n#100\nUkończony\n31.12.2026, 22:00\nSerwer: Demo server B (#101)\nPobieranie\n902,4 Mbit/s\nWysyłanie\n292,8 Mbit/s\nPing\n5,1 ms\nUtrata pakietów\n0,1 %\n#99\nNieudany\n31.12.2026, 20:00\nSerwer: —\nPobieranie\n—\nWysyłanie\n—\nPing\n—\nUtrata pakietów\n—",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
     },
     {
       "file": "peanut-pl-dark.webp",
       "size": [
         664,
-        794
+        797
       ],
-      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nOdczyty na żywo podczas otwarcia widoku, do 120 próbek (co 30 sekund). Starsze pomiary nie są pobierane.\n\nObciążenie UPS\n24 %\n24 – 24 %\n12:00 – 12:00\nMoc oddawana\n145 W\n145 – 145 W\n12:00 – 12:00",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nKorzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.\n\nObciążenie UPS\n24 %\n24 – 24 %\n12:00 – 12:00\nMoc oddawana\n145 W\n145 – 145 W\n12:00 – 12:00",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "hbm-pl-light.webp",
       "size": [
         664,
-        419
+        424
       ],
-      "text": "HBM\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy\nHistoria obserwowanych parametrów\n\nZapisuje do 120 zmian zgłoszonych w tym widoku. Bez odpytywania w tle i zapisywania historii; wybierz wykres dla każdego parametru.\n\nUdane\n18\n18 – 18\n12:00:00 – 12:00:00\nNieudane\n1\n1 – 1\n12:00:00 – 12:00:00",
-      "theme": "spdpage theme-slate scheme-light light"
+      "text": "HBM\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUdane\n18\n18 – 18\n12:00:00 – 12:00:00\nNieudane\n1\n1 – 1\n12:00:00 – 12:00:00",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 7
     },
     {
       "file": "qbittorrent-pl-light.webp",
       "size": [
         664,
-        296
+        299
       ],
-      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n57%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n4 godziny temu\n476,8 MiB\nDemo documentation\n1 dzień temu\n143,1 MiB",
-      "theme": "spdpage theme-slate scheme-light light"
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n58%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n4 godziny temu\n476,8 MiB\nDemo documentation\n1 dzień temu\n143,1 MiB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 5
     },
     {
       "file": "sonarr-pl-light.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Sonarr\n\nDane testowe\n\n4\nPoszukiwane\n4\nBrakujące\n2\nW kolejce\n2\nSeriale\nPobierane\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nwymaga uwagi\n10%\nNadchodzi\nS\nSample series A\nS02E04\npojutrze · 18:00\n3 sty\nS\nSample series B\nS01E09\nza 4 dni · 13:00 · pobrane\n5 sty",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "radarr-pl-light.webp",
       "size": [
         664,
-        337
+        341
       ],
       "text": "Radarr\n\nDane testowe\n\n5\nPoszukiwane\n8\nBrakujące\n1\nW kolejce\n128\nFilmy\nPobierane\nS\nSample movie A\n2026\n3m\n75%\nNadchodzi\nS\nSample movie B\n2027\npojutrze · premiera cyfrowa\n3 sty\nS\nSample movie C\n2027\nza 7 dni · pobrane\n8 sty",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "lidarr-pl-light.webp",
       "size": [
         664,
-        330
+        332
       ],
       "text": "Lidarr\n\nDane testowe\n\n2\nPoszukiwane\n5\nBrakujące\n1\nW kolejce\n2\nArtyści\nPobierane\nS\nSample artist A\nSample album A\n1m30s\n42%\nNadchodzi\nS\nSample artist B\nSample album B\npojutrze\n3 sty\nS\nSample artist C\nSample album C\nza 11 dni · pobrane\n12 sty",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "seerr-pl-light.webp",
       "size": [
         664,
-        353
+        338
       ],
       "text": "Seerr\n\nDane testowe\n\n2\nOczekujące\n5\nZaakceptowane\n12\nUkończone\n3\nPrzetwarzane\n1 / 3\nOtwarte zgłoszenia\nCzekają na zgodę\nS\nSample movie A\n2027\nDemo user 1 · 4 godziny temu\nS\nSample series B\n2027 · S1\nDemo user 2 · 14 godzin temu\nOstatnie prośby\nS\nSample series C\ndostępne · 2026 · S2\nDemo user 1 · 14 godzin temu\nS\nSample movie D\nw toku · 2026\nDemo user 2 · 14 godzin temu",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 5
     },
     {
       "file": "speedtest-pl-light.webp",
       "size": [
         664,
-        457
+        460
       ],
       "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing\nOstatnie pomiary\n#101\nUkończony\n1.01.2027, 08:00\nSerwer: Demo server A (#100)\nPobieranie\n936 Mbit/s\nWysyłanie\n308 Mbit/s\nPing\n4,2 ms\nUtrata pakietów\n0 %\n#100\nUkończony\n31.12.2026, 22:00\nSerwer: Demo server B (#101)\nPobieranie\n902,4 Mbit/s\nWysyłanie\n292,8 Mbit/s\nPing\n5,1 ms\nUtrata pakietów\n0,1 %\n#99\nNieudany\n31.12.2026, 20:00\nSerwer: —\nPobieranie\n—\nWysyłanie\n—\nPing\n—\nUtrata pakietów\n—",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
     },
     {
       "file": "peanut-pl-light.webp",
       "size": [
         664,
-        794
+        797
       ],
-      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nOdczyty na żywo podczas otwarcia widoku, do 120 próbek (co 30 sekund). Starsze pomiary nie są pobierane.\n\nObciążenie UPS\n24 %\n24 – 24 %\n12:00 – 12:00\nMoc oddawana\n145 W\n145 – 145 W\n12:00 – 12:00",
-      "theme": "spdpage theme-slate scheme-light light"
+      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nKorzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.\n\nObciążenie UPS\n24 %\n24 – 24 %\n12:00 – 12:00\nMoc oddawana\n145 W\n145 – 145 W\n12:00 – 12:00",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     }
   ],
   "routes": [
@@ -380,6 +412,12 @@
   "fixture_clock": "2027-01-01T12:00:00Z",
   "mode": "components",
   "upstream": false,
+  "compact": false,
   "batch": "3",
-  "mobile_widget": null
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "e94015ade9d25784b3c507d3b09617d585f58a3d"
 }

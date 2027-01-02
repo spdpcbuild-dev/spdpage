@@ -4,37 +4,41 @@
       "file": "speedtest-en-dark.webp",
       "size": [
         370,
-        605
+        608
       ],
       "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing\nRecent measurements\n#101\nCompleted\n1/1/27, 8:00 AM\nServer: Demo server A (#100)\nDownload\n936 Mbit/s\nUpload\n308 Mbit/s\nPing\n4.2 ms\nPacket loss\n0 %\n#100\nCompleted\n12/31/26, 10:00 PM\nServer: Demo server B (#101)\nDownload\n902.4 Mbit/s\nUpload\n292.8 Mbit/s\nPing\n5.1 ms\nPacket loss\n0.1 %\n#99\nFailed\n12/31/26, 8:00 PM\nServer: —\nDownload\n—\nUpload\n—\nPing\n—\nPacket loss\n—",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
     },
     {
       "file": "speedtest-en-light.webp",
       "size": [
         370,
-        605
+        608
       ],
       "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing\nRecent measurements\n#101\nCompleted\n1/1/27, 8:00 AM\nServer: Demo server A (#100)\nDownload\n936 Mbit/s\nUpload\n308 Mbit/s\nPing\n4.2 ms\nPacket loss\n0 %\n#100\nCompleted\n12/31/26, 10:00 PM\nServer: Demo server B (#101)\nDownload\n902.4 Mbit/s\nUpload\n292.8 Mbit/s\nPing\n5.1 ms\nPacket loss\n0.1 %\n#99\nFailed\n12/31/26, 8:00 PM\nServer: —\nDownload\n—\nUpload\n—\nPing\n—\nPacket loss\n—",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
     },
     {
       "file": "speedtest-pl-dark.webp",
       "size": [
         370,
-        605
+        608
       ],
       "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing\nOstatnie pomiary\n#101\nUkończony\n1.01.2027, 08:00\nSerwer: Demo server A (#100)\nPobieranie\n936 Mbit/s\nWysyłanie\n308 Mbit/s\nPing\n4,2 ms\nUtrata pakietów\n0 %\n#100\nUkończony\n31.12.2026, 22:00\nSerwer: Demo server B (#101)\nPobieranie\n902,4 Mbit/s\nWysyłanie\n292,8 Mbit/s\nPing\n5,1 ms\nUtrata pakietów\n0,1 %\n#99\nNieudany\n31.12.2026, 20:00\nSerwer: —\nPobieranie\n—\nWysyłanie\n—\nPing\n—\nUtrata pakietów\n—",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
     },
     {
       "file": "speedtest-pl-light.webp",
       "size": [
         370,
-        605
+        608
       ],
       "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing\nOstatnie pomiary\n#101\nUkończony\n1.01.2027, 08:00\nSerwer: Demo server A (#100)\nPobieranie\n936 Mbit/s\nWysyłanie\n308 Mbit/s\nPing\n4,2 ms\nUtrata pakietów\n0 %\n#100\nUkończony\n31.12.2026, 22:00\nSerwer: Demo server B (#101)\nPobieranie\n902,4 Mbit/s\nWysyłanie\n292,8 Mbit/s\nPing\n5,1 ms\nUtrata pakietów\n0,1 %\n#99\nNieudany\n31.12.2026, 20:00\nSerwer: —\nPobieranie\n—\nWysyłanie\n—\nPing\n—\nUtrata pakietów\n—",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
     }
   ],
   "routes": [
@@ -52,7 +56,12 @@
   "fixture_clock": "2027-01-01T12:00:00Z",
   "mode": "components",
   "upstream": false,
+  "compact": false,
   "batch": "3",
   "mobile_widget": "speedtest",
-  "widget": null
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "e94015ade9d25784b3c507d3b09617d585f58a3d"
 }

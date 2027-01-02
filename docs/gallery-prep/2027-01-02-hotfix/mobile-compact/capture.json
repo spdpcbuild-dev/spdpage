@@ -7,7 +7,8 @@
         212
       ],
       "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 6
     },
     {
       "file": "netdata-en-light.webp",
@@ -16,7 +17,8 @@
         212
       ],
       "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 6
     },
     {
       "file": "netdata-pl-dark.webp",
@@ -25,7 +27,8 @@
         212
       ],
       "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 6
     },
     {
       "file": "netdata-pl-light.webp",
@@ -34,7 +37,8 @@
         212
       ],
       "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 6
     }
   ],
   "routes": [
@@ -58,5 +62,6 @@
   "widget": null,
   "settings_widget": null,
   "peanut_series": false,
-  "peanut_steps": []
+  "peanut_steps": [],
+  "source": "e94015ade9d25784b3c507d3b09617d585f58a3d"
 }

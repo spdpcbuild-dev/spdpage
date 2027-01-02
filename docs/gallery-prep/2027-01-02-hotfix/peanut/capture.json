@@ -4,37 +4,41 @@
       "file": "peanut-en-dark.webp",
       "size": [
         664,
-        932
+        935
       ],
       "text": "PeaNUT\n\nFixture data\n\n231.7 V\nInput voltage\n230.2 V\nOutput voltage\n21 %\nUPS Load\n130 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nUses the global chart settings. Actual readings while this view is open; earlier history is unavailable.\n\nUPS load\n21 %\n21 – 27 %\n12:00:00 PM – 12:00:04 PM\nInput voltage\n231.7 V\n230.8 – 231.7 V\n12:00:00 PM – 12:00:04 PM\nOutput voltage\n230.2 V\n229.8 – 230.2 V\n12:00:00 PM – 12:00:04 PM\nOutput power\n130 W\n130 – 161 W\n12:00:00 PM – 12:00:04 PM",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "peanut-en-light.webp",
       "size": [
         664,
-        932
+        935
       ],
       "text": "PeaNUT\n\nFixture data\n\n231.7 V\nInput voltage\n230.2 V\nOutput voltage\n21 %\nUPS Load\n130 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nUses the global chart settings. Actual readings while this view is open; earlier history is unavailable.\n\nUPS load\n21 %\n21 – 27 %\n12:00:00 PM – 12:00:04 PM\nInput voltage\n231.7 V\n230.8 – 231.7 V\n12:00:00 PM – 12:00:04 PM\nOutput voltage\n230.2 V\n229.8 – 230.2 V\n12:00:00 PM – 12:00:04 PM\nOutput power\n130 W\n130 – 161 W\n12:00:00 PM – 12:00:04 PM",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     },
     {
       "file": "peanut-pl-dark.webp",
       "size": [
         664,
-        932
+        935
       ],
       "text": "PeaNUT\n\nDane testowe\n\n231,7 V\nNapięcie wejściowe\n230,2 V\nNapięcie wyjściowe\n21 %\nObciążenie UPS\n130 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nKorzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.\n\nObciążenie UPS\n21 %\n21 – 27 %\n12:00:00 – 12:00:04\nNapięcie wejściowe\n231,7 V\n230,8 – 231,7 V\n12:00:00 – 12:00:04\nNapięcie wyjściowe\n230,2 V\n229,8 – 230,2 V\n12:00:00 – 12:00:04\nMoc oddawana\n130 W\n130 – 161 W\n12:00:00 – 12:00:04",
-      "theme": "spdpage theme-slate scheme-dark dark"
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
     },
     {
       "file": "peanut-pl-light.webp",
       "size": [
         664,
-        932
+        935
       ],
       "text": "PeaNUT\n\nDane testowe\n\n231,7 V\nNapięcie wejściowe\n230,2 V\nNapięcie wyjściowe\n21 %\nObciążenie UPS\n130 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nKorzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.\n\nObciążenie UPS\n21 %\n21 – 27 %\n12:00:00 – 12:00:04\nNapięcie wejściowe\n231,7 V\n230,8 – 231,7 V\n12:00:00 – 12:00:04\nNapięcie wyjściowe\n230,2 V\n229,8 – 230,2 V\n12:00:00 – 12:00:04\nMoc oddawana\n130 W\n130 – 161 W\n12:00:00 – 12:00:04",
-      "theme": "spdpage theme-slate scheme-light light"
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
     }
   ],
   "routes": [
@@ -48,6 +52,7 @@
   "fixture_clock": "2027-01-01T12:00:00Z",
   "mode": "components",
   "upstream": false,
+  "compact": false,
   "batch": "3",
   "mobile_widget": null,
   "widget": "peanut",
@@ -114,5 +119,6 @@
       "light",
       2
     ]
-  ]
+  ],
+  "source": "e94015ade9d25784b3c507d3b09617d585f58a3d"
 }

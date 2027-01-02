@@ -391,6 +391,20 @@ def main():
                                 page.wait_for_function('(name) => [...document.querySelectorAll("li.service")].some((el) => el.dataset.name === name && [...el.querySelectorAll(".sp-photos img")].some(img => img.complete && img.naturalWidth > 0))', arg=name, timeout=20_000)
                             page.mouse.move(0, 0)
                             page.wait_for_timeout(300)
+                            counter_checks = 0
+                            if not args.upstream:
+                                checks = card.evaluate("""card => [...card.querySelectorAll('[data-sp-counters] > .service-block')].map(block => {
+                                  const value = block.querySelector('.service-block-value'), label = block.querySelector('.service-block-label');
+                                  if (!value || !label) return null;
+                                  const range = document.createRange();
+                                  range.selectNodeContents(value);
+                                  const lines = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size;
+                                  return {value:value.textContent, label:label.textContent, centered:getComputedStyle(value).textAlign==='center' && getComputedStyle(label).textAlign==='center',
+                                    overflow:value.scrollWidth>value.clientWidth+1 || label.scrollWidth>label.clientWidth+1,
+                                    broken:/^[+−-]?\\d[\\d.,\\s]*%?$/.test(value.textContent) && lines!==1};
+                                }).filter(Boolean)""")
+                                assert all(c["centered"] and not c["overflow"] and not c["broken"] for c in checks), (name, language, mode, checks)
+                                counter_checks = len(checks)
                             png = card.screenshot(animations="disabled")
                             from io import BytesIO
                             output = out / f"{item['type']}-{language}-{mode}.webp"
@@ -401,7 +415,7 @@ def main():
                                 assert im.height > 400, "Editor content is not included in the capture frame"
                             assert all(bad not in card.inner_text() for bad in ("NaN", "undefined"))
                             summaries.append({"file": output.name, "size": list(im.size),
-                                              "text": card.inner_text(), "theme": page.locator("html").get_attribute("class")})
+                                              "text": card.inner_text(), "theme": page.locator("html").get_attribute("class"), "counter_checks": counter_checks})
                         context.close()
                 browser.close()
             if args.peanut_series:
@@ -433,7 +447,7 @@ def main():
                 proc.kill()
             log.close()
             (out / "capture.json").write_text(json.dumps({"captures": summaries, "routes": sorted(seen),
-                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "compact": args.compact, "batch": args.batch, "mobile_widget": args.mobile_widget, "widget": args.widget, "settings_widget": args.settings_widget, "peanut_series": args.peanut_series, "peanut_steps": sorted(series_seen)}, ensure_ascii=False, indent=2))
+                "unknown": sorted(unknown), "errors": errors, "fixture_clock": "2027-01-01T12:00:00Z", "mode": "components" if args.components else "full-dashboard", "upstream": args.upstream, "compact": args.compact, "batch": args.batch, "mobile_widget": args.mobile_widget, "widget": args.widget, "settings_widget": args.settings_widget, "peanut_series": args.peanut_series, "peanut_steps": sorted(series_seen), "source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=server, text=True).strip()}, ensure_ascii=False, indent=2))
     print(f"Captured {len(summaries)} widget pictures in {out}")
 
 
