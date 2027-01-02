@@ -23,9 +23,8 @@ Each visualization must use the actual native component of the checked-out app v
 
 Install the frozen pnpm dependencies, Python Playwright, Pillow and Chromium. The capture harness lives under website/catalogue-capture; it intercepts fixture routes, does not contact real services or use credentials. For the current release, capture the whole standard view and the types with extended/list mode as reported by src/spdpage/extended/kinds.js.
 
-    CHROMIUM=/path/to/chromium python website/catalogue-capture/capture.py --out /tmp/standard --view standard
-    CHROMIUM=/path/to/chromium python website/catalogue-capture/capture.py --out /tmp/extended --view extended --types <supported-widget-ids>
-    python website/catalogue-capture/manifest.py /tmp/standard /tmp/extended
+    CHROMIUM=/path/to/chromium python website/catalogue-capture/shards.py --out /tmp/catalogue
+    python website/catalogue-capture/manifest.py /tmp/catalogue/standard-* /tmp/catalogue/extended-*
     python website/catalogue-generate.py
     python website/catalogue-generate.py --check
 
@@ -37,4 +36,12 @@ The CI Project page performs these checks before deployment. An already publishe
 
 ## Initial DEV validation (1.0.8-dev)
 
-Exact runtime revision 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standard widgets, 27 with a real expanded/list view, 816 native images (EN/PL, dark/light). Frigate originally needed an extra fixture response; affected images were discarded and recaptured. All preferred images passed checksum and localized variant verification. Website rendered 372 pages; the EN/PL desktop/mobile catalogue tests, existing feature-image tests and documentation-driven search test passed. The larger expansion is not included in this branch yet. No live service was queried.
+Exact runtime revision 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standard widgets, 27 with a real expanded/list view, 816 native images (EN/PL, dark/light). Frigate originally needed an extra fixture response; affected images were discarded and recaptured. All preferred images passed checksum and localized variant verification. Website rendered 372 pages; the EN/PL desktop/mobile catalogue tests, existing feature-image tests and documentation-driven search test passed. This was the baseline before the 139 extended views were integrated on 2 January. No live service was queried.
+
+## Homepage comparison
+
+The comparison page and individual widget pages use the complete EN/PL × dark/light variants from the pinned Homepage 2.11.0 fixture gallery. Images are checked against the capture index; a partial set fails the build, and apps without a native upstream counterpart (such as HBM) have no fabricated comparison. The table counts the actual documented current catalogue and supported extended views.
+
+## Integrated DEV validation (1.0.8-dev)
+
+2 January 2027: runtime `8068aa46ecb5b1677e2bc4eec141a512e3638793` (published image revision `a6ae0e0aebd7d14ee7863cfd67513eaab6dbafa5` differs only in two blank lines in the older capture harness). 177 standard and 166 extended/list widgets, four language/theme variants each: 1372 verified native WebP files. All 18 resumable shards completed with no missing fixture routes or browser errors; the manifest checked file hashes, icons, source and supported views. The pinned Homepage 2.11.0 comparison has 153 complete upstream pairs (612 upstream images), excluding unsupported counterparts. Local site build produced 376 pages, all six Node tests passed, and real Chromium passed EN/PL × 1440/1024/390. No production service was queried. The product site continues to use the configured source branch (default latest).

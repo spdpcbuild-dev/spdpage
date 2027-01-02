@@ -56,6 +56,14 @@ try:
                     assert img.get_attribute("src").endswith(f"-{lang}-{scheme}.webp")
                 page.locator(".wall li a").click();page.locator(".catalogue-views").wait_for()
                 assert page.locator(".catalogue-views img").count()==2
+                assert page.locator(".catalogue-comparison img").count()==1
+                compare_img=page.locator(".catalogue-comparison img")
+                assert f"-{lang}-" in compare_img.get_attribute("src")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1")
+                page.goto(home_url+"homepage/")
+                assert page.locator(".comparison-pair").count()>=3
+                for source in page.locator(".comparison-pair img").evaluate_all("imgs => imgs.map(i=>i.getAttribute('src'))"):
+                    assert f"-{lang}-" in source
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1")
                 assert not errors,errors
                 context.close()

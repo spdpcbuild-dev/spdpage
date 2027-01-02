@@ -1044,6 +1044,13 @@ footer .by a {
 }
 .catalogue-form select option { background: rgb(var(--sp-solid)); color: rgb(var(--sp-ink)); }
 .catalogue-form .button { min-height: 46px; }
-.catalogue-views .catalogue-shot { width: 100%; max-width: 664px; height: auto; border-radius: var(--sp-radius); display:block; }
+.catalogue-views .catalogue-shot, .catalogue-comparison .catalogue-shot { width: 100%; max-width: 664px; height: auto; border-radius: var(--sp-radius); display:block; }
 .wall .catalogue-shot { height: auto; }
 @media (max-width: 700px) { .catalogue-form { grid-template-columns: 1fr; } }
+
+.comparison-grid { display:grid; gap:20px; }
+.comparison-item { border-top: 1px solid rgb(var(--sp-line)); padding-top: 14px; }
+.comparison-pair { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px; }
+.comparison-pair > div { min-width:0; }
+.comparison-pair .catalogue-shot { width:100%; height:auto; border-radius:var(--sp-radius); }
+@media (max-width: 700px) { .comparison-pair { grid-template-columns:1fr; } }

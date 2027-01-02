@@ -56,6 +56,10 @@ export const text = {
     widgetSearch: "Search for widget",
     completeCatalogue: "Full documentation catalogue",
     recommendedStack: "Recommended apps",
+    compareOriginal: (v) => `Homepage ${v} · standard widget`,
+    compareFixture: "Native comparison with fictional fixture data, not a live service.",
+    compareGallery: "Actual widget comparison",
+    compareGalleryText: (n,v) => `${n} widgets have native comparisons with Homepage ${v}. Click a widget name for all available views.`,
     noCatalogueResults: "No matching widgets. Try another category or search term.",
     standardView: "Standard view",
     extendedView: "Extended view",
@@ -205,7 +209,7 @@ export const text = {
       head: ["", "Homepage", "SPDpage"],
       rows: [
         ["Setting up", "YAML files", "Forms in the browser, saved to the same YAML files"],
-        ["Widgets", "Its own set", "All of Homepage's, {n} more or richer ones"],
+        ["Widgets", "Its own set", "{n} service widgets, {extended} with extended or list views"],
         ["Moving tiles", "Order in the files", "Dragging with a mouse or a finger"],
         ["Undoing a change", "By hand", "One click, with a history of changes"],
         [
@@ -301,6 +305,10 @@ export const text = {
     widgetSearch: "Wyszukaj widget",
     completeCatalogue: "Pełny katalog w dokumentacji",
     recommendedStack: "Zalecane aplikacje",
+    compareOriginal: (v) => `Homepage ${v} · widok standardowy`,
+    compareFixture: "Natywne porównanie na danych testowych, bez odczytu rzeczywistych usług.",
+    compareGallery: "Rzeczywiste porównanie widgetów",
+    compareGalleryText: (n,v) => `${n} widgetów ma natywne porównania z Homepage ${v}. Kliknij nazwę, aby zobaczyć wszystkie dostępne widoki.`,
     noCatalogueResults: "Brak pasujących widgetów. Zmień kategorię lub wyszukiwaną frazę.",
     standardView: "Widok standardowy",
     extendedView: "Widok rozszerzony",
@@ -453,7 +461,7 @@ export const text = {
       head: ["", "Homepage", "SPDpage"],
       rows: [
         ["Ustawianie", "Pliki YAML", "Formularze w przeglądarce, zapis do tych samych plików YAML"],
-        ["Widgety", "Własny zestaw", "Wszystkie z Homepage i {n} nowych lub rozszerzonych"],
+        ["Widgety", "Własny zestaw", "{n} widgetów usług, {extended} z widokiem rozszerzonym lub listą"],
         ["Przenoszenie kafli", "Kolejność w plikach", "Przeciąganie myszą lub palcem"],
         ["Cofanie zmian", "Ręcznie", "Jedno kliknięcie, z historią zmian"],
         [

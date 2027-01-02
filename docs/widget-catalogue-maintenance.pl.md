@@ -23,9 +23,8 @@ Wizualizacja ma być rzeczywistym natywnym komponentem wersji z checkoutu, z fik
 
 Zainstaluj zależności pnpm z zamrożonym lockfile, Python Playwright, Pillow i Chromium. Harness w website/catalogue-capture przechwytuje wyłącznie testowe odpowiedzi, bez kontaktowania się z rzeczywistymi usługami i bez poświadczeń. Dla bieżącej wersji wyrenderuj widok standardowy wszystkich widgetów oraz widok rozszerzony typów mających go w src/spdpage/extended/kinds.js.
 
-    CHROMIUM=/path/to/chromium python website/catalogue-capture/capture.py --out /tmp/standard --view standard
-    CHROMIUM=/path/to/chromium python website/catalogue-capture/capture.py --out /tmp/extended --view extended --types <identyfikatory-widgetow>
-    python website/catalogue-capture/manifest.py /tmp/standard /tmp/extended
+    CHROMIUM=/path/to/chromium python website/catalogue-capture/shards.py --out /tmp/catalogue
+    python website/catalogue-capture/manifest.py /tmp/catalogue/standard-* /tmp/catalogue/extended-*
     python website/catalogue-generate.py
     python website/catalogue-generate.py --check
 
@@ -37,4 +36,12 @@ CI Project page wykonuje te kontrole przed publikacją. Jeśli test zawiedzie, p
 
 ## Odbiór początkowy DEV (1.0.8-dev)
 
-Dokładna rewizja runtime 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standardowych widgetów, 27 z faktycznym widokiem rozszerzonym/listą, 816 rzeczywistych zrzutów (EN/PL, ciemny/jasny). Frigate wymagał dodatkowej odpowiedzi testowej; wadliwe zrzuty odrzucono i wykonano ponownie. Preferowane zrzuty zweryfikowano przez sumy kontrolne i pary językowe. Witryna wygenerowała 372 strony; testy katalogu EN/PL desktop/mobile, istniejące testy grafik funkcji oraz test wyszukiwania z dokumentacji zaliczone. Większy pakiet rozszerzeń nie jest jeszcze częścią tej gałęzi. Nie odpytywano usług produkcyjnych.
+Dokładna rewizja runtime 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standardowych widgetów, 27 z faktycznym widokiem rozszerzonym/listą, 816 rzeczywistych zrzutów (EN/PL, ciemny/jasny). Frigate wymagał dodatkowej odpowiedzi testowej; wadliwe zrzuty odrzucono i wykonano ponownie. Preferowane zrzuty zweryfikowano przez sumy kontrolne i pary językowe. Witryna wygenerowała 372 strony; testy katalogu EN/PL desktop/mobile, istniejące testy grafik funkcji oraz test wyszukiwania z dokumentacji zaliczone. To stan przed włączeniem 139 rozszerzeń 2 stycznia. Nie odpytywano usług produkcyjnych.
+
+## Porównanie z Homepage
+
+Podstrona porównania i karty widgetów korzystają z kompletnych wariantów EN/PL × ciemny/jasny z galerii testowej Homepage 2.11.0. Obrazy są sprawdzane z indeksem zrzutów; niepełna para blokuje budowę, a aplikacje bez natywnego odpowiednika (np. HBM) nie mają fikcyjnego porównania. Tabela liczy rzeczywiste pozycje bieżącego katalogu i dostępne widoki rozszerzone.
+
+## Odbiór zintegrowanego DEV (1.0.8-dev)
+
+2.01.2027: runtime `8068aa46ecb5b1677e2bc4eec141a512e3638793` (rewizja opublikowanego obrazu `a6ae0e0aebd7d14ee7863cfd67513eaab6dbafa5` różni się wyłącznie dwiema pustymi liniami starszego harnessu). 177 widgetów standardowych i 166 rozszerzonych/listowych, po cztery warianty językowo-kolorystyczne: 1372 zweryfikowane natywne pliki WebP. Wszystkie 18 wznawialnych partii bez brakujących odpowiedzi testowych i błędów przeglądarki; manifest sprawdził sumy, ikony, rewizję i dostępne widoki. Porównanie z przypiętym Homepage 2.11.0 ma 153 kompletne pary (612 obrazów upstream), bez fikcyjnych odpowiedników. Lokalna budowa witryny: 376 stron, sześć testów Node PASS, rzeczywisty Chromium EN/PL × 1440/1024/390 PASS. Nie odpytywano usług produkcyjnych. Witryna nadal używa ustawionej gałęzi źródłowej (domyślnie latest).

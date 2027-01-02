@@ -2,11 +2,13 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import i18next from "i18next";
 import { initReactI18next, I18nextProvider } from "react-i18next";
-import { SWRConfig } from "swr";
+import { SWRConfig, useSWRConfig } from "swr";
 import { AppearanceContext } from "spdpage/context";
 import { SettingsProvider } from "utils/contexts/settings";
 import { BasicContext } from "spdpage/extended/full";
-import { hasExtended, hasLists } from "spdpage/extended/kinds";
+import { hasExtended, hasLists, hasSpecializedExtended } from "spdpage/extended/kinds";
+import { MetricHistoryProvider } from "spdpage/extended/metric-context";
+import MetricHistory from "spdpage/extended/metric-view";
 import Extended from "spdpage/extended";
 import { readable } from "spdpage/icon-names";
 import { applications, glyphs } from "spdpage/glyphs";
@@ -19,6 +21,15 @@ import "spdpage/styles.css";
 import "spdpage/gaming/tiles.css";
 
 globalThis.React = React;
+
+function Revalidate() {
+  const { mutate } = useSWRConfig();
+  React.useEffect(() => {
+    window.advanceGallery = () => mutate((key) => typeof key === "string" && key.startsWith("/api/services/proxy?"));
+    return () => { delete window.advanceGallery; };
+  }, [mutate]);
+  return null;
+}
 
 async function setup() {
   const { widgets, language, mode, theme, view } = await fetch("/gallery-fixture").then((response) => response.json());
@@ -65,10 +76,13 @@ async function setup() {
               <p className="service-description text-theme-500 dark:text-theme-300 text-xs font-light">{language === "pl" ? "Dane testowe" : "Fixture data"}</p>
             </div>
           </div>
+          <MetricHistoryProvider widget={widget}>
           <BasicContext.Provider value={compact}>
             {item.type === "mjpeg" ? <div className="relative min-h-[68px]"><Component service={{name:item.name,widget}}/></div> : <Component service={{ name: item.name, widget }} />}
           </BasicContext.Provider>
-          {!compact && hasExtended(item.type) && !hasLists(item.type) && <Extended widget={widget} />}
+          {!compact && hasSpecializedExtended(item.type) && !hasLists(item.type) && <Extended widget={widget} />}
+          {!compact && <div className="gaming sp-extended"><MetricHistory widget={widget}/></div>}
+          </MetricHistoryProvider>
         </div>
       </li>
     );
@@ -78,6 +92,7 @@ async function setup() {
       <SettingsProvider initialSettings={{}}>
         <AppearanceContext.Provider value={{ active: true, appearance: { theme, icons: "color", hostCharts: "live", hostsEvery: 2 } }}>
           <SWRConfig value={{ fetcher: (url) => fetch(url).then((response) => response.json()), dedupingInterval: 0, shouldRetryOnError: false, revalidateOnFocus: false, revalidateOnReconnect: false }}>
+            <Revalidate />
             <main id="services"><ul className="fixture-group">{loaded.map((item) => <Card key={item.type} item={item}/>)}</ul></main>
           </SWRConfig>
         </AppearanceContext.Provider>

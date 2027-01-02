@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
-import { documentedCatalogueGroups, loadCatalogue } from "../catalogue.mjs";
+import { documentedCatalogueGroups, loadCatalogue, loadHomepageComparisons } from "../catalogue.mjs";
 
 const root = resolve(fileURLToPath(new URL("../../", import.meta.url)));
 const version = JSON.parse(readFileSync(join(root, "package.json"))).version;
@@ -38,4 +38,14 @@ test("editing the documentation table changes finder text without changing site 
     writeFileSync(join(tmp,"docs/widget-catalogue.md"),updated.split("\n").filter(l=>!l.includes("widget-id:netdata")).join("\n"));
     assert.throws(()=>documentedCatalogueGroups(tmp,catalog,"en"),/incomplete/);
   }finally{rmSync(tmp,{recursive:true,force:true});}
+});
+
+test("Homepage comparisons use complete verified fixture pairs for real catalogue widgets",()=>{
+  const catalog=loadCatalogue(root,version);
+  const comparisons=loadHomepageComparisons(root,catalog);
+  assert.ok(comparisons.checkmk);
+  assert.equal(comparisons.hbm,undefined);
+  assert.equal(Object.keys(comparisons.checkmk.en).length,2);
+  assert.equal(Object.keys(comparisons.checkmk.pl).length,2);
+  assert.ok(Object.keys(comparisons).length>100);
 });
