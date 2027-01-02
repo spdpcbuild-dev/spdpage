@@ -80,6 +80,7 @@ export default function Component({ service: configuredService }) {
     return value ? t("tailscale.true") : t("tailscale.false");
   };
 
+  const userIdentifier = typeof user === "string" ? user.replace(/^([^@\s]+)@[^@\s]+$/u, "$1") : user;
   const clientVersionString = clientVersion ? clientVersion.toString() : "-";
   const tagsString = tags && Array.isArray(tags) ? tags.join(", ") : "-";
 
@@ -88,7 +89,7 @@ export default function Component({ service: configuredService }) {
       <Block label="tailscale.address" value={address} />
       <Block label="tailscale.last_seen" value={getLastSeen()} />
       <Block label="tailscale.expires" value={getExpiry()} />
-      <Block label="tailscale.user" value={user} />
+      <Block label="tailscale.user" value={userIdentifier} />
       <Block label="tailscale.hostname" value={hostname} />
       <Block label="tailscale.name" value={name} />
       <Block label="tailscale.client_version" value={clientVersionString} />

@@ -65,8 +65,22 @@ describe("widgets/tailscale/component", () => {
       expectBlockValue(container, "tailscale.address", "127.0.0.1");
       expectBlockValue(container, "tailscale.last_seen", "tailscale.ago");
       expectBlockValue(container, "tailscale.expires", "tailscale.weeks");
-      expectBlockValue(container, "tailscale.user", "fin@example.com");
+      expectBlockValue(container, "tailscale.user", "fin");
+      expect(container.textContent).not.toContain("example.com");
     });
+  });
+
+  it.each([
+    ["ops+vpn@example.net", "ops+vpn"],
+    ["local-user", "local-user"],
+    ["team.service@corp.example", "team.service"],
+  ])("shows the identifier without the email domain: %s", (user, expected) => {
+    useWidgetAPI.mockReturnValue({ data: { ...fullData, user }, error: undefined });
+    const { container } = renderWithProviders(
+      <Component service={{ widget: { type: "tailscale", fields: ["user"] } }} />,
+      { settings: { hideErrors: false } },
+    );
+    expectBlockValue(container, "tailscale.user", expected);
   });
 
   describe("fields group: hostname, name, client_version, os", () => {
