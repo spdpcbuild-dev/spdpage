@@ -1,0 +1,1019 @@
+{
+  "captures": [
+    {
+      "file": "lidarr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Lidarr\n\nFixture data\n\n2\nWanted\n5\nMissing\n1\nQueued\n2\nArtists",
+      "sha256": "25fbaf305c5ee9209721a312d17d2b07b30b22c28eeeb7e4b07c8eacd0a022af",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-en-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Seerr Widget\n\nFixture data\n\n2\nPending\n5\nApproved\n12\nCompleted\n3\nProcessing\n1 / 3\nOpen Issues",
+      "sha256": "7619383c0cd4ea5dcb33393763008414f407771f5799d560d32165a349c9d40a",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing",
+      "sha256": "ada591fae73c8e4acd73e3027d31f5e1c483941b757b0f1dc00d7d81acc08b0e",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power",
+      "sha256": "c40d9a3b4e67a274838bc5890fbb8cea85c80129ce0fe5ef199b64d8f99ef8bd",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-en-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)",
+      "sha256": "cdad183b199f1d97fb634fc9728559bdd799a8d8262458ea807560f8b3cd3b5e",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident",
+      "sha256": "2b2ba5bd5dc4742f4ff339f00532a4500562fca5ae8eb9f7f1b4d0a93bbb6206",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Adguard Home\n\nFixture data\n\n18,214\nQueries\n3,824\nBlocked\n16\nFiltered\n4.2 ms\nLatency",
+      "sha256": "f4307d14780472448ee24b7f28c59f3e9673235aa784807a733265756b84e50b",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRunning\n2\nStopped\n14\nTotal",
+      "sha256": "18c718184a8d5856629676a51c5bc5d39a54bfa8ec5e56be73832e01440e4fd1",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSystems\n2 / 3\nUp",
+      "sha256": "c329858e6a457d07142eae70e48f3284f9ca81c741622774fe8859b63ab071af",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPassed\n1\nFailed\n0\nUnknown",
+      "sha256": "b635005170a12ba7278a2ce3811d88ace481c8abac6be1bfb9c257caac2cd122",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nService issues\n1\nHost issues",
+      "sha256": "d18488079b7e00ed7cd0c1a838631fab8a4486e1fe4a7361801a268febb843d7",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNotifications\n2\nIssues\n1\nPull Requests\n3\nRepositories",
+      "sha256": "e6420bb260574e6455e6f5c87b68f01905485823c9a50fa3f0abae97c51ba105",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests",
+      "sha256": "c682252e76ccac3b7282f60bc3e971be88def7acc0d6440d7477a3c1770bf1b8",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows",
+      "sha256": "2fedecd6ecf678af3943fb280949cf2af94a25fab55ea6eed64a875e68c50f95",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs",
+      "sha256": "05312c8dc60d53af91475fb72a0cf0dbf5b5eb7b01dc775ca77c78b159149920",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage",
+      "sha256": "d5ff70dbe9ef78a26b0dc24f1df79946a22f2d65cd90297c2495fb04a2c5e50c",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-en-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries",
+      "sha256": "adee580472ca81425124555cc04b43add7ea4453b980c185fda5b8607bcf7e98",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-en-dark.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates",
+      "sha256": "320d49a505e778098acb3cd39b9492c30398ff23267d86c55f22af98ae03fe8b",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-en-dark.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency",
+      "sha256": "9c1f653a476568a11a08359b3cfce2c8de4c21887690072164c5bdcf33dd2026",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On",
+      "sha256": "f467070dcb91e03c5a14ba6bfeadd7eed5221a2819a5fd32b6c13032e09073f2",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    },
+    {
+      "file": "lidarr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Lidarr\n\nFixture data\n\n2\nWanted\n5\nMissing\n1\nQueued\n2\nArtists",
+      "sha256": "8fad2de5c8762bc5cb5f54bdd66f9569a7cdd453a275dfdd557d0c7965f8e063",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-en-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Seerr Widget\n\nFixture data\n\n2\nPending\n5\nApproved\n12\nCompleted\n3\nProcessing\n1 / 3\nOpen Issues",
+      "sha256": "5f9506d03112c98c889da683a6c1013ae38f02e1590baa16c2cb3109777e3164",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing",
+      "sha256": "2810e063be113381cd2aacfa1e4277e7e77a404a6289dc35706a4fce2418aeef",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power",
+      "sha256": "668d50fdf86465e2f98157bcf6f56e5f1bd8421279186d503aa0d9a9bc9adffd",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-en-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)",
+      "sha256": "dd942686c826bfe12bf57c771c3ca5d41c777e1491dfa416ce7fc6d5425b9abd",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident",
+      "sha256": "8eccfb7fd9b009ecc372970b3d0d523c6025d38bc26671a215ab409254441f35",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Adguard Home\n\nFixture data\n\n18,214\nQueries\n3,824\nBlocked\n16\nFiltered\n4.2 ms\nLatency",
+      "sha256": "d4da68b6a20e4d36ca65727e06b41d8c1e14d3679c7d58779045b45dfb9795f7",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRunning\n2\nStopped\n14\nTotal",
+      "sha256": "565e17e0725dc966b8a24c59ae88aa8ce8125f85158a2a92be3038cbf0c9ff1b",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSystems\n2 / 3\nUp",
+      "sha256": "d7492e1578a082ef63ac309294e18ac5ad904dc77880ef7c978baa1249cf689c",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPassed\n1\nFailed\n0\nUnknown",
+      "sha256": "f8f8e0a4f7167abe2354dd01b67eccf33115f9414f2551082bc0aa13ddd0c6d7",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nService issues\n1\nHost issues",
+      "sha256": "3b23e3c90aaa9ea14de41a442aa7f1cb27c6674882b88d61d75b37f8b1a72b16",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNotifications\n2\nIssues\n1\nPull Requests\n3\nRepositories",
+      "sha256": "3d204ea59482efe3514edc70cfed5232a0cc748060eff889c6a299ea5e45d7f5",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests",
+      "sha256": "4124b5297b3dffd393c0743122f9e82bab14f3c73e4382767afb578bd505908c",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows",
+      "sha256": "26dbc5ed9db556e2db43c716244d635ce1b841bbffe9a00d7d0fbb0e6ebf13d1",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs",
+      "sha256": "734f098d66d56accbb92a543375a1f1c29da39bc823fd7a80a9e55884454830f",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage",
+      "sha256": "8c671616a0525259e041ba4ba867edc78a1b680525b8813b8cd1e0b2447d1eda",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-en-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries",
+      "sha256": "9c6dbdb00011eaa9e8bcc7809f2491bfd54c0084a11bf52a916fe1ef904e540e",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-en-light.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates",
+      "sha256": "8aa122087bc568669ce8c715bc9d373924ce5f67189673d6442d14cda12d4a3b",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-en-light.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency",
+      "sha256": "3ebc229dfa5b1fb65329614b2595182d52bad3f91e5cf7e559a64b2713bde917",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On",
+      "sha256": "435682f66de3d672f80a599e28bbb63e43baaae4700277ee2cc8f4e2a87461cd",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    },
+    {
+      "file": "lidarr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Lidarr\n\nDane testowe\n\n2\nPoszukiwane\n5\nBrakujące\n1\nW kolejce\n2\nArtyści",
+      "sha256": "d9bab3b2aee8c910e07b65acc4850d0107445c975cadceacf493935a0b310800",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-pl-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Seerr Widget\n\nDane testowe\n\n2\nOczekujące\n5\nZaakceptowane\n12\nUkończone\n3\nPrzetwarzane\n1 / 3\nOtwarte zgłoszenia",
+      "sha256": "81a5cc3e7a831e0d8e9ca6908cf9acde1097ebed86dbc41077f1a723fec021a4",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing",
+      "sha256": "df77da2285fa6abf520252538d9d843899b4971883e4f06f1e9b786cc55f9b63",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana",
+      "sha256": "3c23bf1de5a0fc3cf7f5d99c3ec588e708877c630b5addebcd0046538510277c",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-pl-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)",
+      "sha256": "a93cf76240f054a8eaf8f022bd523dc6fa77d8a1715d2320b0a668ed9b3ac394",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent",
+      "sha256": "41e8868135b6a10ee6b63c6daed89bb38ea35829e62786ab844db96cc8c5e55b",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Adguard Home\n\nDane testowe\n\n18 214\nZapytania\n3824\nZablokowane\n16\nPrzefiltrowane\n4,2 ms\nOpóźnienia",
+      "sha256": "4b6ee6eec7d1deb1a8692952d068d7d74a3ef5d75059c7b0ab1d3594cdbdef08",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDziała\n2\nZatrzymane\n14\nRazem",
+      "sha256": "d20779f61c1d2f577b857234919ea85a2665ddaf9ff1f4715fbcc24eec1692d2",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSystemy\n2 / 3\nDziała",
+      "sha256": "ff6b355f618b5c358040360bb308cb4ac40d449d8bc0d57c5c8f7f5f56b3f84c",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPowodzenie\n1\nNieudane\n0\nNieznane",
+      "sha256": "1b9b526be32a1106bf4aed6baf7c4d8aac5270da86a3a1950247f33d82678d43",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nProblem z usługą\n1\nProblemy hosta",
+      "sha256": "feb281faee1addbe6b962ef521b2547edc1a7809da4b87c1ba9de2914b8fcc27",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPowiadomienia\n2\nZgłoszenia\n1\nŻądania Pull\n3\nRepozytoria",
+      "sha256": "41b2be1f273bfffa8674b40d464e7644cae2b10f4a5d17f34ef4f3bb1debeb35",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania",
+      "sha256": "da568482bbc394427a2faf618f98fe0e48b704c56e26c790c918082c783c30e4",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale",
+      "sha256": "d8d53026a0201a897022e6a210a97363254a0513b58637f176559ea4cd085d1f",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki",
+      "sha256": "3746a5f9b4bed405ea52a8a96158a212db2db7b2378d18fe80b739e753c0788b",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć",
+      "sha256": "efbd3af17781a7b4d26865b6a72bc71a1f983bfe9c4751f2cd133808d65d221c",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-pl-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje",
+      "sha256": "6086540a7c0ef682372aff4c03e3c7308f5335eb3adc575f04f11fe4983c1bca",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-pl-dark.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji",
+      "sha256": "3f4ff17c777241ea356e85976111dc73883bbd73f0a80eb6754d5a9ad70b308f",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-pl-dark.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie",
+      "sha256": "68eeacb0a23cc878bb8154e445dc51d441d66f7c1303d9bb0bb50044a553c26c",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone",
+      "sha256": "597a3daff1382846834e36f767ab6c266f288aa67637622893b4958efd1f72d2",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    },
+    {
+      "file": "lidarr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Lidarr\n\nDane testowe\n\n2\nPoszukiwane\n5\nBrakujące\n1\nW kolejce\n2\nArtyści",
+      "sha256": "e3fc7f4b1aa0db790433bca9dba8d4d4597b2a61f9794b2322b8b1ad2bf740de",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-pl-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Seerr Widget\n\nDane testowe\n\n2\nOczekujące\n5\nZaakceptowane\n12\nUkończone\n3\nPrzetwarzane\n1 / 3\nOtwarte zgłoszenia",
+      "sha256": "3e47c0171628adcd4d3c1c5207b0527673dad34b0dde0505e5967364cab8390c",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing",
+      "sha256": "52b59a74764449ce9d00175304be47488e931a1bf76cd3259713cf9b8c857371",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana",
+      "sha256": "86c7f2ff026b2ef4b089dd7b40004a6c0360516ad41ed27f98355048ec6d42c0",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-pl-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)",
+      "sha256": "9dc8cdeaeb6e8b138eb77f033a16f2c2c8f0d1a94a294fe9d7f10faf3f99e210",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent",
+      "sha256": "b007f0944a179ec1e0f294ed45d2e58e2c20d278d93d44845849297e5201b811",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Adguard Home\n\nDane testowe\n\n18 214\nZapytania\n3824\nZablokowane\n16\nPrzefiltrowane\n4,2 ms\nOpóźnienia",
+      "sha256": "c179ce08383d92933064ba38e74c263bf8fbf2d42aa8c4157779ecb5aeadcc27",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDziała\n2\nZatrzymane\n14\nRazem",
+      "sha256": "46d459df1ef25e084a94cab2caabc9cb6c317ee5e2898b55525ef6d5f3a352dc",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSystemy\n2 / 3\nDziała",
+      "sha256": "780faebb7789f1cb29047e74e5c88e9815c8489d53666a06f545e6df26f10a20",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPowodzenie\n1\nNieudane\n0\nNieznane",
+      "sha256": "269698f1982b397a1fc717b46bd8a4e39206bae3861244b99a9e8b84e1797b89",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nProblem z usługą\n1\nProblemy hosta",
+      "sha256": "47d4e51879892cd5b4ccc8633726be3bde52d941b8c5d7016cdc56aa68e0d3b2",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitea-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPowiadomienia\n2\nZgłoszenia\n1\nŻądania Pull\n3\nRepozytoria",
+      "sha256": "b06791349e40129ce5dbab134d46f1ef925691707b389951225c4121de325a1e",
+      "icon": "gitea",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania",
+      "sha256": "b9377c73616558c53d6174f79c8f254ef31f40cd0658270f2d6900880a4aac7f",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale",
+      "sha256": "fb79aa8112947ba8e823a9d93fa7aa61ecc7eb1792f76e7b813752f412b5df2d",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki",
+      "sha256": "0d4e9d6c51f25f37c16a537afdff4c2179410418720e36c87006b3072ac55088",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "immich-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć",
+      "sha256": "3e3583004e8f12a562810b7451b5b741d383022f6a941391bfecbc649a23420a",
+      "icon": "immich",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-pl-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje",
+      "sha256": "9d012ea1d08588354d5faf936ba428b6f3e2b976846bb00fabb2c6f5e5e0a3cb",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-pl-light.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji",
+      "sha256": "03928db066a90fec049b40b0d4e3d3a2e76d1c73792eda990107bba561ca772f",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-pl-light.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie",
+      "sha256": "f51f97be8a43f1889ecb1d1250cbc0c402d11ba23d159cfba9c20a184b697434",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "homeassistant-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone",
+      "sha256": "86a1a93c9b62093dfdaf8352d9ec78382eda2dc4f3ca486885368a93df6dd3be",
+      "icon": "home-assistant",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Adguard Home",
+      "stats"
+    ],
+    [
+      "Beszel",
+      "systems"
+    ],
+    [
+      "Caddy",
+      "upstreams"
+    ],
+    [
+      "Checkmk",
+      "hosts_info"
+    ],
+    [
+      "Checkmk",
+      "services_info"
+    ],
+    [
+      "Gitea",
+      "issues"
+    ],
+    [
+      "Gitea",
+      "notifications"
+    ],
+    [
+      "Gitea",
+      "pulls"
+    ],
+    [
+      "Gitea",
+      "repositories"
+    ],
+    [
+      "Home Assistant",
+      ""
+    ],
+    [
+      "Immich",
+      "statistics_v2"
+    ],
+    [
+      "Immich",
+      "version_v2"
+    ],
+    [
+      "Jellyfin",
+      "Count"
+    ],
+    [
+      "Lidarr",
+      "artist"
+    ],
+    [
+      "Lidarr",
+      "queue/status"
+    ],
+    [
+      "Lidarr",
+      "wanted/missing"
+    ],
+    [
+      "NetMap",
+      "summary"
+    ],
+    [
+      "Netdata",
+      "info"
+    ],
+    [
+      "Netdata",
+      "summary"
+    ],
+    [
+      "Nextcloud",
+      "serverinfo"
+    ],
+    [
+      "Nextcloud",
+      "updates"
+    ],
+    [
+      "PeaNUT",
+      "devices"
+    ],
+    [
+      "PhotoPrism",
+      ""
+    ],
+    [
+      "Plex",
+      "unified"
+    ],
+    [
+      "Portainer",
+      "docker/containers"
+    ],
+    [
+      "Scrutiny",
+      "settings"
+    ],
+    [
+      "Scrutiny",
+      "summary"
+    ],
+    [
+      "Seerr Widget",
+      "issue/count"
+    ],
+    [
+      "Seerr Widget",
+      "request/count"
+    ],
+    [
+      "Speedtest Tracker",
+      "latestv2"
+    ],
+    [
+      "Uptime Kuma",
+      "heartbeat"
+    ],
+    [
+      "Uptime Kuma",
+      "status_page"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
