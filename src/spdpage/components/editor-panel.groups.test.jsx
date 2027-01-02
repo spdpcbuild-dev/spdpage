@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AppearanceContext } from "../context";
 import { defaults } from "../defaults";
 import { EditorContext } from "../editor-context";
-import { LanguageContext } from "../text";
+import { translations } from "../languages";
+import { en, LanguageContext, pl } from "../text";
 import EditorPanel from "./editor-panel";
 
 vi.mock("next-i18next/pages", () => ({
@@ -48,4 +49,65 @@ it("keeps section name, edit, order and expansion controls together above the li
   rerender(show(undefined));
   expect(screen.queryByRole("button", { name: "AdGuard Home" })).toBeNull();
   expect(screen.getByRole("button", { name: "Services" })).toHaveAttribute("aria-expanded", "false");
+});
+
+describe("settings of a single bookmarks menu", () => {
+  const data = {
+    services: [],
+    bookmarks: [
+      { name: "Media", group: true, path: [0], items: [] },
+      { name: "Tools", group: true, path: [1], items: [] },
+    ],
+    layout: {},
+    order: [],
+    broken: {},
+    general: { bookmarksStyle: "" },
+  };
+  const show = (language, linksView, page, change = vi.fn(), save = vi.fn()) => (
+    <LanguageContext.Provider value={language}>
+      <AppearanceContext.Provider
+        value={{ appearance: { ...defaults, bookmarks: "above", linksView }, active: true, change, save }}
+      >
+        <EditorContext.Provider
+          value={{ view: { page, kind: "bookmarks" }, open: true, access: "open", data, go: vi.fn(), run: vi.fn() }}
+        >
+          <EditorPanel />
+        </EditorContext.Provider>
+      </AppearanceContext.Provider>
+    </LanguageContext.Provider>
+  );
+
+  it.each(
+    Object.entries({
+      en,
+      pl,
+      ...Object.fromEntries(Object.entries(translations).map(([id, value]) => [id, value.text])),
+    }),
+  )("uses singular placement labels only for the menu in %s", (language, labels) => {
+    const { rerender } = render(show(language, "single", "bookmarks"));
+    expect(screen.getByRole("button", { name: labels.links_single_above })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: labels.links_single_below })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: labels.links_above })).not.toBeInTheDocument();
+    for (const style of ["small", "large"]) {
+      rerender(show(language, style, "bookmarks"));
+      expect(screen.getByRole("button", { name: labels.links_above })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: labels.links_below })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: labels.links_single_above })).not.toBeInTheDocument();
+    }
+  });
+
+  it("groups both arrows together without modifying the dashboard order", () => {
+    const change = vi.fn();
+    const save = vi.fn();
+    const { container } = render(show("pl", "single", "menu", change, save));
+    expect(container.querySelector(".sp-menu-group")).toBeNull(); // the editor is portaled
+    const down = screen.getByRole("button", { name: "Przesuń niżej: Media" });
+    const row = down.closest("summary");
+    expect(row.querySelector(".sp-menu-group-label")).toHaveTextContent("Media");
+    expect(row.querySelector(".sp-menu-group-order")).toContainElement(down);
+    expect(within(row).getByRole("button", { name: "Przesuń wyżej: Media" })).toBeDisabled();
+    fireEvent.click(down);
+    expect(change).toHaveBeenCalledWith({ menuOrder: { groups: ["Tools", "Media"], links: {} } });
+    expect(save).toHaveBeenCalledTimes(1);
+  });
 });

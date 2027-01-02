@@ -460,6 +460,8 @@ export const text = {
   places: "Dónde mostrar los enlaces",
   links_above: "Encima de los equipos, como botones",
   links_below: "Debajo de los equipos, como botones",
+  links_single_above: "Encima de los equipos, como un botón",
+  links_single_below: "Debajo de los equipos, como un botón",
   links_bottom: "Clásico, al final de la página",
   upcoming: "Próximamente",
   nothingPlanned: "Nada previsto.",

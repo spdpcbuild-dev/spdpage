@@ -28,7 +28,7 @@ Wygląd linków ustawisz w **Edytuj > Zakładki**, pod listą grup:
 
 - **Gdzie pokazać linki** ma trzy możliwości: przyciski z listą nad hostami, te same przyciski pod hostami albo klasyczne grupy na dole strony.
 - Wszystkie przyciski są tak szerokie jak najszerszy z nich, a **Wyrównanie przycisków** ustawia je po lewej, na środku albo po prawej.
-- W **Menu Zakładek** wszystkie linki są pod jednym przyciskiem. Jego własne ustawienia na tej samej stronie decydują, czy się rozwija, czy otwiera jako okno, i dają mu osobną kolejność.
+- W **Menu Zakładek** wszystkie linki są pod jednym przyciskiem. Jego własne ustawienia na tej samej stronie decydują, czy się rozwija, czy otwiera jako okno, i dają mu osobną kolejność. W trybie menu opcje położenia używają liczby pojedynczej „jako przycisk”; każda grupa ma zwarty nagłówek z wyśrodkowanymi strzałkami zmiany kolejności i rozwijaną listą.
 - **Nazwy linków** pozwalają pokazać same ikony, także na listach, które otwierają się z przycisków.
 
 **Wyszukiwarka** ma jedno miejsce, wśród widgetów nagłówka albo obok nazwy strony, i można ją też wyłączyć. W obu miejscach ma jedną z czterech wielkości: ikona, małe pole, duże pole albo cała wolna szerokość. Miejsce i wielkość wybierasz w kole zębatym > **Układ strony**; są tam też **Ustawienia wyszukiwarki**, czyli wyszukiwarka, podpowiedzi i miejsce otwierania wyników. **Ctrl+K** (na Macu **⌘K**) przenosi do szukania. Ikona w polu należy do wybranej wyszukiwarki.

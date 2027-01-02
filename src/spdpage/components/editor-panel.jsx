@@ -1282,7 +1282,10 @@ function LinksLook() {
       <Choice
         label={text("places")}
         value={appearance.bookmarks}
-        options={["above", "below", "bottom"].map((id) => [id, text(`links_${id}`)])}
+        options={["above", "below", "bottom"].map((id) => [
+          id,
+          text(appearance.linksView === "single" && id !== "bottom" ? `links_single_${id}` : `links_${id}`),
+        ])}
         onChange={(bookmarks) => set({ bookmarks })}
       />
       {appearance.bookmarks !== "bottom" && (
@@ -1367,13 +1370,17 @@ function MenuSettings() {
       {groups.map((group, index) => (
         <details key={group.name} className="sp-group sp-menu-group">
           <summary>
-            {data.layout[group.name]?.icon && (
-              <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
-            )}
-            <span>{group.name}</span>
-            {buttons(group.name, index, groups.length, (by) =>
-              set({ menuOrder: { ...order, groups: swapped(groups, index, by) } }),
-            )}
+            <span className="sp-menu-group-label">
+              {data.layout[group.name]?.icon && (
+                <ResolvedIcon icon={data.layout[group.name].icon} width={22} height={22} alt="" />
+              )}
+              <span className="sp-menu-group-name">{group.name}</span>
+            </span>
+            <span className="sp-menu-group-order">
+              {buttons(group.name, index, groups.length, (by) =>
+                set({ menuOrder: { ...order, groups: swapped(groups, index, by) } }),
+              )}
+            </span>
           </summary>
           <ul className="sp-list">
             {group.bookmarks.map((link, place) => (

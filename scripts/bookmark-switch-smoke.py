@@ -111,6 +111,35 @@ def verify(page, url, switch_case, config, appearance, width):
             page.wait_for_timeout(100)
         else:
             raise AssertionError("Bookmark change of order was not persisted")
+    if switch_case in ("single", "window"):
+        # The single menu has one button; group ordering is independent of page order.
+        listing.get_by_role("button", name="Above the hosts, as a button", exact=True).wait_for()
+        listing.get_by_role("button", name="Below the hosts, as a button", exact=True).wait_for()
+        assert listing.get_by_role("button", name="Above the hosts, as buttons", exact=True).count() == 0
+        listing.get_by_role("button", name="Settings of the bookmarks menu", exact=True).click()
+        menu_settings = page.locator("aside.sp-editor[data-page='menu']")
+        menu_settings.wait_for()
+        groups = menu_settings.locator(".sp-menu-group")
+        assert groups.count() == 2
+        for group in groups.all():
+            head = group.locator(":scope > summary")
+            order_controls = head.locator(".sp-menu-group-order")
+            bounds, controls = head.bounding_box(), order_controls.bounding_box()
+            assert bounds["height"] <= 60, (width, bounds)
+            assert abs(bounds["y"] + bounds["height"] / 2 - controls["y"] - controls["height"] / 2) <= 2
+            if bounds["width"] > 370:
+                assert abs(bounds["x"] + bounds["width"] / 2 - controls["x"] - controls["width"] / 2) <= 2
+            assert head.evaluate("node => node.scrollWidth <= node.clientWidth + 1")
+            arrow_boxes = [button.bounding_box() for button in order_controls.get_by_role("button").all()]
+            assert len(arrow_boxes) == 2 and abs(arrow_boxes[0]["y"] - arrow_boxes[1]["y"]) <= 1
+        first = groups.first
+        first.locator(".sp-menu-group-label").click()
+        assert first.get_attribute("open") is not None
+        first.locator(".sp-menu-group-label").click()
+        assert first.get_attribute("open") is None
+        menu_settings.get_by_role("button", name="Back", exact=True).click()
+        listing.wait_for()
+        print(f"PASS single-menu settings row and singular labels {switch_case} {width}")
     listing.get_by_role("button", name="Back", exact=True).click()
     listing.wait_for(state="hidden")
     assert not page.locator("#footer .sp-footer-button[aria-pressed='true']").count()

@@ -458,6 +458,8 @@ export const text = {
   places: "Dove mostrare i collegamenti",
   links_above: "Sopra gli host, come pulsanti",
   links_below: "Sotto gli host, come pulsanti",
+  links_single_above: "Sopra gli host, come pulsante",
+  links_single_below: "Sotto gli host, come pulsante",
   links_bottom: "Classico, in fondo alla pagina",
   upcoming: "In arrivo",
   nothingPlanned: "Niente in programma.",

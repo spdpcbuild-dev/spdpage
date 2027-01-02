@@ -462,6 +462,8 @@ export const text = {
   places: "Où afficher les liens",
   links_above: "Au-dessus des machines, en boutons",
   links_below: "Sous les machines, en boutons",
+  links_single_above: "Au-dessus des machines, en un bouton",
+  links_single_below: "Sous les machines, en un bouton",
   links_bottom: "Classique, tout en bas",
   upcoming: "À venir",
   nothingPlanned: "Rien de prévu.",

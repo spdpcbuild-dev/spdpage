@@ -464,6 +464,8 @@ export const text = {
   places: "Wo Links erscheinen",
   links_above: "Über den Hosts, als Schaltflächen",
   links_below: "Unter den Hosts, als Schaltflächen",
+  links_single_above: "Über den Hosts, als Schaltfläche",
+  links_single_below: "Unter den Hosts, als Schaltfläche",
   links_bottom: "Klassisch, ganz unten",
   upcoming: "Demnächst",
   nothingPlanned: "Nichts geplant.",

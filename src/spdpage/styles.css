@@ -409,9 +409,6 @@ html.spdpage #inner_wrapper > div {
 .sp-stretch:hover {
   opacity: 1;
 }
-.sp-menu-group > summary::after {
-  order: -1;
-}
 .sp-bar {
   display: flex;
   align-items: center;
@@ -2890,6 +2887,64 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   border: 1px solid rgb(var(--sp-line));
   border-radius: 12px;
   background: rgb(var(--sp-tile));
+}
+/* Keep the menu-only group ordering controls on one compact header row. */
+.sp-menu-group > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 3px 10px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.sp-menu-group > summary::-webkit-details-marker {
+  display: none;
+}
+.sp-menu-group-label,
+.sp-menu-group-order {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+}
+.sp-menu-group-label > :not(.sp-menu-group-name) {
+  flex: none;
+}
+.sp-menu-group-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-menu-group-order {
+  justify-content: center;
+  gap: 0;
+}
+.sp-menu-group > summary::after {
+  content: "›";
+  justify-self: end;
+  font-size: 22px;
+  transition: transform 0.15s;
+}
+.sp-menu-group[open] > summary {
+  border-bottom: 1px solid rgb(var(--sp-line));
+}
+.sp-menu-group[open] > summary::after {
+  transform: rotate(90deg);
+}
+.sp-menu-group > .sp-list {
+  padding: 3px 10px 10px;
+}
+@container (max-width: 370px) {
+  .sp-menu-group > summary {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  .sp-menu-group-order > .sp-icon-button {
+    width: 36px;
+  }
 }
 .sp-group-head {
   display: grid;
