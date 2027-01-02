@@ -1016,7 +1016,7 @@
         "domains": "Domains",
         "mailboxes": "Mailboxes",
         "mails": "Mails",
-        "storage": "Storage",
+        "storage": "Disk usage",
         "aliases": "Aliases",
         "quarantined": "Quarantined"
     },

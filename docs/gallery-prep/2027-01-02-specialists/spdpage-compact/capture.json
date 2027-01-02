@@ -1,0 +1,979 @@
+{
+  "captures": [
+    {
+      "file": "azuredevops-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nFixture data\n\nSucceeded\nResult\n5\nTotal PRs\n3\nMy PRs\n3\nApproved",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "calibreweb-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-Web\n\nFixture data\n\n1,218\nBooks\n308\nAuthors\n15\nCategories\n41\nSeries",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "channelsdvrserver-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Channels DVR\n\nFixture data\n\n64\nShows\n328\nRecordings\n6\nScheduled\n15\nPasses",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "esphome-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ESPHome\n\nFixture data\n\n20\nOnline\n1\nOffline\n0\nUnknown\n21\nTotal",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gitlab-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GitLab\n\nFixture data\n\n9\nGroups\n96\nIssues\n16\nMerge Requests\n25\nProjects",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "mailcow-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "mailcow\n\nFixture data\n\n2\nDomains\n22\nMailboxes\n19,219\nMails\n3.46 GB\nDisk usage",
+      "chart_points": 0,
+      "counter_checks": 4,
+      "locale_overlay_sha256": {
+        "public/locales/en/common.json": "2e60e8fff435634207cb62cae6ecd71afecdfa5af245ab0a8ce82ae43a82c957",
+        "public/locales/pl/common.json": "e1176f11c9afe015cc6ee3718e6f3ecf1f7a541660b1a191b71e5bae4b2c4630",
+        "public/locales/de/common.json": "ba5b26a43d26d6b08f5d8584f44494015887c4631fa13f526ff75d8facfeb63c",
+        "public/locales/fr/common.json": "3fa1015b3a5973954e70d4f7e630da6b96e014a7025c173d4c914a4a77535f58",
+        "public/locales/es/common.json": "1d83e63d2ef1dee74661433654fa858a0988306b1f5e93b4f2fc299fb6347ae9",
+        "public/locales/it/common.json": "19e86660dc0dd242886891011941e2087111b90542a82fb7891811f2f996fa49"
+      }
+    },
+    {
+      "file": "octoprint-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OctoPrint\n\nFixture data\n\nPrinting\nStatus\n210.3 °C\nTool temp\n60.2 °C\nBed temp\n37.40%\nCompletion",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "booklore-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookLore\n\nFixture data\n\n5\nLibraries\n1,510\nBooks\n5\nReading\n127\nFinished",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "hdhomerun-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomeRun\n\nFixture data\n\n26\nChannels\n10\nHD\n94\nStrength\n97\nQuality",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "karakeep-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nFixture data\n\n829\nBookmarks\n110\nFavorites\n53\nArchived\n73\nHighlights",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "linkwarden-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Linkwarden\n\nFixture data\n\n327\nLinks\n2\nCollections\n8\nTags",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "mastodon-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mastodon\n\nFixture data\n\n485\nUsers\n139,010\nPosts\n215\nDomains",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "azuredevops-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nFixture data\n\nSucceeded\nResult\n5\nTotal PRs\n3\nMy PRs\n3\nApproved",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "calibreweb-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-Web\n\nFixture data\n\n1,218\nBooks\n308\nAuthors\n15\nCategories\n41\nSeries",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "channelsdvrserver-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Channels DVR\n\nFixture data\n\n64\nShows\n328\nRecordings\n6\nScheduled\n15\nPasses",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "esphome-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ESPHome\n\nFixture data\n\n20\nOnline\n1\nOffline\n0\nUnknown\n21\nTotal",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gitlab-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GitLab\n\nFixture data\n\n9\nGroups\n96\nIssues\n16\nMerge Requests\n25\nProjects",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "mailcow-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "mailcow\n\nFixture data\n\n2\nDomains\n22\nMailboxes\n19,219\nMails\n3.46 GB\nDisk usage",
+      "chart_points": 0,
+      "counter_checks": 4,
+      "locale_overlay_sha256": {
+        "public/locales/en/common.json": "2e60e8fff435634207cb62cae6ecd71afecdfa5af245ab0a8ce82ae43a82c957",
+        "public/locales/pl/common.json": "e1176f11c9afe015cc6ee3718e6f3ecf1f7a541660b1a191b71e5bae4b2c4630",
+        "public/locales/de/common.json": "ba5b26a43d26d6b08f5d8584f44494015887c4631fa13f526ff75d8facfeb63c",
+        "public/locales/fr/common.json": "3fa1015b3a5973954e70d4f7e630da6b96e014a7025c173d4c914a4a77535f58",
+        "public/locales/es/common.json": "1d83e63d2ef1dee74661433654fa858a0988306b1f5e93b4f2fc299fb6347ae9",
+        "public/locales/it/common.json": "19e86660dc0dd242886891011941e2087111b90542a82fb7891811f2f996fa49"
+      }
+    },
+    {
+      "file": "octoprint-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OctoPrint\n\nFixture data\n\nPrinting\nStatus\n210.3 °C\nTool temp\n60.2 °C\nBed temp\n37.40%\nCompletion",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "booklore-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookLore\n\nFixture data\n\n5\nLibraries\n1,510\nBooks\n5\nReading\n127\nFinished",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "hdhomerun-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomeRun\n\nFixture data\n\n26\nChannels\n10\nHD\n94\nStrength\n97\nQuality",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "karakeep-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nFixture data\n\n829\nBookmarks\n110\nFavorites\n53\nArchived\n73\nHighlights",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "linkwarden-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Linkwarden\n\nFixture data\n\n327\nLinks\n2\nCollections\n8\nTags",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "mastodon-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mastodon\n\nFixture data\n\n485\nUsers\n139,010\nPosts\n215\nDomains",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "azuredevops-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nDane testowe\n\nUkończono\nWynik\n5\nŁącznie PRs\n3\nMoje PRs\n3\nZaakceptowane",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "calibreweb-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-Web\n\nDane testowe\n\n1218\nKsiążki\n308\nAutorzy\n15\nKategorie\n41\nSerie",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "channelsdvrserver-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Channels DVR\n\nDane testowe\n\n64\nSeriale\n328\nNagrania\n6\nW kolejce\n15\nPrzebiegi",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "esphome-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ESPHome\n\nDane testowe\n\n20\nDostępny\n1\nNiedostępny\n0\nNieznany\n21\nRazem",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gitlab-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GitLab\n\nDane testowe\n\n9\nGrupy\n96\nZgłoszenia\n16\nŻądania scaleń\n25\nProjekty",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "mailcow-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "mailcow\n\nDane testowe\n\n2\nDomeny\n22\nSkrzynki\n19 219\nPoczta\n3,46 GB\nZajętość dysku",
+      "chart_points": 0,
+      "counter_checks": 4,
+      "locale_overlay_sha256": {
+        "public/locales/en/common.json": "2e60e8fff435634207cb62cae6ecd71afecdfa5af245ab0a8ce82ae43a82c957",
+        "public/locales/pl/common.json": "e1176f11c9afe015cc6ee3718e6f3ecf1f7a541660b1a191b71e5bae4b2c4630",
+        "public/locales/de/common.json": "ba5b26a43d26d6b08f5d8584f44494015887c4631fa13f526ff75d8facfeb63c",
+        "public/locales/fr/common.json": "3fa1015b3a5973954e70d4f7e630da6b96e014a7025c173d4c914a4a77535f58",
+        "public/locales/es/common.json": "1d83e63d2ef1dee74661433654fa858a0988306b1f5e93b4f2fc299fb6347ae9",
+        "public/locales/it/common.json": "19e86660dc0dd242886891011941e2087111b90542a82fb7891811f2f996fa49"
+      }
+    },
+    {
+      "file": "octoprint-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OctoPrint\n\nDane testowe\n\nPrinting\nStatus\n210.3 °C\nTemperatura narzędzia\n60.2 °C\nTemp. łóżka\n37.40%\nUkończono",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "booklore-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookLore\n\nDane testowe\n\n5\nBiblioteki\n1510\nKsiążki\n5\nCzytane\n127\nSkończone",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "hdhomerun-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomeRun\n\nDane testowe\n\n26\nKanały\n10\nHD\n94\nSiła sygnału\n97\nJakość",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "karakeep-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nDane testowe\n\n829\nZakładki\n110\nUlubione\n53\nZarchiwizowane\n73\nWyróżnione",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "linkwarden-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Linkwarden\n\nDane testowe\n\n327\nZapisane linki\n2\nKolekcje\n8\nTagi",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "mastodon-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mastodon\n\nDane testowe\n\n485\nUżytkownicy\n139 010\nPosty\n215\nDomeny",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "azuredevops-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nDane testowe\n\nUkończono\nWynik\n5\nŁącznie PRs\n3\nMoje PRs\n3\nZaakceptowane",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "calibreweb-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-Web\n\nDane testowe\n\n1218\nKsiążki\n308\nAutorzy\n15\nKategorie\n41\nSerie",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "channelsdvrserver-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Channels DVR\n\nDane testowe\n\n64\nSeriale\n328\nNagrania\n6\nW kolejce\n15\nPrzebiegi",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "esphome-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ESPHome\n\nDane testowe\n\n20\nDostępny\n1\nNiedostępny\n0\nNieznany\n21\nRazem",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gitlab-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GitLab\n\nDane testowe\n\n9\nGrupy\n96\nZgłoszenia\n16\nŻądania scaleń\n25\nProjekty",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "mailcow-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "mailcow\n\nDane testowe\n\n2\nDomeny\n22\nSkrzynki\n19 219\nPoczta\n3,46 GB\nZajętość dysku",
+      "chart_points": 0,
+      "counter_checks": 4,
+      "locale_overlay_sha256": {
+        "public/locales/en/common.json": "2e60e8fff435634207cb62cae6ecd71afecdfa5af245ab0a8ce82ae43a82c957",
+        "public/locales/pl/common.json": "e1176f11c9afe015cc6ee3718e6f3ecf1f7a541660b1a191b71e5bae4b2c4630",
+        "public/locales/de/common.json": "ba5b26a43d26d6b08f5d8584f44494015887c4631fa13f526ff75d8facfeb63c",
+        "public/locales/fr/common.json": "3fa1015b3a5973954e70d4f7e630da6b96e014a7025c173d4c914a4a77535f58",
+        "public/locales/es/common.json": "1d83e63d2ef1dee74661433654fa858a0988306b1f5e93b4f2fc299fb6347ae9",
+        "public/locales/it/common.json": "19e86660dc0dd242886891011941e2087111b90542a82fb7891811f2f996fa49"
+      }
+    },
+    {
+      "file": "octoprint-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OctoPrint\n\nDane testowe\n\nPrinting\nStatus\n210.3 °C\nTemperatura narzędzia\n60.2 °C\nTemp. łóżka\n37.40%\nUkończono",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "booklore-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookLore\n\nDane testowe\n\n5\nBiblioteki\n1510\nKsiążki\n5\nCzytane\n127\nSkończone",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "hdhomerun-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomeRun\n\nDane testowe\n\n26\nKanały\n10\nHD\n94\nSiła sygnału\n97\nJakość",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "karakeep-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nDane testowe\n\n829\nZakładki\n110\nUlubione\n53\nZarchiwizowane\n73\nWyróżnione",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "linkwarden-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Linkwarden\n\nDane testowe\n\n327\nZapisane linki\n2\nKolekcje\n8\nTagi",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "mastodon-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mastodon\n\nDane testowe\n\n485\nUżytkownicy\n139 010\nPosty\n215\nDomeny",
+      "chart_points": 0,
+      "counter_checks": 3
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "Azure DevOps",
+      "pipeline"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Azure DevOps",
+      "pr"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "BookLore",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Calibre-Web",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Channels DVR",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "ESPHome",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "GitLab",
+      "counts"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "HDHomeRun",
+      "lineup"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "HDHomeRun",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Karakeep",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Linkwarden",
+      "collections"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Linkwarden",
+      "tags"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Mastodon",
+      "instance"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OctoPrint",
+      "job_stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OctoPrint",
+      "printer_stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "mailcow",
+      "domains"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Azure DevOps",
+      "pipeline"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Azure DevOps",
+      "pr"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "BookLore",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Calibre-Web",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Channels DVR",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "ESPHome",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "GitLab",
+      "counts"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "HDHomeRun",
+      "lineup"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "HDHomeRun",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Karakeep",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Linkwarden",
+      "collections"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Linkwarden",
+      "tags"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Mastodon",
+      "instance"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OctoPrint",
+      "job_stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OctoPrint",
+      "printer_stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "mailcow",
+      "domains"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Azure DevOps",
+      "pipeline"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Azure DevOps",
+      "pr"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "BookLore",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Calibre-Web",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Channels DVR",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "ESPHome",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "GitLab",
+      "counts"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "HDHomeRun",
+      "lineup"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "HDHomeRun",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Karakeep",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Linkwarden",
+      "collections"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Linkwarden",
+      "tags"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Mastodon",
+      "instance"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OctoPrint",
+      "job_stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OctoPrint",
+      "printer_stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "mailcow",
+      "domains"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Azure DevOps",
+      "pipeline"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Azure DevOps",
+      "pr"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "BookLore",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Calibre-Web",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Channels DVR",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "ESPHome",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "GitLab",
+      "counts"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "HDHomeRun",
+      "lineup"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "HDHomeRun",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Karakeep",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Linkwarden",
+      "collections"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Linkwarden",
+      "tags"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Mastodon",
+      "instance"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OctoPrint",
+      "job_stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OctoPrint",
+      "printer_stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "mailcow",
+      "domains"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": true,
+  "catalogue": "specialist-fixtures.json",
+  "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+  "fixture_sha256": "b090ee530cf30575512cf99cb41d239e15da632f1131121c2390ea5abd762bc5"
+}

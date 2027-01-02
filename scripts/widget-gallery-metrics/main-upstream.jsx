@@ -52,13 +52,25 @@ import DownloadFixture12 from "widgets/medusa/component";
 import DownloadFixture13 from "widgets/mylar/component";
 import DownloadFixture14 from "widgets/readarr/component";
 import DownloadFixture15 from "widgets/slskd/component";
+import Specialist0 from "widgets/azuredevops/component";
+import Specialist1 from "widgets/calibreweb/component";
+import Specialist2 from "widgets/channelsdvrserver/component";
+import Specialist3 from "widgets/esphome/component";
+import Specialist4 from "widgets/gitlab/component";
+import Specialist5 from "widgets/mailcow/component";
+import Specialist6 from "widgets/octoprint/component";
+import Specialist7 from "widgets/booklore/component";
+import Specialist8 from "widgets/hdhomerun/component";
+import Specialist9 from "widgets/karakeep/component";
+import Specialist10 from "widgets/linkwarden/component";
+import Specialist11 from "widgets/mastodon/component";
 
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { nzbget: DownloadFixture0, pyload: DownloadFixture1, transmission: DownloadFixture2, deluge: DownloadFixture3, flood: DownloadFixture4, qui: DownloadFixture5, tdarr: DownloadFixture6, jdownloader: DownloadFixture7, rutorrent: DownloadFixture8, autobrr: DownloadFixture9, develancacheui: DownloadFixture10, fileflows: DownloadFixture11, medusa: DownloadFixture12, mylar: DownloadFixture13, readarr: DownloadFixture14, slskd: DownloadFixture15, prometheus: Prometheus, proxmox: Proxmox, pfsense: PfSense, opnsense: OpnSense, unraid: Unraid, strelaysrv: StRelay, myspeed: MySpeed, openmediavault: OpenMediaVault, diskstation: DiskStation, qnap: Qnap, gatus: Gatus, healthchecks: Healthchecks, arcane: Arcane, filebrowser: FileBrowser, omada: Omada, evcc: Evcc, fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
+const compact = { azuredevops: Specialist0, calibreweb: Specialist1, channelsdvrserver: Specialist2, esphome: Specialist3, gitlab: Specialist4, mailcow: Specialist5, octoprint: Specialist6, booklore: Specialist7, hdhomerun: Specialist8, karakeep: Specialist9, linkwarden: Specialist10, mastodon: Specialist11, nzbget: DownloadFixture0, pyload: DownloadFixture1, transmission: DownloadFixture2, deluge: DownloadFixture3, flood: DownloadFixture4, qui: DownloadFixture5, tdarr: DownloadFixture6, jdownloader: DownloadFixture7, rutorrent: DownloadFixture8, autobrr: DownloadFixture9, develancacheui: DownloadFixture10, fileflows: DownloadFixture11, medusa: DownloadFixture12, mylar: DownloadFixture13, readarr: DownloadFixture14, slskd: DownloadFixture15, prometheus: Prometheus, proxmox: Proxmox, pfsense: PfSense, opnsense: OpnSense, unraid: Unraid, strelaysrv: StRelay, myspeed: MySpeed, openmediavault: OpenMediaVault, diskstation: DiskStation, qnap: Qnap, gatus: Gatus, healthchecks: Healthchecks, arcane: Arcane, filebrowser: FileBrowser, omada: Omada, evcc: Evcc, fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
 globalThis.React = React;
 
 async function setup() {

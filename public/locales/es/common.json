@@ -1016,7 +1016,7 @@
         "domains": "Dominios",
         "mailboxes": "Buzones de correo",
         "mails": "Correos",
-        "storage": "Almacenamiento",
+        "storage": "Uso de disco",
         "aliases": "Alias",
         "quarantined": "En cuarentena"
     },

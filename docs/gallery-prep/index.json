@@ -2,9 +2,9 @@
   "schema": 1,
   "fixture_only": true,
   "publication": "prepared_not_published",
-  "image_count": 1180,
-  "widget_count": 96,
-  "preferred_variant_count": 1164,
+  "image_count": 1324,
+  "widget_count": 108,
+  "preferred_variant_count": 1308,
   "preferred": {
     "adguard/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-dark.webp",
     "adguard/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-light.webp",
@@ -66,6 +66,18 @@
     "autobrr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-en-light.webp",
     "autobrr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-pl-dark.webp",
     "autobrr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-pl-light.webp",
+    "azuredevops/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-en-dark.webp",
+    "azuredevops/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-en-light.webp",
+    "azuredevops/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-pl-dark.webp",
+    "azuredevops/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-pl-light.webp",
+    "azuredevops/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-en-dark.webp",
+    "azuredevops/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-en-light.webp",
+    "azuredevops/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-pl-dark.webp",
+    "azuredevops/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-pl-light.webp",
+    "azuredevops/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-en-dark.webp",
+    "azuredevops/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-en-light.webp",
+    "azuredevops/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-pl-dark.webp",
+    "azuredevops/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-pl-light.webp",
     "backrest/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01/homepage/backrest-en-dark.webp",
     "backrest/homepage/compact/en/light": "docs/gallery-prep/2027-01-01/homepage/backrest-en-light.webp",
     "backrest/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01/homepage/backrest-pl-dark.webp",
@@ -102,6 +114,18 @@
     "beszel/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/beszel-en-light.webp",
     "beszel/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/beszel-pl-dark.webp",
     "beszel/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/beszel-pl-light.webp",
+    "booklore/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-en-dark.webp",
+    "booklore/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-en-light.webp",
+    "booklore/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-pl-dark.webp",
+    "booklore/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-pl-light.webp",
+    "booklore/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-en-dark.webp",
+    "booklore/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-en-light.webp",
+    "booklore/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-pl-dark.webp",
+    "booklore/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-pl-light.webp",
+    "booklore/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-en-dark.webp",
+    "booklore/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-en-light.webp",
+    "booklore/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-pl-dark.webp",
+    "booklore/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-pl-light.webp",
     "bookorbit/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/bookorbit-en-dark.webp",
     "bookorbit/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-metrics/homepage/bookorbit-en-light.webp",
     "bookorbit/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/bookorbit-pl-dark.webp",
@@ -126,6 +150,18 @@
     "caddy/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch5/spdpage/caddy-en-light.webp",
     "caddy/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch5/spdpage/caddy-pl-dark.webp",
     "caddy/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-batch5/spdpage/caddy-pl-light.webp",
+    "calibreweb/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-en-dark.webp",
+    "calibreweb/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-en-light.webp",
+    "calibreweb/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-pl-dark.webp",
+    "calibreweb/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-pl-light.webp",
+    "calibreweb/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-en-dark.webp",
+    "calibreweb/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-en-light.webp",
+    "calibreweb/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-pl-dark.webp",
+    "calibreweb/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-pl-light.webp",
+    "calibreweb/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-en-dark.webp",
+    "calibreweb/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-en-light.webp",
+    "calibreweb/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-pl-dark.webp",
+    "calibreweb/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-pl-light.webp",
     "changedetectionio/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-en-dark.webp",
     "changedetectionio/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-en-light.webp",
     "changedetectionio/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/changedetectionio-pl-dark.webp",
@@ -138,6 +174,18 @@
     "changedetectionio/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-en-light.webp",
     "changedetectionio/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-pl-dark.webp",
     "changedetectionio/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/changedetectionio-pl-light.webp",
+    "channelsdvrserver/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-en-dark.webp",
+    "channelsdvrserver/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-en-light.webp",
+    "channelsdvrserver/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-pl-dark.webp",
+    "channelsdvrserver/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-pl-light.webp",
+    "channelsdvrserver/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-en-dark.webp",
+    "channelsdvrserver/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-en-light.webp",
+    "channelsdvrserver/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-pl-dark.webp",
+    "channelsdvrserver/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-pl-light.webp",
+    "channelsdvrserver/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-en-dark.webp",
+    "channelsdvrserver/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-en-light.webp",
+    "channelsdvrserver/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-pl-dark.webp",
+    "channelsdvrserver/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-pl-light.webp",
     "checkmk/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-en-dark.webp",
     "checkmk/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-en-light.webp",
     "checkmk/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/checkmk-pl-dark.webp",
@@ -222,6 +270,18 @@
     "duplicati/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01/spdpage/duplicati-en-light.webp",
     "duplicati/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01/spdpage/duplicati-pl-dark.webp",
     "duplicati/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01/spdpage/duplicati-pl-light.webp",
+    "esphome/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-en-dark.webp",
+    "esphome/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-en-light.webp",
+    "esphome/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-pl-dark.webp",
+    "esphome/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-pl-light.webp",
+    "esphome/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-en-dark.webp",
+    "esphome/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-en-light.webp",
+    "esphome/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-pl-dark.webp",
+    "esphome/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-pl-light.webp",
+    "esphome/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-en-dark.webp",
+    "esphome/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-en-light.webp",
+    "esphome/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-pl-dark.webp",
+    "esphome/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-pl-light.webp",
     "evcc/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/evcc-en-dark.webp",
     "evcc/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/evcc-en-light.webp",
     "evcc/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/evcc-pl-dark.webp",
@@ -318,6 +378,18 @@
     "gitea/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/gitea-en-light.webp",
     "gitea/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-batch4/spdpage/gitea-pl-dark.webp",
     "gitea/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-batch4/spdpage/gitea-pl-light.webp",
+    "gitlab/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-en-dark.webp",
+    "gitlab/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-en-light.webp",
+    "gitlab/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-pl-dark.webp",
+    "gitlab/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-pl-light.webp",
+    "gitlab/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-en-dark.webp",
+    "gitlab/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-en-light.webp",
+    "gitlab/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-pl-dark.webp",
+    "gitlab/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-pl-light.webp",
+    "gitlab/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-en-dark.webp",
+    "gitlab/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-en-light.webp",
+    "gitlab/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-pl-dark.webp",
+    "gitlab/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-pl-light.webp",
     "grafana/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01/homepage/grafana-en-dark.webp",
     "grafana/homepage/compact/en/light": "docs/gallery-prep/2027-01-01/homepage/grafana-en-light.webp",
     "grafana/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01/homepage/grafana-pl-dark.webp",
@@ -338,6 +410,18 @@
     "hbm/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/hbm-en-light.webp",
     "hbm/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch3/spdpage/hbm-pl-dark.webp",
     "hbm/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/hbm-pl-light.webp",
+    "hdhomerun/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-en-dark.webp",
+    "hdhomerun/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-en-light.webp",
+    "hdhomerun/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-pl-dark.webp",
+    "hdhomerun/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-pl-light.webp",
+    "hdhomerun/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-en-dark.webp",
+    "hdhomerun/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-en-light.webp",
+    "hdhomerun/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-pl-dark.webp",
+    "hdhomerun/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-pl-light.webp",
+    "hdhomerun/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-en-dark.webp",
+    "hdhomerun/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-en-light.webp",
+    "hdhomerun/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-pl-dark.webp",
+    "hdhomerun/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-pl-light.webp",
     "healthchecks/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/healthchecks-en-dark.webp",
     "healthchecks/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/healthchecks-en-light.webp",
     "healthchecks/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/healthchecks-pl-dark.webp",
@@ -434,6 +518,18 @@
     "jellystat/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/jellystat-en-light.webp",
     "jellystat/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/jellystat-pl-dark.webp",
     "jellystat/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/jellystat-pl-light.webp",
+    "karakeep/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-en-dark.webp",
+    "karakeep/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-en-light.webp",
+    "karakeep/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-pl-dark.webp",
+    "karakeep/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-pl-light.webp",
+    "karakeep/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-en-dark.webp",
+    "karakeep/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-en-light.webp",
+    "karakeep/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-pl-dark.webp",
+    "karakeep/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-pl-light.webp",
+    "karakeep/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-en-dark.webp",
+    "karakeep/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-en-light.webp",
+    "karakeep/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-pl-dark.webp",
+    "karakeep/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-pl-light.webp",
     "kavita/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-media/homepage/kavita-en-dark.webp",
     "kavita/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-media/homepage/kavita-en-light.webp",
     "kavita/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-media/homepage/kavita-pl-dark.webp",
@@ -482,6 +578,30 @@
     "lidarr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/lidarr-en-light.webp",
     "lidarr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch3/spdpage/lidarr-pl-dark.webp",
     "lidarr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/lidarr-pl-light.webp",
+    "linkwarden/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-en-dark.webp",
+    "linkwarden/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-en-light.webp",
+    "linkwarden/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-pl-dark.webp",
+    "linkwarden/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-pl-light.webp",
+    "linkwarden/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-en-dark.webp",
+    "linkwarden/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-en-light.webp",
+    "linkwarden/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-pl-dark.webp",
+    "linkwarden/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-pl-light.webp",
+    "linkwarden/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-en-dark.webp",
+    "linkwarden/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-en-light.webp",
+    "linkwarden/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-pl-dark.webp",
+    "linkwarden/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-pl-light.webp",
+    "mailcow/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-en-dark.webp",
+    "mailcow/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-en-light.webp",
+    "mailcow/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-pl-dark.webp",
+    "mailcow/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-pl-light.webp",
+    "mailcow/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-en-dark.webp",
+    "mailcow/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-en-light.webp",
+    "mailcow/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-pl-dark.webp",
+    "mailcow/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-pl-light.webp",
+    "mailcow/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-en-dark.webp",
+    "mailcow/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-en-light.webp",
+    "mailcow/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-pl-dark.webp",
+    "mailcow/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-pl-light.webp",
     "maintainerr/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-media/homepage/maintainerr-en-dark.webp",
     "maintainerr/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-media/homepage/maintainerr-en-light.webp",
     "maintainerr/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-media/homepage/maintainerr-pl-dark.webp",
@@ -494,6 +614,18 @@
     "maintainerr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/maintainerr-en-light.webp",
     "maintainerr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/maintainerr-pl-dark.webp",
     "maintainerr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/maintainerr-pl-light.webp",
+    "mastodon/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-en-dark.webp",
+    "mastodon/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-en-light.webp",
+    "mastodon/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-pl-dark.webp",
+    "mastodon/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-pl-light.webp",
+    "mastodon/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-en-dark.webp",
+    "mastodon/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-en-light.webp",
+    "mastodon/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-pl-dark.webp",
+    "mastodon/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-pl-light.webp",
+    "mastodon/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-en-dark.webp",
+    "mastodon/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-en-light.webp",
+    "mastodon/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-pl-dark.webp",
+    "mastodon/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-pl-light.webp",
     "mealie/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-en-dark.webp",
     "mealie/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-en-light.webp",
     "mealie/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/mealie-pl-dark.webp",
@@ -634,6 +766,18 @@
     "nzbget/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-en-light.webp",
     "nzbget/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-pl-dark.webp",
     "nzbget/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-pl-light.webp",
+    "octoprint/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-en-dark.webp",
+    "octoprint/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-en-light.webp",
+    "octoprint/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-pl-dark.webp",
+    "octoprint/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-pl-light.webp",
+    "octoprint/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-en-dark.webp",
+    "octoprint/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-en-light.webp",
+    "octoprint/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-pl-dark.webp",
+    "octoprint/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-pl-light.webp",
+    "octoprint/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-en-dark.webp",
+    "octoprint/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-en-light.webp",
+    "octoprint/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-pl-dark.webp",
+    "octoprint/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-pl-light.webp",
     "omada/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/omada-en-dark.webp",
     "omada/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/omada-en-light.webp",
     "omada/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/omada-pl-dark.webp",
@@ -18002,6 +18146,2310 @@
       ],
       "sha256": "4470c8ab31aeceb3a8f9e701e64f62a08b03949f6746aed38977ffa894094362",
       "source": "364179a921b99ea4fa2154ae4f3434187de2c760",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "477cd08dd1be3fd87b4e78119dc3cb16bbf5afcc41c797aeeb1145b05ab86b17",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "6edc22fa9226c3f14c5a5aca2df2bca87fba8937a8927412688639af8f04c426",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "e374e89d4c499c2133bfa1a04c415276b319bb6cf7241d08f0ffec476c9ba791",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/azuredevops-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2dfac5a927638c0be67504d97ae9f80110103d99dbeb151855dac10ee8579352",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2f5ad9c4b28fb4d00f3e4e440aa74fe833eada8ac52e0353a6f22cd6c7800aaa",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "948f06ee6e84d34d21ec31cf0cdea3af27116beea9023fefbf0cca6f6b07c3bf",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "9502d96653ad38426c55f9bc9f697298d8de3a75dea6dac445323ae34f68257e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/booklore-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "a61ce179fa6464a3e9ed979a31f8cc877c85c9602c054dea1784060982f50858",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4bb8e04b8f69c209400d74555993ebeadf17cd11ea8e263d102bb06d16c24498",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "f8a4f5cb27422718afa45a5d67138397e9c2d666284fd7a7747655e6ed7c8f2e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "f1c0e215eb0d9a63c4489bc64c3e574e3d43d4a70edde7d404ba9a8927ad9e32",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/calibreweb-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "92f40a32b16195c45b9bdd3d3efd7c8a9c4dde1c87dd3f2fdf73fe7fe848eed8",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "b44367e35b94156252a2817f261e0251ecc6cd5385c73d9903d5fa160aaedf34",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "d1f4492d9269cd6e1f5276d4b7c79317dfb17e9f6cb23b55df6a4fb9f80ef9e6",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2f197877e27774fc4616509cabf7369d1b1e4abde2360099c845ea04a6f1f2ea",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/channelsdvrserver-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "56fbbdafac04bf0b5d3ac9d3fd82872b118fbd81a79d86b6d5d9884cbc5c53e1",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ac726afaee97a12b212a1024c54f4230ecd5814ce8f5cdc9af685b85aef15391",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "933164bed9598262e8743709b00126df40290924807f7052f4080e7c52940be4",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4de95c26bac1ed45c9574dd2a7060f1af9b39ccfb224a0c7b633130e7233b702",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/esphome-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "bbfd5770e93f831f4c155d49070e538270f8e89f87e9304a1c33fda17e741c29",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "9e05605f183b490e71e5e084e8f3e53c28e6d4338c26216b0a9e8b727e0adfed",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "b72fb67b365c7ad35aa6143f8c2c88ddd1b71ebdd940a38798866d4958ea72f8",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "09b61e3f6e28e2b6b44116d2fd5180ec543bca54bd1e968bb1ab8218a333a83e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/gitlab-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ec4902e71e1a8ca7ddafaa05a260684ebab744994f2891a6888240038c99cc74",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "b8d33ef8965938c85e46fe19b59223ef46eb537be2466db81c87919ef4a2b56a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "0a0fe63969285d29b79725cc5296c893c44d126630e201b056d38a10ef7be652",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "bcec3cc57ce5a0fbd44c68b188ffd14a223f81091e8a74b0547d8511385cd1fc",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/hdhomerun-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "9cc4af324174b6f733d44e4487c23c9b05bc4c71f79d8bf4cccb168ed2e8ba38",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "6d007c5095a2f5a00e1e706e8af6a3b2b390a6010335e8e4992c589fcb77dcd2",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3b3503c906b6001d4f67da8782b5b37b4c39a31017a84bbfee261976af7156a4",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "79d204c54d94d934cd08348bd4b936621e008ad3f8b15e8c7fc07c0c22833b0a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/karakeep-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "d09be9ecb8c3e79ae4544d4410ae2106e63caa106864fd92294ab434d38bcd18",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "c832b85f4c4a208ecfac7f23f9c0b38119176a272b52d9ed25405d690325ff7f",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "e7542993452ba08e025608dc5f069e922aa810718054c9b80d1dea80f57b0c6e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "e9b4ab4d053a1949bd5d57425d5ba226531409fe3427659ab414a14b7dd7cb52",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/linkwarden-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "d65146b3081451536f6b9db260b358a760a467f264baaf5d3b7549e4878cd78a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "e8d40c50d6b8140ba87594784b547b67034e3086591c23ba7a61ec2982e5a80b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "6435f44200322c73feec1b9690ac5e882b72d39978044c411c306c115d8bd633",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "38a73e0b1825117df070438f8ebd233d5645925608472cb8ee479d9ce5861df0",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mailcow-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "332b8d16729a7a718876fbfe4fe20aac38b5b69050f52253ded99e9bd1810f9a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "0978dc78c56686e5201ec5e9e2e26330f4f2fc86402fd8e0278a9775ca9bf923",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "1fee11acc58b88bab5423dd0d0fd7eb861193e338d7e318ae2c89520f18e4aac",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3a0ff851fda547a4bded635288a27a3aa484e70c1a30470646ad14c57d8f7b2c",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/mastodon-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "c6118fbd5853af7554eb2f2501dc4993d9090008398299c89291a9d22bed977d",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2a7efa78d7eb248db3525b2d9b25e26b523d83a0d02a8234e0589fd7f78d35b1",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "dbee4c73befb563c64b64f1fe7b822bf916fdd26a200d128f95bfca4e6c92dd3",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "d5a96b8378168fc74913045b274f0eeba3e1ffd5db2271d702d75be5fc867d6e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/homepage/octoprint-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/homepage/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "4c5a3df82daa0733fa84d29c93da4b5ab261bb6c7db4378dafa394332698f37f",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "7d3e704db57918e118993ec6e5a93a3c29916c2de059eff57a3207f31371457d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "512f6e829ce78ab5d028b669a513e9e0781022c218d51a04f94d609feb2311d0",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "3c17f60c8ee85c7a02470d23ce2f406153db6b38aed5ef6c54739d67801dbec9",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/azuredevops-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "9ac9257d18d41f1e2e15cdf04583e0487427baa297abd2cf7bc8fba41b48b049",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "8c8b00cdf4e7143badf2545b28bdc73ec037ff02a93cbf30982efeffdff57bfe",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "b4dfe89b7cd5415b3e063d557aea04c9d896156246a7e97f62486ba67a4ae07f",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "bde0459a2cf9a99e8c77188429ecb751bea608bb785d3c2af393cc8b9aeb583c",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/booklore-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "af61eb99c41316a313f17a490a3892c0b824a444155f4737c43e3464893f9246",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "fec9776f972d22702f1473adf4b276e8fb48177cc0e9a0ea920a469a9fdb497d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "4a6b21e82dcce2e7f17a126579021ed3970a0737c5324405bf7575f2ab816028",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "b6fbae2aebf3006ff14a5754feb3465a070ecb49498a6806da862fcb669f342c",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/calibreweb-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "1d38ff13c2f014d9a62860aa79fc77f69bc77e539fffc83e48326a66125e989c",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "296e5590f589c150b7ff859f924ae3c32e900aabc038a6e018cc4e9e7cf0aa6d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "4c8ac581e5c2a497e4e1ee1af6be7f43c7e0803a025a2a1cdeb739a3b66f48cb",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "6aa97b3835a4a6550dc4d7b1d288c1539e0a2a0d68a2cc91928a462f8f6f9cc7",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/channelsdvrserver-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "0bae7421840bc81a9e421c028ea75d94a5862c20dc564e9a081c78542e9b1a70",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "611049fe6ec0567e9338901d408558d6ca35e05dcdb4814ddae3447f0623ebd4",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "1c6e3333f2dbc50de8cc9be77c3c53df6865ba8aa784704ecfb1158ce2854f5e",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "f6e74611532e84ef65bfe22430958ff3bf28e928cd2d9731c7e607498d2c67cd",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/esphome-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "4dbee5d2e755941c21d7e9b4dcc2b2e4c7743121afe6981d6c98fa7ce48db23a",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "7c7a6dc97461de27d2fefc5d7c3a866806000a1bce77dbcb6d739c73dedf4f88",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "a4dac78e389e01b3a09c479e077fc7d7d7cc55c4a8b73c53d9921788ef589469",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "73bf087d97a8577c1aa835396af27366dea7a96d83090e2aa1c9c0d4464a0239",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/gitlab-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "063f3af7c70471ed7743f33e9e596138db3cb0096a79fde497e12b5eb80dd50b",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "f32ac847f1f35141fb2738ece9dc4008a998433124aa2008ef8bf702185a5dc7",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "8efc07f46810247e52567551c6a6590c468b51ddcfd787fa56cfba56d643af68",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "a1ae8dc50a84b564535513a7b778b367fdf02f6246704f5efe4ec031d62a0ba9",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/hdhomerun-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "f377cb41e55d5360f7aea9ff2a4027d7c6556bdd50fe3b9cc8b9c8c6049eacd3",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "31ff065119895d67f27a54054eb4d042b832aa5891ad7f7b83e8dab6b6bc7672",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "62935c595f63d4913fc8debce4c615b1f7d1c5096b4beb904d4b8567d1212003",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "a95938d07a442446725b58abbc2efcf08c6c4331adb4f1e1df8ecd98d5906131",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/karakeep-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "88bb95d2a55f2870628a7ac4fc8355905485df2ad969264fad78cd738c21b2cf",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "ab1d5395990baf83db8c99323784a1d3042f1c177d309c0c202bc6c0f973be1d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "55822cf3ba37c39ee7b18c844eea8d1c646fd85de1ae211e8c0a3db2c88ba431",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "f1cf0bf6cc8109df371752847c5ad6e9d498fa3d275b843298988df1e3673796",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/linkwarden-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "af6717909cc074c277d6d18986fc94cf2341a8966b94a95bcee66c52f6058380",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "768aab59029a4d18cec74eff79143d48eb39cb49ac2cc5d67038ced8ba0272ff",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "78e0f1f3cb37d4e6e3a4d7bcbbe4484e7d8803643e0fe9905cc9a42caffbc4b8",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "1c046d39dfaac0f00b75c808ec8e5ef7a89332991705a806d8e479eb7f1f098b",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mailcow-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "b4f93bbb74a1a1d75f510f66dbbd005513d999bcdcca9c2116280c910c571f00",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "d3d4f7ab432743a33eee41c462517d9c132d00e70a0eb86591f0b178b7f6f244",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "bf2338f16d7b022fb58ea6202a278858b4339c007921342cc1028b6c4cc4366d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "f3f301a92f1e7e490b8cdb895e1fdf90fb06d5222d3705bc60919658c5890aad",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/mastodon-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "23a4407f5aba2d268d92784b1a5c201948b78ce96bae3496c9cf6814e3f0471f",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "a5f192cc027f78fbe62c6ac670d4a60ec2eb4613beb543be672c09ce7db3aa6d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "0d6fc3e27bf5fccbe01db837352e3312de52c463409aa4a02b5de7626466555e",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "4447e344b3c536db4d51910fae10dee326128d8b1d29df1174455380bc9a8f1e",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/octoprint-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "6029d04e1e62e8b85b7ffcf33536a69b8df2ba71895f69bd46b730734ca31edf",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "9f253770a980cc382f6b5823367fca1505cacc17de95711a23801413f82586f6",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "82548a515b54004ccd10ac57e3af2513c26aae8b3b1cc8199a616d23e229d4e5",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "987698631be6f898f85164cde741e9e5b952e41603166f0596f2e6e60af58a0a",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "azuredevops",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/azuredevops-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "db23296de25fcd3861641edea4c86ec15aa544d3e1f083152e350ba3c1710f8f",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "27e4f3fb2b256a7149fc636f8ecd31c14551f63a4fce39e8bb80f59187433024",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "6cd913065cd194bc7709d37da861a6ef7829967bf20df360b1136ff66eb58100",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "b4b0267e7c113a87fa0fe50e35da163669a105716ba7f57c8b5911843f83ed07",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "booklore",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/booklore-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "add936a63ffb975c951454ccb4ee368a590d6a872741b1780667f3f702a6bed1",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "a1394d7c6cea9b6aecfd989b684c63b5ca5a74b10bc90a6b0b5159ea01c71cb1",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "3613209215a51bcdf6b1404cfaff90e46e5afc33ddafcf5ab7703e5de6a989e2",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "c0f80620e373a20470ab857a6949dadf7b215786fef3a36ec1057cb723076928",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "calibreweb",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/calibreweb-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "f3a6539352131fb513e672597a1badf96b0509d240ee2c52c609822b353452d8",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "64de2b0deb658df79ec7cfab5b5236a3e8d9fa1c9ecdf12ffd88f945b0e0edea",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "fb0597fb154905bad4bcc3116b27a5837eb90691215fccba827677c5e5e74449",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "93e3c05072a2055de2acca243dc7e957a194659b9bb6ea88348ae33696d6495d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "channelsdvrserver",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/channelsdvrserver-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "57bd68de14b6ebd037f4c9d93cf148a345e65efe9fcc90cb50c93e54b09f2661",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "3e810322962a7832e783aa2b8c49ffeb045d1105c767e11510f68b3221e06aa6",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "f5b54e8b799892dd9b1d7a386473a1e60b16c26dc5cad3c3989c58cadf77a90c",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "fb9b53bfde20d07dfc5f5c3017457a6210479c6cc978c016b778f30ece9908bf",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "esphome",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/esphome-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "6eb8e55c8490b6e5d96aee80b8d503bf47718fabfcfa003d9096f2c38b171dc3",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "88edd83c74e5d602f51876636e97f81734d6c0fc4bd8482ef0f21e6c4f17a392",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "34abb4bdad3afe429aceb0c99a593f15c9669ca3dcae962a47b904e510312905",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "0dda3de7d3fd1bf706a698d28bb1d52515ba21adf93d5c60ff5511dd2929584b",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "gitlab",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/gitlab-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "a957faa4e026432edf6e8f4adb0e0793bc8a5684c4ca366d3a8735be57d22b74",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "dac64bfc5f07c9d711c6962a42b3d574a92a7db0dab45de380ba7261941770b0",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "d9bc9daba5b1ec2b82003cbd57b2a3a3dcea16b6b748d18899c41d41dfc498cd",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "8d560bbe6625ba64c2500daa1f6dbb4e2f67f8e6b8668db7d7463b07234618c6",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "hdhomerun",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/hdhomerun-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "706c8780bc1a58470758901ab67adffea3c580f5eabdb8d74149878b96b81bc2",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "86a7434b5c5366089e71de1d7cff17395ea35787c3961a405318544c4abb6ea3",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "bee195e926a56d3ab8529a3666eb347f3d405a9030465cf0374ed32ddbfd3380",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "9bdd238645dfcb62eb80b538423c3896fe81d4e818ff42b878567f3d74d593ad",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "karakeep",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/karakeep-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "7292d051f786f08ee8ff6cc83e61dccfba734ac03e7b275d36a87f9bc7f2bceb",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "c1649db7c927e4b78ade61c8d1338be64644f6236ed01ce60f13a7f58b16e0fc",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "c144f9afdef70381e41787d08189bc591ac19ca9fcf403f16bd10874caf3cfff",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "3da0e11bd76f44f50d726cbf8c62a59ec1ce7337e506401d7d292331306a8f71",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "linkwarden",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/linkwarden-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "66b0e75e59b2d2e13703893cc509a8d8997effe56ba46d71ef1dfc2628cadb13",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "0d8b0a3944c9c2850810ecdddea4d026f12d96d8c11781a347ec25e1ebc14e3d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "cda63ab4a44d6052616a4ce4278f03be90f75b9dc89cd5c3c465a34cc5180aa1",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "37a385fb6f65285c650df991cfaf2835769e28e07b166cc3fd24880529a0419e",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mailcow",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mailcow-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "07ec4ea2a157b256508fae45f2f4b724900d5c1f7806542ee338ee418398cf67",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "d8683c5cda93c9a6d2b24f9384bca026341495fc4a07896f995537d306483131",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "3d7c47c4955adea720b30eedfb8a312e24748ec31dd8172ebd3dfea578ac0e51",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "8eb74804d6c2f89ac66f68851745103777d3e16b9815c534e841b0f979d4c42b",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "mastodon",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/mastodon-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "eaa8cec54d24842b92190edb7d99c6966fe11c9064f1443ee9390df11ab0b499",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "b9af48b75655a7f4056dc0a6b0ec6c8eccb1b28c4f7273023af3c809f481537d",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "079b0fc215c5abe154e6560e15fc24f69f8493554043e6615b525bb770aac207",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "c4cbcaee1d187b9481d88bf50d4dd7a521e47f89a4597c40f00212f4054c2cea",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
+      "fixture": true
+    },
+    {
+      "widget": "octoprint",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/octoprint-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-specialists/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "5005c54c2b04b97af78d61124b0a2351cae977fb3bb9cc90f5968203d885db4c",
+      "source": "cb21bd0eae024320f7608d8e1c39fa91680e6767",
       "fixture": true
     },
     {
