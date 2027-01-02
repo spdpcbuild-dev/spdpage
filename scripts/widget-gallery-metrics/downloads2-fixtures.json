@@ -1,0 +1,584 @@
+[
+  {
+    "type": "rutorrent",
+    "name": "ruTorrent",
+    "icon": "rutorrent",
+    "options": {
+      "fields": [
+        "active",
+        "upload",
+        "download"
+      ],
+      "metricHistory": "rutorrent.upload,rutorrent.download"
+    },
+    "steps": [
+      {
+        "": [
+          {
+            "d.get_up_rate": "230000",
+            "d.get_down_rate": "5242880",
+            "d.get_state": "1"
+          },
+          {
+            "d.get_up_rate": "520000",
+            "d.get_down_rate": "0",
+            "d.get_state": "1"
+          }
+        ]
+      },
+      {
+        "": [
+          {
+            "d.get_up_rate": "330000",
+            "d.get_down_rate": "6291456",
+            "d.get_state": "1"
+          },
+          {
+            "d.get_up_rate": "520000",
+            "d.get_down_rate": "0",
+            "d.get_state": "1"
+          }
+        ]
+      },
+      {
+        "": [
+          {
+            "d.get_up_rate": "430000",
+            "d.get_down_rate": "7340032",
+            "d.get_state": "1"
+          },
+          {
+            "d.get_up_rate": "520000",
+            "d.get_down_rate": "0",
+            "d.get_state": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "autobrr",
+    "name": "autobrr",
+    "icon": "autobrr",
+    "options": {
+      "fields": [
+        "approvedPushes",
+        "rejectedPushes",
+        "filters",
+        "indexers"
+      ],
+      "metricHistory": "autobrr.approvedPushes,autobrr.rejectedPushes"
+    },
+    "steps": [
+      {
+        "stats": {
+          "push_approved_count": 142,
+          "push_rejected_count": 25
+        },
+        "filters": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "indexers": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "stats": {
+          "push_approved_count": 145,
+          "push_rejected_count": 26
+        },
+        "filters": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "indexers": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "stats": {
+          "push_approved_count": 148,
+          "push_rejected_count": 27
+        },
+        "filters": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "indexers": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "type": "develancacheui",
+    "name": "Lancache UI",
+    "icon": "develancacheui",
+    "options": {
+      "fields": [
+        "cachehitbytes",
+        "cachemissbytes"
+      ],
+      "metricHistory": "develancacheui.cachehitbytes,develancacheui.cachemissbytes"
+    },
+    "steps": [
+      {
+        "stats": {
+          "totalCacheHitBytes": 81604378624,
+          "totalCacheMissBytes": 25769803776
+        }
+      },
+      {
+        "stats": {
+          "totalCacheHitBytes": 82678120448,
+          "totalCacheMissBytes": 26843545600
+        }
+      },
+      {
+        "stats": {
+          "totalCacheHitBytes": 83751862272,
+          "totalCacheMissBytes": 27917287424
+        }
+      }
+    ]
+  },
+  {
+    "type": "fileflows",
+    "name": "FileFlows",
+    "icon": "fileflows",
+    "options": {
+      "fields": [
+        "queue",
+        "processing",
+        "processed",
+        "failed"
+      ],
+      "metricHistory": "fileflows.queue,fileflows.processed",
+      "version": 2
+    },
+    "steps": [
+      {
+        "status_v2": {
+          "Unprocessed": 16,
+          "Processing": 2,
+          "Processed": 176,
+          "Failed": 1
+        }
+      },
+      {
+        "status_v2": {
+          "Unprocessed": 15,
+          "Processing": 2,
+          "Processed": 177,
+          "Failed": 1
+        }
+      },
+      {
+        "status_v2": {
+          "Unprocessed": 14,
+          "Processing": 2,
+          "Processed": 178,
+          "Failed": 1
+        }
+      }
+    ]
+  },
+  {
+    "type": "medusa",
+    "name": "Medusa",
+    "icon": "medusa",
+    "options": {
+      "fields": [
+        "wanted",
+        "queued",
+        "series"
+      ],
+      "metricHistory": "medusa.wanted,medusa.queued"
+    },
+    "steps": [
+      {
+        "stats": {
+          "data": {
+            "ep_snatched": 15,
+            "shows_active": 32
+          }
+        },
+        "future": {
+          "data": {
+            "later": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {}
+            ],
+            "missed": [
+              {},
+              {}
+            ],
+            "soon": [
+              {},
+              {},
+              {}
+            ],
+            "today": [
+              {}
+            ]
+          }
+        }
+      },
+      {
+        "stats": {
+          "data": {
+            "ep_snatched": 14,
+            "shows_active": 32
+          }
+        },
+        "future": {
+          "data": {
+            "later": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {}
+            ],
+            "missed": [
+              {},
+              {}
+            ],
+            "soon": [
+              {},
+              {},
+              {}
+            ],
+            "today": [
+              {}
+            ]
+          }
+        }
+      },
+      {
+        "stats": {
+          "data": {
+            "ep_snatched": 13,
+            "shows_active": 32
+          }
+        },
+        "future": {
+          "data": {
+            "later": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {}
+            ],
+            "missed": [
+              {},
+              {}
+            ],
+            "soon": [
+              {},
+              {},
+              {}
+            ],
+            "today": [
+              {}
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "mylar",
+    "name": "Mylar",
+    "icon": "mylar",
+    "options": {
+      "fields": [
+        "series",
+        "issues",
+        "wanted"
+      ],
+      "metricHistory": "mylar.issues,mylar.wanted"
+    },
+    "steps": [
+      {
+        "series": {
+          "data": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "issues": {
+          "data": [
+            {
+              "totalIssues": 62
+            },
+            {
+              "totalIssues": 41
+            }
+          ]
+        },
+        "wanted": {
+          "issues": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      },
+      {
+        "series": {
+          "data": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "issues": {
+          "data": [
+            {
+              "totalIssues": 63
+            },
+            {
+              "totalIssues": 41
+            }
+          ]
+        },
+        "wanted": {
+          "issues": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      },
+      {
+        "series": {
+          "data": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "issues": {
+          "data": [
+            {
+              "totalIssues": 64
+            },
+            {
+              "totalIssues": 41
+            }
+          ]
+        },
+        "wanted": {
+          "issues": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "readarr",
+    "name": "Readarr",
+    "icon": "readarr",
+    "options": {
+      "fields": [
+        "wanted",
+        "queued",
+        "books"
+      ],
+      "metricHistory": "readarr.wanted,readarr.books"
+    },
+    "steps": [
+      {
+        "book": {
+          "have": 234
+        },
+        "wanted/missing": {
+          "totalRecords": 12
+        },
+        "queue/status": {
+          "totalCount": 4
+        }
+      },
+      {
+        "book": {
+          "have": 235
+        },
+        "wanted/missing": {
+          "totalRecords": 11
+        },
+        "queue/status": {
+          "totalCount": 4
+        }
+      },
+      {
+        "book": {
+          "have": 236
+        },
+        "wanted/missing": {
+          "totalRecords": 10
+        },
+        "queue/status": {
+          "totalCount": 4
+        }
+      }
+    ]
+  },
+  {
+    "type": "slskd",
+    "name": "slskd",
+    "icon": "slskd",
+    "options": {
+      "fields": [
+        "slskStatus",
+        "downloads",
+        "uploads",
+        "sharedFiles"
+      ],
+      "metricHistory": "slskd.downloads,slskd.uploads"
+    },
+    "steps": [
+      {
+        "application": {
+          "server": {
+            "isConnected": true
+          },
+          "version": {
+            "isUpdateAvailable": false
+          },
+          "shares": {
+            "files": 720
+          }
+        },
+        "downloads": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "uploads": [
+          {},
+          {}
+        ]
+      },
+      {
+        "application": {
+          "server": {
+            "isConnected": true
+          },
+          "version": {
+            "isUpdateAvailable": false
+          },
+          "shares": {
+            "files": 720
+          }
+        },
+        "downloads": [
+          {},
+          {},
+          {},
+          {}
+        ],
+        "uploads": [
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "application": {
+          "server": {
+            "isConnected": true
+          },
+          "version": {
+            "isUpdateAvailable": false
+          },
+          "shares": {
+            "files": 720
+          }
+        },
+        "downloads": [
+          {},
+          {},
+          {}
+        ],
+        "uploads": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    ]
+  }
+]

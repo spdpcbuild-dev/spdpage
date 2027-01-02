@@ -2,9 +2,9 @@
   "schema": 1,
   "fixture_only": true,
   "publication": "prepared_not_published",
-  "image_count": 988,
-  "widget_count": 80,
-  "preferred_variant_count": 972,
+  "image_count": 1180,
+  "widget_count": 96,
+  "preferred_variant_count": 1164,
   "preferred": {
     "adguard/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-dark.webp",
     "adguard/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-light.webp",
@@ -54,6 +54,18 @@
     "audiobookshelf/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/audiobookshelf-en-light.webp",
     "audiobookshelf/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/audiobookshelf-pl-dark.webp",
     "audiobookshelf/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/audiobookshelf-pl-light.webp",
+    "autobrr/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-en-dark.webp",
+    "autobrr/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-en-light.webp",
+    "autobrr/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-pl-dark.webp",
+    "autobrr/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-pl-light.webp",
+    "autobrr/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-en-dark.webp",
+    "autobrr/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-en-light.webp",
+    "autobrr/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-pl-dark.webp",
+    "autobrr/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-pl-light.webp",
+    "autobrr/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-en-dark.webp",
+    "autobrr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-en-light.webp",
+    "autobrr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-pl-dark.webp",
+    "autobrr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-pl-light.webp",
     "backrest/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01/homepage/backrest-en-dark.webp",
     "backrest/homepage/compact/en/light": "docs/gallery-prep/2027-01-01/homepage/backrest-en-light.webp",
     "backrest/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01/homepage/backrest-pl-dark.webp",
@@ -150,6 +162,30 @@
     "crowdsec/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/crowdsec-en-light.webp",
     "crowdsec/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch2/spdpage/crowdsec-pl-dark.webp",
     "crowdsec/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/crowdsec-pl-light.webp",
+    "deluge/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-en-dark.webp",
+    "deluge/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-en-light.webp",
+    "deluge/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-pl-dark.webp",
+    "deluge/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-pl-light.webp",
+    "deluge/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-en-dark.webp",
+    "deluge/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-en-light.webp",
+    "deluge/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-pl-dark.webp",
+    "deluge/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-pl-light.webp",
+    "deluge/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-en-dark.webp",
+    "deluge/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-en-light.webp",
+    "deluge/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-pl-dark.webp",
+    "deluge/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-pl-light.webp",
+    "develancacheui/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-en-dark.webp",
+    "develancacheui/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-en-light.webp",
+    "develancacheui/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-pl-dark.webp",
+    "develancacheui/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-pl-light.webp",
+    "develancacheui/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-en-dark.webp",
+    "develancacheui/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-en-light.webp",
+    "develancacheui/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-pl-dark.webp",
+    "develancacheui/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-pl-light.webp",
+    "develancacheui/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-en-dark.webp",
+    "develancacheui/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-en-light.webp",
+    "develancacheui/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-pl-dark.webp",
+    "develancacheui/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-pl-light.webp",
     "diskstation/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/diskstation-en-dark.webp",
     "diskstation/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/diskstation-en-light.webp",
     "diskstation/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/diskstation-pl-dark.webp",
@@ -210,6 +246,30 @@
     "filebrowser/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-spdpage-expanded/filebrowser-en-light.webp",
     "filebrowser/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-spdpage-expanded/filebrowser-pl-dark.webp",
     "filebrowser/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-spdpage-expanded/filebrowser-pl-light.webp",
+    "fileflows/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-en-dark.webp",
+    "fileflows/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-en-light.webp",
+    "fileflows/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-pl-dark.webp",
+    "fileflows/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-pl-light.webp",
+    "fileflows/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-en-dark.webp",
+    "fileflows/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-en-light.webp",
+    "fileflows/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-pl-dark.webp",
+    "fileflows/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-pl-light.webp",
+    "fileflows/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-en-dark.webp",
+    "fileflows/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-en-light.webp",
+    "fileflows/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-pl-dark.webp",
+    "fileflows/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-pl-light.webp",
+    "flood/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-en-dark.webp",
+    "flood/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-en-light.webp",
+    "flood/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-pl-dark.webp",
+    "flood/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-pl-light.webp",
+    "flood/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-en-dark.webp",
+    "flood/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-en-light.webp",
+    "flood/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-pl-dark.webp",
+    "flood/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-pl-light.webp",
+    "flood/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-en-dark.webp",
+    "flood/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-en-light.webp",
+    "flood/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-pl-dark.webp",
+    "flood/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-pl-light.webp",
     "freshrss/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-en-dark.webp",
     "freshrss/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-en-light.webp",
     "freshrss/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/freshrss-pl-dark.webp",
@@ -338,6 +398,18 @@
     "jackett/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/jackett-en-light.webp",
     "jackett/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/jackett-pl-dark.webp",
     "jackett/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/jackett-pl-light.webp",
+    "jdownloader/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-en-dark.webp",
+    "jdownloader/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-en-light.webp",
+    "jdownloader/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-pl-dark.webp",
+    "jdownloader/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-pl-light.webp",
+    "jdownloader/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-en-dark.webp",
+    "jdownloader/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-en-light.webp",
+    "jdownloader/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-pl-dark.webp",
+    "jdownloader/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-pl-light.webp",
+    "jdownloader/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-en-dark.webp",
+    "jdownloader/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-en-light.webp",
+    "jdownloader/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-pl-dark.webp",
+    "jdownloader/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-pl-light.webp",
     "jellyfin/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch5/homepage/jellyfin-en-dark.webp",
     "jellyfin/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch5/homepage/jellyfin-en-light.webp",
     "jellyfin/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-batch5/homepage/jellyfin-pl-dark.webp",
@@ -434,6 +506,18 @@
     "mealie/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-en-light.webp",
     "mealie/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-pl-dark.webp",
     "mealie/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/mealie-pl-light.webp",
+    "medusa/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-en-dark.webp",
+    "medusa/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-en-light.webp",
+    "medusa/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-pl-dark.webp",
+    "medusa/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-pl-light.webp",
+    "medusa/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-en-dark.webp",
+    "medusa/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-en-light.webp",
+    "medusa/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-pl-dark.webp",
+    "medusa/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-pl-light.webp",
+    "medusa/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-en-dark.webp",
+    "medusa/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-en-light.webp",
+    "medusa/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-pl-dark.webp",
+    "medusa/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-pl-light.webp",
     "miniflux/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-en-dark.webp",
     "miniflux/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-en-light.webp",
     "miniflux/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/homepage/miniflux-pl-dark.webp",
@@ -446,6 +530,18 @@
     "miniflux/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-en-light.webp",
     "miniflux/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-pl-dark.webp",
     "miniflux/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-knowledge/spdpage-expanded/miniflux-pl-light.webp",
+    "mylar/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-en-dark.webp",
+    "mylar/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-en-light.webp",
+    "mylar/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-pl-dark.webp",
+    "mylar/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-pl-light.webp",
+    "mylar/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-en-dark.webp",
+    "mylar/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-en-light.webp",
+    "mylar/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-pl-dark.webp",
+    "mylar/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-pl-light.webp",
+    "mylar/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-en-dark.webp",
+    "mylar/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-en-light.webp",
+    "mylar/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-pl-dark.webp",
+    "mylar/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-pl-light.webp",
     "myspeed/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch2-homepage/myspeed-en-dark.webp",
     "myspeed/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch2-homepage/myspeed-en-light.webp",
     "myspeed/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch2-homepage/myspeed-pl-dark.webp",
@@ -526,6 +622,18 @@
     "npm/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01/spdpage/npm-en-light.webp",
     "npm/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01/spdpage/npm-pl-dark.webp",
     "npm/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01/spdpage/npm-pl-light.webp",
+    "nzbget/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-en-dark.webp",
+    "nzbget/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-en-light.webp",
+    "nzbget/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-pl-dark.webp",
+    "nzbget/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-pl-light.webp",
+    "nzbget/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-en-dark.webp",
+    "nzbget/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-en-light.webp",
+    "nzbget/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-pl-dark.webp",
+    "nzbget/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-pl-light.webp",
+    "nzbget/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-en-dark.webp",
+    "nzbget/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-en-light.webp",
+    "nzbget/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-pl-dark.webp",
+    "nzbget/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-pl-light.webp",
     "omada/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/omada-en-dark.webp",
     "omada/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/omada-en-light.webp",
     "omada/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/omada-pl-dark.webp",
@@ -706,6 +814,18 @@
     "proxmox/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch2-spdpage-expanded/proxmox-en-light.webp",
     "proxmox/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch2-spdpage-expanded/proxmox-pl-dark.webp",
     "proxmox/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-infrastructure/batch2-spdpage-expanded/proxmox-pl-light.webp",
+    "pyload/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-en-dark.webp",
+    "pyload/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-en-light.webp",
+    "pyload/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-pl-dark.webp",
+    "pyload/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-pl-light.webp",
+    "pyload/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-en-dark.webp",
+    "pyload/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-en-light.webp",
+    "pyload/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-pl-dark.webp",
+    "pyload/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-pl-light.webp",
+    "pyload/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-en-dark.webp",
+    "pyload/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-en-light.webp",
+    "pyload/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-pl-dark.webp",
+    "pyload/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-pl-light.webp",
     "qbittorrent/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/qbittorrent-en-dark.webp",
     "qbittorrent/homepage/compact/en/light": "docs/gallery-prep/2027-01-01-batch3/homepage/qbittorrent-en-light.webp",
     "qbittorrent/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/qbittorrent-pl-dark.webp",
@@ -730,6 +850,18 @@
     "qnap/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-spdpage-expanded/qnap-en-light.webp",
     "qnap/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-spdpage-expanded/qnap-pl-dark.webp",
     "qnap/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-spdpage-expanded/qnap-pl-light.webp",
+    "qui/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-en-dark.webp",
+    "qui/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-en-light.webp",
+    "qui/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-pl-dark.webp",
+    "qui/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-pl-light.webp",
+    "qui/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-en-dark.webp",
+    "qui/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-en-light.webp",
+    "qui/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-pl-dark.webp",
+    "qui/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-pl-light.webp",
+    "qui/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-en-dark.webp",
+    "qui/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-en-light.webp",
+    "qui/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-pl-dark.webp",
+    "qui/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-pl-light.webp",
     "radarr/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/radarr-en-dark.webp",
     "radarr/homepage/compact/en/light": "docs/gallery-prep/2027-01-01-batch3/homepage/radarr-en-light.webp",
     "radarr/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/radarr-pl-dark.webp",
@@ -742,6 +874,18 @@
     "radarr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/radarr-en-light.webp",
     "radarr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch3/spdpage/radarr-pl-dark.webp",
     "radarr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/radarr-pl-light.webp",
+    "readarr/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-en-dark.webp",
+    "readarr/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-en-light.webp",
+    "readarr/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-pl-dark.webp",
+    "readarr/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-pl-light.webp",
+    "readarr/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-en-dark.webp",
+    "readarr/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-en-light.webp",
+    "readarr/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-pl-dark.webp",
+    "readarr/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-pl-light.webp",
+    "readarr/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-en-dark.webp",
+    "readarr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-en-light.webp",
+    "readarr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-pl-dark.webp",
+    "readarr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-pl-light.webp",
     "romm/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01-batch2/homepage/romm-en-dark.webp",
     "romm/homepage/compact/en/light": "docs/gallery-prep/2027-01-01-batch2/homepage/romm-en-light.webp",
     "romm/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01-batch2/homepage/romm-pl-dark.webp",
@@ -754,6 +898,18 @@
     "romm/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/romm-en-light.webp",
     "romm/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch2/spdpage/romm-pl-dark.webp",
     "romm/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/romm-pl-light.webp",
+    "rutorrent/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-en-dark.webp",
+    "rutorrent/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-en-light.webp",
+    "rutorrent/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-pl-dark.webp",
+    "rutorrent/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-pl-light.webp",
+    "rutorrent/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-en-dark.webp",
+    "rutorrent/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-en-light.webp",
+    "rutorrent/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-pl-dark.webp",
+    "rutorrent/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-pl-light.webp",
+    "rutorrent/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-en-dark.webp",
+    "rutorrent/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-en-light.webp",
+    "rutorrent/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-pl-dark.webp",
+    "rutorrent/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-pl-light.webp",
     "sabnzbd/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/sabnzbd-en-dark.webp",
     "sabnzbd/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-metrics/homepage/sabnzbd-en-light.webp",
     "sabnzbd/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/sabnzbd-pl-dark.webp",
@@ -790,6 +946,18 @@
     "seerr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/seerr-en-light.webp",
     "seerr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch3/spdpage/seerr-pl-dark.webp",
     "seerr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch3/spdpage/seerr-pl-light.webp",
+    "slskd/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-en-dark.webp",
+    "slskd/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-en-light.webp",
+    "slskd/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-pl-dark.webp",
+    "slskd/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-pl-light.webp",
+    "slskd/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-en-dark.webp",
+    "slskd/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-en-light.webp",
+    "slskd/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-pl-dark.webp",
+    "slskd/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-pl-light.webp",
+    "slskd/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-en-dark.webp",
+    "slskd/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-en-light.webp",
+    "slskd/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-pl-dark.webp",
+    "slskd/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-pl-light.webp",
     "sonarr/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/sonarr-en-dark.webp",
     "sonarr/homepage/compact/en/light": "docs/gallery-prep/2027-01-01-batch3/homepage/sonarr-en-light.webp",
     "sonarr/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01-batch3/homepage/sonarr-pl-dark.webp",
@@ -878,6 +1046,18 @@
     "tautulli/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/tautulli-en-light.webp",
     "tautulli/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/tautulli-pl-dark.webp",
     "tautulli/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-media/spdpage-expanded/tautulli-pl-light.webp",
+    "tdarr/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-en-dark.webp",
+    "tdarr/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-en-light.webp",
+    "tdarr/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-pl-dark.webp",
+    "tdarr/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-pl-light.webp",
+    "tdarr/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-en-dark.webp",
+    "tdarr/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-en-light.webp",
+    "tdarr/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-pl-dark.webp",
+    "tdarr/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-pl-light.webp",
+    "tdarr/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-en-dark.webp",
+    "tdarr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-en-light.webp",
+    "tdarr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-pl-dark.webp",
+    "tdarr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-pl-light.webp",
     "technitium/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01/homepage/technitium-en-dark.webp",
     "technitium/homepage/compact/en/light": "docs/gallery-prep/2027-01-01/homepage/technitium-en-light.webp",
     "technitium/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01/homepage/technitium-pl-dark.webp",
@@ -902,6 +1082,18 @@
     "traefik/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01/spdpage/traefik-en-light.webp",
     "traefik/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01/spdpage/traefik-pl-dark.webp",
     "traefik/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01/spdpage/traefik-pl-light.webp",
+    "transmission/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-en-dark.webp",
+    "transmission/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-en-light.webp",
+    "transmission/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-pl-dark.webp",
+    "transmission/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-pl-light.webp",
+    "transmission/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-en-dark.webp",
+    "transmission/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-en-light.webp",
+    "transmission/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-pl-dark.webp",
+    "transmission/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-pl-light.webp",
+    "transmission/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-en-dark.webp",
+    "transmission/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-en-light.webp",
+    "transmission/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-pl-dark.webp",
+    "transmission/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-pl-light.webp",
     "truenas/homepage/compact/en/dark": "docs/gallery-prep/2027-01-01-batch2/homepage/truenas-en-dark.webp",
     "truenas/homepage/compact/en/light": "docs/gallery-prep/2027-01-01-batch2/homepage/truenas-en-light.webp",
     "truenas/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-01-batch2/homepage/truenas-pl-dark.webp",
@@ -6738,6 +6930,3078 @@
       ],
       "sha256": "50204f3d4e51775f997a2eb24d7c73eb3d6cf7b1157a85dafe4cd99d057d9687",
       "source": null,
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "71759611cf5817380ec63d93d1401c0eff94401c11735e2a50837d9bff9a1a51",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ea378b1f7896bb3bfba16d7d55119a06d01a4acad13f02ea5ab25790057c2cc2",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "9ce7d42d1d999e540cb4bb468dbcfe918f1d6a864e181ebb5a4b4cdd6e78801a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/deluge-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "eb5b7f543e1d97c19581cb84f514bb63ef390ad392a716984d932baed6cf74e7",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "e2736ba7bdaa5e9baf814e3e258dd48040681ba93f9a5ad562a6b0d9e7f78190",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4e851aeba3918a67f6654d525e516922714ae773efff7328daf9f06f12b52409",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4fb7e00608757429e903316ae2f87f46fa9e53d7322472abe471a7ad64407dc2",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/flood-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "57cb072b727caa72c83e5b81a0c6c3d3949dd9c4b61451e6168412b2bbf05071",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "13744287c1b0e634d7edff8486c4323484e50a81307cf7a402ff27fdd49a36c0",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "c592a89fa741bfa42a93e9d44b89edbf13eddbcda2582f6553b617b7c65eb713",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "f6651e6f9dd746fbd01cef1ad186fb38871e22e830b8f83b9848fb4c92d0c999",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/jdownloader-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "dc55ea0242b396c2c1ab4bd43e092df38361874010581818bd6d26852e8051e9",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "1ba9793ba292eea67b713962b101262ce91df94d9c1372441f26c4bbb9f05ba6",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "0c0301c41454ff6e33ce1a7b06ec07707da50022ac592975f11ec8310732699f",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "60221845837f94cd7d6d144beb4481565b55d858ef2e60c1f73bb3071de89158",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/nzbget-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3ef43ad0b019be49d142654b068ba791b2b12385c6fd56a21c624f7cfbbfc116",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2698a0c48cb34fa4ad621d0ff6ffe4be1b189412575441dbd85a5291ab4acaa7",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "59b1ff87e9ff0d7964217857139b778fd52a2c01439d645ae9212750d023b403",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ff7b5a87c65b5259b87957120190041f9022cbdf16b57cb38d0d15c15bb02289",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/pyload-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3529d72716f4032a962677799780caaeebac768da6720f21d9bc8bf56ab4152b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ef1c3dbc0b5ea9a059780e344c7c57e29c54af78b3b55d0f180402250dc4d5cb",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "f587603a16f1b2e9fe3fc8493426a0e505916e2a8352daa530774aeeeced8f53",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "dac9ff04ac01069cd8e0a4d264954d72961db72dd9978e606f23a67e61d32dbd",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/qui-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "d19b371ba0fc26769b915efbf9c910035266dc8567c859d7d268f9a2d6be3e5d",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "f281eabbd7fe559543bcd0f2dd310d5c813d32e0160b257e06778a435c726259",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "88401bcce8cacca2f7c1abeaf8d5442d2874d1e338cd00c02c40cd310bc49ba6",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "5dbcf08bc2c2fba80507d79762bf55b867c72937e33621364014f2b8b7b46777",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/tdarr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4a34116fd7da3ff559f86808b5a58f483a36b1eb0f427991a66a1c60e4caabf3",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4299bfc5cf94843b4df417f304bd5651b5d2a779d2a50f53c0858272035c8278",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4af29116ae6a5a34e545559ea494097e2edffc691d242e9cacb8335fa07d6226",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "6b397695d0c213615c4b0e93f12291a8bb730493a100cf16a76fc91f5ba6872b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/transmission-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "408b5e8d592113bb4709ea6dd6930fd3b001d41a0c982d7e03020ee2223a8a9e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "3253ef0bf29fceb60dc108e6748dfce6c8bbb0cbf9d4e723dd291ad48acff67c",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "037f02234e14772196324c27d1ff512bffbcefceb27fd3b6cc92aa0a5d35de2f",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "637d744a3181a571aae8f20f21ae8cdc30dc61d8932f8a33f592f72f90b601c5",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/deluge-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "4b8986f18646be6f1b23355ae6869b3d06705560223118ee0fff405f669b1c68",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "003d35c6b552be7649c698832bf9646b84d0aae422603ffc157abbd3d6f1ccc3",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "c4849a8cfbcf615f4bac5683700d5ba66e0caea1cd89d31d686400f9248980f2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "c63ec7ef6465d7be9104d0e04fe070305d1701bef905d3eec9c34dff60ff79e7",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/flood-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "86d7778c7f8e5484d8872e45d693d873c8c01e329beb73c84f0df6eed0e21e45",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "846ca0278a736b0cad29b293f2ecef9bedbc7cdd1f261d8a90dc54a51ab2be79",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "4fcbd3f88497300c18703f1ae334ebf5e57881be9a5e67d373eb103f78018cf9",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "72f36196e5002642e431894747f95ff16ee8c9b221a52a40fd06373271237b75",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/jdownloader-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "46401136465c596e143c33ebe060edd7fed83d30a0bfe9e03b89a6165655d77b",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "31b775e162291b4630f8ff5ba55614961660ea993794b29632937c738526cc6a",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "8da7ae0240a633423ce3f6a5e0fbf27e6bc77efd3fded7028cea66ba35475512",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "0c637a6647048cfbbc7cd4d5a949594f83dbfe9a501d671e5ff86475b7e050cd",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/nzbget-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "0ab969948e8d749213b5547dca64828f3344d05d49228a0be38b2d429f2cde81",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "04de78b63c4d9045493ac4b4c7e04cda41cef919630ac1bab953503e00809aa2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "d04e78dae11c8802fc9bad1b29d5849a1d0dbe0cdfacc1311e94e40d5ad54978",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "b31f7dff71a30c926cd80205068c2172c4409ea3511bc492b5c277f1d1c334b2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/pyload-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "9964890bdc61d9bbc6597cd18e23eb04e858a9389b741c0439760e9ffd229fc8",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "7ab0cacc91caa014bb4be062bfe6cea503a786103d5c8318c17f586272c4442e",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "3aa4ffdbee4c6fe7964627d15c776cad702b1ff323cf4b38249a95a75132e4f6",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "884dc15be177c370ba754813561b39809624c22f5b6b79cdc48ad5d63783be34",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/qui-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "3025f12ed0f35110013a30eab12a7a99cb148d753b208a225f3edbe5c862b310",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "61861743af2ff6a6058f03549ea98c17cc98d13f1c5b8022c0e6b2f4243534ac",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "8f7b9663e94e74e8b79d11acf5174b60f83f3ccbf968c953a0f4e8fea07a4361",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "9a78db846f0e985347962c36fce6fc966532cea3323c5a79032c4cdf870faf76",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/tdarr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "a284311ef582da458dcc06166a442d7ffb3d1e1ed7443c5ea8a5afebcf39e8ab",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "b74b0153ce1a4a7f9e13f2d8957a5b63faa568f531b8e462f6aa62710a775f3a",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "b7d18d0740e054b8543ded5c9a7b71e51a0c6dcf1651847d6ebaef29f64575e7",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "672d405a97e1ffc8d1c34211a763f8d316ffdab98f670d6475fca70147c39731",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/transmission-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "3e4d5eaf3a66f5edab3655a7048e508fc062b41d9f328b5bfa45ed41cf1952ff",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "f3375e77245aa30cd693dcc1c9caa2ace843378c26b476eeb3f6c339d5a8b8d4",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "7aed86aa3d0483685cd07e0ad2a7455444005bdd37a7bab40fd982f255996dae",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "0c957e99e88ec4ff54dc4c6a8c916fd5f30e30eeb6b526faeb1002e861c84c18",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "deluge",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/deluge-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "68fe32f6121ad44d65a302837b1154308d30bb6f5439f1bb9faf8b696550f9e6",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "ad01efe2c30527f6d18d3e8e4f2860d5fc5dcda6c90be29bb38e0171ea93ea15",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "d43429897707422fec1cbf0a2d339e1bcd31b4d09b0899647a23b073b6e4638b",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "2bef6f2b67d7058e54a6c8bd3d2bc03053d9b3de632faff6d600f3cf3639e4be",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "flood",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/flood-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "7cef5c358dc670686796ff23aa54f7abc9248800ab3cae0720c4c848817a52bf",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "3c41e2363d4b0c5c45935a0c7410c7f21baf192f1fef6d317dbc2be50dc5fba6",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "95f935e2815a656b9b88833bef209aeeac73cc4751c74a63a33348f19b7d46e2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "8cc49318a4766c7bb4a1c893575b3bcee7ad931c295285a394c1fad63564009d",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "jdownloader",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/jdownloader-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "41c2783a4f01b70f11815e6217403d26e233301cfdc20279e171774437c2c0da",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        501
+      ],
+      "sha256": "7401a6afbad22dbe6956537f11e711e9854b20e09b6c85b5e9b5307aa7b2f115",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        501
+      ],
+      "sha256": "fa8cf8e4179373439a5318def165f09b8aa0766b1bed19dffc2028e055c94a97",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        501
+      ],
+      "sha256": "1a867f940975178cf9300148ad7b08714a063b7d7c99da5bea7a0c6b504826b6",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "nzbget",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/nzbget-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        501
+      ],
+      "sha256": "7a65c9c28c709b2a6832f2bc4f711a25c8e68ecf7ea2452ad46283ba9879abfa",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "bf44542547fadc74998f2288dab87cd2087997e246c72f45f3d8153a3147d4d4",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "59626656fc8bbec466466b839d78288bd55d6fe7730fb1fceef68e3a48ee22ad",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "465d22685e7d1da5f488a663f2e5017477f59d9c6992ee14adbda88b302beaf2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "pyload",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/pyload-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "ac91eeb0c3437032b60d6cae493cf98a556e1406063f226ee209944f72db4bb7",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "57b1754397a7ba4bf727fe1bf18ceb7a0c8f4a6db578a5af4abfcc3f43dc7cf0",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "16ee0664cdc7c9b60772bfccdcf8373d8f9d68a16afc3b3e6f4876b270a9ed40",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "1af943d879e221923212349088402e5d95a4d7cdff3fbe3e4819c36bc31f356c",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "qui",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/qui-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "e95644053b5c775be6c774fa46ce1f5a2532ec3c56b399f88c5023801a95073a",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "efe116c8813ea0902ba40f3a9ef3439f289320b80b1f45d6098c984b49248fd3",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "d3ade7e23e1f10ec26996f993d891dfb17d41ccf6e170e0ecf63e5e8cbbe6bb6",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "c1a5e02dfd44d732ede03d535c1883811b220b92bd24d5649b6f5ceb2b175af3",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "tdarr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/tdarr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "89f47ceb12beb4b378cf42302bc2b965b85ef190ff9fad51761f18bc2191362d",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "adbe203ad7d846b61dcbabed6dae6d8e92d73358e54caad92f9e3f956039edbf",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "c0cffaacd0eaf1a38b8dda0c97b0aade47aba3b8f731086079a34392a0aa3fbc",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "25cb21305803604a728152cdee511dde7c4af2f999341eb696ae804f8c031fcf",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "transmission",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/transmission-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch1-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "fef541a90a0cce9e92778340df8e90a5491b2935255f861b90cb366082bb21d2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "bd2e4eb9c52753faeaa0e039c244567cda977373ce5477485ccbaa05f2869cf3",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "f80457a1d1d0cd62dedd70478c743e60dc125ec965d58535596691ab117d4c95",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "a331f2853403e946badea0a107cda168700f8d220fe81a7ca20d4cbfb322188a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/autobrr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "336ea78e615fd5cd2473f061be60bea39b92a703985acfbb727bb5d65921efb4",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "38cc2b476298d402702c6b7f6989a83e7c986e74b04cdca74c873a13fc85ced6",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "73c038016b6a9dd932df293e8d8275dcc1c784a9b5f62c5f3e4e4ea77d4d34a8",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2cd9cf73b9ceb0eab0f092a66e56b4522bad31894785e55f15533ea51afcd9be",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/develancacheui-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "af9fd3f38143d140058f2783b4ac81fd048739571d081b1d2a9ffa37d107dd7e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "86cd35342ce0c76259743a714235bf49fa743665549d70938d3c9b1404d4d940",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "c514adf885b33b367ff53bd9c1d253dc82e489043f078546871e754eee6eb20a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "626fd73e3fc6b112015e613f78186b1a283ce2a78253019412e3c8fc12c9502b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/fileflows-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "8e206492069ccc7821da048a7ac15001865cfdb87418cbfea98a07d2e6e44a79",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "dc6dd71416aaaaf68808dd5e8d34415b1ef11f6927e5210fa05c42df9d90bab0",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "2aa5fabb188dc0c139a0f2f5380a65541157c3e7ff259907c36664ca2af20def",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "e1aee74be78ff312507f7972312481aadf136594be879e1b4f7f3fb3238b3d59",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/medusa-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "21980c3a0853ef53812ca73be96bcbfe2016ef06fac67f073e019b64d7da5075",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "034ecc455f08b4df0383a4396f5604d023aee92af8ea54e0925be42b50ddf028",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "7d2f8313241a878cc9886b3467fbe981ac642ee7251969349912560951103245",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "8badb9ac0ebbc9c84031d469b1f8f5490650d8e637f4b3c910bd7cfa0c77b398",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/mylar-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "5246a0c8f8459c289fd45a539d85f5ed1f76722e768509f24855ab50caf59b4c",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3196eb9b309ff7a23758788d7d9a34018f0ad533ac8d541d42bcdb135fafa886",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "986e5e8ab503f51b32eafc904fc9c545cec04e98ac07e4765196ea981c8288c9",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "bed67ae7d807cb867003954ed828ee486f914aac129114e052fdc83d276f76e3",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/readarr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "5b54bb15cc36464cdb76de08c2760a10fd06c2ac2358df6f0c4cf1518f295ca2",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "7a52aa75c3e6447325ebd04c6dcf77145c82704eba00f3f08938a2ff6e0dc1ad",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "ccd1f67dcba352d19afad7c2a116f12216665cd939a7280ca9237887f59e7de9",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "236f3bd400b741df1593efaf7f4abc3ae570f67ecb8788a9223e48efc4fad733",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/rutorrent-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "7b618ab93d4aa0d8f8752b095a1b64efd1b148e0882533733389bf03b950fe3a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "92a225a3649f876142f3e1ba3249dfd1cc01055ea307c0e9804450444b85c2c9",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "5e6124c3b1ee0a3305857a798e00c372e04e696658eba4013c46839b9a1edbf4",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3e38a2349b00cd35e754a8b1f6296a184eb6be1dfd30177591852b8265a4e2a8",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/slskd-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "6541a3df402829b476f08bd4352fb30ff45b7d04ea60125437c5498208e0885a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "04507f394fdf5673db53666fb9398679ae62f31e604f6b07fb698497b5730686",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "d5994fdef72e4e5f683607ee67352904635a338874fc83be6e581d0a6faec132",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "1592302285bc86d34f60d349842fa2d2336fbf9d2ea2f9c6d54b8f10f32449f5",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/autobrr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "72db813235390254beb1228f7e56921ef29b5ca4931d0e9906793858fe70ff21",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "4e9eb7ba382c27079f8b8df376cf4ed82ac0533316f477a32c2335d08fa21dca",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "da9ceee7901788cffb444f6670c5df7e4c69ee5aa3d995152d15aade50ebdeaf",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "13aacd73daa3e6b2406a9905c4283e4cc7d34a2eda189e1de593c5d217206c31",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/develancacheui-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "cdc630b1da64d5fdc3fb47ddac9544035219f9e7949b7ac35db7863d68a4ab06",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "37c49645a91399edd4d374248d587984eda0be23aab7f4f55c14d8c369bfa793",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "e60d05606bf2c0997d45e33bc72c641d49512613edf6c93ab1da365031780bc5",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "fc61df18d2f83ad2bfa786d2a41ca4ed364c30899e57ec1a3719635608154351",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/fileflows-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "46facaafcab99b7e3f9965ff303591c9fb0915dea6f0ae587a274952a01b1a5b",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "353f61c2a7ca2c448dc0ebd0b3f18a2d7ae48b33d6af56895b9b32f08ef5ecf1",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "9918cf1b89fa21e5d2dc1d562edc4d8860a2e1ef0545538ebf93e42a3cfb916a",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "b41e5509b395ce5dcbd6589f0fdd116ac9b6fcb7dbd19f7d36190372fa34d6ee",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/medusa-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "e6d95defcd766edbead5e0b6b4ae0d3ce62a812d126908b6d0a1ce429597f5ae",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "edb2855940ce3bfd58826598093658e0b0b8927fadf70d36fa78c78278f2a277",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "6cbbb64d866ed0f0e096237e3f485f1f514fba61198e29dd148df1fe42c09299",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "b86aaf921f7566a8341a53541c9dd4b5a24853afdfe42dcdc6c866c89548a840",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/mylar-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "35a3794ae63c04c3904ddb1b9244e9d6531965cb2e7d44a204d633ad60f1a18e",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "250a6ce51feb252dba2af331f96c90c9d0bd83e85bb611d54e710db0dd6d600f",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "7d85c047c6d4ce278781bb93b4d3f5113d74111db3c5d0927fcd3551326e36e6",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "bcab92bbe50e2b229c69fd44579e3247948f3b544f6c071f7ec2eaa95d8d372a",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/readarr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "bd61221d464adeaa01637dcfdb5d39536609acb5d95ff8294fad657f7df03eca",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "9106fc901e423e5a84e1ccab077817ff7ccac360a0253a8e7cd49a277472c5ea",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "37a3e2dd08aa9caf37ce7b86af035429812250b2093d610c8c5698e997766dd1",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "cd34979365355b86d30b2bba7086d458ea4d230ddd7592d9ae81eeebe4e4c526",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/rutorrent-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "e0e85b02801e78801871201facce4ea0d8dcaed44f732577c6b25aeb79b7a871",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "dba2577d9f534c958ea21db44d58f053795656ecba7a2ffe39a4de341d27c9f1",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "f82b88509b6edb276028ed0cc2bfe354ff0c7e2843929ab32d045f9dac6ecbd8",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "2b0925945649ce01b895ae0befa06c5d6bd7e9cac53afa823a0f0a36313d2cb4",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/slskd-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-compact/capture.json",
+      "size": [
+        664,
+        143
+      ],
+      "sha256": "b01048f6404310c526d9bd0faf03ad7b370817f75cc9da10a94b61526f38f037",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "98361cceacc7c5b42a14f881da447408c3f20c33bb7590d0dcf33d6d4b95b269",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "a35488b49d350ad2a1f589129a6168ae1836e840525e32991e28ec0bcbbeac70",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "823c4e381aa9dd125efe468c3e4a7a20ad69a16837a919f2342be38fbb0d3649",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "autobrr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/autobrr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "18ce6c42c331f5b7a26b8ade218ae60b968c5061f398668381a6a69d97df4c39",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "b246242b8196cc36389ae31690b4175d04685c067f720048ebdc99a1b2a8174d",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "03d72f32a152de76c85132f4b05816aa48a0fb21eea70650f30c2c85b59f59c3",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "96c721376bf6700a0cb9b987340d6958299b4d41ebedbb8833d972206960d2c2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "develancacheui",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/develancacheui-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "e1310c211f630c80458a1a91589cf22ec83cd99aa90807571c639521e4809cd2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "e0e1ff290edac10c95e9cf745fd7020c1ceb4890f995e1a4c66780d061146d70",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "fb233c74ff9d22a36f3ac2bd37fd8b2ae1f472e386bac0dd872c213b39685b1b",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "505c94a30a7b4f42389753ce83015579def0d7cb2df14377ea5782fca8985081",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "fileflows",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/fileflows-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "fa61abb5879255e1a75333e8eb82dd709e6faecd2282a03035bc80a1301ed1ea",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "82b55c7019c18638d0b963c625a9582ea03e8e92e4dc157cfb54506ceb52a350",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "13845d60a7b8add3b613dcec7d6eb7ca46fd16953d74f534285930cab3b43c70",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "65785548340caab57e4cf09476509d472aa8f80193efacc25934e50e2817e95f",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "medusa",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/medusa-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "21de3c10757a1d7c263c1a088c4e85164aa2bfa60b3bdb0c10d674c59616b306",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "22ff525c49dd1926b8fcd08d780b67ce0fe266e151e9ec184cb803ae4f6390a8",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "1dcdb98529038e01e120f1372b13cfc62c4ffffb0bf401009912943c87a8300d",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "06f7bf1d9a7324f927a9ff70f66cfb0897fe839d5a7ea1440cbfe8530fb21398",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "mylar",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/mylar-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "06cb392de7737dcc3997a5193eed7d687e4d17768ebfda07e1b30dac9894b7ff",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "e7e2479c33e908ac5b105ee879b0b8344a1e8683ebb6eaa2e8bf2cb5e17c58c2",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "c1943aff9c7fc0547d7b491ac56f793393bfcc7c31f475d6e25d079d694d0a6e",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "860bf76fc7840d457b712e8a377d95b2241cda5e51c1b4d3681a5f1c252f7cf7",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "readarr",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/readarr-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "133dc70a937bde34710b9a47b704c2f9ee6b85f708e41a1b9ef9473f11495201",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "43e9023efa660201373597d356df3669210bba9ad44f611cc82dbb1fe4248cc0",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "b45cc053142a8aa8a2dd1055cbc6e8b2da4952ec0d26883756ba76b2aa36395a",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "7c4949c233f41dafc4985792bdaf2407e8b9b73411a1bd63652bc05f183c2fd6",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "rutorrent",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/rutorrent-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        362
+      ],
+      "sha256": "ace394d271bd0f02136ef13771dded89d4f356d2011407af267ad6eacc32525c",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "1ab7189de8b3751e83a729e666d3d87be01ad3c29784b63d8803ac15c8f72d09",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "1064bc7b01bea961f37038e6231286cc382abafa2683be8bd2294ba2d74951f1",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "bccfc0dd089bb4e823b4226a06d34ab2beae32f08cdc97ea7565710f523c1da9",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
+      "fixture": true
+    },
+    {
+      "widget": "slskd",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/slskd-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-downloads/batch2-spdpage-expanded/capture.json",
+      "size": [
+        664,
+        363
+      ],
+      "sha256": "0a1579710af243fbc705f5c18f5fcf911758ea71d9a8c085ab07181439cfea44",
+      "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405",
       "fixture": true
     },
     {

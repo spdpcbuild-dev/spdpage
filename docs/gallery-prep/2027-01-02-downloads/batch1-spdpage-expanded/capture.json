@@ -1,0 +1,978 @@
+{
+  "captures": [
+    {
+      "file": "nzbget-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "NZBGet\n\nFixture data · session observations\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRate\n10.49 MB/s\n6.29 MB/s – 10.49 MB/s\n8:00:00 AM – 8:01:00 AM\nRemaining\n2.2 GB\n2.2 GB – 2.52 GB\n8:00:00 AM – 8:01:00 AM\nDownloaded\n3.57 GB\n3.25 GB – 3.57 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "pyload-en-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "pyLoad\n\nFixture data · session observations\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSpeed\n4.19 MB/s\n2.10 MB/s – 4.19 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "transmission-en-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Transmission\n\nFixture data · session observations\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n6.29 MB/s\n4.19 MB/s – 6.29 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.00 MB/s\n800.00 kB/s – 1.00 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "deluge-en-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Deluge\n\nFixture data · session observations\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n9.44 MB/s\n7.34 MB/s – 9.44 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.16 MB/s\n900.00 kB/s – 1.16 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "flood-en-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Flood\n\nFixture data · session observations\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n7.34 MB/s\n5.24 MB/s – 7.34 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.10 MB/s\n1.00 MB/s – 1.10 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "qui-en-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Qui\n\nFixture data · session observations\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n10.00 MiB/s\n8.00 MiB/s – 10.00 MiB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n976.56 kiB/s\n781.25 kiB/s – 976.56 kiB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "tdarr-en-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Tdarr\n\nFixture data · session observations\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSaved\n18.4 GB\n17.2 GB – 18.4 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 3
+    },
+    {
+      "file": "jdownloader-en-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "JDownloader\n\nFixture data · session observations\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRemaining\n3.06 GB\n3.06 GB – 3.36 GB\n8:00:00 AM – 8:01:00 AM\nSpeed\n5.24 MB/s\n3.15 MB/s – 5.24 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "nzbget-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "NZBGet\n\nFixture data · session observations\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRate\n10.49 MB/s\n6.29 MB/s – 10.49 MB/s\n8:00:00 AM – 8:01:00 AM\nRemaining\n2.2 GB\n2.2 GB – 2.52 GB\n8:00:00 AM – 8:01:00 AM\nDownloaded\n3.57 GB\n3.25 GB – 3.57 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "pyload-en-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "pyLoad\n\nFixture data · session observations\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSpeed\n4.19 MB/s\n2.10 MB/s – 4.19 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "transmission-en-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Transmission\n\nFixture data · session observations\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n6.29 MB/s\n4.19 MB/s – 6.29 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.00 MB/s\n800.00 kB/s – 1.00 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "deluge-en-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Deluge\n\nFixture data · session observations\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n9.44 MB/s\n7.34 MB/s – 9.44 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.16 MB/s\n900.00 kB/s – 1.16 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "flood-en-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Flood\n\nFixture data · session observations\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n7.34 MB/s\n5.24 MB/s – 7.34 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.10 MB/s\n1.00 MB/s – 1.10 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "qui-en-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Qui\n\nFixture data · session observations\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n10.00 MiB/s\n8.00 MiB/s – 10.00 MiB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n976.56 kiB/s\n781.25 kiB/s – 976.56 kiB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "tdarr-en-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Tdarr\n\nFixture data · session observations\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSaved\n18.4 GB\n17.2 GB – 18.4 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 3
+    },
+    {
+      "file": "jdownloader-en-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "JDownloader\n\nFixture data · session observations\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRemaining\n3.06 GB\n3.06 GB – 3.36 GB\n8:00:00 AM – 8:01:00 AM\nSpeed\n5.24 MB/s\n3.15 MB/s – 5.24 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "nzbget-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "NZBGet\n\nDane testowe · obserwacje sesji\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n10,49 MB/s\n6,29 MB/s – 10,49 MB/s\n08:00:00 – 08:01:00\nPozostało\n2,2 GB\n2,2 GB – 2,52 GB\n08:00:00 – 08:01:00\nPobrano\n3,57 GB\n3,25 GB – 3,57 GB\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "pyload-pl-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "pyLoad\n\nDane testowe · obserwacje sesji\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrędkość\n4,19 MB/s\n2,10 MB/s – 4,19 MB/s\n08:00:00 – 08:01:00\nW kolejce\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "transmission-pl-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Transmission\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n6,29 MB/s\n4,19 MB/s – 6,29 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,00 MB/s\n800,00 kB/s – 1,00 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "deluge-pl-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Deluge\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n9,44 MB/s\n7,34 MB/s – 9,44 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,16 MB/s\n900,00 kB/s – 1,16 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "flood-pl-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Flood\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n7,34 MB/s\n5,24 MB/s – 7,34 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,10 MB/s\n1,00 MB/s – 1,10 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "qui-pl-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Qui\n\nDane testowe · obserwacje sesji\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n10,00 MiB/s\n8,00 MiB/s – 10,00 MiB/s\n08:00:00 – 08:01:00\nWysyłanie\n976,56 kiB/s\n781,25 kiB/s – 976,56 kiB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "tdarr-pl-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Tdarr\n\nDane testowe · obserwacje sesji\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZapisane\n18,4 GB\n17,2 GB – 18,4 GB\n08:00:00 – 08:01:00",
+      "chart_points": 3
+    },
+    {
+      "file": "jdownloader-pl-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "JDownloader\n\nDane testowe · obserwacje sesji\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPozostało\n3,06 GB\n3,06 GB – 3,36 GB\n08:00:00 – 08:01:00\nPrędkość\n5,24 MB/s\n3,15 MB/s – 5,24 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "nzbget-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "NZBGet\n\nDane testowe · obserwacje sesji\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n10,49 MB/s\n6,29 MB/s – 10,49 MB/s\n08:00:00 – 08:01:00\nPozostało\n2,2 GB\n2,2 GB – 2,52 GB\n08:00:00 – 08:01:00\nPobrano\n3,57 GB\n3,25 GB – 3,57 GB\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "pyload-pl-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "pyLoad\n\nDane testowe · obserwacje sesji\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrędkość\n4,19 MB/s\n2,10 MB/s – 4,19 MB/s\n08:00:00 – 08:01:00\nW kolejce\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "transmission-pl-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Transmission\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n6,29 MB/s\n4,19 MB/s – 6,29 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,00 MB/s\n800,00 kB/s – 1,00 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "deluge-pl-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Deluge\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n9,44 MB/s\n7,34 MB/s – 9,44 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,16 MB/s\n900,00 kB/s – 1,16 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "flood-pl-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Flood\n\nDane testowe · obserwacje sesji\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n7,34 MB/s\n5,24 MB/s – 7,34 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,10 MB/s\n1,00 MB/s – 1,10 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "qui-pl-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Qui\n\nDane testowe · obserwacje sesji\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n10,00 MiB/s\n8,00 MiB/s – 10,00 MiB/s\n08:00:00 – 08:01:00\nWysyłanie\n976,56 kiB/s\n781,25 kiB/s – 976,56 kiB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "tdarr-pl-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "Tdarr\n\nDane testowe · obserwacje sesji\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZapisane\n18,4 GB\n17,2 GB – 18,4 GB\n08:00:00 – 08:01:00",
+      "chart_points": 3
+    },
+    {
+      "file": "jdownloader-pl-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "JDownloader\n\nDane testowe · obserwacje sesji\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPozostało\n3,06 GB\n3,06 GB – 3,36 GB\n08:00:00 – 08:01:00\nPrędkość\n5,24 MB/s\n3,15 MB/s – 5,24 MB/s\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      0,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "pyLoad",
+      "status"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": false,
+  "catalogue": "downloads-fixtures.json",
+  "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405"
+}

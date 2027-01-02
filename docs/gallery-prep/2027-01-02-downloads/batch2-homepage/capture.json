@@ -1,0 +1,782 @@
+{
+  "captures": [
+    {
+      "file": "rutorrent-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "ruTorrent\n\nFixture data\n\n2\nACTIVE\n950 kB/s\nUPLOAD\n7 MB/s\nDOWNLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "autobrr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "autobrr\n\nFixture data\n\n148\nAPPROVED\n27\nREJECTED\n8\nFILTERS\n4\nINDEXERS",
+      "chart_points": 0
+    },
+    {
+      "file": "develancacheui-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lancache UI\n\nFixture data\n\n83.8 GB\nCACHE HIT BYTES\n27.9 GB\nCACHE MISS BYTES",
+      "chart_points": 0
+    },
+    {
+      "file": "fileflows-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FileFlows\n\nFixture data\n\n14\nQUEUE\n2\nPROCESSING\n178\nPROCESSED\n1\nFAILED",
+      "chart_points": 0
+    },
+    {
+      "file": "medusa-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Medusa\n\nFixture data\n\n12\nWANTED\n13\nQUEUED\n32\nSERIES",
+      "chart_points": 0
+    },
+    {
+      "file": "mylar-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mylar\n\nFixture data\n\n8\nSERIES\n105\nISSUES\n6\nWANTED",
+      "chart_points": 0
+    },
+    {
+      "file": "readarr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Readarr\n\nFixture data\n\n10\nWANTED\n4\nQUEUED\n236\nBOOKS",
+      "chart_points": 0
+    },
+    {
+      "file": "slskd-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "slskd\n\nFixture data\n\nConnected\nNETWORK\n3\nDOWNLOADS\n4\nUPLOADS\n720\nFILES",
+      "chart_points": 0
+    },
+    {
+      "file": "rutorrent-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "ruTorrent\n\nFixture data\n\n2\nACTIVE\n950 kB/s\nUPLOAD\n7 MB/s\nDOWNLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "autobrr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "autobrr\n\nFixture data\n\n148\nAPPROVED\n27\nREJECTED\n8\nFILTERS\n4\nINDEXERS",
+      "chart_points": 0
+    },
+    {
+      "file": "develancacheui-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lancache UI\n\nFixture data\n\n83.8 GB\nCACHE HIT BYTES\n27.9 GB\nCACHE MISS BYTES",
+      "chart_points": 0
+    },
+    {
+      "file": "fileflows-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FileFlows\n\nFixture data\n\n14\nQUEUE\n2\nPROCESSING\n178\nPROCESSED\n1\nFAILED",
+      "chart_points": 0
+    },
+    {
+      "file": "medusa-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Medusa\n\nFixture data\n\n12\nWANTED\n13\nQUEUED\n32\nSERIES",
+      "chart_points": 0
+    },
+    {
+      "file": "mylar-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mylar\n\nFixture data\n\n8\nSERIES\n105\nISSUES\n6\nWANTED",
+      "chart_points": 0
+    },
+    {
+      "file": "readarr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Readarr\n\nFixture data\n\n10\nWANTED\n4\nQUEUED\n236\nBOOKS",
+      "chart_points": 0
+    },
+    {
+      "file": "slskd-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "slskd\n\nFixture data\n\nConnected\nNETWORK\n3\nDOWNLOADS\n4\nUPLOADS\n720\nFILES",
+      "chart_points": 0
+    },
+    {
+      "file": "rutorrent-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "ruTorrent\n\nDane testowe\n\n2\nAKTYWNY\n950 kB/s\nWYSYŁANIE\n7 MB/s\nPOBIERANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "autobrr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "autobrr\n\nDane testowe\n\n148\nZAAKCEPTOWANE\n27\nODRZUCONE\n8\nFILTRY\n4\nINDEKSERY",
+      "chart_points": 0
+    },
+    {
+      "file": "develancacheui-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lancache UI\n\nDane testowe\n\n83,8 GB\nTRAFIENIA W CACHE'U\n27,9 GB\nSTRATY CACHE'U",
+      "chart_points": 0
+    },
+    {
+      "file": "fileflows-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FileFlows\n\nDane testowe\n\n14\nW KOLEJCE\n2\nPRZETWARZANE\n178\nPRZETWORZONE\n1\nNIEPOWODZENIE",
+      "chart_points": 0
+    },
+    {
+      "file": "medusa-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Medusa\n\nDane testowe\n\n12\nPOSZUKIWANE\n13\nW KOLEJCE\n32\nSERIALE",
+      "chart_points": 0
+    },
+    {
+      "file": "mylar-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mylar\n\nDane testowe\n\n8\nSERIALE\n105\nZGŁOSZENIA\n6\nPOSZUKIWANE",
+      "chart_points": 0
+    },
+    {
+      "file": "readarr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Readarr\n\nDane testowe\n\n10\nPOSZUKIWANE\n4\nW KOLEJCE\n236\nKSIĄŻKI",
+      "chart_points": 0
+    },
+    {
+      "file": "slskd-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "slskd\n\nDane testowe\n\nPołączono\nSIEĆ\n3\nPOBIERANIE\n4\nPRZESYŁANIE\n720\nPLIKI",
+      "chart_points": 0
+    },
+    {
+      "file": "rutorrent-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "ruTorrent\n\nDane testowe\n\n2\nAKTYWNY\n950 kB/s\nWYSYŁANIE\n7 MB/s\nPOBIERANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "autobrr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "autobrr\n\nDane testowe\n\n148\nZAAKCEPTOWANE\n27\nODRZUCONE\n8\nFILTRY\n4\nINDEKSERY",
+      "chart_points": 0
+    },
+    {
+      "file": "develancacheui-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Lancache UI\n\nDane testowe\n\n83,8 GB\nTRAFIENIA W CACHE'U\n27,9 GB\nSTRATY CACHE'U",
+      "chart_points": 0
+    },
+    {
+      "file": "fileflows-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FileFlows\n\nDane testowe\n\n14\nW KOLEJCE\n2\nPRZETWARZANE\n178\nPRZETWORZONE\n1\nNIEPOWODZENIE",
+      "chart_points": 0
+    },
+    {
+      "file": "medusa-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Medusa\n\nDane testowe\n\n12\nPOSZUKIWANE\n13\nW KOLEJCE\n32\nSERIALE",
+      "chart_points": 0
+    },
+    {
+      "file": "mylar-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mylar\n\nDane testowe\n\n8\nSERIALE\n105\nZGŁOSZENIA\n6\nPOSZUKIWANE",
+      "chart_points": 0
+    },
+    {
+      "file": "readarr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Readarr\n\nDane testowe\n\n10\nPOSZUKIWANE\n4\nW KOLEJCE\n236\nKSIĄŻKI",
+      "chart_points": 0
+    },
+    {
+      "file": "slskd-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "slskd\n\nDane testowe\n\nPołączono\nSIEĆ\n3\nPOBIERANIE\n4\nPRZESYŁANIE\n720\nPLIKI",
+      "chart_points": 0
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "FileFlows",
+      "status_v2"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Lancache UI",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Medusa",
+      "future"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Medusa",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Mylar",
+      "issues"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Mylar",
+      "series"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Mylar",
+      "wanted"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Readarr",
+      "book"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Readarr",
+      "queue/status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Readarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "autobrr",
+      "filters"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "autobrr",
+      "indexers"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "autobrr",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "ruTorrent",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "slskd",
+      "application"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "slskd",
+      "downloads"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "slskd",
+      "uploads"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "FileFlows",
+      "status_v2"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Lancache UI",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Medusa",
+      "future"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Medusa",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Mylar",
+      "issues"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Mylar",
+      "series"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Mylar",
+      "wanted"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Readarr",
+      "book"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Readarr",
+      "queue/status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Readarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "autobrr",
+      "filters"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "autobrr",
+      "indexers"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "autobrr",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "ruTorrent",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "slskd",
+      "application"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "slskd",
+      "downloads"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "slskd",
+      "uploads"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "FileFlows",
+      "status_v2"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Lancache UI",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Medusa",
+      "future"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Medusa",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Mylar",
+      "issues"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Mylar",
+      "series"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Mylar",
+      "wanted"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Readarr",
+      "book"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Readarr",
+      "queue/status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Readarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "autobrr",
+      "filters"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "autobrr",
+      "indexers"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "autobrr",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "ruTorrent",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "slskd",
+      "application"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "slskd",
+      "downloads"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "slskd",
+      "uploads"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "FileFlows",
+      "status_v2"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Lancache UI",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Medusa",
+      "future"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Medusa",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Mylar",
+      "issues"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Mylar",
+      "series"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Mylar",
+      "wanted"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Readarr",
+      "book"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Readarr",
+      "queue/status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Readarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "autobrr",
+      "filters"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "autobrr",
+      "indexers"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "autobrr",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "ruTorrent",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "slskd",
+      "application"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "slskd",
+      "downloads"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "slskd",
+      "uploads"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": true,
+  "compact": false,
+  "catalogue": "downloads2-fixtures.json",
+  "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0"
+}
