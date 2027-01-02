@@ -37,4 +37,8 @@ The CI Project page performs these checks before deployment. An already publishe
 
 ## Initial DEV validation (1.0.8-dev)
 
-Exact runtime revision 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standard widgets, 27 with a real expanded/list view, 816 native images (EN/PL, dark/light). Frigate originally needed an extra fixture response; affected images were discarded and recaptured. All preferred images passed checksum and localized variant verification. Website rendered 372 pages; the EN/PL desktop/mobile catalogue tests, existing feature-image tests and documentation-driven search test passed. The larger expansion is not included in this branch yet. No live service was queried.
+Exact runtime revision 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standard widgets, 27 with a real expanded/list view, 816 native images (EN/PL, dark/light). Frigate originally needed an extra fixture response; affected images were discarded and recaptured. All preferred images passed checksum and localized variant verification. Website rendered 372 pages; the EN/PL desktop/mobile catalogue tests, existing feature-image tests and documentation-driven search test passed. This was the baseline before the 139 extended views were integrated on 2 January. No live service was queried.
+
+## Homepage comparison
+
+The comparison page and individual widget pages use the complete EN/PL × dark/light variants from the pinned Homepage 2.11.0 fixture gallery. Images are checked against the capture index; a partial set fails the build, and apps without a native upstream counterpart (such as HBM) have no fabricated comparison. The table counts the actual documented current catalogue and supported extended views.

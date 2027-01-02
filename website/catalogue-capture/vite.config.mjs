@@ -5,6 +5,7 @@ const at = (name) => fileURLToPath(new URL(name, import.meta.url));
 
 export default {
   root,
+  server: { watch: { ignored: ["**/dist/**", "**/docs/widget-catalogue-images/**"] } },
   // Next image config is injected by Next. This fixture-only Vite renderer uses default settings.
   define: { "process.env.__NEXT_IMAGE_OPTS": "undefined" },
   plugins: [{

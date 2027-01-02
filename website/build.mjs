@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { Marked } from "marked";
 
-import { documentedCatalogueGroups, loadCatalogue } from "./catalogue.mjs";
+import { documentedCatalogueGroups, loadCatalogue, loadHomepageComparisons } from "./catalogue.mjs";
 import { filled } from "./manual.mjs";
 import { featureVariantName, featureVariants } from "./feature-shots.mjs";
 import { highlights, notesOf, released } from "./notes.mjs";
@@ -32,6 +32,7 @@ const { version } = JSON.parse(read("package.json"));
 const sourceBranch = process.env.SPDPAGE_SITE_BRANCH || "latest";
 if (!["latest", "dev", "beta", "rc"].includes(sourceBranch)) throw new Error("Unsupported site source branch");
 const catalogue = loadCatalogue(root, version);
+const comparisons = loadHomepageComparisons(root, catalogue);
 const imageTag = sourceBranch === "latest" ? "latest" : sourceBranch;
 const sourceRef = encodeURIComponent(sourceBranch);
 
@@ -136,25 +137,6 @@ const news = released(readdirSync(join(root, "docs/releases"))).map((number) => 
   if (!notes.en || !notes.pl) throw new Error(`${file} must describe the release in both languages`);
   return { number, file, notes, day: added(file) };
 });
-// The groups and the lines about each widget stand in the tables of the list.
-function listOf(language) {
-  const source = read(`docs/added-widgets/README${suffix(language)}.md`);
-  return source
-    .split(/^## /m)
-    .slice(1)
-    .map((part) => ({
-      name: part.slice(0, part.indexOf("\n")).trim(),
-      items: [...part.matchAll(/^\| \[([^\]]+)\]\(([^)]+)\)\s*\|(.+)\|$/gm)].map(([, name, href, rest]) => {
-        const cells = rest.split("|").map((cell) => cell.trim());
-        const [, type] = /^([a-z]+)(?:\.pl)?\.md$/.exec(href) ?? [];
-        return type
-          ? { type, name, kind: cells[0] === text[language].kinds.new ? "new" : "extended", about: cells[1] }
-          : { name, about: cells[0], href };
-      }),
-    }))
-    .filter(({ items }) => items.length > 0);
-}
-
 // `place` is the address of the page being made, `from` the folder of its source.
 function markdown(source, { language, from, up, prefix = "" }) {
   const home = language === "pl" ? `${up}pl/` : up;
@@ -200,7 +182,7 @@ function markdown(source, { language, from, up, prefix = "" }) {
 
 // Everything that stands in the header. A new manual in docs/ comes here by itself.
 const sections = (t, language) => {
-  const named = manuals.filter(({name}) => !["recommended-stack","widget-catalogue-maintenance"].includes(name)).map((manual) => [t.nav.manuals[manual.name] ?? manualOf(manual, language).title, manual.path]);
+  const named = manuals.filter(({name}) => !["recommended-stack","widget-catalogue-maintenance","metric-history","quote-details"].includes(name)).map((manual) => [t.nav.manuals[manual.name] ?? manualOf(manual, language).title, manual.path]);
   return [
     [t.nav.widgets, "#widgets"],
     [t.recommendedStack, "recommended-stack/"],
@@ -411,11 +393,12 @@ ${latest(language, base, t)}<section class="more"><h2>${t.moreH}</h2><dl>${t.mor
 }
 
 function catalogueImage(item, view, language, up, t) {
-  const variants = item.views[view][language];
+  const upstream = view === "homepage";
+  const variants = upstream ? comparisons[item.id][language] : item.views[view][language];
   const data = Object.fromEntries(themes.map(([id])=>{
     const {mode} = JSON.parse(read(`public/spdpage/themes/${id}/theme.json`));
     const selected = variants[mode];
-    return [id,{src:`${up}img/catalogue/${selected.file}`,width:selected.width,height:selected.height,alt:t.shotOf(item.name)}];
+    return [id,{src:`${up}img/${upstream ? "comparison" : "catalogue"}/${selected.file}`,width:selected.width,height:selected.height,alt:upstream ? `Homepage ${homepage} · ${item.name}` : t.shotOf(item.name)}];
   }));
   const initial = data[themes[0][0]];
   return `<img class="catalogue-shot" src="${escape(initial.src)}" alt="${escape(initial.alt)}" width="${initial.width}" height="${initial.height}" data-catalogue-shots="${escape(JSON.stringify(data))}" loading="lazy">`;
@@ -433,13 +416,17 @@ function widgetPage(language, group, item) {
 <h2>${t.standardView}</h2>${catalogueImage(item,"standard",language,up,t)}
 ${item.views.extended ? `<h2>${t.extendedView}</h2>${catalogueImage(item,"extended",language,up,t)}` : ""}
 </div>
+${comparisons[item.id] ? `<section class="catalogue-comparison"><h2>${t.compareOriginal(homepage)}</h2><p class="muted">${t.compareFixture}</p>${catalogueImage(item,"homepage",language,up,t)}</section>` : ""}
 ${exists ? markdown(source,{language,from:"docs/added-widgets",up}) : `<p><a href="https://gethomepage.dev/widgets/services/${escape(item.page)}/">${t.widgetSetupLink}</a></p><p><a href="${base}guide/">${t.guideTitle}</a></p>`}
 <p class="edit"><a href="${REPO}/blob/${sourceRef}/${exists ? file : `docs/widget-catalogue${suffix(language)}.md`}">${t.edit}</a></p></article>
 <aside class="near"><h2>${t.group}: ${escape(group.name)}</h2><ul>${group.items.map(other=>other===item ? `<li aria-current="page">${escape(other.name)}</li>` : `<li><a href="../${other.id}/">${escape(other.name)}</a></li>`).join("")}</ul></aside>`;
 }
 
 // For those who look for Homepage with an editor.
-function comparePage(count) {
+function comparePage(groups, language) {
+  const items = groups.flatMap(group => group.items);
+  const count = items.length;
+  const extended = items.filter(item => item.views.extended).length;
   return ({ up, home: base, t }) => {
     const c = t.compare;
     return `<article class="doc"><h1>${c.h1}</h1>
@@ -448,9 +435,10 @@ ${featureImage(up, t.show[0].img, t.show[0].alt, 'class="tile-shot" ')}
 <div class="table"><table><thead><tr>${c.head.map((cell) => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${c.rows
       .map(
         ([name, ...cells]) =>
-          `<tr><th scope="row">${name}</th>${cells.map((cell) => `<td>${cell.replace("{n}", count)}</td>`).join("")}</tr>`,
+          `<tr><th scope="row">${name}</th>${cells.map((cell) => `<td>${cell.replace("{n}", count).replace("{extended}", extended)}</td>`).join("")}</tr>`,
       )
       .join("")}</tbody></table></div>
+${Object.keys(comparisons).length ? `<h2>${t.compareGallery}</h2><p class="lede">${t.compareGalleryText(Object.keys(comparisons).length,homepage)}</p><div class="comparison-grid">${["checkmk","netdata","peanut","qbittorrent","sonarr","uptimekuma"].map(id=>items.find(item=>item.id===id)).filter(item=>item && comparisons[item.id]).map(item=>`<section class="comparison-item"><h3><a href="${base}widgets/${item.id}/">${escape(item.name)}</a></h3><div class="comparison-pair"><div><h4>Homepage ${homepage}</h4>${catalogueImage(item,"homepage",language,up,t)}</div><div><h4>SPDpage · ${t.standardView}</h4>${catalogueImage(item,"standard",language,up,t)}</div></div></section>`).join("")}</div>` : ""}
 <h2>${c.moveH}</h2><ol>${c.move.map((step) => `<li>${step}</li>`).join("")}</ol>
 ${copyable(t, `image: ghcr.io/spdpcbuild-dev/spdpage:${imageTag}`)}
 <h2>${c.backH}</h2><p>${c.back.replace("{guide}", `${base}guide/`)}</p>
@@ -517,6 +505,10 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "img/shots"), { recursive: true });
 cpSync(join(root, "docs/added-widgets/images"), join(out, "img/widgets"), { recursive: true });
 cpSync(join(root, "docs/widget-catalogue-images"), join(out, "img/catalogue"), { recursive: true, filter: path => !path.endsWith("manifest.json") });
+mkdirSync(join(out,"img/comparison"), {recursive:true});
+for (const variant of Object.values(comparisons)) for (const versions of Object.values(variant)) for (const image of Object.values(versions)) {
+  cpSync(join(root,image.path),join(out,"img/comparison",image.file));
+}
 cpSync(join(root, "public/spdpage/wallpapers"), join(out, "img/wallpapers"), { recursive: true });
 cpSync(join(root, "public/spdpage/logo.svg"), join(out, "img/logo.svg"));
 for (const card of ["card.jpg", "card.pl.jpg"]) cpSync(join(here, card), join(out, "img", card));
@@ -611,7 +603,7 @@ for (const language of ["en", "pl"]) {
     path: "homepage/",
     title: t.compare.title,
     about: t.compare.about,
-    body: comparePage(listOf(language).reduce((sum,{items}) => sum + items.length, 0)),
+    body: comparePage(groups, language),
     kind: "article",
     trail: [[t.compare.h1, "homepage/"]],
     data: [article(language, t.compare.h1, t.compare.about, "homepage/", compared)],

@@ -37,4 +37,8 @@ CI Project page wykonuje te kontrole przed publikacją. Jeśli test zawiedzie, p
 
 ## Odbiór początkowy DEV (1.0.8-dev)
 
-Dokładna rewizja runtime 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standardowych widgetów, 27 z faktycznym widokiem rozszerzonym/listą, 816 rzeczywistych zrzutów (EN/PL, ciemny/jasny). Frigate wymagał dodatkowej odpowiedzi testowej; wadliwe zrzuty odrzucono i wykonano ponownie. Preferowane zrzuty zweryfikowano przez sumy kontrolne i pary językowe. Witryna wygenerowała 372 strony; testy katalogu EN/PL desktop/mobile, istniejące testy grafik funkcji oraz test wyszukiwania z dokumentacji zaliczone. Większy pakiet rozszerzeń nie jest jeszcze częścią tej gałęzi. Nie odpytywano usług produkcyjnych.
+Dokładna rewizja runtime 7b4ebb226bf7f9443fdf02e2980c3f4987124fd3: 177 standardowych widgetów, 27 z faktycznym widokiem rozszerzonym/listą, 816 rzeczywistych zrzutów (EN/PL, ciemny/jasny). Frigate wymagał dodatkowej odpowiedzi testowej; wadliwe zrzuty odrzucono i wykonano ponownie. Preferowane zrzuty zweryfikowano przez sumy kontrolne i pary językowe. Witryna wygenerowała 372 strony; testy katalogu EN/PL desktop/mobile, istniejące testy grafik funkcji oraz test wyszukiwania z dokumentacji zaliczone. To stan przed włączeniem 139 rozszerzeń 2 stycznia. Nie odpytywano usług produkcyjnych.
+
+## Porównanie z Homepage
+
+Podstrona porównania i karty widgetów korzystają z kompletnych wariantów EN/PL × ciemny/jasny z galerii testowej Homepage 2.11.0. Obrazy są sprawdzane z indeksem zrzutów; niepełna para blokuje budowę, a aplikacje bez natywnego odpowiednika (np. HBM) nie mają fikcyjnego porównania. Tabela liczy rzeczywiste pozycje bieżącego katalogu i dostępne widoki rozszerzone.

@@ -66,3 +66,39 @@ export function documentedCatalogueGroups(root, catalogue, language) {
   for (const group of output) if (group.items.length!==group.expected.items.length) throw new Error(`Documented widgets incomplete: ${group.id}`);
   return output.map(({expected,...group})=>group);
 }
+
+// The pinned Homepage images are native fixture captures, separate from SPDpage's current release manifest.
+export function loadHomepageComparisons(root, catalogue) {
+  const indexFile = join(root, "docs/gallery-prep/index.json");
+  if (!existsSync(indexFile)) return {};
+  const index = JSON.parse(readFileSync(indexFile, "utf8"));
+  if (!index.fixture_only) throw new Error("Comparison must use synthetic fixtures");
+  const byPath = new Map(index.images.map(image => [image.path, image]));
+  const output = {};
+  for (const {id} of catalogue.categories.flatMap(group => group.widgets)) {
+    const variants = {};
+    let count = 0;
+    for (const language of ["en", "pl"]) {
+      variants[language] = {};
+      for (const scheme of ["dark", "light"]) {
+        const path = index.preferred[`${id}/homepage/compact/${language}/${scheme}`];
+        if (!path) continue;
+        const image = byPath.get(path);
+        if (!image || image.platform !== "homepage" || image.fixture !== true ||
+            image.language !== language || image.scheme !== scheme || image.widget !== id ||
+            !/^docs\/gallery-prep\/[a-zA-Z0-9._/-]+\.webp$/.test(path) || path.split("/").includes("..")) {
+          throw new Error(`Invalid Homepage comparison: ${id}`);
+        }
+        const file = join(root, path);
+        if (createHash("sha256").update(readFileSync(file)).digest("hex") !== image.sha256) {
+          throw new Error(`Changed Homepage comparison: ${id}`);
+        }
+        variants[language][scheme] = { path, file: `${id}-${language}-${scheme}.webp`, width: image.size[0], height: image.size[1] };
+        count += 1;
+      }
+    }
+    if (count === 4) output[id] = variants;
+    else if (count !== 0) throw new Error(`Incomplete Homepage comparison: ${id}`);
+  }
+  return output;
+}
