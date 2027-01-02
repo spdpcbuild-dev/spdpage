@@ -54,6 +54,7 @@ import { BooleanField, Choice, Field, isMarked, SaveRow, SecretField, Select, Te
 import useMovePanel from "./move-panel";
 import SortForm from "./sort-form";
 import Toggle from "./toggle";
+import WidgetPicker from "./widget-picker";
 
 const json = (method, body) => ({
   method,
@@ -877,9 +878,6 @@ function EntryForm({ kind, groupLabel, fields }) {
     entry?.widget?.type === "netdata" && entry.widget.values.url === widget.values.url && originalGroup
       ? { service_group: originalGroup, service_name: entry.name, index: 0 }
       : null;
-  const types = Object.entries(widgetOptions).map(([type, { title }]) => [type, title]);
-  if (widget.type && !widgetOptions[widget.type]) types.push([widget.type, widget.type]);
-  types.sort((a, b) => a[1].localeCompare(b[1]));
 
   const save = async (event) => {
     event.preventDefault();
@@ -950,10 +948,8 @@ function EntryForm({ kind, groupLabel, fields }) {
       />
       {kind === "services" && (
         <>
-          <Select
-            label={text("widget")}
+          <WidgetPicker
             value={widget.type}
-            options={[["", text("noWidget")], ...types]}
             onChange={(type) =>
               setWidget(
                 type === entry?.widget?.type

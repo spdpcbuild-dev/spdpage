@@ -4675,3 +4675,14 @@ html.dark .sp-bookmark-edit-bar .sp-bookmark-edit-status[data-state="enabled"] {
 .sp-netdata-catalog-choice {
   margin-block: 12px;
 }
+
+/* The widget catalogue filters use the same controls as the rest of the editor. */
+.sp-widget-picker {
+  border-top: 1px solid rgb(var(--sp-line));
+  padding-top: 14px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+.sp-widget-picker .sp-hint {
+  margin-bottom: 0;
+}
