@@ -1,0 +1,1043 @@
+{
+  "captures": [
+    {
+      "file": "romm-en-dark.webp",
+      "size": [
+        664,
+        386
+      ],
+      "text": "Romm\n\nFixture data\n\n3\nPlatforms\n85\nGames\n12\nSaves\n8\nStates\nLibrary overview\nPlatforms\n3\nGames\n85\nScreenshots\n6\nTotal Size\n54 GB\nGame platforms\nPlatform #1\nGames\n50\nFirmware files\n2\nSize\n31 GB\nPlatform #2\nGames\n35\nFirmware files\n0\nSize\n23 GB",
+      "sha256": "bcc5b29cbf8106554d3765bf9ee4e2417c95c5ab433b2404a1363ab0daef5e59",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-en-dark.webp",
+      "size": [
+        664,
+        247
+      ],
+      "text": "Spoolman\n\nFixture data\n\n72%\nPLA A\n0%\nPETG B\nFilament spools\nSpool 1\nRemaining weight: 720 g · Used weight: 280 g · Remaining length: 240 m · Used length: 93 m · Remaining filament: 72% · Material (opt-in): PLA · Last used: 12/31/2026, 10:00:00 PM\nSpool 2\nRemaining weight: 0 g · Used weight: 1,000 g · Remaining length: 0 m · Remaining filament: 0% · Material (opt-in): PETG",
+      "sha256": "abed29d206926d00d606c5d1c7342e84c7503eee7fd1403ad7359cd3265f8c1a",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-en-dark.webp",
+      "size": [
+        664,
+        372
+      ],
+      "text": "Sonarr\n\nFixture data\n\n4\nWanted\n4\nMissing\n2\nQueued\n2\nSeries\nDownloading\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nneeds a look\n10%\nComing soon\nS\nSample series A\nS02E04\ntomorrow · 6:00 PM\nJan 3\nS\nSample series B\nS01E09\nin 3 days · 1:00 PM · downloaded\nJan 5",
+      "sha256": "d78e070c150099d2d5d7e231346511adc53de4aff162877f5a7b2e052b8a3852",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-en-dark.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Seerr Widget\n\nFixture data\n\n2\nPending\n5\nApproved\n12\nCompleted\n3\nProcessing\n1 / 3\nOpen Issues\nWaiting for approval\nS\nSample movie A\n2027\nDemo user 1 · 1 day ago\nS\nSample series B\n2027 · S1\nDemo user 2 · 2 days ago\nLatest requests\nS\nSample series C\navailable · 2026 · S2\nDemo user 1 · 2 days ago\nS\nSample movie D\nin progress · 2026\nDemo user 2 · 2 days ago",
+      "sha256": "fbd2e077536c9e3882ac1366ce6f2980476687fd7259a8b4d9fa4252119d6c11",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-en-dark.webp",
+      "size": [
+        664,
+        447
+      ],
+      "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing\nRecent measurements\n#101\nCompleted\n1/1/27, 8:00 AM\nServer: Demo server A (#100)\nDownload\n936 Mbit/s\nUpload\n308 Mbit/s\nPing\n4.2 ms\nPacket loss\n0 %\n#100\nCompleted\n12/31/26, 10:00 PM\nServer: Demo server B (#101)\nDownload\n902.4 Mbit/s\nUpload\n292.8 Mbit/s\nPing\n5.1 ms\nPacket loss\n0.1 %\n#99\nFailed\n12/31/26, 8:00 PM\nServer: —\nDownload\n—\nUpload\n—\nPing\n—\nPacket loss\n—",
+      "sha256": "4843ecccda8569b0dc3cc7650cdb29713d2edd3cb32857cebb601ff7c7b9c889",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-en-dark.webp",
+      "size": [
+        664,
+        433
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPassed\n1\nFailed\n0\nUnknown\nDrives\nDemo disk A\nHosts: Demo host · Model: Demo SSD A · Capacity: 1 TB · Protocol: NVMe · Temperature: 35 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 34 °C / 1/1/2027, 8:00:00 AM: 35 °C\nPassed\nDemo disk B\nHosts: Demo host · Model: Demo SSD B · Capacity: 4 TB · Protocol: NVMe · Temperature: 41 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 40 °C / 1/1/2027, 8:00:00 AM: 41 °C\nSMART + Scrutiny failure",
+      "sha256": "373da95d7dd342a330587a66565538b5803a5027ca72f4b3d9919be6f8e242f7",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-en-dark.webp",
+      "size": [
+        664,
+        369
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nAddress\n22h Ago\nLast Seen\n5w\nExpires\nDevice information\nAuthorized\nYes\nConnected to control server\nYes\nOperating system\nlinux\nClient version\n1.80.0\nLast seen\n1/1/27, 10:00 AM\nExpires\n2/1/27, 12:00 AM\nSubnet route counts\nAdvertised routes\n2\nEnabled routes\n1",
+      "sha256": "52e96fea8ab692919db3bae672eb1ccd55ce472debe968ffa9d2a4122d6d1d0c",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-en-dark.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45\nDay open\n$121.10\nDay high\n$124.75\nDay low\n$120.80\nPrevious close\n$121.93\nDaily change\n$1.52",
+      "sha256": "9ff521ead3fe899fbf6874267db1980448002a6ba53977150dba3325bfa93773",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tandoor\n\nFixture data\n\n2\nUsers\n28\nRecipes\n12\nKeywords\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n28\n24 – 28\n8:00:00 AM – 8:01:00 AM\nKeywords\n12\n10 – 12\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "2815233061858a5ef6033a876e97feda0396752d347911a3bb748072f5b9de38",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing Relay Server\n\nFixture data\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRelayed\n20 GB\n18 GB – 20 GB\n8:00:00 AM – 8:01:00 AM\nSessions\n5\n4 – 6\n8:00:00 AM – 8:01:00 AM\nConnections\n10\n9 – 12\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "d12658df255f2d419728cc19fe9940720ac9168f6e75ea2c32ae769b39129d6d",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing\n\nFixture data\n\n4 / 4\nConnected\n98%\nSynced\n0\nErrors\n64 GiB\nStorage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSynced\n98.1%\n88.4% – 98.1%\n8:00:00 AM – 8:01:00 AM\nConnected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nErrors\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "150b90aead5bfde7b66ea2cf40ffd105a724a230cdf492d84ab44cdb1cbb9057",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "SABnzbd\n\nFixture data\n\n19 MB/s\nRate\n2\nQueue\n00:01:30\nTime Left\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRate\n19.29 MB/s\n12.90 MB/s – 26.84 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n2\n2 – 5\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "4de23e326565f9de59a229456e0149e3f0e32fafe76c160e9557860d1073af1a",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "ruTorrent\n\nFixture data\n\n2\nActive\n950 kB/s\nUpload\n7 MB/s\nDownload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n7.34 MB/s\n5.24 MB/s – 7.34 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n950.00 kB/s\n750.00 kB/s – 950.00 kB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "6dc58538e9344327a135fe7db785900b518fd764e4881cf33d34b2192cba7497",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Slskd\n\nFixture data\n\nConnected\nNetwork\n3\nDownloads\n4\nUploads\n720\nFiles\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownloads\n3\n3 – 5\n8:00:00 AM – 8:01:00 AM\nUploads\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "ddcb8a26a446a175631b99cceb09e7d9343fd68782a15f80b027d784fa0cc42a",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Sportarr\n\nFixture data\n\n83\nWanted\n6\nQueued\n13\nLeagues\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n83\n83 – 88\n8:00:00 AM – 8:01:00 AM\nQueued\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nLeagues\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0397df89b27021070355f7515de7f9820fd8b47fa40b7622cf2b3033da8b6d65",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Suwayomi\n\nFixture data\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownloaded\n471\n462 – 471\n8:00:00 AM – 8:01:00 AM\nNon-Downloaded\n697\n697 – 706\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "a2c1acf8a5e1070d9bae80a17c48bf00f4b520f0cf1cb8365366d7f3a9a16fca",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "SparkyFitness\n\nFixture data\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nEaten\n1,440\n1,340 – 1,440\n8:00:00 AM – 8:01:00 AM\nBurned\n277\n231 – 277\n8:00:00 AM – 8:01:00 AM\nSteps\n4,600\n4,210 – 4,600\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "1b64daa76bf07d07b470d4908f2bf7be0f08f4451c4e7874959f17bcddc934d8",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-en-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Steam\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12\nLevel\n300\nGames\n100 h\nPlayed\n45 min\nLast 2 weeks\nRecently played\nDeep Rally\n1 h\nWho is playing\nA\nAda\nOnline",
+      "sha256": "40a7f447d97bf37cfc1cd7d45f4518294b2f2722fa076ccab2ee2d34cdd11f8e",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "riot-en-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Riot Games\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\nGold II\nSolo/Duo rank\n32\nLeague points\n54.2%\nVictories\n78\nLevel\nRecently played\nAhri\nSolo/Duo · 22 hours ago\nWon 8/3/12\nFriends\nA\nAda\nOnline",
+      "sha256": "cb29bca28055de8a5097957562b11e788d14ee56065bafe20ea3b80eda70cec3",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-en-dark.webp",
+      "size": [
+        664,
+        226
+      ],
+      "text": "RustDesk\n\nFixture data\n\n3\nOnline\n1\nOffline\n4\nDevices\nworks\nRelay\nComputers\nDemo PC\n111111\nonline",
+      "sha256": "d45574591b5971f153354f8aa4db4c91d19ce001a23c6cf391829cddffdbed4c",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    },
+    {
+      "file": "romm-en-light.webp",
+      "size": [
+        664,
+        386
+      ],
+      "text": "Romm\n\nFixture data\n\n3\nPlatforms\n85\nGames\n12\nSaves\n8\nStates\nLibrary overview\nPlatforms\n3\nGames\n85\nScreenshots\n6\nTotal Size\n54 GB\nGame platforms\nPlatform #1\nGames\n50\nFirmware files\n2\nSize\n31 GB\nPlatform #2\nGames\n35\nFirmware files\n0\nSize\n23 GB",
+      "sha256": "74ea522d202adafec31319cedba482f8d290af450efa9611ba556543d7ba4c5c",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-en-light.webp",
+      "size": [
+        664,
+        247
+      ],
+      "text": "Spoolman\n\nFixture data\n\n72%\nPLA A\n0%\nPETG B\nFilament spools\nSpool 1\nRemaining weight: 720 g · Used weight: 280 g · Remaining length: 240 m · Used length: 93 m · Remaining filament: 72% · Material (opt-in): PLA · Last used: 12/31/2026, 10:00:00 PM\nSpool 2\nRemaining weight: 0 g · Used weight: 1,000 g · Remaining length: 0 m · Remaining filament: 0% · Material (opt-in): PETG",
+      "sha256": "9d6a400b39e48a031798e57a0a318c85d9bad394e127e750b84a6338df001131",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-en-light.webp",
+      "size": [
+        664,
+        372
+      ],
+      "text": "Sonarr\n\nFixture data\n\n4\nWanted\n4\nMissing\n2\nQueued\n2\nSeries\nDownloading\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nneeds a look\n10%\nComing soon\nS\nSample series A\nS02E04\ntomorrow · 6:00 PM\nJan 3\nS\nSample series B\nS01E09\nin 3 days · 1:00 PM · downloaded\nJan 5",
+      "sha256": "a73da7a2b79c2318acdd094800a1a8b3861542ba283bee388287dae0afbac7e8",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-en-light.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Seerr Widget\n\nFixture data\n\n2\nPending\n5\nApproved\n12\nCompleted\n3\nProcessing\n1 / 3\nOpen Issues\nWaiting for approval\nS\nSample movie A\n2027\nDemo user 1 · 1 day ago\nS\nSample series B\n2027 · S1\nDemo user 2 · 2 days ago\nLatest requests\nS\nSample series C\navailable · 2026 · S2\nDemo user 1 · 2 days ago\nS\nSample movie D\nin progress · 2026\nDemo user 2 · 2 days ago",
+      "sha256": "b6cbf7bf2ad0f22981824acfb7c70e2437342171941e2cd9058664ab1b4c0d79",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-en-light.webp",
+      "size": [
+        664,
+        447
+      ],
+      "text": "Speedtest Tracker\n\nFixture data\n\n936 Mbit/s\nDownload\n308 Mbit/s\nUpload\n4.2 ms\nPing\nRecent measurements\n#101\nCompleted\n1/1/27, 8:00 AM\nServer: Demo server A (#100)\nDownload\n936 Mbit/s\nUpload\n308 Mbit/s\nPing\n4.2 ms\nPacket loss\n0 %\n#100\nCompleted\n12/31/26, 10:00 PM\nServer: Demo server B (#101)\nDownload\n902.4 Mbit/s\nUpload\n292.8 Mbit/s\nPing\n5.1 ms\nPacket loss\n0.1 %\n#99\nFailed\n12/31/26, 8:00 PM\nServer: —\nDownload\n—\nUpload\n—\nPing\n—\nPacket loss\n—",
+      "sha256": "3b214f29c0f99a6cb4e293009b38d727b1f1ea2f8566a4b909aad7aaec1644cf",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-en-light.webp",
+      "size": [
+        664,
+        433
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPassed\n1\nFailed\n0\nUnknown\nDrives\nDemo disk A\nHosts: Demo host · Model: Demo SSD A · Capacity: 1 TB · Protocol: NVMe · Temperature: 35 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 34 °C / 1/1/2027, 8:00:00 AM: 35 °C\nPassed\nDemo disk B\nHosts: Demo host · Model: Demo SSD B · Capacity: 4 TB · Protocol: NVMe · Temperature: 41 °C · Power-on hours: 1,400 · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 12/31/2026, 10:00:00 PM: 40 °C / 1/1/2027, 8:00:00 AM: 41 °C\nSMART + Scrutiny failure",
+      "sha256": "9a3f1b3f5acfb44842ff5cb968e1ae851f9a2b444699383ec4d743b9158e6ddf",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-en-light.webp",
+      "size": [
+        664,
+        369
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nAddress\n22h Ago\nLast Seen\n5w\nExpires\nDevice information\nAuthorized\nYes\nConnected to control server\nYes\nOperating system\nlinux\nClient version\n1.80.0\nLast seen\n1/1/27, 10:00 AM\nExpires\n2/1/27, 12:00 AM\nSubnet route counts\nAdvertised routes\n2\nEnabled routes\n1",
+      "sha256": "6bed626f63f870419730d3666277da938d416f30031d45c1cdf39c685c727d35",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-en-light.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45\nDay open\n$121.10\nDay high\n$124.75\nDay low\n$120.80\nPrevious close\n$121.93\nDaily change\n$1.52",
+      "sha256": "79edee4df6f779d672df937183ca22622c98e383079c5aea920bf96e5bcb3238",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tandoor\n\nFixture data\n\n2\nUsers\n28\nRecipes\n12\nKeywords\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n28\n24 – 28\n8:00:00 AM – 8:01:00 AM\nKeywords\n12\n10 – 12\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "c99a047bd631ab58a521304e0cc8d1d69822d7f96aa66541dd291ee570fd42ff",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing Relay Server\n\nFixture data\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRelayed\n20 GB\n18 GB – 20 GB\n8:00:00 AM – 8:01:00 AM\nSessions\n5\n4 – 6\n8:00:00 AM – 8:01:00 AM\nConnections\n10\n9 – 12\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0ccd851f7c6bf19365880a7c534d003ffd3fd1aa9b150488b0c77e8b24a7e5c1",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing\n\nFixture data\n\n4 / 4\nConnected\n98%\nSynced\n0\nErrors\n64 GiB\nStorage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSynced\n98.1%\n88.4% – 98.1%\n8:00:00 AM – 8:01:00 AM\nConnected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nErrors\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "616489664a87543a490bca4c710488398b3a8d1bda734fce5c7e9ace3af5d2a4",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "SABnzbd\n\nFixture data\n\n19 MB/s\nRate\n2\nQueue\n00:01:30\nTime Left\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRate\n19.29 MB/s\n12.90 MB/s – 26.84 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n2\n2 – 5\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "2d5e02595f922b1028d981b72ff592a2deba48d59752a589ca4a92c0c804f7f8",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "ruTorrent\n\nFixture data\n\n2\nActive\n950 kB/s\nUpload\n7 MB/s\nDownload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n7.34 MB/s\n5.24 MB/s – 7.34 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n950.00 kB/s\n750.00 kB/s – 950.00 kB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "60e593af11759c045eeee575d463ab8b98c80ab8ea03177c67df16c8f93b82cd",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Slskd\n\nFixture data\n\nConnected\nNetwork\n3\nDownloads\n4\nUploads\n720\nFiles\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownloads\n3\n3 – 5\n8:00:00 AM – 8:01:00 AM\nUploads\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "ebbdaab9ec58755e7229fb243acfae50f08fa594ab0b5e39de019b79ab95fa2b",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Sportarr\n\nFixture data\n\n83\nWanted\n6\nQueued\n13\nLeagues\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n83\n83 – 88\n8:00:00 AM – 8:01:00 AM\nQueued\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nLeagues\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "a8e4fe9b1c68142b81f8ba0b536749d83d74ac3a47ccf60a062166935e20ab43",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Suwayomi\n\nFixture data\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownloaded\n471\n462 – 471\n8:00:00 AM – 8:01:00 AM\nNon-Downloaded\n697\n697 – 706\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "62d63ac2be7850e55382b69088b28b8bc778a201025832759d1f1d5d77b3fcb9",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "SparkyFitness\n\nFixture data\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nEaten\n1,440\n1,340 – 1,440\n8:00:00 AM – 8:01:00 AM\nBurned\n277\n231 – 277\n8:00:00 AM – 8:01:00 AM\nSteps\n4,600\n4,210 – 4,600\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "9ac7c4d67757a7a97694e1c143f47ad448a25982c2fee2b2144ca889358a3c6c",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-en-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Steam\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12\nLevel\n300\nGames\n100 h\nPlayed\n45 min\nLast 2 weeks\nRecently played\nDeep Rally\n1 h\nWho is playing\nA\nAda\nOnline",
+      "sha256": "253fef59f92d6bd966a73d1a39df18b5d5069fc8308b508bf7c766a152d0b305",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "riot-en-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Riot Games\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\nGold II\nSolo/Duo rank\n32\nLeague points\n54.2%\nVictories\n78\nLevel\nRecently played\nAhri\nSolo/Duo · 22 hours ago\nWon 8/3/12\nFriends\nA\nAda\nOnline",
+      "sha256": "abd13560ee2684220d4a55dc72a02b995e8b4d8e16f8c315cc7226a0638fa865",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-en-light.webp",
+      "size": [
+        664,
+        226
+      ],
+      "text": "RustDesk\n\nFixture data\n\n3\nOnline\n1\nOffline\n4\nDevices\nworks\nRelay\nComputers\nDemo PC\n111111\nonline",
+      "sha256": "1e1f5d71faf1cec0238dffd8f150d667f06345a65e9503c2a8dfde929bf5525f",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    },
+    {
+      "file": "romm-pl-dark.webp",
+      "size": [
+        664,
+        386
+      ],
+      "text": "Romm\n\nDane testowe\n\n3\nPlatformy\n85\nGry\n12\nZapisy\n8\nStany\nPrzegląd biblioteki\nPlatformy\n3\nGry\n85\nScreeny\n6\nRozmiar całkowity\n54 GB\nPlatformy gier\nPlatforma #1\nGry\n50\nPliki firmware\n2\nRozmiar\n31 GB\nPlatforma #2\nGry\n35\nPliki firmware\n0\nRozmiar\n23 GB",
+      "sha256": "81c3ca68572909b6735fa4975866fb7c33dd8768e044c602ff152ed498f95440",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-pl-dark.webp",
+      "size": [
+        664,
+        264
+      ],
+      "text": "Spoolman\n\nDane testowe\n\n72%\nPLA A\n0%\nPETG B\nSzpule filamentu\nSzpula 1\nPozostała masa: 720 g · Zużyta masa: 280 g · Pozostała długość: 240 m · Zużyta długość: 93 m · Pozostały filament: 72% · Materiał (opcjonalnie): PLA · Ostatnie użycie: 31.12.2026, 22:00:00\nSzpula 2\nPozostała masa: 0 g · Zużyta masa: 1000 g · Pozostała długość: 0 m · Pozostały filament: 0% · Materiał (opcjonalnie): PETG",
+      "sha256": "a477154268b3b24b2ffbfb4761ac45d8e97a3b1517e03c14c7b0cd688ed7b331",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-pl-dark.webp",
+      "size": [
+        664,
+        372
+      ],
+      "text": "Sonarr\n\nDane testowe\n\n4\nPoszukiwane\n4\nBrakujące\n2\nW kolejce\n2\nSeriale\nPobierane\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nwymaga uwagi\n10%\nNadchodzi\nS\nSample series A\nS02E04\njutro · 18:00\n3 sty\nS\nSample series B\nS01E09\nza 3 dni · 13:00 · pobrane\n5 sty",
+      "sha256": "7d186e65a11389ae946f9bdc789caccf0d6e309d8aa198690d31ee890934de30",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-pl-dark.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Seerr Widget\n\nDane testowe\n\n2\nOczekujące\n5\nZaakceptowane\n12\nUkończone\n3\nPrzetwarzane\n1 / 3\nOtwarte zgłoszenia\nCzekają na zgodę\nS\nSample movie A\n2027\nDemo user 1 · 1 dzień temu\nS\nSample series B\n2027 · S1\nDemo user 2 · 2 dni temu\nOstatnie prośby\nS\nSample series C\ndostępne · 2026 · S2\nDemo user 1 · 2 dni temu\nS\nSample movie D\nw toku · 2026\nDemo user 2 · 2 dni temu",
+      "sha256": "763ea4b20d24163959f0c5ea8f9e3947020b54ff0fdb85d28b4e1c2c783e0ae6",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-pl-dark.webp",
+      "size": [
+        664,
+        447
+      ],
+      "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing\nOstatnie pomiary\n#101\nUkończony\n1.01.2027, 08:00\nSerwer: Demo server A (#100)\nPobieranie\n936 Mbit/s\nWysyłanie\n308 Mbit/s\nPing\n4,2 ms\nUtrata pakietów\n0 %\n#100\nUkończony\n31.12.2026, 22:00\nSerwer: Demo server B (#101)\nPobieranie\n902,4 Mbit/s\nWysyłanie\n292,8 Mbit/s\nPing\n5,1 ms\nUtrata pakietów\n0,1 %\n#99\nNieudany\n31.12.2026, 20:00\nSerwer: —\nPobieranie\n—\nWysyłanie\n—\nPing\n—\nUtrata pakietów\n—",
+      "sha256": "f1725fd463fdeaa41ac59bcac6532052d5c34d2a460be84513261f59919f9e96",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-pl-dark.webp",
+      "size": [
+        664,
+        433
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPowodzenie\n1\nNieudane\n0\nNieznane\nDyski\nDemo disk A\nHosty: Demo host · Model: Demo SSD A · Pojemność: 1 TB · Protokół: NVMe · Temperatura: 35 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 34 °C / 1.01.2027, 08:00:00: 35 °C\nSprawny\nDemo disk B\nHosty: Demo host · Model: Demo SSD B · Pojemność: 4 TB · Protokół: NVMe · Temperatura: 41 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 40 °C / 1.01.2027, 08:00:00: 41 °C\nBłąd SMART i Scrutiny",
+      "sha256": "b285c86c6191d19e69df4fd30d6e342bb3ace317b9097032ca8b4f5ae8fffc0a",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-pl-dark.webp",
+      "size": [
+        664,
+        388
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nAdres\n22 godz. temu\nOstatnio dostępny\n5 tyg.\nWygasa za\nInformacje o urządzeniu\nAutoryzowane\nTak\nPołączone z serwerem kontrolnym\nTak\nSystem operacyjny\nlinux\nWersja klienta\n1.80.0\nOstatnio widziany\n1.01.2027, 10:00\nWygasa\n1.02.2027, 00:00\nLiczby tras podsieci\nRozgłaszane trasy\n2\nWłączone trasy\n1",
+      "sha256": "927495e1146402d26dd2c63ef3d619a05ee97661ffe57f04f493dd7066b3384c",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-pl-dark.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD\nOtwarcie dnia\n121,10 USD\nMaksimum dnia\n124,75 USD\nMinimum dnia\n120,80 USD\nPoprzednie zamknięcie\n121,93 USD\nZmiana dzienna\n1,52 USD",
+      "sha256": "4c1b3a406bd32191a57c703134a8df99c76bac42a0a5bb4a24000f36a5c05c6f",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tandoor\n\nDane testowe\n\n2\nUżytkownicy\n28\nPrzepisy\n12\nSłowa kluczowe\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n28\n24 – 28\n08:00:00 – 08:01:00\nSłowa kluczowe\n12\n10 – 12\n08:00:00 – 08:01:00",
+      "sha256": "891abdc1b1013950c3fccfdc87c08b55b7b26a028e4205059ba76969ea10ce9c",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing Relay Server\n\nDane testowe\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzekazane\n20 GB\n18 GB – 20 GB\n08:00:00 – 08:01:00\nSesje\n5\n4 – 6\n08:00:00 – 08:01:00\nPołączenia\n10\n9 – 12\n08:00:00 – 08:01:00",
+      "sha256": "e88b2e4dc95af573de854fac6bf56defd08fbf8b7631b3b130ff8ec450af0e4a",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing\n\nDane testowe\n\n4 / 4\nPołączonych\n98%\nZsynchronizowane\n0\nBłędy\n64 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZsynchronizowane\n98,1%\n88,4% – 98,1%\n08:00:00 – 08:01:00\nPołączonych\n4\n2 – 4\n08:00:00 – 08:01:00\nBłędy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "175970449dfb56b22badea6d83b5c8df9eb6c8ad09e4c8f00b11973ca0b542ea",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "SABnzbd\n\nDane testowe\n\n19 MB/s\nSzybkość\n2\nKolejka\n00:01:30\nPozostało\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n19,29 MB/s\n12,90 MB/s – 26,84 MB/s\n08:00:00 – 08:01:00\nKolejka\n2\n2 – 5\n08:00:00 – 08:01:00",
+      "sha256": "b28402352fabef7fffa3560b1f7bba06c4b6d04a8311bb8f8f1180b26de212d5",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "ruTorrent\n\nDane testowe\n\n2\nAktywny\n950 kB/s\nWysyłanie\n7 MB/s\nPobieranie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n7,34 MB/s\n5,24 MB/s – 7,34 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n950,00 kB/s\n750,00 kB/s – 950,00 kB/s\n08:00:00 – 08:01:00",
+      "sha256": "470b06e2c58e38a4eea3d1b78d679e4544db322448da2def1662a3d2c9d6003d",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Slskd\n\nDane testowe\n\nPołączono\nSieć\n3\nPobieranie\n4\nPrzesyłanie\n720\nPliki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n3\n3 – 5\n08:00:00 – 08:01:00\nPrzesyłanie\n4\n2 – 4\n08:00:00 – 08:01:00",
+      "sha256": "4bc57fe7956e9d3861a09eba33ad7f019128f2fdb1d528c1061b7a8d0a844529",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Sportarr\n\nDane testowe\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n83\n83 – 88\n08:00:00 – 08:01:00\nW kolejce\n6\n4 – 6\n08:00:00 – 08:01:00\nLigi\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "sha256": "5a8cb970ca1a8b864a9bb04748776551bbc88547beb5cd88c88a6be0973cc88c",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Suwayomi\n\nDane testowe\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobrano\n471\n462 – 471\n08:00:00 – 08:01:00\nNiepobrane\n697\n697 – 706\n08:00:00 – 08:01:00",
+      "sha256": "ef29f4d930a3b15f8ae98e9dad2520db8cf9c3a5522b4b3bc8070c914147ef05",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "SparkyFitness\n\nDane testowe\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZjedzone\n1440\n1340 – 1440\n08:00:00 – 08:01:00\nSpalone\n277\n231 – 277\n08:00:00 – 08:01:00\nKroki\n4600\n4210 – 4600\n08:00:00 – 08:01:00",
+      "sha256": "0c3c077451c9ebb0deb85078584e01f9444456df21f1cb2e045a6137a7cfe7cb",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-pl-dark.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "Steam\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12\nPoziom\n300\nGry\n100 godz.\nCzas gry\n45 min\nOstatnie 2 tyg.\nOstatnio grane\nDeep Rally\n1 godz.\nKto teraz gra\nA\nAda\nDostępny",
+      "sha256": "d27abfb94260f69ef473e4017c6db1a39c79d5a7bf0b87efef46c55d5e2b0c1b",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "riot-pl-dark.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "Riot Games\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\nGold II\nRanga Solo/Duo\n32\nPunkty ligowe\n54,2%\nWygrane\n78\nPoziom\nOstatnio grane\nAhri\nSolo/Duo · 22 godziny temu\nWygrana 8/3/12\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "26613defbdc4cbed0d37bb177c11821b749016d6b23ca070e5487ebaee185a7a",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-pl-dark.webp",
+      "size": [
+        664,
+        226
+      ],
+      "text": "RustDesk\n\nDane testowe\n\n3\nDostępny\n1\nNiedostępny\n4\nUrządzenia\ndziała\nPrzekaźnik\nKomputery\nDemo PC\n111111\ndostępny",
+      "sha256": "9bddd69760ecba1dc8b2b91bf98f48ebe1dc2728e0b461d464f15948998f99ff",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    },
+    {
+      "file": "romm-pl-light.webp",
+      "size": [
+        664,
+        386
+      ],
+      "text": "Romm\n\nDane testowe\n\n3\nPlatformy\n85\nGry\n12\nZapisy\n8\nStany\nPrzegląd biblioteki\nPlatformy\n3\nGry\n85\nScreeny\n6\nRozmiar całkowity\n54 GB\nPlatformy gier\nPlatforma #1\nGry\n50\nPliki firmware\n2\nRozmiar\n31 GB\nPlatforma #2\nGry\n35\nPliki firmware\n0\nRozmiar\n23 GB",
+      "sha256": "adafd9ba5f8fc6fe87ed13342571e9d33ba56a8b83e26875c2c32ce1ea460cde",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-pl-light.webp",
+      "size": [
+        664,
+        264
+      ],
+      "text": "Spoolman\n\nDane testowe\n\n72%\nPLA A\n0%\nPETG B\nSzpule filamentu\nSzpula 1\nPozostała masa: 720 g · Zużyta masa: 280 g · Pozostała długość: 240 m · Zużyta długość: 93 m · Pozostały filament: 72% · Materiał (opcjonalnie): PLA · Ostatnie użycie: 31.12.2026, 22:00:00\nSzpula 2\nPozostała masa: 0 g · Zużyta masa: 1000 g · Pozostała długość: 0 m · Pozostały filament: 0% · Materiał (opcjonalnie): PETG",
+      "sha256": "33453d523775f6d3de0a55f937b60c86ad4f594ccdc227998b2d0f14a0ca22ed",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-pl-light.webp",
+      "size": [
+        664,
+        372
+      ],
+      "text": "Sonarr\n\nDane testowe\n\n4\nPoszukiwane\n4\nBrakujące\n2\nW kolejce\n2\nSeriale\nPobierane\nS\nSample series A\nS02E03\n5m20s\n58%\nS\nSample series B\nS01E08\nwymaga uwagi\n10%\nNadchodzi\nS\nSample series A\nS02E04\njutro · 18:00\n3 sty\nS\nSample series B\nS01E09\nza 3 dni · 13:00 · pobrane\n5 sty",
+      "sha256": "52c0f903db104ee9e0d5d5fd36483ab3c6361f5bab3f43ad0aca31633ddc1e7d",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "seerr-pl-light.webp",
+      "size": [
+        664,
+        325
+      ],
+      "text": "Seerr Widget\n\nDane testowe\n\n2\nOczekujące\n5\nZaakceptowane\n12\nUkończone\n3\nPrzetwarzane\n1 / 3\nOtwarte zgłoszenia\nCzekają na zgodę\nS\nSample movie A\n2027\nDemo user 1 · 1 dzień temu\nS\nSample series B\n2027 · S1\nDemo user 2 · 2 dni temu\nOstatnie prośby\nS\nSample series C\ndostępne · 2026 · S2\nDemo user 1 · 2 dni temu\nS\nSample movie D\nw toku · 2026\nDemo user 2 · 2 dni temu",
+      "sha256": "22364c27b2f7c208f1e0e6389f94bfa5cd60e917960bba8af1c4798a8487dd47",
+      "icon": "seerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "speedtest-pl-light.webp",
+      "size": [
+        664,
+        447
+      ],
+      "text": "Speedtest Tracker\n\nDane testowe\n\n936 Mbit/s\nPobieranie\n308 Mbit/s\nWysyłanie\n4,2 ms\nPing\nOstatnie pomiary\n#101\nUkończony\n1.01.2027, 08:00\nSerwer: Demo server A (#100)\nPobieranie\n936 Mbit/s\nWysyłanie\n308 Mbit/s\nPing\n4,2 ms\nUtrata pakietów\n0 %\n#100\nUkończony\n31.12.2026, 22:00\nSerwer: Demo server B (#101)\nPobieranie\n902,4 Mbit/s\nWysyłanie\n292,8 Mbit/s\nPing\n5,1 ms\nUtrata pakietów\n0,1 %\n#99\nNieudany\n31.12.2026, 20:00\nSerwer: —\nPobieranie\n—\nWysyłanie\n—\nPing\n—\nUtrata pakietów\n—",
+      "sha256": "2aab92e3d151d69ebaf9a2f3a79e694243dcf82a97723a530e3d450bdc670808",
+      "icon": "speedtest-tracker",
+      "extendedSupported": true
+    },
+    {
+      "file": "scrutiny-pl-light.webp",
+      "size": [
+        664,
+        433
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPowodzenie\n1\nNieudane\n0\nNieznane\nDyski\nDemo disk A\nHosty: Demo host · Model: Demo SSD A · Pojemność: 1 TB · Protokół: NVMe · Temperatura: 35 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 34 °C / 1.01.2027, 08:00:00: 35 °C\nSprawny\nDemo disk B\nHosty: Demo host · Model: Demo SSD B · Pojemność: 4 TB · Protokół: NVMe · Temperatura: 41 °C · Godziny pracy: 1400 · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 31.12.2026, 22:00:00: 40 °C / 1.01.2027, 08:00:00: 41 °C\nBłąd SMART i Scrutiny",
+      "sha256": "bae28c73db785544dc78b6ff64b7bcfdeddfea024266c9c57771dcb7deb1225e",
+      "icon": "scrutiny",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-pl-light.webp",
+      "size": [
+        664,
+        388
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nAdres\n22 godz. temu\nOstatnio dostępny\n5 tyg.\nWygasa za\nInformacje o urządzeniu\nAutoryzowane\nTak\nPołączone z serwerem kontrolnym\nTak\nSystem operacyjny\nlinux\nWersja klienta\n1.80.0\nOstatnio widziany\n1.01.2027, 10:00\nWygasa\n1.02.2027, 00:00\nLiczby tras podsieci\nRozgłaszane trasy\n2\nWłączone trasy\n1",
+      "sha256": "d48c905562934bf2c32aacbec8a37669763d515388e0f1abfc2f04b00a1e8ed8",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-pl-light.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD\nOtwarcie dnia\n121,10 USD\nMaksimum dnia\n124,75 USD\nMinimum dnia\n120,80 USD\nPoprzednie zamknięcie\n121,93 USD\nZmiana dzienna\n1,52 USD",
+      "sha256": "f933ed29f747a0dd76ab1abb0f4c400649c791edd9017738d109960022b42c8b",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tandoor\n\nDane testowe\n\n2\nUżytkownicy\n28\nPrzepisy\n12\nSłowa kluczowe\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n28\n24 – 28\n08:00:00 – 08:01:00\nSłowa kluczowe\n12\n10 – 12\n08:00:00 – 08:01:00",
+      "sha256": "36136d9923184ea81b81c13bd3d984b1340298e68e512d3015bc28c870311e72",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing Relay Server\n\nDane testowe\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzekazane\n20 GB\n18 GB – 20 GB\n08:00:00 – 08:01:00\nSesje\n5\n4 – 6\n08:00:00 – 08:01:00\nPołączenia\n10\n9 – 12\n08:00:00 – 08:01:00",
+      "sha256": "2e3b67b3921f20b9afc0921847468d7827577b94070c7e96e7df78cd3f345405",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Syncthing\n\nDane testowe\n\n4 / 4\nPołączonych\n98%\nZsynchronizowane\n0\nBłędy\n64 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZsynchronizowane\n98,1%\n88,4% – 98,1%\n08:00:00 – 08:01:00\nPołączonych\n4\n2 – 4\n08:00:00 – 08:01:00\nBłędy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "07a34385fbc4469131ab89099a623de641b9517182fb123ec6b4aef5b68afb7a",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "SABnzbd\n\nDane testowe\n\n19 MB/s\nSzybkość\n2\nKolejka\n00:01:30\nPozostało\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n19,29 MB/s\n12,90 MB/s – 26,84 MB/s\n08:00:00 – 08:01:00\nKolejka\n2\n2 – 5\n08:00:00 – 08:01:00",
+      "sha256": "be1e6e3e461539d2d70d1d020f037f21291f6f3fd10d4c3ad425552110f45a2d",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "ruTorrent\n\nDane testowe\n\n2\nAktywny\n950 kB/s\nWysyłanie\n7 MB/s\nPobieranie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n7,34 MB/s\n5,24 MB/s – 7,34 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n950,00 kB/s\n750,00 kB/s – 950,00 kB/s\n08:00:00 – 08:01:00",
+      "sha256": "992378f142a349ab45a315e95fa10e44ef6a9e2ec3cc65665a6afea82e594de8",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Slskd\n\nDane testowe\n\nPołączono\nSieć\n3\nPobieranie\n4\nPrzesyłanie\n720\nPliki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n3\n3 – 5\n08:00:00 – 08:01:00\nPrzesyłanie\n4\n2 – 4\n08:00:00 – 08:01:00",
+      "sha256": "21bd11dec427be6844cc392aa68ebf5f312d7642b9f761854efb837c8fa9bfd0",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Sportarr\n\nDane testowe\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n83\n83 – 88\n08:00:00 – 08:01:00\nW kolejce\n6\n4 – 6\n08:00:00 – 08:01:00\nLigi\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "sha256": "91e49e86c0d65c5035934814b764c0c514df6bd478cc7e624d48af58293f2a7a",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Suwayomi\n\nDane testowe\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobrano\n471\n462 – 471\n08:00:00 – 08:01:00\nNiepobrane\n697\n697 – 706\n08:00:00 – 08:01:00",
+      "sha256": "9a64a7a6102215099a03adb81527bd6ed2702aa390a77d9e8d56e5c4e9498d49",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "SparkyFitness\n\nDane testowe\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZjedzone\n1440\n1340 – 1440\n08:00:00 – 08:01:00\nSpalone\n277\n231 – 277\n08:00:00 – 08:01:00\nKroki\n4600\n4210 – 4600\n08:00:00 – 08:01:00",
+      "sha256": "3deb0e988762af8011f1c69209e68945f1a5f823311b46602dc0d39e9bac8844",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-pl-light.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "Steam\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12\nPoziom\n300\nGry\n100 godz.\nCzas gry\n45 min\nOstatnie 2 tyg.\nOstatnio grane\nDeep Rally\n1 godz.\nKto teraz gra\nA\nAda\nDostępny",
+      "sha256": "511f3cd324889d0ba1e382cae35d830063b01aff34b0b0efda34ca06cfd6c19a",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "riot-pl-light.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "Riot Games\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\nGold II\nRanga Solo/Duo\n32\nPunkty ligowe\n54,2%\nWygrane\n78\nPoziom\nOstatnio grane\nAhri\nSolo/Duo · 22 godziny temu\nWygrana 8/3/12\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "2971b45b1f43a08875afb89c3a412ca1496b6c55f74fd27ea55c028051b46e37",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-pl-light.webp",
+      "size": [
+        664,
+        226
+      ],
+      "text": "RustDesk\n\nDane testowe\n\n3\nDostępny\n1\nNiedostępny\n4\nUrządzenia\ndziała\nPrzekaźnik\nKomputery\nDemo PC\n111111\ndostępny",
+      "sha256": "4152c7e416d74c5904b26d6b8b276c943f54bf5fcada38c2d5d7a57d330a0f38",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Riot Games",
+      "summary"
+    ],
+    [
+      "Romm",
+      "extended"
+    ],
+    [
+      "Romm",
+      "statistics"
+    ],
+    [
+      "RustDesk",
+      "summary"
+    ],
+    [
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "Scrutiny",
+      "settings"
+    ],
+    [
+      "Scrutiny",
+      "summary"
+    ],
+    [
+      "Seerr Widget",
+      "extended"
+    ],
+    [
+      "Seerr Widget",
+      "issue/count"
+    ],
+    [
+      "Seerr Widget",
+      "request/count"
+    ],
+    [
+      "Slskd",
+      "application"
+    ],
+    [
+      "Slskd",
+      "downloads"
+    ],
+    [
+      "Slskd",
+      "uploads"
+    ],
+    [
+      "Sonarr",
+      "extended"
+    ],
+    [
+      "Sonarr",
+      "queue"
+    ],
+    [
+      "Sonarr",
+      "queue/details"
+    ],
+    [
+      "Sonarr",
+      "series"
+    ],
+    [
+      "Sonarr",
+      "wanted/missing"
+    ],
+    [
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "Speedtest Tracker",
+      "extended"
+    ],
+    [
+      "Speedtest Tracker",
+      "latestv2"
+    ],
+    [
+      "Spoolman",
+      "extended"
+    ],
+    [
+      "Spoolman",
+      "spools"
+    ],
+    [
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "Steam",
+      "summary"
+    ],
+    [
+      "Stocks",
+      "quote"
+    ],
+    [
+      "Suwayomi",
+      ""
+    ],
+    [
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "Syncthing",
+      "error"
+    ],
+    [
+      "Syncthing Relay Server",
+      "status"
+    ],
+    [
+      "Tailscale",
+      "device"
+    ],
+    [
+      "Tailscale",
+      "extended"
+    ],
+    [
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "Tandoor",
+      "space"
+    ],
+    [
+      "ruTorrent",
+      ""
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}
