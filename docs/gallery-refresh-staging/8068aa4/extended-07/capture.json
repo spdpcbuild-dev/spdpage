@@ -1,0 +1,1035 @@
+{
+  "captures": [
+    {
+      "file": "technitium-en-dark.webp",
+      "size": [
+        664,
+        415
+      ],
+      "text": "Technitium DNS Server\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached\nDNS summary\nTotal DNS queries\n30,410\nNo error\n29,200\nServer failure\n3\nNXDOMAIN\n1,207\nCache / local replies\n10,230\nBlocked by filters\n0\nClients\n18\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 0\n1/1/27, 9:00 AM\n920 / 0",
+      "sha256": "71866947f6fcdfd89c9325cb5ff10b3d71a385a3ff13a8f900b2da9551153c0d",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-en-dark.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware\nProxy counters by protocol\nHTTP · Routers\n12\nHTTP · Services\n8\nProxy hosts / HTTP routers\nHost 1\ndocker\nDisabled · No TLS\nHost 2\ndocker\nEnabled · TLS\nHTTP services\nService 1\ndocker\nEnabled",
+      "sha256": "59e1070edccb7d5fb5e3c345fe3be35a9731f7339826d3aba47c07ccf15c3410",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-en-dark.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "TrueNas\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts\nDrives\ndisk-1\nModel: Demo HDD · Type: HDD · Capacity: 4 TB\ndisk-2\nModel: Demo SSD · Type: SSD · Capacity: 1 TB\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSystem Load\n0.65\n0.65 – 0.65\n8:00:00 AM – 8:00:00 AM\nAlerts\n1\n1 – 1\n8:00:00 AM – 8:00:00 AM",
+      "sha256": "d3bd74fa3fd6c853757ef00c3164d8781cb585a6b957729ccc0aaa49f87dff50",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-en-dark.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "UptimeRobot\n\nFixture data\n\n1\nSites Up\n1\nSites Down\nMonitors\nMonitor 1\nUptime (1d): 100% · Uptime (7d): 99.94% · Uptime (30d): 99.96%\nUp\nMonitor 2\nUptime (1d): 98.8% · Uptime (7d): 99.1% · Uptime (30d): 99.5% · Down: 1/1/2027, 8:00:00 AM · 45s\nDown\nMonitor 1 · Response time samples\n\nNo numeric reading is currently available.\n\nMonitor 2 · Response time samples\n\nNo numeric reading is currently available.",
+      "sha256": "175f0e281dc837bcabfc7efd495db6120c46885f5868c04860a4ee8d27b665f3",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-en-dark.webp",
+      "size": [
+        664,
+        546
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident\nDemo infrastructure\nDemo web service\nUp\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n100 %\nCurrent response\n10 ms\nAverage response (history)\n9 ms\n\nNo latency data\n\nCertificate expiry: 24 days · Valid\n\ngroup: demo\nDemo file service\nDown\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n96 %\nCurrent response\n—\nAverage response (history)\n15 ms\n\nNo latency data\n\nActive incidents\nDemo incident\n1/1/27, 8:00:00 AM\n\nInvestigating sample service\n\nActive maintenance\n\nNo active maintenance",
+      "sha256": "29d892da66810321d69a31226d5dff59d00a5b20b90ce9ab4e5d129f978d0ae1",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-en-dark.webp",
+      "size": [
+        664,
+        323
+      ],
+      "text": "Unifi Controller\n\nFixture data\n\n10 Days\nUptime\nUP\nWAN\n12\nLAN Users\n18\nWLAN Users\nSite totals\nDevices\n8\nClients\n30\nAdopted devices\nDevice 1\nU6 · Online\nDevice 2\nUSW · Online\nDevice 3\nU6 · Offline",
+      "sha256": "ad8f3e3916933c4bcc9d4d72790bc1987f59e7419935f472c2633ec3fde4a46d",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-en-dark.webp",
+      "size": [
+        664,
+        231
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOk\n1\nErrors\n0\nOut of Date\n87.5 GiB\nUsed Storage\nClients / sources\ndemo-pc\nSuccessful · Online\nFile: 1/1/27, 10:00 AM\nStored: 70 GB\ndemo-laptop\nErrors · Offline\nFile: 1/1/27, 10:00 AM\nStored: 24 GB",
+      "sha256": "e60bcc6eee5ee7c5c3534a7475e96a324f72e0007a613743c5fa57e8829f56e6",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-en-dark.webp",
+      "size": [
+        664,
+        390
+      ],
+      "text": "Tautulli (Plex)\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00\nNow playing\nActive streams\n1\nDirect play\n1\nTranscodes\n0\nDirect stream\n0\nBandwidth\n8,240 kbps\nDemo feature\nPlayback history\nDemo feature B\n1/1/2027, 8:00:00 AM\nDemo feature C\n12/31/2026, 8:00:00 AM",
+      "sha256": "33b283287302ce2507ddf1da828b13d7a8cacf3e64e8df9137aa1c9a8aff37c4",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "unraid-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Unraid\n\nFixture data\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n35%\n28% – 42%\n8:00:00 AM – 8:01:00 AM\nMemory Used (%)\n56.25%\n53.13% – 62.5%\n8:00:00 AM – 8:01:00 AM\nArray Used (%)\n47.75%\n47.5% – 47.75%\n8:00:00 AM – 8:01:00 AM\nNotifications\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "f465ede9887e736ba62f2335d7cd925a19abffd0482eb59d1f5ae94a8541b928",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Watchtower\n\nFixture data\n\n12\nScanned\n2\nUpdated\n0\nFailed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nScanned\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM\nUpdated\n2\n1 – 3\n8:00:00 AM – 8:01:00 AM\nFailed\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "c6b2ab90314a5e40c0f4d986578693935e32b38769c408f4e8ab43b09f2f4935",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tube Archivist\n\nFixture data\n\n10\nQueue\n570\nVideos\n22\nChannels\n11\nPlaylists\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nQueue\n10\n10 – 12\n8:00:00 AM – 8:01:00 AM\nVideos\n570\n568 – 570\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "bb1842c3194811ce8f034f47525b02231e0db6bca2e5dbb4ac03ca9797f19768",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Unmanic\n\nFixture data\n\n4\nActive Workers\n6\nTotal Workers\n42\nQueue Length\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Workers\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "09bce939e060127c41adab7c787303bc145fab23baabe5e96b9de44e45c6a3d2",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Transmission\n\nFixture data\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n6.29 MB/s\n4.19 MB/s – 6.29 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.00 MB/s\n800.00 kB/s – 1.00 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "966b4d0e6915f793f973561ce76ad6dc389abc3d9b822b6c045dfa94e2b1b637",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tdarr\n\nFixture data\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSaved\n18.4 GB\n17.2 GB – 18.4 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "41988cbc2ff36bd7c5efae4883fdfb3437b78ca22cafc500b6a9ebb88f68649b",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Tracearr\n\nFixture data\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n7\n3 – 7\n8:00:00 AM – 8:01:00 AM\nTranscodes\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM\nDirect Play\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nBitrate\n38.00 Mbit/s\n18.00 Mbit/s – 38.00 Mbit/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "f5f5ff233693c7094c7c19cead1c770d1b44caade6b03353aef14b6fcce10121",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Trilium\n\nFixture data\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nNotes\n1,291\n1,284 – 1,291\n8:00:00 AM – 8:01:00 AM\nDatabase Size\n146.8 MB\n138.41 MB – 146.8 MB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "8eca8f6bc722dbbde80c205aafc2e556d1bd010a31c766ad06d0fc671464f246",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "UniFi Drive\n\nFixture data\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUsed\n1.78 TB\n1.7 TB – 1.78 TB\n8:00:00 AM – 8:01:00 AM\nFree\n2.22 TB\n2.22 TB – 2.3 TB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e3cecc4515153c70f35a4570391c7dc832851da98c720fd2c105bba36d794dc5",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Vikunja\n\nFixture data\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Projects\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nTasks Due This Week\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nOverdue Tasks\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTasks In Progress\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "6deb9207ccebaa95570a4713293579af39514bc392530031f4da6f632052f29d",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Wallos\n\nFixture data\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSubscriptions\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "f6f183aa5af27724f8e2e21f180449f4519230fed0abb4ce6781c8c2a64e42a7",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-en-dark.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Wargaming.net\n\nFixture data\n\nP\nPlayerOne\nLast battle 22 hours ago\n12,345\nBattles\n52.4%\nVictories\n1,060\nAverage damage\n6,120\nRating\nPlayed most\nTiger II\nBattles: 812\n53.2%",
+      "sha256": "31668e8a46c33791068ff09eb940ec9f6cdbcca8fbd05afa23844386d36b6bc7",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "technitium-en-light.webp",
+      "size": [
+        664,
+        415
+      ],
+      "text": "Technitium DNS Server\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached\nDNS summary\nTotal DNS queries\n30,410\nNo error\n29,200\nServer failure\n3\nNXDOMAIN\n1,207\nCache / local replies\n10,230\nBlocked by filters\n0\nClients\n18\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 0\n1/1/27, 9:00 AM\n920 / 0",
+      "sha256": "71a28c9895c854ce555bf7423faad89ea1868a9fb4fa37fed96e0229b169f735",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-en-light.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware\nProxy counters by protocol\nHTTP · Routers\n12\nHTTP · Services\n8\nProxy hosts / HTTP routers\nHost 1\ndocker\nDisabled · No TLS\nHost 2\ndocker\nEnabled · TLS\nHTTP services\nService 1\ndocker\nEnabled",
+      "sha256": "f5beb26be0cc690075302b007d414db1415e28e6a11f6bb13323b8f9e66fa088",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-en-light.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "TrueNas\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts\nDrives\ndisk-1\nModel: Demo HDD · Type: HDD · Capacity: 4 TB\ndisk-2\nModel: Demo SSD · Type: SSD · Capacity: 1 TB\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSystem Load\n0.65\n0.65 – 0.65\n8:00:00 AM – 8:00:00 AM\nAlerts\n1\n1 – 1\n8:00:00 AM – 8:00:00 AM",
+      "sha256": "68e888e1415fbb025e4eb707822b4ea52a198559e55896e5ae727090f9221506",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-en-light.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "UptimeRobot\n\nFixture data\n\n1\nSites Up\n1\nSites Down\nMonitors\nMonitor 1\nUptime (1d): 100% · Uptime (7d): 99.94% · Uptime (30d): 99.96%\nUp\nMonitor 2\nUptime (1d): 98.8% · Uptime (7d): 99.1% · Uptime (30d): 99.5% · Down: 1/1/2027, 8:00:00 AM · 45s\nDown\nMonitor 1 · Response time samples\n\nNo numeric reading is currently available.\n\nMonitor 2 · Response time samples\n\nNo numeric reading is currently available.",
+      "sha256": "46e3222610ce9f0fc9d254243e811e2e03a590b8d00b4bc7679aa12f29b3598b",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-en-light.webp",
+      "size": [
+        664,
+        546
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSites Up\n1\nSites Down\n98%\nUptime\n1\nIncident\nDemo infrastructure\nDemo web service\nUp\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n100 %\nCurrent response\n10 ms\nAverage response (history)\n9 ms\n\nNo latency data\n\nCertificate expiry: 24 days · Valid\n\ngroup: demo\nDemo file service\nDown\nLast check: 1/1/27, 8:25:00 AM\nUptime (24h)\n96 %\nCurrent response\n—\nAverage response (history)\n15 ms\n\nNo latency data\n\nActive incidents\nDemo incident\n1/1/27, 8:00:00 AM\n\nInvestigating sample service\n\nActive maintenance\n\nNo active maintenance",
+      "sha256": "156f9684370eb7c5d14008048817c9987946faa23b0f07b51efdb14130d1a01c",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-en-light.webp",
+      "size": [
+        664,
+        323
+      ],
+      "text": "Unifi Controller\n\nFixture data\n\n10 Days\nUptime\nUP\nWAN\n12\nLAN Users\n18\nWLAN Users\nSite totals\nDevices\n8\nClients\n30\nAdopted devices\nDevice 1\nU6 · Online\nDevice 2\nUSW · Online\nDevice 3\nU6 · Offline",
+      "sha256": "ed4fd85861a14a0ba6103af6c65a7815bb0013c18cdb3e88c17f482a878a15a6",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-en-light.webp",
+      "size": [
+        664,
+        231
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOk\n1\nErrors\n0\nOut of Date\n87.5 GiB\nUsed Storage\nClients / sources\ndemo-pc\nSuccessful · Online\nFile: 1/1/27, 10:00 AM\nStored: 70 GB\ndemo-laptop\nErrors · Offline\nFile: 1/1/27, 10:00 AM\nStored: 24 GB",
+      "sha256": "a92f4ac544b5d650225eac5563b36403c1cc9608dfb3529fd2625aabe22fda34",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-en-light.webp",
+      "size": [
+        664,
+        390
+      ],
+      "text": "Tautulli (Plex)\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00\nNow playing\nActive streams\n1\nDirect play\n1\nTranscodes\n0\nDirect stream\n0\nBandwidth\n8,240 kbps\nDemo feature\nPlayback history\nDemo feature B\n1/1/2027, 8:00:00 AM\nDemo feature C\n12/31/2026, 8:00:00 AM",
+      "sha256": "4d1e89949b96519ab1cbfd38c40b0937040186c62c47fc647c1192318569ad84",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "unraid-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Unraid\n\nFixture data\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n35%\n28% – 42%\n8:00:00 AM – 8:01:00 AM\nMemory Used (%)\n56.25%\n53.13% – 62.5%\n8:00:00 AM – 8:01:00 AM\nArray Used (%)\n47.75%\n47.5% – 47.75%\n8:00:00 AM – 8:01:00 AM\nNotifications\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "2ca5c209d94ec546a3302364465b54cd794a2c22cf2eaa45f34ba19308941f2d",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Watchtower\n\nFixture data\n\n12\nScanned\n2\nUpdated\n0\nFailed\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nScanned\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM\nUpdated\n2\n1 – 3\n8:00:00 AM – 8:01:00 AM\nFailed\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "c10f04dd5c6d29ae72165be3b51def4c630d29da20ef2e09a52b87da1afa0b2e",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tube Archivist\n\nFixture data\n\n10\nQueue\n570\nVideos\n22\nChannels\n11\nPlaylists\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nQueue\n10\n10 – 12\n8:00:00 AM – 8:01:00 AM\nVideos\n570\n568 – 570\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "18142699cb7080e12e481053c5d6aadc8bf3270d21e9931cd7bd712d18e0e36d",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Unmanic\n\nFixture data\n\n4\nActive Workers\n6\nTotal Workers\n42\nQueue Length\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Workers\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "aabc79a761a283d30f586d5edd5c6f87dbd9cbae4c8a25a33f41c7c6ac1364f0",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Transmission\n\nFixture data\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n6.29 MB/s\n4.19 MB/s – 6.29 MB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n1.00 MB/s\n800.00 kB/s – 1.00 MB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "bb606d79eb347e5507d5961aceb291523ede1c3e2bcd8610be66b883ee16983a",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tdarr\n\nFixture data\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSaved\n18.4 GB\n17.2 GB – 18.4 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e6aefdc954f6455d967bde9cc7cd1256efb2f20f5288627c1be0e67104b64228",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Tracearr\n\nFixture data\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n7\n3 – 7\n8:00:00 AM – 8:01:00 AM\nTranscodes\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM\nDirect Play\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nBitrate\n38.00 Mbit/s\n18.00 Mbit/s – 38.00 Mbit/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0bdd637e44e5b5a410bb18bd7951e6becc866892df7f119579e04d6ffde28e78",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Trilium\n\nFixture data\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nNotes\n1,291\n1,284 – 1,291\n8:00:00 AM – 8:01:00 AM\nDatabase Size\n146.8 MB\n138.41 MB – 146.8 MB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "8a0757b1f170f9b4f8019151a4829e0f6b37621f1de25153dbb17aee16e68219",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "UniFi Drive\n\nFixture data\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUsed\n1.78 TB\n1.7 TB – 1.78 TB\n8:00:00 AM – 8:01:00 AM\nFree\n2.22 TB\n2.22 TB – 2.3 TB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e4c813ef3347fa591a8516fbd69c948c623d697b56b38c4b4c2363abaa70a90d",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Vikunja\n\nFixture data\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Projects\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nTasks Due This Week\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nOverdue Tasks\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTasks In Progress\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0d0475eaffdafb70dab0867fe2ec49d30b4fef9e558597a5705f79360584c827",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Wallos\n\nFixture data\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSubscriptions\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "26df06f9ebe72533f9782e110cc6e0e2946179bb282cf144d5beffeca17fd27f",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-en-light.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Wargaming.net\n\nFixture data\n\nP\nPlayerOne\nLast battle 22 hours ago\n12,345\nBattles\n52.4%\nVictories\n1,060\nAverage damage\n6,120\nRating\nPlayed most\nTiger II\nBattles: 812\n53.2%",
+      "sha256": "b7da29bd6414750df3f57a1f877c5fbfea82bcc85018ab40dc3364ecc04fc8c4",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "technitium-pl-dark.webp",
+      "size": [
+        664,
+        452
+      ],
+      "text": "Technitium DNS Server\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n30 410\nBez błędów\n29 200\nBłąd serwera\n3\nNXDOMAIN\n1207\nOdpowiedzi z pamięci podręcznej / lokalne\n10 230\nZablokowane przez filtry\n0\nKlienci\n18\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 0\n1.01.2027, 09:00\n920 / 0",
+      "sha256": "be1cc5eef1ba08adc01140101c74451f28fe326902d014d03f876d6d79abd2fc",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-pl-dark.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy\nLiczniki proxy według protokołu\nHTTP · Routery\n12\nHTTP · Usługi\n8\nHosty proxy / routery HTTP\nHost 1\ndocker\nWyłączony · Bez TLS\nHost 2\ndocker\nWłączony · TLS\nUsługi HTTP\nUsługa 1\ndocker\nWłączony",
+      "sha256": "2442ece68cbb02607c3a76d79045776a522cf1c20099e44164b129ca1385d535",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-pl-dark.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "TrueNas\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty\nDyski\ndisk-1\nModel: Demo HDD · Typ: HDD · Pojemność: 4 TB\ndisk-2\nModel: Demo SSD · Typ: SSD · Pojemność: 1 TB\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nObciążenie systemu\n0,65\n0,65 – 0,65\n08:00:00 – 08:00:00\nAlerty\n1\n1 – 1\n08:00:00 – 08:00:00",
+      "sha256": "6855521613f09f365c5e738645d0197e23b2dd813d094ac563331c0c0acf338a",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-pl-dark.webp",
+      "size": [
+        664,
+        450
+      ],
+      "text": "UptimeRobot\n\nDane testowe\n\n1\nDziałające strony\n1\nNiedziałające strony\nMonitory\nMonitor 1\nDostępność (1 dzień): 100% · Dostępność (7 dni): 99,94% · Dostępność (30 dni): 99,96%\nDostępny\nMonitor 2\nDostępność (1 dzień): 98,8% · Dostępność (7 dni): 99,1% · Dostępność (30 dni): 99,5% · Niedostępny: 1.01.2027, 08:00:00 · 45s\nNiedostępny\nMonitor 1 · Pomiary czasu odpowiedzi\n\nBrak dostępnego odczytu liczbowego.\n\nMonitor 2 · Pomiary czasu odpowiedzi\n\nBrak dostępnego odczytu liczbowego.",
+      "sha256": "15747eaa2234b7edfd0fce8ad601fe548e1e88750caddcd511fcd7dfe2a78bf0",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-pl-dark.webp",
+      "size": [
+        664,
+        546
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent\nDemo infrastructure\nDemo web service\nDziała\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n100 %\nBieżący czas odpowiedzi\n10 ms\nŚredni czas odpowiedzi (historia)\n9 ms\n\nBrak danych o opóźnieniu\n\nWażność certyfikatu: 24 dni · Ważny\n\ngroup: demo\nDemo file service\nNie działa\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n96 %\nBieżący czas odpowiedzi\n—\nŚredni czas odpowiedzi (historia)\n15 ms\n\nBrak danych o opóźnieniu\n\nAktywne incydenty\nDemo incident\n1.01.2027, 08:00:00\n\nInvestigating sample service\n\nAktywne prace serwisowe\n\nBrak aktywnych prac serwisowych",
+      "sha256": "f26903e48962858859ac0234ddfb274a3561a213c651652cce1412177921a33e",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-pl-dark.webp",
+      "size": [
+        664,
+        323
+      ],
+      "text": "Unifi Controller\n\nDane testowe\n\n10 Dni\nCzas działania\nDZIAŁA\nWAN\n12\nUżytkownicy LAN\n18\nUżytkownicy WLAN\nLiczniki lokalizacji\nUrządzenia\n8\nKlienci\n30\nZaadaptowane urządzenia\nUrządzenie 1\nU6 · Online\nUrządzenie 2\nUSW · Online\nUrządzenie 3\nU6 · Offline",
+      "sha256": "ecb77cb482aa0e231f59ca5ccd88528a255c87eb3e11efcf673c7c60e71d0133",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-pl-dark.webp",
+      "size": [
+        664,
+        230
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOk\n1\nBłędy\n0\nNieaktualne\n87,5 GiB\nUżyta pamięć\nKlienci / źródła\ndemo-pc\nUdane · Online\nPliki: 1.01.2027, 10:00\nZapisano: 70 GB\ndemo-laptop\nBłędy · Offline\nPliki: 1.01.2027, 10:00\nZapisano: 24 GB",
+      "sha256": "4db4c3ecb3593b6fc199b3458c02d3e9e2b080f8daa88a8b4c02c9c084334c1e",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-pl-dark.webp",
+      "size": [
+        664,
+        407
+      ],
+      "text": "Tautulli (Plex)\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00\nTeraz odtwarzane\nAktywne transmisje\n1\nOdtwarzanie bezpośrednie\n1\nTranskodowanie\n0\nTransmisja bezpośrednia\n0\nPrzepustowość\n8240 kbps\nDemo feature\nHistoria odtwarzania\nDemo feature B\n1.01.2027, 08:00:00\nDemo feature C\n31.12.2026, 08:00:00",
+      "sha256": "a00164ce2ed9d787c1913bf109afec1eca05034dd1e3dddc8d4ae464706b9b67",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "unraid-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCPU\n35%\n28% – 42%\n08:00:00 – 08:01:00\nUżyta pamięć (%)\n56,25%\n53,13% – 62,5%\n08:00:00 – 08:01:00\nUżyto macierzy (%)\n47,75%\n47,5% – 47,75%\n08:00:00 – 08:01:00\nPowiadomienia\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "ebcaa36efec5a32f1e0f489fd41548211f1b1359dcc51f4faeafd3151af0f434",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Watchtower\n\nDane testowe\n\n12\nZeskanowane\n2\nZaktualizowane\n0\nNiepowodzenie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZeskanowane\n12\n8 – 12\n08:00:00 – 08:01:00\nZaktualizowane\n2\n1 – 3\n08:00:00 – 08:01:00\nNiepowodzenie\n0\n0 – 1\n08:00:00 – 08:01:00",
+      "sha256": "94d019428228ad09cb28c467084e613500d6c1f74b88d6f9aaf771eb9f6eec9b",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Tube Archivist\n\nDane testowe\n\n10\nW kolejce\n570\nPliki wideo\n22\nKanały\n11\nPlaylisty\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nW kolejce\n10\n10 – 12\n08:00:00 – 08:01:00\nPliki wideo\n570\n568 – 570\n08:00:00 – 08:01:00",
+      "sha256": "737153c3268d61f941bd991d76ed379d1b65ad27de3c4d9c39e23f8bf637857a",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Unmanic\n\nDane testowe\n\n4\nAktywni pracownicy\n6\nWszyscy pracownicy\n42\nDługość kolejki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywni pracownicy\n4\n2 – 4\n08:00:00 – 08:01:00",
+      "sha256": "17267214feca9fb94c58b57be1e4cd9a9eb2035b3c7de38b1e606407a6f0a144",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Transmission\n\nDane testowe\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n6,29 MB/s\n4,19 MB/s – 6,29 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,00 MB/s\n800,00 kB/s – 1,00 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "5f6d71199c28f05adf768b1ef7a5cd710c51b094ded46105472bd7938445ec2d",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tdarr\n\nDane testowe\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZapisane\n18,4 GB\n17,2 GB – 18,4 GB\n08:00:00 – 08:01:00",
+      "sha256": "34703b23490bb4aaac5426d1f702a1eaa7a8968d10c846487151a2fadf80a95b",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Tracearr\n\nDane testowe\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n7\n3 – 7\n08:00:00 – 08:01:00\nTranskodowania\n3\n1 – 3\n08:00:00 – 08:01:00\nOdtwarzanie bezpośrednie\n4\n2 – 4\n08:00:00 – 08:01:00\nPrzepływność\n38,00 Mbit/s\n18,00 Mbit/s – 38,00 Mbit/s\n08:00:00 – 08:01:00",
+      "sha256": "9abcc81b1bc4e21c43721d4cbda9724542b31fb111f8a36576e2df8e5fba6ddd",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Trilium\n\nDane testowe\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNotatki\n1291\n1284 – 1291\n08:00:00 – 08:01:00\nRozmiar bazy danych\n146,8 MB\n138,41 MB – 146,8 MB\n08:00:00 – 08:01:00",
+      "sha256": "abc1ae788cde900f62e6dbc8a357bc00a8572f665b2d3269f0a87929746df8f2",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "UniFi Drive\n\nDane testowe\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżyte\n1,78 TB\n1,7 TB – 1,78 TB\n08:00:00 – 08:01:00\nWolne\n2,22 TB\n2,22 TB – 2,3 TB\n08:00:00 – 08:01:00",
+      "sha256": "5992239eae90d11cb51e4b4752fdffd94dc237bc1f8918f66c1797298dfd9d3f",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Vikunja\n\nDane testowe\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne Projekty\n6\n4 – 6\n08:00:00 – 08:01:00\nZadania w tym tygodniu\n10\n8 – 10\n08:00:00 – 08:01:00\nZaległe zadania\n4\n2 – 4\n08:00:00 – 08:01:00\nZadania w toku\n5\n3 – 5\n08:00:00 – 08:01:00",
+      "sha256": "d22dce9f2095c593fe596d58088d7926a1d08a5d25709257f0287629405a6d04",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Wallos\n\nDane testowe\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSubskrypcje\n9\n7 – 9\n08:00:00 – 08:01:00",
+      "sha256": "5a11061d26a9b051eaa94a5b6bd5c09910e305cf37bb89d9c5f2f411e7ab1cce",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-pl-dark.webp",
+      "size": [
+        664,
+        287
+      ],
+      "text": "Wargaming.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia bitwa 22 godziny temu\n12 345\nBitwy\n52,4%\nWygrane\n1060\nŚrednie obrażenia\n6120\nRanking\nNajczęściej grane\nTiger II\nBitwy: 812\n53,2%",
+      "sha256": "77d895d8bab19325ca8401c01c5c95d21b5766a961a7cc8a6a1c6348b6033b45",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "technitium-pl-light.webp",
+      "size": [
+        664,
+        452
+      ],
+      "text": "Technitium DNS Server\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n30 410\nBez błędów\n29 200\nBłąd serwera\n3\nNXDOMAIN\n1207\nOdpowiedzi z pamięci podręcznej / lokalne\n10 230\nZablokowane przez filtry\n0\nKlienci\n18\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 0\n1.01.2027, 09:00\n920 / 0",
+      "sha256": "95206903f9068046941bb94cf0ad48f9f7b14bdaa2eb3b3a15059ca3e1d3de37",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-pl-light.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy\nLiczniki proxy według protokołu\nHTTP · Routery\n12\nHTTP · Usługi\n8\nHosty proxy / routery HTTP\nHost 1\ndocker\nWyłączony · Bez TLS\nHost 2\ndocker\nWłączony · TLS\nUsługi HTTP\nUsługa 1\ndocker\nWłączony",
+      "sha256": "35b91070eb027ea1738b0d65cd3355978b1f0c0efcae5bf0d311dc04354ac93f",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-pl-light.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "TrueNas\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty\nDyski\ndisk-1\nModel: Demo HDD · Typ: HDD · Pojemność: 4 TB\ndisk-2\nModel: Demo SSD · Typ: SSD · Pojemność: 1 TB\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nObciążenie systemu\n0,65\n0,65 – 0,65\n08:00:00 – 08:00:00\nAlerty\n1\n1 – 1\n08:00:00 – 08:00:00",
+      "sha256": "823c2e1965cacd9eedeeb2c8806f6c7cff470e9da86edfca2a365fa09a321c07",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-pl-light.webp",
+      "size": [
+        664,
+        450
+      ],
+      "text": "UptimeRobot\n\nDane testowe\n\n1\nDziałające strony\n1\nNiedziałające strony\nMonitory\nMonitor 1\nDostępność (1 dzień): 100% · Dostępność (7 dni): 99,94% · Dostępność (30 dni): 99,96%\nDostępny\nMonitor 2\nDostępność (1 dzień): 98,8% · Dostępność (7 dni): 99,1% · Dostępność (30 dni): 99,5% · Niedostępny: 1.01.2027, 08:00:00 · 45s\nNiedostępny\nMonitor 1 · Pomiary czasu odpowiedzi\n\nBrak dostępnego odczytu liczbowego.\n\nMonitor 2 · Pomiary czasu odpowiedzi\n\nBrak dostępnego odczytu liczbowego.",
+      "sha256": "689ecd9ec37122eafadbf4603b1428806811732470b1dc23bc64e865860e0c9b",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimekuma-pl-light.webp",
+      "size": [
+        664,
+        546
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDziałające\n1\nNiedziałające\n98%\nCzas działania\n1\nIncydent\nDemo infrastructure\nDemo web service\nDziała\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n100 %\nBieżący czas odpowiedzi\n10 ms\nŚredni czas odpowiedzi (historia)\n9 ms\n\nBrak danych o opóźnieniu\n\nWażność certyfikatu: 24 dni · Ważny\n\ngroup: demo\nDemo file service\nNie działa\nOstatni pomiar: 1.01.2027, 08:25:00\nDostępność (24 h)\n96 %\nBieżący czas odpowiedzi\n—\nŚredni czas odpowiedzi (historia)\n15 ms\n\nBrak danych o opóźnieniu\n\nAktywne incydenty\nDemo incident\n1.01.2027, 08:00:00\n\nInvestigating sample service\n\nAktywne prace serwisowe\n\nBrak aktywnych prac serwisowych",
+      "sha256": "d4b49564f78f2be6cbda47bbae8f96a1e23e229b284454bca612421eee9acc3d",
+      "icon": "uptime-kuma",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-pl-light.webp",
+      "size": [
+        664,
+        323
+      ],
+      "text": "Unifi Controller\n\nDane testowe\n\n10 Dni\nCzas działania\nDZIAŁA\nWAN\n12\nUżytkownicy LAN\n18\nUżytkownicy WLAN\nLiczniki lokalizacji\nUrządzenia\n8\nKlienci\n30\nZaadaptowane urządzenia\nUrządzenie 1\nU6 · Online\nUrządzenie 2\nUSW · Online\nUrządzenie 3\nU6 · Offline",
+      "sha256": "77cc5ebab13bde3777550d6952b5bd1dae9307bea1d7c53d78fbde21892a998e",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-pl-light.webp",
+      "size": [
+        664,
+        230
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOk\n1\nBłędy\n0\nNieaktualne\n87,5 GiB\nUżyta pamięć\nKlienci / źródła\ndemo-pc\nUdane · Online\nPliki: 1.01.2027, 10:00\nZapisano: 70 GB\ndemo-laptop\nBłędy · Offline\nPliki: 1.01.2027, 10:00\nZapisano: 24 GB",
+      "sha256": "ad768bd802a5f4e2eab9fda95af939d1558cbb16c571ed6387134ce484f29c30",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-pl-light.webp",
+      "size": [
+        664,
+        407
+      ],
+      "text": "Tautulli (Plex)\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00\nTeraz odtwarzane\nAktywne transmisje\n1\nOdtwarzanie bezpośrednie\n1\nTranskodowanie\n0\nTransmisja bezpośrednia\n0\nPrzepustowość\n8240 kbps\nDemo feature\nHistoria odtwarzania\nDemo feature B\n1.01.2027, 08:00:00\nDemo feature C\n31.12.2026, 08:00:00",
+      "sha256": "ad8221f1b424187b637566b06960e30bdb8c945673e307dd725a28a2ebfcc28f",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "unraid-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCPU\n35%\n28% – 42%\n08:00:00 – 08:01:00\nUżyta pamięć (%)\n56,25%\n53,13% – 62,5%\n08:00:00 – 08:01:00\nUżyto macierzy (%)\n47,75%\n47,5% – 47,75%\n08:00:00 – 08:01:00\nPowiadomienia\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "7fe3694fbb6b724ea9207fc335265e4bd12840e2a09d4cfb644e885dbda7c000",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Watchtower\n\nDane testowe\n\n12\nZeskanowane\n2\nZaktualizowane\n0\nNiepowodzenie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZeskanowane\n12\n8 – 12\n08:00:00 – 08:01:00\nZaktualizowane\n2\n1 – 3\n08:00:00 – 08:01:00\nNiepowodzenie\n0\n0 – 1\n08:00:00 – 08:01:00",
+      "sha256": "b834c026f260d2c1e960a208b69e4703305f1e06f1ed821f1f99783a0250f06d",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Tube Archivist\n\nDane testowe\n\n10\nW kolejce\n570\nPliki wideo\n22\nKanały\n11\nPlaylisty\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nW kolejce\n10\n10 – 12\n08:00:00 – 08:01:00\nPliki wideo\n570\n568 – 570\n08:00:00 – 08:01:00",
+      "sha256": "c75a8c018f9e751bf11c750e78e5ff004a89786596318a059e4fd9e408b3a511",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Unmanic\n\nDane testowe\n\n4\nAktywni pracownicy\n6\nWszyscy pracownicy\n42\nDługość kolejki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywni pracownicy\n4\n2 – 4\n08:00:00 – 08:01:00",
+      "sha256": "7fc22500b7e9948ccef4a50b6c5cb0fb436fe3459a486d27ff50a13843a4b826",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Transmission\n\nDane testowe\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n6,29 MB/s\n4,19 MB/s – 6,29 MB/s\n08:00:00 – 08:01:00\nWysyłanie\n1,00 MB/s\n800,00 kB/s – 1,00 MB/s\n08:00:00 – 08:01:00",
+      "sha256": "1e3d9033d3b0e40fff590763231a7d34b0d56828110b2c1db340115622b5ba5d",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Tdarr\n\nDane testowe\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZapisane\n18,4 GB\n17,2 GB – 18,4 GB\n08:00:00 – 08:01:00",
+      "sha256": "fced1b42cf9f806946faedc0ed59e1a6274c28214b08a494cd8bfb7b0cebf235",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Tracearr\n\nDane testowe\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n7\n3 – 7\n08:00:00 – 08:01:00\nTranskodowania\n3\n1 – 3\n08:00:00 – 08:01:00\nOdtwarzanie bezpośrednie\n4\n2 – 4\n08:00:00 – 08:01:00\nPrzepływność\n38,00 Mbit/s\n18,00 Mbit/s – 38,00 Mbit/s\n08:00:00 – 08:01:00",
+      "sha256": "9e75771bc5dc02dcd1cb9cff590dc14672ab21a5e2878ce0dd820963fce3995e",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Trilium\n\nDane testowe\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNotatki\n1291\n1284 – 1291\n08:00:00 – 08:01:00\nRozmiar bazy danych\n146,8 MB\n138,41 MB – 146,8 MB\n08:00:00 – 08:01:00",
+      "sha256": "518f87ecda931b2581d181bd520b0419fd3f845698eaf02b221a56fb9ca945c9",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "UniFi Drive\n\nDane testowe\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżyte\n1,78 TB\n1,7 TB – 1,78 TB\n08:00:00 – 08:01:00\nWolne\n2,22 TB\n2,22 TB – 2,3 TB\n08:00:00 – 08:01:00",
+      "sha256": "637d309db2f37209427b6d5b623ef46c53c6922f431709c6e9e031a05c6a80de",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Vikunja\n\nDane testowe\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne Projekty\n6\n4 – 6\n08:00:00 – 08:01:00\nZadania w tym tygodniu\n10\n8 – 10\n08:00:00 – 08:01:00\nZaległe zadania\n4\n2 – 4\n08:00:00 – 08:01:00\nZadania w toku\n5\n3 – 5\n08:00:00 – 08:01:00",
+      "sha256": "da43610a73400e7c30135f5dd84fc2dde49546e43610a6613a5f508c46affbb1",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Wallos\n\nDane testowe\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSubskrypcje\n9\n7 – 9\n08:00:00 – 08:01:00",
+      "sha256": "28eb3035f7d32467c1cdf76389392bf79f670d3032e1c04a89284901d27a75ad",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-pl-light.webp",
+      "size": [
+        664,
+        287
+      ],
+      "text": "Wargaming.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia bitwa 22 godziny temu\n12 345\nBitwy\n52,4%\nWygrane\n1060\nŚrednie obrażenia\n6120\nRanking\nNajczęściej grane\nTiger II\nBitwy: 812\n53,2%",
+      "sha256": "e5ab798340d7ba207842e51af4ebefcf4619931c34cd6db0a97c386411b16ec5",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Tautulli (Plex)",
+      "extended"
+    ],
+    [
+      "Tautulli (Plex)",
+      "get_activity"
+    ],
+    [
+      "Tdarr",
+      ""
+    ],
+    [
+      "Technitium DNS Server",
+      "extended"
+    ],
+    [
+      "Technitium DNS Server",
+      "stats"
+    ],
+    [
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "Traefik",
+      "extended"
+    ],
+    [
+      "Traefik",
+      "overview"
+    ],
+    [
+      "Transmission",
+      ""
+    ],
+    [
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "TrueNas",
+      "alerts"
+    ],
+    [
+      "TrueNas",
+      "disks"
+    ],
+    [
+      "TrueNas",
+      "status"
+    ],
+    [
+      "Tube Archivist",
+      "channels"
+    ],
+    [
+      "Tube Archivist",
+      "downloads"
+    ],
+    [
+      "Tube Archivist",
+      "playlists"
+    ],
+    [
+      "Tube Archivist",
+      "videos"
+    ],
+    [
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "Unifi Controller",
+      "extended"
+    ],
+    [
+      "Unifi Controller",
+      "stat/sites"
+    ],
+    [
+      "Unmanic",
+      "pending"
+    ],
+    [
+      "Unmanic",
+      "workers"
+    ],
+    [
+      "Unraid",
+      ""
+    ],
+    [
+      "Uptime Kuma",
+      "extended"
+    ],
+    [
+      "Uptime Kuma",
+      "heartbeat"
+    ],
+    [
+      "Uptime Kuma",
+      "status_page"
+    ],
+    [
+      "UptimeRobot",
+      "extended"
+    ],
+    [
+      "UptimeRobot",
+      "getmonitors"
+    ],
+    [
+      "UrBackup",
+      "extended"
+    ],
+    [
+      "UrBackup",
+      "status"
+    ],
+    [
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "Wargaming.net",
+      "summary"
+    ],
+    [
+      "Watchtower",
+      "watchtower"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}
