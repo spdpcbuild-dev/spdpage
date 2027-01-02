@@ -1,7 +1,7 @@
 """Render real native widget components from the checked-out branch. All data are synthetic."""
 import argparse, json, os, subprocess, socket, time, hashlib
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from urllib.parse import urlparse, parse_qsl
 from PIL import Image
@@ -17,6 +17,14 @@ parser.add_argument("--schemes",default="dark,light")
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[2]
 all_items=json.loads((Path(__file__).parent/"fixtures.json").read_text())
+# Reuse the audited native history fixtures rather than duplicating their payloads.
+by_type={item["type"]:item for item in all_items}
+for fixture in sorted((root/"scripts/widget-gallery-metrics").glob("*fixtures.json")):
+    for readings in json.loads(fixture.read_text()):
+        item=by_type.get(readings["type"])
+        if item:
+            item["metricSteps"]=readings["steps"]
+            item["options"]={**item.get("options",{}),**readings["options"]}
 items=[w for w in all_items if not args.types or w["type"] in args.types.split(",")]
 assert items
 icons=root/"public/spdpage/icons"
@@ -46,7 +54,7 @@ def route_request(route):
         name=q.get("service");endpoint=q.get("endpoint","")
         item=by_name.get(name)
         if item:
-            data={**item["compact"],**item.get("detail_proxy",{}),**item.get("localizedData",{}).get(scene["language"],{})}
+            data={**item["compact"],**item.get("detail_proxy",{}),**item.get("localizedData",{}).get(scene["language"],{}),**(item["metricSteps"][scene["step"]] if item.get("metricSteps") else {})}
             if endpoint in data:seen.add((name,endpoint));return route.fulfill(json=data[endpoint])
         unknown.append((name,endpoint));return route.fulfill(status=404,json={"error":"Fixture not defined"})
     if path=="/api/spdpage/extended":
@@ -54,15 +62,15 @@ def route_request(route):
         if item and "extended" in item:
             if q.get("image") and item.get("fixture_image"):return route.fulfill(content_type="image/jpeg",body=(root/"docs/assets/blossom_valley.jpg").read_bytes())
             seen.add((q.get("service"),"extended"));return route.fulfill(json=item["extended"])
-        unknown.append((path,q));return route.fulfill(status=404,json={"error":"Fixture not defined"})
+        unknown.append((q.get("service"),path));return route.fulfill(status=404,json={"error":"Fixture not defined"})
     if path=="/api/spdpage/netdata":
         item=by_name.get(q.get("service"));endpoint=q.get("mode","")
         if q.get("host"):endpoint+="/"+q["host"]
         if q.get("chart"):endpoint+="/"+q["chart"]
         if item and endpoint in item.get("netdata",{}):seen.add((q.get("service"),endpoint));return route.fulfill(json=item["netdata"][endpoint])
-        unknown.append((path,q));return route.fulfill(status=404,json={"error":"Fixture not defined"})
+        unknown.append((q.get("service"),path));return route.fulfill(status=404,json={"error":"Fixture not defined"})
     if path=="/api/spdpage/hosts":return route.fulfill(json={"hosts":[]})
-    if path.startswith("/api/"):unknown.append((path,q));return route.fulfill(status=404,json={"error":"Fixture not defined"})
+    if path.startswith("/api/"):unknown.append((q.get("service"),path));return route.fulfill(status=404,json={"error":"Fixture not defined"})
     return route.continue_()
 with (out/"server.log").open("w") as log:
     proc=subprocess.Popen(["node",str(vite),"--config",str(Path(__file__).parent/"vite.config.mjs"),"--host","127.0.0.1","--port",str(args.port),"--strictPort"],cwd=root,stdout=log,stderr=subprocess.STDOUT)
@@ -78,16 +86,22 @@ with (out/"server.log").open("w") as log:
             browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"),args=["--no-sandbox","--disable-dev-shm-usage"])
             for language in args.languages.split(","):
                 for mode in args.schemes.split(","):
-                    scene.update(language=language,mode=mode,theme="nebula" if mode=="dark" else "glass",view=args.view)
+                    scene.update(language=language,mode=mode,theme="nebula" if mode=="dark" else "glass",view=args.view,step=2 if args.view=="standard" else 0)
                     context=browser.new_context(viewport={"width":1440,"height":1200},color_scheme=mode,reduced_motion="reduce",locale="pl-PL" if language=="pl" else "en-GB",timezone_id="UTC")
                     context.route("**/*",route_request)
                     page=context.new_page()
                     page.clock.set_fixed_time(datetime(2027,1,2,8,tzinfo=timezone.utc))
                     page.on("pageerror",lambda e:errors.append(str(e)))
                     page.goto(base+"/website/catalogue-capture/index.html",timeout=180000)
-                    page.wait_for_selector("#services")
+                    page.wait_for_selector("#services",timeout=120000)
                     page.evaluate("document.fonts.ready")
                     page.wait_for_timeout(1600)
+                    if args.view=="extended":
+                        for step in (1,2):
+                            scene["step"]=step
+                            page.clock.set_fixed_time(datetime(2027,1,2,8,tzinfo=timezone.utc)+timedelta(seconds=30*step))
+                            page.evaluate("window.advanceGallery()")
+                            page.wait_for_timeout(600)
                     for w in items:
                         card=page.locator(f'li.service[data-type="{w["type"]}"] .service-card')
                         card.scroll_into_view_if_needed()
