@@ -1,0 +1,995 @@
+{
+  "captures": [
+    {
+      "file": "gitlab-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitlab\n\nFixture data\n\n9\nGroups\n96\nIssues\n16\nMerge Requests\n25\nProjects",
+      "sha256": "abb4b33d5b0dd34d3fad24c7a593cd028091e50f62e6e4d143f5f3b82f992575",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mailcow\n\nFixture data\n\n2\nDomains\n22\nMailboxes\n19,219\nMails\n3.46 GB\nDisk usage",
+      "sha256": "e541db16db225de994eb7bd2727793957d12e6f4dd05b464951b1575e7194df4",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OctoPrint\n\nFixture data\n\nPrinting\nStatus\n210.3 °C\nTool temp\n60.2 °C\nBed temp\n37.40%\nCompletion",
+      "sha256": "3b536c477522245ed0778ba91a7b5bd5cf1454ffcc5ceca844d92ea5137cc864",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Booklore\n\nFixture data\n\n5\nLibraries\n1,510\nBooks\n5\nReading\n127\nFinished",
+      "sha256": "b36ccb5698faf65a7d9da31b2a66ec6ef47b458bf149fd9d63b066f01a5f9212",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomerun\n\nFixture data\n\n26\nChannels\n10\nHD\n94\nStrength\n97\nQuality",
+      "sha256": "4d7e647f14998801fb3bf249041a945a4ad759dfc623b296a0b24d732f871850",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nFixture data\n\n829\nBookmarks\n110\nFavorites\n53\nArchived\n73\nHighlights",
+      "sha256": "00bff6ec4b4fe9b5311c10bc79540e32fc3b43aa9410734a23677eade363c745",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Linkwarden\n\nFixture data\n\n327\nLinks\n2\nCollections\n8\nTags",
+      "sha256": "269867a900e0d7d8a081ce78ae04bae3742c479ba3992d393433618dfa19e2eb",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Mastodon\n\nFixture data\n\n485\nUsers\n139,010\nPosts\n215\nDomains",
+      "sha256": "a2286743a3db42b325d95ab94ce64774dec1584f597e8056d872273d9dd7309a",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebox\n\nFixture data\n\n27\nItems\n6\nLocations\n8\nLabels",
+      "sha256": "abf4aaceef1d334f28bf514e3994d0a05448ea56a113f82574795fe03798b774",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mealie\n\nFixture data\n\n42\nRecipes\n2\nUsers\n7\nCategories\n12\nTags",
+      "sha256": "86b58a5c734a2c9b824d08f51101456118774fa0dcfe8dfb187fe4926e3a015f",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Paperless-ngx\n\nFixture data\n\n4\nInbox\n226\nTotal",
+      "sha256": "dfb2b6a61550ea1ba9116ba36d64619d5d87d473477aeae4db01c91d00b83cd3",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plant-it\n\nFixture data\n\n32\nEvents\n14\nPlants\n17\nPhotos\n8\nSpecies",
+      "sha256": "bc4b8ecf5053cab5e88f349dae22210443b7572c6aa0ceed5521c1dbb1b72aa1",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Changedetection.io\n\nFixture data\n\n4\nDiffs Detected\n12\nTotal Observed",
+      "sha256": "2e6e3db32d47585d74f1dab2f8af59389d1c53c7fc6f0a7a207d6050da8389a6",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FreshRSS\n\nFixture data\n\n38\nUnread\n13\nSubscriptions",
+      "sha256": "6bab87c33510b8c2808f196ae076f1c72ea95f3d2793434460f07449c038eeaf",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Miniflux\n\nFixture data\n\n12\nUnread\n118\nRead",
+      "sha256": "b5915793a2726693f03d797b5b6f62726da8e75ca4c123627d9c9bd5503ac374",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tandoor\n\nFixture data\n\n2\nUsers\n28\nRecipes\n12\nKeywords",
+      "sha256": "cfece475ebdae1225222f8256d96e5cbd0752ac3edaf8a8a44d2e0f2bb7d3821",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus\n\nFixture data\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets",
+      "sha256": "829f46b82b658659a29ca28e7b081066047229921d2bc8957fdd73e18f28cf8b",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Proxmox\n\nFixture data\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM",
+      "sha256": "76f8ebeb293ea66cf3d43e7ba97d5f4a59ed32a4001bd5241155558814d3649f",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-en-dark.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "pfSense\n\nFixture data\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage",
+      "sha256": "8996d2fcdb5417a0cc492fd9bd2850843205d9803666b2e189d7df4b70da423b",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OPNSense\n\nFixture data\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)",
+      "sha256": "58a389cb2024314e7a5a727b8f01c72ea8b18932ab022f287e0d7b9d5708d8db",
+      "icon": "opnsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitlab-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitlab\n\nFixture data\n\n9\nGroups\n96\nIssues\n16\nMerge Requests\n25\nProjects",
+      "sha256": "2697e988c6fe2a1df0c2533ccf0d9b41d58713e02b1a2698997050d91f40027f",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mailcow\n\nFixture data\n\n2\nDomains\n22\nMailboxes\n19,219\nMails\n3.46 GB\nDisk usage",
+      "sha256": "2708985ba491decda5634cdf6fc587922a089aa2006cfe3e7a51c09e44a44b10",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OctoPrint\n\nFixture data\n\nPrinting\nStatus\n210.3 °C\nTool temp\n60.2 °C\nBed temp\n37.40%\nCompletion",
+      "sha256": "5005295c38b64751b688136b479e3c2c3ec51c5dc7815c0108764a0faf72eb96",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Booklore\n\nFixture data\n\n5\nLibraries\n1,510\nBooks\n5\nReading\n127\nFinished",
+      "sha256": "aaaa09356b4f1e107c3cb63ae0b9b5ae724993f9b164ecbf66656c90856ee5d9",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomerun\n\nFixture data\n\n26\nChannels\n10\nHD\n94\nStrength\n97\nQuality",
+      "sha256": "bbb65361b8ee97db590d17a89a73187004046fdf4dc7a9f9a8c4facaceabe977",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nFixture data\n\n829\nBookmarks\n110\nFavorites\n53\nArchived\n73\nHighlights",
+      "sha256": "51a0220099545fe0762ed9e041b47a61ff5579e62933b466732051597b38b2ea",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Linkwarden\n\nFixture data\n\n327\nLinks\n2\nCollections\n8\nTags",
+      "sha256": "91dabaa7f5e2eb6c73bbc4d4209135c0a34621414d84899601a5769935eaaa9c",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Mastodon\n\nFixture data\n\n485\nUsers\n139,010\nPosts\n215\nDomains",
+      "sha256": "9e1b604d5db0521da09ae723a320bcd008505b769aac653bff9b9b0e11c9d014",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebox\n\nFixture data\n\n27\nItems\n6\nLocations\n8\nLabels",
+      "sha256": "d435d99e83cd71e2bb0293617604340965c58ed596b77f10511efe9c57c2bdc2",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mealie\n\nFixture data\n\n42\nRecipes\n2\nUsers\n7\nCategories\n12\nTags",
+      "sha256": "5e53cbf73646e2607a382feeff0b77aa0bb7fcc3de7b4d7c9874b583c654b444",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Paperless-ngx\n\nFixture data\n\n4\nInbox\n226\nTotal",
+      "sha256": "59672f3f8f9c88e11b57cfb572b3dc92fc6c564eeee560ef84584093e65df36b",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plant-it\n\nFixture data\n\n32\nEvents\n14\nPlants\n17\nPhotos\n8\nSpecies",
+      "sha256": "c45dc4bf80f6cc24f9d6bb2e0d0dd7c68d06e0c03a8528508938dff63b0165b8",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Changedetection.io\n\nFixture data\n\n4\nDiffs Detected\n12\nTotal Observed",
+      "sha256": "73cca01620eb4e3d36acf7d5be4a3d4167dcb17a7eed247f471b0c156bb621bc",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FreshRSS\n\nFixture data\n\n38\nUnread\n13\nSubscriptions",
+      "sha256": "fcb3f050e310217f64a233f0f7403b6b12829035b385392cc5604d367c92c019",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Miniflux\n\nFixture data\n\n12\nUnread\n118\nRead",
+      "sha256": "12742c4a4bda1ab07380e8a0f023739900a9a7c0a9e8c1c1385fdbfc12e10385",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tandoor\n\nFixture data\n\n2\nUsers\n28\nRecipes\n12\nKeywords",
+      "sha256": "755b343bb90184b32b08e6c27ef32eff3d6545d8b6accdd084364972ca9cb755",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus\n\nFixture data\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets",
+      "sha256": "2a6f53f746df840fbadcbc2795b5c3b6a52dff4fc96bee7be09106a19099522c",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Proxmox\n\nFixture data\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM",
+      "sha256": "0b37689e1f694a439b7a22ff8a6ddc3a63b14676c9d73865ec31737dac4d4434",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-en-light.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "pfSense\n\nFixture data\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage",
+      "sha256": "f1bcecf403e22978b2bdc4b724d82dcbd630be7eca5887fd1a9e220dbfd58465",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OPNSense\n\nFixture data\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)",
+      "sha256": "10bbdae27f654a146d9d2d8f9b5052dabe217d1481f476e075158f529c4aa6e2",
+      "icon": "opnsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitlab-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitlab\n\nDane testowe\n\n9\nGrupy\n96\nZgłoszenia\n16\nŻądania scaleń\n25\nProjekty",
+      "sha256": "68b6eeae8f7078376bc5e5798ba8e4e520138914509d733a3b052521c8bfc97f",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mailcow\n\nDane testowe\n\n2\nDomeny\n22\nSkrzynki\n19 219\nPoczta\n3,46 GB\nZajętość dysku",
+      "sha256": "ca485943e5dd8bade65854334cddafcf71e64a2c6867037f4572e8050f20d425",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OctoPrint\n\nDane testowe\n\nPrinting\nStatus\n210.3 °C\nTemperatura narzędzia\n60.2 °C\nTemp. łóżka\n37.40%\nUkończono",
+      "sha256": "fb74f42838ad3ac6e85c1ae02c7bce3172803fcfabfdf82768cf009f28df2cea",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Booklore\n\nDane testowe\n\n5\nBiblioteki\n1510\nKsiążki\n5\nCzytane\n127\nSkończone",
+      "sha256": "360cd86be66b6b5f12462bebb4ecb471a376efe0e29957c3659bf1d909dfdf9f",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomerun\n\nDane testowe\n\n26\nKanały\n10\nHD\n94\nSiła sygnału\n97\nJakość",
+      "sha256": "58a59a5e6eaa15f763b468d4f8d7b1a251ef24446064d34b00c4e20fe27c5973",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nDane testowe\n\n829\nZakładki\n110\nUlubione\n53\nZarchiwizowane\n73\nWyróżnione",
+      "sha256": "7909880f4b7cee0e6a61ab52356f01e0181c52ae24e738601b77026adb9e8db3",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Linkwarden\n\nDane testowe\n\n327\nZapisane linki\n2\nKolekcje\n8\nTagi",
+      "sha256": "21eeadc49fd04ad77f6ab0fb152d705b05d4a2e197bc16f3867fa22819a0370d",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Mastodon\n\nDane testowe\n\n485\nUżytkownicy\n139 010\nPosty\n215\nDomeny",
+      "sha256": "c52fb50d70f88bf698597c7855666fd743c60dec9cdfb6668a51fc44a0130edb",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebox\n\nDane testowe\n\n27\nElementy\n6\nLokalizacje\n8\nEtykiety",
+      "sha256": "81893f0c4ef6c3d9c25d83866296e3477e297d14767c1b4bbdb4e6df45275bc7",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mealie\n\nDane testowe\n\n42\nPrzepisy\n2\nUżytkownicy\n7\nKategorie\n12\nTagi",
+      "sha256": "5d8f99fce227ac2622618920640793b2575b21c3bd310afb4e8ade2ea262d933",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Paperless-ngx\n\nDane testowe\n\n4\nSkrzynka odbiorcza\n226\nRazem",
+      "sha256": "349f716a083aa30ef8f04844f9059e66ed6b3b6a2f629c6130441f4bbb55e5b3",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plant-it\n\nDane testowe\n\n32\nWydarzenia\n14\nRośliny\n17\nZdjęcia\n8\nGatunki",
+      "sha256": "fc64d2ab48370b7c529c7380465eb70f6b084c8a280422ecf0abed38300457d2",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Changedetection.io\n\nDane testowe\n\n4\nWykrytych różnic\n12\nŁącznie obserwowanych",
+      "sha256": "53d9f2b35e975837846f19559c29490d55abfadc373f797e79a169e54df6c347",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FreshRSS\n\nDane testowe\n\n38\nNieprzeczytane\n13\nSubskrypcje",
+      "sha256": "b84f692f36bb10da75e4b8d4f398ae07e666d5ac6c1c3dd9aca405cbbadc4e4c",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Miniflux\n\nDane testowe\n\n12\nNieprzeczytane\n118\nPrzeczytane",
+      "sha256": "14e9c7a4bebd8042051cafefeca5c72775f2b56167a7de7bca35a548c2499cca",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tandoor\n\nDane testowe\n\n2\nUżytkownicy\n28\nPrzepisy\n12\nSłowa kluczowe",
+      "sha256": "7c0511ef57c95ef7e9f35bbb112c1af190ec0f0314c9fb00f4c6619696396639",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus\n\nDane testowe\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi",
+      "sha256": "a5a7f1fdfee60e04341878a6855dee86dc9489dc519490b98399f3d445b5a515",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Proxmox\n\nDane testowe\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM",
+      "sha256": "55d5d9155aa567ed94c3c5d77739df9ee5778343800c08b0a89a58f09b48092a",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-pl-dark.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "pfSense\n\nDane testowe\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku",
+      "sha256": "5a25f079ea7a5b93b90c8da32ca317c8b900b5714345416694c34f8c40594bdf",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OPNSense\n\nDane testowe\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)",
+      "sha256": "2ae770a3678c6ae49438a3436119e1a9c140df896e7d511be6767ad70a8c1119",
+      "icon": "opnsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "gitlab-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gitlab\n\nDane testowe\n\n9\nGrupy\n96\nZgłoszenia\n16\nŻądania scaleń\n25\nProjekty",
+      "sha256": "6b66f3a97e53d085190dbf8e3e8ad053bd03c0f0f2820523e6e224ddcec096cf",
+      "icon": "gitlab",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mailcow\n\nDane testowe\n\n2\nDomeny\n22\nSkrzynki\n19 219\nPoczta\n3,46 GB\nZajętość dysku",
+      "sha256": "ac37ce0f524abe820c0d91988c84e71440c9f5dd61b3b2ebd9d452d9fdef3acd",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OctoPrint\n\nDane testowe\n\nPrinting\nStatus\n210.3 °C\nTemperatura narzędzia\n60.2 °C\nTemp. łóżka\n37.40%\nUkończono",
+      "sha256": "7ca191b6a215de1aed0246bf28636af9bc16203ebcbc93e0f4ca356f9d43d51e",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Booklore\n\nDane testowe\n\n5\nBiblioteki\n1510\nKsiążki\n5\nCzytane\n127\nSkończone",
+      "sha256": "acaac38ea735f0e78031f76c7e39109cdd093578710c3d8a765fcb1f97d6ffb3",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "hdhomerun-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "HDHomerun\n\nDane testowe\n\n26\nKanały\n10\nHD\n94\nSiła sygnału\n97\nJakość",
+      "sha256": "91d81821e0cc268df7b5105c7e389d5465f8c99e2bde6296de34135630bb1af6",
+      "icon": "hdhomerun",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Karakeep\n\nDane testowe\n\n829\nZakładki\n110\nUlubione\n53\nZarchiwizowane\n73\nWyróżnione",
+      "sha256": "b4acc19b11380f823529a8483c96890dd5a29f65b6f24857433b7198c126db99",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Linkwarden\n\nDane testowe\n\n327\nZapisane linki\n2\nKolekcje\n8\nTagi",
+      "sha256": "ac333930ebaa76b9e5694228a393e553b4e63c3cd3037f22cc760c7869c0e30a",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Mastodon\n\nDane testowe\n\n485\nUżytkownicy\n139 010\nPosty\n215\nDomeny",
+      "sha256": "7b88c79d7d7a223699a566c683df326e57240982c783c9ba084064ce9786819e",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebox-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebox\n\nDane testowe\n\n27\nElementy\n6\nLokalizacje\n8\nEtykiety",
+      "sha256": "66739bb4449d5aa0cc287f0044cee972a6f66ec064341d78971d0f5eed3add55",
+      "icon": "homebox",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mealie\n\nDane testowe\n\n42\nPrzepisy\n2\nUżytkownicy\n7\nKategorie\n12\nTagi",
+      "sha256": "0f5190ca39619b71d91a33fff21831e37b96f55c202c41f09e98bcb614ce7eef",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Paperless-ngx\n\nDane testowe\n\n4\nSkrzynka odbiorcza\n226\nRazem",
+      "sha256": "e6459d61beb1c41cc1c4390e82026a444863795f4728e1cbd904fadbd011d2c6",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plant-it\n\nDane testowe\n\n32\nWydarzenia\n14\nRośliny\n17\nZdjęcia\n8\nGatunki",
+      "sha256": "31cf9f305670fa3a2d8dd29b33345deec5d9c95ade02e9974246595c00c7bbc8",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Changedetection.io\n\nDane testowe\n\n4\nWykrytych różnic\n12\nŁącznie obserwowanych",
+      "sha256": "26e62a034964f3ba754168257ddcb762fb73a5ba426dad9d7708400f977738b4",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "freshrss-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FreshRSS\n\nDane testowe\n\n38\nNieprzeczytane\n13\nSubskrypcje",
+      "sha256": "5a9822cf585555979fed3251ffda1d6179942ae8ca2f69829ee2496103ebb4a4",
+      "icon": "freshrss",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Miniflux\n\nDane testowe\n\n12\nNieprzeczytane\n118\nPrzeczytane",
+      "sha256": "1ea3eebd12132acbb87928f7f88deea11249ce935553290d19afe6b8045853be",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "tandoor-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tandoor\n\nDane testowe\n\n2\nUżytkownicy\n28\nPrzepisy\n12\nSłowa kluczowe",
+      "sha256": "35777c9a843679aaacb46fd7e1efb0173ca429ae9e31001f891861329f57665e",
+      "icon": "tandoor-recipes",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus\n\nDane testowe\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi",
+      "sha256": "d0dc9b754a8727588d97f30b2220873cc03eb6680e45f2fe7479cee6acf05140",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Proxmox\n\nDane testowe\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM",
+      "sha256": "2ef3b78bd552015b01b4509dd27485374dd093618dc1d1449d54c5a2b2f8b52d",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-pl-light.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "pfSense\n\nDane testowe\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku",
+      "sha256": "9432cda5dd8fc394193f73deece7e42e6537d31c4fcf611d8ac7d9c879ea94c5",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OPNSense\n\nDane testowe\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)",
+      "sha256": "0c02d9c2a933cb784e0cb76077e4f2a64d0f98220252e4888e745908f758b7b5",
+      "icon": "opnsense",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Booklore",
+      ""
+    ],
+    [
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "Gitlab",
+      "counts"
+    ],
+    [
+      "HDHomerun",
+      "lineup"
+    ],
+    [
+      "HDHomerun",
+      "status"
+    ],
+    [
+      "Homebox",
+      ""
+    ],
+    [
+      "Karakeep",
+      "stats"
+    ],
+    [
+      "Linkwarden",
+      "collections"
+    ],
+    [
+      "Linkwarden",
+      "tags"
+    ],
+    [
+      "Mailcow",
+      "domains"
+    ],
+    [
+      "Mastodon",
+      "instance"
+    ],
+    [
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "OPNSense",
+      "activity"
+    ],
+    [
+      "OPNSense",
+      "interface"
+    ],
+    [
+      "OctoPrint",
+      "job_stats"
+    ],
+    [
+      "OctoPrint",
+      "printer_stats"
+    ],
+    [
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "Proxmox",
+      "cluster/resources"
+    ],
+    [
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pfSense",
+      "system"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
