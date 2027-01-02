@@ -1559,26 +1559,42 @@ html.spdpage .service-container[data-sp-balanced] {
   grid-auto-flow: row;
   grid-auto-rows: minmax(64px, 1fr);
 }
-html.spdpage .service-container[data-sp-balanced] .service-block-value,
-html.spdpage .service-container[data-sp-balanced] .service-block-label {
+/* Counter typography only: native compact cards and the counter header of
+   extended/game cards share exactly the same centered, wrapping treatment.
+   The measurement clone deliberately does not carry data-sp-counters. */
+html.spdpage .service-container[data-sp-counters] > .service-block {
+  container-type: inline-size;
+  padding: 5px 3px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+html.spdpage .service-container[data-sp-counters] .service-block-value,
+html.spdpage .service-container[data-sp-counters] .service-block-label {
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   white-space: normal;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  text-align: center;
   line-height: 1.15;
 }
-html.spdpage .service-container[data-sp-balanced] .service-block-label {
-  font-size: 12px;
+html.spdpage .service-container[data-sp-counters] .service-block-value {
+  font-size: clamp(10px, calc(100cqi / var(--sp-value-em, 1)), calc(14.5px * var(--sp-grown, 1)));
+}
+html.spdpage .service-container[data-sp-counters] .service-block-label {
+  font-size: clamp(9.5px, calc(100cqi / var(--sp-label-em, 1)), 11.5px);
   min-height: 2.3em;
   hyphens: auto;
 }
-/* Identity strings can legitimately take several lines; do not make every other row
-   equally tall because one email address is long. */
+/* Long identity strings can wrap without stretching every other row. */
 html.spdpage .service-container[data-sp-balanced="tailscale"] {
   grid-auto-rows: minmax(64px, auto);
 }
 html.spdpage .service-container[data-sp-balanced="tailscale"] .service-block-value {
-  font-size: 14px;
+  font-size: clamp(10px, calc(100cqi / var(--sp-value-em, 1)), 13px);
 }
 
 html.spdpage .service-block-value {

@@ -1,11 +1,31 @@
 import classNames from "classnames";
 import { useTranslation } from "next-i18next/pages";
-import { useContext, useMemo } from "react";
+import { Fragment, useContext, useMemo } from "react";
 import { SettingsContext } from "utils/contexts/settings";
 
 import { BlockHighlightContext } from "./highlight-context";
 
 import { evaluateHighlight, getHighlightClass } from "utils/highlights";
+
+// Keep locale-formatted thousands together while allowing a unit to move to a new line.
+export function counterTypography(value, label) {
+  const match =
+    typeof value === "number" || typeof value === "string"
+      ? /^([+−-]?\d(?:[\d.,\u00a0\u202f ]*\d)?)(%|\s+.+)?$/u.exec(String(value))
+      : null;
+  const number = match ? match[1] + (match[2] === "%" ? "%" : "") : "";
+  const durationParts =
+    typeof value === "string" && /^(?:\d+[a-zA-Z]+){2,}$/.test(value) ? value.match(/\d+[a-zA-Z]+/g) : null;
+  const numberEm = [...number].reduce((total, character) => total + (/\d/.test(character) ? 0.66 : 0.34), 0);
+  const words = typeof label === "string" ? label.split(/[\s/-]+/u) : [];
+  const labelEm = Math.max(1, ...words.map((word) => [...word].length * 0.6));
+  return {
+    value: match ? match[1].replace(/ /g, "\u00a0") + (match[2] ?? "") : value,
+    numberEm: numberEm ? Math.ceil(numberEm * 100) / 100 : undefined,
+    durationParts,
+    labelEm: Math.ceil(labelEm * 100) / 100,
+  };
+}
 
 export default function Block({ value, highlightValue, label, field, literalLabel = false }) {
   const { t } = useTranslation();
@@ -37,6 +57,8 @@ export default function Block({ value, highlightValue, label, field, literalLabe
 
   const applyToValueOnly = highlight?.valueOnly === true;
   const translatedLabel = literalLabel ? label : t(label, { returnObjects: true });
+  const displayedLabel = typeof translatedLabel === "string" ? translatedLabel : label;
+  const typography = counterTypography(value, displayedLabel);
 
   return (
     <div
@@ -54,8 +76,18 @@ export default function Block({ value, highlightValue, label, field, literalLabe
           refined ? "text-[13px] font-medium tabular-nums" : "font-thin text-sm",
           "service-block-value",
         )}
+        style={typography.numberEm ? { "--sp-value-em": typography.numberEm } : undefined}
       >
-        {value === undefined || value === null ? "-" : value}
+        {value === undefined || value === null
+          ? "-"
+          : typography.durationParts
+            ? typography.durationParts.map((part, index) => (
+                <Fragment key={index}>
+                  {index > 0 && <wbr />}
+                  {part}
+                </Fragment>
+              ))
+            : typography.value}
       </div>
       <div
         className={classNames(
@@ -63,8 +95,9 @@ export default function Block({ value, highlightValue, label, field, literalLabe
           applyToValueOnly && "text-theme-700 dark:text-theme-200",
           "service-block-label",
         )}
+        style={{ "--sp-label-em": typography.labelEm }}
       >
-        {typeof translatedLabel === "string" ? translatedLabel : label}
+        {displayedLabel}
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ vi.mock("next-i18next/pages", () => ({
   }),
 }));
 
-import Block from "./block";
+import Block, { counterTypography } from "./block";
 import { BlockHighlightContext } from "./highlight-context";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
@@ -101,4 +101,21 @@ describe("components/services/widget/block", () => {
     expect(el.getAttribute("data-highlight-level")).toBe("warn");
     expect(el.className).toContain("warn-class");
   });
+});
+
+it("keeps grouped digits together and computes a bounded fit hint without changing metric values", () => {
+  const formatted = counterTypography("16 925 585", "Przefiltrowane");
+  expect(formatted.value).toBe("16\u00a0925\u00a0585");
+  expect(formatted.numberEm).toBeGreaterThan(5);
+  expect(formatted.labelEm).toBeGreaterThan(6);
+  expect(counterTypography("927,65 Mbit/s", "Pobieranie").value).toBe("927,65 Mbit/s");
+  expect(counterTypography("100.74.218.73", "Adres").value).toBe("100.74.218.73");
+  expect(counterTypography("demo@example.test", "Użytkownik").numberEm).toBeUndefined();
+  expect(counterTypography("1.104.2-build-id", "Wersja").value).toBe("1.104.2-build-id");
+});
+
+it("allows uptime to wrap only between time-unit tokens", () => {
+  const { container } = renderWithProviders(<Block label="uptime" value="4w1d4h10m43s" />, { settings: {} });
+  expect(container.querySelector(".service-block-value").textContent).toBe("4w1d4h10m43s");
+  expect(container.querySelectorAll(".service-block-value wbr")).toHaveLength(4);
 });
