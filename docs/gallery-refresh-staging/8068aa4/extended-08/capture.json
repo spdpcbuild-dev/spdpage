@@ -1,0 +1,315 @@
+{
+  "captures": [
+    {
+      "file": "wgeasy-en-dark.webp",
+      "size": [
+        664,
+        392
+      ],
+      "text": "Wg-Easy\n\nFixture data\n\n0\nConnected\n1\nEnabled\n2\nTotal\nWireGuard peer summary\nDevices\n2\nEnabled\n1\nPeers with recent handshake\n1\nReceived\n180 MB\nSent\n120 MB\nWireGuard peers\nDevice 1\nRecent handshake · 1/1/27, 11:59 AM · Enabled · 300 MB\nDevice 2\nDisabled · 0 B",
+      "sha256": "1eda8f1f4ff9653f32c8dfe2727d37dcf9bfd2ad4ab59fb7a2ef33f7341d24fa",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-en-dark.webp",
+      "size": [
+        664,
+        360
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates\nContainers\nContainer 1\nStatus: Running · Current: 1.2.0 · Candidate: 1.3.0 · Update type: Tag · Detected: 1/1/2027, 10:00:00 AM\nUpdate available\nContainer 2\nStatus: Running · Current: 2.1.0 · Candidate: 2.1.0\nNo update reported\nContainer 3\nStatus: Stopped · Current: 3.0.0\nUnknown",
+      "sha256": "d33e0e55681748673a2681cde6c0fafd218536530838e90a15baa23c796c5e06",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Zabbix\n\nFixture data\n\n2\nWarning\n2\nAverage\n1\nHigh\n0\nDisaster\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWarning\n2\n2 – 6\n8:00:00 AM – 8:01:00 AM\nDisaster\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM\nHigh\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "cfa1a053070ea24afb99ad465efc19f97b51b11624cf14111c3c19fadb2c10ac",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Xteve\n\nFixture data\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Streams\n37\n32 – 37\n8:00:00 AM – 8:01:00 AM\nAll Streams\n329\n324 – 329\n8:00:00 AM – 8:01:00 AM\nXEPG Channels\n276\n271 – 276\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "facf0064058be47825b7eb5a4ee6a1de92eef6ded21c52e8dbc4d7b7833ece3b",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Your Spotify\n\nFixture data\n\n129\nSongs\n9h26m\nTime\n63\nArtists\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSongs\n129\n123 – 129\n8:00:00 AM – 8:01:00 AM\nTime\n9h26m\n9h6m – 9h26m\n8:00:00 AM – 8:01:00 AM\nArtists\n63\n61 – 63\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "4fe0994956168fa3cbdac62df2da8a8ff79189b4bfa712871ed26083acc38850",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-en-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Xbox\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n52,300\nGamerscore\n642\nAchievements\n112\nGames\n3\nFriends online\nRecently played\nDeep Rally\n1 h\nWho is playing\nA\nAda\nOnline",
+      "sha256": "190f4e096ee4aeafb41de2bd6bf6320426667834a43fa9c9258a40bf7607f702",
+      "icon": "xbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "wgeasy-en-light.webp",
+      "size": [
+        664,
+        392
+      ],
+      "text": "Wg-Easy\n\nFixture data\n\n0\nConnected\n1\nEnabled\n2\nTotal\nWireGuard peer summary\nDevices\n2\nEnabled\n1\nPeers with recent handshake\n1\nReceived\n180 MB\nSent\n120 MB\nWireGuard peers\nDevice 1\nRecent handshake · 1/1/27, 11:59 AM · Enabled · 300 MB\nDevice 2\nDisabled · 0 B",
+      "sha256": "bbacf652991ac094494c7ea549d0533852bda6f3fcaffdc7da391f988f062fff",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-en-light.webp",
+      "size": [
+        664,
+        360
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates\nContainers\nContainer 1\nStatus: Running · Current: 1.2.0 · Candidate: 1.3.0 · Update type: Tag · Detected: 1/1/2027, 10:00:00 AM\nUpdate available\nContainer 2\nStatus: Running · Current: 2.1.0 · Candidate: 2.1.0\nNo update reported\nContainer 3\nStatus: Stopped · Current: 3.0.0\nUnknown",
+      "sha256": "f7705f9f9669478d2238defe1241db65cd1bbaee20478b6514bd6db8f6d12a11",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Zabbix\n\nFixture data\n\n2\nWarning\n2\nAverage\n1\nHigh\n0\nDisaster\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWarning\n2\n2 – 6\n8:00:00 AM – 8:01:00 AM\nDisaster\n0\n0 – 1\n8:00:00 AM – 8:01:00 AM\nHigh\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "10504c58bb835283871bd305182b7b1f35553da67c2448a47264260b1147ae76",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Xteve\n\nFixture data\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Streams\n37\n32 – 37\n8:00:00 AM – 8:01:00 AM\nAll Streams\n329\n324 – 329\n8:00:00 AM – 8:01:00 AM\nXEPG Channels\n276\n271 – 276\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "bd5e5dd5f51e6fc4c66c944c29ab81e880dbe1064c51850854a1a1021d863c86",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Your Spotify\n\nFixture data\n\n129\nSongs\n9h26m\nTime\n63\nArtists\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSongs\n129\n123 – 129\n8:00:00 AM – 8:01:00 AM\nTime\n9h26m\n9h6m – 9h26m\n8:00:00 AM – 8:01:00 AM\nArtists\n63\n61 – 63\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "941fff2673b1a3a42ca979d3664f8527f730929b206f0c72dfeab5b4c1ff3873",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-en-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Xbox\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n52,300\nGamerscore\n642\nAchievements\n112\nGames\n3\nFriends online\nRecently played\nDeep Rally\n1 h\nWho is playing\nA\nAda\nOnline",
+      "sha256": "0e3f9994dec1a267e5c5c1388e05c99efdc1785adf04a01935fae8da352b4b4a",
+      "icon": "xbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "wgeasy-pl-dark.webp",
+      "size": [
+        664,
+        392
+      ],
+      "text": "Wg-Easy\n\nDane testowe\n\n0\nPołączonych\n1\nWłączone\n2\nRazem\nPodsumowanie peerów WireGuard\nUrządzenia\n2\nWłączone\n1\nPeery z ostatnim uzgodnieniem\n1\nOdebrano\n180 MB\nWysłano\n120 MB\nPeery WireGuard\nUrządzenie 1\nNiedawne uzgodnienie · 1.01.2027, 11:59 · Włączony · 300 MB\nUrządzenie 2\nWyłączony · 0 B",
+      "sha256": "6b3d881a1038bd4385413efecb84164e883d902acb52d6a09ce850de3a18d469",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-pl-dark.webp",
+      "size": [
+        664,
+        343
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje\nKontenery\nKontener 1\nStan: Uruchomione · Obecna: 1.2.0 · Kandydat: 1.3.0 · Typ aktualizacji: Tag · Wykryto: 1.01.2027, 10:00:00\nDostępna aktualizacja\nKontener 2\nStan: Uruchomione · Obecna: 2.1.0 · Kandydat: 2.1.0\nNie zgłoszono aktualizacji\nKontener 3\nStan: Zatrzymane · Obecna: 3.0.0\nNieznane",
+      "sha256": "8d981fa23faf84a2a94eac6ab08a866a2d2dcbc6d001d7c437e219de7aff62a3",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Zabbix\n\nDane testowe\n\n2\nOstrzeżenie\n2\nŚrednia\n1\nWysokie\n0\nKatastrofa\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nOstrzeżenie\n2\n2 – 6\n08:00:00 – 08:01:00\nKatastrofa\n0\n0 – 1\n08:00:00 – 08:01:00\nWysokie\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "1d7d79351bab75d3cb3b23f22a2002afd18c02430b919c9b483b36c8cad19886",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Xteve\n\nDane testowe\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne strumienie\n37\n32 – 37\n08:00:00 – 08:01:00\nWszystkie strumienie\n329\n324 – 329\n08:00:00 – 08:01:00\nKanały XEPG\n276\n271 – 276\n08:00:00 – 08:01:00",
+      "sha256": "842993b7f2f08d489e669f535608137f7c7f8d38ef0c2751c2e6cacd5f7c75c7",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Your Spotify\n\nDane testowe\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPiosenki\n129\n123 – 129\n08:00:00 – 08:01:00\nCzas\n9g26m\n9g6m – 9g26m\n08:00:00 – 08:01:00\nWykonawcy\n63\n61 – 63\n08:00:00 – 08:01:00",
+      "sha256": "e9aa663f19e431e11874fcceb89acddf7fe81af27fc494c3e4e557d54735eeec",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-pl-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Xbox\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n52 300\nGamerscore\n642\nOsiągnięcia\n112\nGry\n3\nZnajomi online\nOstatnio grane\nDeep Rally\n1 godz.\nKto teraz gra\nA\nAda\nDostępny",
+      "sha256": "4708b7ebb90e7ef040f92e66479947a2bb454bfd67b11b3bf1fd036b5a867be6",
+      "icon": "xbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "wgeasy-pl-light.webp",
+      "size": [
+        664,
+        392
+      ],
+      "text": "Wg-Easy\n\nDane testowe\n\n0\nPołączonych\n1\nWłączone\n2\nRazem\nPodsumowanie peerów WireGuard\nUrządzenia\n2\nWłączone\n1\nPeery z ostatnim uzgodnieniem\n1\nOdebrano\n180 MB\nWysłano\n120 MB\nPeery WireGuard\nUrządzenie 1\nNiedawne uzgodnienie · 1.01.2027, 11:59 · Włączony · 300 MB\nUrządzenie 2\nWyłączony · 0 B",
+      "sha256": "e219fb76318ff73a279c187808135e9f1a8679384a87a81ca12aa7380656959b",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-pl-light.webp",
+      "size": [
+        664,
+        343
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje\nKontenery\nKontener 1\nStan: Uruchomione · Obecna: 1.2.0 · Kandydat: 1.3.0 · Typ aktualizacji: Tag · Wykryto: 1.01.2027, 10:00:00\nDostępna aktualizacja\nKontener 2\nStan: Uruchomione · Obecna: 2.1.0 · Kandydat: 2.1.0\nNie zgłoszono aktualizacji\nKontener 3\nStan: Zatrzymane · Obecna: 3.0.0\nNieznane",
+      "sha256": "32d037ccaf18caaa6a8b33e3469bc7e679c452332ecdc76413ea64d59e6e5f65",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Zabbix\n\nDane testowe\n\n2\nOstrzeżenie\n2\nŚrednia\n1\nWysokie\n0\nKatastrofa\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nOstrzeżenie\n2\n2 – 6\n08:00:00 – 08:01:00\nKatastrofa\n0\n0 – 1\n08:00:00 – 08:01:00\nWysokie\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "d4ec8756cf7aeea79708c617e9525c1691ceb38f831e577e0bd951d5a2ee8178",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Xteve\n\nDane testowe\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne strumienie\n37\n32 – 37\n08:00:00 – 08:01:00\nWszystkie strumienie\n329\n324 – 329\n08:00:00 – 08:01:00\nKanały XEPG\n276\n271 – 276\n08:00:00 – 08:01:00",
+      "sha256": "50c455e6113afc6459c701f6ef6eb47599031101d39dbb3e45a15361cd4004eb",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Your Spotify\n\nDane testowe\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPiosenki\n129\n123 – 129\n08:00:00 – 08:01:00\nCzas\n9g26m\n9g6m – 9g26m\n08:00:00 – 08:01:00\nWykonawcy\n63\n61 – 63\n08:00:00 – 08:01:00",
+      "sha256": "48da5388ec8b3364ff063d709ade6395d8b91d183c4685c6c9536565ee312214",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-pl-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Xbox\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n52 300\nGamerscore\n642\nOsiągnięcia\n112\nGry\n3\nZnajomi online\nOstatnio grane\nDeep Rally\n1 godz.\nKto teraz gra\nA\nAda\nDostępny",
+      "sha256": "796ea7550d3775661fe0532497526bb1f332c28694e8de9db23a4328a7d98ded",
+      "icon": "xbox",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Wg-Easy",
+      "clientv2"
+    ],
+    [
+      "Wg-Easy",
+      "extended"
+    ],
+    [
+      "What's Up Docker",
+      "containers"
+    ],
+    [
+      "What's Up Docker",
+      "extended"
+    ],
+    [
+      "Xbox",
+      "summary"
+    ],
+    [
+      "Xteve",
+      ""
+    ],
+    [
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "Zabbix",
+      "trigger"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}
