@@ -1,0 +1,1039 @@
+{
+  "captures": [
+    {
+      "file": "backrest-en-dark.webp",
+      "size": [
+        664,
+        518
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added\nBackup jobs\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 3 GB\nArchive\nErrors\nLast: 12/31/26, 10:00 PM\nPhotos\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 11 GB\nDatastores\nRepository 1\nSnapshots: 87\nProtected bytes: 432 GB\nRecent operations\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · 2m4s",
+      "sha256": "2a77330beb7d7f482fddf3e050ec3831b0dc160d48f7e017745d924b934805d3",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-en-dark.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Adguard Home\n\nFixture data\n\n18,214\nQueries\n3,824\nBlocked\n16\nFiltered\n4.2 ms\nLatency\nFiltering statistics\nBlocked by filters\n3824\nSafe browsing\n12\nSafe search\n0\nParental protection\n4\nTop clients (anonymous)\nClient 1\n5214\nClient 2\n4200\nClient 3\n3130\nDNS queries / blocked by period\nTotal DNS queries\n18214\nPeriod 1\n840 / 184\nPeriod 2\n920 / 200\nPeriod 3\n1010 / 220",
+      "sha256": "729dfc8fe7d20056170fd7445f91b597d5dbabd814b52f3e9ddae1fb2e3341d3",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-en-dark.webp",
+      "size": [
+        664,
+        394
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSystems\n2 / 3\nUp\nHosts\nDemo host A\nCPU: 22% · Memory: 48% · Disk: 61% · Temperature: 49 °C · Network: 230 kB/s · Load average: 0.6 / 0.8 / 1.1 · Uptime: 20d · Services: 11 / 12 · Updates: 3\nOnline\nDemo host B\nCPU: 0% · Memory: 25% · Disk: 43% · Temperature: 35 °C · Uptime: 1d\nOnline\nDemo host C\nOffline",
+      "sha256": "ef4c2c5000a87e45cadb79eaec42d1fb5ddcf9820997d8a510cce1f59003d17b",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-en-dark.webp",
+      "size": [
+        664,
+        411
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nService issues\n1\nHost issues\nHosts\nDemo host A\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample reachable\nOnline\nDemo host B\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample unreachable\nOffline\nServices\nDemo host A · Filesystem\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample OK\nHealthy\nDemo host A · Memory\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample warning\nWarning",
+      "sha256": "21aa242fc03e23c3d564742f4f318e64e09569062f0c4d9d3e804e83bb435eff",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-en-dark.webp",
+      "size": [
+        664,
+        250
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests\nReverse proxy backends\nBackend 1\nActive requests: 15 · Remembered failures: 0\nBackend 2\nActive requests: 8 · Remembered failures: 2\nBackend 3\nActive requests: 3 · Remembered failures: 0",
+      "sha256": "ec5ae5102f5741551f78bb67823b146ce76e26487422902da82a93585a859da8",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-en-dark.webp",
+      "size": [
+        664,
+        324
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUsers\n48\nLogins (24h)\n2\nFailed Logins (24h)\n31\nAuths (24h)\nIdentity service counts\nApplications\n12\nGroups\n4\nOutposts\n2\nOutpost details\nOutpost 1\nPROXY · Providers: 6\nOutpost 2\nLDAP · Providers: 1",
+      "sha256": "77d9f053a26a8a49a1fb40ee51b51b9a9554068e17adafd8dfbe8680a240692e",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-en-dark.webp",
+      "size": [
+        664,
+        281
+      ],
+      "text": "APC UPS Monitoring\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left\nUPS readings\nUPS readings\nBattery charge: 100% · Load: 24% · Remaining runtime: 32m · Input voltage: 231 V · Output voltage: 230 V · Battery voltage: 13.6 V · Frequency: 50 Hz · Temperature: 26 °C · Rated power: 600 W · Time on battery:\nOnline",
+      "sha256": "371c17c2a66809a2064e306a3e72eba57d0c68585bd608ace7af96d54b935f12",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-en-dark.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPodcasts\n1d\nDuration\n84\nBooks\n11d16h\nDuration\nLibrary overview\nLibraries\n2\nAudio tracks\n248\nSize\n17 GB\nDuration\n12d16h\nItems\n100",
+      "sha256": "5cde0343215b2bc6685fd94c893701f45c9e06ebfe1b0e46b8d5b69fe5d01d5e",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-en-dark.webp",
+      "size": [
+        664,
+        514
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMissing Episodes\n2\nMissing Movies\nMissing Episodes\nDemo series · 1x2 · Sample episode\nSubtitle languages: en, pl\nDemo series · 1x3 · Sample episode\nSubtitle languages: pl\nDemo series B · 1x1 · Sample episode\nSubtitle languages: en\nMissing Movies\nDemo feature A\nSubtitle languages: en\nDemo feature B\nSubtitle languages: pl\nEpisode subtitle history\nDemo series · 1x1 · Sample episode\nSubtitle languages: en · Subtitle provider: Demo provider · Subtitle score: 96% · Subtitle event time: 2027-01-01\nMovie subtitle history\nDemo feature C\nSubtitle languages: pl · Subtitle provider: Demo provider · Subtitle score: 98% · Subtitle event time: 2027-01-01",
+      "sha256": "0cd88ea91ea1d477396c3a61c698320d1c91c1e01924ec12621a481e9d0cb55c",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Azure DevOps\n\nFixture data\n\nSucceeded\nResult\n5\nTotal PRs\n3\nMy PRs\n3\nApproved\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTotal PRs\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM\nMy PRs\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM\nApproved\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "291bf1a8aa07671fca1c7c8f4470f100a26065e5bfe6a331a751c1f77027f527",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Calibre-web\n\nFixture data\n\n1,218\nBooks\n308\nAuthors\n15\nCategories\n41\nSeries\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nBooks\n1,218\n1,212 – 1,218\n8:00:00 AM – 8:01:00 AM\nAuthors\n308\n306 – 308\n8:00:00 AM – 8:01:00 AM\nSeries\n41\n39 – 41\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "db734e324de3c960c3fc2f7fd9833489b2d89663e8556b7dc12e5f30d955331e",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Channels DVR Server\n\nFixture data\n\n64\nShows\n328\nRecordings\n6\nScheduled\n15\nPasses\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nShows\n64\n62 – 64\n8:00:00 AM – 8:01:00 AM\nRecordings\n328\n323 – 328\n8:00:00 AM – 8:01:00 AM\nScheduled\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "2e8d806c7930c310523ea33c30755fd298bcac1e571703e87a70979135a684d6",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Booklore\n\nFixture data\n\n5\nLibraries\n1,510\nBooks\n5\nReading\n127\nFinished\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLibraries\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM\nBooks\n1,510\n1,431 – 1,510\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "70452fead69750bf2384d037d351971e998086875faeff33d531df45f8721496",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-en-dark.webp",
+      "size": [
+        664,
+        442
+      ],
+      "text": "Changedetection.io\n\nFixture data\n\n4\nDiffs Detected\n12\nTotal Observed\nAggregate details\n11\nActive watches\n1\nPaused watches\n0\nWatches with errors\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDiffs Detected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTotal Observed\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "49c3e84e38e14f245340ff094a3d7888ddb4d21a591827ffd50307e65e658816",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Arcane\n\nFixture data\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n22\n19 – 22\n8:00:00 AM – 8:01:00 AM\nStopped\n0\n0 – 3\n8:00:00 AM – 8:01:00 AM\nImage Updates\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "6eefd171a456b8a340ad9fb638ec705525c349f12470d4d902d8631b2e2ba05b",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ArgoCD\n\nFixture data\n\n8\nApps\n7\nSynced\n1\nOut Of Sync\n8\nHealthy\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSynced\n7\n4 – 7\n8:00:00 AM – 8:01:00 AM\nOut Of Sync\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM\nHealthy\n8\n5 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "20cfd6a0ed89b0f253a1e923f5792af29603200182d61d358e8dd1cef8190c34",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "BookOrbit\n\nFixture data\n\n1,285\nBooks\n578\nAuthors\n134\nSeries\n6.2 GiB\nStorage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nBooks\n1,285\n1,250 – 1,285\n8:00:00 AM – 8:01:00 AM\nAuthors\n578\n560 – 578\n8:00:00 AM – 8:01:00 AM\nStorage\n6.24 GiB\n5.77 GiB – 6.24 GiB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "809829a1c3a50291a99b37c3a23c4989d00c74c5ff039dc7e2c4f4eaebdcfc0b",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    },
+    {
+      "file": "atsumeru-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Atsumeru\n\nFixture data\n\n74\nSeries\n148\nArchives\n1,248\nChapters\n12\nCategories\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSeries\n74\n72 – 74\n8:00:00 AM – 8:01:00 AM\nChapters\n1,248\n1,240 – 1,248\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "6a3d40459abbabab093427d1eaf7e6a5340b8620b5c86f9d57bf2c5377b02e9c",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Autobrr\n\nFixture data\n\n148\nApproved\n27\nRejected\n8\nFilters\n4\nIndexers\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nApproved\n148\n142 – 148\n8:00:00 AM – 8:01:00 AM\nRejected\n27\n25 – 27\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "975cdb05d908a742cd0782471ab9f41291b7e46f67b763b1cb6af599c3153af0",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-en-dark.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Battle.net\n\nFixture data\n\nP\nPlayerOne\nLast played 22 hours ago\n812\nParagon\n50,123\nElites killed\n421,345\nMonsters killed\n3\nHeroes\nHeroes\nHero\nBarbarian\nlevel 70",
+      "sha256": "35c1aff114d8abcb766b0d4da621cb14bd85e45ebaf61d9193969d46f6132b85",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "backrest-en-light.webp",
+      "size": [
+        664,
+        518
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added\nBackup jobs\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 3 GB\nArchive\nErrors\nLast: 12/31/26, 10:00 PM\nPhotos\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 11 GB\nDatastores\nRepository 1\nSnapshots: 87\nProtected bytes: 432 GB\nRecent operations\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · 2m4s",
+      "sha256": "3526fe182f2ba3e67415972750898f7563632b0c82c6ea3571fc1ac95c54d69b",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-en-light.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Adguard Home\n\nFixture data\n\n18,214\nQueries\n3,824\nBlocked\n16\nFiltered\n4.2 ms\nLatency\nFiltering statistics\nBlocked by filters\n3824\nSafe browsing\n12\nSafe search\n0\nParental protection\n4\nTop clients (anonymous)\nClient 1\n5214\nClient 2\n4200\nClient 3\n3130\nDNS queries / blocked by period\nTotal DNS queries\n18214\nPeriod 1\n840 / 184\nPeriod 2\n920 / 200\nPeriod 3\n1010 / 220",
+      "sha256": "ba04141e45fc2785d84190d8afec92b740c574bf390d65ebab3706acb98a1ed7",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-en-light.webp",
+      "size": [
+        664,
+        394
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSystems\n2 / 3\nUp\nHosts\nDemo host A\nCPU: 22% · Memory: 48% · Disk: 61% · Temperature: 49 °C · Network: 230 kB/s · Load average: 0.6 / 0.8 / 1.1 · Uptime: 20d · Services: 11 / 12 · Updates: 3\nOnline\nDemo host B\nCPU: 0% · Memory: 25% · Disk: 43% · Temperature: 35 °C · Uptime: 1d\nOnline\nDemo host C\nOffline",
+      "sha256": "ae817c64823d509c2e435913893e492eb3344d6f79d1f8076774ebc7633215e3",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-en-light.webp",
+      "size": [
+        664,
+        411
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nService issues\n1\nHost issues\nHosts\nDemo host A\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample reachable\nOnline\nDemo host B\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample unreachable\nOffline\nServices\nDemo host A · Filesystem\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample OK\nHealthy\nDemo host A · Memory\nLast check: 1/1/2027, 8:00:00 AM · Check output: Sample warning\nWarning",
+      "sha256": "bfed8bef143d25c08e2136b3e1c80072b639f91f24000cdbe32dbd4babf78d16",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-en-light.webp",
+      "size": [
+        664,
+        250
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests\nReverse proxy backends\nBackend 1\nActive requests: 15 · Remembered failures: 0\nBackend 2\nActive requests: 8 · Remembered failures: 2\nBackend 3\nActive requests: 3 · Remembered failures: 0",
+      "sha256": "56765e54fb42e9db91520162d46147766da90ddbe2b6e57c91665d9fdb5a51f3",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-en-light.webp",
+      "size": [
+        664,
+        324
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUsers\n48\nLogins (24h)\n2\nFailed Logins (24h)\n31\nAuths (24h)\nIdentity service counts\nApplications\n12\nGroups\n4\nOutposts\n2\nOutpost details\nOutpost 1\nPROXY · Providers: 6\nOutpost 2\nLDAP · Providers: 1",
+      "sha256": "984ba4bb2bb5bb6d8ea32654c1c6a0738595da47089b9a8fb9f3cd4c3eea1243",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-en-light.webp",
+      "size": [
+        664,
+        281
+      ],
+      "text": "APC UPS Monitoring\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left\nUPS readings\nUPS readings\nBattery charge: 100% · Load: 24% · Remaining runtime: 32m · Input voltage: 231 V · Output voltage: 230 V · Battery voltage: 13.6 V · Frequency: 50 Hz · Temperature: 26 °C · Rated power: 600 W · Time on battery:\nOnline",
+      "sha256": "a47cd37c48073a4f4538465182cd98103a329ebd5667fb5dcb8a788fb3729d68",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-en-light.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPodcasts\n1d\nDuration\n84\nBooks\n11d16h\nDuration\nLibrary overview\nLibraries\n2\nAudio tracks\n248\nSize\n17 GB\nDuration\n12d16h\nItems\n100",
+      "sha256": "1d57f69c78b152efdfa012ee3b8df58ba99aa2a236016086ce1ec9c6d8c8e53e",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-en-light.webp",
+      "size": [
+        664,
+        514
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMissing Episodes\n2\nMissing Movies\nMissing Episodes\nDemo series · 1x2 · Sample episode\nSubtitle languages: en, pl\nDemo series · 1x3 · Sample episode\nSubtitle languages: pl\nDemo series B · 1x1 · Sample episode\nSubtitle languages: en\nMissing Movies\nDemo feature A\nSubtitle languages: en\nDemo feature B\nSubtitle languages: pl\nEpisode subtitle history\nDemo series · 1x1 · Sample episode\nSubtitle languages: en · Subtitle provider: Demo provider · Subtitle score: 96% · Subtitle event time: 2027-01-01\nMovie subtitle history\nDemo feature C\nSubtitle languages: pl · Subtitle provider: Demo provider · Subtitle score: 98% · Subtitle event time: 2027-01-01",
+      "sha256": "6285933c59d4f9ebe0e94340f38a31c030080dd9912542baa7ce64f6e0bf7a47",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Azure DevOps\n\nFixture data\n\nSucceeded\nResult\n5\nTotal PRs\n3\nMy PRs\n3\nApproved\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTotal PRs\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM\nMy PRs\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM\nApproved\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "cd9388992e9894d048ff9e67adfe23cdefd56b2aefa59ac22e31ab1e462b3af2",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Calibre-web\n\nFixture data\n\n1,218\nBooks\n308\nAuthors\n15\nCategories\n41\nSeries\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nBooks\n1,218\n1,212 – 1,218\n8:00:00 AM – 8:01:00 AM\nAuthors\n308\n306 – 308\n8:00:00 AM – 8:01:00 AM\nSeries\n41\n39 – 41\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0f145927b4c7d1ef845ed142e700ac767802665006d45f7383e0eea5646d842c",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Channels DVR Server\n\nFixture data\n\n64\nShows\n328\nRecordings\n6\nScheduled\n15\nPasses\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nShows\n64\n62 – 64\n8:00:00 AM – 8:01:00 AM\nRecordings\n328\n323 – 328\n8:00:00 AM – 8:01:00 AM\nScheduled\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "2111b606580cb035b1d398c8ae53e72b2094affddbe9ee335cc5160dd998f95e",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Booklore\n\nFixture data\n\n5\nLibraries\n1,510\nBooks\n5\nReading\n127\nFinished\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLibraries\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM\nBooks\n1,510\n1,431 – 1,510\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "71d3d47b9337063a39078e78ea7ea56469d16f6cbdd44fe29079484454e2ea97",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-en-light.webp",
+      "size": [
+        664,
+        442
+      ],
+      "text": "Changedetection.io\n\nFixture data\n\n4\nDiffs Detected\n12\nTotal Observed\nAggregate details\n11\nActive watches\n1\nPaused watches\n0\nWatches with errors\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDiffs Detected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTotal Observed\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "db5d7e95c359807385f05100de00f845fb2edd06d9f1c873fd7a3f68af63112a",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Arcane\n\nFixture data\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n22\n19 – 22\n8:00:00 AM – 8:01:00 AM\nStopped\n0\n0 – 3\n8:00:00 AM – 8:01:00 AM\nImage Updates\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "47fd78b2088feeccf1bf41fd3b36ea231f2559aef03ec87d29474fc06fb0cff3",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ArgoCD\n\nFixture data\n\n8\nApps\n7\nSynced\n1\nOut Of Sync\n8\nHealthy\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSynced\n7\n4 – 7\n8:00:00 AM – 8:01:00 AM\nOut Of Sync\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM\nHealthy\n8\n5 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "4fcf7f95acd1479f18eadf19d92301e261f88b5cb55ce003773164ffb90e64d5",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "BookOrbit\n\nFixture data\n\n1,285\nBooks\n578\nAuthors\n134\nSeries\n6.2 GiB\nStorage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nBooks\n1,285\n1,250 – 1,285\n8:00:00 AM – 8:01:00 AM\nAuthors\n578\n560 – 578\n8:00:00 AM – 8:01:00 AM\nStorage\n6.24 GiB\n5.77 GiB – 6.24 GiB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "395cd8fbddaef3f3a875ac1c99b56427fb2fc7a8960a40b2439bd6f1acadb552",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    },
+    {
+      "file": "atsumeru-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Atsumeru\n\nFixture data\n\n74\nSeries\n148\nArchives\n1,248\nChapters\n12\nCategories\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSeries\n74\n72 – 74\n8:00:00 AM – 8:01:00 AM\nChapters\n1,248\n1,240 – 1,248\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "9b022acfe0d8a3ea091c5d7185b326dc6a852ca80ea0a75a1a86a23be1953ad1",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Autobrr\n\nFixture data\n\n148\nApproved\n27\nRejected\n8\nFilters\n4\nIndexers\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nApproved\n148\n142 – 148\n8:00:00 AM – 8:01:00 AM\nRejected\n27\n25 – 27\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e510cd23e4fb9977a2c0d8468d0cd5a44a5f64016df5d55f586c11be76a370c8",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-en-light.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Battle.net\n\nFixture data\n\nP\nPlayerOne\nLast played 22 hours ago\n812\nParagon\n50,123\nElites killed\n421,345\nMonsters killed\n3\nHeroes\nHeroes\nHero\nBarbarian\nlevel 70",
+      "sha256": "852923f223ab7a4c5c09b97d236daaf5147866d7492196f6ccd2bdf0adcaf3a5",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "backrest-pl-dark.webp",
+      "size": [
+        664,
+        551
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty\nZadania kopii\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 3 GB\nArchive\nBłędy\nOstatnia: 31.12.2026, 22:00\nPhotos\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 11 GB\nMagazyny\nRepository 1\nMigawki: 87\nChronione dane: 432 GB\nOstatnie operacje\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · 2m4s",
+      "sha256": "95f3078b29359d16f1f599d38730eebbeae9e81cabf0f85f93a893248fc8e17e",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-pl-dark.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Adguard Home\n\nDane testowe\n\n18 214\nZapytania\n3824\nZablokowane\n16\nPrzefiltrowane\n4,2 ms\nOpóźnienia\nStatystyki filtrowania\nZablokowane przez filtry\n3824\nBezpieczne przeglądanie\n12\nBezpieczne wyszukiwanie\n0\nOchrona rodzicielska\n4\nNajaktywniejsi klienci (anonimowo)\nKlient 1\n5214\nKlient 2\n4200\nKlient 3\n3130\nZapytania DNS / zablokowane w okresie\nŁączna liczba zapytań DNS\n18214\nOkres 1\n840 / 184\nOkres 2\n920 / 200\nOkres 3\n1010 / 220",
+      "sha256": "270bf771b3852ee1c88328d3a4a42e32e32b0a928ac91ad84c85cd5b9e2ae684",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-pl-dark.webp",
+      "size": [
+        664,
+        395
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSystemy\n2 / 3\nDziała\nHosty\nDemo host A\nCPU: 22% · Pamięć: 48% · Dysk: 61% · Temperatura: 49 °C · Sieć: 230 kB/s · Średnie obciążenie: 0,6 / 0,8 / 1,1 · Czas działania: 20d · Usługi: 11 / 12 · Aktualizacje: 3\nDostępny\nDemo host B\nCPU: 0% · Pamięć: 25% · Dysk: 43% · Temperatura: 35 °C · Czas działania: 1d\nDostępny\nDemo host C\nNiedostępny",
+      "sha256": "76e2d7ce48e510bb4825609fe13721673b3a5693106312077736f861f79b5624",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-pl-dark.webp",
+      "size": [
+        664,
+        446
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nProblem z usługą\n1\nProblemy hosta\nHosty\nDemo host A\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample reachable\nDostępny\nDemo host B\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample unreachable\nNiedostępny\nUsługi\nDemo host A · Filesystem\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample OK\nPrawidłowy\nDemo host A · Memory\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample warning\nOstrzeżenie",
+      "sha256": "465dfd818b5b198d76fa89e30d78462934f05f50eefcfc5e86305af77d23c43f",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-pl-dark.webp",
+      "size": [
+        664,
+        250
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania\nSerwery zaplecza proxy\nSerwer zaplecza 1\nAktywne żądania: 15 · Zapamiętane błędy: 0\nSerwer zaplecza 2\nAktywne żądania: 8 · Zapamiętane błędy: 2\nSerwer zaplecza 3\nAktywne żądania: 3 · Zapamiętane błędy: 0",
+      "sha256": "ed1a56f8be301493ecf9b8b31dc4fb39cacd31ab993cdbad63c16a9ec9bfef6c",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-pl-dark.webp",
+      "size": [
+        664,
+        323
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUżytkownicy\n48\nLogowania (24h)\n2\nNieudane logowania (24h)\n31\nUwierzytelnienia (24h)\nLiczniki usługi tożsamości\nAplikacje\n12\nGrupy\n4\nOutposty\n2\nSzczegóły outpostów\nOutpost 1\nPROXY · Dostawcy: 6\nOutpost 2\nLDAP · Dostawcy: 1",
+      "sha256": "5003d24f9ab8ce3592170170abb6d95df4028002010fdef997845ea0e8a01e75",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-pl-dark.webp",
+      "size": [
+        664,
+        298
+      ],
+      "text": "APC UPS Monitoring\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas\nOdczyty UPS\nOdczyty UPS\nNaładowanie akumulatora: 100% · Obciążenie: 24% · Pozostały czas pracy: 32m · Napięcie wejściowe: 231 V · Napięcie wyjściowe: 230 V · Napięcie akumulatora: 13,6 V · Częstotliwość: 50 Hz · Temperatura: 26 °C · Moc znamionowa: 600 W · Czas na akumulatorze:\nDostępny",
+      "sha256": "31afd62b7cc1845bd933a68ad9c3442ab899cf7df686e130b020723f1ad7a3ad",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-pl-dark.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPodcasty\n1d\nCzas podcastów\n84\nKsiążki\n11d16g\nCzas książek\nPrzegląd biblioteki\nBiblioteki\n2\nŚcieżki audio\n248\nRozmiar\n17 GB\nCzas trwania\n12d16g\nPozycje\n100",
+      "sha256": "5168030a7b69f436cf624a9409cb53e568d66c0ad843c307a6e27aea9c48ffc0",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-pl-dark.webp",
+      "size": [
+        664,
+        515
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBrakujące odcinki\n2\nBrakujące filmy\nBrakujące odcinki\nDemo series · 1x2 · Sample episode\nJęzyki napisów: en, pl\nDemo series · 1x3 · Sample episode\nJęzyki napisów: pl\nDemo series B · 1x1 · Sample episode\nJęzyki napisów: en\nBrakujące filmy\nDemo feature A\nJęzyki napisów: en\nDemo feature B\nJęzyki napisów: pl\nHistoria napisów do odcinków\nDemo series · 1x1 · Sample episode\nJęzyki napisów: en · Dostawca napisów: Demo provider · Ocena napisów: 96% · Czas zdarzenia napisów: 2027-01-01\nHistoria napisów do filmów\nDemo feature C\nJęzyki napisów: pl · Dostawca napisów: Demo provider · Ocena napisów: 98% · Czas zdarzenia napisów: 2027-01-01",
+      "sha256": "249c9f22439e20f78701387450a9ba5c2444a95684f6e83336ea521cada5a25f",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Azure DevOps\n\nDane testowe\n\nUkończono\nWynik\n5\nŁącznie PRs\n3\nMoje PRs\n3\nZaakceptowane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nŁącznie PRs\n5\n3 – 5\n08:00:00 – 08:01:00\nMoje PRs\n3\n1 – 3\n08:00:00 – 08:01:00\nZaakceptowane\n3\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "c12684eff2d08881bb3927e91bf61cd1d28cd28810307f62cf8772a365107b9b",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Calibre-web\n\nDane testowe\n\n1218\nKsiążki\n308\nAutorzy\n15\nKategorie\n41\nSerie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nKsiążki\n1218\n1212 – 1218\n08:00:00 – 08:01:00\nAutorzy\n308\n306 – 308\n08:00:00 – 08:01:00\nSerie\n41\n39 – 41\n08:00:00 – 08:01:00",
+      "sha256": "5b7de128cdc013f01054295ed16777c4db4e5b36efd77bdbe378da3b838cddc4",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Channels DVR Server\n\nDane testowe\n\n64\nSeriale\n328\nNagrania\n6\nW kolejce\n15\nPrzebiegi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSeriale\n64\n62 – 64\n08:00:00 – 08:01:00\nNagrania\n328\n323 – 328\n08:00:00 – 08:01:00\nW kolejce\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "sha256": "082ac119ec2241a981e2d712db9d3a48dd20f85a84b0415d1b0800826d75e9bc",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Booklore\n\nDane testowe\n\n5\nBiblioteki\n1510\nKsiążki\n5\nCzytane\n127\nSkończone\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nBiblioteki\n5\n3 – 5\n08:00:00 – 08:01:00\nKsiążki\n1510\n1431 – 1510\n08:00:00 – 08:01:00",
+      "sha256": "8052418d240a23f374c60c792b7052deb3cfcf7161d4cf3c4953d5926302fed1",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-pl-dark.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Changedetection.io\n\nDane testowe\n\n4\nWykrytych różnic\n12\nŁącznie obserwowanych\nSzczegóły zbiorcze\n11\nAktywne obserwacje\n1\nWstrzymane obserwacje\n0\nObserwacje z błędami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWykrytych różnic\n4\n2 – 4\n08:00:00 – 08:01:00\nŁącznie obserwowanych\n12\n8 – 12\n08:00:00 – 08:01:00",
+      "sha256": "ae55d520f5df49cb53ae096d749170706061fbf9631c92d248d4a8dabdc8bfb6",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Arcane\n\nDane testowe\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n22\n19 – 22\n08:00:00 – 08:01:00\nZatrzymane\n0\n0 – 3\n08:00:00 – 08:01:00\nAktualizacje obrazów\n1\n1 – 4\n08:00:00 – 08:01:00",
+      "sha256": "bd5a5f13fd0bf0641a29fc302fdfe0d160f87a61967a7e6ac13e083d2f7ab57c",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ArgoCD\n\nDane testowe\n\n8\nAplikacje\n7\nSynchronizowane\n1\nBez synchronizacji\n8\nZdrowe\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSynchronizowane\n7\n4 – 7\n08:00:00 – 08:01:00\nBez synchronizacji\n1\n1 – 4\n08:00:00 – 08:01:00\nZdrowe\n8\n5 – 8\n08:00:00 – 08:01:00",
+      "sha256": "f19d6ddbd2ec2e72e8cc4be0ac5c6c55179cc02e57e1b2710a97f974f9ae3a18",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "BookOrbit\n\nDane testowe\n\n1285\nKsiążki\n578\nAutorzy\n134\nSerie\n6,2 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nKsiążki\n1285\n1250 – 1285\n08:00:00 – 08:01:00\nAutorzy\n578\n560 – 578\n08:00:00 – 08:01:00\nPamięć\n6,24 GiB\n5,77 GiB – 6,24 GiB\n08:00:00 – 08:01:00",
+      "sha256": "4f46de82836b7055f2e79ccfa6498ac4891c6b4298c6f56551f09b639223f324",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    },
+    {
+      "file": "atsumeru-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Atsumeru\n\nDane testowe\n\n74\nSerie\n148\nArchiwa\n1248\nRozdziały\n12\nKategorie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSerie\n74\n72 – 74\n08:00:00 – 08:01:00\nRozdziały\n1248\n1240 – 1248\n08:00:00 – 08:01:00",
+      "sha256": "05a38a0a7c6b477d2a498ae2ccb2ee406a57b85ffa4ecac2141ba741a1008632",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Autobrr\n\nDane testowe\n\n148\nZaakceptowane\n27\nOdrzucone\n8\nFiltry\n4\nIndeksery\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZaakceptowane\n148\n142 – 148\n08:00:00 – 08:01:00\nOdrzucone\n27\n25 – 27\n08:00:00 – 08:01:00",
+      "sha256": "0864df941c724c9291a9c1825218d931f88357e07a6cff2a703cf0a51c6be996",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-pl-dark.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Battle.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia gra 22 godziny temu\n812\nParagon\n50 123\nZabite elity\n421 345\nZabite potwory\n3\nBohaterowie\nBohaterowie\nHero\nBarbarzyńca\npoziom 70",
+      "sha256": "db48b78b612c95507b37f886ed1bfb619dc53a8657d435c999b58f628dc32d66",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "backrest-pl-light.webp",
+      "size": [
+        664,
+        551
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty\nZadania kopii\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 3 GB\nArchive\nBłędy\nOstatnia: 31.12.2026, 22:00\nPhotos\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 11 GB\nMagazyny\nRepository 1\nMigawki: 87\nChronione dane: 432 GB\nOstatnie operacje\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · 2m4s",
+      "sha256": "7c7753fd42762c4afe3cdc0e159f5faaecdd8a6dbb2cec2c34e48e823db5c12a",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "adguard-pl-light.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Adguard Home\n\nDane testowe\n\n18 214\nZapytania\n3824\nZablokowane\n16\nPrzefiltrowane\n4,2 ms\nOpóźnienia\nStatystyki filtrowania\nZablokowane przez filtry\n3824\nBezpieczne przeglądanie\n12\nBezpieczne wyszukiwanie\n0\nOchrona rodzicielska\n4\nNajaktywniejsi klienci (anonimowo)\nKlient 1\n5214\nKlient 2\n4200\nKlient 3\n3130\nZapytania DNS / zablokowane w okresie\nŁączna liczba zapytań DNS\n18214\nOkres 1\n840 / 184\nOkres 2\n920 / 200\nOkres 3\n1010 / 220",
+      "sha256": "d6d54f2a5a89504dea08667a9446010871d7d876c7149206abc3d41cfc2f3922",
+      "icon": "adguard-home",
+      "extendedSupported": true
+    },
+    {
+      "file": "beszel-pl-light.webp",
+      "size": [
+        664,
+        395
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSystemy\n2 / 3\nDziała\nHosty\nDemo host A\nCPU: 22% · Pamięć: 48% · Dysk: 61% · Temperatura: 49 °C · Sieć: 230 kB/s · Średnie obciążenie: 0,6 / 0,8 / 1,1 · Czas działania: 20d · Usługi: 11 / 12 · Aktualizacje: 3\nDostępny\nDemo host B\nCPU: 0% · Pamięć: 25% · Dysk: 43% · Temperatura: 35 °C · Czas działania: 1d\nDostępny\nDemo host C\nNiedostępny",
+      "sha256": "9c6896808b2c290622fff6fe7da7e2fbefcef845af40c91967eb839744a8b94b",
+      "icon": "beszel",
+      "extendedSupported": true
+    },
+    {
+      "file": "checkmk-pl-light.webp",
+      "size": [
+        664,
+        446
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nProblem z usługą\n1\nProblemy hosta\nHosty\nDemo host A\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample reachable\nDostępny\nDemo host B\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample unreachable\nNiedostępny\nUsługi\nDemo host A · Filesystem\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample OK\nPrawidłowy\nDemo host A · Memory\nOstatni pomiar: 1.01.2027, 08:00:00 · Wynik sprawdzenia: Sample warning\nOstrzeżenie",
+      "sha256": "2c96976f28091de481b19cb4f480b9fd52201965ae2885f0d231dc265cf13f7f",
+      "icon": "checkmk",
+      "extendedSupported": true
+    },
+    {
+      "file": "caddy-pl-light.webp",
+      "size": [
+        664,
+        250
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania\nSerwery zaplecza proxy\nSerwer zaplecza 1\nAktywne żądania: 15 · Zapamiętane błędy: 0\nSerwer zaplecza 2\nAktywne żądania: 8 · Zapamiętane błędy: 2\nSerwer zaplecza 3\nAktywne żądania: 3 · Zapamiętane błędy: 0",
+      "sha256": "d1017e5682dba922a923a0f1f772c4a0b799470ac80a7b30c28e4bfbd2ee4d40",
+      "icon": "caddy",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-pl-light.webp",
+      "size": [
+        664,
+        323
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUżytkownicy\n48\nLogowania (24h)\n2\nNieudane logowania (24h)\n31\nUwierzytelnienia (24h)\nLiczniki usługi tożsamości\nAplikacje\n12\nGrupy\n4\nOutposty\n2\nSzczegóły outpostów\nOutpost 1\nPROXY · Dostawcy: 6\nOutpost 2\nLDAP · Dostawcy: 1",
+      "sha256": "bd992a58a471fb0c506211d1438b7eaf094784d4abde390c45d452347ced5c45",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-pl-light.webp",
+      "size": [
+        664,
+        298
+      ],
+      "text": "APC UPS Monitoring\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas\nOdczyty UPS\nOdczyty UPS\nNaładowanie akumulatora: 100% · Obciążenie: 24% · Pozostały czas pracy: 32m · Napięcie wejściowe: 231 V · Napięcie wyjściowe: 230 V · Napięcie akumulatora: 13,6 V · Częstotliwość: 50 Hz · Temperatura: 26 °C · Moc znamionowa: 600 W · Czas na akumulatorze:\nDostępny",
+      "sha256": "b526c10294e682dc0b877918eae53f8b32f2d8e6f51557df9a0a9802d6c3ca6d",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-pl-light.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPodcasty\n1d\nCzas podcastów\n84\nKsiążki\n11d16g\nCzas książek\nPrzegląd biblioteki\nBiblioteki\n2\nŚcieżki audio\n248\nRozmiar\n17 GB\nCzas trwania\n12d16g\nPozycje\n100",
+      "sha256": "943be27f97ff3b75cc09c6fcc39a15b3d5ab2d6afed00ef3b270f31c2efb5ece",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-pl-light.webp",
+      "size": [
+        664,
+        515
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBrakujące odcinki\n2\nBrakujące filmy\nBrakujące odcinki\nDemo series · 1x2 · Sample episode\nJęzyki napisów: en, pl\nDemo series · 1x3 · Sample episode\nJęzyki napisów: pl\nDemo series B · 1x1 · Sample episode\nJęzyki napisów: en\nBrakujące filmy\nDemo feature A\nJęzyki napisów: en\nDemo feature B\nJęzyki napisów: pl\nHistoria napisów do odcinków\nDemo series · 1x1 · Sample episode\nJęzyki napisów: en · Dostawca napisów: Demo provider · Ocena napisów: 96% · Czas zdarzenia napisów: 2027-01-01\nHistoria napisów do filmów\nDemo feature C\nJęzyki napisów: pl · Dostawca napisów: Demo provider · Ocena napisów: 98% · Czas zdarzenia napisów: 2027-01-01",
+      "sha256": "316a39c74ce81e3e5d31be4ee9bfc9b2b01b3eb65dd4d1c3ffc69f8cb468757b",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Azure DevOps\n\nDane testowe\n\nUkończono\nWynik\n5\nŁącznie PRs\n3\nMoje PRs\n3\nZaakceptowane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nŁącznie PRs\n5\n3 – 5\n08:00:00 – 08:01:00\nMoje PRs\n3\n1 – 3\n08:00:00 – 08:01:00\nZaakceptowane\n3\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "278447f5d398ebffcee6e71d395325dbf6f3480f844260494b82436a46b59454",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Calibre-web\n\nDane testowe\n\n1218\nKsiążki\n308\nAutorzy\n15\nKategorie\n41\nSerie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nKsiążki\n1218\n1212 – 1218\n08:00:00 – 08:01:00\nAutorzy\n308\n306 – 308\n08:00:00 – 08:01:00\nSerie\n41\n39 – 41\n08:00:00 – 08:01:00",
+      "sha256": "78060f7c023d2c78aa58b0ce10322951b689d1ecf28c6a97a10f84ddbeb960cc",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Channels DVR Server\n\nDane testowe\n\n64\nSeriale\n328\nNagrania\n6\nW kolejce\n15\nPrzebiegi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSeriale\n64\n62 – 64\n08:00:00 – 08:01:00\nNagrania\n328\n323 – 328\n08:00:00 – 08:01:00\nW kolejce\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "sha256": "6ca58947239b4be27a36aea7fec11a4cbffe1f24c636a9f73a76f0408834835f",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "booklore-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Booklore\n\nDane testowe\n\n5\nBiblioteki\n1510\nKsiążki\n5\nCzytane\n127\nSkończone\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nBiblioteki\n5\n3 – 5\n08:00:00 – 08:01:00\nKsiążki\n1510\n1431 – 1510\n08:00:00 – 08:01:00",
+      "sha256": "bb9320805a3e9b77fa3f354e1636856f6a61ead1be860ffad568bf7a0d6c44c4",
+      "icon": "booklore",
+      "extendedSupported": true
+    },
+    {
+      "file": "changedetectionio-pl-light.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Changedetection.io\n\nDane testowe\n\n4\nWykrytych różnic\n12\nŁącznie obserwowanych\nSzczegóły zbiorcze\n11\nAktywne obserwacje\n1\nWstrzymane obserwacje\n0\nObserwacje z błędami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWykrytych różnic\n4\n2 – 4\n08:00:00 – 08:01:00\nŁącznie obserwowanych\n12\n8 – 12\n08:00:00 – 08:01:00",
+      "sha256": "c6b68eb871308976b08b8906fd4157cd62b2650e0b4dfa431d41aae6183ac64b",
+      "icon": "changedetection",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Arcane\n\nDane testowe\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n22\n19 – 22\n08:00:00 – 08:01:00\nZatrzymane\n0\n0 – 3\n08:00:00 – 08:01:00\nAktualizacje obrazów\n1\n1 – 4\n08:00:00 – 08:01:00",
+      "sha256": "e64cdf00fafa2f6933dd6bc2aa07d3df22b2b8567b3c368b1bf43b81ad1df644",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "ArgoCD\n\nDane testowe\n\n8\nAplikacje\n7\nSynchronizowane\n1\nBez synchronizacji\n8\nZdrowe\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSynchronizowane\n7\n4 – 7\n08:00:00 – 08:01:00\nBez synchronizacji\n1\n1 – 4\n08:00:00 – 08:01:00\nZdrowe\n8\n5 – 8\n08:00:00 – 08:01:00",
+      "sha256": "54646859ce58e84dde2649e561e63d08036adca50368acd5a35528aeb20abf72",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "BookOrbit\n\nDane testowe\n\n1285\nKsiążki\n578\nAutorzy\n134\nSerie\n6,2 GiB\nPamięć\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nKsiążki\n1285\n1250 – 1285\n08:00:00 – 08:01:00\nAutorzy\n578\n560 – 578\n08:00:00 – 08:01:00\nPamięć\n6,24 GiB\n5,77 GiB – 6,24 GiB\n08:00:00 – 08:01:00",
+      "sha256": "ec7b31633eefec44c8a7247863d44b9799f4d24d629fee3bc4ff32730dbdd3d3",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    },
+    {
+      "file": "atsumeru-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Atsumeru\n\nDane testowe\n\n74\nSerie\n148\nArchiwa\n1248\nRozdziały\n12\nKategorie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSerie\n74\n72 – 74\n08:00:00 – 08:01:00\nRozdziały\n1248\n1240 – 1248\n08:00:00 – 08:01:00",
+      "sha256": "69cf0dcd9c68923e08150da81990fa0f0a6b811fcdd3c6ba6c4453f856249c71",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Autobrr\n\nDane testowe\n\n148\nZaakceptowane\n27\nOdrzucone\n8\nFiltry\n4\nIndeksery\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZaakceptowane\n148\n142 – 148\n08:00:00 – 08:01:00\nOdrzucone\n27\n25 – 27\n08:00:00 – 08:01:00",
+      "sha256": "1a26c3c85ec558ae3dd9ec3017e137401a8be9fbdcc877b3c1dcd4c753e4ed42",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-pl-light.webp",
+      "size": [
+        664,
+        288
+      ],
+      "text": "Battle.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia gra 22 godziny temu\n812\nParagon\n50 123\nZabite elity\n421 345\nZabite potwory\n3\nBohaterowie\nBohaterowie\nHero\nBarbarzyńca\npoziom 70",
+      "sha256": "63b31721a88114d938d92d9bb7ed66f59bc73ef0ec0a0b6702a64ab3c7e70105",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "APC UPS Monitoring",
+      ""
+    ],
+    [
+      "APC UPS Monitoring",
+      "extended"
+    ],
+    [
+      "Adguard Home",
+      "extended"
+    ],
+    [
+      "Adguard Home",
+      "stats"
+    ],
+    [
+      "Arcane",
+      "containers"
+    ],
+    [
+      "Arcane",
+      "images"
+    ],
+    [
+      "Arcane",
+      "updates"
+    ],
+    [
+      "ArgoCD",
+      "applications"
+    ],
+    [
+      "Atsumeru",
+      "info"
+    ],
+    [
+      "Audiobookshelf",
+      "extended"
+    ],
+    [
+      "Audiobookshelf",
+      "libraries"
+    ],
+    [
+      "Authentik",
+      "datav2"
+    ],
+    [
+      "Authentik",
+      "extended"
+    ],
+    [
+      "Authentik",
+      "users"
+    ],
+    [
+      "Autobrr",
+      "filters"
+    ],
+    [
+      "Autobrr",
+      "indexers"
+    ],
+    [
+      "Autobrr",
+      "stats"
+    ],
+    [
+      "Azure DevOps",
+      "pipeline"
+    ],
+    [
+      "Azure DevOps",
+      "pr"
+    ],
+    [
+      "Backrest",
+      "extended"
+    ],
+    [
+      "Backrest",
+      "summary"
+    ],
+    [
+      "Battle.net",
+      "summary"
+    ],
+    [
+      "Bazarr",
+      "episodes"
+    ],
+    [
+      "Bazarr",
+      "extended"
+    ],
+    [
+      "Bazarr",
+      "movies"
+    ],
+    [
+      "Beszel",
+      "systems"
+    ],
+    [
+      "BookOrbit",
+      ""
+    ],
+    [
+      "Booklore",
+      ""
+    ],
+    [
+      "Caddy",
+      "extended"
+    ],
+    [
+      "Caddy",
+      "upstreams"
+    ],
+    [
+      "Calibre-web",
+      "stats"
+    ],
+    [
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "Channels DVR Server",
+      "status"
+    ],
+    [
+      "Checkmk",
+      "host_details"
+    ],
+    [
+      "Checkmk",
+      "hosts_info"
+    ],
+    [
+      "Checkmk",
+      "service_details"
+    ],
+    [
+      "Checkmk",
+      "services_info"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}
