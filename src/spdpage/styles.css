@@ -1586,7 +1586,8 @@ html.spdpage .service-container[data-sp-counters] .service-block-value {
 }
 html.spdpage .service-container[data-sp-counters] .service-block-label {
   font-size: clamp(9.5px, calc(100cqi / var(--sp-label-em, 1)), 11.5px);
-  min-height: 2.3em;
+  /* Center the visible number + label together, not a reserved blank line. */
+  min-height: 0;
   hyphens: auto;
 }
 /* Long identity strings can wrap without stretching every other row. */
