@@ -90,7 +90,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     output = GALLERY / "index.json"
     index = build()
-    body = json.dumps(index, ensure_ascii=False, indent=2) + "\n"
+    body = json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n"
     if args.check:
         assert output.read_text() == body, "Gallery inventory differs; regenerate it"
     else:

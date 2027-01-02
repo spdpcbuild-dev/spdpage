@@ -40,8 +40,6 @@ import Komodo from "widgets/komodo/component";
 import CrowdSec from "widgets/crowdsec/component";
 import OpenDTU from "widgets/opendtu/component";
 import Spoolman from "widgets/spoolman/component";
-
-
 import NetdataEditor from "spdpage/extended/netdata-editor";
 import NetdataDetails from "spdpage/extended/netdata-view";
 import Kuma from "spdpage/extended/kuma-view";
@@ -54,7 +52,6 @@ import Beszel from "widgets/beszel/component";
 import Scrutiny from "widgets/scrutiny/component";
 import Checkmk from "widgets/checkmk/component";
 import Gitea from "widgets/gitea/component";
-
 import Caddy from "widgets/caddy/component";
 import Plex from "widgets/plex/component";
 import Jellyfin from "widgets/jellyfin/component";
@@ -62,6 +59,19 @@ import Immich from "widgets/immich/component";
 import PhotoPrism from "widgets/photoprism/component";
 import Nextcloud from "widgets/nextcloud/component";
 import HomeAssistant from "widgets/homeassistant/component";
+import BatchSix0 from "widgets/headscale/component";
+import BatchSix1 from "widgets/tailscale/component";
+import BatchSix2 from "widgets/gluetun/component";
+import BatchSix3 from "widgets/cloudflared/component";
+import BatchSix4 from "widgets/nextdns/component";
+import BatchSix5 from "widgets/authentik/component";
+import BatchSix6 from "widgets/netalertx/component";
+import BatchSix7 from "widgets/pangolin/component";
+import BatchSix8 from "widgets/wgeasy/component";
+import BatchSix9 from "widgets/unifi/component";
+import BatchSix10 from "widgets/kopia/component";
+import BatchSix11 from "widgets/urbackup/component";
+import BatchSix12 from "widgets/proxmoxbackupserver/component";
 import NetMap from "widgets/netmap/component";
 
 import config from "../../next-i18next.config.js";
@@ -73,8 +83,8 @@ import "styles/theme.css";
 import "spdpage/styles.css";
 import "spdpage/gaming/tiles.css";
 
-const compact = { caddy: Caddy, plex: Plex, jellyfin: Jellyfin, immich: Immich, photoprism: PhotoPrism, nextcloud: Nextcloud, homeassistant: HomeAssistant, netmap: NetMap,  netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, hbm: HBM, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
-const detail = { caddy: NetworkDetails, plex: Extended, jellyfin: Extended, immich: Extended, photoprism: Extended, nextcloud: Extended, netmap: NetmapDetails, homeassistant: NetworkDetails,  netdata: NetdataDetails, uptimekuma: Kuma, adguard: NetworkDetails, portainer: Extended, beszel: BeszelDetails, scrutiny: ScrutinyDetails, checkmk: CheckmkDetails, gitea: NetworkDetails,  backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra, truenas: TrueNasDetails, komga: MediaExtra, romm: MediaExtra, uptimerobot: OpsDetails, komodo: OpsDetails, crowdsec: NetworkExtra, opendtu: OpsDetails, spoolman: OpsDetails, qbittorrent: Extended, sonarr: Library, radarr: Library, lidarr: Library, seerr: Requests, speedtest: SpeedtestHistory, peanut: PeanutDetails };
+const compact = { headscale: BatchSix0, tailscale: BatchSix1, gluetun: BatchSix2, cloudflared: BatchSix3, nextdns: BatchSix4, authentik: BatchSix5, netalertx: BatchSix6, pangolin: BatchSix7, wgeasy: BatchSix8, unifi: BatchSix9, kopia: BatchSix10, urbackup: BatchSix11, proxmoxbackupserver: BatchSix12, caddy: Caddy, plex: Plex, jellyfin: Jellyfin, immich: Immich, photoprism: PhotoPrism, nextcloud: Nextcloud, homeassistant: HomeAssistant, netmap: NetMap,  netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, hbm: HBM, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
+const detail = { headscale: NetworkExtra, tailscale: NetworkExtra, gluetun: NetworkExtra, cloudflared: NetworkExtra, nextdns: NetworkExtra, authentik: NetworkExtra, netalertx: NetworkExtra, pangolin: NetworkExtra, wgeasy: NetworkExtra, unifi: NetworkExtra, kopia: BackupDetails, urbackup: BackupDetails, proxmoxbackupserver: BackupDetails, caddy: NetworkDetails, plex: Extended, jellyfin: Extended, immich: Extended, photoprism: Extended, nextcloud: Extended, netmap: NetmapDetails, homeassistant: NetworkDetails,  netdata: NetdataDetails, uptimekuma: Kuma, adguard: NetworkDetails, portainer: Extended, beszel: BeszelDetails, scrutiny: ScrutinyDetails, checkmk: CheckmkDetails, gitea: NetworkDetails,  backrest: BackupDetails, duplicati: BackupDetails, grafana: OpsDetails, npm: NetworkExtra, netbird: NetworkExtra, pihole: NetworkExtra, technitium: NetworkExtra, traefik: NetworkExtra, truenas: TrueNasDetails, komga: MediaExtra, romm: MediaExtra, uptimerobot: OpsDetails, komodo: OpsDetails, crowdsec: NetworkExtra, opendtu: OpsDetails, spoolman: OpsDetails, qbittorrent: Extended, sonarr: Library, radarr: Library, lidarr: Library, seerr: Requests, speedtest: SpeedtestHistory, peanut: PeanutDetails };
 
 globalThis.React = React;
 

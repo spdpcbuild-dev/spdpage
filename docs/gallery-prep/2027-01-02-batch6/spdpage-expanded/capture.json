@@ -1,0 +1,715 @@
+{
+  "captures": [
+    {
+      "file": "headscale-en-dark.webp",
+      "size": [
+        664,
+        358
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n2 hours ago\nLast Seen\nOnline\nStatus\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLast seen: 1/1/27, 10:00 AM\nOffline · Expires: 2/1/27, 12:00 AM · Approved routes: 0\nDevice 2\nLast seen: 1/1/27, 10:00 AM\nOnline · Expires: 2/1/27, 12:00 AM · Approved routes: 1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 6
+    },
+    {
+      "file": "tailscale-en-dark.webp",
+      "size": [
+        664,
+        382
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nAddress\n2h Ago\nLast Seen\n5w\nExpires\nDevice information\nAuthorized\nYes\nConnected to control server\nYes\nOperating system\nlinux\nClient version\n1.80.0\nLast seen\n1/1/27, 10:00 AM\nExpires\n2/1/27, 12:00 AM\nSubnet route counts\nAdvertised routes\n2\nEnabled routes\n1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 8
+    },
+    {
+      "file": "gluetun-en-dark.webp",
+      "size": [
+        664,
+        370
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPublic IP\nMasovia\nRegion\nPoland\nCountry\nVPN and DNS services\nVPN\nRunning\nDNS service\nRunning\nVPN exit location\nCountry\nPoland\nRegion\nMasovia\nForwarded port count\nForwarded ports\n1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 5
+    },
+    {
+      "file": "cloudflared-en-dark.webp",
+      "size": [
+        664,
+        436
+      ],
+      "text": "Cloudflare Tunnel\n\nFixture data\n\nHealthy\nStatus\n203.0.113.10\nOrigin IP\nTunnel summary (returned data)\nTunnel status\nHealthy\nConnectors returned\n1\nConnections returned\n2\nActive connections (returned)\n2\nPending reconnect (returned)\n0\nTunnel connections\nWAW\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM\nFRA\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 7
+    },
+    {
+      "file": "nextdns-en-dark.webp",
+      "size": [
+        664,
+        575
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDefault resolution\n2,310\nBlocked\n510\nExplicitly allowed\nDNS status (24h)\nDefault resolution\n14,780\nBlocked\n2,310\nExplicitly allowed\n510\nDNS protocols (24h)\nDNS-over-HTTPS\n16,000\nUDP\n1,600\nDNS record types (24h)\nA\n12,600\nAAAA\n5,000\nDNS encryption (24h)\nEncrypted\n16,000\nUnencrypted\n1,600\nDNSSEC validation (24h)\nValidated\n11,000\nUnsigned\n6,600",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 11
+    },
+    {
+      "file": "authentik-en-dark.webp",
+      "size": [
+        664,
+        337
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUsers\n48\nLogins (24h)\n2\nFailed Logins (24h)\n31\nAuths (24h)\nIdentity service counts\nApplications\n12\nGroups\n4\nOutposts\n2\nOutpost details\nOutpost 1\nPROXY · Providers: 6\nOutpost 2\nLDAP · Providers: 1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "netalertx-en-dark.webp",
+      "size": [
+        664,
+        462
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTotal\n28\nConnected\n2\nNew Devices\n1\nDown Alerts\nDiscovery totals\nDevices\n34\nConnected\n28\nFavorites\n4\nNew devices\n2\nDown alerts\n1\nArchived\n0\nDown devices (REST)\nDevice 1\nFavorite\nNew devices (REST)\nDevice 1\n—\nDevice 2\n—",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 9
+    },
+    {
+      "file": "pangolin-en-dark.webp",
+      "size": [
+        664,
+        297
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSites\n2 / 2\nResources\n2 / 3\nTargets\n310 MB\nTraffic\nSites (returned page)\nSite 1\nnewt · Online · 240 MB\nSite 2\nwireguard · Online · 70 MB\nResources (returned page)\nResource 1\nHTTP · Healthy · Enabled · Targets: 1\nResource 2\nTCP · Enabled · Targets: 2",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "wgeasy-en-dark.webp",
+      "size": [
+        664,
+        405
+      ],
+      "text": "WireGuard Easy\n\nFixture data\n\n1\nConnected\n1\nEnabled\n2\nTotal\nWireGuard peer summary\nDevices\n2\nEnabled\n1\nPeers with recent handshake\n1\nReceived\n180 MB\nSent\n120 MB\nWireGuard peers\nDevice 1\nRecent handshake · 1/1/27, 11:59 AM · Enabled · 300 MB\nDevice 2\nDisabled · 0 B",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 7
+    },
+    {
+      "file": "unifi-en-dark.webp",
+      "size": [
+        664,
+        337
+      ],
+      "text": "UniFi\n\nFixture data\n\n10 Days\nUptime\nUP\nWAN\n12\nLAN Users\n18\nWLAN Users\nSite totals\nDevices\n8\nClients\n30\nAdopted devices\nDevice 1\nU6 · Online\nDevice 2\nUSW · Online\nDevice 3\nU6 · Offline",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "kopia-en-dark.webp",
+      "size": [
+        664,
+        295
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n2 h\nLast Run\n10 h\nNext Run\nClients / sources\ndemo-server #1\nIdle · Last result: Successful · Errors: 0 · Files: 16384\nLast: 1/1/27, 10:00 AM · Next: 1/1/27, 10:00 PM\nSnapshot size: 42 GB\ndemo-server #2\nRunning · Last result: Successful · Errors: 0 · Files: 1820\nLast: 1/1/27, 10:00 AM\nSnapshot size: 12 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "urbackup-en-dark.webp",
+      "size": [
+        664,
+        244
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOk\n1\nErrors\n0\nOut of Date\n87.5 GiB\nUsed Storage\nClients / sources\ndemo-pc\nSuccessful · Online\nFile: 1/1/27, 10:00 AM\nStored: 70 GB\ndemo-laptop\nErrors · Offline\nFile: 1/1/27, 10:00 AM\nStored: 24 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "proxmoxbackupserver-en-dark.webp",
+      "size": [
+        664,
+        306
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDatastore\n1\nFailed Tasks 24h\n8%\nCPU\n38%\nMemory\nDatastores\ndemo-store\n240 GB / 500 GB\nRecent operations\nbackup\nSuccessful\nLast: 1/1/27, 10:00 AM\nverify\nErrors\nLast: 1/1/27, 10:00 AM",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 3
+    },
+    {
+      "file": "headscale-en-light.webp",
+      "size": [
+        664,
+        358
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n2 hours ago\nLast Seen\nOnline\nStatus\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLast seen: 1/1/27, 10:00 AM\nOffline · Expires: 2/1/27, 12:00 AM · Approved routes: 0\nDevice 2\nLast seen: 1/1/27, 10:00 AM\nOnline · Expires: 2/1/27, 12:00 AM · Approved routes: 1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 6
+    },
+    {
+      "file": "tailscale-en-light.webp",
+      "size": [
+        664,
+        382
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nAddress\n2h Ago\nLast Seen\n5w\nExpires\nDevice information\nAuthorized\nYes\nConnected to control server\nYes\nOperating system\nlinux\nClient version\n1.80.0\nLast seen\n1/1/27, 10:00 AM\nExpires\n2/1/27, 12:00 AM\nSubnet route counts\nAdvertised routes\n2\nEnabled routes\n1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 8
+    },
+    {
+      "file": "gluetun-en-light.webp",
+      "size": [
+        664,
+        370
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPublic IP\nMasovia\nRegion\nPoland\nCountry\nVPN and DNS services\nVPN\nRunning\nDNS service\nRunning\nVPN exit location\nCountry\nPoland\nRegion\nMasovia\nForwarded port count\nForwarded ports\n1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 5
+    },
+    {
+      "file": "cloudflared-en-light.webp",
+      "size": [
+        664,
+        436
+      ],
+      "text": "Cloudflare Tunnel\n\nFixture data\n\nHealthy\nStatus\n203.0.113.10\nOrigin IP\nTunnel summary (returned data)\nTunnel status\nHealthy\nConnectors returned\n1\nConnections returned\n2\nActive connections (returned)\n2\nPending reconnect (returned)\n0\nTunnel connections\nWAW\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM\nFRA\n2026.12 · linux_amd64\nActive · 1/1/27, 10:00 AM",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 7
+    },
+    {
+      "file": "nextdns-en-light.webp",
+      "size": [
+        664,
+        575
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDefault resolution\n2,310\nBlocked\n510\nExplicitly allowed\nDNS status (24h)\nDefault resolution\n14,780\nBlocked\n2,310\nExplicitly allowed\n510\nDNS protocols (24h)\nDNS-over-HTTPS\n16,000\nUDP\n1,600\nDNS record types (24h)\nA\n12,600\nAAAA\n5,000\nDNS encryption (24h)\nEncrypted\n16,000\nUnencrypted\n1,600\nDNSSEC validation (24h)\nValidated\n11,000\nUnsigned\n6,600",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 11
+    },
+    {
+      "file": "authentik-en-light.webp",
+      "size": [
+        664,
+        337
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUsers\n48\nLogins (24h)\n2\nFailed Logins (24h)\n31\nAuths (24h)\nIdentity service counts\nApplications\n12\nGroups\n4\nOutposts\n2\nOutpost details\nOutpost 1\nPROXY · Providers: 6\nOutpost 2\nLDAP · Providers: 1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "netalertx-en-light.webp",
+      "size": [
+        664,
+        462
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTotal\n28\nConnected\n2\nNew Devices\n1\nDown Alerts\nDiscovery totals\nDevices\n34\nConnected\n28\nFavorites\n4\nNew devices\n2\nDown alerts\n1\nArchived\n0\nDown devices (REST)\nDevice 1\nFavorite\nNew devices (REST)\nDevice 1\n—\nDevice 2\n—",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 9
+    },
+    {
+      "file": "pangolin-en-light.webp",
+      "size": [
+        664,
+        297
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSites\n2 / 2\nResources\n2 / 3\nTargets\n310 MB\nTraffic\nSites (returned page)\nSite 1\nnewt · Online · 240 MB\nSite 2\nwireguard · Online · 70 MB\nResources (returned page)\nResource 1\nHTTP · Healthy · Enabled · Targets: 1\nResource 2\nTCP · Enabled · Targets: 2",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "wgeasy-en-light.webp",
+      "size": [
+        664,
+        405
+      ],
+      "text": "WireGuard Easy\n\nFixture data\n\n1\nConnected\n1\nEnabled\n2\nTotal\nWireGuard peer summary\nDevices\n2\nEnabled\n1\nPeers with recent handshake\n1\nReceived\n180 MB\nSent\n120 MB\nWireGuard peers\nDevice 1\nRecent handshake · 1/1/27, 11:59 AM · Enabled · 300 MB\nDevice 2\nDisabled · 0 B",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 7
+    },
+    {
+      "file": "unifi-en-light.webp",
+      "size": [
+        664,
+        337
+      ],
+      "text": "UniFi\n\nFixture data\n\n10 Days\nUptime\nUP\nWAN\n12\nLAN Users\n18\nWLAN Users\nSite totals\nDevices\n8\nClients\n30\nAdopted devices\nDevice 1\nU6 · Online\nDevice 2\nUSW · Online\nDevice 3\nU6 · Offline",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "kopia-en-light.webp",
+      "size": [
+        664,
+        295
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n2 h\nLast Run\n10 h\nNext Run\nClients / sources\ndemo-server #1\nIdle · Last result: Successful · Errors: 0 · Files: 16384\nLast: 1/1/27, 10:00 AM · Next: 1/1/27, 10:00 PM\nSnapshot size: 42 GB\ndemo-server #2\nRunning · Last result: Successful · Errors: 0 · Files: 1820\nLast: 1/1/27, 10:00 AM\nSnapshot size: 12 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "urbackup-en-light.webp",
+      "size": [
+        664,
+        244
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOk\n1\nErrors\n0\nOut of Date\n87.5 GiB\nUsed Storage\nClients / sources\ndemo-pc\nSuccessful · Online\nFile: 1/1/27, 10:00 AM\nStored: 70 GB\ndemo-laptop\nErrors · Offline\nFile: 1/1/27, 10:00 AM\nStored: 24 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "proxmoxbackupserver-en-light.webp",
+      "size": [
+        664,
+        306
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDatastore\n1\nFailed Tasks 24h\n8%\nCPU\n38%\nMemory\nDatastores\ndemo-store\n240 GB / 500 GB\nRecent operations\nbackup\nSuccessful\nLast: 1/1/27, 10:00 AM\nverify\nErrors\nLast: 1/1/27, 10:00 AM",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 3
+    },
+    {
+      "file": "headscale-pl-dark.webp",
+      "size": [
+        664,
+        358
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n2 godziny temu\nOstatnio dostępny\nDostępny\nStatus\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nOstatnio widziany: 1.01.2027, 10:00\nOffline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 0\nUrządzenie 2\nOstatnio widziany: 1.01.2027, 10:00\nOnline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 6
+    },
+    {
+      "file": "tailscale-pl-dark.webp",
+      "size": [
+        664,
+        401
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nAdres\n2 godz. temu\nOstatnio dostępny\n5 tyg.\nWygasa za\nInformacje o urządzeniu\nAutoryzowane\nTak\nPołączone z serwerem kontrolnym\nTak\nSystem operacyjny\nlinux\nWersja klienta\n1.80.0\nOstatnio widziany\n1.01.2027, 10:00\nWygasa\n1.02.2027, 00:00\nLiczby tras podsieci\nRozgłaszane trasy\n2\nWłączone trasy\n1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 8
+    },
+    {
+      "file": "gluetun-pl-dark.webp",
+      "size": [
+        664,
+        370
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nAdres publiczny\nMasovia\nRegion\nPoland\nPaństwo\nUsługi VPN i DNS\nVPN\nUruchomione\nUsługa DNS\nUruchomione\nLokalizacja wyjścia VPN\nKraj\nPoland\nRegion\nMasovia\nLiczba przekazanych portów\nPrzekazane porty\n1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 5
+    },
+    {
+      "file": "cloudflared-pl-dark.webp",
+      "size": [
+        664,
+        454
+      ],
+      "text": "Cloudflare Tunnel\n\nDane testowe\n\nHealthy\nStatus\n203.0.113.10\nIP Źródła\nPodsumowanie tunelu (zwrócone dane)\nStan tunelu\nPrawidłowe\nZwrócone konektory\n1\nZwrócone połączenia\n2\nAktywne połączenia (zwrócone)\n2\nOczekujące na ponowne połączenie (zwrócone)\n0\nPołączenia tunelu\nWAW\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00\nFRA\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2,
+      "row_checks": 7
+    },
+    {
+      "file": "nextdns-pl-dark.webp",
+      "size": [
+        664,
+        575
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDomyślne rozwiązywanie\n2310\nZablokowane\n510\nJawnie dozwolone\nStatus DNS (24 h)\nDomyślne rozwiązywanie\n14 780\nZablokowane\n2310\nJawnie dozwolone\n510\nProtokoły DNS (24 h)\nDNS-over-HTTPS\n16 000\nUDP\n1600\nTypy rekordów DNS (24 h)\nA\n12 600\nAAAA\n5000\nSzyfrowanie DNS (24 h)\nSzyfrowane\n16 000\nNieszyfrowane\n1600\nWeryfikacja DNSSEC (24 h)\nZweryfikowane\n11 000\nNiepodpisane\n6600",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 11
+    },
+    {
+      "file": "authentik-pl-dark.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUżytkownicy\n48\nLogowania (24h)\n2\nNieudane logowania (24h)\n31\nUwierzytelnienia (24h)\nLiczniki usługi tożsamości\nAplikacje\n12\nGrupy\n4\nOutposty\n2\nSzczegóły outpostów\nOutpost 1\nPROXY · Dostawcy: 6\nOutpost 2\nLDAP · Dostawcy: 1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "netalertx-pl-dark.webp",
+      "size": [
+        664,
+        463
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRazem\n28\nPołączono\n2\nNowe urządzenia\n1\nAlerty niedostępności\nLiczniki wykrywania\nUrządzenia\n34\nPołączone\n28\nUlubione\n4\nNowe urządzenia\n2\nAlerty niedostępności\n1\nZarchiwizowane\n0\nNiedostępne urządzenia (REST)\nUrządzenie 1\nUlubione\nNowe urządzenia (REST)\nUrządzenie 1\n—\nUrządzenie 2\n—",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 9
+    },
+    {
+      "file": "pangolin-pl-dark.webp",
+      "size": [
+        664,
+        297
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nStrony\n2 / 2\nZasoby\n2 / 3\nCele\n310 MB\nRuch\nLokalizacje (strona wyników)\nLokalizacja 1\nnewt · Online · 240 MB\nLokalizacja 2\nwireguard · Online · 70 MB\nZasoby (strona wyników)\nZasób 1\nHTTP · Sprawny · Włączony · Cele: 1\nZasób 2\nTCP · Włączony · Cele: 2",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "wgeasy-pl-dark.webp",
+      "size": [
+        664,
+        405
+      ],
+      "text": "WireGuard Easy\n\nDane testowe\n\n1\nPołączonych\n1\nWłączone\n2\nRazem\nPodsumowanie peerów WireGuard\nUrządzenia\n2\nWłączone\n1\nPeery z ostatnim uzgodnieniem\n1\nOdebrano\n180 MB\nWysłano\n120 MB\nPeery WireGuard\nUrządzenie 1\nNiedawne uzgodnienie · 1.01.2027, 11:59 · Włączony · 300 MB\nUrządzenie 2\nWyłączony · 0 B",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 7
+    },
+    {
+      "file": "unifi-pl-dark.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "UniFi\n\nDane testowe\n\n10 Dni\nCzas działania\nDZIAŁA\nWAN\n12\nUżytkownicy LAN\n18\nUżytkownicy WLAN\nLiczniki lokalizacji\nUrządzenia\n8\nKlienci\n30\nZaadaptowane urządzenia\nUrządzenie 1\nU6 · Online\nUrządzenie 2\nUSW · Online\nUrządzenie 3\nU6 · Offline",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "kopia-pl-dark.webp",
+      "size": [
+        664,
+        294
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n2 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie\nKlienci / źródła\ndemo-server #1\nBezczynne · Ostatni wynik: Udane · Błędy: 0 · Pliki: 16384\nOstatnia: 1.01.2027, 10:00 · Następna: 1.01.2027, 22:00\nRozmiar migawki: 42 GB\ndemo-server #2\nW toku · Ostatni wynik: Udane · Błędy: 0 · Pliki: 1820\nOstatnia: 1.01.2027, 10:00\nRozmiar migawki: 12 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "urbackup-pl-dark.webp",
+      "size": [
+        664,
+        244
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOk\n1\nBłędy\n0\nNieaktualne\n87,5 GiB\nUżyta pamięć\nKlienci / źródła\ndemo-pc\nUdane · Online\nPliki: 1.01.2027, 10:00\nZapisano: 70 GB\ndemo-laptop\nBłędy · Offline\nPliki: 1.01.2027, 10:00\nZapisano: 24 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "proxmoxbackupserver-pl-dark.webp",
+      "size": [
+        664,
+        307
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMagazyn danych\n1\nNieudane zadania 24h\n8%\nProcesor\n38%\nPamięć\nMagazyny\ndemo-store\n240 GB / 500 GB\nOstatnie operacje\nbackup\nUdane\nOstatnia: 1.01.2027, 10:00\nverify\nBłędy\nOstatnia: 1.01.2027, 10:00",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 3
+    },
+    {
+      "file": "headscale-pl-light.webp",
+      "size": [
+        664,
+        358
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n2 godziny temu\nOstatnio dostępny\nDostępny\nStatus\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nOstatnio widziany: 1.01.2027, 10:00\nOffline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 0\nUrządzenie 2\nOstatnio widziany: 1.01.2027, 10:00\nOnline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 6
+    },
+    {
+      "file": "tailscale-pl-light.webp",
+      "size": [
+        664,
+        401
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nAdres\n2 godz. temu\nOstatnio dostępny\n5 tyg.\nWygasa za\nInformacje o urządzeniu\nAutoryzowane\nTak\nPołączone z serwerem kontrolnym\nTak\nSystem operacyjny\nlinux\nWersja klienta\n1.80.0\nOstatnio widziany\n1.01.2027, 10:00\nWygasa\n1.02.2027, 00:00\nLiczby tras podsieci\nRozgłaszane trasy\n2\nWłączone trasy\n1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 8
+    },
+    {
+      "file": "gluetun-pl-light.webp",
+      "size": [
+        664,
+        370
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nAdres publiczny\nMasovia\nRegion\nPoland\nPaństwo\nUsługi VPN i DNS\nVPN\nUruchomione\nUsługa DNS\nUruchomione\nLokalizacja wyjścia VPN\nKraj\nPoland\nRegion\nMasovia\nLiczba przekazanych portów\nPrzekazane porty\n1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 5
+    },
+    {
+      "file": "cloudflared-pl-light.webp",
+      "size": [
+        664,
+        454
+      ],
+      "text": "Cloudflare Tunnel\n\nDane testowe\n\nHealthy\nStatus\n203.0.113.10\nIP Źródła\nPodsumowanie tunelu (zwrócone dane)\nStan tunelu\nPrawidłowe\nZwrócone konektory\n1\nZwrócone połączenia\n2\nAktywne połączenia (zwrócone)\n2\nOczekujące na ponowne połączenie (zwrócone)\n0\nPołączenia tunelu\nWAW\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00\nFRA\n2026.12 · linux_amd64\nAktywne · 1.01.2027, 10:00",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2,
+      "row_checks": 7
+    },
+    {
+      "file": "nextdns-pl-light.webp",
+      "size": [
+        664,
+        575
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDomyślne rozwiązywanie\n2310\nZablokowane\n510\nJawnie dozwolone\nStatus DNS (24 h)\nDomyślne rozwiązywanie\n14 780\nZablokowane\n2310\nJawnie dozwolone\n510\nProtokoły DNS (24 h)\nDNS-over-HTTPS\n16 000\nUDP\n1600\nTypy rekordów DNS (24 h)\nA\n12 600\nAAAA\n5000\nSzyfrowanie DNS (24 h)\nSzyfrowane\n16 000\nNieszyfrowane\n1600\nWeryfikacja DNSSEC (24 h)\nZweryfikowane\n11 000\nNiepodpisane\n6600",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 11
+    },
+    {
+      "file": "authentik-pl-light.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUżytkownicy\n48\nLogowania (24h)\n2\nNieudane logowania (24h)\n31\nUwierzytelnienia (24h)\nLiczniki usługi tożsamości\nAplikacje\n12\nGrupy\n4\nOutposty\n2\nSzczegóły outpostów\nOutpost 1\nPROXY · Dostawcy: 6\nOutpost 2\nLDAP · Dostawcy: 1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "netalertx-pl-light.webp",
+      "size": [
+        664,
+        463
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRazem\n28\nPołączono\n2\nNowe urządzenia\n1\nAlerty niedostępności\nLiczniki wykrywania\nUrządzenia\n34\nPołączone\n28\nUlubione\n4\nNowe urządzenia\n2\nAlerty niedostępności\n1\nZarchiwizowane\n0\nNiedostępne urządzenia (REST)\nUrządzenie 1\nUlubione\nNowe urządzenia (REST)\nUrządzenie 1\n—\nUrządzenie 2\n—",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 9
+    },
+    {
+      "file": "pangolin-pl-light.webp",
+      "size": [
+        664,
+        297
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nStrony\n2 / 2\nZasoby\n2 / 3\nCele\n310 MB\nRuch\nLokalizacje (strona wyników)\nLokalizacja 1\nnewt · Online · 240 MB\nLokalizacja 2\nwireguard · Online · 70 MB\nZasoby (strona wyników)\nZasób 1\nHTTP · Sprawny · Włączony · Cele: 1\nZasób 2\nTCP · Włączony · Cele: 2",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "wgeasy-pl-light.webp",
+      "size": [
+        664,
+        405
+      ],
+      "text": "WireGuard Easy\n\nDane testowe\n\n1\nPołączonych\n1\nWłączone\n2\nRazem\nPodsumowanie peerów WireGuard\nUrządzenia\n2\nWłączone\n1\nPeery z ostatnim uzgodnieniem\n1\nOdebrano\n180 MB\nWysłano\n120 MB\nPeery WireGuard\nUrządzenie 1\nNiedawne uzgodnienie · 1.01.2027, 11:59 · Włączony · 300 MB\nUrządzenie 2\nWyłączony · 0 B",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 7
+    },
+    {
+      "file": "unifi-pl-light.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "UniFi\n\nDane testowe\n\n10 Dni\nCzas działania\nDZIAŁA\nWAN\n12\nUżytkownicy LAN\n18\nUżytkownicy WLAN\nLiczniki lokalizacji\nUrządzenia\n8\nKlienci\n30\nZaadaptowane urządzenia\nUrządzenie 1\nU6 · Online\nUrządzenie 2\nUSW · Online\nUrządzenie 3\nU6 · Offline",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "kopia-pl-light.webp",
+      "size": [
+        664,
+        294
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n2 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie\nKlienci / źródła\ndemo-server #1\nBezczynne · Ostatni wynik: Udane · Błędy: 0 · Pliki: 16384\nOstatnia: 1.01.2027, 10:00 · Następna: 1.01.2027, 22:00\nRozmiar migawki: 42 GB\ndemo-server #2\nW toku · Ostatni wynik: Udane · Błędy: 0 · Pliki: 1820\nOstatnia: 1.01.2027, 10:00\nRozmiar migawki: 12 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "urbackup-pl-light.webp",
+      "size": [
+        664,
+        244
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOk\n1\nBłędy\n0\nNieaktualne\n87,5 GiB\nUżyta pamięć\nKlienci / źródła\ndemo-pc\nUdane · Online\nPliki: 1.01.2027, 10:00\nZapisano: 70 GB\ndemo-laptop\nBłędy · Offline\nPliki: 1.01.2027, 10:00\nZapisano: 24 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "proxmoxbackupserver-pl-light.webp",
+      "size": [
+        664,
+        307
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMagazyn danych\n1\nNieudane zadania 24h\n8%\nProcesor\n38%\nPamięć\nMagazyny\ndemo-store\n240 GB / 500 GB\nOstatnie operacje\nbackup\nUdane\nOstatnia: 1.01.2027, 10:00\nverify\nBłędy\nOstatnia: 1.01.2027, 10:00",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 3
+    }
+  ],
+  "routes": [
+    [
+      "Authentik",
+      "datav2"
+    ],
+    [
+      "Authentik",
+      "extended"
+    ],
+    [
+      "Authentik",
+      "users"
+    ],
+    [
+      "Cloudflare Tunnel",
+      "cfd_tunnel"
+    ],
+    [
+      "Cloudflare Tunnel",
+      "connections"
+    ],
+    [
+      "Cloudflare Tunnel",
+      "extended"
+    ],
+    [
+      "Gluetun",
+      "extended"
+    ],
+    [
+      "Gluetun",
+      "ip"
+    ],
+    [
+      "Headscale",
+      "extended"
+    ],
+    [
+      "Headscale",
+      "node"
+    ],
+    [
+      "Kopia",
+      "extended"
+    ],
+    [
+      "Kopia",
+      "status"
+    ],
+    [
+      "NetAlertX",
+      "datav2"
+    ],
+    [
+      "NetAlertX",
+      "extended"
+    ],
+    [
+      "NextDNS",
+      "analytics/status"
+    ],
+    [
+      "NextDNS",
+      "extended"
+    ],
+    [
+      "Pangolin",
+      "extended"
+    ],
+    [
+      "Pangolin",
+      "resources"
+    ],
+    [
+      "Pangolin",
+      "sites"
+    ],
+    [
+      "Proxmox Backup Server",
+      "extended"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/status"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/tasks"
+    ],
+    [
+      "Proxmox Backup Server",
+      "status/datastore-usage"
+    ],
+    [
+      "Tailscale",
+      "device"
+    ],
+    [
+      "Tailscale",
+      "extended"
+    ],
+    [
+      "UniFi",
+      "extended"
+    ],
+    [
+      "UniFi",
+      "stat/sites"
+    ],
+    [
+      "UrBackup",
+      "extended"
+    ],
+    [
+      "UrBackup",
+      "status"
+    ],
+    [
+      "WireGuard Easy",
+      "clientv2"
+    ],
+    [
+      "WireGuard Easy",
+      "extended"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "6",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "25b032a44bc1588caf7de940e549da92c9c5bec9"
+}

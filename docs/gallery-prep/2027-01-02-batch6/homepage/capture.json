@@ -1,0 +1,611 @@
+{
+  "captures": [
+    {
+      "file": "headscale-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nNAME\n192.0.2.15\nADDRESS\n2 hours ago\nLAST SEEN\nOnline\nSTATUS",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "tailscale-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nADDRESS\n2h Ago\nLAST SEEN\n5w\nEXPIRES",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "gluetun-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPUBLIC IP\nMasovia\nREGION\nPoland\nCOUNTRY",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "cloudflared-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Cloudflare Tunnel\n\nFixture data\n\nHealthy\nSTATUS\n203.0.113.10\nORIGIN IP",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "nextdns-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDEFAULT\n2,310\nBLOCKED\n510\nALLOWED",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "authentik-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUSERS\n48\nLOGINS (24H)\n2\nFAILED LOGINS (24H)\n31\nAUTHS (24H)",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "netalertx-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTOTAL\n28\nCONNECTED\n2\nNEW DEVICES\n1\nDOWN ALERTS",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "pangolin-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSITES\n2 / 2\nRESOURCES\n2 / 3\nTARGETS\n310 MB\nTRAFFIC",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "wgeasy-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "WireGuard Easy\n\nFixture data\n\n1\nCONNECTED\n1\nENABLED\n2\nTOTAL",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "unifi-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UniFi\n\nFixture data\n\n10 Days\nUPTIME\nUP\nWAN\n12\nLAN USERS\n18\nWLAN USERS",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "kopia-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nSTATUS\n39.1 GiB\nSIZE\n2 h\nLAST RUN\n10 h\nNEXT RUN",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "urbackup-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOK\n1\nERRORS\n0\nOUT OF DATE\n87.5 GiB\nUSED STORAGE",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "proxmoxbackupserver-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDATASTORE\n1\nFAILED TASKS 24H\n8%\nCPU\n38%\nMEMORY",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "headscale-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nNAME\n192.0.2.15\nADDRESS\n2 hours ago\nLAST SEEN\nOnline\nSTATUS",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "tailscale-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nADDRESS\n2h Ago\nLAST SEEN\n5w\nEXPIRES",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "gluetun-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPUBLIC IP\nMasovia\nREGION\nPoland\nCOUNTRY",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "cloudflared-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Cloudflare Tunnel\n\nFixture data\n\nHealthy\nSTATUS\n203.0.113.10\nORIGIN IP",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "nextdns-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDEFAULT\n2,310\nBLOCKED\n510\nALLOWED",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "authentik-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUSERS\n48\nLOGINS (24H)\n2\nFAILED LOGINS (24H)\n31\nAUTHS (24H)",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "netalertx-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTOTAL\n28\nCONNECTED\n2\nNEW DEVICES\n1\nDOWN ALERTS",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "pangolin-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSITES\n2 / 2\nRESOURCES\n2 / 3\nTARGETS\n310 MB\nTRAFFIC",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "wgeasy-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "WireGuard Easy\n\nFixture data\n\n1\nCONNECTED\n1\nENABLED\n2\nTOTAL",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "unifi-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UniFi\n\nFixture data\n\n10 Days\nUPTIME\nUP\nWAN\n12\nLAN USERS\n18\nWLAN USERS",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "kopia-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nSTATUS\n39.1 GiB\nSIZE\n2 h\nLAST RUN\n10 h\nNEXT RUN",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "urbackup-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOK\n1\nERRORS\n0\nOUT OF DATE\n87.5 GiB\nUSED STORAGE",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "proxmoxbackupserver-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDATASTORE\n1\nFAILED TASKS 24H\n8%\nCPU\n38%\nMEMORY",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "headscale-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNAZWA\n192.0.2.15\nADRES\n2 godziny temu\nOSTATNIO DOSTĘPNY\nOnline\nSTATUS",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "tailscale-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nADRES\n2godzin temu\nOSTATNIO DOSTĘPNY\n5tygodni\nWYGASA ZA",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "gluetun-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nADRES PUBLICZNY\nMasovia\nREGION\nPoland\nPAŃSTWO",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "cloudflared-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Cloudflare Tunnel\n\nDane testowe\n\nHealthy\nSTATUS\n203.0.113.10\nIP ŹRÓDŁA",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "nextdns-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDEFAULT\n2310\nBLOCKED\n510\nALLOWED",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "authentik-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUŻYTKOWNICY\n48\nLOGOWANIA (24H)\n2\nNIEUDANE LOGOWANIA (24H)\n31\nUWIERZYTELNIENIA (24H)",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "netalertx-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRAZEM\n28\nPOŁĄCZONO\n2\nNOWE URZĄDZENIA\n1\nALERTY NIEDOSTĘPNOŚCI",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "pangolin-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nSTRONY\n2 / 2\nZASOBY\n2 / 3\nCELE\n310 MB\nRUCH",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "wgeasy-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "WireGuard Easy\n\nDane testowe\n\n1\nPOŁĄCZONYCH\n1\nWŁĄCZONE\n2\nRAZEM",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "unifi-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UniFi\n\nDane testowe\n\n10 Dni\nCZAS DZIAŁANIA\nDZIAŁA\nWAN\n12\nUŻYTKOWNICY LAN\n18\nUŻYTKOWNICY WLAN",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "kopia-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nSTATUS\n39,1 GiB\nROZMIAR\n2 h\nOSTATNIE URUCHOMIENIE\n10 h\nNASTĘPNE URUCHOMIENIE",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "urbackup-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOK\n1\nBŁĘDY\n0\nNIEAKTUALNE\n87,5 GiB\nUŻYTA PAMIĘĆ",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "proxmoxbackupserver-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMAGAZYN DANYCH\n1\nNIEUDANE ZADANIA 24H\n8%\nPROCESOR\n38%\nPAMIĘĆ",
+      "theme": "theme-slate dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "headscale-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNAZWA\n192.0.2.15\nADRES\n2 godziny temu\nOSTATNIO DOSTĘPNY\nOnline\nSTATUS",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "tailscale-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nADRES\n2godzin temu\nOSTATNIO DOSTĘPNY\n5tygodni\nWYGASA ZA",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "gluetun-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nADRES PUBLICZNY\nMasovia\nREGION\nPoland\nPAŃSTWO",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "cloudflared-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Cloudflare Tunnel\n\nDane testowe\n\nHealthy\nSTATUS\n203.0.113.10\nIP ŹRÓDŁA",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "nextdns-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDEFAULT\n2310\nBLOCKED\n510\nALLOWED",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "authentik-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUŻYTKOWNICY\n48\nLOGOWANIA (24H)\n2\nNIEUDANE LOGOWANIA (24H)\n31\nUWIERZYTELNIENIA (24H)",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "netalertx-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRAZEM\n28\nPOŁĄCZONO\n2\nNOWE URZĄDZENIA\n1\nALERTY NIEDOSTĘPNOŚCI",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "pangolin-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nSTRONY\n2 / 2\nZASOBY\n2 / 3\nCELE\n310 MB\nRUCH",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "wgeasy-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "WireGuard Easy\n\nDane testowe\n\n1\nPOŁĄCZONYCH\n1\nWŁĄCZONE\n2\nRAZEM",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "unifi-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UniFi\n\nDane testowe\n\n10 Dni\nCZAS DZIAŁANIA\nDZIAŁA\nWAN\n12\nUŻYTKOWNICY LAN\n18\nUŻYTKOWNICY WLAN",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "kopia-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nSTATUS\n39,1 GiB\nROZMIAR\n2 h\nOSTATNIE URUCHOMIENIE\n10 h\nNASTĘPNE URUCHOMIENIE",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "urbackup-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOK\n1\nBŁĘDY\n0\nNIEAKTUALNE\n87,5 GiB\nUŻYTA PAMIĘĆ",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    },
+    {
+      "file": "proxmoxbackupserver-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMAGAZYN DANYCH\n1\nNIEUDANE ZADANIA 24H\n8%\nPROCESOR\n38%\nPAMIĘĆ",
+      "theme": "theme-slate light",
+      "counter_checks": 0
+    }
+  ],
+  "routes": [
+    [
+      "Authentik",
+      "datav2"
+    ],
+    [
+      "Authentik",
+      "users"
+    ],
+    [
+      "Cloudflare Tunnel",
+      "cfd_tunnel"
+    ],
+    [
+      "Cloudflare Tunnel",
+      "connections"
+    ],
+    [
+      "Gluetun",
+      "ip"
+    ],
+    [
+      "Headscale",
+      "node"
+    ],
+    [
+      "Kopia",
+      "status"
+    ],
+    [
+      "NetAlertX",
+      "datav2"
+    ],
+    [
+      "NextDNS",
+      "analytics/status"
+    ],
+    [
+      "Pangolin",
+      "resources"
+    ],
+    [
+      "Pangolin",
+      "sites"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/status"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/tasks"
+    ],
+    [
+      "Proxmox Backup Server",
+      "status/datastore-usage"
+    ],
+    [
+      "Tailscale",
+      "device"
+    ],
+    [
+      "UniFi",
+      "stat/sites"
+    ],
+    [
+      "UrBackup",
+      "status"
+    ],
+    [
+      "WireGuard Easy",
+      "clientv2"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": true,
+  "compact": false,
+  "batch": "6",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0"
+}

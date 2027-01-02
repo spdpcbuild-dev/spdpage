@@ -267,6 +267,26 @@
 .gaming ul[data-fill][style*="--sp-columns"] {
   grid-template-columns: repeat(var(--sp-columns), minmax(0, 1fr));
 }
+/* Shared extended rows can contain several localized status/date/value labels.
+ * Let both columns wrap instead of squeezing the name to zero width. */
+.gaming ul[data-extended-rows] > li > .gaming-words {
+  flex: 1 1 42%;
+  min-width: 0;
+}
+.gaming ul[data-extended-rows] > li > .gaming-words > :is(b, small) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gaming ul[data-extended-rows] > li > small {
+  flex: 0 1 54%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+.service-card > .gaming > [data-extended-rows]:not([data-measured]) {
+  max-height: none;
+}
 /* The picture of a row is as high as the row */
 .sp-picture {
   position: relative;

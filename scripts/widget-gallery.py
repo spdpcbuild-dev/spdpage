@@ -25,7 +25,7 @@ parser.add_argument("--dev", action="store_true")
 parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--port", type=int, default=3997)
-parser.add_argument("--batch", choices=("1", "2", "3", "4", "5"), default="1", help="Preserve the original gallery; opt into batch 2, 3, 4 or 5")
+parser.add_argument("--batch", choices=("1", "2", "3", "4", "5", "6"), default="1", help="Preserve the original gallery; opt into batches 2–6")
 selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
 selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
@@ -189,6 +189,11 @@ if args.batch == "4":
 
 if args.batch == "5":
     from widget_gallery_batch5 import TYPES, GROUPS
+
+    types, groups = TYPES, GROUPS
+
+if args.batch == "6":
+    from widget_gallery_batch6 import TYPES, GROUPS
 
     types, groups = TYPES, GROUPS
 
@@ -392,6 +397,7 @@ def main():
                             page.mouse.move(0, 0)
                             page.wait_for_timeout(300)
                             counter_checks = 0
+                            row_checks = 0
                             if not args.upstream:
                                 checks = card.evaluate("""card => [...card.querySelectorAll('[data-sp-counters] > .service-block')].map(block => {
                                   const value = block.querySelector('.service-block-value'), label = block.querySelector('.service-block-label');
@@ -405,6 +411,20 @@ def main():
                                 }).filter(Boolean)""")
                                 assert all(c["centered"] and not c["overflow"] and not c["broken"] for c in checks), (name, language, mode, checks)
                                 counter_checks = len(checks)
+                                if args.batch == "6":
+                                    row_layout = card.evaluate("""card => [...card.querySelectorAll('[data-extended-rows] > li')].map(row => {
+                                      const bounds = row.getBoundingClientRect();
+                                      const words = row.querySelector('.gaming-words');
+                                      const detail = row.querySelector(':scope > small');
+                                      const w = words?.getBoundingClientRect(), d = detail?.getBoundingClientRect();
+                                      const name = words?.querySelector('b');
+                                      return {name:name?.textContent, readable:!name || (name.clientWidth>8 && name.scrollWidth<=name.clientWidth+1),
+                                        inside:!d || (d.right<=bounds.right+1 && d.left>=bounds.left-1 && detail.scrollWidth<=detail.clientWidth+1),
+                                        separate:!w || !d || w.right<=d.left+1};
+                                    })""")
+                                    assert all(c["readable"] and c["inside"] and c["separate"] for c in row_layout), (name, language, mode, row_layout)
+                                    row_checks = len(row_layout)
+
                             png = card.screenshot(animations="disabled")
                             from io import BytesIO
                             output = out / f"{item['type']}-{language}-{mode}.webp"
@@ -415,7 +435,7 @@ def main():
                                 assert im.height > 400, "Editor content is not included in the capture frame"
                             assert all(bad not in card.inner_text() for bad in ("NaN", "undefined"))
                             summaries.append({"file": output.name, "size": list(im.size),
-                                              "text": card.inner_text(), "theme": page.locator("html").get_attribute("class"), "counter_checks": counter_checks})
+                                              "text": card.inner_text(), "theme": page.locator("html").get_attribute("class"), "counter_checks": counter_checks, "row_checks": row_checks})
                         context.close()
                 browser.close()
             if args.peanut_series:

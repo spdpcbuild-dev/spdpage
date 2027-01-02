@@ -20,7 +20,7 @@ export function Rows({ title, rows, shape, empty, usual }) {
       {title && <h4>{title}</h4>}
       {rows.length === 0 && <p className="gaming-nobody">{empty}</p>}
       {rows.length > 0 && (
-        <List count={rows.length} usual={usual} data-shape={shape}>
+        <List count={rows.length} usual={usual} data-shape={shape} data-extended-rows="true">
           {rows.map((row) => (
             <li key={row.id} title={[row.name, row.about].filter(Boolean).join(" · ")}>
               {shape && (
