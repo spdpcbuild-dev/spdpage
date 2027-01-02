@@ -1,0 +1,991 @@
+{
+  "captures": [
+    {
+      "file": "frigate-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion",
+      "sha256": "3b37293ca73bfb47bea21834914352fdf0af2b5dba076163e4f6395bd3baf1e9",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker (Klipper)\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status",
+      "sha256": "b07ccc4542f8fd4342fe57f21a5c2596062b71b194d15170d3b9c4aab14cd84e",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers",
+      "sha256": "90566e8a72b30343ba67947de494a17c81f419bd363e911dab1f53a1454a50c4",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs",
+      "sha256": "bf2e3f406e498e65010ad74cfc6a48837e592e6d9f6dba6d25b7f5062d079d91",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mikrotik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases",
+      "sha256": "a8403f10ded911ad4995a8215117664ad49e0fd2572d388f100da94daf7dddd3",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-en-dark.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album",
+      "sha256": "190826a36649f1bb43f273b56cb71d59e2330a9a745072a0610ce2fcc6f1763f",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-en-dark.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Coin Market Cap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%",
+      "sha256": "7f6e3f9b144bea51c1efd9e318fbd0d48d3760ad7f584725a62ad27ffc3d8cc6",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-en-dark.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45",
+      "sha256": "b4ad6e9b134f23629aeeeb73cdbef06612ab67f7229bc3e5163bd7c5662a17bc",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPodcasts\n1d\nDuration\n84\nBooks\n11d16h\nDuration",
+      "sha256": "f39fbc91bda2934975139a40e5bb136da5b9492638c6256ccd716400d9da5d06",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSongs\n5\nMovies\n9\nEpisodes\n0\nOther",
+      "sha256": "ebe5a5c049a904ca8d95cffeabd4151653e629d3fbe9e5ab7461eddf3f3487fd",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSeries\n784\nFiles",
+      "sha256": "4d4fe95a57637a440c7b81b5cc18271a1172bc541927f2a5fa4cf971b896465c",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMissing Episodes\n2\nMissing Movies",
+      "sha256": "c2e0deb7a37b4ba85bffa9ccb2bd6b9f5feed4954c8e7ec3fc9253d1bf8dba74",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGrabs\n1,940\nQueries\n0\nFail Grabs\n3\nFail Queries",
+      "sha256": "957391c77302b8d52a710c11c880f8c698b2f84310acfef434924b78247f161a",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nConfigured\n1\nErrored",
+      "sha256": "96c079e4ee7081579a6848d30b14e3e8bfe97e5c4dc59b9a31ae875820b902e2",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nItems Handled\n24\nEpisodes Handled\n8\nMovies Handled\n28 GB\nReclaimable",
+      "sha256": "686414cb3b2af6fdb576183d2e1813f69bb703f3d8c3f8557ce2ebfb0ee2a5cd",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-en-dark.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli (Plex)\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00",
+      "sha256": "f48124c17adf3ddbeb9a56534e0b3ebf5922c8a55e56dec375ebef5dade33d69",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nFixture data\n\nSucceeded\nResult\n5\nTotal PRs\n3\nMy PRs\n3\nApproved",
+      "sha256": "bbc5e9aa50af70b76627f7c1c270bbe8d0c0af966b316b5b1caf2765ef6fa941",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-web\n\nFixture data\n\n1,218\nBooks\n308\nAuthors\n15\nCategories\n41\nSeries",
+      "sha256": "402636bed6b7eb71b870cf22af4efbcfef81c8e162b8aa34fff9c7ec3ac89804",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Channels DVR Server\n\nFixture data\n\n64\nShows\n328\nRecordings\n6\nScheduled\n15\nPasses",
+      "sha256": "ca4f1d9d57ebb4406ee073b0638bbf7c9d325f8ad09b81d026c048caaa09bc22",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ESPHome\n\nFixture data\n\n20\nOnline\n1\nOffline\n0\nUnknown\n21\nTotal",
+      "sha256": "3c26228fb98a23ddfcdf923635a72a144dda0f4f87bfa3c6b3abf3c913eb5e21",
+      "icon": "esphome",
+      "extendedSupported": true
+    },
+    {
+      "file": "frigate-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Frigate\n\nFixture data\n\n3\nCameras\n1d\nUptime\n0.16.0\nVersion",
+      "sha256": "db0d77367623b0acbb0f51dfe439468e99f54adf5225518e47250ba8612dc84e",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker (Klipper)\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status",
+      "sha256": "f943900e654cfdbeb2044b6ec0f056bd2c687bec95d24f81e26b2946a7752d35",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers",
+      "sha256": "00580dae84c203504b7e90fc12d4a262c289740e892ec79fac8392696d144c0d",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs",
+      "sha256": "9e8c7869cd93837f1ef4b3cde40f99b2d32d75a5d25589f265dc4737da2c4d70",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mikrotik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases",
+      "sha256": "ad374b98b0077176de06d0312231da34ee32f1e6ce4324eff96d385e295aeca6",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-en-light.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album",
+      "sha256": "2622d2e427ff64cc99191df82e52f2a1b42fe6e3cbad772b839a946b5268a61a",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-en-light.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Coin Market Cap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%",
+      "sha256": "3acf057d51e581d9d9e0dcc6aa02d7a5a52f54e97c8def17c6401ce3810f789a",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-en-light.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45",
+      "sha256": "c571e27575ef29119442b72eb3332e5e07c9a491f72e8b7fb3dfd7e8a9d2ade7",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPodcasts\n1d\nDuration\n84\nBooks\n11d16h\nDuration",
+      "sha256": "11d2d17fd64c435928f94caff6045a4bdb98ba50df82f0c36b0e3388282c4529",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSongs\n5\nMovies\n9\nEpisodes\n0\nOther",
+      "sha256": "e510742175fa0ae320d39e10c79915844c9c9c5d15c471b0654aa52abaf72a81",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSeries\n784\nFiles",
+      "sha256": "fc6038ebe240d98b9d582404973bc8508d17966ff1d24d36f0b4e16f731497e9",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMissing Episodes\n2\nMissing Movies",
+      "sha256": "60f5274d98d26646e2fcddf24a650dd5048a541829c5c1965fe00bba18beca29",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGrabs\n1,940\nQueries\n0\nFail Grabs\n3\nFail Queries",
+      "sha256": "467867833839828a54ea512b8eb15d951ef0cfa2a2f555aba5ab7bacd6577f59",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nConfigured\n1\nErrored",
+      "sha256": "5ee732952563eea1bcc96df0427050044268de6bc275d5253f7dc9d4ff869293",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nItems Handled\n24\nEpisodes Handled\n8\nMovies Handled\n28 GB\nReclaimable",
+      "sha256": "9681b81c9b03f06694ce3e264ee4cc9ece779932bce0a493a5f1e61ba0f2ce2c",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-en-light.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli (Plex)\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00",
+      "sha256": "57369b3550b718123a6a96ebc02af3b10aec6bcab76cbdbe17de4466c271441c",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nFixture data\n\nSucceeded\nResult\n5\nTotal PRs\n3\nMy PRs\n3\nApproved",
+      "sha256": "0a4ee27938ede9044d976038790d041e388056fa3aaa760cbedc23925d2c2d4d",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-web\n\nFixture data\n\n1,218\nBooks\n308\nAuthors\n15\nCategories\n41\nSeries",
+      "sha256": "ceeb9baaf6a4abcc7cd99de7268ab02b861b147378d7521bafc0e780eb76142d",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Channels DVR Server\n\nFixture data\n\n64\nShows\n328\nRecordings\n6\nScheduled\n15\nPasses",
+      "sha256": "84a40ae96af5ec32fdb65c48f43e772e08e66521195e27a3a1f40822da823a9f",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ESPHome\n\nFixture data\n\n20\nOnline\n1\nOffline\n0\nUnknown\n21\nTotal",
+      "sha256": "cdeb1fe3f30cac2b8bb4b900ea000fce5e8cf6f2708e43040b3b31cce772f830",
+      "icon": "esphome",
+      "extendedSupported": true
+    },
+    {
+      "file": "frigate-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja",
+      "sha256": "eea6b1e289808ec07824d76d479db9efb4162de6f143272b58d64cb7aeea18bb",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker (Klipper)\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku",
+      "sha256": "5cc4892eb4983a7498ce236d1df10d593f9101fee9829071cdb63bf58c915c44",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery",
+      "sha256": "25aa47fa25f2ddb4ef4c177b7e599852696024220c6a6dbd84318ed430d14ee9",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki",
+      "sha256": "1e1674eb53b22eade49bd71e473b4c1104141e4892c0dbf8d01599586fd77a10",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mikrotik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy",
+      "sha256": "4683f319e380fa3bd495dfd3d6a35db40ff0be6044d3ef6a98df1f5dd8a283e5",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-pl-dark.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album",
+      "sha256": "329f2ac9d0e3981420eefc2b78a306b9a0bdd50b481fc1f35a5627108ccb422b",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-pl-dark.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Coin Market Cap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%",
+      "sha256": "17dda33f9a42cb8b2996d7924467423c7a5cff1c6f10079b04097f710f8fbdb8",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-pl-dark.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD",
+      "sha256": "dc087c5d55c8e2c514a5ea6ba3d30197647fb5562fac943afaaeaabefc0b54d2",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPodcasty\n1d\nCzas podcastów\n84\nKsiążki\n11d16g\nCzas książek",
+      "sha256": "589deb2f58e422e12bc832da48e6fa0045f45983c38be933b2a9e68c5ca9b313",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPiosenki\n5\nFilmy\n9\nOdcinki\n0\nInne",
+      "sha256": "24726153ceff76bd0c9ffbc72c921a4830da58b0a25bc944debbadb92e4d7538",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSerie\n784\nPliki",
+      "sha256": "6df8fefb9d7d511d02cce113bd42f219a12ac949dff927810c8a20b84b092f97",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBrakujące odcinki\n2\nBrakujące filmy",
+      "sha256": "7eb6c8f48796d5a1b14b37931138bacd81900b1cfbbbea8843e118b2fc96190b",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPochwycenia\n1940\nZapytania\n0\nNieudane pochwycenia\n3\nNieudane zapytania",
+      "sha256": "bbdaeb3b24c84d7b756988bcc980f9c1591d31fe89905dc0a778cd3e61fa965d",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSkonfigurowane\n1\nZ błędami",
+      "sha256": "6eb7935b01efde17cf409bbbfe3803ba21f6bc2504fd1aa5f09a9c30413d3835",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nObsługiwane elementy\n24\nObsługiwane odcinki\n8\nObsługiwane filmy\n28 GB\nOdzyskiwalne",
+      "sha256": "acce4f13bd4a09d9139c78c12f4b007737732a5e1bb66d5604521f77660a1a10",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-pl-dark.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli (Plex)\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00",
+      "sha256": "1554ef951ef4971b311fb2df1cc1da562e551e244f78fef038f2519564214eea",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nDane testowe\n\nUkończono\nWynik\n5\nŁącznie PRs\n3\nMoje PRs\n3\nZaakceptowane",
+      "sha256": "b42d65ee853bb2be170ed89bd18f7e5dba62d01268e7c6b991e294b72f432219",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-web\n\nDane testowe\n\n1218\nKsiążki\n308\nAutorzy\n15\nKategorie\n41\nSerie",
+      "sha256": "72d53ae1ccd0c96cb994ef07909628c04dd49478af3a28986e22d1a7d7a538ba",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Channels DVR Server\n\nDane testowe\n\n64\nSeriale\n328\nNagrania\n6\nW kolejce\n15\nPrzebiegi",
+      "sha256": "2abb248910e1ad0576ca79dda07f1bb9b21411a2ec8c5838f8755812f4a47b04",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ESPHome\n\nDane testowe\n\n20\nDostępny\n1\nNiedostępny\n0\nNieznany\n21\nRazem",
+      "sha256": "8d755ccb801e9c9ddac0efe421d9b69b5bda1dd3071f645b1c850c1df261e26d",
+      "icon": "esphome",
+      "extendedSupported": true
+    },
+    {
+      "file": "frigate-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Frigate\n\nDane testowe\n\n3\nKamery\n1d\nCzas działania\n0.16.0\nWersja",
+      "sha256": "80558e3d293957a1a2e50627b1cefccd24984fab38599639c8213644d7e48828",
+      "icon": "frigate",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Moonraker (Klipper)\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku",
+      "sha256": "979f2d1646cb87f62e19313007c311792eeb76e85e5da2b58bcb6e31bfac0424",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery",
+      "sha256": "f2f95466ecbb23d85a48129c32b7b684d602b2ebd604f025d375b2580f709e2e",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "emby-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki",
+      "sha256": "0994b56f7026775af04ddcde134ed40313fc976710266f93c5e5c2dfd79e7d1d",
+      "icon": "emby",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mikrotik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy",
+      "sha256": "54d9280c0a06890f691d2526f34ad549d5ccb4c32366624529ad9f7bb0342217",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-pl-light.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album",
+      "sha256": "cf9069e4df47518b39be9bef70824008fa7c8e5905e2fe43c1883e7b85729b36",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "coinmarketcap-pl-light.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Coin Market Cap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%",
+      "sha256": "aad0789ffe3a8ddd7fd7ad8d7e01505e8e2c21bc3f4d4c34eb06c5a65771b5d2",
+      "icon": "cash",
+      "extendedSupported": true
+    },
+    {
+      "file": "stocks-pl-light.webp",
+      "size": [
+        664,
+        105
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD",
+      "sha256": "9a0407a6d9ae4fce142669e20b77ff5dffcef88bac262f42488d57c4e22437da",
+      "icon": "chart-line",
+      "extendedSupported": true
+    },
+    {
+      "file": "audiobookshelf-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPodcasty\n1d\nCzas podcastów\n84\nKsiążki\n11d16g\nCzas książek",
+      "sha256": "cd600f6d2b4cf3287b44cc7b2952da940f07af37723b19d3910acbb2646cd704",
+      "icon": "audiobookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPiosenki\n5\nFilmy\n9\nOdcinki\n0\nInne",
+      "sha256": "6fbc23cc1aca551ed1e0fbf6ad735cc05582c2a00d63c4bd8d289f019e3fd32f",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSerie\n784\nPliki",
+      "sha256": "099992f5f432310d76d2a39d457728f6bf717c70329c77dfb725c3cac6c94fc2",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "bazarr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBrakujące odcinki\n2\nBrakujące filmy",
+      "sha256": "88eb9e2dc5015bed0cd3c6a14c48939a8c6361a2b711ca7d48e9012f2fc743e2",
+      "icon": "bazarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPochwycenia\n1940\nZapytania\n0\nNieudane pochwycenia\n3\nNieudane zapytania",
+      "sha256": "70017a8e68a532a534e9ff95a5402897be30778de68a609485f75545709c6d30",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jackett-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSkonfigurowane\n1\nZ błędami",
+      "sha256": "4f3e5286e7339f7d11b52820c87cc2f1c692e9c9391fbe28be765e911b8fb366",
+      "icon": "jackett",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nObsługiwane elementy\n24\nObsługiwane odcinki\n8\nObsługiwane filmy\n28 GB\nOdzyskiwalne",
+      "sha256": "8732cbe7236ab56ad0e7fc52c6e4cb4208b14224d9d72944895e676c9cbef459",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "tautulli-pl-light.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Tautulli (Plex)\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00",
+      "sha256": "7e4178dfbdac86dcf429d489b69407bba421ff018ae01e5e43a9168bd7caaedd",
+      "icon": "tautulli",
+      "extendedSupported": true
+    },
+    {
+      "file": "azuredevops-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Azure DevOps\n\nDane testowe\n\nUkończono\nWynik\n5\nŁącznie PRs\n3\nMoje PRs\n3\nZaakceptowane",
+      "sha256": "88e84175bc8ca439b21bf4b33ddcb7605127ea03814482f4c4f2fbec28dbe5d5",
+      "icon": "azure-devops",
+      "extendedSupported": true
+    },
+    {
+      "file": "calibreweb-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Calibre-web\n\nDane testowe\n\n1218\nKsiążki\n308\nAutorzy\n15\nKategorie\n41\nSerie",
+      "sha256": "5bdcec60d085f50d0ff30bc5b341e5aa0e1a1a82d52c02e6d070c4ddc502ef8a",
+      "icon": "calibre-web",
+      "extendedSupported": true
+    },
+    {
+      "file": "channelsdvrserver-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Channels DVR Server\n\nDane testowe\n\n64\nSeriale\n328\nNagrania\n6\nW kolejce\n15\nPrzebiegi",
+      "sha256": "3b3e58d175e011d3cc39d59d4ee828251893b105abdf8f4cd8946a3adfd262ab",
+      "icon": "channels-dvr",
+      "extendedSupported": true
+    },
+    {
+      "file": "esphome-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ESPHome\n\nDane testowe\n\n20\nDostępny\n1\nNiedostępny\n0\nNieznany\n21\nRazem",
+      "sha256": "2b790280278adc0b97797eb1b7d67f611bfff9c4e739d68158c778515db2a0fd",
+      "icon": "esphome",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Audiobookshelf",
+      "libraries"
+    ],
+    [
+      "Azure DevOps",
+      "pipeline"
+    ],
+    [
+      "Azure DevOps",
+      "pr"
+    ],
+    [
+      "Bazarr",
+      "episodes"
+    ],
+    [
+      "Bazarr",
+      "movies"
+    ],
+    [
+      "Calibre-web",
+      "stats"
+    ],
+    [
+      "Channels DVR Server",
+      "status"
+    ],
+    [
+      "Coin Market Cap",
+      "v1/cryptocurrency/quotes/latest"
+    ],
+    [
+      "ESPHome",
+      ""
+    ],
+    [
+      "Emby",
+      "Count"
+    ],
+    [
+      "Frigate",
+      "stats"
+    ],
+    [
+      "Jackett",
+      "indexers"
+    ],
+    [
+      "Jellystat",
+      "getViewsByLibraryType"
+    ],
+    [
+      "Kavita",
+      "info"
+    ],
+    [
+      "Maintainerr",
+      ""
+    ],
+    [
+      "Mikrotik",
+      "leases"
+    ],
+    [
+      "Mikrotik",
+      "system"
+    ],
+    [
+      "Moonraker (Klipper)",
+      "display_status"
+    ],
+    [
+      "Moonraker (Klipper)",
+      "print_stats"
+    ],
+    [
+      "Moonraker (Klipper)",
+      "webhooks"
+    ],
+    [
+      "Navidrome",
+      "getNowPlaying"
+    ],
+    [
+      "Prowlarr",
+      "indexerstats"
+    ],
+    [
+      "Pterodactyl",
+      "nodes"
+    ],
+    [
+      "Stocks",
+      "quote"
+    ],
+    [
+      "Tautulli (Plex)",
+      "get_activity"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
