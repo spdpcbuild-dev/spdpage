@@ -83,6 +83,11 @@ import ActivityFixture11 from "widgets/sparkyfitness/component";
 import ActivityFixture12 from "widgets/wallos/component";
 import ActivityFixture13 from "widgets/yourspotify/component";
 import ActivityFixture14 from "widgets/ghostfolio/component";
+import FinalFixture0 from "widgets/atsumeru/component";
+import FinalFixture1 from "widgets/docker/component";
+import FinalFixture2 from "widgets/gamedig/component";
+import FinalFixture3 from "widgets/tubearchivist/component";
+import FinalFixture4 from "widgets/unmanic/component";
 
 import config from "../../next-i18next.config.js";
 
@@ -93,7 +98,7 @@ import "styles/theme.css";
 import "spdpage/styles.css";
 import "spdpage/gaming/tiles.css";
 
-const compact = { dispatcharr: ActivityFixture0, minecraft: ActivityFixture1, ombi: ActivityFixture2, sportarr: ActivityFixture3, suwayomi: ActivityFixture4, tracearr: ActivityFixture5, trilium: ActivityFixture6, unifi_drive: ActivityFixture7, vikunja: ActivityFixture8, xteve: ActivityFixture9, lubelogger: ActivityFixture10, sparkyfitness: ActivityFixture11, wallos: ActivityFixture12, yourspotify: ActivityFixture13, ghostfolio: ActivityFixture14, azuredevops: Specialist0, calibreweb: Specialist1, channelsdvrserver: Specialist2, esphome: Specialist3, gitlab: Specialist4, mailcow: Specialist5, octoprint: Specialist6, booklore: Specialist7, hdhomerun: Specialist8, karakeep: Specialist9, linkwarden: Specialist10, mastodon: Specialist11, nzbget: DownloadFixture0, pyload: DownloadFixture1, transmission: DownloadFixture2, deluge: DownloadFixture3, flood: DownloadFixture4, qui: DownloadFixture5, tdarr: DownloadFixture6, jdownloader: DownloadFixture7, rutorrent: DownloadFixture8, autobrr: DownloadFixture9, develancacheui: DownloadFixture10, fileflows: DownloadFixture11, medusa: DownloadFixture12, mylar: DownloadFixture13, readarr: DownloadFixture14, slskd: DownloadFixture15, prometheus: Prometheus, proxmox: Proxmox, pfsense: PfSense, opnsense: OpnSense, unraid: Unraid, strelaysrv: StRelay, myspeed: MySpeed, openmediavault: OpenMediaVault, diskstation: DiskStation, qnap: Qnap, gatus: Gatus, healthchecks: Healthchecks, arcane: Arcane, filebrowser: FileBrowser, omada: Omada, evcc: Evcc, fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
+const compact = { atsumeru: FinalFixture0, docker: FinalFixture1, gamedig: FinalFixture2, tubearchivist: FinalFixture3, unmanic: FinalFixture4, dispatcharr: ActivityFixture0, minecraft: ActivityFixture1, ombi: ActivityFixture2, sportarr: ActivityFixture3, suwayomi: ActivityFixture4, tracearr: ActivityFixture5, trilium: ActivityFixture6, unifi_drive: ActivityFixture7, vikunja: ActivityFixture8, xteve: ActivityFixture9, lubelogger: ActivityFixture10, sparkyfitness: ActivityFixture11, wallos: ActivityFixture12, yourspotify: ActivityFixture13, ghostfolio: ActivityFixture14, azuredevops: Specialist0, calibreweb: Specialist1, channelsdvrserver: Specialist2, esphome: Specialist3, gitlab: Specialist4, mailcow: Specialist5, octoprint: Specialist6, booklore: Specialist7, hdhomerun: Specialist8, karakeep: Specialist9, linkwarden: Specialist10, mastodon: Specialist11, nzbget: DownloadFixture0, pyload: DownloadFixture1, transmission: DownloadFixture2, deluge: DownloadFixture3, flood: DownloadFixture4, qui: DownloadFixture5, tdarr: DownloadFixture6, jdownloader: DownloadFixture7, rutorrent: DownloadFixture8, autobrr: DownloadFixture9, develancacheui: DownloadFixture10, fileflows: DownloadFixture11, medusa: DownloadFixture12, mylar: DownloadFixture13, readarr: DownloadFixture14, slskd: DownloadFixture15, prometheus: Prometheus, proxmox: Proxmox, pfsense: PfSense, opnsense: OpnSense, unraid: Unraid, strelaysrv: StRelay, myspeed: MySpeed, openmediavault: OpenMediaVault, diskstation: DiskStation, qnap: Qnap, gatus: Gatus, healthchecks: Healthchecks, arcane: Arcane, filebrowser: FileBrowser, omada: Omada, evcc: Evcc, fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
 globalThis.React = React;
 
 function Revalidate() {
@@ -101,7 +106,7 @@ function Revalidate() {
   React.useEffect(() => {
     // Revalidate only hooks which already made a widget request. The browser harness
     // returns the next deterministic API response; this never writes history directly.
-    window.advanceGallery = () => mutate((key) => typeof key === "string" && key.startsWith("/api/services/proxy?"));
+    window.advanceGallery = () => mutate((key) => typeof key === "string" && (key.startsWith("/api/services/proxy?") || key.startsWith("/api/docker/statuses?") || key.startsWith("/api/docker/stats?")));
     return () => { delete window.advanceGallery; };
   }, [mutate]);
   return null;
@@ -133,13 +138,13 @@ async function setup() {
       extended: !compactOnly, url: "http://example.test", ...item.options,
     };
     const Compact = compact[item.type];
-    const icon = readable(item.icon, mode);
+    const icon = item.icon ? readable(item.icon, mode) : "";
     return (
       <li className="service" data-name={item.name} data-type={item.type}>
         <div className="service-card p-1 rounded-md font-medium relative overflow-clip">
           <div className="service-title flex select-none z-0">
             <div className="service-icon shrink-0 flex items-center justify-center w-12">
-              <span className={icon === "" ? "sp-edged" : undefined}><img src={`/gallery-icon/${icon || item.icon}.webp`} alt="" width="32" height="32" /></span>
+              {item.icon && <span className={icon === "" ? "sp-edged" : undefined}><img src={`/gallery-icon/${icon || item.icon}.webp`} alt="" width="32" height="32" /></span>}
             </div>
             <div className="service-name flex-1 px-2 py-2 text-sm text-left z-10">
               {item.name}

@@ -1,0 +1,498 @@
+{
+  "captures": [
+    {
+      "file": "atsumeru-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Atsumeru\n\nFixture data\n\n74\nSERIES\n148\nARCHIVES\n1,248\nCHAPTERS\n12\nCATEGORIES",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "docker-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Docker\n\nFixture data\n\n5%\nCPU\n155 MB\nMEM\n19.9 MB\nRX\n7.34 MB\nTX",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "gamedig-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "GameDig\n\nFixture data\n\n10\nPLAYERS\n24\nMAX PLAYERS\n2\nBOTS\n34 ms\nPING",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "tubearchivist-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tube Archivist\n\nFixture data\n\n10\nQUEUE\n570\nVIDEOS\n22\nCHANNELS\n11\nPLAYLISTS",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "unmanic-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unmanic\n\nFixture data\n\n4\nACTIVE WORKERS\n6\nTOTAL WORKERS\n42\nQUEUE LENGTH",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "atsumeru-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Atsumeru\n\nFixture data\n\n74\nSERIES\n148\nARCHIVES\n1,248\nCHAPTERS\n12\nCATEGORIES",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "docker-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Docker\n\nFixture data\n\n5%\nCPU\n155 MB\nMEM\n19.9 MB\nRX\n7.34 MB\nTX",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "gamedig-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "GameDig\n\nFixture data\n\n10\nPLAYERS\n24\nMAX PLAYERS\n2\nBOTS\n34 ms\nPING",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "tubearchivist-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tube Archivist\n\nFixture data\n\n10\nQUEUE\n570\nVIDEOS\n22\nCHANNELS\n11\nPLAYLISTS",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "unmanic-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unmanic\n\nFixture data\n\n4\nACTIVE WORKERS\n6\nTOTAL WORKERS\n42\nQUEUE LENGTH",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "atsumeru-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Atsumeru\n\nDane testowe\n\n74\nSERIE\n148\nARCHIWA\n1248\nROZDZIAŁY\n12\nKATEGORIE",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "docker-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Docker\n\nDane testowe\n\n5%\nPROCESOR\n155 MB\nPAM\n19,9 MB\nRX\n7,34 MB\nTX",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "gamedig-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "GameDig\n\nDane testowe\n\n10\nGRACZE\n24\nMAKSYMALNA ILOŚĆ GRACZY\n2\nBOTY\n34 ms\nPING",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "tubearchivist-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tube Archivist\n\nDane testowe\n\n10\nW KOLEJCE\n570\nPLIKI WIDEO\n22\nKANAŁY\n11\nPLAYLISTY",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "unmanic-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unmanic\n\nDane testowe\n\n4\nAKTYWNI PRACOWNICY\n6\nWSZYSCY PRACOWNICY\n42\nDŁUGOŚĆ KOLEJKI",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "atsumeru-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Atsumeru\n\nDane testowe\n\n74\nSERIE\n148\nARCHIWA\n1248\nROZDZIAŁY\n12\nKATEGORIE",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "docker-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Docker\n\nDane testowe\n\n5%\nPROCESOR\n155 MB\nPAM\n19,9 MB\nRX\n7,34 MB\nTX",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "gamedig-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "GameDig\n\nDane testowe\n\n10\nGRACZE\n24\nMAKSYMALNA ILOŚĆ GRACZY\n2\nBOTY\n34 ms\nPING",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "tubearchivist-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tube Archivist\n\nDane testowe\n\n10\nW KOLEJCE\n570\nPLIKI WIDEO\n22\nKANAŁY\n11\nPLAYLISTY",
+      "chart_points": 0,
+      "counter_checks": 0
+    },
+    {
+      "file": "unmanic-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unmanic\n\nDane testowe\n\n4\nAKTYWNI PRACOWNICY\n6\nWSZYSCY PRACOWNICY\n42\nDŁUGOŚĆ KOLEJKI",
+      "chart_points": 0,
+      "counter_checks": 0
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "Atsumeru",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Docker",
+      "docker/stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Docker",
+      "docker/statuses"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "GameDig",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tube Archivist",
+      "channels"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tube Archivist",
+      "downloads"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tube Archivist",
+      "playlists"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tube Archivist",
+      "videos"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Unmanic",
+      "pending"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Unmanic",
+      "workers"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Atsumeru",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Docker",
+      "docker/stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Docker",
+      "docker/statuses"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "GameDig",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tube Archivist",
+      "channels"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tube Archivist",
+      "downloads"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tube Archivist",
+      "playlists"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tube Archivist",
+      "videos"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Unmanic",
+      "pending"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Unmanic",
+      "workers"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Atsumeru",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Docker",
+      "docker/stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Docker",
+      "docker/statuses"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "GameDig",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tube Archivist",
+      "channels"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tube Archivist",
+      "downloads"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tube Archivist",
+      "playlists"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tube Archivist",
+      "videos"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Unmanic",
+      "pending"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Unmanic",
+      "workers"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Atsumeru",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Docker",
+      "docker/stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Docker",
+      "docker/statuses"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "GameDig",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tube Archivist",
+      "channels"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tube Archivist",
+      "downloads"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tube Archivist",
+      "playlists"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tube Archivist",
+      "videos"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Unmanic",
+      "pending"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Unmanic",
+      "workers"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": true,
+  "compact": false,
+  "catalogue": "final-fixtures.json",
+  "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0"
+}

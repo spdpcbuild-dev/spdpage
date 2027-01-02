@@ -2,9 +2,9 @@
   "schema": 1,
   "fixture_only": true,
   "publication": "prepared_not_published",
-  "image_count": 1504,
-  "widget_count": 123,
-  "preferred_variant_count": 1488,
+  "image_count": 1564,
+  "widget_count": 128,
+  "preferred_variant_count": 1548,
   "preferred": {
     "adguard/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-dark.webp",
     "adguard/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-batch4/homepage/adguard-en-light.webp",
@@ -42,6 +42,18 @@
     "argocd/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-metrics/spdpage/argocd-en-light.webp",
     "argocd/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-metrics/spdpage/argocd-pl-dark.webp",
     "argocd/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-metrics/spdpage/argocd-pl-light.webp",
+    "atsumeru/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-en-dark.webp",
+    "atsumeru/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-en-light.webp",
+    "atsumeru/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-pl-dark.webp",
+    "atsumeru/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-pl-light.webp",
+    "atsumeru/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-en-dark.webp",
+    "atsumeru/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-en-light.webp",
+    "atsumeru/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-pl-dark.webp",
+    "atsumeru/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-pl-light.webp",
+    "atsumeru/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-en-dark.webp",
+    "atsumeru/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-en-light.webp",
+    "atsumeru/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-pl-dark.webp",
+    "atsumeru/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-pl-light.webp",
     "audiobookshelf/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-media/homepage/audiobookshelf-en-dark.webp",
     "audiobookshelf/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-media/homepage/audiobookshelf-en-light.webp",
     "audiobookshelf/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-media/homepage/audiobookshelf-pl-dark.webp",
@@ -258,6 +270,18 @@
     "dispatcharr/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-activity/spdpage-expanded/dispatcharr-en-light.webp",
     "dispatcharr/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-activity/spdpage-expanded/dispatcharr-pl-dark.webp",
     "dispatcharr/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-activity/spdpage-expanded/dispatcharr-pl-light.webp",
+    "docker/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-en-dark.webp",
+    "docker/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-en-light.webp",
+    "docker/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-pl-dark.webp",
+    "docker/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-pl-light.webp",
+    "docker/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-en-dark.webp",
+    "docker/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-en-light.webp",
+    "docker/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-pl-dark.webp",
+    "docker/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-pl-light.webp",
+    "docker/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-en-dark.webp",
+    "docker/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-en-light.webp",
+    "docker/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-pl-dark.webp",
+    "docker/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-pl-light.webp",
     "downloadstation/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/downloadstation-en-dark.webp",
     "downloadstation/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-metrics/homepage/downloadstation-en-light.webp",
     "downloadstation/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-metrics/homepage/downloadstation-pl-dark.webp",
@@ -366,6 +390,18 @@
     "fritzbox/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-metrics/spdpage/fritzbox-en-light.webp",
     "fritzbox/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-metrics/spdpage/fritzbox-pl-dark.webp",
     "fritzbox/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-metrics/spdpage/fritzbox-pl-light.webp",
+    "gamedig/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-en-dark.webp",
+    "gamedig/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-en-light.webp",
+    "gamedig/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-pl-dark.webp",
+    "gamedig/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-pl-light.webp",
+    "gamedig/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-en-dark.webp",
+    "gamedig/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-en-light.webp",
+    "gamedig/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-pl-dark.webp",
+    "gamedig/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-pl-light.webp",
+    "gamedig/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-en-dark.webp",
+    "gamedig/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-en-light.webp",
+    "gamedig/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-pl-dark.webp",
+    "gamedig/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-pl-light.webp",
     "gatus/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/gatus-en-dark.webp",
     "gatus/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/gatus-en-light.webp",
     "gatus/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch1-homepage/gatus-pl-dark.webp",
@@ -1370,6 +1406,18 @@
     "truenas/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/truenas-en-light.webp",
     "truenas/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-01-batch2/spdpage/truenas-pl-dark.webp",
     "truenas/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-01-batch2/spdpage/truenas-pl-light.webp",
+    "tubearchivist/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-en-dark.webp",
+    "tubearchivist/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-en-light.webp",
+    "tubearchivist/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-pl-dark.webp",
+    "tubearchivist/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-pl-light.webp",
+    "tubearchivist/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-en-dark.webp",
+    "tubearchivist/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-en-light.webp",
+    "tubearchivist/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-pl-dark.webp",
+    "tubearchivist/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-pl-light.webp",
+    "tubearchivist/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-en-dark.webp",
+    "tubearchivist/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-en-light.webp",
+    "tubearchivist/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-pl-dark.webp",
+    "tubearchivist/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-pl-light.webp",
     "unifi_drive/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-activity/homepage/unifi_drive-en-dark.webp",
     "unifi_drive/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-activity/homepage/unifi_drive-en-light.webp",
     "unifi_drive/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-activity/homepage/unifi_drive-pl-dark.webp",
@@ -1382,6 +1430,18 @@
     "unifi_drive/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-activity/spdpage-expanded/unifi_drive-en-light.webp",
     "unifi_drive/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-activity/spdpage-expanded/unifi_drive-pl-dark.webp",
     "unifi_drive/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-activity/spdpage-expanded/unifi_drive-pl-light.webp",
+    "unmanic/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-en-dark.webp",
+    "unmanic/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-en-light.webp",
+    "unmanic/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-pl-dark.webp",
+    "unmanic/homepage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-pl-light.webp",
+    "unmanic/spdpage/compact/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-en-dark.webp",
+    "unmanic/spdpage/compact/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-en-light.webp",
+    "unmanic/spdpage/compact/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-pl-dark.webp",
+    "unmanic/spdpage/compact/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-pl-light.webp",
+    "unmanic/spdpage/expanded/en/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-en-dark.webp",
+    "unmanic/spdpage/expanded/en/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-en-light.webp",
+    "unmanic/spdpage/expanded/pl/dark": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-pl-dark.webp",
+    "unmanic/spdpage/expanded/pl/light": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-pl-light.webp",
     "unraid/homepage/compact/en/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch2-homepage/unraid-en-dark.webp",
     "unraid/homepage/compact/en/light": "docs/gallery-prep/2027-01-02-infrastructure/batch2-homepage/unraid-en-light.webp",
     "unraid/homepage/compact/pl/dark": "docs/gallery-prep/2027-01-02-infrastructure/batch2-homepage/unraid-pl-dark.webp",
@@ -13206,6 +13266,966 @@
       ],
       "sha256": "4b4b8eeea271969bf314864083fe9661e6164ef2fb05852c14c4a3d13c2f760b",
       "source": "ca06add4e9f20592236a35c6c212a84ec821c254",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3d593850dfc54efb85357bbba2eb3ec86db13d35ad4fc3f97d6fa6b44ec5e832",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "0eceaf0eb391db78dbb17b2f5b2994ebbef09a18efc7b1d76e6b16b6d575bf8e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "187c9e5572953962a5899b16219bcee4a494eb1363e1e9f78057405477e34a06",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/atsumeru-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "477907d7276410f4fb79a5e5a3a7631e66ebc6a9ef2d237e9ba5a5e4caee475b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3c6ceaa4cc25729a07fe66d5feb287205c54f0a5c2c3196b3003d841d9b2fd91",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "8f0256cf90d6c788954cdecd7b292a7247595faf148cb3f6792b6bf47690946e",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3762b21791a84b7be01771cb7c4065a8521e9972ec89485a63771b0d6cde52f7",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/docker-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "1871c704bc2c07b127580a82127137b02d08d8155033b3772c5847b2554c84a9",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "9d46ee735b30dc0f45ae6c942ed181c6426c3626a7862246aaf2605fe1aa05d8",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "4ec38bab088e4bfa02f134a2d5a383d6eafdc01f73f63b606b6db966a041e134",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "a38365d87fc064547ed19d83d8234ac54cd6d1962d7b3333078685de8239d2e2",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/gamedig-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        128
+      ],
+      "sha256": "7e60862a3a665ea9a5945fa6e453891a604ae2f61f573ae38fd0fc3283f14e92",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "cfffb3c17e03b5d28b0b2c7d4df90b2795eaae11b6a298cbd505ea2247b0727a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "3f689351c5281bf748b272b889a2b9e3fa62f40a24930a2a8ca59f758e445ea6",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "45bfde41ef78b3ed6c2a687474b8337d139d3c0e824fbab05c02758e30954b3b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/tubearchivist-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "24137808126ccdda301718e03f47293398af876ac7588b3a1287a5b60a9d768a",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "865412e57a607211a882597760525803f870b538e1da6506683f5dec7905bef7",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "en",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "a467174bfcc7911a223b2b81a04eb6bfaf4b6c3221c6ea45853468bf8af3d42b",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "274915c8a05501732f07e3590d02cbfd76aafbf18df72ce8433397997af74e49",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "homepage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/homepage/unmanic-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/homepage/capture.json",
+      "size": [
+        664,
+        112
+      ],
+      "sha256": "8bb3d309496892c9a55cadd497a956a5825773ed3c24bc2d748f35590411baca",
+      "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "5b13fb663846d85a98be1d3f8707b7a398c75492f836cfcf4c5d44fb69a8fecd",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "6ffcfb52a63402c47dbe005dbfec2c42be72038430db8009b21288c0ad18175f",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "e5153ed755bc973409bb58d04c5bd87362d9e1388984c3d5805feaf62c69209a",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/atsumeru-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "8e4d9b2a2c71cb21793265f556c614c944a86d948eec3a7846bda07579fa81fa",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "4eb27889a81aeb966e08f95d2316b9f250cc3e48748215bc79ec0ab9a4a99374",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "8c3bf5adb440ed9d30ffdaa7ffd7b761326d48050896f480f9f025b14bb4bdaa",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "6489d1750b97b797510d126a55de6afbe8138f2f95f0fe57bacc8cf3764f7aff",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/docker-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "31da7695915db7d9ea77e8fe7948cac978cb3f1cb55045837515e0bf803cd5f2",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "f857f3e5751e6f49c29facf718113b7995c0cf3e768c1b7474f4c17eee848abb",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "617c721cd28af75a3517b30d12c6724c2cd0de6047a9137a2e356cb87b711c15",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "a997d7383e51a3905cbcd8d60f19d94f057105fa45b0cea1119885c73f0c336b",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/gamedig-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "2941bb532702849d5b59af20ad059054930d24d299245a6eaaf1f1713b8f909d",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "1f0802b726f9bf4bafe43110aa4a42ef69bb20c72e1da8bac0b89a00f4eb6242",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "9c5e00fae814ca8289b07eabeed7bcc77b48d0ae478c05e2077f10969afe5038",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "37947d55e927d1d14687be63eb03f4362a102ca2282ca64db1f07cfddfc22ea4",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/tubearchivist-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "dea71585e7388b3f911434279b30e20785fd05acc94ecd747bf1d141476da3a9",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "938a19e29ef4200e93633ca91694731a026f3b0f43edce5a5a121da37c464590",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "1078d521084321cf8bedf7e1f35f1c6aa7a0bcca382264a4a678d58bd96c5415",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "3ce62bc8e8b5852b3d6a139c6fbec1cf4b9686d25604236ef54b5f132d081019",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "compact",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/unmanic-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-compact/capture.json",
+      "size": [
+        664,
+        142
+      ],
+      "sha256": "7b94bcbe92a91b8eb685f317960b0bb90ab15ce50f4d68ba8f34ddddd0032bef",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "caba8dc971e162ef6b9d364e475dc928836f1c78ab9d98a59beb4cd3ad1f4eaf",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "f4e98d3b1bd39530c83df8894c618fe112fde91844a1a2c4998183d3fb604e61",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "060a17a8a5997bd4a30c10e9bd1bb5104d8c3ddc33bf90bdcc3ccedc9581562d",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "atsumeru",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/atsumeru-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "cc50f6022cf8b0a1da57955d4a3d3c463e65f683c04e70bef102aff9c5ed945c",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "15aecbab7fa73abbe52ddeb2c4fa006a4aeae8196a39928564a0beb0c417b12d",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "ee0c558675c5c9948373aaa195f0917bb76416f1d4cc01978eb1a2075216e629",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "47533804da24a437dd0daf7749e7328030cc0d076e593375be4e7bdff9d5cafa",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "docker",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/docker-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        504
+      ],
+      "sha256": "69e44a622c5a50c918f1b8a04a8b3d40634d4e74c555e77ab7d6db721c769f24",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "115fb4c1b3b47dfeb34ce6dcafc25da368bba712f7557094ff8cfb37a3085516",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "e2b281cb8b5ce98c250bb17e0d8f1de2eaa1d452b1757a2e5629f8c3b2db843a",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "a779059ca96ae29fa066223ed93829fab1ea4fbea9624dc76b764364b4c38a99",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "gamedig",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/gamedig-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "12a4f5b6588c4d7914dd34ba270fb98f1a01238c5bba057405633b3aebd61144",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "c6969f0c25bd3576462a0380cac00cb118c5cd9883ece3deadcac05e3cafce2b",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "e65ec88c77bb99a9f703f16d727c075a97a187ededb2e0d19639abfec3db956e",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "958bfdcd587aa5a066767f99e129649aea29e901e1d522552f7a254b2010947c",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "tubearchivist",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/tubearchivist-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        365
+      ],
+      "sha256": "4e37affb4bd0f79ddb5998b7d03c15a9b53cd402ccea327095ce99411066b13f",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "en",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-en-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "138d053276d8fc6070f26c207655d60e122cc9ec524dd34d6160e67d8d708d21",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "en",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-en-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "81019099542ae9b338ed913fdb049ac4b1b91e45d8ca8fa8f32c101383c8706f",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "pl",
+      "scheme": "dark",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-pl-dark.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "da3e739a2f829df948d3f6f2c45ce5e168af72057ea514c11978bd42e40fc448",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
+      "fixture": true
+    },
+    {
+      "widget": "unmanic",
+      "language": "pl",
+      "scheme": "light",
+      "platform": "spdpage",
+      "view": "expanded",
+      "path": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/unmanic-pl-light.webp",
+      "capture": "docs/gallery-prep/2027-01-02-final-metrics/spdpage-expanded/capture.json",
+      "size": [
+        664,
+        366
+      ],
+      "sha256": "934b294b3b8a832a10936eecb3541da2ed0f0d5052ea1995dfe4860ca5eb8090",
+      "source": "7c27558277a42fbeda8cae7b5d8fc527aeb5bb2c",
       "fixture": true
     },
     {

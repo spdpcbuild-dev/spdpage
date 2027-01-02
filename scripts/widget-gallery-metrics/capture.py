@@ -65,12 +65,22 @@ def route_request(route):
         with icon_pack.open("rb") as packed:
             packed.seek(offset)
             return route.fulfill(content_type="image/webp", body=packed.read(size))
+    if parsed.path in ("/api/docker/statuses", "/api/docker/stats"):
+        fixture = by_name.get("Docker")
+        step = scene["step"]
+        endpoint = parsed.path.removeprefix("/api/")
+        if fixture is not None and endpoint in fixture["steps"][step] and route.request.method == "GET":
+            seen.add((scene["language"], scene["mode"], step, "Docker", endpoint))
+            return route.fulfill(json=fixture["steps"][step][endpoint])
+        unknown.append((parsed.path, step))
+        return route.fulfill(status=404, json={"error":"Unknown Docker fixture endpoint"})
     if parsed.path == "/api/services/proxy":
         query = dict(parse_qsl(parsed.query))
         name, endpoint = query.get("service"), query.get("endpoint", "")
         fixture = by_name.get(name)
         step = scene["step"]
-        if fixture is not None and endpoint in fixture["steps"][step]:
+        method = "POST" if fixture and fixture["type"] == "unmanic" and endpoint == "pending" else "GET"
+        if fixture is not None and endpoint in fixture["steps"][step] and (fixture["type"] != "unmanic" or route.request.method == method):
             seen.add((scene["language"], scene["mode"], step, name, endpoint))
             return route.fulfill(json=fixture["steps"][step][endpoint])
         unknown.append((name, endpoint, step))
@@ -167,7 +177,7 @@ with (out / "server.log").open("w") as log:
                         captures.append({"file":name,"size":list(im.size),"text":content,"chart_points":card.locator("[data-metric-history] circle").count(),"counter_checks":counter_checks})
                     context.close()
             browser.close()
-        expected={(l,m,step,w["name"],endpoint) for l in ("en","pl") for m in ("dark","light") for step in ([2] if args.upstream or args.compact else [0,1,2]) for w in widgets for endpoint in w["steps"][step]}
+        expected={(l,m,step,w["name"],endpoint) for l in ("en","pl") for m in ("dark","light") for step in ([2] if args.upstream or args.compact else [0,1,2]) for w in widgets for endpoint in w["steps"][step] if not (w["type"] == "unmanic" and endpoint == "pending" and step != (2 if args.upstream or args.compact else 0))}
         assert not unknown and not errors,(unknown,errors)
         assert not expected-seen,expected-seen
     finally:

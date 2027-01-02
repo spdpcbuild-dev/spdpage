@@ -141,3 +141,7 @@ Podmieniono 220 natywnych zrzutów partii 3, 4 i 5 oraz preferowanych wariantów
 ## 2027-01-02, 05:05 CET: activity and service observations / obserwacje usług i aktywności
 
 [Activity and service native gallery](gallery-prep/2027-01-02-activity/README.md): 180 additional native fixture captures for fifteen types, 41 selected charts per scene × three fixture observations; 424 verified counter pairs, all expected routes, no unexpected or browser errors. Five privacy-sensitive types have explicitly selected charts. 114/114 focused tests, no lint errors. Inventory 1504/123/1488. / 180 dodatkowych natywnych zrzutów 15 typów, 41 wykresów w scenie, trzy odczyty, 424 kontrole liczników; wszystkie trasy, brak błędów. Pięć typów danych wrażliwych z indywidualnie włączonymi wykresami. 114/114 testów, lint bez błędów. Indeks 1504/123/1488. Bez publikacji.
+
+## 2027-01-02, 05:32 CET: remaining observed metrics / pozostałe obserwowane mierniki
+
+[Remaining native metric gallery](gallery-prep/2027-01-02-final-metrics/README.md): 60 new captures in five types, 11 selected charts per scene, 132 points and 152 counter checks. Both native and pinned Homepage use their actual Docker and Unmanic response paths; all required routes, no unexpected or browser errors. 33/33 focused tests; zero lint errors. Inventory 1564/128/1548. / 60 nowych zrzutów pięciu typów, 11 serii w scenie, 132 punkty i 152 kontrole liczników. Rzeczywiste trasy Docker i Unmanic, wszystkie wymagane, brak błędów. 33/33 testów, lint bez błędów. Indeks 1564/128/1548. Bez publikacji.
