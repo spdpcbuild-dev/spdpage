@@ -1,0 +1,1003 @@
+{
+  "captures": [
+    {
+      "file": "headscale-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n22 hours ago\nLast Seen\nOnline\nStatus",
+      "sha256": "f4ec677b99499a34745853d068515d22bbd101491731853a653129ada5cb2ed1",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nAddress\n22h Ago\nLast Seen\n5w\nExpires",
+      "sha256": "0acd343f0da39fb72c2e6306b42ccec7b2298cfa9d47dff0c079754bf254a0d4",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPublic IP\nMasovia\nRegion\nPoland\nCountry",
+      "sha256": "55347531c92446f2aa178f4a93e19d8fdafb0942487e7d5aca75e6e6262e01f0",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Cloudflare Tunnels\n\nFixture data\n\nHealthy\nStatus\n203.0.113.10\nOrigin IP",
+      "sha256": "64d7bbb64f1fb222902b0c2a659a24467ba8062e09a847f9d39c779fb6a4e3f6",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDefault resolution\n2,310\nBlocked\n510\nExplicitly allowed",
+      "sha256": "81561bad61e3691112b3095d079a9b915ce897595235b5178e43e7904bf6a691",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUsers\n48\nLogins (24h)\n2\nFailed Logins (24h)\n31\nAuths (24h)",
+      "sha256": "0a645409dcbc0e23313d7f195c6d5784ddd5b26e9c00b139e44e1c29f9829bd9",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTotal\n28\nConnected\n2\nNew Devices\n1\nDown Alerts",
+      "sha256": "1933dd62b9858f7df5f5370e14cf7b853eee58ab0a350eb47cb713785f3dd7db",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSites\n2 / 2\nResources\n2 / 3\nTargets\n310 MB\nTraffic",
+      "sha256": "00fc4106d26a2be904e00898322b22a9249ab4c424e48b345cfdf48a8ec4d98e",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "wgeasy-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Wg-Easy\n\nFixture data\n\n0\nConnected\n1\nEnabled\n2\nTotal",
+      "sha256": "f9f260fd7e5501829eaeb6472f3350a94f14c15fc7e665ab01c9b5a62f3f9083",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unifi Controller\n\nFixture data\n\n10 Days\nUptime\nUP\nWAN\n12\nLAN Users\n18\nWLAN Users",
+      "sha256": "60640df9fa894e3e7f4f72e7203c287736ad5ac56d79f0f6a64e1a462bcf9c31",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n22 h\nLast Run\n10 h\nNext Run",
+      "sha256": "948882dc70b8284a264e3216b92e0ea8f43ee80232aaff68aa5a5f29da77aeb6",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOk\n1\nErrors\n0\nOut of Date\n87.5 GiB\nUsed Storage",
+      "sha256": "9684f3da430c4b950ccdd1b4a5e36810f07ce021bd45d77df69501e5cd2c29d3",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDatastore\n1\nFailed Tasks 24h\n8%\nCPU\n38%\nMemory",
+      "sha256": "9fe197c2b2cb65657a329d66d94f83ebcc25c82079a4c0f4050a3399c6375ec2",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "APC UPS Monitoring\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left",
+      "sha256": "40c128f8b7c515569871a7029bde2c0d5ed9a4fefb88567b3546b288916f5c24",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory",
+      "sha256": "8293ba8093776fd2675f21ddb8170d9683ca678c04467613e91c74c389ab329a",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates",
+      "sha256": "7e214abe9eff289875a1b8388ed7b90b9d5cf47d10387f324586d8e686693c83",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs",
+      "sha256": "4b0e2367854373bc90bfdba441ebf4a8c91fded04039f6f53c508342faf62e60",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges",
+      "sha256": "0cb4601ce66c592726ee27b51115bd0fbdfdc365503815c42b3c36c18843e723",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages",
+      "sha256": "125f191a9f22880dcf56e721ee23b77fe4922f4712cc7ea09ca2e7a0f45c7ded",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-en-dark.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used",
+      "sha256": "64865057f6d74cabc00d59ea063d6003c567f507fc3f31e419289f897a03838f",
+      "icon": "glances",
+      "extendedSupported": true
+    },
+    {
+      "file": "headscale-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n22 hours ago\nLast Seen\nOnline\nStatus",
+      "sha256": "5c5d471544da494d5f0f78ae584f799eaecdab2af440839fab23a762ac3a5c2f",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tailscale\n\nFixture data\n\n192.0.2.20\nAddress\n22h Ago\nLast Seen\n5w\nExpires",
+      "sha256": "2f4f42bc0ee23426197d423bc3fc8b24a8c4377830e3853856cc23f6a418bc56",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gluetun\n\nFixture data\n\n198.51.100.40\nPublic IP\nMasovia\nRegion\nPoland\nCountry",
+      "sha256": "d056f515a90fab47eae9c1bba7a89c0ff568dbb82b6587d3ef35a985dd521b46",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Cloudflare Tunnels\n\nFixture data\n\nHealthy\nStatus\n203.0.113.10\nOrigin IP",
+      "sha256": "ca67996deceb5712bec0a5e395aa8c24246d3f97b2a3380bae272c6c35399a36",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDefault resolution\n2,310\nBlocked\n510\nExplicitly allowed",
+      "sha256": "aed5c637f122ef801f6f4435302366c15f811afa4d481dcd81eae11914f87807",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Authentik\n\nFixture data\n\n16\nUsers\n48\nLogins (24h)\n2\nFailed Logins (24h)\n31\nAuths (24h)",
+      "sha256": "7b64f57a7f08ba3f03e5a55b1ca2a9cad4c260a09acfad06ffbc5e44cc2c45e0",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTotal\n28\nConnected\n2\nNew Devices\n1\nDown Alerts",
+      "sha256": "689a93de95a639809d0bc23017a7fdd4b73472f6c5f7bc8b696a7a233ec23244",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSites\n2 / 2\nResources\n2 / 3\nTargets\n310 MB\nTraffic",
+      "sha256": "9a2620509a5817241160de5715e2bdbed4dc9aad01eb191b9852163544f9fcb5",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "wgeasy-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Wg-Easy\n\nFixture data\n\n0\nConnected\n1\nEnabled\n2\nTotal",
+      "sha256": "5b24c7546a0134e60ce5a1539a75657d21c95bab03c6a8828d0c605bcd5d4af2",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unifi Controller\n\nFixture data\n\n10 Days\nUptime\nUP\nWAN\n12\nLAN Users\n18\nWLAN Users",
+      "sha256": "9b366c895cccc423a294e1681bcbb40b0ca9c64124a41a9f2ec91611132c4368",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n22 h\nLast Run\n10 h\nNext Run",
+      "sha256": "c5ac0a632a843e9068f007abea68d0f21eac3de48d0a8d6adac5bb3fc092962f",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UrBackup\n\nFixture data\n\n1\nOk\n1\nErrors\n0\nOut of Date\n87.5 GiB\nUsed Storage",
+      "sha256": "33af6cd01db6728adc14d37b84da224858db1eb04eae16cc01f3d255be1bc60c",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDatastore\n1\nFailed Tasks 24h\n8%\nCPU\n38%\nMemory",
+      "sha256": "18b05cb2c9d2ea143d962f6dd9c23ddcb600c9e2dcfd17c507de3abcf7befe6b",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "APC UPS Monitoring\n\nFixture data\n\nONLINE\nStatus\n24.0 Percent\nLoad\n100.0 Percent\nBattery Charge\n32.0 Minutes\nTime Left",
+      "sha256": "34b36382cf19675c1a5685264d00716e43c9b05a9caa2f0cf3ee296c5f109c59",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nFixture data\n\n10\nRunning\n12\nTotal\n7.5%\nCPU\n42.2%\nMemory",
+      "sha256": "16c7426e985c4c069624cab2b9d75b8b50a1e2933ba29f6cdd2b865e2e503209",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nFixture data\n\n3\nMonitoring\n1\nUpdates",
+      "sha256": "64e8f24ab7f9693af5a72f1f284213af80d9c90b838b34eb049ed2f873bc9d45",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs",
+      "sha256": "805cdb4e8fd2012cb305cbf9cdfd7c0fbd8bb88dc8bdf444181d2987d802d4c2",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nFixture data\n\nUp\nStatus\nUpdate Available\nUpdates\n2/3\nChild Bridges",
+      "sha256": "a4590223f842bc9520aeff8f186ab4d4f45e8bf825eb8c99e8674f2fca1c8587",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gotify\n\nFixture data\n\n3\nApplications\n2\nClients\n5\nMessages",
+      "sha256": "8d4688df463b9559ed09f8a69eac08329695fdb7ec39cad6665974e81f476213",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-en-light.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nFixture data\n\nDemo CPU\n24% Used",
+      "sha256": "6c7b13f7fb94f25fcff874bb47b1986bf0e359943ebbf901cdc284bb0bb04c71",
+      "icon": "glances",
+      "extendedSupported": true
+    },
+    {
+      "file": "headscale-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n22 godziny temu\nOstatnio dostępny\nDostępny\nStatus",
+      "sha256": "e51dd37c9263ff6447b1e2756e719303ec77a2a9f940e6df464b9555de2b2ad8",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nAdres\n22 godz. temu\nOstatnio dostępny\n5 tyg.\nWygasa za",
+      "sha256": "79c3345def803b133ae4ddc7605725f92bfa0fe9f922428a9f24fe4953ef72e9",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nAdres publiczny\nMasovia\nRegion\nPoland\nPaństwo",
+      "sha256": "8ed8558900054d5de9360b9ccab9cf7d2670bd0cb5a4cea75b6d37519ccf3f62",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Cloudflare Tunnels\n\nDane testowe\n\nHealthy\nStatus\n203.0.113.10\nIP Źródła",
+      "sha256": "9799bec193c5febb808af4a6f2dc0ce5402f461887de12e2378bb4ed65336ade",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDomyślne rozwiązywanie\n2310\nZablokowane\n510\nJawnie dozwolone",
+      "sha256": "cec2eac14106bd4bf36c7f17662dbe247c48e2385ad07e2ce2152cd93a95974f",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUżytkownicy\n48\nLogowania (24h)\n2\nNieudane logowania (24h)\n31\nUwierzytelnienia (24h)",
+      "sha256": "affaa954b47855bcb87f04c24f9e0ba8dd62fa06bf94579b1aa6ea4bd88b44cd",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRazem\n28\nPołączono\n2\nNowe urządzenia\n1\nAlerty niedostępności",
+      "sha256": "e43f4ca7c3c6ee5c5d250e37ea1542842f111f9266df94958359cc370c334cf6",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nStrony\n2 / 2\nZasoby\n2 / 3\nCele\n310 MB\nRuch",
+      "sha256": "5e535076eaf7ad55899031d35e8150784d32f068bf0563850c748f5bb4701cc0",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "wgeasy-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Wg-Easy\n\nDane testowe\n\n0\nPołączonych\n1\nWłączone\n2\nRazem",
+      "sha256": "01a640babf9f1f4621e9b9c19449fcdb5db5c188067e0d359689abe860d230d3",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unifi Controller\n\nDane testowe\n\n10 Dni\nCzas działania\nDZIAŁA\nWAN\n12\nUżytkownicy LAN\n18\nUżytkownicy WLAN",
+      "sha256": "404fcc7ab2701b5c689aed75144f186145a55ef791fdf0b9a459672605c0db84",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n22 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie",
+      "sha256": "64e682c662d26519725445047fb16c48c0170b3a799338c7ed9a5f920f0ae2cd",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOk\n1\nBłędy\n0\nNieaktualne\n87,5 GiB\nUżyta pamięć",
+      "sha256": "440130f93aa48066a355b5100213e3ece21b39a3af7df346b191d3fdd6e35b55",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMagazyn danych\n1\nNieudane zadania 24h\n8%\nProcesor\n38%\nPamięć",
+      "sha256": "e70ef33faae40fb88ccde1b9247758804fec9f1874dd801b10802e90f8693bd4",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "APC UPS Monitoring\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas",
+      "sha256": "342973a73ac14a1ee3c4395b3634b4f530dca51e0f3626baeb4418a2b1bf36c4",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć",
+      "sha256": "864856b0e638baa085886c719bd4dc87d770d482b688053abc609c0932ece349",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje",
+      "sha256": "d051a21d366eba229f6663b7e1f096eb309ee7ffa87c8b7ad12daf166dd08f22",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC",
+      "sha256": "39c64ca31366face98c040b3e32f4144722aaa4c4eccda541a1e8b2de708d352",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne",
+      "sha256": "e88e63322dd806c9e40f7323916ce321526f2910821f6de2a368c4d6aa5e6a1f",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości",
+      "sha256": "3c3bb2530c755f44bdaef7c7dd053451b4c33f9bfe3e167ed255a72c7cb3c10e",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-pl-dark.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte",
+      "sha256": "0fe9556d005ec1d4939f4d3360576b9808d4cc6bc93e092630a57cd949a9d1c3",
+      "icon": "glances",
+      "extendedSupported": true
+    },
+    {
+      "file": "headscale-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n22 godziny temu\nOstatnio dostępny\nDostępny\nStatus",
+      "sha256": "b00db862791b6745f26c02eb1c4ebf661b1e688923180e44aa9322e1d386806f",
+      "icon": "headscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "tailscale-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tailscale\n\nDane testowe\n\n192.0.2.20\nAdres\n22 godz. temu\nOstatnio dostępny\n5 tyg.\nWygasa za",
+      "sha256": "ff32a1e0e57c1c0da1f3af21d6a1299d43c300147e8e486cd0adad4d7c80ccbd",
+      "icon": "tailscale",
+      "extendedSupported": true
+    },
+    {
+      "file": "gluetun-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gluetun\n\nDane testowe\n\n198.51.100.40\nAdres publiczny\nMasovia\nRegion\nPoland\nPaństwo",
+      "sha256": "cbe809ae6bb54e80c39d2edffa4a9bc8a4c29ed25e0c2a86cfa618f3912a0da9",
+      "icon": "gluetun",
+      "extendedSupported": true
+    },
+    {
+      "file": "cloudflared-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Cloudflare Tunnels\n\nDane testowe\n\nHealthy\nStatus\n203.0.113.10\nIP Źródła",
+      "sha256": "3ceeee8bd1187cc0363da18e50cf80b767e1fdff6e8b3781065ff97e29f71c68",
+      "icon": "cloudflared",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDomyślne rozwiązywanie\n2310\nZablokowane\n510\nJawnie dozwolone",
+      "sha256": "835c7f533858cfec7a81483a708141222ab7e75b87c4ccf66060b372f52a0226",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "authentik-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Authentik\n\nDane testowe\n\n16\nUżytkownicy\n48\nLogowania (24h)\n2\nNieudane logowania (24h)\n31\nUwierzytelnienia (24h)",
+      "sha256": "c74258cc676385f90f9665eb67229c031f74ecb6b3aa481f3f3154e11655947c",
+      "icon": "authentik",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRazem\n28\nPołączono\n2\nNowe urządzenia\n1\nAlerty niedostępności",
+      "sha256": "e9e2755b353175d8bbb3ca98707c010d75b0800e56d29a0e48915147f617044a",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nStrony\n2 / 2\nZasoby\n2 / 3\nCele\n310 MB\nRuch",
+      "sha256": "ed9ab5a7377ae18b5be652aeb75b68860a1a114ac6f9e1cf24fb787d02cb2998",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "wgeasy-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Wg-Easy\n\nDane testowe\n\n0\nPołączonych\n1\nWłączone\n2\nRazem",
+      "sha256": "f9f4a76e58d04c8643155e8390e16db376bc896e726294665978299b1ee620c7",
+      "icon": "wireguard",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unifi Controller\n\nDane testowe\n\n10 Dni\nCzas działania\nDZIAŁA\nWAN\n12\nUżytkownicy LAN\n18\nUżytkownicy WLAN",
+      "sha256": "f2c2b324bb48ebed9cd10f6aa49667f324cf0ccc71fa6c2ba7b18a8ec3384bc5",
+      "icon": "unifi",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n22 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie",
+      "sha256": "662dee95d31c1c2aedd57bd5157ed4cbe8c3a7f807de2a9953d30ca86644aac9",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "urbackup-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UrBackup\n\nDane testowe\n\n1\nOk\n1\nBłędy\n0\nNieaktualne\n87,5 GiB\nUżyta pamięć",
+      "sha256": "be2810d4a16139d1ac7930068d80c13cc84ff9f91d7479b6dc1fd29870ab3ca2",
+      "icon": "urbackup",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMagazyn danych\n1\nNieudane zadania 24h\n8%\nProcesor\n38%\nPamięć",
+      "sha256": "05d6cf49a5b877ba920cb50ca7e8ba8673074584afb3b8ef41a3b517546e11aa",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "apcups-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "APC UPS Monitoring\n\nDane testowe\n\nONLINE\nStatus\n24.0 Percent\nObciążenie\n100.0 Percent\nNaładowanie baterii\n32.0 Minutes\nPozostały czas",
+      "sha256": "1cb262dbe0d1aad436076a86e3ce433636cb66f9ab5fe3c8fd9d4a49062b8d5c",
+      "icon": "apc",
+      "extendedSupported": true
+    },
+    {
+      "file": "dockhand-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dockhand\n\nDane testowe\n\n10\nDziałające\n12\nRazem\n7,5%\nCPU\n42,2%\nPamięć",
+      "sha256": "1c17b985d4ac1f23f6e8d95ab8286d241602a01f294f623ee8967a041a2635a3",
+      "icon": "dockhand",
+      "extendedSupported": true
+    },
+    {
+      "file": "whatsupdocker-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "What's Up Docker\n\nDane testowe\n\n3\nMonitoring\n1\nAktualizacje",
+      "sha256": "591c0f1bc80196f4cbe6ff36ca8cfd370c5e4ba0406a75f31ff103b520b1058f",
+      "icon": "whats-up-docker",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC",
+      "sha256": "c88bb8d048db075421588f55ed1f4518ee66c6b0c93386ac84953d51d8a46047",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "homebridge-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Homebridge\n\nDane testowe\n\nDziała\nStan\nDostępna aktualizacja\nAktualizacje\n2/3\nMostki podrzędne",
+      "sha256": "9305c81c7248b4daed2a74efedab00daf4dcba551d42a74b4063d077a05f4d16",
+      "icon": "homebridge",
+      "extendedSupported": true
+    },
+    {
+      "file": "gotify-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gotify\n\nDane testowe\n\n3\nAplikacje\n2\nKlienci\n5\nWiadomości",
+      "sha256": "9034d9fcce4466fffed477f1e1592d602abdfcd8124fcbfbf6239d414814467e",
+      "icon": "gotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "glances-pl-light.webp",
+      "size": [
+        664,
+        89
+      ],
+      "text": "Glances\n\nDane testowe\n\nDemo CPU\n24% Użyte",
+      "sha256": "487bd09a6e5452ca388a19de39d477aad9346dcce69d4fc81160d0c99e091828",
+      "icon": "glances",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "APC UPS Monitoring",
+      ""
+    ],
+    [
+      "Authentik",
+      "datav2"
+    ],
+    [
+      "Authentik",
+      "users"
+    ],
+    [
+      "Cloudflare Tunnels",
+      "cfd_tunnel"
+    ],
+    [
+      "Cloudflare Tunnels",
+      "connections"
+    ],
+    [
+      "Dockhand",
+      "dashboard/stats"
+    ],
+    [
+      "Glances",
+      "3/cpu"
+    ],
+    [
+      "Glances",
+      "3/quicklook"
+    ],
+    [
+      "Gluetun",
+      "ip"
+    ],
+    [
+      "Gotify",
+      "application"
+    ],
+    [
+      "Gotify",
+      "client"
+    ],
+    [
+      "Gotify",
+      "message"
+    ],
+    [
+      "Headscale",
+      "node"
+    ],
+    [
+      "Homebridge",
+      "info"
+    ],
+    [
+      "Kopia",
+      "status"
+    ],
+    [
+      "NetAlertX",
+      "datav2"
+    ],
+    [
+      "NextDNS",
+      "analytics/status"
+    ],
+    [
+      "Pangolin",
+      "resources"
+    ],
+    [
+      "Pangolin",
+      "sites"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/status"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/tasks"
+    ],
+    [
+      "Proxmox Backup Server",
+      "status/datastore-usage"
+    ],
+    [
+      "Pulse",
+      "summary"
+    ],
+    [
+      "Tailscale",
+      "device"
+    ],
+    [
+      "Unifi Controller",
+      "stat/sites"
+    ],
+    [
+      "UrBackup",
+      "status"
+    ],
+    [
+      "Wg-Easy",
+      "clientv2"
+    ],
+    [
+      "What's Up Docker",
+      "containers"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
