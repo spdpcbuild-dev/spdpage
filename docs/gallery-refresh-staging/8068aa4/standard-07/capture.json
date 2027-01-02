@@ -1,0 +1,1007 @@
+{
+  "captures": [
+    {
+      "file": "dispatcharr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nFixture data\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate",
+      "sha256": "58eecc241a77b1a3a638ce822a947d06ef0562e9cce95e976ef2ef677bb7f705",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nFixture data\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency",
+      "sha256": "5e5849c0d66a6c406e5de464098962b52e4f645d6f00bc367f15fed747d5991b",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nFixture data\n\n6\nPending\n18\nApproved\n95\nAvailable",
+      "sha256": "781c3ea19aa29186c054685ce938ccab9b67b8928877edd940b93e7d419728e0",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nFixture data\n\n83\nWanted\n6\nQueued\n13\nLeagues",
+      "sha256": "bfaa8490528a5385f2d709549059f35cc13e56f5763da840eba5daee6a3bf0a9",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nFixture data\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread",
+      "sha256": "cf683a947ebf8fc2f3f12e1729e6c6a0264b73f649ed840abde1592638ba987d",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nFixture data\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate",
+      "sha256": "bcd82daefa2a18b54138a86922f0a44d69b458511cb89ddd8be6cce362a5eb40",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nFixture data\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size",
+      "sha256": "df3ad58fa881818a9272fed2e365809ddbb165cfea3ddff0e52f28a04489dd7d",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "UniFi Drive\n\nFixture data\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus",
+      "sha256": "f00be51180ceaff370693750ad54e0dfa30e41f5345bb1498ef1369da64f8c0d",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nFixture data\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress",
+      "sha256": "4db1c1f598e59cbd837edfeeee261b2292e2c44244a9fab25dc4354d1d4e69ff",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Xteve\n\nFixture data\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels",
+      "sha256": "dff560488d97e58f9710b1b0e91d5f6ba7b37bc54736908b522b030676f031e9",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nFixture data\n\n2\nVehicles\n61\nService Records\n7\nReminders",
+      "sha256": "0e19ae374d7014d93f49b6ed8e5f5068a62566fef94f4f6b4e8ef58419aeba18",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nFixture data\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps",
+      "sha256": "931d075af33d0fba8b7b60c4048af3e934bf53aa6ce638c3fc3f3f36d69377a1",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nFixture data\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month",
+      "sha256": "d137382ba1d4b479a859ff177fb36ec53cb78331b1fafe2278f8ed7d5a8bf55a",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nFixture data\n\n129\nSongs\n9h26m\nTime\n63\nArtists",
+      "sha256": "1b208811f8310a8b5cbdf79b31e0ade87f900ef868402dadcfac247fc0238d48",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nFixture data\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time",
+      "sha256": "58735d164765810c7c4c43b6aa2e0d1337aa04c442d330e3508a82717dc8f686",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-en-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Steam\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12\nLevel\n300\nGames\n100 h\nPlayed\n45 min\nLast 2 weeks",
+      "sha256": "0cc3b1c44fdd4c1b23c1786c068392b1c9d327435b2ab19ce4c2bc7599f03e74",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-en-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "GOG\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n133\nGames\n812\nHours played\n415\nAchievements",
+      "sha256": "ac4d962e42a541b84cc276de0272d8d53bca333808b7fe454f2e1369c8b90225",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-en-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "PlayStation Network\n\nFixture data\n\nP\nPlayerOne\nOnline · PS5\n312\nLevel\n7\nPlatinum\n777\nTrophies\nActive\nPS Plus",
+      "sha256": "1e11bcb2c1465fdc4b2de96dd036daaec62243d6dd9dffdd5866216d0508e22e",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-en-dark.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "RetroAchievements\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12,450\nPoints\n920\nPlace\n15\nMastered\n30\nBeaten",
+      "sha256": "e78c8c6b3768914d986b8c82b7ed3d5b6fe90a80da5d02b5107cf708d396e5ef",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-en-dark.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "Nintendo Switch\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12 h\nTime in this game\n12/20/2026\nFirst played\n22 hours ago\nStarted",
+      "sha256": "dfbc6a70b1441da185a8adee537da924b957b3333639bcaa8b12c784afd32957",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    },
+    {
+      "file": "dispatcharr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nFixture data\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate",
+      "sha256": "bff221fa419665f48e906b3ecf26980bd423acbab8be2b0dc85041774d1fdbda",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nFixture data\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency",
+      "sha256": "cd0ef6896436a106d2174ef052d5df855d86713281c40da444b7a1a88fe8a2d6",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nFixture data\n\n6\nPending\n18\nApproved\n95\nAvailable",
+      "sha256": "e91180e9a9a08f17f2d5353aaaa98f718834caeb9f76171ded22e62f291373c4",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nFixture data\n\n83\nWanted\n6\nQueued\n13\nLeagues",
+      "sha256": "1e0955439c65d9ba92fa438fbee8cc19e0b9c6b918775f0e15cf617aed76884b",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nFixture data\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread",
+      "sha256": "381ba6c0cab18d7394455d90a9476e7615c4a71e27a6c45c437280115737a9a4",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nFixture data\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate",
+      "sha256": "6db144e333d55e7c4236436dec517ba9cb018dd5decc9e50a5f542d23f78e70c",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nFixture data\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size",
+      "sha256": "36ab765122f55c149c58acaa08664aa57e450b7d03a04a1497c47e440ca863f7",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "UniFi Drive\n\nFixture data\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus",
+      "sha256": "6aa4f5b90e7f20cb1c48a2d53ff9d44a1254a26940a8c854fc1578b6e8f4a1e1",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nFixture data\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress",
+      "sha256": "99c2fcf8609d2e537fe0cfb0189b252a1a923b6abc86efe693dcbc84885cdeea",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Xteve\n\nFixture data\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels",
+      "sha256": "898fcd28f4623701570a555e69582c2f4f6568ec5bc2b64af434ad36d4b327fb",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nFixture data\n\n2\nVehicles\n61\nService Records\n7\nReminders",
+      "sha256": "ebb4cec455ba8bfd6c1ec1cbd7413641621439c1bc0544cb42e0988590761db3",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nFixture data\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps",
+      "sha256": "c25218a45a91f2c9f99b84891394369767003e3deab9fe68d091c45d26ed1225",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nFixture data\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month",
+      "sha256": "7e4996d6592b39427bb01c22315044707d573d4d407bb12a1a48700ed4b73665",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nFixture data\n\n129\nSongs\n9h26m\nTime\n63\nArtists",
+      "sha256": "a84861210a0fe4c9580088e4abc7a3a41a4676d57bc76df8654d9d5be36bdecf",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nFixture data\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time",
+      "sha256": "4e02db7fbed1e33ae909ddaf204ec6eaf14ef0d1090819c32e1da4d33defa533",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-en-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Steam\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12\nLevel\n300\nGames\n100 h\nPlayed\n45 min\nLast 2 weeks",
+      "sha256": "28800a4872d44687e582a147f26219b39f7e95de28e6ee174c4883fd19aac360",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-en-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "GOG\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n133\nGames\n812\nHours played\n415\nAchievements",
+      "sha256": "ca3e058a25085015e2473c178eb96f18e3c65096c71159e722cef0764a84709b",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-en-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "PlayStation Network\n\nFixture data\n\nP\nPlayerOne\nOnline · PS5\n312\nLevel\n7\nPlatinum\n777\nTrophies\nActive\nPS Plus",
+      "sha256": "2825bf860c5664ddb70fa3d569e5eb16c4a9782a70353b2eb5b86a0daa96beef",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-en-light.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "RetroAchievements\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12,450\nPoints\n920\nPlace\n15\nMastered\n30\nBeaten",
+      "sha256": "065f98dd70b53958aa1c5033785699948a667cbdbfe0eb011a642db1968709c5",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-en-light.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "Nintendo Switch\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12 h\nTime in this game\n12/20/2026\nFirst played\n22 hours ago\nStarted",
+      "sha256": "5946504523032cb7a2d6c34c59fdc09e02e1ed08874b5e8eb2799804eb062ffd",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    },
+    {
+      "file": "dispatcharr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nDane testowe\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni",
+      "sha256": "ce7b0fb3daa87a5a530460a77685dbdc3a5b873fd7e0f6db6a6eff908c561920",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nDane testowe\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie",
+      "sha256": "74f51b33f610d2262e58e6e43c267b07c7f8b0b7caae1b8a74e3386471f4ea40",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nDane testowe\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne",
+      "sha256": "8dcb9a0691e3c19fb53b3160b3658ded082353fa0743016ab34ddda7311af879",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nDane testowe\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi",
+      "sha256": "d1ef40dae53a592cf5b89f9c59cb2f3d3c31228b932c165a2ff3dc4cef89bb73",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nDane testowe\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane",
+      "sha256": "e7a44b80c983d3ca9221808e0c730f289e3c63dadca28aab333c53687edcca89",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nDane testowe\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność",
+      "sha256": "92cc7c73453b02746d1fda1e02aa3efc1f9f1acc884825ce9fdf3829fe223d8f",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nDane testowe\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych",
+      "sha256": "ef598a96820f882f8578aaf96fc9c3108ea0266d5a1544f46daba11e2f44d385",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "UniFi Drive\n\nDane testowe\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan",
+      "sha256": "b73a46b6e3488c61c2b29221926cc3868d9e813b997ef75f1ca7b4abf31178fd",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nDane testowe\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku",
+      "sha256": "f9e63c25d9375cef4fdc69be612e9990f4c4f6a259c6a58ed96db1cde1d9ac62",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Xteve\n\nDane testowe\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG",
+      "sha256": "12a015d206b1b7cb4d95c38fbf367f88a3ccfc69e8b2c146a60c014a175d5c8c",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nDane testowe\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia",
+      "sha256": "da5fe7655a20f45ef89bfd1a0f9b0cec42d3fb045872976ba9f439fee6404f2e",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nDane testowe\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki",
+      "sha256": "6fb526113a7cc7ad97dea71f006754b43e9d5a74f131ef6a80643db984c445c7",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nDane testowe\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc",
+      "sha256": "f9b979a5a1d377c28de44aae66f0a86595b1aa5745550cb190d17eb019398d3c",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nDane testowe\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy",
+      "sha256": "f765ae552b758acfedd3ddccbe75dc82249b5d12fef01de25f365b5161c302e8",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nDane testowe\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku",
+      "sha256": "1854812472ea8172db15256b15f18c2ea8e3650339f3805f5aa69a03479e6acd",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-pl-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Steam\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12\nPoziom\n300\nGry\n100 godz.\nCzas gry\n45 min\nOstatnie 2 tyg.",
+      "sha256": "99a9f8ad166d2dcd12bdda5021d801b6204b38049860a20f326c72a8c4c6a653",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-pl-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "GOG\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n133\nGry\n812\nGodziny gry\n415\nOsiągnięcia",
+      "sha256": "7517c9d8b497249c3788c57b708c8a63df2e0cb33fbd9d537819d603f28d0a82",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-pl-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "PlayStation Network\n\nDane testowe\n\nP\nPlayerOne\nDostępny · PS5\n312\nPoziom\n7\nPlatyna\n777\nTrofea\nAktywny\nPS Plus",
+      "sha256": "5c2461dbb58f16caf1a1bab3a42991f41bb826f12256f46e54829681e80956a7",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-pl-dark.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "RetroAchievements\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 450\nPunkty\n920\nMiejsce\n15\nNa 100%\n30\nUkończone gry",
+      "sha256": "06d5273e109968d1ec7a4d710b974f599ed186f54824bb52b5da09feac5afa4b",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-pl-dark.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "Nintendo Switch\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 godz.\nCzas w tej grze\n20.12.2026\nPierwszy raz\n22 godziny temu\nPoczątek gry",
+      "sha256": "d30fabf42a10280b19639cf741bf20485e0699471f4e5749a6010edab59af6e9",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    },
+    {
+      "file": "dispatcharr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nDane testowe\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni",
+      "sha256": "825007c7e03e8a2c80b19b90a7f1870ffada82a8b95b3a0b186b7604fa6aa658",
+      "icon": "dispatcharr",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nDane testowe\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie",
+      "sha256": "ddd4d33d8b446961ce773873ee40fb0cfd15d7eb579db0fd93f599ae0b8eb1cb",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nDane testowe\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne",
+      "sha256": "e868aaa6663c8063bcae5462e8e28c0123304888537662e05ad9668580577b7e",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "sportarr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nDane testowe\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi",
+      "sha256": "06f6118e6d54a93d63749882b2e5293e9126eb743293c675b41d2f82b748579f",
+      "icon": "sportarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "suwayomi-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nDane testowe\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane",
+      "sha256": "c9ea07040dd20faf751af325667b20d5f755730ae91b20ec2433ca1801434ced",
+      "icon": "suwayomi",
+      "extendedSupported": true
+    },
+    {
+      "file": "tracearr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nDane testowe\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność",
+      "sha256": "3b09b22146b5545b4eeb0809f1b3dc06c42d5856033098329ef8ff9dafa250ac",
+      "icon": "tracearr",
+      "extendedSupported": true
+    },
+    {
+      "file": "trilium-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nDane testowe\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych",
+      "sha256": "ccd66617dd536af54f163d5c1c7a4d50c0f4098e32fda27ba05acff3e21674d7",
+      "icon": "trilium",
+      "extendedSupported": true
+    },
+    {
+      "file": "unifi_drive-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "UniFi Drive\n\nDane testowe\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan",
+      "sha256": "af030fed537f00247f6fe917c2bfb0bdbb473856a3ee73935844b08dfe0a6db2",
+      "icon": "unifi-drive",
+      "extendedSupported": true
+    },
+    {
+      "file": "vikunja-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nDane testowe\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku",
+      "sha256": "44a26cc0f6a196f3255c625b79332a75bd240583417fd8e8638ee47f9a51ec77",
+      "icon": "vikunja",
+      "extendedSupported": true
+    },
+    {
+      "file": "xteve-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Xteve\n\nDane testowe\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG",
+      "sha256": "625eb4c28277104387b045ef6cd8d5ff6aaceb7ddc2772bc3f1c8016f4129aaf",
+      "icon": "xteve",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nDane testowe\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia",
+      "sha256": "4658ed3eef31f445bd4535b68b387a07478d70c99c417dd3e885d8e0e8b6c80d",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    },
+    {
+      "file": "sparkyfitness-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nDane testowe\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki",
+      "sha256": "b3967e019d136dcd0567e2e4b8905e416cfdf1adc98de5b07412cf64c7f700c7",
+      "icon": "sparky-fitness",
+      "extendedSupported": true
+    },
+    {
+      "file": "wallos-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nDane testowe\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc",
+      "sha256": "8a64ef1cfddb854b6c6632b31d5084b46864abbc2339c6f74712471d19bc7065",
+      "icon": "wallos",
+      "extendedSupported": true
+    },
+    {
+      "file": "yourspotify-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nDane testowe\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy",
+      "sha256": "6c453b8e6b0344fe685e7a8a5b363267033819c7a3573a1573f9ee1cb1c55edc",
+      "icon": "your-spotify",
+      "extendedSupported": true
+    },
+    {
+      "file": "ghostfolio-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nDane testowe\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku",
+      "sha256": "aa09da628f82fa88f342f0302beafa26904b1c80a0b18723e0a30a3095370cad",
+      "icon": "ghostfolio",
+      "extendedSupported": true
+    },
+    {
+      "file": "steam-pl-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Steam\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12\nPoziom\n300\nGry\n100 godz.\nCzas gry\n45 min\nOstatnie 2 tyg.",
+      "sha256": "ae811e3f745d3bca3908f4dbe69963b61becc333fc20b93d922703969a98029c",
+      "icon": "steam",
+      "extendedSupported": true
+    },
+    {
+      "file": "gog-pl-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "GOG\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n133\nGry\n812\nGodziny gry\n415\nOsiągnięcia",
+      "sha256": "58996395d05600bf99c6ec8b93f017f3c543fda61862ba17c666ed4b4486259b",
+      "icon": "gog.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-pl-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "PlayStation Network\n\nDane testowe\n\nP\nPlayerOne\nDostępny · PS5\n312\nPoziom\n7\nPlatyna\n777\nTrofea\nAktywny\nPS Plus",
+      "sha256": "5b6703a23eef1bfff95660f2f14968d580c3a6459f708a25874cf4e14ae69cb4",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-pl-light.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "RetroAchievements\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 450\nPunkty\n920\nMiejsce\n15\nNa 100%\n30\nUkończone gry",
+      "sha256": "85b11692b9a2fcb1567ab2b16814cf08db0dd542d331ca2824db3b044d8a0338",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-pl-light.webp",
+      "size": [
+        664,
+        209
+      ],
+      "text": "Nintendo Switch\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 godz.\nCzas w tej grze\n20.12.2026\nPierwszy raz\n22 godziny temu\nPoczątek gry",
+      "sha256": "946168300d2e7a4cb2801d173eda950654b29725b268b569a9acc092ea7d25d6",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "GOG",
+      "summary"
+    ],
+    [
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "Minecraft",
+      "status"
+    ],
+    [
+      "Nintendo Switch",
+      "summary"
+    ],
+    [
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "PlayStation Network",
+      "summary"
+    ],
+    [
+      "RetroAchievements",
+      "summary"
+    ],
+    [
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "Steam",
+      "summary"
+    ],
+    [
+      "Suwayomi",
+      ""
+    ],
+    [
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "Xteve",
+      ""
+    ],
+    [
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "Your Spotify",
+      "time"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
