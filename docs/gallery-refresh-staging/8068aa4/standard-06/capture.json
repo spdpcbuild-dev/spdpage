@@ -1,0 +1,1023 @@
+{
+  "captures": [
+    {
+      "file": "atsumeru-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Atsumeru\n\nFixture data\n\n74\nSeries\n148\nArchives\n1,248\nChapters\n12\nCategories",
+      "sha256": "11902c28b049f1bb606d995c285182da98f2b821565c03c50d37079c7b6820a8",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GameDig\n\nFixture data\n\n10\nPlayers\n24\nMax players\n2\nBots\n34 ms\nPing",
+      "sha256": "3433e854285280b91ee795b4f36f2759b9d24cc094e1573725bba5633bde8ae5",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tube Archivist\n\nFixture data\n\n10\nQueue\n570\nVideos\n22\nChannels\n11\nPlaylists",
+      "sha256": "4e00bc089384b12b0ccd2dcc088059315270a001ff2038bc9425c3e76354a286",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unmanic\n\nFixture data\n\n4\nActive Workers\n6\nTotal Workers\n42\nQueue Length",
+      "sha256": "0c6bf75a11bd7a05434539be5df7a75631db86ac290753319b87d786bb159956",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ruTorrent\n\nFixture data\n\n2\nActive\n950 kB/s\nUpload\n7 MB/s\nDownload",
+      "sha256": "7967b6e6afbfc526f2654eb97b481fed9797678994a3e890dd0db8d16df5f705",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Autobrr\n\nFixture data\n\n148\nApproved\n27\nRejected\n8\nFilters\n4\nIndexers",
+      "sha256": "c5738fbd01c72fe9b434994a720dcbe90a3fc5e65baeb1088d5e653025ef2ac8",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "DeveLanCacheUI\n\nFixture data\n\n83.8 GB\nCache Hit Bytes\n27.9 GB\nCache Miss Bytes",
+      "sha256": "75e5d57821e78865b7f8065275fc3f945e354b444731694838450193a82d51af",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Fileflows\n\nFixture data\n\n14\nQueue\n2\nProcessing\n178\nProcessed\n1\nFailed",
+      "sha256": "0d1b77f79558dfeee178684c35fded7b4bf7793350eee7cec64d38609b3b8155",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Medusa\n\nFixture data\n\n12\nWanted\n13\nQueued\n32\nSeries",
+      "sha256": "971ea4e26eb1779186610ac909878f2d9056567139c0d26e2ae32eb284d20ffb",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mylar3\n\nFixture data\n\n8\nSeries\n105\nIssues\n6\nWanted",
+      "sha256": "5782941dd01440e0762081ee3a66ec7c3683512f273398fafcffaab61574a737",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Readarr\n\nFixture data\n\n10\nWanted\n4\nQueued\n236\nBooks",
+      "sha256": "01df3b32eeb80dda5ca1000982e394e742bdfa5da3f0a9bb1676aee2dece3576",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Slskd\n\nFixture data\n\nConnected\nNetwork\n3\nDownloads\n4\nUploads\n720\nFiles",
+      "sha256": "28896ab1c93971e5f97154f69ca2b9ce68f437fbf14bf16a8f47c832e884c675",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NZBget\n\nFixture data\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded",
+      "sha256": "123f6bf1d08b8979490d55d125854a58c5135f92279937d20e352fb215a65db3",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pyload\n\nFixture data\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal",
+      "sha256": "9cf422e2c56ae620f15378786f588c352c1922cbfe5ade57de2c8ab1e0fde134",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Transmission\n\nFixture data\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
+      "sha256": "142273f90f663cd19f12ac10fa5f29bb5db0f9d4e06fe19a3045f3d4227f0794",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Deluge\n\nFixture data\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
+      "sha256": "501ea5f1b9b31c701b2e34aad71e9e9de21501e5becc29a2e481b20f8fbd5d6e",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Flood\n\nFixture data\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
+      "sha256": "9c7976b34bf5cc685a280d6daa5923f1a5c7ad9bdb18a79364dbf1e468ec8716",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qui\n\nFixture data\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload",
+      "sha256": "e7eb85135a53f653c67753591cfb8f121f08fc2ed02db69cbdbce00313c2b687",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Tdarr\n\nFixture data\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved",
+      "sha256": "45384d8627c524bb0e806104ec2509b2c87339c121ffeb628ef366a429f6fb66",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "JDownloader\n\nFixture data\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed",
+      "sha256": "d1275c93cd301b338cf825c08a1cd92a141609a5d418482b4b2b6668fbab3318",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    },
+    {
+      "file": "atsumeru-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Atsumeru\n\nFixture data\n\n74\nSeries\n148\nArchives\n1,248\nChapters\n12\nCategories",
+      "sha256": "60266d4ed55bc2106b1bc1e5a656d406e9d8fb2b510e745bc27b0524c188a6b3",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GameDig\n\nFixture data\n\n10\nPlayers\n24\nMax players\n2\nBots\n34 ms\nPing",
+      "sha256": "d823492a7ebb63b4636aab3f7b1024a4c80715199e4cc064bdaab771f9d591f3",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tube Archivist\n\nFixture data\n\n10\nQueue\n570\nVideos\n22\nChannels\n11\nPlaylists",
+      "sha256": "5dfc787d3ada2d37cbb22f1b9e6687eb62baa757a5d774a3a617136e472b25a5",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unmanic\n\nFixture data\n\n4\nActive Workers\n6\nTotal Workers\n42\nQueue Length",
+      "sha256": "ef2133c5936fc3e233b12b6f5c6a79a7e2e571e03f44bc486c7b75869087842f",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ruTorrent\n\nFixture data\n\n2\nActive\n950 kB/s\nUpload\n7 MB/s\nDownload",
+      "sha256": "251e12002d0f1fd6f14ebb24b602de6878481426c8282fbe6f5a283d920c68fc",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Autobrr\n\nFixture data\n\n148\nApproved\n27\nRejected\n8\nFilters\n4\nIndexers",
+      "sha256": "e607aaaeea96a780db3e7b06aab786f0f9da4f44f1e0c5e840450a7b46c480f9",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "DeveLanCacheUI\n\nFixture data\n\n83.8 GB\nCache Hit Bytes\n27.9 GB\nCache Miss Bytes",
+      "sha256": "11c8bfe33157263ddd35c9e3e126449d2ce3b380e48f8720335bddd2ca0baadd",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Fileflows\n\nFixture data\n\n14\nQueue\n2\nProcessing\n178\nProcessed\n1\nFailed",
+      "sha256": "1005f2d83bfd6a42216c8f8840310384b6b2374cd288099a652dbb0d33374b48",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Medusa\n\nFixture data\n\n12\nWanted\n13\nQueued\n32\nSeries",
+      "sha256": "a034f07cd98614663acb86cdec9f14057fc63e85b365d6efd4014b5390f647c6",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mylar3\n\nFixture data\n\n8\nSeries\n105\nIssues\n6\nWanted",
+      "sha256": "4b90032e8e2cae0d157f94452f1ebcb8699907b375d36066d1eb8d9b7b618f46",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Readarr\n\nFixture data\n\n10\nWanted\n4\nQueued\n236\nBooks",
+      "sha256": "d6e0ba7dc276eda4c38d335933338fa27bd22370fccfc7243d055f26d1c67c80",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Slskd\n\nFixture data\n\nConnected\nNetwork\n3\nDownloads\n4\nUploads\n720\nFiles",
+      "sha256": "713a7b4c57ce76362569c7b9b82dc880a07d65abf4b75b74764dd8557a757f73",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NZBget\n\nFixture data\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded",
+      "sha256": "51db6f5865ce857784dd4611434b39e7509f85742520c9966b14ae1289937acd",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pyload\n\nFixture data\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal",
+      "sha256": "564d531b1fab481a46e77645ae7a0ffddf9e42304d53c5f05750efdb55cd300a",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Transmission\n\nFixture data\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
+      "sha256": "4937b5608b5fbfd5b903d38902ca352c4f83e75790d3de7be2cfcf11ec9b3bee",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Deluge\n\nFixture data\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
+      "sha256": "9e2e1ee3857584e81a446f5890e1f22e0138eacf842df6febd126d929de78627",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Flood\n\nFixture data\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
+      "sha256": "f3fe0d3887275e63f13bee030fde390e33dfa263ef093be7165314e088327727",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qui\n\nFixture data\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload",
+      "sha256": "4b987b847888de1025f814cb2ae70a37c40ef491f4568b4ed7546d96589ed352",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Tdarr\n\nFixture data\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved",
+      "sha256": "3281e643a00ffd6d119c51903cca01f4033d56dc42d0015024e7451c664eed29",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "JDownloader\n\nFixture data\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed",
+      "sha256": "32fda3001374190210b77a0a4a996deb502f5c2c8f94522c2fbb8e4904b03b14",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    },
+    {
+      "file": "atsumeru-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Atsumeru\n\nDane testowe\n\n74\nSerie\n148\nArchiwa\n1248\nRozdziały\n12\nKategorie",
+      "sha256": "2d157162de31dfaf88a2e98931c2368b12f130022ff0b73fd1b5293a8e3646dd",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GameDig\n\nDane testowe\n\n10\nGracze\n24\nMaksymalna ilość graczy\n2\nBoty\n34 ms\nPing",
+      "sha256": "12a35521d34b23d88d676c36490863b3adc6f78da58736986de149b3cc3f6f71",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tube Archivist\n\nDane testowe\n\n10\nW kolejce\n570\nPliki wideo\n22\nKanały\n11\nPlaylisty",
+      "sha256": "79f83adf175261c02e6878cd6f8d57ef5479f39b1a7224179c32abffe933e35b",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unmanic\n\nDane testowe\n\n4\nAktywni pracownicy\n6\nWszyscy pracownicy\n42\nDługość kolejki",
+      "sha256": "10f0ff7e841e6fae88e4e237831f7322968a656cdbdc7a133d28be288c548712",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ruTorrent\n\nDane testowe\n\n2\nAktywny\n950 kB/s\nWysyłanie\n7 MB/s\nPobieranie",
+      "sha256": "1ed0869155f87106d092dedcf4918e54ec06da6447f01519c3969c3cd2c75329",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Autobrr\n\nDane testowe\n\n148\nZaakceptowane\n27\nOdrzucone\n8\nFiltry\n4\nIndeksery",
+      "sha256": "d85eefde1e9bc760caacf8f31d77f9f2fe15d0d5416f4937d285b33830b5b52a",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "DeveLanCacheUI\n\nDane testowe\n\n83,8 GB\nTrafienia w cache'u\n27,9 GB\nStraty cache'u",
+      "sha256": "d6f3d07d20ee5e671253220e191710651052698807af28735451860d41fc4851",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Fileflows\n\nDane testowe\n\n14\nW kolejce\n2\nPrzetwarzane\n178\nPrzetworzone\n1\nNiepowodzenie",
+      "sha256": "fe282561784e3591128c4d915e614eef99702cfb2ddf74274d653081798a515d",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Medusa\n\nDane testowe\n\n12\nPoszukiwane\n13\nW kolejce\n32\nSeriale",
+      "sha256": "b9ecc023df9935bd0eb60c065b3fc1d39fc5f3940a2101cb4da824c82db243ae",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mylar3\n\nDane testowe\n\n8\nSeriale\n105\nZgłoszenia\n6\nPoszukiwane",
+      "sha256": "5a13e7a359ae9723098cd0284cf089f72e36f4449af472a2cb33d9824f98bacf",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Readarr\n\nDane testowe\n\n10\nPoszukiwane\n4\nW kolejce\n236\nKsiążki",
+      "sha256": "18be0572737592491b221fa6bdfe6d7b3fddb62261060bea60e0f173f91097d8",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Slskd\n\nDane testowe\n\nPołączono\nSieć\n3\nPobieranie\n4\nPrzesyłanie\n720\nPliki",
+      "sha256": "ae02c99eeb782508fb75c50aa6855542046d74b667c8604d0127f3798365234d",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NZBget\n\nDane testowe\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano",
+      "sha256": "35f0cedbf4bf94c06068adf7d526c62728b83faf3f5b40dc0d1fad641c80ea6f",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pyload\n\nDane testowe\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem",
+      "sha256": "2b5946c5ef74138340a6bb2ef2c5d18c1c4baaab7d0b817c73973f5a4b278d98",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Transmission\n\nDane testowe\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
+      "sha256": "c477a4f43a81418539371bf58b102716ee4047ae1c322e0eabdf3a0be61fd6d2",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Deluge\n\nDane testowe\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
+      "sha256": "affed0cac0db407ce9fef4f291817ad8313ecd8e35115cc4390c46258f85f606",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Flood\n\nDane testowe\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
+      "sha256": "7a9c8192c9f9e89ab4ae1580a1f7cfe0eedb31e266fc8e6e75a6f39aabe3dd99",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qui\n\nDane testowe\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie",
+      "sha256": "eb961ca6634a15984f0e67614aba95a2f6815309f19c218fc9f99a2a0b3e8178",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Tdarr\n\nDane testowe\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane",
+      "sha256": "d7d9703e7cf426847f7db16cc77b444eabca9c45fd1188cd4f292c6f71a98a8e",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "JDownloader\n\nDane testowe\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość",
+      "sha256": "011c9c11a91da2e66302fde5c2920f0e0007df8c43d6e400b3fc1c0c0b01248f",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    },
+    {
+      "file": "atsumeru-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Atsumeru\n\nDane testowe\n\n74\nSerie\n148\nArchiwa\n1248\nRozdziały\n12\nKategorie",
+      "sha256": "d422bb233f002540a561dcd04b3453eadafdfc0a985e50fbb023bf8610c50a06",
+      "icon": "bookshelf",
+      "extendedSupported": true
+    },
+    {
+      "file": "gamedig-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "GameDig\n\nDane testowe\n\n10\nGracze\n24\nMaksymalna ilość graczy\n2\nBoty\n34 ms\nPing",
+      "sha256": "802f7121d98d56f0457af9dd4c1f2da1ac0e3024d2576afe2588343907208c1c",
+      "icon": "gamepad-variant",
+      "extendedSupported": true
+    },
+    {
+      "file": "tubearchivist-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tube Archivist\n\nDane testowe\n\n10\nW kolejce\n570\nPliki wideo\n22\nKanały\n11\nPlaylisty",
+      "sha256": "083bc59363c15f437537e4d45bde9304b51d3268cb8f0a0ed234ece9e57231ae",
+      "icon": "video",
+      "extendedSupported": true
+    },
+    {
+      "file": "unmanic-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unmanic\n\nDane testowe\n\n4\nAktywni pracownicy\n6\nWszyscy pracownicy\n42\nDługość kolejki",
+      "sha256": "2b22707d57af0243315cf7f3349a4e97856c96416a6f92c83640327d0273b846",
+      "icon": "unmanic",
+      "extendedSupported": true
+    },
+    {
+      "file": "rutorrent-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ruTorrent\n\nDane testowe\n\n2\nAktywny\n950 kB/s\nWysyłanie\n7 MB/s\nPobieranie",
+      "sha256": "6c5f0d14f6762203cfabb2049e73d2e331805c5e4d16b0a3834870b2153755b4",
+      "icon": "rutorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "autobrr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Autobrr\n\nDane testowe\n\n148\nZaakceptowane\n27\nOdrzucone\n8\nFiltry\n4\nIndeksery",
+      "sha256": "7cc27ad8d1489d0c92ef439e7c5426ccaa7ac4ba7a55f72b4b55638e996817c8",
+      "icon": "autobrr",
+      "extendedSupported": true
+    },
+    {
+      "file": "develancacheui-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "DeveLanCacheUI\n\nDane testowe\n\n83,8 GB\nTrafienia w cache'u\n27,9 GB\nStraty cache'u",
+      "sha256": "afdaaafd319b697987e87ec279d167ff90fe81cf618aadd8e1f2beb7c88b3dcd",
+      "icon": "develancacheui",
+      "extendedSupported": true
+    },
+    {
+      "file": "fileflows-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Fileflows\n\nDane testowe\n\n14\nW kolejce\n2\nPrzetwarzane\n178\nPrzetworzone\n1\nNiepowodzenie",
+      "sha256": "fbe01de527e0503b28bd279a745d110a2a5796408bcb2dde2a8b1a20f14f7443",
+      "icon": "fileflows",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Medusa\n\nDane testowe\n\n12\nPoszukiwane\n13\nW kolejce\n32\nSeriale",
+      "sha256": "d47a305ce15f605019ec1796358784d686370496d3e2ebc35842be011002a8bf",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Mylar3\n\nDane testowe\n\n8\nSeriale\n105\nZgłoszenia\n6\nPoszukiwane",
+      "sha256": "ba6cac167ef56bc2c821afcf9bf44c56ab397b8efef57b435957ea31a71e3662",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Readarr\n\nDane testowe\n\n10\nPoszukiwane\n4\nW kolejce\n236\nKsiążki",
+      "sha256": "6b00eb246cc5b9bae296bc11762c8a1c87e2289d18be13063d17dfa59de1881d",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "slskd-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Slskd\n\nDane testowe\n\nPołączono\nSieć\n3\nPobieranie\n4\nPrzesyłanie\n720\nPliki",
+      "sha256": "d872e62ddfe8cd6269f3e3b3b9801278cf05cd26d0ba40213f45ced3b895ab89",
+      "icon": "slskd",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NZBget\n\nDane testowe\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano",
+      "sha256": "daeba675ead844f087e068ddc7f13d96c02bda2e6f336437278a8da90b1db49d",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Pyload\n\nDane testowe\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem",
+      "sha256": "697dd4949a42661fb3497f65cec3800ed292dd9568e57908ce5c37979e53b2e1",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "transmission-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Transmission\n\nDane testowe\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
+      "sha256": "3d9c80344591ad1fb36f2fb0be67a09e42f87287449bcab84ad227d0294dc980",
+      "icon": "transmission",
+      "extendedSupported": true
+    },
+    {
+      "file": "deluge-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Deluge\n\nDane testowe\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
+      "sha256": "14f4eaf7528752d6eb500c24e395df15eddedb950ec99f8494607073f7918e8e",
+      "icon": "deluge",
+      "extendedSupported": true
+    },
+    {
+      "file": "flood-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Flood\n\nDane testowe\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
+      "sha256": "2c52993efd3e72c66666454b67fa09981586a3f370938066ee7195b6ded12930",
+      "icon": "flood",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qui\n\nDane testowe\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie",
+      "sha256": "ae2b3d6b8dc3567b488866ef75302c4fec22ce72a3bfb7dd72e0b5cf35206174",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "tdarr-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Tdarr\n\nDane testowe\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane",
+      "sha256": "40e335b7474b28ab209920ace1d2205c9e3c90facd0118ca40984b03b16b0ae8",
+      "icon": "tdarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jdownloader-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "JDownloader\n\nDane testowe\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość",
+      "sha256": "b5787e9ed0f2f55f612096d70b60c26ea50b1690b0d4a652b6c4dbbf09068599",
+      "icon": "jdownloader",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Atsumeru",
+      "info"
+    ],
+    [
+      "Autobrr",
+      "filters"
+    ],
+    [
+      "Autobrr",
+      "indexers"
+    ],
+    [
+      "Autobrr",
+      "stats"
+    ],
+    [
+      "Deluge",
+      ""
+    ],
+    [
+      "DeveLanCacheUI",
+      "stats"
+    ],
+    [
+      "Fileflows",
+      "status_v2"
+    ],
+    [
+      "Flood",
+      "torrents"
+    ],
+    [
+      "GameDig",
+      "status"
+    ],
+    [
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "Medusa",
+      "future"
+    ],
+    [
+      "Medusa",
+      "stats"
+    ],
+    [
+      "Mylar3",
+      "issues"
+    ],
+    [
+      "Mylar3",
+      "series"
+    ],
+    [
+      "Mylar3",
+      "wanted"
+    ],
+    [
+      "NZBget",
+      "status"
+    ],
+    [
+      "Pyload",
+      "status"
+    ],
+    [
+      "Readarr",
+      "book"
+    ],
+    [
+      "Readarr",
+      "queue/status"
+    ],
+    [
+      "Readarr",
+      "wanted/missing"
+    ],
+    [
+      "Slskd",
+      "application"
+    ],
+    [
+      "Slskd",
+      "downloads"
+    ],
+    [
+      "Slskd",
+      "uploads"
+    ],
+    [
+      "Tdarr",
+      ""
+    ],
+    [
+      "Transmission",
+      ""
+    ],
+    [
+      "Tube Archivist",
+      "channels"
+    ],
+    [
+      "Tube Archivist",
+      "downloads"
+    ],
+    [
+      "Tube Archivist",
+      "playlists"
+    ],
+    [
+      "Tube Archivist",
+      "videos"
+    ],
+    [
+      "Unmanic",
+      "pending"
+    ],
+    [
+      "Unmanic",
+      "workers"
+    ],
+    [
+      "qui",
+      "torrentsAll"
+    ],
+    [
+      "ruTorrent",
+      ""
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
