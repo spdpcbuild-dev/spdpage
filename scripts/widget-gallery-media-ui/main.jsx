@@ -14,6 +14,7 @@ import W4 from "widgets/prowlarr/component";
 import W5 from "widgets/jackett/component";
 import W6 from "widgets/maintainerr/component";
 import W7 from "widgets/tautulli/component";
+
 import config from "../../next-i18next.config.js";
 
 import { readable } from "spdpage/icon-names";
