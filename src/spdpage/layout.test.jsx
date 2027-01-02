@@ -72,6 +72,7 @@ it("does not rebuild a number grid when polling rerenders its parent with the sa
   const grid = screen.getByTestId("numbers");
   const template = grid.style.gridTemplateColumns;
   expect(template).toBe("repeat(4, minmax(0, 1fr))");
+  expect(grid).toHaveAttribute("data-sp-counters");
 
   const records = [];
   const observer = new MutationObserver((items) => records.push(...items));
@@ -129,9 +130,11 @@ it("restores the original compact flex layout for widgets that replace a loading
   const { rerender } = render(<Mixed loading />);
   const grid = screen.getByTestId("mixed");
   expect(grid.getAttribute("data-sp-balanced")).toBe("standard");
+  expect(grid).toHaveAttribute("data-sp-counters");
   rerender(<Mixed loading={false} />);
   await waitFor(() => expect(grid.style.display).toBe(""));
   expect(grid.hasAttribute("data-sp-balanced")).toBe(false);
+  expect(grid).not.toHaveAttribute("data-sp-counters");
 });
 
 it("retains masonry spans on data refresh and observes new sections instead of resetting the whole grid", async () => {
