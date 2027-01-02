@@ -35,11 +35,31 @@ export default function Component({ service: configuredService }) {
 
   return (
     <Container service={service}>
-      <Block label="omada.connectedAp" value={t("common.number", { value: omadaData.connectedAp })} />
-      <Block label="omada.activeUser" value={t("common.number", { value: omadaData.activeUser })} />
-      <Block label="omada.alerts" value={t("common.number", { value: omadaData.alerts })} />
-      <Block label="omada.connectedGateways" value={t("common.number", { value: omadaData.connectedGateways })} />
-      <Block label="omada.connectedSwitches" value={t("common.number", { value: omadaData.connectedSwitches })} />
+      <Block
+        label="omada.connectedAp"
+        value={t("common.number", { value: omadaData.connectedAp })}
+        metricRaw={omadaData.connectedAp ?? null}
+      />
+      <Block
+        label="omada.activeUser"
+        value={t("common.number", { value: omadaData.activeUser })}
+        metricRaw={omadaData.activeUser ?? null}
+      />
+      <Block
+        label="omada.alerts"
+        value={t("common.number", { value: omadaData.alerts })}
+        metricRaw={omadaData.alerts ?? null}
+      />
+      <Block
+        label="omada.connectedGateways"
+        value={t("common.number", { value: omadaData.connectedGateways })}
+        metricRaw={omadaData.connectedGateways ?? null}
+      />
+      <Block
+        label="omada.connectedSwitches"
+        value={t("common.number", { value: omadaData.connectedSwitches })}
+        metricRaw={omadaData.connectedSwitches ?? null}
+      />
     </Container>
   );
 }

@@ -1,0 +1,71 @@
+{
+  "captures": [
+    {
+      "file": "kopia-en-dark.webp",
+      "size": [
+        370,
+        373
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n2 h\nLast Run\n10 h\nNext Run\nClients / sources\ndemo-server #1\nIdle · Last result: Successful · Errors: 0 · Files: 16384\nLast: 1/1/27, 10:00 AM · Next: 1/1/27, 10:00 PM\nSnapshot size: 42 GB\ndemo-server #2\nRunning · Last result: Successful · Errors: 0 · Files: 1820\nLast: 1/1/27, 10:00 AM\nSnapshot size: 12 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "kopia-en-light.webp",
+      "size": [
+        370,
+        373
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n2 h\nLast Run\n10 h\nNext Run\nClients / sources\ndemo-server #1\nIdle · Last result: Successful · Errors: 0 · Files: 16384\nLast: 1/1/27, 10:00 AM · Next: 1/1/27, 10:00 PM\nSnapshot size: 42 GB\ndemo-server #2\nRunning · Last result: Successful · Errors: 0 · Files: 1820\nLast: 1/1/27, 10:00 AM\nSnapshot size: 12 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "kopia-pl-dark.webp",
+      "size": [
+        370,
+        466
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n2 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie\nKlienci / źródła\ndemo-server #1\nBezczynne · Ostatni wynik: Udane · Błędy: 0 · Pliki: 16384\nOstatnia: 1.01.2027, 10:00 · Następna: 1.01.2027, 22:00\nRozmiar migawki: 42 GB\ndemo-server #2\nW toku · Ostatni wynik: Udane · Błędy: 0 · Pliki: 1820\nOstatnia: 1.01.2027, 10:00\nRozmiar migawki: 12 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 2
+    },
+    {
+      "file": "kopia-pl-light.webp",
+      "size": [
+        370,
+        466
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n2 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie\nKlienci / źródła\ndemo-server #1\nBezczynne · Ostatni wynik: Udane · Błędy: 0 · Pliki: 16384\nOstatnia: 1.01.2027, 10:00 · Następna: 1.01.2027, 22:00\nRozmiar migawki: 42 GB\ndemo-server #2\nW toku · Ostatni wynik: Udane · Błędy: 0 · Pliki: 1820\nOstatnia: 1.01.2027, 10:00\nRozmiar migawki: 12 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 2
+    }
+  ],
+  "routes": [
+    [
+      "Kopia",
+      "extended"
+    ],
+    [
+      "Kopia",
+      "status"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "6",
+  "mobile_widget": "kopia",
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "25b032a44bc1588caf7de940e549da92c9c5bec9"
+}

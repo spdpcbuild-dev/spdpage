@@ -1,0 +1,558 @@
+{
+  "captures": [
+    {
+      "file": "homebox-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Homebox\n\nFixture data\n\n27\nITEMS\n6\nLOCATIONS\n8\nLABELS",
+      "chart_points": 0
+    },
+    {
+      "file": "mealie-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mealie\n\nFixture data\n\n42\nRECIPES\n2\nUSERS\n7\nCATEGORIES\n12\nTAGS",
+      "chart_points": 0
+    },
+    {
+      "file": "paperlessngx-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Paperless-ngx\n\nFixture data\n\n4\nINBOX\n226\nTOTAL",
+      "chart_points": 0
+    },
+    {
+      "file": "plantit-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plant-it\n\nFixture data\n\n32\nEVENTS\n14\nPLANTS\n17\nPHOTOS\n8\nSPECIES",
+      "chart_points": 0
+    },
+    {
+      "file": "changedetectionio-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Changedetection.io\n\nFixture data\n\n4\nDIFFS DETECTED\n12\nTOTAL OBSERVED",
+      "chart_points": 0
+    },
+    {
+      "file": "freshrss-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FreshRSS\n\nFixture data\n\n38\nUNREAD\n13\nSUBSCRIPTIONS",
+      "chart_points": 0
+    },
+    {
+      "file": "miniflux-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Miniflux\n\nFixture data\n\n12\nUNREAD\n118\nREAD",
+      "chart_points": 0
+    },
+    {
+      "file": "tandoor-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tandoor\n\nFixture data\n\n2\nUSERS\n28\nRECIPES\n12\nKEYWORDS",
+      "chart_points": 0
+    },
+    {
+      "file": "homebox-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Homebox\n\nFixture data\n\n27\nITEMS\n6\nLOCATIONS\n8\nLABELS",
+      "chart_points": 0
+    },
+    {
+      "file": "mealie-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mealie\n\nFixture data\n\n42\nRECIPES\n2\nUSERS\n7\nCATEGORIES\n12\nTAGS",
+      "chart_points": 0
+    },
+    {
+      "file": "paperlessngx-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Paperless-ngx\n\nFixture data\n\n4\nINBOX\n226\nTOTAL",
+      "chart_points": 0
+    },
+    {
+      "file": "plantit-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plant-it\n\nFixture data\n\n32\nEVENTS\n14\nPLANTS\n17\nPHOTOS\n8\nSPECIES",
+      "chart_points": 0
+    },
+    {
+      "file": "changedetectionio-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Changedetection.io\n\nFixture data\n\n4\nDIFFS DETECTED\n12\nTOTAL OBSERVED",
+      "chart_points": 0
+    },
+    {
+      "file": "freshrss-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FreshRSS\n\nFixture data\n\n38\nUNREAD\n13\nSUBSCRIPTIONS",
+      "chart_points": 0
+    },
+    {
+      "file": "miniflux-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Miniflux\n\nFixture data\n\n12\nUNREAD\n118\nREAD",
+      "chart_points": 0
+    },
+    {
+      "file": "tandoor-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tandoor\n\nFixture data\n\n2\nUSERS\n28\nRECIPES\n12\nKEYWORDS",
+      "chart_points": 0
+    },
+    {
+      "file": "homebox-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Homebox\n\nDane testowe\n\n27\nELEMENTY\n6\nLOKALIZACJE\n8\nETYKIETY",
+      "chart_points": 0
+    },
+    {
+      "file": "mealie-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mealie\n\nDane testowe\n\n42\nPRZEPISY\n2\nUŻYTKOWNICY\n7\nKATEGORIE\n12\nTAGI",
+      "chart_points": 0
+    },
+    {
+      "file": "paperlessngx-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Paperless-ngx\n\nDane testowe\n\n4\nSKRZYNKA ODBIORCZA\n226\nRAZEM",
+      "chart_points": 0
+    },
+    {
+      "file": "plantit-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plant-it\n\nDane testowe\n\n32\nWYDARZENIA\n14\nROŚLINY\n17\nZDJĘCIA\n8\nGATUNKI",
+      "chart_points": 0
+    },
+    {
+      "file": "changedetectionio-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Changedetection.io\n\nDane testowe\n\n4\nWYKRYTYCH RÓŻNIC\n12\nŁĄCZNIE OBSERWOWANYCH",
+      "chart_points": 0
+    },
+    {
+      "file": "freshrss-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FreshRSS\n\nDane testowe\n\n38\nNIEPRZECZYTANE\n13\nSUBSKRYPCJE",
+      "chart_points": 0
+    },
+    {
+      "file": "miniflux-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Miniflux\n\nDane testowe\n\n12\nNIEPRZECZYTANE\n118\nPRZECZYTANE",
+      "chart_points": 0
+    },
+    {
+      "file": "tandoor-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tandoor\n\nDane testowe\n\n2\nUŻYTKOWNICY\n28\nPRZEPISY\n12\nSŁOWA KLUCZOWE",
+      "chart_points": 0
+    },
+    {
+      "file": "homebox-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Homebox\n\nDane testowe\n\n27\nELEMENTY\n6\nLOKALIZACJE\n8\nETYKIETY",
+      "chart_points": 0
+    },
+    {
+      "file": "mealie-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Mealie\n\nDane testowe\n\n42\nPRZEPISY\n2\nUŻYTKOWNICY\n7\nKATEGORIE\n12\nTAGI",
+      "chart_points": 0
+    },
+    {
+      "file": "paperlessngx-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Paperless-ngx\n\nDane testowe\n\n4\nSKRZYNKA ODBIORCZA\n226\nRAZEM",
+      "chart_points": 0
+    },
+    {
+      "file": "plantit-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Plant-it\n\nDane testowe\n\n32\nWYDARZENIA\n14\nROŚLINY\n17\nZDJĘCIA\n8\nGATUNKI",
+      "chart_points": 0
+    },
+    {
+      "file": "changedetectionio-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Changedetection.io\n\nDane testowe\n\n4\nWYKRYTYCH RÓŻNIC\n12\nŁĄCZNIE OBSERWOWANYCH",
+      "chart_points": 0
+    },
+    {
+      "file": "freshrss-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "FreshRSS\n\nDane testowe\n\n38\nNIEPRZECZYTANE\n13\nSUBSKRYPCJE",
+      "chart_points": 0
+    },
+    {
+      "file": "miniflux-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Miniflux\n\nDane testowe\n\n12\nNIEPRZECZYTANE\n118\nPRZECZYTANE",
+      "chart_points": 0
+    },
+    {
+      "file": "tandoor-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tandoor\n\nDane testowe\n\n2\nUŻYTKOWNICY\n28\nPRZEPISY\n12\nSŁOWA KLUCZOWE",
+      "chart_points": 0
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tandoor",
+      "space"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": true,
+  "compact": false,
+  "catalogue": "knowledge-fixtures.json",
+  "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0"
+}

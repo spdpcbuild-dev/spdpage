@@ -5,6 +5,7 @@ const widget = {
   proxyHandler: credentialedProxyHandler, // sends the key as X-API-Key
 
   mappings: {
+    devices: { endpoint: "monitoring/devices" },
     summary: {
       endpoint: "monitoring/summary",
       validate: ["total", "online"],

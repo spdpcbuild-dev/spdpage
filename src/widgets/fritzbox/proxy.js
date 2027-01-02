@@ -45,6 +45,13 @@ async function requestEndpoint(apiBaseUrl, service, action) {
   return response;
 }
 
+// SOAP's numeric fields are unsigned decimal integers, not localized display strings.
+export function unsignedReading(value) {
+  if (typeof value !== "string" || !/^\d+$/.test(value)) return null;
+  const number = Number(value);
+  return Number.isSafeInteger(number) ? number : null;
+}
+
 export default async function fritzboxProxyHandler(req, res) {
   const { group, service, index } = req.query;
   const serviceWidget = await getServiceWidget(group, service, index);
@@ -89,6 +96,17 @@ export default async function fritzboxProxyHandler(req, res) {
       const ipv6Len = externalIPv6Prefix?.NewPrefixLength;
 
       res.status(200).json({
+        // Preserve the established compact response, including its legacy defaults.
+        // Extended charts use only successful, explicitly reported numeric readings.
+        metricReadings: {
+          uptime: unsignedReading(statusInfo?.NewUptime),
+          maxDown: unsignedReading(linkProperties?.NewLayer1DownstreamMaxBitRate),
+          maxUp: unsignedReading(linkProperties?.NewLayer1UpstreamMaxBitRate),
+          down: unsignedReading(addonInfos?.NewByteReceiveRate),
+          up: unsignedReading(addonInfos?.NewByteSendRate),
+          received: unsignedReading(addonInfos?.NewX_AVM_DE_TotalBytesReceived64),
+          sent: unsignedReading(addonInfos?.NewX_AVM_DE_TotalBytesSent64),
+        },
         connectionStatus: statusInfo?.NewConnectionStatus || "Unconfigured",
         uptime: statusInfo?.NewUptime || 0,
         maxDown: linkProperties?.NewLayer1DownstreamMaxBitRate || 0,

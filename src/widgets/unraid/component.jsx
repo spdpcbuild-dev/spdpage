@@ -74,23 +74,30 @@ export default function Component({ service: configuredService }) {
         value={t("common.percent", { value: data.cpuPercent })}
         highlightValue={data.cpuPercent}
       />
-      <Block label="unraid.notifications" value={t("common.number", { value: data.unreadNotifications })} />
+      <Block
+        label="unraid.notifications"
+        metricRaw={data.unreadNotifications}
+        value={t("common.number", { value: data.unreadNotifications })}
+      />
       <Block
         field="unraid.arrayUsedSpace"
         label="unraid.arrayUsed"
         value={t("common.bytes", { value: data.arrayUsed })}
         highlightValue={data.arrayUsed}
+        metricRaw={data.metricReadings?.arrayUsed ?? null}
       />
       <Block
         label="unraid.arrayFree"
         value={t("common.bytes", { value: data.arrayFree })}
         highlightValue={data.arrayFree}
+        metricRaw={data.metricReadings?.arrayFree ?? null}
       />
       <Block
         field="unraid.arrayUsedPercent"
         label="unraid.arrayUsed"
         value={t("common.percent", { value: data.arrayUsedPercent })}
         highlightValue={data.arrayUsedPercent}
+        metricRaw={data.metricReadings?.arrayUsedPercent ?? null}
       />
       {...POOLS.flatMap((pool) =>
         POOL_FIELDS.map(({ param, label, valueKey, valueType }) => {

@@ -1,0 +1,339 @@
+{
+  "captures": [
+    {
+      "file": "backrest-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSUCCEEDING\n1\nFAILING\n3\nFAILURES\n40 GB\nBYTES ADDED",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "duplicati-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJOBS\n14 hours ago\nLAST RUN\nin 10 hours\nNEXT RUN\n0\nERRORS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "pihole-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pi-hole\n\nFixture data\n\n18,214\nQUERIES\n3,824 (21%)\nBLOCKED\n114,725\nGRAVITY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "technitium-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Technitium\n\nFixture data\n\n30,410\nQUERIES\n3 (0.01%)\nFAILURES\n891 (2.93%)\nAUTHORITATIVE\n10,230 (33.64%)\nCACHED",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "traefik-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nROUTERS\n8\nSERVICES\n4\nMIDDLEWARE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "npm-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nENABLED\n1\nDISABLED\n9\nTOTAL",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "netbird-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nONLINE PEERS\n2\nUSERS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "grafana-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDASHBOARDS\n4\nDATA SOURCES\n8\nTOTAL ALERTS\n1\nALERTS TRIGGERED",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "backrest-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSUCCEEDING\n1\nFAILING\n3\nFAILURES\n40 GB\nBYTES ADDED",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "duplicati-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJOBS\n14 hours ago\nLAST RUN\nin 10 hours\nNEXT RUN\n0\nERRORS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "pihole-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pi-hole\n\nFixture data\n\n18,214\nQUERIES\n3,824 (21%)\nBLOCKED\n114,725\nGRAVITY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "technitium-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Technitium\n\nFixture data\n\n30,410\nQUERIES\n3 (0.01%)\nFAILURES\n891 (2.93%)\nAUTHORITATIVE\n10,230 (33.64%)\nCACHED",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "traefik-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nROUTERS\n8\nSERVICES\n4\nMIDDLEWARE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "npm-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nENABLED\n1\nDISABLED\n9\nTOTAL",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "netbird-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nONLINE PEERS\n2\nUSERS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "grafana-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDASHBOARDS\n4\nDATA SOURCES\n8\nTOTAL ALERTS\n1\nALERTS TRIGGERED",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "backrest-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPOWODZENIE\n1\nNIEPOWODZENIE\n3\nNIEPOWODZENIA\n40 GB\nDODANE BAJTY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "duplicati-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZADANIA\n14 godzin temu\nOSTATNIE URUCHOMIENIE\nza 10 godzin\nNASTĘPNE URUCHOMIENIE\n0\nBŁĘDY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "pihole-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pi-hole\n\nDane testowe\n\n18 214\nZAPYTANIA\n3824 (21%)\nZABLOKOWANE\n114 725\nGRAWITACJA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "technitium-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Technitium\n\nDane testowe\n\n30 410\nZAPYTANIA\n3 (0,01%)\nPORAŻKI\n891 (2,93%)\nAUTORYTATYWNE\n10 230 (33,64%)\nZBUFOROWANE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "traefik-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nROUTERY\n8\nUSŁUGI\n4\nPOŚREDNICY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "npm-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWŁĄCZONE\n1\nWYŁĄCZONE\n9\nRAZEM",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "netbird-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPEERY ONLINE\n2\nUŻYTKOWNICY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "grafana-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPANEL GŁÓWNY\n4\nŹRÓDŁA DANYCH\n8\nWSZYSTKIE ALERTY\n1\nWYWOŁANE ALERTY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "backrest-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPOWODZENIE\n1\nNIEPOWODZENIE\n3\nNIEPOWODZENIA\n40 GB\nDODANE BAJTY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "duplicati-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZADANIA\n14 godzin temu\nOSTATNIE URUCHOMIENIE\nza 10 godzin\nNASTĘPNE URUCHOMIENIE\n0\nBŁĘDY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "pihole-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Pi-hole\n\nDane testowe\n\n18 214\nZAPYTANIA\n3824 (21%)\nZABLOKOWANE\n114 725\nGRAWITACJA",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "technitium-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Technitium\n\nDane testowe\n\n30 410\nZAPYTANIA\n3 (0,01%)\nPORAŻKI\n891 (2,93%)\nAUTORYTATYWNE\n10 230 (33,64%)\nZBUFOROWANE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "traefik-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nROUTERY\n8\nUSŁUGI\n4\nPOŚREDNICY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "npm-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWŁĄCZONE\n1\nWYŁĄCZONE\n9\nRAZEM",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "netbird-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPEERY ONLINE\n2\nUŻYTKOWNICY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "grafana-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPANEL GŁÓWNY\n4\nŹRÓDŁA DANYCH\n8\nWSZYSTKIE ALERTY\n1\nWYWOŁANE ALERTY",
+      "theme": "theme-slate light"
+    }
+  ],
+  "routes": [
+    [
+      "Backrest",
+      "summary"
+    ],
+    [
+      "Duplicati",
+      ""
+    ],
+    [
+      "Grafana",
+      "grafana"
+    ],
+    [
+      "Grafana",
+      "stats"
+    ],
+    [
+      "NetBird",
+      "peers"
+    ],
+    [
+      "NetBird",
+      "users"
+    ],
+    [
+      "Nginx Proxy Manager",
+      "hosts"
+    ],
+    [
+      "Pi-hole",
+      ""
+    ],
+    [
+      "Technitium",
+      "stats"
+    ],
+    [
+      "Traefik",
+      "overview"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": true
+}

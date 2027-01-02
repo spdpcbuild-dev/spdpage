@@ -75,3 +75,7 @@ node scripts/add-to-homepage.mjs ../homepage netmap
 ```
 
 Konfiguracja jest wtedy taka jak w części **W SPDpage**.
+
+## Widok rozszerzony
+
+Włącz **Widok rozszerzony**, aby zobaczyć monitorowane urządzenia z API tylko do odczytu `GET /api/v1/monitoring/devices`. Wybierz nazwy/ID po przecinku, limit 1–100 pozycji oraz niezależnie stan, IP, lokalizację, grupę, typ, kondycję, oczekiwany stan, średnie opóźnienie 24h, dostępność 24h/7 dni, ostatni pomiar, czas awarii i do dziesięciu ostatnich zwróconych pomiarów RTT. Brakujące odczyty są pomijane. Widget nie uruchamia testów.

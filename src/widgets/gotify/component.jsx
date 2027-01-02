@@ -27,9 +27,9 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="gotify.apps" value={appsData?.length} />
-      <Block label="gotify.clients" value={clientsData?.length} />
-      <Block label="gotify.messages" value={messagesData?.messages?.length} />
+      <Block label="gotify.apps" value={appsData?.count} />
+      <Block label="gotify.clients" value={clientsData?.count} />
+      <Block label="gotify.messages" value={messagesData?.count} />
     </Container>
   );
 }

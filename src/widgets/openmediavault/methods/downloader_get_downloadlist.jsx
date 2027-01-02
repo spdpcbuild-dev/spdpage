@@ -22,15 +22,18 @@ export default function Component({ service }) {
     return <Container service={service} error={error} />;
   }
 
+  const records = data?.response?.data;
+  const complete =
+    Array.isArray(records) && records.every((record) => record && typeof record.downloading === "boolean");
   const itemsWithData = items.map((item) => ({
     ...item,
-    number: item.getNumber(data?.response?.data),
+    number: item.getNumber(records),
   }));
 
   return (
     <Container service={service}>
       {itemsWithData.map((e) => (
-        <Block key={e.label} label={e.label} value={e.number} />
+        <Block key={e.label} label={e.label} value={e.number} metricRaw={complete ? e.number : null} />
       ))}
     </Container>
   );

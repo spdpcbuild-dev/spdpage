@@ -1,0 +1,986 @@
+[
+  {
+    "type": "prometheus",
+    "name": "Prometheus",
+    "icon": "prometheus",
+    "options": {
+      "fields": [
+        "targets_up",
+        "targets_down",
+        "targets_total"
+      ],
+      "metricHistory": "prometheus.targets_up,prometheus.targets_down,prometheus.targets_total"
+    },
+    "steps": [
+      {
+        "targets": {
+          "data": {
+            "activeTargets": [
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "down"
+              },
+              {
+                "health": "down"
+              },
+              {
+                "health": "down"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "targets": {
+          "data": {
+            "activeTargets": [
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "down"
+              },
+              {
+                "health": "down"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "targets": {
+          "data": {
+            "activeTargets": [
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "up"
+              },
+              {
+                "health": "down"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "proxmox",
+    "name": "Proxmox VE",
+    "icon": "proxmox",
+    "options": {
+      "fields": [
+        "vms",
+        "lxc",
+        "resources.cpu",
+        "resources.mem"
+      ],
+      "metricHistory": "resources.cpu,resources.mem"
+    },
+    "steps": [
+      {
+        "cluster/resources": {
+          "data": [
+            {
+              "type": "node",
+              "node": "demo-a",
+              "status": "online",
+              "maxcpu": 8,
+              "cpu": 0.23,
+              "maxmem": 34359738368,
+              "mem": 18253611008
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "stopped"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            }
+          ]
+        }
+      },
+      {
+        "cluster/resources": {
+          "data": [
+            {
+              "type": "node",
+              "node": "demo-a",
+              "status": "online",
+              "maxcpu": 8,
+              "cpu": 0.37,
+              "maxmem": 34359738368,
+              "mem": 20401094656
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "stopped"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            }
+          ]
+        }
+      },
+      {
+        "cluster/resources": {
+          "data": [
+            {
+              "type": "node",
+              "node": "demo-a",
+              "status": "online",
+              "maxcpu": 8,
+              "cpu": 0.19,
+              "maxmem": 34359738368,
+              "mem": 19327352832
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "qemu",
+              "node": "demo-a",
+              "template": 0,
+              "status": "stopped"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            },
+            {
+              "type": "lxc",
+              "node": "demo-a",
+              "template": 0,
+              "status": "running"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "pfsense",
+    "name": "pfSense",
+    "icon": "pfsense",
+    "options": {
+      "fields": [
+        "load",
+        "memory",
+        "temp",
+        "wanStatus",
+        "disk"
+      ],
+      "metricHistory": "pfsense.load,pfsense.memory,pfsense.temp,pfsense.disk",
+      "wan": "wan-test",
+      "version": 1
+    },
+    "steps": [
+      {
+        "system": {
+          "data": {
+            "load_avg": [
+              0.32,
+              0.12,
+              0.1
+            ],
+            "mem_usage": 0.42,
+            "disk_usage": 0.33,
+            "temp_c": 46
+          }
+        },
+        "interface": {
+          "data": [
+            {
+              "hwif": "wan-test",
+              "status": "up"
+            }
+          ]
+        }
+      },
+      {
+        "system": {
+          "data": {
+            "load_avg": [
+              0.72,
+              0.12,
+              0.1
+            ],
+            "mem_usage": 0.48,
+            "disk_usage": 0.34,
+            "temp_c": 48
+          }
+        },
+        "interface": {
+          "data": [
+            {
+              "hwif": "wan-test",
+              "status": "up"
+            }
+          ]
+        }
+      },
+      {
+        "system": {
+          "data": {
+            "load_avg": [
+              0.41,
+              0.12,
+              0.1
+            ],
+            "mem_usage": 0.45,
+            "disk_usage": 0.35,
+            "temp_c": 47
+          }
+        },
+        "interface": {
+          "data": [
+            {
+              "hwif": "wan-test",
+              "status": "up"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "opnsense",
+    "name": "OPNsense",
+    "icon": "opnsense",
+    "options": {
+      "fields": [
+        "cpu",
+        "memory",
+        "wanUpload",
+        "wanDownload"
+      ],
+      "metricHistory": "opnsense.cpu,opnsense.wanUpload,opnsense.wanDownload"
+    },
+    "steps": [
+      {
+        "activity": {
+          "headers": [
+            "",
+            "",
+            "CPU: 1.0% user, 94.1% idle",
+            "Mem: 640M Active, 1G Inact"
+          ]
+        },
+        "interface": {
+          "interfaces": {
+            "wan": {
+              "bytes transmitted": 1500000000,
+              "bytes received": 4200000000
+            }
+          }
+        }
+      },
+      {
+        "activity": {
+          "headers": [
+            "",
+            "",
+            "CPU: 1.0% user, 82.0% idle",
+            "Mem: 720M Active, 1G Inact"
+          ]
+        },
+        "interface": {
+          "interfaces": {
+            "wan": {
+              "bytes transmitted": 1600000000,
+              "bytes received": 4800000000
+            }
+          }
+        }
+      },
+      {
+        "activity": {
+          "headers": [
+            "",
+            "",
+            "CPU: 1.0% user, 89.3% idle",
+            "Mem: 680M Active, 1G Inact"
+          ]
+        },
+        "interface": {
+          "interfaces": {
+            "wan": {
+              "bytes transmitted": 1700000000,
+              "bytes received": 5100000000
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "unraid",
+    "name": "Unraid",
+    "icon": "unraid",
+    "options": {
+      "fields": [
+        "status",
+        "cpu",
+        "memoryPercent",
+        "notifications"
+      ],
+      "metricHistory": "unraid.cpu,unraid.memoryPercent,unraid.notifications,unraid.arrayUsedPercent"
+    },
+    "steps": [
+      {
+        "": {
+          "arrayState": "STARTED",
+          "memoryAvailable": 16106127360,
+          "memoryUsed": 18253611008,
+          "memoryUsedPercent": 53.125,
+          "cpuPercent": 28,
+          "unreadNotifications": 2,
+          "arrayUsed": 1900000000000,
+          "arrayFree": 2100000000000,
+          "arrayUsedPercent": 47.5,
+          "metricReadings": {
+            "arrayUsed": 1900000000000,
+            "arrayFree": 2100000000000,
+            "arrayUsedPercent": 47.5
+          }
+        }
+      },
+      {
+        "": {
+          "arrayState": "STARTED",
+          "memoryAvailable": 12884901888,
+          "memoryUsed": 21474836480,
+          "memoryUsedPercent": 62.5,
+          "cpuPercent": 42,
+          "unreadNotifications": 3,
+          "arrayUsed": 1905000000000,
+          "arrayFree": 2095000000000,
+          "arrayUsedPercent": 47.625,
+          "metricReadings": {
+            "arrayUsed": 1905000000000,
+            "arrayFree": 2095000000000,
+            "arrayUsedPercent": 47.625
+          }
+        }
+      },
+      {
+        "": {
+          "arrayState": "STARTED",
+          "memoryAvailable": 15032385536,
+          "memoryUsed": 19327352832,
+          "memoryUsedPercent": 56.25,
+          "cpuPercent": 35,
+          "unreadNotifications": 1,
+          "arrayUsed": 1910000000000,
+          "arrayFree": 2090000000000,
+          "arrayUsedPercent": 47.75,
+          "metricReadings": {
+            "arrayUsed": 1910000000000,
+            "arrayFree": 2090000000000,
+            "arrayUsedPercent": 47.75
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "strelaysrv",
+    "name": "Syncthing Relay",
+    "icon": "syncthing",
+    "options": {
+      "fields": [
+        "numActiveSessions",
+        "numConnections",
+        "dataRelayed",
+        "transferRate"
+      ],
+      "metricHistory": "strelaysrv.numActiveSessions,strelaysrv.numConnections,strelaysrv.dataRelayed"
+    },
+    "steps": [
+      {
+        "status": {
+          "numActiveSessions": 4,
+          "numConnections": 9,
+          "bytesProxied": 18000000000,
+          "kbps10s1m5m15m30m60m": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      },
+      {
+        "status": {
+          "numActiveSessions": 6,
+          "numConnections": 12,
+          "bytesProxied": 19000000000,
+          "kbps10s1m5m15m30m60m": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      },
+      {
+        "status": {
+          "numActiveSessions": 5,
+          "numConnections": 10,
+          "bytesProxied": 20000000000,
+          "kbps10s1m5m15m30m60m": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "myspeed",
+    "name": "MySpeed",
+    "icon": "myspeed",
+    "options": {
+      "fields": [
+        "download",
+        "upload",
+        "ping"
+      ],
+      "metricHistory": "myspeed.download,myspeed.upload,myspeed.ping"
+    },
+    "steps": [
+      {
+        "info": [
+          {
+            "download": 620,
+            "upload": 104,
+            "ping": 11.4
+          }
+        ]
+      },
+      {
+        "info": [
+          {
+            "download": 580,
+            "upload": 95,
+            "ping": 13.2
+          }
+        ]
+      },
+      {
+        "info": [
+          {
+            "download": 704,
+            "upload": 112,
+            "ping": 10.8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "openmediavault",
+    "name": "OpenMediaVault",
+    "icon": "openmediavault",
+    "options": {
+      "fields": [
+        "running",
+        "stopped",
+        "total"
+      ],
+      "metricHistory": "openmediavault.running,openmediavault.stopped",
+      "method": "services.getStatus"
+    },
+    "steps": [
+      {
+        "": {
+          "response": {
+            "data": [
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": false
+              },
+              {
+                "running": false
+              },
+              {
+                "running": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "": {
+          "response": {
+            "data": [
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": false
+              },
+              {
+                "running": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "": {
+          "response": {
+            "data": [
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": true
+              },
+              {
+                "running": false
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

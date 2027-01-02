@@ -8,6 +8,22 @@ const widget = {
   proxyHandler: truenasProxyHandler,
 
   mappings: {
+    disks: {
+      endpoint: "disk",
+      wsMethod: "disk.query",
+      map: (data) => {
+        const list = Array.isArray(data) ? data : asJson(data);
+        if (!Array.isArray(list)) return null;
+        return list
+          .filter((disk) => typeof disk?.name === "string" && /^[a-zA-Z0-9._-]+$/.test(disk.name))
+          .map((disk) => ({
+            name: disk.name,
+            model: typeof disk.model === "string" ? disk.model : null,
+            type: ["HDD", "SSD", "UNKNOWN"].includes(disk.type) ? disk.type : null,
+            size: Number.isFinite(disk.size) && disk.size >= 0 ? disk.size : null,
+          }));
+      },
+    },
     alerts: {
       endpoint: "alert/list",
       wsMethod: "alert.list",

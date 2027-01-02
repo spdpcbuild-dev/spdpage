@@ -12,16 +12,29 @@ export default function Component({ service: configuredService }) {
 
   const { data: appsData, error: appsError } = useWidgetAPI(widget, "applications");
 
-  const appCounts = widget.fields.map((status) => {
-    if (status === "apps") {
-      return { status, count: appsData?.items?.length };
-    }
-    const count = appsData?.items?.filter(
-      (item) =>
-        item.status?.sync?.status.toLowerCase() === status.toLowerCase() ||
-        item.status?.health?.status.toLowerCase() === status.toLowerCase(),
-    ).length;
-    return { status, count };
+  const allFields = [
+    ...new Set([
+      ...widget.fields,
+      "apps",
+      "synced",
+      "outOfSync",
+      "healthy",
+      "progressing",
+      "degraded",
+      "suspended",
+      "missing",
+    ]),
+  ];
+  const items = Array.isArray(appsData?.items) ? appsData.items : null;
+  const appCounts = allFields.map((status) => {
+    if (status === "apps") return { status, count: items?.length };
+    const sync = ["synced", "outOfSync"].includes(status);
+    const states = items?.map((item) => (sync ? item?.status?.sync?.status : item?.status?.health?.status));
+    const valid = states?.every((state) => typeof state === "string" && state !== "");
+    return {
+      status,
+      count: valid ? states.filter((state) => state.toLowerCase() === status.toLowerCase()).length : undefined,
+    };
   });
 
   if (appsError) {

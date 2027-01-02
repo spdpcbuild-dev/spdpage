@@ -29,9 +29,21 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="sportarr.wanted" value={t("common.number", { value: wantedData.totalRecords })} />
-      <Block label="sportarr.queued" value={t("common.number", { value: queueData.total })} />
-      <Block label="sportarr.leagues" value={t("common.number", { value: leaguesData.total })} />
+      <Block
+        label="sportarr.wanted"
+        metricRaw={wantedData.totalRecords ?? null}
+        value={t("common.number", { value: wantedData.totalRecords })}
+      />
+      <Block
+        label="sportarr.queued"
+        metricRaw={queueData.total ?? null}
+        value={t("common.number", { value: queueData.total })}
+      />
+      <Block
+        label="sportarr.leagues"
+        metricRaw={leaguesData.total ?? null}
+        value={t("common.number", { value: leaguesData.total })}
+      />
     </Container>
   );
 }

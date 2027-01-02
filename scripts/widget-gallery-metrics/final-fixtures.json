@@ -1,0 +1,266 @@
+[
+  {
+    "type": "atsumeru",
+    "name": "Atsumeru",
+    "icon": null,
+    "options": {
+      "fields": [
+        "series",
+        "archives",
+        "chapters",
+        "categories"
+      ],
+      "metricHistory": "atsumeru.series,atsumeru.chapters"
+    },
+    "steps": [
+      {
+        "info": {
+          "stats": {
+            "total_series": 72,
+            "total_archives": 144,
+            "total_chapters": 1240,
+            "total_categories": 12
+          }
+        }
+      },
+      {
+        "info": {
+          "stats": {
+            "total_series": 73,
+            "total_archives": 146,
+            "total_chapters": 1244,
+            "total_categories": 12
+          }
+        }
+      },
+      {
+        "info": {
+          "stats": {
+            "total_series": 74,
+            "total_archives": 148,
+            "total_chapters": 1248,
+            "total_categories": 12
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "docker",
+    "name": "Docker",
+    "icon": "docker",
+    "options": {
+      "metricHistory": "docker.cpu,docker.mem,docker.rx,docker.tx",
+      "container": "demo-web",
+      "server": "demo"
+    },
+    "steps": [
+      {
+        "docker/statuses": {
+          "statuses": {
+            "demo-web": {
+              "status": "running"
+            }
+          }
+        },
+        "docker/stats": {
+          "stats": {
+            "demo-web": {
+              "cpu": 2.5,
+              "mem": 134217728,
+              "rx": 15728640,
+              "tx": 5242880
+            }
+          }
+        }
+      },
+      {
+        "docker/statuses": {
+          "statuses": {
+            "demo-web": {
+              "status": "running"
+            }
+          }
+        },
+        "docker/stats": {
+          "stats": {
+            "demo-web": {
+              "cpu": 3.8,
+              "mem": 144703488,
+              "rx": 17825792,
+              "tx": 6291456
+            }
+          }
+        }
+      },
+      {
+        "docker/statuses": {
+          "statuses": {
+            "demo-web": {
+              "status": "running"
+            }
+          }
+        },
+        "docker/stats": {
+          "stats": {
+            "demo-web": {
+              "cpu": 5.1,
+              "mem": 155189248,
+              "rx": 19922944,
+              "tx": 7340032
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "gamedig",
+    "name": "GameDig",
+    "icon": null,
+    "options": {
+      "fields": [
+        "players",
+        "maxPlayers",
+        "ping",
+        "bots"
+      ],
+      "metricHistory": "gamedig.players,gamedig.ping"
+    },
+    "steps": [
+      {
+        "status": {
+          "online": true,
+          "name": "Demo server",
+          "map": "Arena",
+          "players": 8,
+          "maxplayers": 24,
+          "bots": 2,
+          "ping": 28
+        }
+      },
+      {
+        "status": {
+          "online": true,
+          "name": "Demo server",
+          "map": "Arena",
+          "players": 9,
+          "maxplayers": 24,
+          "bots": 2,
+          "ping": 31
+        }
+      },
+      {
+        "status": {
+          "online": true,
+          "name": "Demo server",
+          "map": "Arena",
+          "players": 10,
+          "maxplayers": 24,
+          "bots": 2,
+          "ping": 34
+        }
+      }
+    ]
+  },
+  {
+    "type": "tubearchivist",
+    "name": "Tube Archivist",
+    "icon": "video",
+    "options": {
+      "fields": [
+        "downloads",
+        "videos",
+        "channels",
+        "playlists"
+      ],
+      "metricHistory": "tubearchivist.downloads,tubearchivist.videos"
+    },
+    "steps": [
+      {
+        "downloads": {
+          "pending": 12
+        },
+        "videos": {
+          "doc_count": 568
+        },
+        "channels": {
+          "doc_count": 22
+        },
+        "playlists": {
+          "doc_count": 11
+        }
+      },
+      {
+        "downloads": {
+          "pending": 11
+        },
+        "videos": {
+          "doc_count": 569
+        },
+        "channels": {
+          "doc_count": 22
+        },
+        "playlists": {
+          "doc_count": 11
+        }
+      },
+      {
+        "downloads": {
+          "pending": 10
+        },
+        "videos": {
+          "doc_count": 570
+        },
+        "channels": {
+          "doc_count": 22
+        },
+        "playlists": {
+          "doc_count": 11
+        }
+      }
+    ]
+  },
+  {
+    "type": "unmanic",
+    "name": "Unmanic",
+    "icon": "unmanic",
+    "options": {
+      "fields": [
+        "active_workers",
+        "total_workers",
+        "records_total"
+      ],
+      "metricHistory": "unmanic.active_workers"
+    },
+    "steps": [
+      {
+        "workers": {
+          "active_workers": 2,
+          "total_workers": 6
+        },
+        "pending": {
+          "recordsTotal": 42
+        }
+      },
+      {
+        "workers": {
+          "active_workers": 3,
+          "total_workers": 6
+        },
+        "pending": {
+          "recordsTotal": 42
+        }
+      },
+      {
+        "workers": {
+          "active_workers": 4,
+          "total_workers": 6
+        },
+        "pending": {
+          "recordsTotal": 42
+        }
+      }
+    ]
+  }
+]

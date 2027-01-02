@@ -35,9 +35,17 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="transmission.leech" value={t("common.number", { value: leech })} />
+      <Block
+        label="transmission.leech"
+        metricRaw={torrents.every((torrent) => Number.isFinite(torrent.percentDone)) ? leech : null}
+        value={t("common.number", { value: leech })}
+      />
       <Block label="transmission.download" value={t("common.byterate", { value: rateDl })} highlightValue={rateDl} />
-      <Block label="transmission.seed" value={t("common.number", { value: completed })} />
+      <Block
+        label="transmission.seed"
+        metricRaw={torrents.every((torrent) => Number.isFinite(torrent.percentDone)) ? completed : null}
+        value={t("common.number", { value: completed })}
+      />
       <Block label="transmission.upload" value={t("common.byterate", { value: rateUl })} highlightValue={rateUl} />
     </Container>
   );

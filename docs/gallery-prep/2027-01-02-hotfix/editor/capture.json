@@ -1,0 +1,63 @@
+{
+  "captures": [
+    {
+      "file": "netdata-en-dark.webp",
+      "size": [
+        664,
+        1734
+      ],
+      "text": "Netdata\n\nFixture data\n\nAvailable metrics\n\nMetrics are discovered automatically from the configured local Netdata Agent.\n\nChart time range and refresh are controlled by the global chart settings.\n\nShow full catalog (8)\n\nRecommended metrics and previously selected metrics. Network traffic RX/TX is in Network. · 7\n\nMetric category\nAll categories\nCPU and system load (2)\nMemory and swap (1)\nDisks and file systems (1)\nNetwork and interfaces (1)\nSensors and hardware (1)\nApplications and services (1)\nSearch all metrics\n\n7 · Selected: 3/2\n\nCPU and system load · 2\nCPU utilization\n% · User processes, System processes\nCurrent reading\nHistorical chart\nSystem load average\nload · load1, load5, load15\nCurrent reading\nHistorical chart\nMemory and swap · 1\nRAM usage\nMiB · Used, Free\nCurrent reading\nHistorical chart\nDisks and file systems · 1\nFile system space\nGiB · Used, Available\nCurrent reading\nHistorical chart\nNetwork and interfaces · 1\nTotal network traffic speed (RX/TX)\nkilobits/s · Incoming (RX), Outgoing (TX)\nCurrent reading\nHistorical chart\nSensors and hardware · 1\nTemperature — temperature\n°C · cpu\nCurrent reading\nHistorical chart\nApplications and services · 1\nApplication processes\nprocesses · Running\nCurrent reading\nHistorical chart",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "netdata-en-light.webp",
+      "size": [
+        664,
+        1734
+      ],
+      "text": "Netdata\n\nFixture data\n\nAvailable metrics\n\nMetrics are discovered automatically from the configured local Netdata Agent.\n\nChart time range and refresh are controlled by the global chart settings.\n\nShow full catalog (8)\n\nRecommended metrics and previously selected metrics. Network traffic RX/TX is in Network. · 7\n\nMetric category\nAll categories\nCPU and system load (2)\nMemory and swap (1)\nDisks and file systems (1)\nNetwork and interfaces (1)\nSensors and hardware (1)\nApplications and services (1)\nSearch all metrics\n\n7 · Selected: 3/2\n\nCPU and system load · 2\nCPU utilization\n% · User processes, System processes\nCurrent reading\nHistorical chart\nSystem load average\nload · load1, load5, load15\nCurrent reading\nHistorical chart\nMemory and swap · 1\nRAM usage\nMiB · Used, Free\nCurrent reading\nHistorical chart\nDisks and file systems · 1\nFile system space\nGiB · Used, Available\nCurrent reading\nHistorical chart\nNetwork and interfaces · 1\nTotal network traffic speed (RX/TX)\nkilobits/s · Incoming (RX), Outgoing (TX)\nCurrent reading\nHistorical chart\nSensors and hardware · 1\nTemperature — temperature\n°C · cpu\nCurrent reading\nHistorical chart\nApplications and services · 1\nApplication processes\nprocesses · Running\nCurrent reading\nHistorical chart",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0
+    },
+    {
+      "file": "netdata-pl-dark.webp",
+      "size": [
+        664,
+        1734
+      ],
+      "text": "Netdata\n\nDane testowe\n\nDostępne metryki\n\nMierniki są automatycznie wykrywane z lokalnego Agenta Netdata pod skonfigurowanym adresem.\n\nZakres czasu i odświeżanie zależą od globalnych ustawień wykresów.\n\nPokaż pełny katalog (8)\n\nNajważniejsze i wcześniej wybrane mierniki. Ruch RX/TX znajdziesz w kategorii Sieć. · 7\n\nKategoria mierników\nWszystkie kategorie\nProcesor i obciążenie systemu (2)\nPamięć RAM i swap (1)\nDyski i systemy plików (1)\nSieć i interfejsy (1)\nCzujniki i sprzęt (1)\nAplikacje i usługi (1)\nSzukaj we wszystkich metrykach\n\n7 · Wybrane: 3/2\n\nProcesor i obciążenie systemu · 2\nŚrednie obciążenie systemu\nload · load1, load5, load15\nAktualny odczyt\nWykres historyczny\nWykorzystanie procesora\n% · Procesy użytkownika, Procesy systemowe\nAktualny odczyt\nWykres historyczny\nPamięć RAM i swap · 1\nWykorzystanie pamięci RAM\nMiB · Zajęte, Wolne\nAktualny odczyt\nWykres historyczny\nDyski i systemy plików · 1\nZajętość systemu plików\nGiB · Zajęte, Dostępne\nAktualny odczyt\nWykres historyczny\nSieć i interfejsy · 1\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nkilobits/s · Ruch przychodzący (RX), Ruch wychodzący (TX)\nAktualny odczyt\nWykres historyczny\nCzujniki i sprzęt · 1\nTemperatura — temperature\n°C · cpu\nAktualny odczyt\nWykres historyczny\nAplikacje i usługi · 1\nProcesy aplikacji\nprocesses · Uruchomione\nAktualny odczyt\nWykres historyczny",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0
+    },
+    {
+      "file": "netdata-pl-light.webp",
+      "size": [
+        664,
+        1734
+      ],
+      "text": "Netdata\n\nDane testowe\n\nDostępne metryki\n\nMierniki są automatycznie wykrywane z lokalnego Agenta Netdata pod skonfigurowanym adresem.\n\nZakres czasu i odświeżanie zależą od globalnych ustawień wykresów.\n\nPokaż pełny katalog (8)\n\nNajważniejsze i wcześniej wybrane mierniki. Ruch RX/TX znajdziesz w kategorii Sieć. · 7\n\nKategoria mierników\nWszystkie kategorie\nProcesor i obciążenie systemu (2)\nPamięć RAM i swap (1)\nDyski i systemy plików (1)\nSieć i interfejsy (1)\nCzujniki i sprzęt (1)\nAplikacje i usługi (1)\nSzukaj we wszystkich metrykach\n\n7 · Wybrane: 3/2\n\nProcesor i obciążenie systemu · 2\nŚrednie obciążenie systemu\nload · load1, load5, load15\nAktualny odczyt\nWykres historyczny\nWykorzystanie procesora\n% · Procesy użytkownika, Procesy systemowe\nAktualny odczyt\nWykres historyczny\nPamięć RAM i swap · 1\nWykorzystanie pamięci RAM\nMiB · Zajęte, Wolne\nAktualny odczyt\nWykres historyczny\nDyski i systemy plików · 1\nZajętość systemu plików\nGiB · Zajęte, Dostępne\nAktualny odczyt\nWykres historyczny\nSieć i interfejsy · 1\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nkilobits/s · Ruch przychodzący (RX), Ruch wychodzący (TX)\nAktualny odczyt\nWykres historyczny\nCzujniki i sprzęt · 1\nTemperatura — temperature\n°C · cpu\nAktualny odczyt\nWykres historyczny\nAplikacje i usługi · 1\nProcesy aplikacji\nprocesses · Uruchomione\nAktualny odczyt\nWykres historyczny",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0
+    }
+  ],
+  "routes": [
+    [
+      "Netdata",
+      "netdata/catalog/@local"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "4",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": "netdata",
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "ca06add4e9f20592236a35c6c212a84ec821c254"
+}

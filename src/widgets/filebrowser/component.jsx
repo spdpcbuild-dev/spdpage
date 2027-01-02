@@ -29,16 +29,23 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="filebrowser.available" value={t("common.bytes", { value: available })} highlightValue={available} />
+      <Block
+        label="filebrowser.available"
+        value={t("common.bytes", { value: available })}
+        highlightValue={available}
+        metricRaw={Number.isFinite(usage?.total) && Number.isFinite(usage?.used) ? available : null}
+      />
       <Block
         label="filebrowser.used"
         value={t("common.bytes", { value: usage?.used ?? 0 })}
         highlightValue={usage?.used ?? 0}
+        metricRaw={usage?.used ?? null}
       />
       <Block
         label="filebrowser.total"
         value={t("common.bytes", { value: usage?.total ?? 0 })}
         highlightValue={usage?.total ?? 0}
+        metricRaw={usage?.total ?? null}
       />
     </Container>
   );

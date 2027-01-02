@@ -42,10 +42,30 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="evcc.pv_power" value={`${toKilowatts(t, data.pvPower)} ${t("evcc.kilowatt")}`} />
-      <Block label="evcc.grid_power" value={`${toKilowatts(t, gridPower)} ${t("evcc.kilowatt")}`} />
-      <Block label="evcc.home_power" value={`${toKilowatts(t, data.homePower)} ${t("evcc.kilowatt")}`} />
-      <Block label="evcc.charge_power" value={`${toKilowatts(t, totalChargePower)} ${t("evcc.kilowatt")}`} />
+      <Block
+        label="evcc.pv_power"
+        value={`${toKilowatts(t, data.pvPower)} ${t("evcc.kilowatt")}`}
+        metricRaw={data.pvPower ?? null}
+      />
+      <Block
+        label="evcc.grid_power"
+        value={`${toKilowatts(t, gridPower)} ${t("evcc.kilowatt")}`}
+        metricRaw={data.gridPower ?? data.grid?.power ?? null}
+      />
+      <Block
+        label="evcc.home_power"
+        value={`${toKilowatts(t, data.homePower)} ${t("evcc.kilowatt")}`}
+        metricRaw={data.homePower ?? null}
+      />
+      <Block
+        label="evcc.charge_power"
+        value={`${toKilowatts(t, totalChargePower)} ${t("evcc.kilowatt")}`}
+        metricRaw={
+          Array.isArray(data.loadpoints) && data.loadpoints.every((lp) => Number.isFinite(lp.chargePower))
+            ? totalChargePower
+            : null
+        }
+      />
     </Container>
   );
 }

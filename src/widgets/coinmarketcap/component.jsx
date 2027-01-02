@@ -3,8 +3,10 @@ import Dropdown from "components/services/dropdown";
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import QuoteDetails from "spdpage/extended/quote-details";
 
+import { quoteSelected, quoteValue } from "spdpage/extended/quote-settings";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 export default function Component({ service }) {
@@ -59,9 +61,16 @@ export default function Component({ service }) {
   }
 
   const { data } = statsData;
-  const validCryptos = Object.values(data).filter(
-    (crypto) => crypto.quote[currencyCode][`percent_change_${dateRange}`] !== null,
-  );
+  const extended = String(widget.extended) === "true";
+  const selected = quoteSelected(widget.type, widget.quoteDetails);
+  const validCryptos = Object.values(data ?? {}).filter((crypto) => {
+    const quote = crypto?.quote?.[currencyCode];
+    if (!quote || !Number.isFinite(quote.price)) return false;
+    return (
+      Number.isFinite(quote[`percent_change_${dateRange}`]) ||
+      (extended && selected.some((id) => quoteValue(widget.type, id, quote) !== null))
+    );
+  });
 
   return (
     <Container service={service}>
@@ -71,28 +80,30 @@ export default function Component({ service }) {
 
       <div className="flex flex-col w-full">
         {validCryptos.map((crypto) => (
-          <div
-            key={crypto.id}
-            className="bg-theme-200/50 dark:bg-theme-900/20 rounded-sm m-1 flex-1 flex flex-row items-center justify-between p-1 text-xs"
-          >
-            <div className="font-thin pl-2">{crypto.name}</div>
-            <div className="flex flex-row text-right">
-              <div className="font-bold mr-2">
-                {t("common.number", {
-                  value: crypto.quote[currencyCode].price,
-                  style: "currency",
-                  currency: currencyCode,
-                })}
-              </div>
-              <div
-                className={`font-bold w-10 mr-2 ${
-                  crypto.quote[currencyCode][`percent_change_${dateRange}`] > 0 ? "text-emerald-300" : "text-rose-300"
-                }`}
-              >
-                {crypto.quote[currencyCode][`percent_change_${dateRange}`].toFixed(2)}%
+          <Fragment key={crypto.id}>
+            <div className="bg-theme-200/50 dark:bg-theme-900/20 rounded-sm m-1 flex-1 flex flex-row items-center justify-between p-1 text-xs">
+              <div className="font-thin pl-2">{crypto.name}</div>
+              <div className="flex flex-row text-right">
+                <div className="font-bold mr-2">
+                  {t("common.number", {
+                    value: crypto.quote[currencyCode].price,
+                    style: "currency",
+                    currency: currencyCode,
+                  })}
+                </div>
+                <div
+                  className={`font-bold w-10 mr-2 ${
+                    crypto.quote[currencyCode][`percent_change_${dateRange}`] > 0 ? "text-emerald-300" : "text-rose-300"
+                  }`}
+                >
+                  {Number.isFinite(crypto.quote[currencyCode][`percent_change_${dateRange}`])
+                    ? `${crypto.quote[currencyCode][`percent_change_${dateRange}`].toFixed(2)}%`
+                    : "—"}
+                </div>
               </div>
             </div>
-          </div>
+            <QuoteDetails widget={widget} data={crypto.quote[currencyCode]} />
+          </Fragment>
         ))}
       </div>
     </Container>

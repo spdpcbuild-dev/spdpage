@@ -1,0 +1,130 @@
+[
+  {
+    "width": 335,
+    "lang": "en",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 335,
+    "lang": "en",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 335,
+    "lang": "pl",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 335,
+    "lang": "pl",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 275,
+    "lang": "en",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 275,
+    "lang": "en",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 275,
+    "lang": "pl",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 275,
+    "lang": "pl",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 350,
+    "lang": "en",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 350,
+    "lang": "en",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 350,
+    "lang": "pl",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 350,
+    "lang": "pl",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 700,
+    "lang": "en",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 700,
+    "lang": "en",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 700,
+    "lang": "pl",
+    "mode": "dark",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  },
+  {
+    "width": 700,
+    "lang": "pl",
+    "mode": "light",
+    "cards": 24,
+    "problems": [],
+    "errors": []
+  }
+]

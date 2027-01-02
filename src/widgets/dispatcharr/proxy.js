@@ -1,5 +1,7 @@
 import cache from "memory-cache";
 
+import { projectChannels, projectStreams } from "./data";
+
 import getServiceWidget from "utils/config/service-helpers";
 import createLogger from "utils/logger";
 import { formatApiCall } from "utils/proxy/api-helpers";
@@ -30,7 +32,7 @@ async function login(loginUrl, username, password, service) {
       throw new Error(`HTTP ${status} logging into dispatcharr`);
     }
   } catch (e) {
-    logger.error(`Error ${status} logging into dispatcharr`, JSON.stringify(data));
+    logger.error(`Error ${status} logging into dispatcharr`);
     return [status, null];
   }
   return [status, data.access];
@@ -93,8 +95,10 @@ export default async function dispatcharrProxyHandler(req, res) {
         [status, token] = await login(loginUrl, widget.username, widget.password, service);
 
         if (status !== 200) {
-          logger.debug(`HTTP ${status} logging into Dispatcharr: ${JSON.stringify(data)}`);
-          return res.status(status).send(data);
+          logger.debug(`HTTP ${status} logging into Dispatcharr`);
+          return ["api/channels/channels/", "proxy/ts/status"].includes(endpoint)
+            ? res.status(status).json({ error: "Dispatcharr request failed" })
+            : res.status(status).send(data);
         }
 
         [status, , data] = await httpProxy(url, {
@@ -107,9 +111,23 @@ export default async function dispatcharrProxyHandler(req, res) {
       }
 
       if (status !== 200) {
-        return res.status(status).send(data);
+        return ["api/channels/channels/", "proxy/ts/status"].includes(endpoint)
+          ? res.status(status).json({ error: "Dispatcharr request failed" })
+          : res.status(status).send(data);
       }
 
+      if (["api/channels/channels/", "proxy/ts/status"].includes(endpoint)) {
+        try {
+          const parsed = JSON.parse(data.toString("utf-8"));
+          const result =
+            endpoint === "api/channels/channels/"
+              ? projectChannels(parsed)
+              : projectStreams(parsed, String(widget.enableActiveStreams) === "true");
+          return res.json(result);
+        } catch {
+          return res.status(502).json({ error: "Invalid Dispatcharr response" });
+        }
+      }
       return res.send(data);
     }
   }

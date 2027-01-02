@@ -57,19 +57,46 @@ export default function Component({ service: configuredService }) {
 
   return (
     <Container service={service}>
-      <Block label="docker.running" field="arcane.running" value={t("common.number", { value: runningContainers })} />
-      <Block label="dockhand.stopped" field="arcane.stopped" value={t("common.number", { value: stoppedContainers })} />
-      <Block label="dockhand.total" field="arcane.total" value={t("common.number", { value: totalContainers })} />
-      <Block label="arcane.images" field="arcane.images" value={t("common.number", { value: totalImages })} />
-      <Block label="resources.used" field="arcane.images_used" value={t("common.number", { value: imagesInuse })} />
+      <Block
+        label="docker.running"
+        field="arcane.running"
+        metricRaw={containers?.runningContainers ?? null}
+        value={t("common.number", { value: runningContainers })}
+      />
+      <Block
+        label="dockhand.stopped"
+        field="arcane.stopped"
+        metricRaw={containers?.stoppedContainers ?? null}
+        value={t("common.number", { value: stoppedContainers })}
+      />
+      <Block
+        label="dockhand.total"
+        field="arcane.total"
+        metricRaw={containers?.totalContainers ?? null}
+        value={t("common.number", { value: totalContainers })}
+      />
+      <Block
+        label="arcane.images"
+        field="arcane.images"
+        metricRaw={images?.totalImages ?? null}
+        value={t("common.number", { value: totalImages })}
+      />
+      <Block
+        label="resources.used"
+        field="arcane.images_used"
+        metricRaw={images?.imagesInuse ?? null}
+        value={t("common.number", { value: imagesInuse })}
+      />
       <Block
         label="arcane.images_unused"
         field="arcane.images_unused"
+        metricRaw={images?.imagesUnused ?? null}
         value={t("common.number", { value: imagesUnused })}
       />
       <Block
         label="arcane.image_updates"
         field="arcane.image_updates"
+        metricRaw={updates?.imagesWithUpdates ?? null}
         value={t("common.number", { value: imagesWithUpdates })}
       />
     </Container>

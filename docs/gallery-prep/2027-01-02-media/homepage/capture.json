@@ -1,0 +1,340 @@
+{
+  "captures": [
+    {
+      "file": "audiobookshelf-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPODCASTS\n1d\nDURATION\n84\nBOOKS\n11d16h\nDURATION",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "jellystat-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSONGS\n5\nMOVIES\n9\nEPISODES\n0\nOTHER",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "kavita-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSERIES\n784\nFILES",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "bazarr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMISSING EPISODES\n2\nMISSING MOVIES",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "prowlarr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGRABS\n1,940\nQUERIES\n0\nFAIL GRABS\n3\nFAIL QUERIES",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "jackett-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nCONFIGURED\n1\nERRORED",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "maintainerr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nITEMS HANDLED\n24\nEPISODES HANDLED\n8\nMOVIES HANDLED\n28 GB\nRECLAIMABLE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "tautulli-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tautulli\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "audiobookshelf-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Audiobookshelf\n\nFixture data\n\n16\nPODCASTS\n1d\nDURATION\n84\nBOOKS\n11d16h\nDURATION",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "jellystat-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSONGS\n5\nMOVIES\n9\nEPISODES\n0\nOTHER",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "kavita-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSERIES\n784\nFILES",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "bazarr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Bazarr\n\nFixture data\n\n3\nMISSING EPISODES\n2\nMISSING MOVIES",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "prowlarr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGRABS\n1,940\nQUERIES\n0\nFAIL GRABS\n3\nFAIL QUERIES",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "jackett-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jackett\n\nFixture data\n\n2\nCONFIGURED\n1\nERRORED",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "maintainerr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nITEMS HANDLED\n24\nEPISODES HANDLED\n8\nMOVIES HANDLED\n28 GB\nRECLAIMABLE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "tautulli-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tautulli\n\nFixture data\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "audiobookshelf-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPODCASTY\n1d\nCZAS TRWANIA\n84\nKSIĄŻKI\n11d16g\nCZAS TRWANIA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "jellystat-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPIOSENKI\n5\nFILMY\n9\nODCINKI\n0\nINNE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "kavita-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSERIE\n784\nPLIKI",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "bazarr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBRAKUJĄCE ODCINKI\n2\nBRAKUJĄCE FILMY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "prowlarr-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPOCHWYCENIA\n1940\nZAPYTANIA\n0\nNIEUDANE POCHWYCENIA\n3\nNIEUDANE ZAPYTANIA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "jackett-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSKONFIGUROWANE\n1\nZ BŁĘDAMI",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "maintainerr-pl-dark.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nOBSŁUGIWANE ELEMENTY\n24\nOBSŁUGIWANE ODCINKI\n8\nOBSŁUGIWANE FILMY\n28 GB\nODZYSKIWALNE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "tautulli-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tautulli\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "audiobookshelf-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Audiobookshelf\n\nDane testowe\n\n16\nPODCASTY\n1d\nCZAS TRWANIA\n84\nKSIĄŻKI\n11d16g\nCZAS TRWANIA",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "jellystat-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPIOSENKI\n5\nFILMY\n9\nODCINKI\n0\nINNE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "kavita-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSERIE\n784\nPLIKI",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "bazarr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Bazarr\n\nDane testowe\n\n3\nBRAKUJĄCE ODCINKI\n2\nBRAKUJĄCE FILMY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "prowlarr-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPOCHWYCENIA\n1940\nZAPYTANIA\n0\nNIEUDANE POCHWYCENIA\n3\nNIEUDANE ZAPYTANIA",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "jackett-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Jackett\n\nDane testowe\n\n2\nSKONFIGUROWANE\n1\nZ BŁĘDAMI",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "maintainerr-pl-light.webp",
+      "size": [
+        664,
+        128
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nOBSŁUGIWANE ELEMENTY\n24\nOBSŁUGIWANE ODCINKI\n8\nOBSŁUGIWANE FILMY\n28 GB\nODZYSKIWALNE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "tautulli-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tautulli\n\nDane testowe\n\nDemo feature\n15:00\n/\n01:00:00",
+      "theme": "theme-slate light"
+    }
+  ],
+  "routes": [
+    [
+      "Audiobookshelf",
+      "libraries"
+    ],
+    [
+      "Bazarr",
+      "episodes"
+    ],
+    [
+      "Bazarr",
+      "movies"
+    ],
+    [
+      "Jackett",
+      "indexers"
+    ],
+    [
+      "Jellystat",
+      "getViewsByLibraryType"
+    ],
+    [
+      "Kavita",
+      "info"
+    ],
+    [
+      "Maintainerr",
+      ""
+    ],
+    [
+      "Prowlarr",
+      "indexerstats"
+    ],
+    [
+      "Tautulli",
+      "get_activity"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": true,
+  "compact_only": false,
+  "batch": "media",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null
+}

@@ -1,0 +1,387 @@
+{
+  "captures": [
+    {
+      "file": "truenas-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNAS\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "komga-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nFixture data\n\n3\nLibraries\n75\nSeries\n429\nBooks",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "romm-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "RomM\n\nFixture data\n\n3\nPlatforms\n85\nGames\n12\nSaves\n8\nStates",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "uptimerobot-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nFixture data\n\n1\nSites Up\n1\nSites Down",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "komodo-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komodo\n\nFixture data\n\n2 / 3\nServers\n5 / 6\nStacks\n12 / 14\nContainers",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "crowdsec-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "CrowdSec\n\nFixture data\n\n4\nAlerts\n2\nBans",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "opendtu-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenDTU\n\nFixture data\n\n2410Wh\nToday\n33%\nPower %\n530W\nPower\n1600W\nLimit",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "spoolman-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Spoolman\n\nFixture data\n\n72%\nPLA A\n0%\nPETG B",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "truenas-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNAS\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "komga-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nFixture data\n\n3\nLibraries\n75\nSeries\n429\nBooks",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "romm-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "RomM\n\nFixture data\n\n3\nPlatforms\n85\nGames\n12\nSaves\n8\nStates",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "uptimerobot-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nFixture data\n\n1\nSites Up\n1\nSites Down",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    },
+    {
+      "file": "komodo-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komodo\n\nFixture data\n\n2 / 3\nServers\n5 / 6\nStacks\n12 / 14\nContainers",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "crowdsec-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "CrowdSec\n\nFixture data\n\n4\nAlerts\n2\nBans",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    },
+    {
+      "file": "opendtu-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenDTU\n\nFixture data\n\n2410Wh\nToday\n33%\nPower %\n530W\nPower\n1600W\nLimit",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "spoolman-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Spoolman\n\nFixture data\n\n72%\nPLA A\n0%\nPETG B",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    },
+    {
+      "file": "truenas-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNAS\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "komga-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nDane testowe\n\n3\nBiblioteki\n75\nSerie\n429\nKsiążki",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "romm-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "RomM\n\nDane testowe\n\n3\nPlatformy\n85\nGry\n12\nZapisy\n8\nStany",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "uptimerobot-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nDane testowe\n\n1\nDziałające strony\n1\nNiedziałające strony",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "komodo-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komodo\n\nDane testowe\n\n2 / 3\nSerwery\n5 / 6\nStosy\n12 / 14\nKontenery",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "crowdsec-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "CrowdSec\n\nDane testowe\n\n4\nAlerty\n2\nBany",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "opendtu-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenDTU\n\nDane testowe\n\n2410Wh\nDzisiaj\n33%\nMoc %\n530W\nZasilanie\n1600W\nLimit",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "spoolman-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Spoolman\n\nDane testowe\n\n72%\nPLA A\n0%\nPETG B",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "truenas-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNAS\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "komga-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nDane testowe\n\n3\nBiblioteki\n75\nSerie\n429\nKsiążki",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "romm-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "RomM\n\nDane testowe\n\n3\nPlatformy\n85\nGry\n12\nZapisy\n8\nStany",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "uptimerobot-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nDane testowe\n\n1\nDziałające strony\n1\nNiedziałające strony",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    },
+    {
+      "file": "komodo-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komodo\n\nDane testowe\n\n2 / 3\nSerwery\n5 / 6\nStosy\n12 / 14\nKontenery",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "crowdsec-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "CrowdSec\n\nDane testowe\n\n4\nAlerty\n2\nBany",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    },
+    {
+      "file": "opendtu-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenDTU\n\nDane testowe\n\n2410Wh\nDzisiaj\n33%\nMoc %\n530W\nZasilanie\n1600W\nLimit",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "spoolman-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Spoolman\n\nDane testowe\n\n72%\nPLA A\n0%\nPETG B",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    }
+  ],
+  "routes": [
+    [
+      "CrowdSec",
+      "alerts"
+    ],
+    [
+      "CrowdSec",
+      "bans"
+    ],
+    [
+      "Komga",
+      ""
+    ],
+    [
+      "Komodo",
+      "containers"
+    ],
+    [
+      "Komodo",
+      "servers"
+    ],
+    [
+      "Komodo",
+      "stacks"
+    ],
+    [
+      "OpenDTU",
+      ""
+    ],
+    [
+      "RomM",
+      "statistics"
+    ],
+    [
+      "Spoolman",
+      "spools"
+    ],
+    [
+      "TrueNAS",
+      "alerts"
+    ],
+    [
+      "TrueNAS",
+      "status"
+    ],
+    [
+      "UptimeRobot",
+      "getmonitors"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": true,
+  "batch": "2",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "364179a921b99ea4fa2154ae4f3434187de2c760"
+}

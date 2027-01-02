@@ -4,14 +4,20 @@ import useText from "../text";
 
 import { speedtestCount } from "./amounts";
 import { kumaEnabled, kumaHistoryCount } from "./kuma-settings";
+import { opsTypes } from "./ops-settings";
 
 export const addressOf = (widget, image) =>
   `/api/spdpage/extended?${new URLSearchParams({
     group: widget.service_group,
     service: widget.service_name,
     index: widget.index,
+    ...(widget.configurationRevision && { revision: widget.configurationRevision }),
     ...(image && { image }),
     // Include the configured limit in the cache address so saving a new one immediately reloads history.
+    ...(opsTypes.includes(widget.type) && { details: widget.opsDetails ?? "", count: widget.opsLimit ?? "" }),
+    ...(["bazarr", "audiobookshelf", "navidrome", "jellystat", "komga", "romm"].includes(widget.type) && {
+      details: widget.mediaDetails ?? "",
+    }),
     ...(widget.type === "speedtest" && { history: speedtestCount(widget) }),
     ...(widget.type === "uptimekuma" && {
       history: kumaHistoryCount(widget),

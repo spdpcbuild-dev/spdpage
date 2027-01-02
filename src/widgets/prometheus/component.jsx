@@ -30,9 +30,13 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="prometheus.targets_up" value={t("common.number", { value: upCount })} />
-      <Block label="prometheus.targets_down" value={t("common.number", { value: downCount })} />
-      <Block label="prometheus.targets_total" value={t("common.number", { value: totalCount })} />
+      <Block label="prometheus.targets_up" metricRaw={upCount} value={t("common.number", { value: upCount })} />
+      <Block label="prometheus.targets_down" metricRaw={downCount} value={t("common.number", { value: downCount })} />
+      <Block
+        label="prometheus.targets_total"
+        metricRaw={totalCount}
+        value={t("common.number", { value: totalCount })}
+      />
     </Container>
   );
 }

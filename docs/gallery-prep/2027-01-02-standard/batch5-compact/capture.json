@@ -1,0 +1,379 @@
+{
+  "captures": [
+    {
+      "file": "caddy-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "plex-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "jellyfin-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "immich-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "photoprism-en-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 8
+    },
+    {
+      "file": "nextcloud-en-dark.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 11
+    },
+    {
+      "file": "netmap-en-dark.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 6
+    },
+    {
+      "file": "homeassistant-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "caddy-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "plex-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "jellyfin-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "immich-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "photoprism-en-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 8
+    },
+    {
+      "file": "nextcloud-en-light.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 11
+    },
+    {
+      "file": "netmap-en-light.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 6
+    },
+    {
+      "file": "homeassistant-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "caddy-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "plex-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "jellyfin-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "immich-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "photoprism-pl-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 8
+    },
+    {
+      "file": "nextcloud-pl-dark.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 11
+    },
+    {
+      "file": "netmap-pl-dark.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 6
+    },
+    {
+      "file": "homeassistant-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "caddy-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "plex-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "jellyfin-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "immich-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "photoprism-pl-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 8
+    },
+    {
+      "file": "nextcloud-pl-light.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 11
+    },
+    {
+      "file": "netmap-pl-light.webp",
+      "size": [
+        664,
+        213
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 6
+    },
+    {
+      "file": "homeassistant-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    }
+  ],
+  "routes": [
+    [
+      "Caddy",
+      "upstreams"
+    ],
+    [
+      "Home Assistant",
+      ""
+    ],
+    [
+      "Immich",
+      "statistics_v2"
+    ],
+    [
+      "Immich",
+      "version_v2"
+    ],
+    [
+      "Jellyfin",
+      "Count"
+    ],
+    [
+      "NetMap",
+      "summary"
+    ],
+    [
+      "Nextcloud",
+      "serverinfo"
+    ],
+    [
+      "Nextcloud",
+      "updates"
+    ],
+    [
+      "PhotoPrism",
+      ""
+    ],
+    [
+      "Plex",
+      "unified"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": true,
+  "batch": "5",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "e94015ade9d25784b3c507d3b09617d585f58a3d"
+}

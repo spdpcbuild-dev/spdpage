@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { inOrder } from "./index";
+import { downloadPercent, inOrder } from "./index";
 
 describe("order of downloads", () => {
   const list = [
@@ -20,4 +20,11 @@ describe("order of downloads", () => {
   it("puts the most complete first", () => {
     expect(names("progress")).toEqual(["waits", "slow", "stalled", "fast"]);
   });
+});
+
+it("does not undercount exact whole percentages from binary fractions", () => {
+  expect(downloadPercent(0.58)).toBe(58);
+  expect(downloadPercent(0.589)).toBe(58);
+  expect(downloadPercent(1)).toBe(100);
+  expect(downloadPercent(null)).toBeNull();
 });

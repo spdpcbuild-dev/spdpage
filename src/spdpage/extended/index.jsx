@@ -7,15 +7,26 @@ import useClock from "../clock";
 import useText from "../text";
 
 import { countOf, ITEMS, MOST, PHOTOS } from "./amounts";
+import { backupTypes } from "./backup-settings";
+import BackupDetails from "./backup-view";
 import { useFull, useSized } from "./full";
 import { fitting, heightFor, rowsFor } from "./gallery";
-import { hasExtended } from "./kinds";
+import { hasSpecializedExtended as hasExtended } from "./kinds";
+import { knowledgeTypes } from "./knowledge-settings";
+import KnowledgeDetails from "./knowledge-view";
+import Kuma from "./kuma-view";
 import { dayOf, Library, Requests } from "./library-view";
+import MediaExtra from "./media-extra-view";
 import NetdataDetails from "./netdata-view";
+import NetworkExtra from "./network-extra-view";
+import { networkExtraTypes } from "./network-settings";
+import NetworkDetails from "./network-view";
+import { opsTypes } from "./ops-settings";
+import OpsDetails from "./ops-view";
 import PeanutDetails from "./peanut-view";
 import { Rows } from "./rows";
+import { BeszelDetails, CheckmkDetails, NetmapDetails, ScrutinyDetails, TrueNasDetails } from "./server-view";
 import SpeedtestHistory from "./speedtest-view";
-import Kuma from "./kuma-view";
 import { addressOf, Problem, useExtended } from "./use-extended";
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
@@ -150,6 +161,10 @@ export function inOrder(torrents, by) {
   return all.sort((a, b) => waits(a) - waits(b) || bySpeed(a, b) || byProgress(a, b));
 }
 
+// Preserve floor semantics, correcting tiny binary rounding errors for exact integer percentages.
+export const downloadPercent = (progress) =>
+  Number.isFinite(progress) ? Math.min(100, Math.max(0, Math.floor(progress * 100 + 1e-10))) : null;
+
 // The list is the one the widget reads anyway, so this asks nothing more.
 function Downloads({ widget }) {
   const text = useText();
@@ -181,7 +196,7 @@ function Downloads({ widget }) {
             .filter(Boolean)
             .join(" · "),
           progress: item.progress * 100,
-          detail: `${Math.floor(item.progress * 100)}%`,
+          detail: downloadPercent(item.progress) !== null ? `${downloadPercent(item.progress)}%` : undefined,
         }))}
       />
       <Rows
@@ -296,6 +311,10 @@ function Cloud({ widget }) {
 }
 
 const views = {
+  ...Object.fromEntries(knowledgeTypes.map((type) => [type, KnowledgeDetails])),
+  ...Object.fromEntries(opsTypes.map((type) => [type, OpsDetails])),
+  ...Object.fromEntries(backupTypes.map((type) => [type, BackupDetails])),
+  ...Object.fromEntries(networkExtraTypes.map((type) => [type, NetworkExtra])),
   plex: Media,
   jellyfin: Media,
   emby: Media,
@@ -307,6 +326,11 @@ const views = {
   uptimekuma: Kuma,
   peanut: PeanutDetails,
   netdata: NetdataDetails,
+  netmap: NetmapDetails,
+  checkmk: CheckmkDetails,
+  beszel: BeszelDetails,
+  scrutiny: ScrutinyDetails,
+  truenas: TrueNasDetails,
   portainer: Environments,
   sonarr: Library,
   radarr: Library,
@@ -314,6 +338,22 @@ const views = {
   seerr: Requests,
   overseerr: Requests,
   jellyseerr: Requests,
+  gitea: NetworkDetails,
+  caddy: NetworkDetails,
+  adguard: NetworkDetails,
+  mikrotik: NetworkDetails,
+  homeassistant: NetworkDetails,
+  bazarr: MediaExtra,
+  prowlarr: MediaExtra,
+  jackett: MediaExtra,
+  maintainerr: MediaExtra,
+  tautulli: MediaExtra,
+  kavita: MediaExtra,
+  audiobookshelf: MediaExtra,
+  navidrome: MediaExtra,
+  jellystat: MediaExtra,
+  komga: MediaExtra,
+  romm: MediaExtra,
 };
 
 export { hasExtended };
@@ -321,7 +361,14 @@ export { hasExtended };
 // What the extended look already shows is switched off in the widget above it.
 export const plainWidget = (widget) =>
   widget.extended && hasExtended(widget.type)
-    ? { ...widget, enableNowPlaying: false, enableLeechProgress: false, enableQueue: false, enableBlocks: true }
+    ? {
+        ...widget,
+        enableNowPlaying: false,
+        enableLeechProgress: false,
+        enableQueue: false,
+        enableBlocks: true,
+        ...(widget.type === "frigate" && { enableRecentEvents: false }),
+      }
     : widget;
 
 export default function Extended({ widget }) {

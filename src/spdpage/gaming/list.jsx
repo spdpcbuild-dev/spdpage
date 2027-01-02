@@ -56,6 +56,9 @@ export function List({ count, usual, children, ...rest }) {
         // The words decide how low a row can be. The highest one seen at this width stays, so nothing jumps.
         const poster = current.dataset.shape === "poster" ? 60 : 36;
         const words = [...current.querySelectorAll(".gaming-words")].map((item) => item.offsetHeight);
+        if (current.dataset.extendedRows) {
+          words.push(...[...current.querySelectorAll(":scope > li > small")].map((item) => item.offsetHeight));
+        }
         next.row = Math.max(last.width === next.width ? last.row : 0, poster + 10, ...words.map((high) => high + 10));
         return ["width", "height", "row"].every((key) => last[key] === next[key]) ? last : next;
       });

@@ -52,10 +52,40 @@ export default function Component({ service }) {
   return (
     <>
       <Container service={service}>
-        <Block label="deluge.leech" value={t("common.number", { value: leech })} />
-        <Block label="deluge.download" value={t("common.byterate", { value: rateDl })} highlightValue={rateDl} />
-        <Block label="deluge.seed" value={t("common.number", { value: completed })} />
-        <Block label="deluge.upload" value={t("common.byterate", { value: rateUl })} highlightValue={rateUl} />
+        <Block
+          label="deluge.leech"
+          metricRaw={
+            torrents &&
+            typeof torrents === "object" &&
+            keys.every((key) => Number.isFinite(torrents[key].total_remaining))
+              ? leech
+              : null
+          }
+          value={t("common.number", { value: leech })}
+        />
+        <Block
+          label="deluge.download"
+          value={t("common.byterate", { value: rateDl })}
+          highlightValue={rateDl}
+          metricRaw={torrents && typeof torrents === "object" ? rateDl : null}
+        />
+        <Block
+          label="deluge.seed"
+          metricRaw={
+            torrents &&
+            typeof torrents === "object" &&
+            keys.every((key) => Number.isFinite(torrents[key].total_remaining))
+              ? completed
+              : null
+          }
+          value={t("common.number", { value: completed })}
+        />
+        <Block
+          label="deluge.upload"
+          value={t("common.byterate", { value: rateUl })}
+          highlightValue={rateUl}
+          metricRaw={torrents && typeof torrents === "object" ? rateUl : null}
+        />
       </Container>
       {widget?.enableLeechProgress &&
         leechTorrents.map((queueEntry) => (

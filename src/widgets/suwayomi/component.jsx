@@ -32,7 +32,12 @@ export default function Component({ service: configuredService }) {
   return (
     <Container service={service}>
       {suwayomiData.map((data) => (
-        <Block key={data.label} label={data.label} value={t("common.number", { value: data.count })} />
+        <Block
+          key={data.label}
+          label={data.label}
+          metricRaw={data.count ?? null}
+          value={t("common.number", { value: data.count })}
+        />
       ))}
     </Container>
   );

@@ -1,0 +1,1291 @@
+{
+  "captures": [
+    {
+      "file": "dispatcharr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nFixture data\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nFixture data\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nFixture data\n\n6\nPending\n18\nApproved\n95\nAvailable",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nFixture data\n\n83\nWanted\n6\nQueued\n13\nLeagues",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nFixture data\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nFixture data\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nFixture data\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UniFi Drive\n\nFixture data\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nFixture data\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "xTeVe\n\nFixture data\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nFixture data\n\n2\nVehicles\n61\nService Records\n7\nReminders",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nFixture data\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nFixture data\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nFixture data\n\n129\nSongs\n9h26m\nTime\n63\nArtists",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nFixture data\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "dispatcharr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nFixture data\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nFixture data\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nFixture data\n\n6\nPending\n18\nApproved\n95\nAvailable",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nFixture data\n\n83\nWanted\n6\nQueued\n13\nLeagues",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nFixture data\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nFixture data\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nFixture data\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UniFi Drive\n\nFixture data\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nFixture data\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "xTeVe\n\nFixture data\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nFixture data\n\n2\nVehicles\n61\nService Records\n7\nReminders",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nFixture data\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nFixture data\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nFixture data\n\n129\nSongs\n9h26m\nTime\n63\nArtists",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nFixture data\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "dispatcharr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nDane testowe\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nDane testowe\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nDane testowe\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nDane testowe\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nDane testowe\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nDane testowe\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nDane testowe\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UniFi Drive\n\nDane testowe\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nDane testowe\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "xTeVe\n\nDane testowe\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nDane testowe\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nDane testowe\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nDane testowe\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nDane testowe\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nDane testowe\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "dispatcharr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Dispatcharr\n\nDane testowe\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Minecraft\n\nDane testowe\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ombi\n\nDane testowe\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Sportarr\n\nDane testowe\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Suwayomi\n\nDane testowe\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Tracearr\n\nDane testowe\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Trilium\n\nDane testowe\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UniFi Drive\n\nDane testowe\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Vikunja\n\nDane testowe\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "xTeVe\n\nDane testowe\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "LubeLogger\n\nDane testowe\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SparkyFitness\n\nDane testowe\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Wallos\n\nDane testowe\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Your Spotify\n\nDane testowe\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Ghostfolio\n\nDane testowe\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku",
+      "chart_points": 0,
+      "counter_checks": 3
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "xTeVe",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "xTeVe",
+      ""
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": true,
+  "catalogue": "activity-fixtures.json",
+  "source": "9ecd546f9f878466baee0f715ba75fdd53d7adca",
+  "fixture_sha256": "aaaf74e67b7075c24bfefab505d120839999acc9b2f74ae98d6688a3b6ca6d64"
+}

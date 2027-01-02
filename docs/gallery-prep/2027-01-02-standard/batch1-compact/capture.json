@@ -1,0 +1,379 @@
+{
+  "captures": [
+    {
+      "file": "backrest-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "duplicati-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJobs\n14 hours ago\nLast Run\nin 10 hours\nNext Run\n0\nErrors",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "pihole-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pi-hole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "technitium-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "traefik-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "npm-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "netbird-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "grafana-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "backrest-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "duplicati-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJobs\n14 hours ago\nLast Run\nin 10 hours\nNext Run\n0\nErrors",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "pihole-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pi-hole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "technitium-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "traefik-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "npm-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "netbird-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    },
+    {
+      "file": "grafana-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "backrest-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "duplicati-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n14 godzin temu\nOstatnie uruchomienie\nza 10 godzin\nNastępne uruchomienie\n0\nBłędy",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "pihole-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pi-hole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "technitium-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "traefik-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "npm-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3
+    },
+    {
+      "file": "netbird-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 2
+    },
+    {
+      "file": "grafana-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4
+    },
+    {
+      "file": "backrest-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "duplicati-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n14 godzin temu\nOstatnie uruchomienie\nza 10 godzin\nNastępne uruchomienie\n0\nBłędy",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "pihole-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Pi-hole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "technitium-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    },
+    {
+      "file": "traefik-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "npm-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3
+    },
+    {
+      "file": "netbird-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 2
+    },
+    {
+      "file": "grafana-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4
+    }
+  ],
+  "routes": [
+    [
+      "Backrest",
+      "summary"
+    ],
+    [
+      "Duplicati",
+      ""
+    ],
+    [
+      "Grafana",
+      "grafana"
+    ],
+    [
+      "Grafana",
+      "stats"
+    ],
+    [
+      "NetBird",
+      "peers"
+    ],
+    [
+      "NetBird",
+      "users"
+    ],
+    [
+      "Nginx Proxy Manager",
+      "hosts"
+    ],
+    [
+      "Pi-hole",
+      ""
+    ],
+    [
+      "Technitium",
+      "stats"
+    ],
+    [
+      "Traefik",
+      "overview"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": true,
+  "batch": "1",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "364179a921b99ea4fa2154ae4f3434187de2c760"
+}

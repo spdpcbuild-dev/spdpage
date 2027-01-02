@@ -188,8 +188,8 @@
         "uptime": "Tempo di funzionamento",
         "maxDown": "Max. ricezione",
         "maxUp": "Max. invio",
-        "down": "Giù",
-        "up": "Su",
+        "down": "Download",
+        "up": "Upload",
         "received": "Ricevuti",
         "sent": "Inviati",
         "externalIPAddress": "IP Esterno",
@@ -727,8 +727,8 @@
     "opnsense": {
         "cpu": "Carico della CPU",
         "memory": "Memoria in uso",
-        "wanUpload": "Invio WAN",
-        "wanDownload": "Ricezione WAN"
+        "wanUpload": "WAN inviati (totale)",
+        "wanDownload": "WAN ricevuti (totale)"
     },
     "moonraker": {
         "printer_state": "Stato stampante",
@@ -797,6 +797,8 @@
         "volumeAvailable": "Disponibili"
     },
     "dispatcharr": {
+        "clients": "Client",
+        "aggregateBitrate": "Bitrate complessivo dei flussi",
         "channels": "Canali",
         "streams": "Flussi"
     },
@@ -1014,7 +1016,7 @@
         "domains": "Domini",
         "mailboxes": "Caselle di posta",
         "mails": "Mail",
-        "storage": "Archiviazione",
+        "storage": "Spazio su disco",
         "aliases": "Alias",
         "quarantined": "In quarantena"
     },

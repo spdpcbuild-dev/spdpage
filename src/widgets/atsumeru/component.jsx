@@ -27,10 +27,26 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="atsumeru.series" value={t("common.number", { value: infoData.stats.total_series })} />
-      <Block label="atsumeru.archives" value={t("common.number", { value: infoData.stats.total_archives })} />
-      <Block label="atsumeru.chapters" value={t("common.number", { value: infoData.stats.total_chapters })} />
-      <Block label="atsumeru.categories" value={t("common.number", { value: infoData.stats.total_categories })} />
+      <Block
+        label="atsumeru.series"
+        metricRaw={infoData.stats?.total_series ?? null}
+        value={t("common.number", { value: infoData.stats.total_series })}
+      />
+      <Block
+        label="atsumeru.archives"
+        metricRaw={infoData.stats?.total_archives ?? null}
+        value={t("common.number", { value: infoData.stats.total_archives })}
+      />
+      <Block
+        label="atsumeru.chapters"
+        metricRaw={infoData.stats?.total_chapters ?? null}
+        value={t("common.number", { value: infoData.stats.total_chapters })}
+      />
+      <Block
+        label="atsumeru.categories"
+        metricRaw={infoData.stats?.total_categories ?? null}
+        value={t("common.number", { value: infoData.stats.total_categories })}
+      />
     </Container>
   );
 }

@@ -1,0 +1,1266 @@
+[
+  {
+    "type": "azuredevops",
+    "name": "Azure DevOps",
+    "icon": "azure-devops",
+    "options": {
+      "fields": [
+        "result",
+        "totalPrs",
+        "myPrs",
+        "approved"
+      ],
+      "metricHistory": "azuredevops.totalPrs,azuredevops.myPrs,azuredevops.approved",
+      "userEmail": "fixture@example.test",
+      "repositoryId": "fixture-repo"
+    },
+    "steps": [
+      {
+        "pipeline": {
+          "value": [
+            {
+              "result": "succeeded",
+              "status": "completed"
+            }
+          ]
+        },
+        "pr": {
+          "count": 3,
+          "value": [
+            {
+              "createdBy": {
+                "uniqueName": "fixture@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 5
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture-other@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 0
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture-other@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "pipeline": {
+          "value": [
+            {
+              "result": "succeeded",
+              "status": "completed"
+            }
+          ]
+        },
+        "pr": {
+          "count": 4,
+          "value": [
+            {
+              "createdBy": {
+                "uniqueName": "fixture@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 5
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 5
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture-other@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 0
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture-other@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "pipeline": {
+          "value": [
+            {
+              "result": "succeeded",
+              "status": "completed"
+            }
+          ]
+        },
+        "pr": {
+          "count": 5,
+          "value": [
+            {
+              "createdBy": {
+                "uniqueName": "fixture@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 5
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 5
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 5
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture-other@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 0
+                }
+              ]
+            },
+            {
+              "createdBy": {
+                "uniqueName": "fixture-other@example.test"
+              },
+              "reviewers": [
+                {
+                  "vote": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "calibreweb",
+    "name": "Calibre-Web",
+    "icon": "calibre-web",
+    "options": {
+      "fields": [
+        "books",
+        "authors",
+        "categories",
+        "series"
+      ],
+      "metricHistory": "calibreweb.books,calibreweb.authors,calibreweb.series"
+    },
+    "steps": [
+      {
+        "stats": {
+          "books": 1212,
+          "authors": 306,
+          "categories": 14,
+          "series": 39
+        }
+      },
+      {
+        "stats": {
+          "books": 1215,
+          "authors": 307,
+          "categories": 14,
+          "series": 40
+        }
+      },
+      {
+        "stats": {
+          "books": 1218,
+          "authors": 308,
+          "categories": 15,
+          "series": 41
+        }
+      }
+    ]
+  },
+  {
+    "type": "channelsdvrserver",
+    "name": "Channels DVR",
+    "icon": "channels-dvr",
+    "options": {
+      "fields": [
+        "shows",
+        "recordings",
+        "scheduled",
+        "passes"
+      ],
+      "metricHistory": "channelsdvrserver.shows,channelsdvrserver.recordings,channelsdvrserver.scheduled"
+    },
+    "steps": [
+      {
+        "status": {
+          "stats": {
+            "groups": 62,
+            "files": 323,
+            "jobs": 8,
+            "rules": 15
+          }
+        }
+      },
+      {
+        "status": {
+          "stats": {
+            "groups": 63,
+            "files": 325,
+            "jobs": 7,
+            "rules": 15
+          }
+        }
+      },
+      {
+        "status": {
+          "stats": {
+            "groups": 64,
+            "files": 328,
+            "jobs": 6,
+            "rules": 15
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "esphome",
+    "name": "ESPHome",
+    "icon": "esphome",
+    "options": {
+      "fields": [
+        "online",
+        "offline",
+        "unknown",
+        "total"
+      ],
+      "metricHistory": "esphome.online,esphome.offline,esphome.unknown"
+    },
+    "steps": [
+      {
+        "": {
+          "fixture-device-0": true,
+          "fixture-device-1": true,
+          "fixture-device-2": true,
+          "fixture-device-3": true,
+          "fixture-device-4": true,
+          "fixture-device-5": true,
+          "fixture-device-6": true,
+          "fixture-device-7": true,
+          "fixture-device-8": true,
+          "fixture-device-9": true,
+          "fixture-device-10": true,
+          "fixture-device-11": true,
+          "fixture-device-12": true,
+          "fixture-device-13": true,
+          "fixture-device-14": true,
+          "fixture-device-15": false,
+          "fixture-device-16": false,
+          "fixture-device-17": false,
+          "fixture-device-18": null,
+          "fixture-device-19": null
+        }
+      },
+      {
+        "": {
+          "fixture-device-0": true,
+          "fixture-device-1": true,
+          "fixture-device-2": true,
+          "fixture-device-3": true,
+          "fixture-device-4": true,
+          "fixture-device-5": true,
+          "fixture-device-6": true,
+          "fixture-device-7": true,
+          "fixture-device-8": true,
+          "fixture-device-9": true,
+          "fixture-device-10": true,
+          "fixture-device-11": true,
+          "fixture-device-12": true,
+          "fixture-device-13": true,
+          "fixture-device-14": true,
+          "fixture-device-15": true,
+          "fixture-device-16": true,
+          "fixture-device-17": false,
+          "fixture-device-18": false,
+          "fixture-device-19": null
+        }
+      },
+      {
+        "": {
+          "fixture-device-0": true,
+          "fixture-device-1": true,
+          "fixture-device-2": true,
+          "fixture-device-3": true,
+          "fixture-device-4": true,
+          "fixture-device-5": true,
+          "fixture-device-6": true,
+          "fixture-device-7": true,
+          "fixture-device-8": true,
+          "fixture-device-9": true,
+          "fixture-device-10": true,
+          "fixture-device-11": true,
+          "fixture-device-12": true,
+          "fixture-device-13": true,
+          "fixture-device-14": true,
+          "fixture-device-15": true,
+          "fixture-device-16": true,
+          "fixture-device-17": true,
+          "fixture-device-18": true,
+          "fixture-device-19": true,
+          "fixture-device-20": false
+        }
+      }
+    ]
+  },
+  {
+    "type": "gitlab",
+    "name": "GitLab",
+    "icon": "gitlab",
+    "options": {
+      "fields": [
+        "groups",
+        "issues",
+        "merges",
+        "projects"
+      ],
+      "metricHistory": "gitlab.issues,gitlab.merges,gitlab.projects"
+    },
+    "steps": [
+      {
+        "counts": {
+          "groups_count": 8,
+          "issues_count": 91,
+          "merge_requests_count": 14,
+          "projects_count": 23
+        }
+      },
+      {
+        "counts": {
+          "groups_count": 8,
+          "issues_count": 94,
+          "merge_requests_count": 15,
+          "projects_count": 24
+        }
+      },
+      {
+        "counts": {
+          "groups_count": 9,
+          "issues_count": 96,
+          "merge_requests_count": 16,
+          "projects_count": 25
+        }
+      }
+    ]
+  },
+  {
+    "type": "mailcow",
+    "name": "mailcow",
+    "icon": "mailcow",
+    "options": {
+      "fields": [
+        "domains",
+        "mailboxes",
+        "mails",
+        "storage"
+      ],
+      "metricHistory": "mailcow.mailboxes,mailcow.mails,mailcow.storage"
+    },
+    "steps": [
+      {
+        "domains": [
+          {
+            "mboxes_in_domain": "12",
+            "msgs_total": "12841",
+            "bytes_total": "2181038080"
+          },
+          {
+            "mboxes_in_domain": "8",
+            "msgs_total": "6318",
+            "bytes_total": "1140850688"
+          }
+        ]
+      },
+      {
+        "domains": [
+          {
+            "mboxes_in_domain": "13",
+            "msgs_total": "12871",
+            "bytes_total": "2248146944"
+          },
+          {
+            "mboxes_in_domain": "8",
+            "msgs_total": "6318",
+            "bytes_total": "1140850688"
+          }
+        ]
+      },
+      {
+        "domains": [
+          {
+            "mboxes_in_domain": "14",
+            "msgs_total": "12901",
+            "bytes_total": "2315255808"
+          },
+          {
+            "mboxes_in_domain": "8",
+            "msgs_total": "6318",
+            "bytes_total": "1140850688"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "octoprint",
+    "name": "OctoPrint",
+    "icon": "octoprint",
+    "options": {
+      "fields": [
+        "printer_state",
+        "temp_tool",
+        "temp_bed",
+        "job_completion"
+      ],
+      "metricHistory": "octoprint.temp_tool,octoprint.temp_bed,octoprint.job_completion"
+    },
+    "steps": [
+      {
+        "printer_stats": {
+          "state": {
+            "text": "Printing"
+          },
+          "temperature": {
+            "tool0": {
+              "actual": 208.4
+            },
+            "bed": {
+              "actual": 59.7
+            }
+          }
+        },
+        "job_stats": {
+          "state": "Printing",
+          "progress": {
+            "completion": 34.1
+          }
+        }
+      },
+      {
+        "printer_stats": {
+          "state": {
+            "text": "Printing"
+          },
+          "temperature": {
+            "tool0": {
+              "actual": 209.2
+            },
+            "bed": {
+              "actual": 60
+            }
+          }
+        },
+        "job_stats": {
+          "state": "Printing",
+          "progress": {
+            "completion": 35.8
+          }
+        }
+      },
+      {
+        "printer_stats": {
+          "state": {
+            "text": "Printing"
+          },
+          "temperature": {
+            "tool0": {
+              "actual": 210.3
+            },
+            "bed": {
+              "actual": 60.2
+            }
+          }
+        },
+        "job_stats": {
+          "state": "Printing",
+          "progress": {
+            "completion": 37.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "booklore",
+    "name": "BookLore",
+    "icon": "booklore",
+    "options": {
+      "fields": [
+        "libraries",
+        "books",
+        "reading",
+        "finished"
+      ],
+      "metricHistory": "booklore.libraries,booklore.books"
+    },
+    "steps": [
+      {
+        "": {
+          "libraries": 3,
+          "books": 1431,
+          "reading": 4,
+          "finished": 125
+        }
+      },
+      {
+        "": {
+          "libraries": 4,
+          "books": 1480,
+          "reading": 4,
+          "finished": 126
+        }
+      },
+      {
+        "": {
+          "libraries": 5,
+          "books": 1510,
+          "reading": 5,
+          "finished": 127
+        }
+      }
+    ]
+  },
+  {
+    "type": "hdhomerun",
+    "name": "HDHomeRun",
+    "icon": "hdhomerun",
+    "options": {
+      "fields": [
+        "channels",
+        "hd",
+        "signalStrength",
+        "signalQuality"
+      ],
+      "metricHistory": "hdhomerun.channels,hdhomerun.hd"
+    },
+    "steps": [
+      {
+        "lineup": [
+          {
+            "GuideNumber": "1",
+            "GuideName": "Fixture channel 1",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "2",
+            "GuideName": "Fixture channel 2",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "3",
+            "GuideName": "Fixture channel 3",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "4",
+            "GuideName": "Fixture channel 4",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "5",
+            "GuideName": "Fixture channel 5",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "6",
+            "GuideName": "Fixture channel 6",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "7",
+            "GuideName": "Fixture channel 7",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "8",
+            "GuideName": "Fixture channel 8",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "9",
+            "GuideName": "Fixture channel 9",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "10",
+            "GuideName": "Fixture channel 10",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "11",
+            "GuideName": "Fixture channel 11",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "12",
+            "GuideName": "Fixture channel 12",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "13",
+            "GuideName": "Fixture channel 13",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "14",
+            "GuideName": "Fixture channel 14",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "15",
+            "GuideName": "Fixture channel 15",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "16",
+            "GuideName": "Fixture channel 16",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "17",
+            "GuideName": "Fixture channel 17",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "18",
+            "GuideName": "Fixture channel 18",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "19",
+            "GuideName": "Fixture channel 19",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "20",
+            "GuideName": "Fixture channel 20",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "21",
+            "GuideName": "Fixture channel 21",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "22",
+            "GuideName": "Fixture channel 22",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "23",
+            "GuideName": "Fixture channel 23",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "24",
+            "GuideName": "Fixture channel 24",
+            "HD": 0
+          }
+        ],
+        "status": [
+          {
+            "VctNumber": "1",
+            "VctName": "Fixture channel 1",
+            "SignalStrengthPercent": 94,
+            "SignalQualityPercent": 97,
+            "SymbolQualityPercent": 100
+          }
+        ]
+      },
+      {
+        "lineup": [
+          {
+            "GuideNumber": "1",
+            "GuideName": "Fixture channel 1",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "2",
+            "GuideName": "Fixture channel 2",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "3",
+            "GuideName": "Fixture channel 3",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "4",
+            "GuideName": "Fixture channel 4",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "5",
+            "GuideName": "Fixture channel 5",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "6",
+            "GuideName": "Fixture channel 6",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "7",
+            "GuideName": "Fixture channel 7",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "8",
+            "GuideName": "Fixture channel 8",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "9",
+            "GuideName": "Fixture channel 9",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "10",
+            "GuideName": "Fixture channel 10",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "11",
+            "GuideName": "Fixture channel 11",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "12",
+            "GuideName": "Fixture channel 12",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "13",
+            "GuideName": "Fixture channel 13",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "14",
+            "GuideName": "Fixture channel 14",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "15",
+            "GuideName": "Fixture channel 15",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "16",
+            "GuideName": "Fixture channel 16",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "17",
+            "GuideName": "Fixture channel 17",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "18",
+            "GuideName": "Fixture channel 18",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "19",
+            "GuideName": "Fixture channel 19",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "20",
+            "GuideName": "Fixture channel 20",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "21",
+            "GuideName": "Fixture channel 21",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "22",
+            "GuideName": "Fixture channel 22",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "23",
+            "GuideName": "Fixture channel 23",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "24",
+            "GuideName": "Fixture channel 24",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "25",
+            "GuideName": "Fixture channel 25",
+            "HD": 0
+          }
+        ],
+        "status": [
+          {
+            "VctNumber": "1",
+            "VctName": "Fixture channel 1",
+            "SignalStrengthPercent": 94,
+            "SignalQualityPercent": 97,
+            "SymbolQualityPercent": 100
+          }
+        ]
+      },
+      {
+        "lineup": [
+          {
+            "GuideNumber": "1",
+            "GuideName": "Fixture channel 1",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "2",
+            "GuideName": "Fixture channel 2",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "3",
+            "GuideName": "Fixture channel 3",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "4",
+            "GuideName": "Fixture channel 4",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "5",
+            "GuideName": "Fixture channel 5",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "6",
+            "GuideName": "Fixture channel 6",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "7",
+            "GuideName": "Fixture channel 7",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "8",
+            "GuideName": "Fixture channel 8",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "9",
+            "GuideName": "Fixture channel 9",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "10",
+            "GuideName": "Fixture channel 10",
+            "HD": 1
+          },
+          {
+            "GuideNumber": "11",
+            "GuideName": "Fixture channel 11",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "12",
+            "GuideName": "Fixture channel 12",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "13",
+            "GuideName": "Fixture channel 13",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "14",
+            "GuideName": "Fixture channel 14",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "15",
+            "GuideName": "Fixture channel 15",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "16",
+            "GuideName": "Fixture channel 16",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "17",
+            "GuideName": "Fixture channel 17",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "18",
+            "GuideName": "Fixture channel 18",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "19",
+            "GuideName": "Fixture channel 19",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "20",
+            "GuideName": "Fixture channel 20",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "21",
+            "GuideName": "Fixture channel 21",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "22",
+            "GuideName": "Fixture channel 22",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "23",
+            "GuideName": "Fixture channel 23",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "24",
+            "GuideName": "Fixture channel 24",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "25",
+            "GuideName": "Fixture channel 25",
+            "HD": 0
+          },
+          {
+            "GuideNumber": "26",
+            "GuideName": "Fixture channel 26",
+            "HD": 0
+          }
+        ],
+        "status": [
+          {
+            "VctNumber": "1",
+            "VctName": "Fixture channel 1",
+            "SignalStrengthPercent": 94,
+            "SignalQualityPercent": 97,
+            "SymbolQualityPercent": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "karakeep",
+    "name": "Karakeep",
+    "icon": "karakeep",
+    "options": {
+      "fields": [
+        "bookmarks",
+        "favorites",
+        "archived",
+        "highlights"
+      ],
+      "metricHistory": "karakeep.bookmarks,karakeep.favorites,karakeep.highlights"
+    },
+    "steps": [
+      {
+        "stats": {
+          "numBookmarks": 824,
+          "numFavorites": 107,
+          "numArchived": 51,
+          "numHighlights": 68,
+          "numLists": 9,
+          "numTags": 38
+        }
+      },
+      {
+        "stats": {
+          "numBookmarks": 826,
+          "numFavorites": 108,
+          "numArchived": 52,
+          "numHighlights": 70,
+          "numLists": 9,
+          "numTags": 38
+        }
+      },
+      {
+        "stats": {
+          "numBookmarks": 829,
+          "numFavorites": 110,
+          "numArchived": 53,
+          "numHighlights": 73,
+          "numLists": 9,
+          "numTags": 39
+        }
+      }
+    ]
+  },
+  {
+    "type": "linkwarden",
+    "name": "Linkwarden",
+    "icon": "linkwarden",
+    "options": {
+      "fields": [
+        "links",
+        "collections",
+        "tags"
+      ],
+      "metricHistory": "linkwarden.links"
+    },
+    "steps": [
+      {
+        "collections": {
+          "response": [
+            {
+              "_count": {
+                "links": 239
+              }
+            },
+            {
+              "_count": {
+                "links": 84
+              }
+            }
+          ]
+        },
+        "tags": {
+          "response": [
+            {
+              "id": 1,
+              "name": "Fixture tag 1"
+            },
+            {
+              "id": 2,
+              "name": "Fixture tag 2"
+            },
+            {
+              "id": 3,
+              "name": "Fixture tag 3"
+            },
+            {
+              "id": 4,
+              "name": "Fixture tag 4"
+            },
+            {
+              "id": 5,
+              "name": "Fixture tag 5"
+            },
+            {
+              "id": 6,
+              "name": "Fixture tag 6"
+            },
+            {
+              "id": 7,
+              "name": "Fixture tag 7"
+            },
+            {
+              "id": 8,
+              "name": "Fixture tag 8"
+            }
+          ]
+        }
+      },
+      {
+        "collections": {
+          "response": [
+            {
+              "_count": {
+                "links": 240
+              }
+            },
+            {
+              "_count": {
+                "links": 85
+              }
+            }
+          ]
+        },
+        "tags": {
+          "response": [
+            {
+              "id": 1,
+              "name": "Fixture tag 1"
+            },
+            {
+              "id": 2,
+              "name": "Fixture tag 2"
+            },
+            {
+              "id": 3,
+              "name": "Fixture tag 3"
+            },
+            {
+              "id": 4,
+              "name": "Fixture tag 4"
+            },
+            {
+              "id": 5,
+              "name": "Fixture tag 5"
+            },
+            {
+              "id": 6,
+              "name": "Fixture tag 6"
+            },
+            {
+              "id": 7,
+              "name": "Fixture tag 7"
+            },
+            {
+              "id": 8,
+              "name": "Fixture tag 8"
+            }
+          ]
+        }
+      },
+      {
+        "collections": {
+          "response": [
+            {
+              "_count": {
+                "links": 241
+              }
+            },
+            {
+              "_count": {
+                "links": 86
+              }
+            }
+          ]
+        },
+        "tags": {
+          "response": [
+            {
+              "id": 1,
+              "name": "Fixture tag 1"
+            },
+            {
+              "id": 2,
+              "name": "Fixture tag 2"
+            },
+            {
+              "id": 3,
+              "name": "Fixture tag 3"
+            },
+            {
+              "id": 4,
+              "name": "Fixture tag 4"
+            },
+            {
+              "id": 5,
+              "name": "Fixture tag 5"
+            },
+            {
+              "id": 6,
+              "name": "Fixture tag 6"
+            },
+            {
+              "id": 7,
+              "name": "Fixture tag 7"
+            },
+            {
+              "id": 8,
+              "name": "Fixture tag 8"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "mastodon",
+    "name": "Mastodon",
+    "icon": "mastodon",
+    "options": {
+      "fields": [
+        "user_count",
+        "status_count",
+        "domain_count"
+      ],
+      "metricHistory": "mastodon.user_count,mastodon.status_count,mastodon.domain_count"
+    },
+    "steps": [
+      {
+        "instance": {
+          "stats": {
+            "user_count": 482,
+            "status_count": 138912,
+            "domain_count": 213
+          }
+        }
+      },
+      {
+        "instance": {
+          "stats": {
+            "user_count": 483,
+            "status_count": 138954,
+            "domain_count": 214
+          }
+        }
+      },
+      {
+        "instance": {
+          "stats": {
+            "user_count": 485,
+            "status_count": 139010,
+            "domain_count": 215
+          }
+        }
+      }
+    ]
+  }
+]

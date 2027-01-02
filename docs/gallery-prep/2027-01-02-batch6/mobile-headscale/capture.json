@@ -1,0 +1,71 @@
+{
+  "captures": [
+    {
+      "file": "headscale-en-dark.webp",
+      "size": [
+        370,
+        578
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n2 hours ago\nLast Seen\nOnline\nStatus\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLast seen: 1/1/27, 10:00 AM\nOffline · Expires: 2/1/27, 12:00 AM · Approved routes: 0\nDevice 2\nLast seen: 1/1/27, 10:00 AM\nOnline · Expires: 2/1/27, 12:00 AM · Approved routes: 1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 6
+    },
+    {
+      "file": "headscale-en-light.webp",
+      "size": [
+        370,
+        578
+      ],
+      "text": "Headscale\n\nFixture data\n\ndemo-node\nName\n192.0.2.15\nAddress\n2 hours ago\nLast Seen\nOnline\nStatus\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLast seen: 1/1/27, 10:00 AM\nOffline · Expires: 2/1/27, 12:00 AM · Approved routes: 0\nDevice 2\nLast seen: 1/1/27, 10:00 AM\nOnline · Expires: 2/1/27, 12:00 AM · Approved routes: 1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 6
+    },
+    {
+      "file": "headscale-pl-dark.webp",
+      "size": [
+        370,
+        578
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n2 godziny temu\nOstatnio dostępny\nDostępny\nStatus\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nOstatnio widziany: 1.01.2027, 10:00\nOffline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 0\nUrządzenie 2\nOstatnio widziany: 1.01.2027, 10:00\nOnline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 1",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 6
+    },
+    {
+      "file": "headscale-pl-light.webp",
+      "size": [
+        370,
+        578
+      ],
+      "text": "Headscale\n\nDane testowe\n\ndemo-node\nNazwa\n192.0.2.15\nAdres\n2 godziny temu\nOstatnio dostępny\nDostępny\nStatus\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nOstatnio widziany: 1.01.2027, 10:00\nOffline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 0\nUrządzenie 2\nOstatnio widziany: 1.01.2027, 10:00\nOnline · Wygasa: 1.02.2027, 00:00 · Zatwierdzone trasy: 1",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 6
+    }
+  ],
+  "routes": [
+    [
+      "Headscale",
+      "extended"
+    ],
+    [
+      "Headscale",
+      "node"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "6",
+  "mobile_widget": "headscale",
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "25b032a44bc1588caf7de940e549da92c9c5bec9"
+}

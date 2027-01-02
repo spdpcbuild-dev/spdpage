@@ -727,8 +727,8 @@
     "opnsense": {
         "cpu": "CPU-Last",
         "memory": "RAM aktiv",
-        "wanUpload": "WAN Up",
-        "wanDownload": "WAN Down"
+        "wanUpload": "WAN gesendet (gesamt)",
+        "wanDownload": "WAN empfangen (gesamt)"
     },
     "moonraker": {
         "printer_state": "Druckerstatus",
@@ -797,6 +797,8 @@
         "volumeAvailable": "Verfügbar"
     },
     "dispatcharr": {
+        "clients": "Clients",
+        "aggregateBitrate": "Gesamte Stream-Bitrate",
         "channels": "Kanäle",
         "streams": "Streams"
     },
@@ -1014,7 +1016,7 @@
         "domains": "Domains",
         "mailboxes": "Postfächer",
         "mails": "E-Mails",
-        "storage": "Speicher",
+        "storage": "Datenträgerbelegung",
         "aliases": "Aliasse",
         "quarantined": "In Quarantäne"
     },

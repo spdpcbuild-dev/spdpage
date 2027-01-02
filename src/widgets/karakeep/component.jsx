@@ -33,12 +33,36 @@ export default function Component({ service: configuredService }) {
 
   return (
     <Container service={service}>
-      <Block label="karakeep.bookmarks" value={t("common.number", { value: statsData.numBookmarks })} />
-      <Block label="karakeep.favorites" value={t("common.number", { value: statsData.numFavorites })} />
-      <Block label="karakeep.archived" value={t("common.number", { value: statsData.numArchived })} />
-      <Block label="karakeep.highlights" value={t("common.number", { value: statsData.numHighlights })} />
-      <Block label="karakeep.lists" value={t("common.number", { value: statsData.numLists })} />
-      <Block label="karakeep.tags" value={t("common.number", { value: statsData.numTags })} />
+      <Block
+        label="karakeep.bookmarks"
+        metricRaw={statsData.numBookmarks ?? null}
+        value={t("common.number", { value: statsData.numBookmarks })}
+      />
+      <Block
+        label="karakeep.favorites"
+        metricRaw={statsData.numFavorites ?? null}
+        value={t("common.number", { value: statsData.numFavorites })}
+      />
+      <Block
+        label="karakeep.archived"
+        metricRaw={statsData.numArchived ?? null}
+        value={t("common.number", { value: statsData.numArchived })}
+      />
+      <Block
+        label="karakeep.highlights"
+        metricRaw={statsData.numHighlights ?? null}
+        value={t("common.number", { value: statsData.numHighlights })}
+      />
+      <Block
+        label="karakeep.lists"
+        metricRaw={statsData.numLists ?? null}
+        value={t("common.number", { value: statsData.numLists })}
+      />
+      <Block
+        label="karakeep.tags"
+        metricRaw={statsData.numTags ?? null}
+        value={t("common.number", { value: statsData.numTags })}
+      />
     </Container>
   );
 }

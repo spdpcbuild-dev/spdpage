@@ -31,8 +31,16 @@ export default function Component({ service }) {
   return (
     <Container service={service}>
       <Block label="trilium.version" value={version ? `v${version}` : t("trilium.unknown")} />
-      <Block label="trilium.notesCount" value={t("common.number", { value: notesCount })} />
-      <Block label="trilium.dbSize" value={t("common.bytes", { value: databaseSizeBytes })} />
+      <Block
+        label="trilium.notesCount"
+        metricRaw={metricsData.database?.activeNotes ?? null}
+        value={t("common.number", { value: notesCount })}
+      />
+      <Block
+        label="trilium.dbSize"
+        metricRaw={metricsData.statistics?.databaseSizeBytes ?? null}
+        value={t("common.bytes", { value: databaseSizeBytes })}
+      />
     </Container>
   );
 }

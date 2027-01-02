@@ -27,10 +27,26 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="channelsdvrserver.shows" value={t("common.number", { value: channelsData.stats.groups })} />
-      <Block label="channelsdvrserver.recordings" value={t("common.number", { value: channelsData.stats.files })} />
-      <Block label="channelsdvrserver.scheduled" value={t("common.number", { value: channelsData.stats.jobs })} />
-      <Block label="channelsdvrserver.passes" value={t("common.number", { value: channelsData.stats.rules })} />
+      <Block
+        label="channelsdvrserver.shows"
+        metricRaw={channelsData.stats?.groups ?? null}
+        value={t("common.number", { value: channelsData.stats.groups })}
+      />
+      <Block
+        label="channelsdvrserver.recordings"
+        metricRaw={channelsData.stats?.files ?? null}
+        value={t("common.number", { value: channelsData.stats.files })}
+      />
+      <Block
+        label="channelsdvrserver.scheduled"
+        metricRaw={channelsData.stats?.jobs ?? null}
+        value={t("common.number", { value: channelsData.stats.jobs })}
+      />
+      <Block
+        label="channelsdvrserver.passes"
+        metricRaw={channelsData.stats?.rules ?? null}
+        value={t("common.number", { value: channelsData.stats.rules })}
+      />
     </Container>
   );
 }

@@ -42,7 +42,7 @@ describe("widgets/dispatcharr/component", () => {
 
     expectBlockValue(container, "dispatcharr.channels", 3);
     expectBlockValue(container, "dispatcharr.streams", 1);
-    expect(screen.getByText(/Stream1 - Clients: 2/)).toBeInTheDocument();
+    expect(screen.getByText(/Stream1 - dispatcharr.clients: 2/)).toBeInTheDocument();
     expect(screen.getByText("1000kbps")).toBeInTheDocument();
   });
 });

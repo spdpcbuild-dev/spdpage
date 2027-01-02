@@ -31,6 +31,12 @@
         "name": "url",
         "kind": "string",
         "example": "tcp://your.acpupsd.host:3551"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "load", "bcharge", "timeleft"]
@@ -124,6 +130,12 @@
         "kind": "string",
         "example": "audiobookshelflapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["podcasts", "podcastsDuration", "books", "booksDuration"],
@@ -150,6 +162,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["users", "loginsLast24H", "failedLoginsLast24H", "authorizationsLast24H"],
@@ -247,6 +265,12 @@
         "optional": true,
         "secret": true,
         "note": "optional if auth is enabled in Backrest"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -375,6 +399,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -567,6 +597,12 @@
         "kind": "string",
         "example": "apikeyapikeyapikeyapikeyapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["diffsDetected", "totalObserved"],
@@ -608,6 +644,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["serviceErrors", "hostErrors"],
@@ -635,6 +677,12 @@
         "example": "cloudflareapitoken",
         "secret": true,
         "note": "api token with `Account.Cloudflare Tunnel:Read` https://dash.cloudflare.com/profile/api-tokens"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "origin_ip"],
@@ -674,6 +722,12 @@
         "kind": "yaml",
         "example": "bitcoin, ethereum",
         "optional": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -700,6 +754,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["alerts", "bans"],
@@ -867,7 +927,7 @@
         "note": "optional, defaults to false"
       }
     ],
-    "fields": ["channels", "streams"]
+    "fields": ["channels", "streams", "clients", "aggregateBitrate"]
   },
   "dockhand": {
     "title": "Dockhand",
@@ -905,6 +965,12 @@
         "optional": true,
         "secret": true,
         "note": "optional, if using API key auth instead of username/password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -993,6 +1059,12 @@
         "kind": "string",
         "example": "your_duplicati_ui_password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["jobs", "stored", "lastBackup", "nextRun", "running", "warnings", "errors"]
@@ -1290,6 +1362,12 @@
         "optional": true,
         "secret": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["cameras", "uptime", "version"]
@@ -1496,6 +1574,12 @@
         "kind": "boolean",
         "example": "false",
         "optional": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": []
@@ -1522,6 +1606,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["public_ip", "region", "country", "port_forwarded"],
@@ -1567,6 +1657,12 @@
         "kind": "string",
         "example": "clientoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["apps", "clients", "messages"],
@@ -1605,6 +1701,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["dashboards", "datasources", "totalalerts", "alertstriggered"]
@@ -1677,6 +1779,12 @@
         "kind": "string",
         "example": "headscaleapiaccesstoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["name", "address", "last_seen", "status"],
@@ -1775,6 +1883,12 @@
         "kind": "string",
         "example": "password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["updates", "child_bridges"]
@@ -2009,6 +2123,12 @@
         "example": "30",
         "optional": true,
         "note": "optional, defaults to 30"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["songs", "movies", "episodes", "other"],
@@ -2092,6 +2212,12 @@
         "optional": true,
         "secret": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["libraries", "series", "books"],
@@ -2131,6 +2257,12 @@
         "example": "true",
         "optional": true,
         "note": "optional, default: false"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "running", "stopped", "unhealthy", "unknown", "down", "servers", "stacks", "containers"],
@@ -2169,6 +2301,12 @@
         "example": "path",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "size", "lastrun", "nextrun"]
@@ -2393,6 +2531,12 @@
         "kind": "string",
         "example": "minifluxapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["unread", "read"],
@@ -2425,6 +2569,12 @@
         "example": "api_keymoonraker",
         "optional": true,
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["printer_state", "print_status", "print_progress", "layers"],
@@ -2492,6 +2642,12 @@
         "name": "salt",
         "kind": "string",
         "example": "randomsalt"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -2519,6 +2675,12 @@
         "example": "2",
         "optional": true,
         "note": "optional, default is 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "connected", "new_devices", "down_alerts"],
@@ -2538,6 +2700,12 @@
         "kind": "string",
         "example": "netbirdpersonalaccesstoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["online", "users", "login_expired"],
@@ -2576,6 +2744,12 @@
         "kind": "string",
         "example": "nm_yourapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "online", "offline", "unhealthy", "paused", "latency"],
@@ -2647,6 +2821,12 @@
         "kind": "string",
         "example": "yourapikeyhere",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -2691,6 +2871,12 @@
         "kind": "string",
         "example": "view_only_password",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["enabled", "disabled", "total"],
@@ -2833,6 +3019,12 @@
         "name": "url",
         "kind": "string",
         "example": "http://opendtu.host.or.ip"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["yieldDay", "relativePower", "absolutePower", "limit"]
@@ -2946,6 +3138,12 @@
         "name": "org",
         "kind": "string",
         "example": "your-org-id"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["sites", "resources", "targets", "traffic", "in", "out"],
@@ -2977,6 +3175,12 @@
         "example": "api-token",
         "optional": true,
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["total", "inbox"],
@@ -3138,6 +3342,12 @@
         "optional": true,
         "secret": true,
         "note": "optional, in v6 can be your password or app password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["queries", "blocked", "blocked_percent", "gravity"]
@@ -3337,6 +3547,12 @@
         "example": "datastore_name",
         "optional": true,
         "note": "optional; if omitted, will display a combination of all datastores used / total"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["datastore_usage", "failed_tasks_24h", "cpu_usage", "memory_usage"],
@@ -3389,6 +3605,12 @@
         "kind": "string",
         "example": "pterodactylapikey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["nodes", "servers"]
@@ -3415,6 +3637,12 @@
         "example": "2",
         "optional": true,
         "note": "required for Pulse v6, defaults to 1"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["nodes", "vms", "lxcs"]
@@ -3715,6 +3943,12 @@
         "example": "password",
         "secret": true,
         "note": "required if no token (v5.5.0+)"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["platforms", "totalRoms", "saves", "states", "screenshots", "totalfilesize"],
@@ -3793,6 +4027,12 @@
         "name": "url",
         "kind": "string",
         "example": "http://scrutiny.host.or.ip"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["passed", "failed", "unknown"]
@@ -3944,6 +4184,12 @@
         "kind": "yaml",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": []
@@ -4052,6 +4298,12 @@
       {
         "name": "watchlist",
         "kind": "yaml"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [],
@@ -4158,6 +4410,12 @@
         "kind": "string",
         "example": "tailscalekey",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -4285,6 +4543,12 @@
         "example": "LastDay",
         "optional": true,
         "note": "optional, defaults to LastHour"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": [
@@ -4371,6 +4635,12 @@
         "optional": true,
         "secret": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["routers", "services", "middleware"],
@@ -4475,6 +4745,12 @@
         "example": "scale",
         "optional": true,
         "note": "defaults to scale, must be set to 'core' if using enablePools with TrueNAS Core"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["load", "uptime", "alerts"],
@@ -4532,6 +4808,12 @@
         "example": "unifiapikey",
         "secret": true,
         "note": "required if using API key instead of username/password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["uptime", "wan", "lan", "lan_users", "lan_devices", "wlan", "wlan_users", "wlan_devices"],
@@ -4669,6 +4951,12 @@
         "kind": "string",
         "example": "uptimerobotapitoken",
         "secret": true
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["status", "uptime", "lastDown", "downDuration", "sitesUp", "sitesDown"],
@@ -4700,6 +4988,12 @@
         "example": "5",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["ok", "errored", "noRecent", "totalUsed"],
@@ -4867,6 +5161,12 @@
         "example": "2",
         "optional": true,
         "note": "optional"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["connected", "enabled", "disabled", "total"]
@@ -4902,6 +5202,12 @@
         "optional": true,
         "secret": true,
         "note": "optional, takes precedence over username/password"
+      },
+      {
+        "name": "extended",
+        "kind": "boolean",
+        "example": "true",
+        "optional": true
       }
     ],
     "fields": ["monitoring", "updates"]

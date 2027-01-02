@@ -80,6 +80,46 @@ describe("widgets/dispatcharr/proxy", () => {
     expect(res.body).toEqual(Buffer.from("data"));
   });
 
+  it("projects mapped channel/status requests to aggregate counts and never sends client records", async () => {
+    getServiceWidget.mockResolvedValue({
+      type: "dispatcharr",
+      url: "http://dispatcharr",
+      username: "u",
+      password: "p",
+    });
+    const raw = (value) => Buffer.from(JSON.stringify(value));
+    httpProxy
+      .mockResolvedValueOnce([200, "application/json", raw({ access: "secret" })])
+      .mockResolvedValueOnce([200, "application/json", raw([{ name: "PRIVATE_NAME", url: "PRIVATE_URL" }])])
+      .mockResolvedValueOnce([
+        200,
+        "application/json",
+        raw({
+          count: 1,
+          channels: [
+            {
+              channel_name: "PRIVATE_NAME",
+              clients: [{ ip: "PRIVATE_IP" }],
+              avg_bitrate_kbps: 1500,
+              url: "PRIVATE_URL",
+            },
+          ],
+        }),
+      ]);
+    const one = createMockRes();
+    await dispatcharrProxyHandler(
+      { query: { group: "g", service: "svc", endpoint: "api/channels/channels/", index: "0" } },
+      one,
+    );
+    expect(one.body).toEqual({ count: 1 });
+    const two = createMockRes();
+    await dispatcharrProxyHandler(
+      { query: { group: "g", service: "svc", endpoint: "proxy/ts/status", index: "0" } },
+      two,
+    );
+    expect(two.body).toEqual({ count: 1, clients: 1, bitrate: 1500000 });
+  });
+
   it("retries after a bad response by clearing cache and logging in again", async () => {
     cache.put("dispatcharrProxyHandler__token.svc", "old");
 

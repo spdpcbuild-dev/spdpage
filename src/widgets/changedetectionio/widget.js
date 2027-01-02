@@ -1,3 +1,4 @@
+import { watchCounts } from "spdpage/extended/knowledge-data";
 import credentialedProxyHandler from "utils/proxy/handlers/credentialed";
 
 const widget = {
@@ -8,6 +9,7 @@ const widget = {
     info: {
       method: "GET",
       endpoint: "watch",
+      map: watchCounts,
     },
   },
 };

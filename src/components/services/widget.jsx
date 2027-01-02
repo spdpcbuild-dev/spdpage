@@ -1,7 +1,11 @@
 import ErrorBoundary from "components/errorboundry";
 import { useTranslation } from "next-i18next/pages";
-import Extended, { hasExtended, plainWidget } from "spdpage/extended";
+import Extended, { plainWidget } from "spdpage/extended";
+import { MetricHistoryProvider } from "spdpage/extended/metric-context";
+import MetricHistory from "spdpage/extended/metric-view";
 
+import { hasSpecializedExtended, isExtended } from "spdpage/extended/kinds";
+import { hasMetricHistory, selectedMetrics } from "spdpage/extended/metric-history";
 import components from "widgets/components";
 
 export default function Widget({ widget, service }) {
@@ -11,10 +15,54 @@ export default function Widget({ widget, service }) {
 
   const fullService = { ...service, widget: plainWidget(widget) };
   if (ServiceWidget) {
+    if (
+      isExtended(widget) &&
+      hasMetricHistory(widget.type) &&
+      selectedMetrics(widget.type, widget.metricHistory, widget.method).length
+    ) {
+      // Reset readings when the configured target changes; chart toggles do not reset other series.
+      const identity = JSON.stringify([
+        widget.connectionRevision,
+        widget.type,
+        widget.service_group,
+        widget.service_name,
+        service.href,
+        widget.index,
+        widget.url,
+        widget.server,
+        widget.container,
+        widget.node,
+        widget.vmid,
+        widget.wan,
+        widget.env,
+        widget.environment,
+        widget.instance,
+        widget.category,
+        widget.tuner,
+        widget.site,
+        widget.version,
+        widget.volume,
+        widget.vehicleID,
+        widget.method,
+        widget.interval,
+        widget.uuid,
+      ]);
+      return (
+        <ErrorBoundary>
+          <MetricHistoryProvider key={identity} widget={widget}>
+            <ServiceWidget service={fullService} />
+            {hasSpecializedExtended(widget.type) && <Extended widget={widget} />}
+            <div className="gaming sp-extended">
+              <MetricHistory widget={widget} />
+            </div>
+          </MetricHistoryProvider>
+        </ErrorBoundary>
+      );
+    }
     return (
-      <ErrorBoundary>
+      <ErrorBoundary key={widget.connectionRevision}>
         <ServiceWidget service={fullService} />
-        {widget.extended && hasExtended(widget.type) && <Extended widget={widget} />}
+        {widget.extended && hasSpecializedExtended(widget.type) && <Extended widget={widget} />}
       </ErrorBoundary>
     );
   }

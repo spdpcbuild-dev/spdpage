@@ -9,7 +9,7 @@ export default function Component({ service }) {
   const { widget } = service;
 
   const { data, error } = useWidgetAPI(widget, "stats");
-  const { data: eventsData, error: eventsError } = useWidgetAPI(widget, "events");
+  const { data: eventsData, error: eventsError } = useWidgetAPI(widget, widget.enableRecentEvents ? "events" : "");
 
   if (error) {
     return <Container service={service} error={error} />;
@@ -19,7 +19,7 @@ export default function Component({ service }) {
     return <Container service={service} error={eventsError} />;
   }
 
-  if (!data || !eventsData) {
+  if (!data || (widget.enableRecentEvents && !eventsData)) {
     return (
       <Container service={service}>
         <Block label="frigate.cameras" />

@@ -37,6 +37,14 @@ export default function Component({ service }) {
 
   const totalBytes = pools.reduce((sum, p) => sum + (p.capacity ?? 0), 0);
   const usedBytes = pools.reduce((sum, p) => sum + (p.usage ?? 0), 0);
+  const complete = pools.every(
+    (p) =>
+      Number.isFinite(p.capacity) &&
+      p.capacity >= 0 &&
+      Number.isFinite(p.usage) &&
+      p.usage >= 0 &&
+      p.usage <= p.capacity,
+  );
   const availableBytes = Math.max(0, totalBytes - usedBytes);
 
   const status = pools.some((p) => p.status === "degraded") ? "degraded" : pools[0]?.status;
@@ -46,11 +54,22 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block field="unifi_drive.total" label="resources.total" value={t("common.bytes", { value: totalBytes })} />
-      <Block field="unifi_drive.used" label="resources.used" value={t("common.bytes", { value: usedBytes })} />
+      <Block
+        field="unifi_drive.total"
+        label="resources.total"
+        metricRaw={complete ? totalBytes : null}
+        value={t("common.bytes", { value: totalBytes })}
+      />
+      <Block
+        field="unifi_drive.used"
+        label="resources.used"
+        metricRaw={complete ? usedBytes : null}
+        value={t("common.bytes", { value: usedBytes })}
+      />
       <Block
         field="unifi_drive.available"
         label="resources.free"
+        metricRaw={complete ? availableBytes : null}
         value={t("common.bytes", { value: availableBytes })}
       />
       <Block field="unifi_drive.status" label="widget.status" value={statusValue} />

@@ -4,10 +4,15 @@ import path from "path";
 import Docker from "dockerode";
 
 import { privateFields } from "spdpage/discovery-private";
+import { knowledgeSelected, knowledgeTypes } from "spdpage/extended/knowledge-settings";
+import { hasMetricHistory, selectedMetrics } from "spdpage/extended/metric-history";
+import { opsTypes } from "spdpage/extended/ops-settings";
+import { hasQuoteDetails, quoteSelected } from "spdpage/extended/quote-settings";
 import checkAndCopyConfig, { CONF_DIR, getSettings, substituteEnvironmentVars } from "utils/config/config";
 import getDockerArguments from "utils/config/docker";
 import { getKubeConfig } from "utils/config/kubernetes";
 import * as shvl from "utils/config/shvl";
+import { widgetRevisions, widgetSnapshot } from "utils/config/widget-revision";
 import { loadYaml } from "utils/config/yaml";
 import kubernetes from "utils/kubernetes/export";
 import createLogger from "utils/logger";
@@ -280,7 +285,7 @@ export function cleanServiceGroups(groups) {
       if (typeof cleanedService.weight !== "number") {
         cleanedService.weight = 0;
       }
-      if (!cleanedService.widgets) cleanedService.widgets = [];
+      cleanedService.widgets = [...(cleanedService.widgets ?? [])];
       if (cleanedService.widget) {
         cleanedService.widgets.push(cleanedService.widget);
         delete cleanedService.widget;
@@ -332,11 +337,26 @@ export function cleanServiceGroups(groups) {
 
           // extended tiles of SPDpage
           extended,
+          metricHistory,
+          quoteDetails,
+          knowledgeDetails,
+          opsDetails,
+          opsLimit,
           showCount,
+          backupJobs,
+          backupStores,
+          backupHistory,
+          backupSizes,
+          backupDates,
+          backupStatus,
+          mediaDetails,
           showMovies,
           showSeries,
           showAlbums,
 
+          serverDetails,
+          serverSelection,
+          serverLimit,
           netdataHosts,
           netdataReadings,
           netdataCharts,
@@ -362,6 +382,56 @@ export function cleanServiceGroups(groups) {
           kumaCertificate,
           kumaTags,
           kumaUrl,
+
+          // Network extended widget options
+          networkTailDevice,
+          networkTailRoutes,
+          networkVpnStatus,
+          networkVpnLocation,
+          networkVpnPorts,
+          networkTunnelSummary,
+          networkTunnelConnections,
+          networkAlertSummary,
+          networkAlertScenarios,
+          networkNextdnsStatus,
+          networkNextdnsProtocols,
+          networkNextdnsTypes,
+          networkNextdnsEncryption,
+          networkNextdnsDnssec,
+          networkIdentityCounts,
+          networkOutposts,
+          networkDiscoveryCounts,
+          networkDiscoveryDown,
+          networkDiscoveryNew,
+          networkPangolinSites,
+          networkPangolinResources,
+          networkWgSummary,
+          networkWgPeers,
+          networkUnifiCounts,
+          networkUnifiDevices,
+          networkDnsSummary,
+          networkDnsTypes,
+          networkDnsHistory,
+          networkProxyOverview,
+          networkProxyHosts,
+          networkProxyServices,
+          networkCertificates,
+          networkDeviceSummary,
+          networkDeviceList,
+          networkNames,
+          networkPrivateRepos,
+          networkUpstreamAddresses,
+          networkRepos,
+          networkActivity,
+          networkUpstreams,
+          networkFiltering,
+          networkClients,
+          networkQueries,
+          networkResources,
+          networkInterfaces,
+          networkEntities,
+          networkEntityIds,
+          networkRowCount,
 
           // PeaNUT extended measurements
           peanutDetails,
@@ -536,6 +606,7 @@ export function cleanServiceGroups(groups) {
           service_name: service.name,
           service_group: serviceGroup.name,
           index,
+          ...widgetRevisions(widgetData, serviceGroup.name, service.name, index),
         };
 
         if (highlight) {
@@ -567,8 +638,72 @@ export function cleanServiceGroups(groups) {
         }
 
         if (extended !== undefined) widget.extended = String(extended) === "true";
-        if (showCount !== undefined && ["jellyfin", "emby", "immich", "photoprism", "speedtest"].includes(type))
+        if (opsTypes.includes(type)) {
+          if (typeof opsDetails === "string") widget.opsDetails = opsDetails;
+          if (opsLimit !== undefined) widget.opsLimit = opsLimit;
+        }
+        if (knowledgeTypes.includes(type) && typeof knowledgeDetails === "string")
+          widget.knowledgeDetails = knowledgeSelected(type, knowledgeDetails).join(",") || "none";
+        if (hasMetricHistory(type) && typeof metricHistory === "string")
+          widget.metricHistory = selectedMetrics(type, metricHistory, method).join(",") || "none";
+        if (hasQuoteDetails(type) && typeof quoteDetails === "string")
+          widget.quoteDetails = quoteSelected(type, quoteDetails).join(",") || "none";
+        if (
+          showCount !== undefined &&
+          [
+            "jellyfin",
+            "emby",
+            "immich",
+            "photoprism",
+            "speedtest",
+            "backrest",
+            "duplicati",
+            "kopia",
+            "urbackup",
+            "proxmoxbackupserver",
+            "bazarr",
+            "prowlarr",
+            "jackett",
+            "maintainerr",
+            "tautulli",
+            "kavita",
+            "audiobookshelf",
+            "navidrome",
+            "jellystat",
+            "komga",
+            "romm",
+          ].includes(type)
+        )
           widget.showCount = showCount;
+        if (["netmap", "checkmk", "beszel", "scrutiny", "truenas"].includes(type)) {
+          if (typeof serverDetails === "string") widget.serverDetails = serverDetails;
+          if (typeof serverSelection === "string") widget.serverSelection = serverSelection;
+          if (serverLimit !== undefined) widget.serverLimit = serverLimit;
+        }
+        if (["backrest", "duplicati", "kopia", "urbackup", "proxmoxbackupserver"].includes(type)) {
+          Object.entries({ backupJobs, backupStores, backupHistory, backupSizes, backupDates, backupStatus }).forEach(
+            ([name, value]) => {
+              if (value !== undefined) widget[name] = String(value) === "true";
+            },
+          );
+        }
+        if (
+          mediaDetails !== undefined &&
+          [
+            "bazarr",
+            "prowlarr",
+            "jackett",
+            "maintainerr",
+            "tautulli",
+            "kavita",
+            "audiobookshelf",
+            "navidrome",
+            "jellystat",
+            "komga",
+            "romm",
+          ].includes(type)
+        )
+          widget.mediaDetails = mediaDetails;
         if (type === "netdata") {
           if (typeof netdataHosts === "string") widget.netdataHosts = netdataHosts;
           if (typeof netdataReadings === "string") widget.netdataReadings = netdataReadings;
@@ -597,6 +732,85 @@ export function cleanServiceGroups(groups) {
             kumaCertificate,
             kumaTags,
             kumaUrl,
+          };
+          Object.entries(options).forEach(([name, value]) => {
+            if (value !== undefined) widget[name] = value;
+          });
+        }
+        if (
+          [
+            "gitea",
+            "caddy",
+            "adguard",
+            "mikrotik",
+            "homeassistant",
+            "pihole",
+            "technitium",
+            "traefik",
+            "npm",
+            "netbird",
+            "headscale",
+            "tailscale",
+            "gluetun",
+            "cloudflared",
+            "crowdsec",
+            "nextdns",
+            "authentik",
+            "netalertx",
+            "pangolin",
+            "wgeasy",
+            "unifi",
+          ].includes(type)
+        ) {
+          const options = {
+            networkTailDevice,
+            networkTailRoutes,
+            networkVpnStatus,
+            networkVpnLocation,
+            networkVpnPorts,
+            networkTunnelSummary,
+            networkTunnelConnections,
+            networkAlertSummary,
+            networkAlertScenarios,
+            networkNextdnsStatus,
+            networkNextdnsProtocols,
+            networkNextdnsTypes,
+            networkNextdnsEncryption,
+            networkNextdnsDnssec,
+            networkIdentityCounts,
+            networkOutposts,
+            networkDiscoveryCounts,
+            networkDiscoveryDown,
+            networkDiscoveryNew,
+            networkPangolinSites,
+            networkPangolinResources,
+            networkWgSummary,
+            networkWgPeers,
+            networkUnifiCounts,
+            networkUnifiDevices,
+            networkDnsSummary,
+            networkDnsTypes,
+            networkDnsHistory,
+            networkProxyOverview,
+            networkProxyHosts,
+            networkProxyServices,
+            networkCertificates,
+            networkDeviceSummary,
+            networkDeviceList,
+            networkNames,
+            networkPrivateRepos,
+            networkUpstreamAddresses,
+            networkRepos,
+            networkActivity,
+            networkUpstreams,
+            networkFiltering,
+            networkClients,
+            networkQueries,
+            networkResources,
+            networkInterfaces,
+            networkEntities,
+            networkEntityIds,
+            networkRowCount,
           };
           Object.entries(options).forEach(([name, value]) => {
             if (value !== undefined) widget[name] = value;
@@ -892,10 +1106,14 @@ export async function getServiceItem(group, service) {
 }
 
 export default async function getServiceWidget(group, service, index) {
+  const snapshot = widgetSnapshot(group, service, index);
+  if (snapshot !== undefined) return snapshot;
   const serviceItem = await getServiceItem(group, service);
   if (serviceItem) {
     const { widget, widgets } = serviceItem;
-    return index > -1 && widgets ? widgets[index] : widget;
+    // The cleaned dashboard appends a singular widget after any widgets array.
+    if (index > -1 && widgets) return widgets[index] ?? (Number(index) === widgets.length ? widget : undefined);
+    return widget;
   }
   return false;
 }

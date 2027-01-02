@@ -50,9 +50,21 @@ export default function Component({ service }) {
   return (
     <>
       <Container service={service}>
-        <Block label="truenas.load" value={t("common.number", { value: statusData.loadavg[0] })} />
-        <Block label="truenas.uptime" value={t("common.duration", { value: statusData.uptime_seconds })} />
-        <Block label="truenas.alerts" value={t("common.number", { value: alertData.pending })} />
+        <Block
+          label="truenas.load"
+          metricRaw={statusData.loadavg[0]}
+          value={t("common.number", { value: statusData.loadavg[0] })}
+        />
+        <Block
+          label="truenas.uptime"
+          metricRaw={statusData.uptime_seconds}
+          value={t("common.duration", { value: statusData.uptime_seconds })}
+        />
+        <Block
+          label="truenas.alerts"
+          metricRaw={alertData.pending}
+          value={t("common.number", { value: alertData.pending })}
+        />
       </Container>
       {showPools &&
         pools

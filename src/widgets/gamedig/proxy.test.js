@@ -31,8 +31,9 @@ describe("widgets/gamedig/proxy", () => {
       name: "Server",
       map: "de_dust2",
       numplayers: 3,
+      players: [{ name: "PRIVATE_PLAYER", raw: { ip: "PRIVATE_IP" } }],
       maxplayers: 10,
-      bots: [],
+      bots: [{ name: "PRIVATE_BOT" }],
       ping: 42,
     });
 
@@ -48,8 +49,10 @@ describe("widgets/gamedig/proxy", () => {
         name: "Server",
         players: 3,
         maxplayers: 10,
+        bots: 1,
       }),
     );
+    expect(JSON.stringify(res.body)).not.toContain("PRIVATE_");
   });
 
   it("returns online=false when query fails", async () => {

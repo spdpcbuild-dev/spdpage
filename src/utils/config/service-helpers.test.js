@@ -327,6 +327,10 @@ describe("utils/config/service-helpers", () => {
     expect(svc.weight).toBe(0);
     expect(svc.widgets).toHaveLength(4);
 
+    expect(
+      svc.widgets.every(({ configurationRevision, connectionRevision }) => configurationRevision && connectionRevision),
+    ).toBe(true);
+
     // The last widget is the appended `widget` entry; it should carry service metadata.
     const glancesWidget = svc.widgets[3];
     expect(glancesWidget.type).toBe("glances");
@@ -657,6 +661,7 @@ describe("utils/config/service-helpers", () => {
 
     expect(await mod.default("G", "S", -1)).toEqual({ id: "single" });
     expect(await mod.default("G", "S", "1")).toEqual({ id: "w1" });
+    expect(await mod.default("G", "S", "2")).toEqual({ id: "single" });
   });
 
   it("servicesFromDocker maps homepage labels to groups, filters instance-scoped labels, and parses widget version", async () => {
@@ -821,4 +826,144 @@ it("keeps PeaNUT detail and chart switches and compact fields when cleaning the 
     peanutDetails: "none",
     peanutCharts: "input.voltage,ups.load",
   });
+});
+
+it("keeps backup extended list switches and count but strips API credentials", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const groups = cleanServiceGroups([
+    {
+      name: "Group",
+      groups: [],
+      services: [
+        {
+          name: "PBS",
+          widget: {
+            type: "proxmoxbackupserver",
+            url: "https://pbs.local",
+            username: "reader",
+            password: "secret",
+            extended: true,
+            showCount: 7,
+            backupJobs: false,
+            backupSizes: true,
+          },
+        },
+      ],
+    },
+  ]);
+  const widget = groups[0].services[0].widgets[0];
+  expect(widget).toMatchObject({ extended: true, showCount: 7, backupJobs: false, backupSizes: true });
+  expect(JSON.stringify(widget)).not.toContain("secret");
+});
+
+it("keeps only audited metric history choices in the public dashboard payload", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Group",
+      groups: [],
+      services: [
+        {
+          name: "Router",
+          widget: {
+            type: "fritzbox",
+            extended: true,
+            fields: ["uptime"],
+            metricHistory: "fritzbox.down,fritzbox.externalIPAddress,SENSITIVE-EXAMPLE",
+          },
+        },
+        { name: "Disabled", widget: { type: "fritzbox", metricHistory: "none" } },
+        { name: "Unsupported", widget: { type: "customapi", metricHistory: "fritzbox.down" } },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0]).toMatchObject({
+    type: "fritzbox",
+    extended: true,
+    fields: ["uptime"],
+    metricHistory: "fritzbox.down",
+  });
+  expect(clean.services[1].widgets[0].metricHistory).toBe("none");
+  expect(clean.services[2].widgets[0].metricHistory).toBeUndefined();
+  expect(JSON.stringify(clean)).not.toContain("SENSITIVE-EXAMPLE");
+});
+
+it("cleans aggregate detail selections without leaking arbitrary fields or Homebox financial metrics", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Knowledge",
+      groups: [],
+      services: [
+        {
+          name: "Paperless",
+          widget: {
+            type: "paperlessngx",
+            extended: true,
+            knowledgeDetails: "tag_count,pdf,title,SECRET-ID",
+            metricHistory: "paperlessngx.inbox",
+          },
+        },
+        {
+          name: "Homebox",
+          widget: { type: "homebox", extended: true, metricHistory: "homebox.items,homebox.totalValue" },
+        },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0]).toMatchObject({
+    knowledgeDetails: "tag_count,pdf",
+    metricHistory: "paperlessngx.inbox",
+  });
+  expect(clean.services[1].widgets[0]).toMatchObject({ metricHistory: "homebox.items" });
+  expect(JSON.stringify(clean)).not.toContain("SECRET-ID");
+});
+
+it("exposes only whitelisted display details for configured quote widgets", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Quotes",
+      groups: [],
+      services: [
+        {
+          name: "Stock",
+          widget: { type: "stocks", extended: true, watchlist: ["AAPL"], quoteDetails: "high,NOT-A-DETAIL,change" },
+        },
+        { name: "Coin", widget: { type: "coinmarketcap", symbols: ["BTC"], quoteDetails: "none" } },
+        { name: "Other", widget: { type: "customapi", quoteDetails: "high" } },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0]).toMatchObject({ type: "stocks", extended: true, quoteDetails: "high,change" });
+  expect(clean.services[1].widgets[0].quoteDetails).toBe("none");
+  expect(clean.services[2].widgets[0].quoteDetails).toBeUndefined();
+  expect(JSON.stringify(clean)).not.toContain("NOT-A-DETAIL");
+});
+
+it("only keeps explicitly selected existing private chart metrics, never monetary or message fields", async () => {
+  const { cleanServiceGroups } = await import("./service-helpers");
+  const [clean] = cleanServiceGroups([
+    {
+      name: "Private",
+      groups: [],
+      services: [
+        {
+          name: "Portfolio",
+          widget: {
+            type: "ghostfolio",
+            extended: true,
+            metricHistory: "ghostfolio.net_worth,ghostfolio.gross_percent_today",
+          },
+        },
+        { name: "Subscriptions", widget: { type: "wallos", extended: true, metricHistory: "" } },
+        { name: "Fitness", widget: { type: "sparkyfitness", extended: true } },
+        { name: "Notifications", widget: { type: "ntfy", extended: true, metricHistory: "ntfy.message" } },
+      ],
+    },
+  ]);
+  expect(clean.services[0].widgets[0].metricHistory).toBe("ghostfolio.gross_percent_today");
+  expect(clean.services[1].widgets[0].metricHistory).toBe("none");
+  expect(clean.services[2].widgets[0].metricHistory).toBeUndefined();
+  expect(clean.services[3].widgets[0].metricHistory).toBeUndefined();
 });

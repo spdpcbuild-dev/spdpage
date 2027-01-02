@@ -47,7 +47,20 @@ describe("widgets/xteve/proxy", () => {
 
     httpProxy
       .mockResolvedValueOnce([200, "application/json", Buffer.from(JSON.stringify({ status: true, token: "tok" }))])
-      .mockResolvedValueOnce([200, "application/json", Buffer.from("status-data")]);
+      .mockResolvedValueOnce([
+        200,
+        "application/json",
+        Buffer.from(
+          JSON.stringify({
+            status: true,
+            "streams.all": 21,
+            "streams.active": 2,
+            "streams.xepg": 2,
+            token: "PRIVATE_TOKEN",
+            "url.m3u": "http://private",
+          }),
+        ),
+      ]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();
@@ -63,7 +76,8 @@ describe("widgets/xteve/proxy", () => {
     });
     expect(JSON.parse(httpProxy.mock.calls[1][1].body)).toEqual({ cmd: "status", token: "tok" });
     expect(res.statusCode).toBe(200);
-    expect(res.body).toEqual(Buffer.from("status-data"));
+    expect(res.body).toEqual({ "streams.all": 21, "streams.active": 2, "streams.xepg": 2 });
+    expect(JSON.stringify(res.body)).not.toMatch(/PRIVATE_TOKEN|http:\/\/private/);
   });
 
   it("returns 401 when authentication fails", async () => {
@@ -87,7 +101,20 @@ describe("widgets/xteve/proxy", () => {
 
   it("skips login when credentials are not provided", async () => {
     getServiceWidget.mockResolvedValue({ type: "xteve", url: "http://xteve" });
-    httpProxy.mockResolvedValueOnce([200, "application/json", Buffer.from("status-data")]);
+    httpProxy.mockResolvedValueOnce([
+      200,
+      "application/json",
+      Buffer.from(
+        JSON.stringify({
+          status: true,
+          "streams.all": 21,
+          "streams.active": 2,
+          "streams.xepg": 2,
+          token: "PRIVATE_TOKEN",
+          "url.m3u": "http://private",
+        }),
+      ),
+    ]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();

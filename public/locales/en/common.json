@@ -188,8 +188,8 @@
         "uptime": "Uptime",
         "maxDown": "Max. Down",
         "maxUp": "Max. Up",
-        "down": "Down",
-        "up": "Up",
+        "down": "Download",
+        "up": "Upload",
         "received": "Received",
         "sent": "Sent",
         "externalIPAddress": "Ext. IP",
@@ -727,8 +727,8 @@
     "opnsense": {
         "cpu": "CPU Load",
         "memory": "Active Memory",
-        "wanUpload": "WAN Upload",
-        "wanDownload": "WAN Download"
+        "wanUpload": "WAN sent (total)",
+        "wanDownload": "WAN received (total)"
     },
     "moonraker": {
         "printer_state": "Printer State",
@@ -797,6 +797,8 @@
         "volumeAvailable": "Available"
     },
     "dispatcharr": {
+        "clients": "Clients",
+        "aggregateBitrate": "Aggregate stream bitrate",
         "channels": "Channels",
         "streams": "Streams"
     },
@@ -1014,7 +1016,7 @@
         "domains": "Domains",
         "mailboxes": "Mailboxes",
         "mails": "Mails",
-        "storage": "Storage",
+        "storage": "Disk usage",
         "aliases": "Aliases",
         "quarantined": "Quarantined"
     },

@@ -267,6 +267,32 @@
 .gaming ul[data-fill][style*="--sp-columns"] {
   grid-template-columns: repeat(var(--sp-columns), minmax(0, 1fr));
 }
+/* Non-chart Glances has absolute-positioned compact values. Contain them
+ * above the detail panel instead of anchoring to the bottom of the full card. */
+.service-card:has(> .sp-extended) > .sp-glances-container:not(.chart) {
+  position: relative;
+  min-height: 64px;
+}
+/* Shared extended rows can contain several localized status/date/value labels.
+ * Let both columns wrap instead of squeezing the name to zero width. */
+.gaming ul[data-extended-rows] > li > .gaming-words {
+  flex: 1 1 42%;
+  min-width: 0;
+}
+.gaming ul[data-extended-rows] > li > .gaming-words > :is(b, small) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gaming ul[data-extended-rows] > li > small {
+  flex: 0 1 54%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+.service-card > .gaming > [data-extended-rows]:not([data-measured]) {
+  max-height: none;
+}
 /* The picture of a row is as high as the row */
 .sp-picture {
   position: relative;
@@ -540,6 +566,7 @@
 .sp-netdata-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: start;
   gap: 6px;
 }
 .sp-netdata-chart {
@@ -708,4 +735,32 @@
   white-space: pre-wrap;
   margin: 4px 0;
   font-size: 12px;
+}
+
+/* Monitoring rows can contain several independently chosen readings. Never
+ * hide the later ones behind an ellipsis. */
+.sp-server-readings .gaming-words > small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Additional aggregate blocks use the normal centered service-block style in an even responsive grid. */
+.sp-knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 0.35rem;
+}
+.sp-knowledge-grid > .service-block {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sp-netdata-legend li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 0;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
 }

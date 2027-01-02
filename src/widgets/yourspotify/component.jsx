@@ -47,7 +47,7 @@ export default function Component({ service }) {
     return <Container service={service} error={songsError ?? timeError ?? artistsError} />;
   }
 
-  if (isNaN(songsListened) || isNaN(timeListened) || isNaN(artistsListened)) {
+  if (songsListened === undefined || timeListened === undefined || artistsListened === undefined) {
     return (
       <Container service={service}>
         <Block label="yourspotify.songs" />
@@ -59,18 +59,31 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="yourspotify.songs" value={t("common.number", { value: songsListened })} />
+      <Block
+        label="yourspotify.songs"
+        value={Number.isFinite(songsListened) ? t("common.number", { value: songsListened }) : null}
+        metricRaw={songsListened ?? null}
+      />
 
       <Block
         label="yourspotify.time"
-        value={t(
-          timeListened > 0 ? "common.duration" : "common.number", // Display 0 if duration is 0
-          {
-            value: timeListened / 1000,
-          },
-        )}
+        value={
+          Number.isFinite(timeListened)
+            ? t(
+                timeListened > 0 ? "common.duration" : "common.number", // Display 0 if duration is 0
+                {
+                  value: timeListened / 1000,
+                },
+              )
+            : null
+        }
+        metricRaw={Number.isFinite(timeListened) ? timeListened / 1000 : null}
       />
-      <Block label="yourspotify.artists" value={t("common.number", { value: artistsListened })} />
+      <Block
+        label="yourspotify.artists"
+        value={Number.isFinite(artistsListened) ? t("common.number", { value: artistsListened }) : null}
+        metricRaw={artistsListened ?? null}
+      />
     </Container>
   );
 }

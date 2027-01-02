@@ -21,11 +21,32 @@ import { request, useAppearance } from "../context";
 import { displayOrder, useEditor } from "../editor-context";
 import { depthOf, upFrom } from "../editor-levels";
 import { countOf, isOff, MOST, speedtestCount } from "../extended/amounts";
+import { backupCount, backupEnabled, backupLabel, backupOptions, backupTypes } from "../extended/backup-settings";
 import { hasCount, hasExtended, hasLists, hasPhotos, isExtended, plexCounts } from "../extended/kinds";
+import {
+  knowledgeChange,
+  knowledgeFields,
+  knowledgeLabel,
+  knowledgeSelected,
+  knowledgeTypes,
+} from "../extended/knowledge-settings";
 import { kumaEnabled, kumaHistoryCount, kumaOptions, kumaSwitches } from "../extended/kuma-settings";
+import { mediaExtraOptions, selectedMediaDetails } from "../extended/media-extra-settings";
+import {
+  hasMetricHistory,
+  metricOptions,
+  metricPrivacyHint,
+  metricRequiresOptIn,
+  selectedMetrics,
+  selectMetric,
+} from "../extended/metric-history";
+import { metricLabel } from "../extended/metric-view";
 import { netdataText } from "../extended/netdata";
 import NetdataEditor from "../extended/netdata-editor";
 import { trafficUnit, trafficUnits } from "../extended/netdata-units";
+import { networkCount, networkEnabled, networkOptions, networkSections } from "../extended/network-settings";
+import OpsEditor from "../extended/ops-editor";
+import { opsOptions, opsTypes } from "../extended/ops-settings";
 import { chartIds, peanutChartCopy, peanutChartSelection, selectedPeanutCharts } from "../extended/peanut-charts";
 import {
   peanutCopy,
@@ -35,6 +56,9 @@ import {
   peanutLabel,
   selectedPeanutFields,
 } from "../extended/peanut-fields";
+import { hasQuoteDetails, quoteChange, quoteFields, quoteLabel, quoteSelected } from "../extended/quote-settings";
+import ServerEditor from "../extended/server-editor";
+import { serverFields, serverOptions } from "../extended/server-fields";
 import { headerForms, optionName, say } from "../forms";
 import { gameIcons } from "../game-icons";
 import { applications } from "../glyphs";
@@ -549,14 +573,22 @@ function WidgetFields({ widget, onChange, identity }) {
   const added = integrations[widget.type];
   const own = [
     "extended",
+    ...(knowledgeTypes.includes(widget.type) ? ["knowledgeDetails"] : []),
+    ...(opsTypes.includes(widget.type) ? opsOptions : []),
+    ...(hasMetricHistory(widget.type) ? ["metricHistory"] : []),
+    ...(hasQuoteDetails(widget.type) ? ["quoteDetails"] : []),
     "showCount",
+    "mediaDetails",
     ...plexCounts,
     "downloadsBy",
+    ...(serverFields[widget.type] ? serverOptions : []),
     ...(widget.type === "netdata"
       ? ["netdataHosts", "netdataReadings", "netdataCharts", "netdataPeriod", "netdataTrafficUnit", "netdataAgents"]
       : []),
     ...(widget.type === "uptimekuma" ? kumaOptions : []),
+    ...(backupTypes.includes(widget.type) ? backupOptions : []),
     ...(widget.type === "peanut" ? ["peanutDetails", "peanutCharts"] : []),
+    ...networkOptions(widget.type),
     ...(widget.type === "dozzle" ? ["authMode"] : []),
   ]; // these have their place below
   const names = (known?.options ?? []).filter(({ name, kind }) => kind !== "yaml" && !own.includes(name));
@@ -707,6 +739,71 @@ function WidgetFields({ widget, onChange, identity }) {
       {more && (
         <section className="sp-widget-details" aria-label={text("look_additional")}>
           <h4>{text("look_additional")}</h4>
+          {knowledgeTypes.includes(widget.type) && (
+            <fieldset>
+              <legend>{knowledgeLabel("heading", text.language)}</legend>
+              <div className="sp-checks">
+                {knowledgeFields[widget.type].map((key) => (
+                  <Toggle
+                    key={key}
+                    checked={knowledgeSelected(widget.type, widget.values.knowledgeDetails).includes(key)}
+                    onChange={(enabled) =>
+                      set(
+                        "knowledgeDetails",
+                        knowledgeChange(widget.type, widget.values.knowledgeDetails, key, enabled),
+                      )
+                    }
+                  >
+                    {knowledgeLabel(key, text.language)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {hasQuoteDetails(widget.type) && (
+            <fieldset>
+              <legend>{quoteLabel("heading", text.language)}</legend>
+              <p className="sp-hint">{quoteLabel("hint", text.language)}</p>
+              <div className="sp-checks">
+                {Object.keys(quoteFields[widget.type]).map((id) => (
+                  <Toggle
+                    key={id}
+                    checked={quoteSelected(widget.type, widget.values.quoteDetails).includes(id)}
+                    onChange={(enabled) =>
+                      set("quoteDetails", quoteChange(widget.type, widget.values.quoteDetails, id, enabled))
+                    }
+                  >
+                    {quoteLabel(id, text.language)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {hasMetricHistory(widget.type) && (
+            <fieldset>
+              <legend>{text("metricHistory")}</legend>
+              <p className="sp-hint">{text("metricHistoryHint")}</p>
+              {metricRequiresOptIn(widget.type) && <p className="sp-hint">{metricPrivacyHint(text.language)}</p>}
+              <div className="sp-checks">
+                {metricOptions(widget.type, widget.values.method).map((id) => (
+                  <Toggle
+                    key={id}
+                    checked={selectedMetrics(widget.type, widget.values.metricHistory, widget.values.method).includes(
+                      id,
+                    )}
+                    onChange={(next) =>
+                      set(
+                        "metricHistory",
+                        selectMetric(widget.type, widget.values.metricHistory, id, next, widget.values.method),
+                      )
+                    }
+                  >
+                    {metricLabel(t, id)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {widget.type === "qbittorrent" && (
             <Select
               label={text("downloadsBy")}
@@ -749,6 +846,36 @@ function WidgetFields({ widget, onChange, identity }) {
               </div>
             </fieldset>
           )}
+          {networkSections[widget.type] && (
+            <fieldset>
+              <legend>{text("networkSettings")}</legend>
+              <Select
+                label={text("networkRowCount")}
+                value={String(networkCount(widget.values))}
+                options={Array.from({ length: 20 }, (_, i) => [String(i + 1), String(i + 1)])}
+                onChange={(next) => set("networkRowCount", next)}
+              />
+              {widget.type === "homeassistant" && (
+                <Field
+                  label={text("networkEntityIds")}
+                  help={text("networkEntityHelp")}
+                  value={widget.values.networkEntityIds ?? ""}
+                  onChange={(next) => set("networkEntityIds", next)}
+                />
+              )}
+              <div className="sp-checks">
+                {networkSections[widget.type].map((name) => (
+                  <Toggle
+                    key={name}
+                    checked={networkEnabled(widget.values, name)}
+                    onChange={(next) => set(name, String(next))}
+                  >
+                    {text(name)}
+                  </Toggle>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {widget.type === "speedtest" && (
             <Select
               label={text("countSpeedtests")}
@@ -757,6 +884,65 @@ function WidgetFields({ widget, onChange, identity }) {
               options={Array.from({ length: MOST }, (_, i) => [String(i + 1), String(i + 1)])}
               onChange={(next) => set("showCount", next)}
             />
+          )}
+          {backupTypes.includes(widget.type) && (
+            <fieldset>
+              <legend>{backupLabel("options", text.language)}</legend>
+              <Select
+                label={text("countRecent")}
+                value={String(backupCount(widget.values))}
+                options={Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)])}
+                onChange={(next) => set("showCount", next)}
+              />
+              <div className="sp-checks">
+                {backupOptions
+                  .filter((name) => {
+                    if (["backupHistory", "backupStores"].includes(name))
+                      return ["backrest", "proxmoxbackupserver"].includes(widget.type);
+                    if (name === "backupJobs") return widget.type !== "proxmoxbackupserver";
+                    return true;
+                  })
+                  .map((name) => (
+                    <Toggle
+                      key={name}
+                      checked={backupEnabled(widget.values, name)}
+                      onChange={(next) => set(name, String(next))}
+                    >
+                      {backupLabel(name, text.language)}
+                    </Toggle>
+                  ))}
+              </div>
+            </fieldset>
+          )}
+          {mediaExtraOptions[widget.type] && (
+            <fieldset>
+              <legend>{text("ext_mediaDetails")}</legend>
+              {widget.type !== "kavita" && (
+                <Select
+                  label={text("ext_mediaCount")}
+                  value={String(countOf(widget.values, MOST) ?? 5)}
+                  options={Array.from({ length: MOST }, (_, i) => [String(i + 1), String(i + 1)])}
+                  onChange={(next) => set("showCount", next)}
+                />
+              )}
+              {mediaExtraOptions[widget.type].map((name) => {
+                const selected = selectedMediaDetails({ ...widget.values, type: widget.type });
+                return (
+                  <Toggle
+                    key={name}
+                    checked={selected.includes(name)}
+                    onChange={(next) =>
+                      set(
+                        "mediaDetails",
+                        (next ? [...selected, name] : selected.filter((item) => item !== name)).join(",") || "none",
+                      )
+                    }
+                  >
+                    {name.startsWith("ext_") ? text(name) : t(name)}
+                  </Toggle>
+                );
+              })}
+            </fieldset>
           )}
           {hasCount(widget.type) && (
             <Select
@@ -829,6 +1015,10 @@ function WidgetFields({ widget, onChange, identity }) {
               </div>
             </fieldset>
           )}
+          {opsTypes.includes(widget.type) && <OpsEditor type={widget.type} values={widget.values} set={set} />}
+          {serverFields[widget.type] && (
+            <ServerEditor identity={identity} type={widget.type} values={widget.values} set={set} />
+          )}
           {widget.type === "netdata" && <NetdataEditor identity={identity} values={widget.values} set={set} />}
         </section>
       )}
@@ -875,7 +1065,10 @@ function EntryForm({ kind, groupLabel, fields }) {
       .split(" › ")
       .at(-1);
   const identity =
-    entry?.widget?.type === "netdata" && entry.widget.values.url === widget.values.url && originalGroup
+    entry?.widget?.type === widget.type &&
+    (widget.type === "netdata" || serverFields[widget.type]) &&
+    entry.widget.values.url === widget.values.url &&
+    originalGroup
       ? { service_group: originalGroup, service_name: entry.name, index: 0 }
       : null;
 

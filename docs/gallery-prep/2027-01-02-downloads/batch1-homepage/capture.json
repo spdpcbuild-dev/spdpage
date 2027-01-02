@@ -1,0 +1,530 @@
+{
+  "captures": [
+    {
+      "file": "nzbget-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NZBGet\n\nFixture data\n\n10 MB/s\nRATE\n2.2 GB\nREMAINING\n3.57 GB\nDOWNLOADED",
+      "chart_points": 0
+    },
+    {
+      "file": "pyload-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pyLoad\n\nFixture data\n\n4 MB/s\nSPEED\n3\nACTIVE\n6\nQUEUE\n21\nTOTAL",
+      "chart_points": 0
+    },
+    {
+      "file": "transmission-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Transmission\n\nFixture data\n\n1\nLEECH\n6 MB/s\nDOWNLOAD\n1\nSEED\n1 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "deluge-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Deluge\n\nFixture data\n\n1\nLEECH\n9 MB/s\nDOWNLOAD\n1\nSEED\n1 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "flood-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Flood\n\nFixture data\n\n1\nLEECH\n7 MB/s\nDOWNLOAD\n1\nSEED\n1 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "qui-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Qui\n\nFixture data\n\n2 / 4\nLEECH\n10.0 MiB/s\nDOWNLOAD\n5 / 8\nSEED\n976.6 kiB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "tdarr-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tdarr\n\nFixture data\n\n13\nQUEUE\n65\nPROCESSED\n1\nERRORED\n18.4 GB\nSAVED",
+      "chart_points": 0
+    },
+    {
+      "file": "jdownloader-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "JDownloader\n\nFixture data\n\n6\nQUEUE\n6.29 GB\nSIZE\n3.06 GB\nREMAINING\n5 MB/s\nSPEED",
+      "chart_points": 0
+    },
+    {
+      "file": "nzbget-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NZBGet\n\nFixture data\n\n10 MB/s\nRATE\n2.2 GB\nREMAINING\n3.57 GB\nDOWNLOADED",
+      "chart_points": 0
+    },
+    {
+      "file": "pyload-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pyLoad\n\nFixture data\n\n4 MB/s\nSPEED\n3\nACTIVE\n6\nQUEUE\n21\nTOTAL",
+      "chart_points": 0
+    },
+    {
+      "file": "transmission-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Transmission\n\nFixture data\n\n1\nLEECH\n6 MB/s\nDOWNLOAD\n1\nSEED\n1 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "deluge-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Deluge\n\nFixture data\n\n1\nLEECH\n9 MB/s\nDOWNLOAD\n1\nSEED\n1 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "flood-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Flood\n\nFixture data\n\n1\nLEECH\n7 MB/s\nDOWNLOAD\n1\nSEED\n1 MB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "qui-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Qui\n\nFixture data\n\n2 / 4\nLEECH\n10.0 MiB/s\nDOWNLOAD\n5 / 8\nSEED\n976.6 kiB/s\nUPLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "tdarr-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tdarr\n\nFixture data\n\n13\nQUEUE\n65\nPROCESSED\n1\nERRORED\n18.4 GB\nSAVED",
+      "chart_points": 0
+    },
+    {
+      "file": "jdownloader-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "JDownloader\n\nFixture data\n\n6\nQUEUE\n6.29 GB\nSIZE\n3.06 GB\nREMAINING\n5 MB/s\nSPEED",
+      "chart_points": 0
+    },
+    {
+      "file": "nzbget-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NZBGet\n\nDane testowe\n\n10 MB/s\nSZYBKOŚĆ\n2,2 GB\nPOZOSTAŁO\n3,57 GB\nPOBRANO",
+      "chart_points": 0
+    },
+    {
+      "file": "pyload-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pyLoad\n\nDane testowe\n\n4 MB/s\nPRĘDKOŚĆ\n3\nAKTYWNE\n6\nW KOLEJCE\n21\nRAZEM",
+      "chart_points": 0
+    },
+    {
+      "file": "transmission-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Transmission\n\nDane testowe\n\n1\nLEECH\n6 MB/s\nPOBIERANIE\n1\nSEED\n1 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "deluge-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Deluge\n\nDane testowe\n\n1\nLEECH\n9 MB/s\nPOBIERANIE\n1\nSEED\n1 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "flood-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Flood\n\nDane testowe\n\n1\nLEECH\n7 MB/s\nPOBIERANIE\n1\nSEED\n1 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "qui-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Qui\n\nDane testowe\n\n2 / 4\nLEECH\n10,0 MiB/s\nPOBIERANIE\n5 / 8\nSEED\n976,6 kiB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "tdarr-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tdarr\n\nDane testowe\n\n13\nW KOLEJCE\n65\nPRZETWORZONE\n1\nBŁĘDNE\n18,4 GB\nZAPISANE",
+      "chart_points": 0
+    },
+    {
+      "file": "jdownloader-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "JDownloader\n\nDane testowe\n\n6\nW KOLEJCE\n6,29 GB\nROZMIAR\n3,06 GB\nPOZOSTAŁO\n5 MB/s\nPRĘDKOŚĆ",
+      "chart_points": 0
+    },
+    {
+      "file": "nzbget-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "NZBGet\n\nDane testowe\n\n10 MB/s\nSZYBKOŚĆ\n2,2 GB\nPOZOSTAŁO\n3,57 GB\nPOBRANO",
+      "chart_points": 0
+    },
+    {
+      "file": "pyload-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pyLoad\n\nDane testowe\n\n4 MB/s\nPRĘDKOŚĆ\n3\nAKTYWNE\n6\nW KOLEJCE\n21\nRAZEM",
+      "chart_points": 0
+    },
+    {
+      "file": "transmission-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Transmission\n\nDane testowe\n\n1\nLEECH\n6 MB/s\nPOBIERANIE\n1\nSEED\n1 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "deluge-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Deluge\n\nDane testowe\n\n1\nLEECH\n9 MB/s\nPOBIERANIE\n1\nSEED\n1 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "flood-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Flood\n\nDane testowe\n\n1\nLEECH\n7 MB/s\nPOBIERANIE\n1\nSEED\n1 MB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "qui-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Qui\n\nDane testowe\n\n2 / 4\nLEECH\n10,0 MiB/s\nPOBIERANIE\n5 / 8\nSEED\n976,6 kiB/s\nWYSYŁANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "tdarr-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Tdarr\n\nDane testowe\n\n13\nW KOLEJCE\n65\nPRZETWORZONE\n1\nBŁĘDNE\n18,4 GB\nZAPISANE",
+      "chart_points": 0
+    },
+    {
+      "file": "jdownloader-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "JDownloader\n\nDane testowe\n\n6\nW KOLEJCE\n6,29 GB\nROZMIAR\n3,06 GB\nPOZOSTAŁO\n5 MB/s\nPRĘDKOŚĆ",
+      "chart_points": 0
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "pyLoad",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Deluge",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Flood",
+      "torrents"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "JDownloader",
+      "unified"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "NZBGet",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Qui",
+      "torrentsAll"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tdarr",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Transmission",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "pyLoad",
+      "status"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": true,
+  "compact": false,
+  "catalogue": "downloads-fixtures.json",
+  "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0"
+}

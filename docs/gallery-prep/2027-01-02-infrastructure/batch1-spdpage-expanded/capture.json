@@ -1,0 +1,1346 @@
+{
+  "captures": [
+    {
+      "file": "diskstation-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Synology DiskStation\n\nFixture data · session observations\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n2 TiB\n2 TiB – 2 TiB\n8:00:00 AM – 8:01:00 AM\nCPU\n21%\n21% – 48%\n8:00:00 AM – 8:01:00 AM\nMEM\n56%\n54% – 59%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "QNAP\n\nFixture data · session observations\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Usage\n22%\n18% – 31%\n8:00:00 AM – 8:01:00 AM\nMEM Usage\n51.42%\n49.95% – 53.61%\n8:00:00 AM – 8:01:00 AM\nSystem Temp\n39°C\n38°C – 40°C\n8:00:00 AM – 8:01:00 AM\nPool Usage\n52.55%\n52.5% – 52.55%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Gatus\n\nFixture data · session observations\n\n4\nSites Up\n0\nSites Down\n75%\nUptime\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUptime\n75%\n75% – 91.7%\n8:00:00 AM – 8:01:00 AM\nSites Up\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nSites Down\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Healthchecks\n\nFixture data · session observations\n\n10\nUp\n0\nDown\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUp\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nDown\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Arcane\n\nFixture data · session observations\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n22\n19 – 22\n8:00:00 AM – 8:01:00 AM\nStopped\n0\n0 – 3\n8:00:00 AM – 8:01:00 AM\nImage Updates\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "File Browser\n\nFixture data · session observations\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n582 GB\n582 GB – 584 GB\n8:00:00 AM – 8:01:00 AM\nUsed\n418 GB\n416 GB – 418 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "TP-Link Omada\n\nFixture data · session observations\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive devices\n28\n24 – 31\n8:00:00 AM – 8:01:00 AM\nAlerts\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "evcc\n\nFixture data · session observations\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nProduction\n3,200 W\n2,200 W – 3,200 W\n8:00:00 AM – 8:01:00 AM\nGrid\n900 W\n800 W – 1,000 W\n8:00:00 AM – 8:01:00 AM\nConsumption\n1,300 W\n1,000 W – 1,300 W\n8:00:00 AM – 8:01:00 AM\nCharger\n2,800 W\n2,000 W – 2,800 W\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "diskstation-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Synology DiskStation\n\nFixture data · session observations\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n2 TiB\n2 TiB – 2 TiB\n8:00:00 AM – 8:01:00 AM\nCPU\n21%\n21% – 48%\n8:00:00 AM – 8:01:00 AM\nMEM\n56%\n54% – 59%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "QNAP\n\nFixture data · session observations\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Usage\n22%\n18% – 31%\n8:00:00 AM – 8:01:00 AM\nMEM Usage\n51.42%\n49.95% – 53.61%\n8:00:00 AM – 8:01:00 AM\nSystem Temp\n39°C\n38°C – 40°C\n8:00:00 AM – 8:01:00 AM\nPool Usage\n52.55%\n52.5% – 52.55%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Gatus\n\nFixture data · session observations\n\n4\nSites Up\n0\nSites Down\n75%\nUptime\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUptime\n75%\n75% – 91.7%\n8:00:00 AM – 8:01:00 AM\nSites Up\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nSites Down\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Healthchecks\n\nFixture data · session observations\n\n10\nUp\n0\nDown\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUp\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nDown\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Arcane\n\nFixture data · session observations\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n22\n19 – 22\n8:00:00 AM – 8:01:00 AM\nStopped\n0\n0 – 3\n8:00:00 AM – 8:01:00 AM\nImage Updates\n1\n1 – 4\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "File Browser\n\nFixture data · session observations\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nAvailable\n582 GB\n582 GB – 584 GB\n8:00:00 AM – 8:01:00 AM\nUsed\n418 GB\n416 GB – 418 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "TP-Link Omada\n\nFixture data · session observations\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive devices\n28\n24 – 31\n8:00:00 AM – 8:01:00 AM\nAlerts\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "evcc\n\nFixture data · session observations\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nProduction\n3,200 W\n2,200 W – 3,200 W\n8:00:00 AM – 8:01:00 AM\nGrid\n900 W\n800 W – 1,000 W\n8:00:00 AM – 8:01:00 AM\nConsumption\n1,300 W\n1,000 W – 1,300 W\n8:00:00 AM – 8:01:00 AM\nCharger\n2,800 W\n2,000 W – 2,800 W\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "diskstation-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Synology DiskStation\n\nDane testowe · obserwacje sesji\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n2 TiB\n2 TiB – 2 TiB\n08:00:00 – 08:01:00\nProcesor\n21%\n21% – 48%\n08:00:00 – 08:01:00\nRAM\n56%\n54% – 59%\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "QNAP\n\nDane testowe · obserwacje sesji\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżycie CPU\n22%\n18% – 31%\n08:00:00 – 08:01:00\nUżycie pamięci\n51,42%\n49,95% – 53,61%\n08:00:00 – 08:01:00\nTemperatura systemu\n39°C\n38°C – 40°C\n08:00:00 – 08:01:00\nWykorzystanie puli\n52,55%\n52,5% – 52,55%\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Gatus\n\nDane testowe · obserwacje sesji\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCzas działania\n75%\n75% – 91,7%\n08:00:00 – 08:01:00\nDziałające strony\n4\n2 – 4\n08:00:00 – 08:01:00\nNiedziałające strony\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Healthchecks\n\nDane testowe · obserwacje sesji\n\n10\nDziała\n0\nNie działa\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n10\n8 – 10\n08:00:00 – 08:01:00\nNie działa\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Arcane\n\nDane testowe · obserwacje sesji\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n22\n19 – 22\n08:00:00 – 08:01:00\nZatrzymane\n0\n0 – 3\n08:00:00 – 08:01:00\nAktualizacje obrazów\n1\n1 – 4\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "File Browser\n\nDane testowe · obserwacje sesji\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n582 GB\n582 GB – 584 GB\n08:00:00 – 08:01:00\nUżyte\n418 GB\n416 GB – 418 GB\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "TP-Link Omada\n\nDane testowe · obserwacje sesji\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne urządzenia\n28\n24 – 31\n08:00:00 – 08:01:00\nAlarmy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "evcc\n\nDane testowe · obserwacje sesji\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProdukcja\n3200 W\n2200 W – 3200 W\n08:00:00 – 08:01:00\nSiatka\n900 W\n800 W – 1000 W\n08:00:00 – 08:01:00\nZużycie\n1300 W\n1000 W – 1300 W\n08:00:00 – 08:01:00\nŁadowarka\n2800 W\n2000 W – 2800 W\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "diskstation-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Synology DiskStation\n\nDane testowe · obserwacje sesji\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n2 TiB\n2 TiB – 2 TiB\n08:00:00 – 08:01:00\nProcesor\n21%\n21% – 48%\n08:00:00 – 08:01:00\nRAM\n56%\n54% – 59%\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "QNAP\n\nDane testowe · obserwacje sesji\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżycie CPU\n22%\n18% – 31%\n08:00:00 – 08:01:00\nUżycie pamięci\n51,42%\n49,95% – 53,61%\n08:00:00 – 08:01:00\nTemperatura systemu\n39°C\n38°C – 40°C\n08:00:00 – 08:01:00\nWykorzystanie puli\n52,55%\n52,5% – 52,55%\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Gatus\n\nDane testowe · obserwacje sesji\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCzas działania\n75%\n75% – 91,7%\n08:00:00 – 08:01:00\nDziałające strony\n4\n2 – 4\n08:00:00 – 08:01:00\nNiedziałające strony\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Healthchecks\n\nDane testowe · obserwacje sesji\n\n10\nDziała\n0\nNie działa\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n10\n8 – 10\n08:00:00 – 08:01:00\nNie działa\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Arcane\n\nDane testowe · obserwacje sesji\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziała\n22\n19 – 22\n08:00:00 – 08:01:00\nZatrzymane\n0\n0 – 3\n08:00:00 – 08:01:00\nAktualizacje obrazów\n1\n1 – 4\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "File Browser\n\nDane testowe · obserwacje sesji\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDostępne\n582 GB\n582 GB – 584 GB\n08:00:00 – 08:01:00\nUżyte\n418 GB\n416 GB – 418 GB\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "TP-Link Omada\n\nDane testowe · obserwacje sesji\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne urządzenia\n28\n24 – 31\n08:00:00 – 08:01:00\nAlarmy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "evcc\n\nDane testowe · obserwacje sesji\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProdukcja\n3200 W\n2200 W – 3200 W\n08:00:00 – 08:01:00\nSiatka\n900 W\n800 W – 1000 W\n08:00:00 – 08:01:00\nZużycie\n1300 W\n1000 W – 1300 W\n08:00:00 – 08:01:00\nŁadowarka\n2800 W\n2000 W – 2800 W\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      0,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "evcc",
+      "state"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "evcc",
+      "state"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "evcc",
+      "state"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "evcc",
+      "state"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "evcc",
+      "state"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "evcc",
+      "state"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": false,
+  "catalogue": "infrastructure-fixtures.json",
+  "source": "ca06add4e9f20592236a35c6c212a84ec821c254"
+}

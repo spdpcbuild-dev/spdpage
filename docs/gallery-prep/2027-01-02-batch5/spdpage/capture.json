@@ -1,0 +1,451 @@
+{
+  "captures": [
+    {
+      "file": "caddy-en-dark.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests\nReverse proxy backends\nBackend 1\nActive requests: 15 · Remembered failures: 0\nBackend 2\nActive requests: 8 · Remembered failures: 2\nBackend 3\nActive requests: 3 · Remembered failures: 0",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "plex-en-dark.webp",
+      "size": [
+        664,
+        531
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nD\nDemo nature series\nDemo viewer B · paused\n12 min\nRecently added films\nS\nSample documentary\n4 hours ago\nRecently added series\nS\nSample series\n3 hours ago\nRecently added albums\nD\nDemo album\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "jellyfin-en-dark.webp",
+      "size": [
+        664,
+        521
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nRecently added films\nS\nSample documentary\n4 hours ago\nRecently added series\nS\nSample series\n3 hours ago\nRecently added albums\nD\nDemo album\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "immich-en-dark.webp",
+      "size": [
+        664,
+        276
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage\nOn this day\n2024",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "photoprism-en-dark.webp",
+      "size": [
+        664,
+        335
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries\nFrom your photos\n2024",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 8,
+      "row_checks": 0
+    },
+    {
+      "file": "nextcloud-en-dark.webp",
+      "size": [
+        664,
+        426
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates\nComing up\nDemo team meeting\ntoday · 1:00 PM\nJan 1\nDemo review\ntomorrow · 1:00 PM\nJan 2\nLatest changes in files\nDemo notes.md\n4 hours ago\nDemo report.pdf\n3 hours ago",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 11,
+      "row_checks": 4
+    },
+    {
+      "file": "netmap-en-dark.webp",
+      "size": [
+        664,
+        636
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency\nDevices\nDemo router\nIP address: 192.0.2.10 · Type: router · Site: Demo site · Group: Infrastructure · Health: Healthy · Expected state: Online · Latency (24h average): 1.8 ms · Uptime (24h): 100% · Uptime (7d): 99.8% · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 1.1 ms / 2 ms / – / 1.8 ms\nOnline\nDemo server\nIP address: 192.0.2.20 · Health: Warning · Expected state: Online · Uptime (24h): 95% · Uptime (7d): 99% · Last check: 1/1/2027, 8:00:00 AM · Down since: 1/1/2027, 8:00:00 AM\nOffline\nDemo workstation\nIP address: 192.0.2.30\nPaused",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 6,
+      "row_checks": 3
+    },
+    {
+      "file": "homeassistant-en-dark.webp",
+      "size": [
+        664,
+        257
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On\nSelected entity states\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 4
+    },
+    {
+      "file": "caddy-en-light.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Caddy\n\nFixture data\n\n3\nUpstreams\n26\nCurrent requests\n2\nFailed requests\nReverse proxy backends\nBackend 1\nActive requests: 15 · Remembered failures: 0\nBackend 2\nActive requests: 8 · Remembered failures: 2\nBackend 3\nActive requests: 3 · Remembered failures: 0",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "plex-en-light.webp",
+      "size": [
+        664,
+        531
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nD\nDemo nature series\nDemo viewer B · paused\n12 min\nRecently added films\nS\nSample documentary\n4 hours ago\nRecently added series\nS\nSample series\n3 hours ago\nRecently added albums\nD\nDemo album\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "jellyfin-en-light.webp",
+      "size": [
+        664,
+        521
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nRecently added films\nS\nSample documentary\n4 hours ago\nRecently added series\nS\nSample series\n3 hours ago\nRecently added albums\nD\nDemo album\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "immich-en-light.webp",
+      "size": [
+        664,
+        276
+      ],
+      "text": "Immich\n\nFixture data\n\n2\nUsers\n18,420\nPhotos\n420\nVideos\n153.7 GiB\nStorage\nOn this day\n2024",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "photoprism-en-light.webp",
+      "size": [
+        664,
+        335
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries\nFrom your photos\n2024",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 8,
+      "row_checks": 0
+    },
+    {
+      "file": "nextcloud-en-light.webp",
+      "size": [
+        664,
+        426
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates\nComing up\nDemo team meeting\ntoday · 1:00 PM\nJan 1\nDemo review\ntomorrow · 1:00 PM\nJan 2\nLatest changes in files\nDemo notes.md\n4 hours ago\nDemo report.pdf\n3 hours ago",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 11,
+      "row_checks": 4
+    },
+    {
+      "file": "netmap-en-light.webp",
+      "size": [
+        664,
+        636
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency\nDevices\nDemo router\nIP address: 192.0.2.10 · Type: router · Site: Demo site · Group: Infrastructure · Health: Healthy · Expected state: Online · Latency (24h average): 1.8 ms · Uptime (24h): 100% · Uptime (7d): 99.8% · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 1.1 ms / 2 ms / – / 1.8 ms\nOnline\nDemo server\nIP address: 192.0.2.20 · Health: Warning · Expected state: Online · Uptime (24h): 95% · Uptime (7d): 99% · Last check: 1/1/2027, 8:00:00 AM · Down since: 1/1/2027, 8:00:00 AM\nOffline\nDemo workstation\nIP address: 192.0.2.30\nPaused",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 6,
+      "row_checks": 3
+    },
+    {
+      "file": "homeassistant-en-light.webp",
+      "size": [
+        664,
+        257
+      ],
+      "text": "Home Assistant\n\nFixture data\n\n1 / 2\nPeople Home\n2 / 4\nLights On\n1 / 3\nSwitches On\nSelected entity states\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 4
+    },
+    {
+      "file": "caddy-pl-dark.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania\nSerwery zaplecza proxy\nSerwer zaplecza 1\nAktywne żądania: 15 · Zapamiętane błędy: 0\nSerwer zaplecza 2\nAktywne żądania: 8 · Zapamiętane błędy: 2\nSerwer zaplecza 3\nAktywne żądania: 3 · Zapamiętane błędy: 0",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "plex-pl-dark.webp",
+      "size": [
+        664,
+        531
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nD\nDemo nature series\nDemo viewer B · pauza\n12 min\nOstatnio dodane filmy\nS\nSample documentary\n4 godziny temu\nOstatnio dodane seriale\nS\nSample series\n3 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "jellyfin-pl-dark.webp",
+      "size": [
+        664,
+        521
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nOstatnio dodane filmy\nS\nSample documentary\n4 godziny temu\nOstatnio dodane seriale\nS\nSample series\n3 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "immich-pl-dark.webp",
+      "size": [
+        664,
+        276
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć\nTego dnia\n2024",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "photoprism-pl-dark.webp",
+      "size": [
+        664,
+        335
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje\nZ Twoich zdjęć\n2024",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 8,
+      "row_checks": 0
+    },
+    {
+      "file": "nextcloud-pl-dark.webp",
+      "size": [
+        664,
+        426
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji\nNajbliższe wydarzenia\nDemo team meeting\ndzisiaj · 13:00\n1 sty\nDemo review\njutro · 13:00\n2 sty\nOstatnie zmiany w plikach\nDemo notes.md\n4 godziny temu\nDemo report.pdf\n3 godziny temu",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 11,
+      "row_checks": 4
+    },
+    {
+      "file": "netmap-pl-dark.webp",
+      "size": [
+        664,
+        670
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie\nUrządzenia\nDemo router\nAdres IP: 192.0.2.10 · Typ: router · Lokalizacja: Demo site · Grupa: Infrastructure · Kondycja: Prawidłowy · Oczekiwany stan: Dostępny · Opóźnienie (średnia 24h): 1,8 ms · Dostępność (24h): 100% · Dostępność (7 dni): 99,8% · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 1,1 ms / 2 ms / – / 1,8 ms\nDostępny\nDemo server\nAdres IP: 192.0.2.20 · Kondycja: Ostrzeżenie · Oczekiwany stan: Dostępny · Dostępność (24h): 95% · Dostępność (7 dni): 99% · Ostatni pomiar: 1.01.2027, 08:00:00 · Niedostępny od: 1.01.2027, 08:00:00\nNiedostępny\nDemo workstation\nAdres IP: 192.0.2.30\nWstrzymany",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 6,
+      "row_checks": 3
+    },
+    {
+      "file": "homeassistant-pl-dark.webp",
+      "size": [
+        664,
+        257
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone\nStany wybranych encji\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 3,
+      "row_checks": 4
+    },
+    {
+      "file": "caddy-pl-light.webp",
+      "size": [
+        664,
+        263
+      ],
+      "text": "Caddy\n\nDane testowe\n\n3\nSerwery docelowe\n26\nAktualne zapytania\n2\nNieudane zapytania\nSerwery zaplecza proxy\nSerwer zaplecza 1\nAktywne żądania: 15 · Zapamiętane błędy: 0\nSerwer zaplecza 2\nAktywne żądania: 8 · Zapamiętane błędy: 2\nSerwer zaplecza 3\nAktywne żądania: 3 · Zapamiętane błędy: 0",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 3
+    },
+    {
+      "file": "plex-pl-light.webp",
+      "size": [
+        664,
+        531
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nD\nDemo nature series\nDemo viewer B · pauza\n12 min\nOstatnio dodane filmy\nS\nSample documentary\n4 godziny temu\nOstatnio dodane seriale\nS\nSample series\n3 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 5
+    },
+    {
+      "file": "jellyfin-pl-light.webp",
+      "size": [
+        664,
+        521
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nOstatnio dodane filmy\nS\nSample documentary\n4 godziny temu\nOstatnio dodane seriale\nS\nSample series\n3 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 4
+    },
+    {
+      "file": "immich-pl-light.webp",
+      "size": [
+        664,
+        276
+      ],
+      "text": "Immich\n\nDane testowe\n\n2\nUżytkownicy\n18 420\nZdjęcia\n420\nFilmy\n153,7 GiB\nPamięć\nTego dnia\n2024",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "photoprism-pl-light.webp",
+      "size": [
+        664,
+        335
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje\nZ Twoich zdjęć\n2024",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 8,
+      "row_checks": 0
+    },
+    {
+      "file": "nextcloud-pl-light.webp",
+      "size": [
+        664,
+        426
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji\nNajbliższe wydarzenia\nDemo team meeting\ndzisiaj · 13:00\n1 sty\nDemo review\njutro · 13:00\n2 sty\nOstatnie zmiany w plikach\nDemo notes.md\n4 godziny temu\nDemo report.pdf\n3 godziny temu",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 11,
+      "row_checks": 4
+    },
+    {
+      "file": "netmap-pl-light.webp",
+      "size": [
+        664,
+        670
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie\nUrządzenia\nDemo router\nAdres IP: 192.0.2.10 · Typ: router · Lokalizacja: Demo site · Grupa: Infrastructure · Kondycja: Prawidłowy · Oczekiwany stan: Dostępny · Opóźnienie (średnia 24h): 1,8 ms · Dostępność (24h): 100% · Dostępność (7 dni): 99,8% · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 1,1 ms / 2 ms / – / 1,8 ms\nDostępny\nDemo server\nAdres IP: 192.0.2.20 · Kondycja: Ostrzeżenie · Oczekiwany stan: Dostępny · Dostępność (24h): 95% · Dostępność (7 dni): 99% · Ostatni pomiar: 1.01.2027, 08:00:00 · Niedostępny od: 1.01.2027, 08:00:00\nNiedostępny\nDemo workstation\nAdres IP: 192.0.2.30\nWstrzymany",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 6,
+      "row_checks": 3
+    },
+    {
+      "file": "homeassistant-pl-light.webp",
+      "size": [
+        664,
+        257
+      ],
+      "text": "Home Assistant\n\nDane testowe\n\n1 / 2\nDom ludzi\n2 / 4\nŚwiatła włączone\n1 / 3\nPrzełączniki włączone\nStany wybranych encji\nDemo temperature\n21.5 °C\nDemo humidity\n47 %\nDemo lamp\non\nDemo socket\noff",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 3,
+      "row_checks": 4
+    }
+  ],
+  "routes": [
+    [
+      "Caddy",
+      "extended"
+    ],
+    [
+      "Caddy",
+      "upstreams"
+    ],
+    [
+      "Home Assistant",
+      ""
+    ],
+    [
+      "Home Assistant",
+      "extended"
+    ],
+    [
+      "Immich",
+      "extended"
+    ],
+    [
+      "Immich",
+      "image/demo-photo.jpg"
+    ],
+    [
+      "Immich",
+      "statistics_v2"
+    ],
+    [
+      "Immich",
+      "version_v2"
+    ],
+    [
+      "Jellyfin",
+      "Count"
+    ],
+    [
+      "Jellyfin",
+      "extended"
+    ],
+    [
+      "NetMap",
+      "devices"
+    ],
+    [
+      "NetMap",
+      "summary"
+    ],
+    [
+      "Nextcloud",
+      "extended"
+    ],
+    [
+      "Nextcloud",
+      "serverinfo"
+    ],
+    [
+      "Nextcloud",
+      "updates"
+    ],
+    [
+      "PhotoPrism",
+      ""
+    ],
+    [
+      "PhotoPrism",
+      "extended"
+    ],
+    [
+      "PhotoPrism",
+      "image/demo-photo.jpg"
+    ],
+    [
+      "Plex",
+      "extended"
+    ],
+    [
+      "Plex",
+      "unified"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "5",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "3380f5bb6c1a0da0631d7805e71f5197d9d9424e"
+}

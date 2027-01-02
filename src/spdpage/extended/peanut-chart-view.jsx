@@ -1,10 +1,13 @@
+import useClock from "../clock";
+
 import { peanutChartCopy, peanutChartSeries } from "./peanut-charts";
 import { peanutFieldById, peanutLabel } from "./peanut-fields";
 
 export default function PeanutCharts({ samples, charts, language, interval }) {
+  const hours = useClock();
   if (!charts.length) return null;
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
-  const time = new Intl.DateTimeFormat(language, { timeStyle: "short" });
+  const time = new Intl.DateTimeFormat(language, { timeStyle: interval < 60_000 ? "medium" : "short", ...hours });
   return (
     <section className="sp-peanut-charts">
       <h4>{peanutLabel(peanutChartCopy.title, language)}</h4>

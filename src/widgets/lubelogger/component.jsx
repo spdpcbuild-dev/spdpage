@@ -2,6 +2,7 @@ import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 
+import { count } from "spdpage/extended/knowledge-data";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 export default function Component({ service }) {
@@ -33,6 +34,16 @@ export default function Component({ service }) {
   );
   const totalServiceRecords = vehicleInfo.reduce((acc, val) => acc + val.serviceRecordCount, 0);
 
+  const serviceReading = vehicleInfo.every((row) => count(row.serviceRecordCount) !== null)
+    ? count(totalServiceRecords)
+    : null;
+  const reminderReading = vehicleInfo.every((row) =>
+    ["veryUrgentReminderCount", "urgentReminderCount", "notUrgentReminderCount"].every(
+      (key) => count(row[key]) !== null,
+    ),
+  )
+    ? count(totalReminders)
+    : null;
   if (vehicleID) {
     if (vehicleInfo.length === 0) {
       error = { message: t("ui.vehicleNotFound") };
@@ -48,8 +59,8 @@ export default function Component({ service }) {
           label="lubelogger.vehicle"
           value={`${vehicleInfo[0].vehicleData.year} ${vehicleInfo[0].vehicleData.model}`}
         />
-        <Block label="lubelogger.serviceRecords" value={totalServiceRecords} />
-        <Block label="lubelogger.reminders" value={totalReminders} />
+        <Block label="lubelogger.serviceRecords" metricRaw={serviceReading} value={totalServiceRecords} />
+        <Block label="lubelogger.reminders" metricRaw={reminderReading} value={totalReminders} />
         <Block label="lubelogger.nextReminder" value={nextReminder} />
       </Container>
     );
@@ -57,9 +68,9 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="lubelogger.vehicles" value={vehicleInfo.length} />
-      <Block label="lubelogger.serviceRecords" value={totalServiceRecords} />
-      <Block label="lubelogger.reminders" value={totalReminders} />
+      <Block label="lubelogger.vehicles" metricRaw={count(vehicleInfo.length)} value={vehicleInfo.length} />
+      <Block label="lubelogger.serviceRecords" metricRaw={serviceReading} value={totalServiceRecords} />
+      <Block label="lubelogger.reminders" metricRaw={reminderReading} value={totalReminders} />
     </Container>
   );
 }

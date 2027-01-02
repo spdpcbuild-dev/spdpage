@@ -15,7 +15,7 @@ export default function Component({ service }) {
     return <Container service={service} error={statsError} />;
   }
 
-  if (!statsData) {
+  if (!statsData?.stats) {
     return (
       <Container service={service}>
         <Block label="mastodon.user_count" />
@@ -27,9 +27,31 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="mastodon.user_count" value={t("common.number", { value: statsData.stats.user_count })} />
-      <Block label="mastodon.status_count" value={t("common.number", { value: statsData.stats.status_count })} />
-      <Block label="mastodon.domain_count" value={t("common.number", { value: statsData.stats.domain_count })} />
+      <Block
+        label="mastodon.user_count"
+        value={
+          Number.isFinite(statsData.stats.user_count) ? t("common.number", { value: statsData.stats.user_count }) : null
+        }
+        metricRaw={statsData.stats.user_count ?? null}
+      />
+      <Block
+        label="mastodon.status_count"
+        value={
+          Number.isFinite(statsData.stats.status_count)
+            ? t("common.number", { value: statsData.stats.status_count })
+            : null
+        }
+        metricRaw={statsData.stats.status_count ?? null}
+      />
+      <Block
+        label="mastodon.domain_count"
+        value={
+          Number.isFinite(statsData.stats.domain_count)
+            ? t("common.number", { value: statsData.stats.domain_count })
+            : null
+        }
+        metricRaw={statsData.stats.domain_count ?? null}
+      />
     </Container>
   );
 }

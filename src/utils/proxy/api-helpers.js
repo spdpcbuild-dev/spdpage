@@ -34,6 +34,7 @@ export function getURLSearchParams(widget, endpoint) {
     service: widget.service_name,
     index: widget.index,
   });
+  if (widget.configurationRevision) params.append("revision", widget.configurationRevision);
   if (endpoint) {
     params.append("endpoint", endpoint);
   }

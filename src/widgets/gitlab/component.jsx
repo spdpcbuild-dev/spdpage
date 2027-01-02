@@ -27,10 +27,38 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="gitlab.groups" value={t("common.number", { value: gitlabCounts.groups_count })} />
-      <Block label="gitlab.issues" value={t("common.number", { value: gitlabCounts.issues_count })} />
-      <Block label="gitlab.merges" value={t("common.number", { value: gitlabCounts.merge_requests_count })} />
-      <Block label="gitlab.projects" value={t("common.number", { value: gitlabCounts.projects_count })} />
+      <Block
+        label="gitlab.groups"
+        value={
+          Number.isFinite(gitlabCounts.groups_count) ? t("common.number", { value: gitlabCounts.groups_count }) : null
+        }
+        metricRaw={gitlabCounts.groups_count ?? null}
+      />
+      <Block
+        label="gitlab.issues"
+        value={
+          Number.isFinite(gitlabCounts.issues_count) ? t("common.number", { value: gitlabCounts.issues_count }) : null
+        }
+        metricRaw={gitlabCounts.issues_count ?? null}
+      />
+      <Block
+        label="gitlab.merges"
+        value={
+          Number.isFinite(gitlabCounts.merge_requests_count)
+            ? t("common.number", { value: gitlabCounts.merge_requests_count })
+            : null
+        }
+        metricRaw={gitlabCounts.merge_requests_count ?? null}
+      />
+      <Block
+        label="gitlab.projects"
+        value={
+          Number.isFinite(gitlabCounts.projects_count)
+            ? t("common.number", { value: gitlabCounts.projects_count })
+            : null
+        }
+        metricRaw={gitlabCounts.projects_count ?? null}
+      />
     </Container>
   );
 }

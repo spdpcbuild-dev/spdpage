@@ -1,0 +1,1094 @@
+{
+  "captures": [
+    {
+      "file": "homebox-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Homebox\n\nFixture data · session observations\n\n27\nItems\n6\nLocations\n8\nLabels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nItems\n27\n23 – 27\n8:00:00 AM – 8:01:00 AM\nLocations\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "mealie-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Mealie\n\nFixture data · session observations\n\n42\nRecipes\n2\nUsers\n7\nCategories\n12\nTags\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n42\n36 – 42\n8:00:00 AM – 8:01:00 AM\nCategories\n7\n5 – 7\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "paperlessngx-en-dark.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Paperless-ngx\n\nFixture data · session observations\n\n4\nInbox\n226\nTotal\nAggregate details\n14\nTags\n5\nDocument types\n176\nPDF documents\n42\nImage documents\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nInbox\n4\n4 – 8\n8:00:00 AM – 8:01:00 AM\nTotal\n226\n220 – 226\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "plantit-en-dark.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Plant-it\n\nFixture data · session observations\n\n32\nEvents\n14\nPlants\n17\nPhotos\n8\nSpecies\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlants\n14\n12 – 14\n8:00:00 AM – 8:01:00 AM\nEvents\n32\n28 – 32\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "changedetectionio-en-dark.webp",
+      "size": [
+        664,
+        455
+      ],
+      "text": "Changedetection.io\n\nFixture data · session observations\n\n4\nDiffs Detected\n12\nTotal Observed\nAggregate details\n11\nActive watches\n1\nPaused watches\n0\nWatches with errors\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDiffs Detected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTotal Observed\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "freshrss-en-dark.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "FreshRSS\n\nFixture data · session observations\n\n38\nUnread\n13\nSubscriptions\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n38\n38 – 52\n8:00:00 AM – 8:01:00 AM\nSubscriptions\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "miniflux-en-dark.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Miniflux\n\nFixture data · session observations\n\n12\nUnread\n118\nRead\nAggregate details\n4\nFeeds with unread entries\n9\nFeeds reporting counters\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n12\n12 – 18\n8:00:00 AM – 8:01:00 AM\nRead\n118\n112 – 118\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "tandoor-en-dark.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Tandoor\n\nFixture data · session observations\n\n2\nUsers\n28\nRecipes\n12\nKeywords\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n28\n24 – 28\n8:00:00 AM – 8:01:00 AM\nKeywords\n12\n10 – 12\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "homebox-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Homebox\n\nFixture data · session observations\n\n27\nItems\n6\nLocations\n8\nLabels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nItems\n27\n23 – 27\n8:00:00 AM – 8:01:00 AM\nLocations\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "mealie-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Mealie\n\nFixture data · session observations\n\n42\nRecipes\n2\nUsers\n7\nCategories\n12\nTags\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n42\n36 – 42\n8:00:00 AM – 8:01:00 AM\nCategories\n7\n5 – 7\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "paperlessngx-en-light.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Paperless-ngx\n\nFixture data · session observations\n\n4\nInbox\n226\nTotal\nAggregate details\n14\nTags\n5\nDocument types\n176\nPDF documents\n42\nImage documents\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nInbox\n4\n4 – 8\n8:00:00 AM – 8:01:00 AM\nTotal\n226\n220 – 226\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "plantit-en-light.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Plant-it\n\nFixture data · session observations\n\n32\nEvents\n14\nPlants\n17\nPhotos\n8\nSpecies\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlants\n14\n12 – 14\n8:00:00 AM – 8:01:00 AM\nEvents\n32\n28 – 32\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "changedetectionio-en-light.webp",
+      "size": [
+        664,
+        455
+      ],
+      "text": "Changedetection.io\n\nFixture data · session observations\n\n4\nDiffs Detected\n12\nTotal Observed\nAggregate details\n11\nActive watches\n1\nPaused watches\n0\nWatches with errors\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDiffs Detected\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTotal Observed\n12\n8 – 12\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "freshrss-en-light.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "FreshRSS\n\nFixture data · session observations\n\n38\nUnread\n13\nSubscriptions\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n38\n38 – 52\n8:00:00 AM – 8:01:00 AM\nSubscriptions\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "miniflux-en-light.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Miniflux\n\nFixture data · session observations\n\n12\nUnread\n118\nRead\nAggregate details\n4\nFeeds with unread entries\n9\nFeeds reporting counters\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n12\n12 – 18\n8:00:00 AM – 8:01:00 AM\nRead\n118\n112 – 118\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "tandoor-en-light.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Tandoor\n\nFixture data · session observations\n\n2\nUsers\n28\nRecipes\n12\nKeywords\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n28\n24 – 28\n8:00:00 AM – 8:01:00 AM\nKeywords\n12\n10 – 12\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "homebox-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Homebox\n\nDane testowe · obserwacje sesji\n\n27\nElementy\n6\nLokalizacje\n8\nEtykiety\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nElementy\n27\n23 – 27\n08:00:00 – 08:01:00\nLokalizacje\n6\n4 – 6\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "mealie-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Mealie\n\nDane testowe · obserwacje sesji\n\n42\nPrzepisy\n2\nUżytkownicy\n7\nKategorie\n12\nTagi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n42\n36 – 42\n08:00:00 – 08:01:00\nKategorie\n7\n5 – 7\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "paperlessngx-pl-dark.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Paperless-ngx\n\nDane testowe · obserwacje sesji\n\n4\nSkrzynka odbiorcza\n226\nRazem\nSzczegóły zbiorcze\n14\nTagi\n5\nTypy dokumentów\n176\nDokumenty PDF\n42\nDokumenty graficzne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSkrzynka odbiorcza\n4\n4 – 8\n08:00:00 – 08:01:00\nRazem\n226\n220 – 226\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "plantit-pl-dark.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Plant-it\n\nDane testowe · obserwacje sesji\n\n32\nWydarzenia\n14\nRośliny\n17\nZdjęcia\n8\nGatunki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nRośliny\n14\n12 – 14\n08:00:00 – 08:01:00\nWydarzenia\n32\n28 – 32\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "changedetectionio-pl-dark.webp",
+      "size": [
+        664,
+        455
+      ],
+      "text": "Changedetection.io\n\nDane testowe · obserwacje sesji\n\n4\nWykrytych różnic\n12\nŁącznie obserwowanych\nSzczegóły zbiorcze\n11\nAktywne obserwacje\n1\nWstrzymane obserwacje\n0\nObserwacje z błędami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWykrytych różnic\n4\n2 – 4\n08:00:00 – 08:01:00\nŁącznie obserwowanych\n12\n8 – 12\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "freshrss-pl-dark.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "FreshRSS\n\nDane testowe · obserwacje sesji\n\n38\nNieprzeczytane\n13\nSubskrypcje\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n38\n38 – 52\n08:00:00 – 08:01:00\nSubskrypcje\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "miniflux-pl-dark.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Miniflux\n\nDane testowe · obserwacje sesji\n\n12\nNieprzeczytane\n118\nPrzeczytane\nSzczegóły zbiorcze\n4\nKanały z nieprzeczytanymi wpisami\n9\nKanały z licznikami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n12\n12 – 18\n08:00:00 – 08:01:00\nPrzeczytane\n118\n112 – 118\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "tandoor-pl-dark.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Tandoor\n\nDane testowe · obserwacje sesji\n\n2\nUżytkownicy\n28\nPrzepisy\n12\nSłowa kluczowe\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n28\n24 – 28\n08:00:00 – 08:01:00\nSłowa kluczowe\n12\n10 – 12\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "homebox-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Homebox\n\nDane testowe · obserwacje sesji\n\n27\nElementy\n6\nLokalizacje\n8\nEtykiety\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nElementy\n27\n23 – 27\n08:00:00 – 08:01:00\nLokalizacje\n6\n4 – 6\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "mealie-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Mealie\n\nDane testowe · obserwacje sesji\n\n42\nPrzepisy\n2\nUżytkownicy\n7\nKategorie\n12\nTagi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n42\n36 – 42\n08:00:00 – 08:01:00\nKategorie\n7\n5 – 7\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "paperlessngx-pl-light.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Paperless-ngx\n\nDane testowe · obserwacje sesji\n\n4\nSkrzynka odbiorcza\n226\nRazem\nSzczegóły zbiorcze\n14\nTagi\n5\nTypy dokumentów\n176\nDokumenty PDF\n42\nDokumenty graficzne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSkrzynka odbiorcza\n4\n4 – 8\n08:00:00 – 08:01:00\nRazem\n226\n220 – 226\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "plantit-pl-light.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Plant-it\n\nDane testowe · obserwacje sesji\n\n32\nWydarzenia\n14\nRośliny\n17\nZdjęcia\n8\nGatunki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nRośliny\n14\n12 – 14\n08:00:00 – 08:01:00\nWydarzenia\n32\n28 – 32\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "changedetectionio-pl-light.webp",
+      "size": [
+        664,
+        455
+      ],
+      "text": "Changedetection.io\n\nDane testowe · obserwacje sesji\n\n4\nWykrytych różnic\n12\nŁącznie obserwowanych\nSzczegóły zbiorcze\n11\nAktywne obserwacje\n1\nWstrzymane obserwacje\n0\nObserwacje z błędami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWykrytych różnic\n4\n2 – 4\n08:00:00 – 08:01:00\nŁącznie obserwowanych\n12\n8 – 12\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "freshrss-pl-light.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "FreshRSS\n\nDane testowe · obserwacje sesji\n\n38\nNieprzeczytane\n13\nSubskrypcje\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n38\n38 – 52\n08:00:00 – 08:01:00\nSubskrypcje\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "miniflux-pl-light.webp",
+      "size": [
+        664,
+        456
+      ],
+      "text": "Miniflux\n\nDane testowe · obserwacje sesji\n\n12\nNieprzeczytane\n118\nPrzeczytane\nSzczegóły zbiorcze\n4\nKanały z nieprzeczytanymi wpisami\n9\nKanały z licznikami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n12\n12 – 18\n08:00:00 – 08:01:00\nPrzeczytane\n118\n112 – 118\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 2
+    },
+    {
+      "file": "tandoor-pl-light.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Tandoor\n\nDane testowe · obserwacje sesji\n\n2\nUżytkownicy\n28\nPrzepisy\n12\nSłowa kluczowe\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n28\n24 – 28\n08:00:00 – 08:01:00\nSłowa kluczowe\n12\n10 – 12\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      0,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Tandoor",
+      "space"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Changedetection.io",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "FreshRSS",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Homebox",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tandoor",
+      "keyword"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tandoor",
+      "space"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": false,
+  "catalogue": "knowledge-fixtures.json",
+  "source": "364179a921b99ea4fa2154ae4f3434187de2c760"
+}

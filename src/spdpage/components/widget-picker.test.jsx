@@ -94,15 +94,17 @@ describe("widget catalogue", () => {
   });
   it("documents each actual category and count in both languages", () => {
     for (const suffix of ["", ".pl"]) {
-      const doc = readFileSync(`docs/recommended-stack${suffix}.md`, "utf8");
-      for (const ids of Object.values(groups)) {
-        const titles = ids.map((type) => widgetOptions[type].title);
-        expect(
-          doc
-            .split("\n")
-            .some((line) => line.includes(`| ${ids.length} |`) && titles.every((title) => line.includes(title))),
-        ).toBe(true);
+      const doc = readFileSync(`docs/widget-catalogue${suffix}.md`, "utf8");
+      for (const [category, ids] of Object.entries(groups)) {
+        const section = doc.split(`<!--category-id:${category}-->`)[1].split("\n## ")[0];
+        const rows = [...section.matchAll(/<!--widget-id:([^>]+)-->/g)].map((match) => match[1]);
+        expect(rows.sort()).toEqual([...ids].sort());
+        for (const type of ids) {
+          expect(section).toContain(`| ${widgetOptions[type].title} <!--widget-id:${type}-->`);
+        }
       }
+      const recommendations = readFileSync(`docs/recommended-stack${suffix}.md`, "utf8");
+      expect(recommendations).not.toContain("<!--category-id:");
     }
   });
   it("does not reset widget options while browsing the actual shortcut editor", () => {

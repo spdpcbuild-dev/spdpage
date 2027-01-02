@@ -2,6 +2,7 @@ import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
 
+import { count } from "spdpage/extended/knowledge-data";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
 export default function Component({ service }) {
@@ -26,10 +27,26 @@ export default function Component({ service }) {
   }
   return (
     <Container service={service}>
-      <Block label="mealie.recipes" value={t("common.number", { value: data.totalRecipes })} />
-      <Block label="mealie.users" value={t("common.number", { value: data.totalUsers })} />
-      <Block label="mealie.categories" value={t("common.number", { value: data.totalCategories })} />
-      <Block label="mealie.tags" value={t("common.number", { value: data.totalTags })} />
+      <Block
+        label="mealie.recipes"
+        metricRaw={count(data.totalRecipes)}
+        value={t("common.number", { value: data.totalRecipes })}
+      />
+      <Block
+        label="mealie.users"
+        metricRaw={count(data.totalUsers)}
+        value={t("common.number", { value: data.totalUsers })}
+      />
+      <Block
+        label="mealie.categories"
+        metricRaw={count(data.totalCategories)}
+        value={t("common.number", { value: data.totalCategories })}
+      />
+      <Block
+        label="mealie.tags"
+        metricRaw={count(data.totalTags)}
+        value={t("common.number", { value: data.totalTags })}
+      />
     </Container>
   );
 }

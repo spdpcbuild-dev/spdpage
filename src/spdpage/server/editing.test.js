@@ -742,6 +742,265 @@ it("persists separate Uptime Kuma filters, sample count and switches as valid YA
   expect(edit.overview().services[0].items[0].widget.values.kumaMonitors).toBe("NAS, 11");
 });
 
+it("saves server monitoring selections, the row limit and read-only credentials", () => {
+  put(
+    "services.yaml",
+    "- Network:\n    - Maps:\n        widget:\n          type: netmap\n          url: http://netmap.local\n          key: SECRET-NETMAP\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(JSON.stringify(entry)).not.toContain("SECRET-NETMAP");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, serverDetails: "none", serverSelection: "1,4", serverLimit: "35" },
+      },
+    },
+  });
+  const result = get("services.yaml");
+  expect(result).toContain("SECRET-NETMAP");
+  expect(result).toContain("serverDetails: none");
+  expect(result).toContain("serverSelection: 1,4");
+  expect(result).toContain("serverLimit: 35");
+  expect(edit.overview().services[0].items[0].widget.values.serverLimit).toBe("35");
+});
+
+it("persists backup extended switches and row limits as native YAML", () => {
+  put(
+    "services.yaml",
+    "- Backups:\n    - PBS:\n        href: http://pbs.local\n        widget:\n          type: proxmoxbackupserver\n          url: http://pbs.local\n          username: reader\n          password: SECRET-PBS\n          extended: true\n          showCount: 5\n          backupHistory: false\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: {
+      ...item,
+      widget: {
+        ...item.widget,
+        values: { ...item.widget.values, showCount: "10", backupJobs: "false", backupHistory: "true" },
+      },
+    },
+  });
+  const result = get("services.yaml");
+  expect(result).toMatch(/showCount: 10/);
+  expect(result).toMatch(/backupJobs: false/);
+  expect(result).toMatch(/backupHistory: true/);
+  expect(result).toContain("SECRET-PBS");
+});
+
+it("persists media extension choices without revealing or replacing credentials", () => {
+  put(
+    "services.yaml",
+    "- Media:\n    - Bazarr:\n        href: http://bazarr.local\n        widget:\n          type: bazarr\n          url: http://bazarr.local\n          key: SECRET-BAZARR\n          extended: true\n          showCount: 4\n          mediaDetails: bazarr.missingEpisodes\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(entry.widget.values.mediaDetails).toBe("bazarr.missingEpisodes");
+  expect(JSON.stringify(entry)).not.toContain("SECRET-BAZARR");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: { ...entry.widget, values: { ...entry.widget.values, showCount: "9", mediaDetails: "none" } },
+    },
+  });
+  expect(get("services.yaml")).toMatch(/showCount: 9/);
+  expect(get("services.yaml")).toContain("mediaDetails: none");
+  expect(get("services.yaml")).toContain("SECRET-BAZARR");
+});
+
+it("persists independent metric-history chart selection without changing configured compact fields", () => {
+  put(
+    "services.yaml",
+    "- Network:\n    - Router:\n        href: http://fritz.box\n        widget:\n          type: fritzbox\n          url: http://fritz.box\n          fields: [uptime]\n          extended: true\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: {
+      ...item,
+      widget: { ...item.widget, values: { ...item.widget.values, metricHistory: "fritzbox.down,fritzbox.up" } },
+    },
+  });
+  const result = edit.overview().services[0].items[0].widget;
+  expect(result.values.metricHistory).toBe("fritzbox.down,fritzbox.up");
+  expect(result.fields).toEqual(["uptime"]);
+  expect(get("services.yaml")).toContain("url: http://fritz.box");
+});
+
+it("persists privacy opt-in and list count for RomM without exposing or altering a saved token", () => {
+  put(
+    "services.yaml",
+    "- Games:\n    - RomM:\n        href: http://romm.local\n        widget:\n          type: romm\n          url: http://romm.local\n          key: SECRET-ROMM\n          extended: true\n          showCount: 4\n          mediaDetails: ext_readingGamePlatforms\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(entry.widget.values.mediaDetails).toBe("ext_readingGamePlatforms");
+  expect(JSON.stringify(entry)).not.toContain("SECRET-ROMM");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: {
+          ...entry.widget.values,
+          showCount: "8",
+          mediaDetails: "ext_readingGamePlatforms,ext_readingNamedPlatforms",
+        },
+      },
+    },
+  });
+  expect(get("services.yaml")).toMatch(/showCount: 8/);
+  expect(get("services.yaml")).toContain("ext_readingGamePlatforms,ext_readingNamedPlatforms");
+  expect(get("services.yaml")).toContain("SECRET-ROMM");
+});
+
+it("round-trips extended operation switches and a numeric row limit for UptimeRobot without exposing the API key", () => {
+  put(
+    "services.yaml",
+    "- Monitoring:\n    - Robot:\n        widget:\n          type: uptimerobot\n          url: https://api.uptimerobot.com\n          key: SECRET-ROBOT\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(JSON.stringify(entry)).not.toContain("SECRET-ROBOT");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, opsDetails: "status,names,response", opsLimit: "12" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("opsDetails: status,names,response");
+  expect(yaml).toContain("opsLimit: 12");
+  expect(yaml).toContain("SECRET-ROBOT");
+  expect(edit.overview().services[0].items[0].widget.values.opsLimit).toBe("12");
+});
+
+it("round-trips private aggregate detail selections and chart choices, preserving secret credentials", () => {
+  put(
+    "services.yaml",
+    "- Knowledge:\n    - Paperless:\n        widget:\n          type: paperlessngx\n          url: https://paperless.local\n          key: SECRET-PAPERLESS\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  expect(JSON.stringify(entry)).not.toContain("SECRET-PAPERLESS");
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, knowledgeDetails: "tag_count,pdf", metricHistory: "none" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("knowledgeDetails: tag_count,pdf");
+  expect(yaml).toContain("metricHistory: none");
+  expect(yaml).toContain("SECRET-PAPERLESS");
+});
+
+it("round-trips extended APC telemetry readings when standard view is selected", () => {
+  put(
+    "services.yaml",
+    "- Hardware:\n    - UPS:\n        widget:\n          type: apcups\n          url: tcp://ups.local:3551\n          extended: true\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, extended: "", opsDetails: "status,inputVoltage,outputVoltage" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("opsDetails: status,inputVoltage,outputVoltage");
+  expect(edit.overview().services[0].items[0].widget.values.opsDetails).toBe("status,inputVoltage,outputVoltage");
+});
+
+it("persists quote details independently of the configured watchlist", () => {
+  put(
+    "services.yaml",
+    "- Quotes:\n    - Stocks:\n        widget:\n          type: stocks\n          key: SECRET-QUOTE\n          watchlist: [AAPL]\n          extended: true\n",
+  );
+  const item = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: item.path,
+    parent: [0],
+    name: item.name,
+    entry: { ...item, widget: { ...item.widget, values: { ...item.widget.values, quoteDetails: "high,change" } } },
+  });
+  expect(edit.overview().services[0].items[0].widget.values.quoteDetails).toBe("high,change");
+  expect(get("services.yaml")).toContain("SECRET-QUOTE");
+  expect(get("services.yaml")).toContain("AAPL");
+});
+
+it("saves independent Glances details without replacing the originally configured subview", () => {
+  put(
+    "services.yaml",
+    "- Monitoring:\n    - Glances:\n        widget:\n          type: glances\n          url: http://glances.local\n          metric: fs:/mnt/data\n          version: 5\n",
+  );
+  const entry = edit.overview().services[0].items[0];
+  change({
+    action: "save",
+    kind: "services",
+    path: entry.path,
+    parent: [0],
+    name: entry.name,
+    entry: {
+      ...entry,
+      widget: {
+        ...entry.widget,
+        values: { ...entry.widget.values, extended: "true", opsDetails: "cpuBreakdown,networkDetails", opsLimit: "14" },
+      },
+    },
+  });
+  const yaml = get("services.yaml");
+  expect(yaml).toContain("metric: fs:/mnt/data");
+  expect(yaml).toContain("opsDetails: cpuBreakdown,networkDetails");
+  expect(yaml).toContain("opsLimit: 14");
+});
+
 it("persists Netdata agents and rejects unsafe endpoint config without modifying the widget", () => {
   put(
     "services.yaml",

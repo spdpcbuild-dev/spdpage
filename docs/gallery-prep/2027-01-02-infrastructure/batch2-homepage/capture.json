@@ -1,0 +1,586 @@
+{
+  "captures": [
+    {
+      "file": "prometheus-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Prometheus\n\nFixture data\n\n24\nTARGETS UP\n1\nTARGETS DOWN\n25\nTOTAL TARGETS",
+      "chart_points": 0
+    },
+    {
+      "file": "proxmox-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox VE\n\nFixture data\n\n4 / 5\nVMS\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM",
+      "chart_points": 0
+    },
+    {
+      "file": "pfsense-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pfSense\n\nFixture data\n\n0.41\nLOAD AVG\n45%\nMEM USAGE\n47°C\nTEMP\nUp\nWAN STATUS\n35%\nDISK USAGE",
+      "chart_points": 0
+    },
+    {
+      "file": "opnsense-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OPNsense\n\nFixture data\n\n11%\nCPU LOAD\n680M\nACTIVE MEMORY\n1.7 GB\nWAN UPLOAD\n5.1 GB\nWAN DOWNLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "unraid-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unraid\n\nFixture data\n\nStarted\nSTATUS\n56%\nMEMORY USED\n35%\nCPU\n1\nNOTIFICATIONS",
+      "chart_points": 0
+    },
+    {
+      "file": "strelaysrv-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing Relay\n\nFixture data\n\n5\nSESSIONS\n10\nCONNECTIONS\n20 GB\nRELAYED\n29 b/s\nRATE",
+      "chart_points": 0
+    },
+    {
+      "file": "myspeed-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDOWNLOAD\n112.00 Mbit/s\nUPLOAD\n10.8 ms\nPING",
+      "chart_points": 0
+    },
+    {
+      "file": "openmediavault-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OpenMediaVault\n\nFixture data\n\n9\nRUNNING\n1\nSTOPPED\n10\nTOTAL",
+      "chart_points": 0
+    },
+    {
+      "file": "prometheus-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Prometheus\n\nFixture data\n\n24\nTARGETS UP\n1\nTARGETS DOWN\n25\nTOTAL TARGETS",
+      "chart_points": 0
+    },
+    {
+      "file": "proxmox-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox VE\n\nFixture data\n\n4 / 5\nVMS\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM",
+      "chart_points": 0
+    },
+    {
+      "file": "pfsense-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pfSense\n\nFixture data\n\n0.41\nLOAD AVG\n45%\nMEM USAGE\n47°C\nTEMP\nUp\nWAN STATUS\n35%\nDISK USAGE",
+      "chart_points": 0
+    },
+    {
+      "file": "opnsense-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OPNsense\n\nFixture data\n\n11%\nCPU LOAD\n680M\nACTIVE MEMORY\n1.7 GB\nWAN UPLOAD\n5.1 GB\nWAN DOWNLOAD",
+      "chart_points": 0
+    },
+    {
+      "file": "unraid-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unraid\n\nFixture data\n\nStarted\nSTATUS\n56%\nMEMORY USED\n35%\nCPU\n1\nNOTIFICATIONS",
+      "chart_points": 0
+    },
+    {
+      "file": "strelaysrv-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing Relay\n\nFixture data\n\n5\nSESSIONS\n10\nCONNECTIONS\n20 GB\nRELAYED\n29 b/s\nRATE",
+      "chart_points": 0
+    },
+    {
+      "file": "myspeed-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDOWNLOAD\n112.00 Mbit/s\nUPLOAD\n10.8 ms\nPING",
+      "chart_points": 0
+    },
+    {
+      "file": "openmediavault-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OpenMediaVault\n\nFixture data\n\n9\nRUNNING\n1\nSTOPPED\n10\nTOTAL",
+      "chart_points": 0
+    },
+    {
+      "file": "prometheus-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Prometheus\n\nDane testowe\n\n24\nCELE WŁĄCZONE\n1\nCELE WYŁĄCZONE\n25\nWSZYSTKICH CELI",
+      "chart_points": 0
+    },
+    {
+      "file": "proxmox-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox VE\n\nDane testowe\n\n4 / 5\nMASZYN WIRTUALNYCH\n7 / 7\nKONTENERY LXC\n19%\nPROCESOR\n56%\nRAM",
+      "chart_points": 0
+    },
+    {
+      "file": "pfsense-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pfSense\n\nDane testowe\n\n0.41\nŚR. OBCIĄŻENIE\n45%\nUŻYCIE PAMIĘCI\n47 st. C\nTEMPERATURA\nDziała\nSTATUS WAN\n35%\nUŻYCIE DYSKU",
+      "chart_points": 0
+    },
+    {
+      "file": "opnsense-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OPNsense\n\nDane testowe\n\n11%\nPROCESOR\n680M\nPAMIĘĆ RZECZYWISTA\n1,7 GB\nWAN WYSYŁANIE\n5,1 GB\nWAN POBIERANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "unraid-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nSTATUS\n56%\nUŻYTA PAMIĘĆ\n35%\nCPU\n1\nPOWIADOMIENIA",
+      "chart_points": 0
+    },
+    {
+      "file": "strelaysrv-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing Relay\n\nDane testowe\n\n5\nSESJE\n10\nPOŁĄCZENIA\n20 GB\nPRZEKAZANE\n29 b/s\nSZYBKOŚĆ",
+      "chart_points": 0
+    },
+    {
+      "file": "myspeed-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPOBIERANIE\n112,00 Mbit/s\nWYSYŁANIE\n10,8 ms\nPING",
+      "chart_points": 0
+    },
+    {
+      "file": "openmediavault-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OpenMediaVault\n\nDane testowe\n\n9\nDZIAŁAJĄCE\n1\nZATRZYMANE\n10\nRAZEM",
+      "chart_points": 0
+    },
+    {
+      "file": "prometheus-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Prometheus\n\nDane testowe\n\n24\nCELE WŁĄCZONE\n1\nCELE WYŁĄCZONE\n25\nWSZYSTKICH CELI",
+      "chart_points": 0
+    },
+    {
+      "file": "proxmox-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Proxmox VE\n\nDane testowe\n\n4 / 5\nMASZYN WIRTUALNYCH\n7 / 7\nKONTENERY LXC\n19%\nPROCESOR\n56%\nRAM",
+      "chart_points": 0
+    },
+    {
+      "file": "pfsense-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "pfSense\n\nDane testowe\n\n0.41\nŚR. OBCIĄŻENIE\n45%\nUŻYCIE PAMIĘCI\n47 st. C\nTEMPERATURA\nDziała\nSTATUS WAN\n35%\nUŻYCIE DYSKU",
+      "chart_points": 0
+    },
+    {
+      "file": "opnsense-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OPNsense\n\nDane testowe\n\n11%\nPROCESOR\n680M\nPAMIĘĆ RZECZYWISTA\n1,7 GB\nWAN WYSYŁANIE\n5,1 GB\nWAN POBIERANIE",
+      "chart_points": 0
+    },
+    {
+      "file": "unraid-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nSTATUS\n56%\nUŻYTA PAMIĘĆ\n35%\nCPU\n1\nPOWIADOMIENIA",
+      "chart_points": 0
+    },
+    {
+      "file": "strelaysrv-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Syncthing Relay\n\nDane testowe\n\n5\nSESJE\n10\nPOŁĄCZENIA\n20 GB\nPRZEKAZANE\n29 b/s\nSZYBKOŚĆ",
+      "chart_points": 0
+    },
+    {
+      "file": "myspeed-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPOBIERANIE\n112,00 Mbit/s\nWYSYŁANIE\n10,8 ms\nPING",
+      "chart_points": 0
+    },
+    {
+      "file": "openmediavault-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "OpenMediaVault\n\nDane testowe\n\n9\nDZIAŁAJĄCE\n1\nZATRZYMANE\n10\nRAZEM",
+      "chart_points": 0
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "pfSense",
+      "system"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "pfSense",
+      "system"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": true,
+  "compact": false,
+  "catalogue": "infrastructure2-fixtures.json",
+  "source": "97a69822f95b7ca62e8f1b1e6f551875b92433c0"
+}

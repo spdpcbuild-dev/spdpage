@@ -33,10 +33,22 @@ export default function Component({ service: configuredService }) {
 
   return (
     <Container service={service}>
-      <Block label="bookorbit.books" value={t("common.number", { value: data.books })} />
-      <Block label="bookorbit.authors" value={t("common.number", { value: data.authors })} />
-      <Block label="bookorbit.series" value={t("common.number", { value: data.series })} />
-      <Block label="bookorbit.storage" value={t("common.bbytes", { value: data.storage, maximumFractionDigits: 1 })} />
+      <Block label="bookorbit.books" metricRaw={data.books ?? null} value={t("common.number", { value: data.books })} />
+      <Block
+        label="bookorbit.authors"
+        metricRaw={data.authors ?? null}
+        value={t("common.number", { value: data.authors })}
+      />
+      <Block
+        label="bookorbit.series"
+        metricRaw={data.series ?? null}
+        value={t("common.number", { value: data.series })}
+      />
+      <Block
+        label="bookorbit.storage"
+        metricRaw={data.storage ?? null}
+        value={t("common.bbytes", { value: data.storage, maximumFractionDigits: 1 })}
+      />
       <Block label="bookorbit.reading" value={t("common.number", { value: data.reading })} />
       <Block label="bookorbit.finished" value={t("common.number", { value: data.finished })} />
     </Container>

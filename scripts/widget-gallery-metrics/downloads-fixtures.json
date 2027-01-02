@@ -1,0 +1,486 @@
+[
+  {
+    "type": "nzbget",
+    "name": "NZBGet",
+    "icon": "nzbget",
+    "options": {
+      "fields": [
+        "rate",
+        "remaining",
+        "downloaded"
+      ],
+      "metricHistory": "nzbget.rate,nzbget.remaining,nzbget.downloaded"
+    },
+    "steps": [
+      {
+        "status": {
+          "DownloadRate": 6291456,
+          "RemainingSizeMB": 2400,
+          "DownloadedSizeMB": 3100
+        }
+      },
+      {
+        "status": {
+          "DownloadRate": 8388608,
+          "RemainingSizeMB": 2250,
+          "DownloadedSizeMB": 3250
+        }
+      },
+      {
+        "status": {
+          "DownloadRate": 10485760,
+          "RemainingSizeMB": 2100,
+          "DownloadedSizeMB": 3400
+        }
+      }
+    ]
+  },
+  {
+    "type": "pyload",
+    "name": "pyLoad",
+    "icon": "pyload",
+    "options": {
+      "fields": [
+        "speed",
+        "active",
+        "queue",
+        "total"
+      ],
+      "metricHistory": "pyload.speed,pyload.queue"
+    },
+    "steps": [
+      {
+        "status": {
+          "speed": 2097152,
+          "active": 3,
+          "queue": 8,
+          "total": 21
+        }
+      },
+      {
+        "status": {
+          "speed": 3145728,
+          "active": 3,
+          "queue": 7,
+          "total": 21
+        }
+      },
+      {
+        "status": {
+          "speed": 4194304,
+          "active": 3,
+          "queue": 6,
+          "total": 21
+        }
+      }
+    ]
+  },
+  {
+    "type": "transmission",
+    "name": "Transmission",
+    "icon": "transmission",
+    "options": {
+      "fields": [
+        "leech",
+        "download",
+        "seed",
+        "upload"
+      ],
+      "metricHistory": "transmission.download,transmission.upload"
+    },
+    "steps": [
+      {
+        "": {
+          "arguments": {
+            "torrents": [
+              {
+                "rateDownload": 4194304,
+                "rateUpload": 300000,
+                "percentDone": 0.42
+              },
+              {
+                "rateDownload": 0,
+                "rateUpload": 500000,
+                "percentDone": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "": {
+          "arguments": {
+            "torrents": [
+              {
+                "rateDownload": 5242880,
+                "rateUpload": 400000,
+                "percentDone": 0.52
+              },
+              {
+                "rateDownload": 0,
+                "rateUpload": 500000,
+                "percentDone": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "": {
+          "arguments": {
+            "torrents": [
+              {
+                "rateDownload": 6291456,
+                "rateUpload": 500000,
+                "percentDone": 0.62
+              },
+              {
+                "rateDownload": 0,
+                "rateUpload": 500000,
+                "percentDone": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "deluge",
+    "name": "Deluge",
+    "icon": "deluge",
+    "options": {
+      "fields": [
+        "leech",
+        "download",
+        "seed",
+        "upload"
+      ],
+      "metricHistory": "deluge.download,deluge.upload"
+    },
+    "steps": [
+      {
+        "": {
+          "torrents": {
+            "fixture-1": {
+              "download_payload_rate": 7340032,
+              "upload_payload_rate": 200000,
+              "total_remaining": 2097152000,
+              "state": "Downloading",
+              "progress": 35,
+              "eta": 120,
+              "name": "Linux ISO"
+            },
+            "fixture-2": {
+              "download_payload_rate": 0,
+              "upload_payload_rate": 700000,
+              "total_remaining": 0,
+              "state": "Seeding",
+              "progress": 100,
+              "eta": 0,
+              "name": "Open source distribution"
+            }
+          }
+        }
+      },
+      {
+        "": {
+          "torrents": {
+            "fixture-1": {
+              "download_payload_rate": 8388608,
+              "upload_payload_rate": 230000,
+              "total_remaining": 1992294400,
+              "state": "Downloading",
+              "progress": 45,
+              "eta": 100,
+              "name": "Linux ISO"
+            },
+            "fixture-2": {
+              "download_payload_rate": 0,
+              "upload_payload_rate": 800000,
+              "total_remaining": 0,
+              "state": "Seeding",
+              "progress": 100,
+              "eta": 0,
+              "name": "Open source distribution"
+            }
+          }
+        }
+      },
+      {
+        "": {
+          "torrents": {
+            "fixture-1": {
+              "download_payload_rate": 9437184,
+              "upload_payload_rate": 260000,
+              "total_remaining": 1887436800,
+              "state": "Downloading",
+              "progress": 55,
+              "eta": 80,
+              "name": "Linux ISO"
+            },
+            "fixture-2": {
+              "download_payload_rate": 0,
+              "upload_payload_rate": 900000,
+              "total_remaining": 0,
+              "state": "Seeding",
+              "progress": 100,
+              "eta": 0,
+              "name": "Open source distribution"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "flood",
+    "name": "Flood",
+    "icon": "flood",
+    "options": {
+      "fields": [
+        "leech",
+        "download",
+        "seed",
+        "upload"
+      ],
+      "metricHistory": "flood.download,flood.upload"
+    },
+    "steps": [
+      {
+        "torrents": {
+          "torrents": {
+            "fixture-1": {
+              "downRate": 5242880,
+              "upRate": 200000,
+              "status": [
+                "downloading"
+              ]
+            },
+            "fixture-2": {
+              "downRate": 0,
+              "upRate": 800000,
+              "status": [
+                "complete"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "torrents": {
+          "torrents": {
+            "fixture-1": {
+              "downRate": 6291456,
+              "upRate": 250000,
+              "status": [
+                "downloading"
+              ]
+            },
+            "fixture-2": {
+              "downRate": 0,
+              "upRate": 800000,
+              "status": [
+                "complete"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "torrents": {
+          "torrents": {
+            "fixture-1": {
+              "downRate": 7340032,
+              "upRate": 300000,
+              "status": [
+                "downloading"
+              ]
+            },
+            "fixture-2": {
+              "downRate": 0,
+              "upRate": 800000,
+              "status": [
+                "complete"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "qui",
+    "name": "Qui",
+    "icon": "qui",
+    "options": {
+      "fields": [
+        "leech",
+        "download",
+        "seed",
+        "upload"
+      ],
+      "metricHistory": "qui.download,qui.upload"
+    },
+    "steps": [
+      {
+        "torrentsAll": {
+          "stats": {
+            "seeding": 5,
+            "downloading": 2,
+            "totalDownloadSpeed": 8388608,
+            "totalUploadSpeed": 800000,
+            "total": 12,
+            "error": 0
+          },
+          "counts": {
+            "status": {
+              "completed": 8,
+              "all": 12,
+              "errored": 0
+            }
+          },
+          "serverState": {
+            "global_ratio": "2.12",
+            "free_space_on_disk": 257698037760
+          }
+        }
+      },
+      {
+        "torrentsAll": {
+          "stats": {
+            "seeding": 5,
+            "downloading": 2,
+            "totalDownloadSpeed": 9437184,
+            "totalUploadSpeed": 900000,
+            "total": 12,
+            "error": 0
+          },
+          "counts": {
+            "status": {
+              "completed": 8,
+              "all": 12,
+              "errored": 0
+            }
+          },
+          "serverState": {
+            "global_ratio": "2.12",
+            "free_space_on_disk": 256624295936
+          }
+        }
+      },
+      {
+        "torrentsAll": {
+          "stats": {
+            "seeding": 5,
+            "downloading": 2,
+            "totalDownloadSpeed": 10485760,
+            "totalUploadSpeed": 1000000,
+            "total": 12,
+            "error": 0
+          },
+          "counts": {
+            "status": {
+              "completed": 8,
+              "all": 12,
+              "errored": 0
+            }
+          },
+          "serverState": {
+            "global_ratio": "2.12",
+            "free_space_on_disk": 255550554112
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "tdarr",
+    "name": "Tdarr",
+    "icon": "tdarr",
+    "options": {
+      "fields": [
+        "queue",
+        "processed",
+        "errored",
+        "saved"
+      ],
+      "metricHistory": "tdarr.saved"
+    },
+    "steps": [
+      {
+        "": {
+          "table1Count": "12",
+          "table2Count": "42",
+          "table3Count": "1",
+          "table4Count": "3",
+          "table5Count": "21",
+          "table6Count": "0",
+          "sizeDiff": "17.2"
+        }
+      },
+      {
+        "": {
+          "table1Count": "11",
+          "table2Count": "43",
+          "table3Count": "1",
+          "table4Count": "3",
+          "table5Count": "21",
+          "table6Count": "0",
+          "sizeDiff": "17.8"
+        }
+      },
+      {
+        "": {
+          "table1Count": "10",
+          "table2Count": "44",
+          "table3Count": "1",
+          "table4Count": "3",
+          "table5Count": "21",
+          "table6Count": "0",
+          "sizeDiff": "18.4"
+        }
+      }
+    ]
+  },
+  {
+    "type": "jdownloader",
+    "name": "JDownloader",
+    "icon": "jdownloader",
+    "options": {
+      "fields": [
+        "downloadCount",
+        "downloadTotalBytes",
+        "downloadBytesRemaining",
+        "downloadSpeed"
+      ],
+      "metricHistory": "jdownloader.downloadBytesRemaining,jdownloader.downloadSpeed"
+    },
+    "steps": [
+      {
+        "unified": {
+          "downloadCount": 6,
+          "totalBytes": 6291456000,
+          "bytesRemaining": 3355443200,
+          "totalSpeed": 3145728
+        }
+      },
+      {
+        "unified": {
+          "downloadCount": 6,
+          "totalBytes": 6291456000,
+          "bytesRemaining": 3208642560,
+          "totalSpeed": 4194304
+        }
+      },
+      {
+        "unified": {
+          "downloadCount": 6,
+          "totalBytes": 6291456000,
+          "bytesRemaining": 3061841920,
+          "totalSpeed": 5242880
+        }
+      }
+    ]
+  }
+]

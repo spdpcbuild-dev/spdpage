@@ -30,7 +30,11 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="jdownloader.downloadCount" value={t("common.number", { value: jdownloaderData.downloadCount })} />
+      <Block
+        label="jdownloader.downloadCount"
+        metricRaw={jdownloaderData.downloadCount}
+        value={t("common.number", { value: jdownloaderData.downloadCount })}
+      />
       <Block
         label="jdownloader.downloadTotalBytes"
         value={t("common.bytes", { value: jdownloaderData.totalBytes })}

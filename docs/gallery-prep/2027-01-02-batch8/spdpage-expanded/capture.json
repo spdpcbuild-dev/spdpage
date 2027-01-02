@@ -1,0 +1,275 @@
+{
+  "captures": [
+    {
+      "file": "emby-en-dark.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\ntranscoding\n38 min\nRecently added\nS\nSample documentary\n2 hours ago\nS\nSample series\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 3
+    },
+    {
+      "file": "mikrotik-en-dark.webp",
+      "size": [
+        664,
+        428
+      ],
+      "text": "MikroTik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases\nSystem resources\nCPU load\n18%\nFree RAM\n1.07 GB\nTotal RAM\n2.15 GB\nFree disk\n134 MB\nTotal disk\n268 MB\nInterfaces\nether1\nether\n↓ 2.15 GB ↑ 1.07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4.29 GB ↑ 3.22 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 8
+    },
+    {
+      "file": "navidrome-en-dark.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album\nLibrary overview\nLibraries\n2\nActive streams\n1\nScanner status\nScanner status\nIdle\nFiles scanned\n24,510\nFolders scanned\n1,820\nShow newest albums\nDemo collection\nDemo artist\nTracks\n10\nDuration\n43m\nSample album\nExample artist\nTracks\n8\nDuration\n35m",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-en-dark.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "CoinMarketCap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%\n1 hour\n0.12%\n24 hours\n1.25%\n7 days\n-2.40%\n30 days\n4.60%",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-en-dark.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45\nDay open\n$121.10\nDay high\n$124.75\nDay low\n$120.80\nPrevious close\n$121.93\nDaily change\n$1.52",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "emby-en-light.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\ntranscoding\n38 min\nRecently added\nS\nSample documentary\n2 hours ago\nS\nSample series\n4 hours ago",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 3
+    },
+    {
+      "file": "mikrotik-en-light.webp",
+      "size": [
+        664,
+        428
+      ],
+      "text": "MikroTik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases\nSystem resources\nCPU load\n18%\nFree RAM\n1.07 GB\nTotal RAM\n2.15 GB\nFree disk\n134 MB\nTotal disk\n268 MB\nInterfaces\nether1\nether\n↓ 2.15 GB ↑ 1.07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4.29 GB ↑ 3.22 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 8
+    },
+    {
+      "file": "navidrome-en-light.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album\nLibrary overview\nLibraries\n2\nActive streams\n1\nScanner status\nScanner status\nIdle\nFiles scanned\n24,510\nFolders scanned\n1,820\nShow newest albums\nDemo collection\nDemo artist\nTracks\n10\nDuration\n43m\nSample album\nExample artist\nTracks\n8\nDuration\n35m",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-en-light.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "CoinMarketCap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%\n1 hour\n0.12%\n24 hours\n1.25%\n7 days\n-2.40%\n30 days\n4.60%",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-en-light.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45\nDay open\n$121.10\nDay high\n$124.75\nDay low\n$120.80\nPrevious close\n$121.93\nDaily change\n$1.52",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "emby-pl-dark.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\ntranskodowanie\n38 min\nOstatnio dodane\nS\nSample documentary\n2 godziny temu\nS\nSample series\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 3
+    },
+    {
+      "file": "mikrotik-pl-dark.webp",
+      "size": [
+        664,
+        428
+      ],
+      "text": "MikroTik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy\nZasoby systemowe\nObciążenie CPU\n18%\nWolna pamięć RAM\n1,07 GB\nCałkowita pamięć RAM\n2,15 GB\nWolne miejsce na dysku\n134 MB\nPojemność dysku\n268 MB\nInterfejsy\nether1\nether\n↓ 2,15 GB ↑ 1,07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4,29 GB ↑ 3,22 GB",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 8
+    },
+    {
+      "file": "navidrome-pl-dark.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album\nPrzegląd biblioteki\nBiblioteki\n2\nAktywne transmisje\n1\nStan skanera\nStan skanera\nBezczynny\nPrzeskanowane pliki\n24 510\nPrzeskanowane foldery\n1820\nPokaż najnowsze albumy\nDemo collection\nDemo artist\nUtwory\n10\nCzas trwania\n43m\nSample album\nExample artist\nUtwory\n8\nCzas trwania\n35m",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-pl-dark.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "CoinMarketCap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%\n1 godzina\n0,12%\n24 godziny\n1,25%\n7 dni\n-2,40%\n30 dni\n4,60%",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-pl-dark.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD\nOtwarcie dnia\n121,10 USD\nMaksimum dnia\n124,75 USD\nMinimum dnia\n120,80 USD\nPoprzednie zamknięcie\n121,93 USD\nZmiana dzienna\n1,52 USD",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "emby-pl-light.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\ntranskodowanie\n38 min\nOstatnio dodane\nS\nSample documentary\n2 godziny temu\nS\nSample series\n4 godziny temu",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 3
+    },
+    {
+      "file": "mikrotik-pl-light.webp",
+      "size": [
+        664,
+        428
+      ],
+      "text": "MikroTik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy\nZasoby systemowe\nObciążenie CPU\n18%\nWolna pamięć RAM\n1,07 GB\nCałkowita pamięć RAM\n2,15 GB\nWolne miejsce na dysku\n134 MB\nPojemność dysku\n268 MB\nInterfejsy\nether1\nether\n↓ 2,15 GB ↑ 1,07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4,29 GB ↑ 3,22 GB",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 8
+    },
+    {
+      "file": "navidrome-pl-light.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album\nPrzegląd biblioteki\nBiblioteki\n2\nAktywne transmisje\n1\nStan skanera\nStan skanera\nBezczynny\nPrzeskanowane pliki\n24 510\nPrzeskanowane foldery\n1820\nPokaż najnowsze albumy\nDemo collection\nDemo artist\nUtwory\n10\nCzas trwania\n43m\nSample album\nExample artist\nUtwory\n8\nCzas trwania\n35m",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-pl-light.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "CoinMarketCap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%\n1 godzina\n0,12%\n24 godziny\n1,25%\n7 dni\n-2,40%\n30 dni\n4,60%",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-pl-light.webp",
+      "size": [
+        664,
+        147
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD\nOtwarcie dnia\n121,10 USD\nMaksimum dnia\n124,75 USD\nMinimum dnia\n120,80 USD\nPoprzednie zamknięcie\n121,93 USD\nZmiana dzienna\n1,52 USD",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    }
+  ],
+  "routes": [
+    [
+      "CoinMarketCap",
+      "v1/cryptocurrency/quotes/latest"
+    ],
+    [
+      "Emby",
+      "Count"
+    ],
+    [
+      "Emby",
+      "extended"
+    ],
+    [
+      "MikroTik",
+      "extended"
+    ],
+    [
+      "MikroTik",
+      "leases"
+    ],
+    [
+      "MikroTik",
+      "system"
+    ],
+    [
+      "Navidrome",
+      "extended"
+    ],
+    [
+      "Navidrome",
+      "getNowPlaying"
+    ],
+    [
+      "Stocks",
+      "quote"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": false,
+  "batch": "8",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "b0ecaf92d865b0f25b63d2d10f542bdc9b644bba"
+}

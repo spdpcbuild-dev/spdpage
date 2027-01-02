@@ -31,9 +31,21 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="medusa.wanted" value={t("common.number", { value: future })} />
-      <Block label="medusa.queued" value={t("common.number", { value: statsData.data.ep_snatched })} />
-      <Block label="medusa.series" value={t("common.number", { value: statsData.data.shows_active })} />
+      <Block
+        label="medusa.wanted"
+        metricRaw={[later, missed, soon, today].every(Array.isArray) ? future : null}
+        value={t("common.number", { value: future })}
+      />
+      <Block
+        label="medusa.queued"
+        metricRaw={statsData.data.ep_snatched ?? null}
+        value={t("common.number", { value: statsData.data.ep_snatched })}
+      />
+      <Block
+        label="medusa.series"
+        metricRaw={statsData.data.shows_active ?? null}
+        value={t("common.number", { value: statsData.data.shows_active })}
+      />
     </Container>
   );
 }

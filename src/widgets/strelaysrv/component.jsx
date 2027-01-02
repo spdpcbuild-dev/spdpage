@@ -28,8 +28,16 @@ export default function Component({ service }) {
 
   return (
     <Container service={service}>
-      <Block label="strelaysrv.numActiveSessions" value={t("common.number", { value: statsData.numActiveSessions })} />
-      <Block label="strelaysrv.numConnections" value={t("common.number", { value: statsData.numConnections })} />
+      <Block
+        label="strelaysrv.numActiveSessions"
+        metricRaw={statsData.numActiveSessions}
+        value={t("common.number", { value: statsData.numActiveSessions })}
+      />
+      <Block
+        label="strelaysrv.numConnections"
+        metricRaw={statsData.numConnections}
+        value={t("common.number", { value: statsData.numConnections })}
+      />
       <Block
         label="strelaysrv.dataRelayed"
         value={t("common.bytes", { value: statsData.bytesProxied })}

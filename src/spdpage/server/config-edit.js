@@ -1,8 +1,11 @@
 import { isMap, isSeq, parseDocument, stringify, YAMLMap, YAMLSeq } from "yaml";
 
+import { backupOptions, backupTypes } from "spdpage/extended/backup-settings";
 import { plexCounts } from "spdpage/extended/kinds";
 import { kumaSwitches } from "spdpage/extended/kuma-settings";
 import { parseNetdataAgents } from "spdpage/extended/netdata-agents";
+import { networkSections } from "spdpage/extended/network-settings";
+import { opsTypes } from "spdpage/extended/ops-settings";
 import { pagesOf } from "spdpage/family";
 import { generalFields, getValue, headerForms } from "spdpage/forms";
 import { sides } from "spdpage/header-sides";
@@ -352,11 +355,21 @@ function compose(kind, entry, previous, title) {
     );
     kinds.extended = "boolean";
     kinds.showCount = "number";
+    if (opsTypes.includes(type)) kinds.opsLimit = "number";
+    if (backupTypes.includes(type))
+      backupOptions.forEach((name) => {
+        kinds[name] = "boolean";
+      });
     kinds.netdataPeriod = "number";
+    if (["netmap", "checkmk", "beszel", "scrutiny", "truenas"].includes(type)) kinds.serverLimit = "number";
     kinds.netdataTrafficUnit = "string";
     if (type === "uptimekuma") {
       kinds.kumaHistoryCount = "number";
       Object.keys(kumaSwitches).forEach((name) => (kinds[name] = "boolean"));
+    }
+    if (networkSections[type]) {
+      kinds.networkRowCount = "number";
+      networkSections[type].forEach((name) => (kinds[name] = "boolean"));
     }
     plexCounts.forEach((name) => (kinds[name] = "number"));
     data.widget = {

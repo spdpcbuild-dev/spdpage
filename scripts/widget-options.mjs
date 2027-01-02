@@ -9,7 +9,7 @@ const secret = /(key|pass|token|secret)/i;
 const result = {};
 // Widgets with an extended look; the option belongs to SPDpage, so the documentation does not have it.
 const extended =
-  "plex jellyfin emby immich photoprism nextcloud qbittorrent portainer sonarr radarr lidarr seerr speedtest peanut netdata uptimekuma".split(
+  "plex jellyfin emby immich photoprism nextcloud qbittorrent portainer sonarr radarr lidarr seerr speedtest peanut netdata uptimekuma netmap checkmk beszel scrutiny backrest duplicati kopia urbackup proxmoxbackupserver gitea caddy adguard mikrotik homeassistant bazarr prowlarr jackett maintainerr tautulli kavita truenas grafana dockhand komodo whatsupdocker uptimerobot pihole technitium traefik npm netbird headscale audiobookshelf navidrome jellystat komga romm paperlessngx changedetectionio miniflux apcups pterodactyl frigate moonraker opendtu spoolman tailscale gluetun cloudflared crowdsec nextdns authentik netalertx pangolin wgeasy unifi pulse homebridge gotify glances coinmarketcap stocks".split(
     " ",
   );
 

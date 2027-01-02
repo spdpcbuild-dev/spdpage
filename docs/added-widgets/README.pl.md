@@ -59,6 +59,7 @@ Dane na zrzutach są zmyślone.
 | [HBM](hbm.pl.md)             | nowy               | kopie udane, z ostrzeżeniem i nieudane, alarmy                        | klucz API                        | tak                                  |
 | [PeaNUT](peanut.pl.md) | rozszerzony wygląd | parametry UPS i osobno włączane wykresy na żywo | NUT przez PeaNUT | częściowo |
 | [Portainer](portainer.pl.md) | rozszerzony wygląd | wszystkie środowiska, kontenery wymagające uwagi, stacki              | token dostępu                    | częściowo                            |
+| [Szczegóły kopii (Backrest, Duplicati, Kopia, UrBackup, PBS)](backup-details.pl.md) | rozszerzony wygląd | konfigurowalne zadania, magazyny, ostatnie operacje, stan i rozmiary | istniejące dane logowania widżetu | nie |
 
 ## Hosty i dyski
 
@@ -157,3 +158,15 @@ Trzeci sposób to zmiana jednej linii, `image`, na [SPDpage](../../README.pl.md)
 ---
 
 Przydało się? Możesz [postawić mi kawę](https://buymeacoffee.com/spdpc) ☕. Coś nie działa? [Napisz tutaj](https://github.com/spdpcbuild-dev/spdpage/issues).
+
+[Urządzenia magazynujące (DiskStation, QNAP, TrueNAS, OpenMediaVault, UniFi Drive)](storage-details.pl.md) — rozszerzone dane i wykresy obserwowanych odczytów.
+
+- [Rozszerzone widgety DNS, reverse proxy i sieci mesh](network-extra.pl.md)
+
+- [Rozszerzone widgety książek, statystyk i biblioteki ROM](reading-details.pl.md)
+
+- [Rozszerzone widgety monitorowania operacyjnego](ops-monitoring.pl.md)
+
+[Dom i wiedza (Homebox, Mealie, Paperless-ngx, PlantIt, Changedetection.io, FreshRSS, Miniflux)](knowledge-details.pl.md) — dane zbiorcze i wykresy obserwowanych odczytów.
+
+[Prywatne widżety domowe, subskrypcyjne i zdrowotne](household-private-details.pl.md) — wykresy po świadomym włączeniu oraz świadome odłożenie funkcji prywatnych.

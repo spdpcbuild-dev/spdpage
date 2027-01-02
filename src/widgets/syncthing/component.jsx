@@ -28,21 +28,36 @@ export default function Component({ service }) {
     );
   }
 
-  const connections = Object.values(connectionData.connections);
+  const connections = Object.values(connectionData.connections ?? {});
+  const connectionCount = connections.filter((c) => c?.connected).length;
+  const observedConnections =
+    connectionData.connections &&
+    typeof connectionData.connections === "object" &&
+    !Array.isArray(connectionData.connections) &&
+    connections.every((c) => typeof c?.connected === "boolean")
+      ? connectionCount
+      : null;
 
   return (
     <Container service={service}>
       <Block
         label="syncthing.connected"
-        value={`${t("common.number", { value: connections.filter((c) => c.connected).length })} / ${t("common.number", { value: connections.length })}`}
+        metricRaw={observedConnections}
+        value={`${t("common.number", { value: connectionCount })} / ${t("common.number", { value: connections.length })}`}
       />
-      <Block label="syncthing.synced" value={t("common.percent", { value: completionData.completion })} />
+      <Block
+        label="syncthing.synced"
+        metricRaw={completionData.completion}
+        value={t("common.percent", { value: completionData.completion })}
+      />
       <Block
         label="syncthing.errors"
+        metricRaw={Array.isArray(errorData.errors) ? errorData.errors.length : errorData.errors === null ? 0 : null}
         value={t("common.number", { value: errorData.errors ? errorData.errors.length : 0 })}
       />
       <Block
         label="syncthing.storage"
+        metricRaw={completionData.globalBytes}
         value={t("common.bytes", { value: completionData.globalBytes, maximumFractionDigits: 1, binary: true })}
       />
     </Container>

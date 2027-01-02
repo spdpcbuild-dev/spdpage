@@ -61,14 +61,23 @@ export default function Component({ service: configuredService }) {
         value={t("common.bibyterate", { value: stats.totalUploadSpeed, decimals: 1 })}
         highlightValue={stats.totalUploadSpeed}
       />
-      <Block label="qui.total" value={t("common.number", { value: status ? status.all : stats.total })} />
-      <Block label="qui.errored" value={t("common.number", { value: status ? status.errored : stats.error })} />
+      <Block
+        label="qui.total"
+        metricRaw={status ? status.all : stats.total}
+        value={t("common.number", { value: status ? status.all : stats.total })}
+      />
+      <Block
+        label="qui.errored"
+        metricRaw={status ? status.errored : stats.error}
+        value={t("common.number", { value: status ? status.errored : stats.error })}
+      />
       {serverState && (
         <Block label="qui.ratio" value={t("common.number", { value: parseFloat(serverState.global_ratio) })} />
       )}
       {serverState && (
         <Block
           label="qui.freeSpace"
+          metricRaw={serverState.free_space_on_disk}
           value={t("common.bbytes", { value: serverState.free_space_on_disk, maximumFractionDigits: 1 })}
         />
       )}

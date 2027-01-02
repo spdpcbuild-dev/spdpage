@@ -1,0 +1,358 @@
+{
+  "captures": [
+    {
+      "file": "netdata-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWARNINGS\n1\nCRITICALS",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "uptimekuma-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSITES UP\n1\nSITES DOWN\n98%\nUPTIME\n4m\nINCIDENT",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "adguard-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "AdGuard Home\n\nFixture data\n\n18,214\nQUERIES\n3,824\nBLOCKED\n16\nFILTERED\n4.2 ms\nLATENCY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "portainer-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRUNNING\n2\nSTOPPED\n14\nTOTAL",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "beszel-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSYSTEMS\n2 / 3\nUP",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "scrutiny-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPASSED\n1\nFAILED\n0\nUNKNOWN",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "checkmk-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nSERVICE ISSUES\n1\nHOST ISSUES",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "gitea-en-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNOTIFICATIONS\n2\nISSUES\n1\nPULL REQUESTS\n3\nREPOSITORIES",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "netdata-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWARNINGS\n1\nCRITICALS",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "uptimekuma-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Uptime Kuma\n\nFixture data\n\n1\nSITES UP\n1\nSITES DOWN\n98%\nUPTIME\n4m\nINCIDENT",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "adguard-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "AdGuard Home\n\nFixture data\n\n18,214\nQUERIES\n3,824\nBLOCKED\n16\nFILTERED\n4.2 ms\nLATENCY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "portainer-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRUNNING\n2\nSTOPPED\n14\nTOTAL",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "beszel-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Beszel\n\nFixture data\n\n3\nSYSTEMS\n2 / 3\nUP",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "scrutiny-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Scrutiny\n\nFixture data\n\n1\nPASSED\n1\nFAILED\n0\nUNKNOWN",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "checkmk-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Checkmk\n\nFixture data\n\n1\nSERVICE ISSUES\n1\nHOST ISSUES",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "gitea-en-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gitea\n\nFixture data\n\n3\nNOTIFICATIONS\n2\nISSUES\n1\nPULL REQUESTS\n3\nREPOSITORIES",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "netdata-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOSTRZEŻENIA\n1\nKRYTYCZNY",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "uptimekuma-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDZIAŁAJĄCE\n1\nNIEDZIAŁAJĄCE\n98%\nCZAS DZIAŁANIA\n4min\nINCYDENT",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "adguard-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "AdGuard Home\n\nDane testowe\n\n18 214\nZAPYTANIA\n3824\nZABLOKOWANE\n16\nPRZEFILTROWANE\n4,2 ms\nOPÓŹNIENIA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "portainer-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDZIAŁA\n2\nZATRZYMANE\n14\nRAZEM",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "beszel-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSYSTEMY\n2 / 3\nDZIAŁA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "scrutiny-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPOWODZENIE\n1\nNIEUDANE\n0\nNIEZNANE",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "checkmk-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nPROBLEM Z USŁUGĄ\n1\nPROBLEMY HOSTA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "gitea-pl-dark.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPOWIADOMIENIA\n2\nZGŁOSZENIA\n1\nŻĄDANIA PULL\n3\nREPOZYTORIA",
+      "theme": "theme-slate dark"
+    },
+    {
+      "file": "netdata-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOSTRZEŻENIA\n1\nKRYTYCZNY",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "uptimekuma-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Uptime Kuma\n\nDane testowe\n\n1\nDZIAŁAJĄCE\n1\nNIEDZIAŁAJĄCE\n98%\nCZAS DZIAŁANIA\n4min\nINCYDENT",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "adguard-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "AdGuard Home\n\nDane testowe\n\n18 214\nZAPYTANIA\n3824\nZABLOKOWANE\n16\nPRZEFILTROWANE\n4,2 ms\nOPÓŹNIENIA",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "portainer-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDZIAŁA\n2\nZATRZYMANE\n14\nRAZEM",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "beszel-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Beszel\n\nDane testowe\n\n3\nSYSTEMY\n2 / 3\nDZIAŁA",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "scrutiny-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Scrutiny\n\nDane testowe\n\n1\nPOWODZENIE\n1\nNIEUDANE\n0\nNIEZNANE",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "checkmk-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Checkmk\n\nDane testowe\n\n1\nPROBLEM Z USŁUGĄ\n1\nPROBLEMY HOSTA",
+      "theme": "theme-slate light"
+    },
+    {
+      "file": "gitea-pl-light.webp",
+      "size": [
+        664,
+        112
+      ],
+      "text": "Gitea\n\nDane testowe\n\n3\nPOWIADOMIENIA\n2\nZGŁOSZENIA\n1\nŻĄDANIA PULL\n3\nREPOZYTORIA",
+      "theme": "theme-slate light"
+    }
+  ],
+  "routes": [
+    [
+      "AdGuard Home",
+      "stats"
+    ],
+    [
+      "Beszel",
+      "systems"
+    ],
+    [
+      "Checkmk",
+      "hosts_info"
+    ],
+    [
+      "Checkmk",
+      "services_info"
+    ],
+    [
+      "Gitea",
+      "issues"
+    ],
+    [
+      "Gitea",
+      "notifications"
+    ],
+    [
+      "Gitea",
+      "pulls"
+    ],
+    [
+      "Gitea",
+      "repositories"
+    ],
+    [
+      "Netdata",
+      "info"
+    ],
+    [
+      "Portainer",
+      "docker/containers"
+    ],
+    [
+      "Scrutiny",
+      "settings"
+    ],
+    [
+      "Scrutiny",
+      "summary"
+    ],
+    [
+      "Uptime Kuma",
+      "heartbeat"
+    ],
+    [
+      "Uptime Kuma",
+      "status_page"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": true,
+  "batch": "4",
+  "mobile_widget": null,
+  "widget": null
+}

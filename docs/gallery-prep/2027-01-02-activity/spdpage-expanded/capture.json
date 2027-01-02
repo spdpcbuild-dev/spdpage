@@ -1,0 +1,2635 @@
+{
+  "captures": [
+    {
+      "file": "dispatcharr-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Dispatcharr\n\nFixture data · session observations\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nClients\n6\n3 – 6\n8:00:00 AM – 8:01:00 AM\nChannels\n40\n38 – 40\n8:00:00 AM – 8:01:00 AM\nAggregate stream bitrate\n14.00 Mbit/s\n7.00 Mbit/s – 14.00 Mbit/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Minecraft\n\nFixture data · session observations\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlayers\n18\n12 – 18\n8:00:00 AM – 8:01:00 AM\nLatency\n34 ms\n28 ms – 34 ms\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ombi\n\nFixture data · session observations\n\n6\nPending\n18\nApproved\n95\nAvailable\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPending\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM\nApproved\n18\n14 – 18\n8:00:00 AM – 8:01:00 AM\nAvailable\n95\n92 – 95\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Sportarr\n\nFixture data · session observations\n\n83\nWanted\n6\nQueued\n13\nLeagues\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n83\n83 – 88\n8:00:00 AM – 8:01:00 AM\nQueued\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nLeagues\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Suwayomi\n\nFixture data · session observations\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownloaded\n471\n462 – 471\n8:00:00 AM – 8:01:00 AM\nNon-Downloaded\n697\n697 – 706\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Tracearr\n\nFixture data · session observations\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n7\n3 – 7\n8:00:00 AM – 8:01:00 AM\nTranscodes\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM\nDirect Play\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nBitrate\n38.00 Mbit/s\n18.00 Mbit/s – 38.00 Mbit/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Trilium\n\nFixture data · session observations\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nNotes\n1,291\n1,284 – 1,291\n8:00:00 AM – 8:01:00 AM\nDatabase Size\n146.8 MB\n138.41 MB – 146.8 MB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "UniFi Drive\n\nFixture data · session observations\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUsed\n1.78 TB\n1.7 TB – 1.78 TB\n8:00:00 AM – 8:01:00 AM\nFree\n2.22 TB\n2.22 TB – 2.3 TB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Vikunja\n\nFixture data · session observations\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Projects\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nTasks Due This Week\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nOverdue Tasks\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTasks In Progress\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "xTeVe\n\nFixture data · session observations\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Streams\n37\n32 – 37\n8:00:00 AM – 8:01:00 AM\nAll Streams\n329\n324 – 329\n8:00:00 AM – 8:01:00 AM\nXEPG Channels\n276\n271 – 276\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "LubeLogger\n\nFixture data · session observations\n\n2\nVehicles\n61\nService Records\n7\nReminders\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nService Records\n61\n57 – 61\n8:00:00 AM – 8:01:00 AM\nReminders\n7\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "SparkyFitness\n\nFixture data · session observations\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nEaten\n1,440\n1,340 – 1,440\n8:00:00 AM – 8:01:00 AM\nBurned\n277\n231 – 277\n8:00:00 AM – 8:01:00 AM\nSteps\n4,600\n4,210 – 4,600\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-en-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Wallos\n\nFixture data · session observations\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSubscriptions\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 3,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Your Spotify\n\nFixture data · session observations\n\n129\nSongs\n9h26m\nTime\n63\nArtists\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSongs\n129\n123 – 129\n8:00:00 AM – 8:01:00 AM\nTime\n9h26m\n9h6m – 9h26m\n8:00:00 AM – 8:01:00 AM\nArtists\n63\n61 – 63\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-en-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ghostfolio\n\nFixture data · session observations\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nToday\n1.1%\n1.1% – 1.6%\n8:00:00 AM – 8:01:00 AM\nOne year\n7%\n7% – 7.5%\n8:00:00 AM – 8:01:00 AM\nAll time\n12.3%\n12.3% – 12.8%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "dispatcharr-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Dispatcharr\n\nFixture data · session observations\n\n40\nChannels\n4\nStreams\n6\nClients\n14 Mbit/s\nAggregate stream bitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nClients\n6\n3 – 6\n8:00:00 AM – 8:01:00 AM\nChannels\n40\n38 – 40\n8:00:00 AM – 8:01:00 AM\nAggregate stream bitrate\n14.00 Mbit/s\n7.00 Mbit/s – 14.00 Mbit/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Minecraft\n\nFixture data · session observations\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlayers\n18\n12 – 18\n8:00:00 AM – 8:01:00 AM\nLatency\n34 ms\n28 ms – 34 ms\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ombi\n\nFixture data · session observations\n\n6\nPending\n18\nApproved\n95\nAvailable\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPending\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM\nApproved\n18\n14 – 18\n8:00:00 AM – 8:01:00 AM\nAvailable\n95\n92 – 95\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Sportarr\n\nFixture data · session observations\n\n83\nWanted\n6\nQueued\n13\nLeagues\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n83\n83 – 88\n8:00:00 AM – 8:01:00 AM\nQueued\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nLeagues\n13\n11 – 13\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Suwayomi\n\nFixture data · session observations\n\n471\nDownloaded\n697\nNon-Downloaded\n317\nRead\n851\nUnread\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownloaded\n471\n462 – 471\n8:00:00 AM – 8:01:00 AM\nNon-Downloaded\n697\n697 – 706\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Tracearr\n\nFixture data · session observations\n\n7\nStreams\n3\nTranscodes\n4\nDirect Play\n38 Mbps\nBitrate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nStreams\n7\n3 – 7\n8:00:00 AM – 8:01:00 AM\nTranscodes\n3\n1 – 3\n8:00:00 AM – 8:01:00 AM\nDirect Play\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nBitrate\n38.00 Mbit/s\n18.00 Mbit/s – 38.00 Mbit/s\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Trilium\n\nFixture data · session observations\n\nv0.99.0\nVersion\n1,291\nNotes\n147 MB\nDatabase Size\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nNotes\n1,291\n1,284 – 1,291\n8:00:00 AM – 8:01:00 AM\nDatabase Size\n146.8 MB\n138.41 MB – 146.8 MB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "UniFi Drive\n\nFixture data · session observations\n\n4 TB\nTotal\n1.78 TB\nUsed\n2.22 TB\nFree\nHealthy\nStatus\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUsed\n1.78 TB\n1.7 TB – 1.78 TB\n8:00:00 AM – 8:01:00 AM\nFree\n2.22 TB\n2.22 TB – 2.3 TB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Vikunja\n\nFixture data · session observations\n\n6\nActive Projects\n10\nTasks Due This Week\n4\nOverdue Tasks\n5\nTasks In Progress\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Projects\n6\n4 – 6\n8:00:00 AM – 8:01:00 AM\nTasks Due This Week\n10\n8 – 10\n8:00:00 AM – 8:01:00 AM\nOverdue Tasks\n4\n2 – 4\n8:00:00 AM – 8:01:00 AM\nTasks In Progress\n5\n3 – 5\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "xTeVe\n\nFixture data · session observations\n\n329\nAll Streams\n37\nActive Streams\n276\nXEPG Channels\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive Streams\n37\n32 – 37\n8:00:00 AM – 8:01:00 AM\nAll Streams\n329\n324 – 329\n8:00:00 AM – 8:01:00 AM\nXEPG Channels\n276\n271 – 276\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "LubeLogger\n\nFixture data · session observations\n\n2\nVehicles\n61\nService Records\n7\nReminders\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nService Records\n61\n57 – 61\n8:00:00 AM – 8:01:00 AM\nReminders\n7\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "SparkyFitness\n\nFixture data · session observations\n\n1,440\nEaten\n277\nBurned\n937\nRemaining\n4,600\nSteps\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nEaten\n1,440\n1,340 – 1,440\n8:00:00 AM – 8:01:00 AM\nBurned\n277\n231 – 277\n8:00:00 AM – 8:01:00 AM\nSteps\n4,600\n4,210 – 4,600\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-en-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Wallos\n\nFixture data · session observations\n\n9\nSubscriptions\nFixture service 1\nNext Payment\n€42.00\nThis Month\n€42.00\nNext Month\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSubscriptions\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 3,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Your Spotify\n\nFixture data · session observations\n\n129\nSongs\n9h26m\nTime\n63\nArtists\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSongs\n129\n123 – 129\n8:00:00 AM – 8:01:00 AM\nTime\n9h26m\n9h6m – 9h26m\n8:00:00 AM – 8:01:00 AM\nArtists\n63\n61 – 63\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-en-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ghostfolio\n\nFixture data · session observations\n\n+1.1%\nToday\n+7%\nOne year\n+12.3%\nAll time\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nToday\n1.1%\n1.1% – 1.6%\n8:00:00 AM – 8:01:00 AM\nOne year\n7%\n7% – 7.5%\n8:00:00 AM – 8:01:00 AM\nAll time\n12.3%\n12.3% – 12.8%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "dispatcharr-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Dispatcharr\n\nDane testowe · obserwacje sesji\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n4\n2 – 4\n08:00:00 – 08:01:00\nKlienci\n6\n3 – 6\n08:00:00 – 08:01:00\nKanały\n40\n38 – 40\n08:00:00 – 08:01:00\nŁączna przepływność strumieni\n14,00 Mbit/s\n7,00 Mbit/s – 14,00 Mbit/s\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Minecraft\n\nDane testowe · obserwacje sesji\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nGracze\n18\n12 – 18\n08:00:00 – 08:01:00\nOpóźnienie\n34 ms\n28 ms – 34 ms\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ombi\n\nDane testowe · obserwacje sesji\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nOczekiwane\n6\n6 – 8\n08:00:00 – 08:01:00\nZaakceptowane\n18\n14 – 18\n08:00:00 – 08:01:00\nDostępne\n95\n92 – 95\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Sportarr\n\nDane testowe · obserwacje sesji\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n83\n83 – 88\n08:00:00 – 08:01:00\nW kolejce\n6\n4 – 6\n08:00:00 – 08:01:00\nLigi\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Suwayomi\n\nDane testowe · obserwacje sesji\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobrano\n471\n462 – 471\n08:00:00 – 08:01:00\nNiepobrane\n697\n697 – 706\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Tracearr\n\nDane testowe · obserwacje sesji\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n7\n3 – 7\n08:00:00 – 08:01:00\nTranskodowania\n3\n1 – 3\n08:00:00 – 08:01:00\nOdtwarzanie bezpośrednie\n4\n2 – 4\n08:00:00 – 08:01:00\nPrzepływność\n38,00 Mbit/s\n18,00 Mbit/s – 38,00 Mbit/s\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Trilium\n\nDane testowe · obserwacje sesji\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNotatki\n1291\n1284 – 1291\n08:00:00 – 08:01:00\nRozmiar bazy danych\n146,8 MB\n138,41 MB – 146,8 MB\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "UniFi Drive\n\nDane testowe · obserwacje sesji\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżyte\n1,78 TB\n1,7 TB – 1,78 TB\n08:00:00 – 08:01:00\nWolne\n2,22 TB\n2,22 TB – 2,3 TB\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Vikunja\n\nDane testowe · obserwacje sesji\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne Projekty\n6\n4 – 6\n08:00:00 – 08:01:00\nZadania w tym tygodniu\n10\n8 – 10\n08:00:00 – 08:01:00\nZaległe zadania\n4\n2 – 4\n08:00:00 – 08:01:00\nZadania w toku\n5\n3 – 5\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "xTeVe\n\nDane testowe · obserwacje sesji\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne strumienie\n37\n32 – 37\n08:00:00 – 08:01:00\nWszystkie strumienie\n329\n324 – 329\n08:00:00 – 08:01:00\nKanały XEPG\n276\n271 – 276\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "LubeLogger\n\nDane testowe · obserwacje sesji\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWpisy serwisowe\n61\n57 – 61\n08:00:00 – 08:01:00\nPrzypomnienia\n7\n7 – 9\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "SparkyFitness\n\nDane testowe · obserwacje sesji\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZjedzone\n1440\n1340 – 1440\n08:00:00 – 08:01:00\nSpalone\n277\n231 – 277\n08:00:00 – 08:01:00\nKroki\n4600\n4210 – 4600\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-pl-dark.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Wallos\n\nDane testowe · obserwacje sesji\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSubskrypcje\n9\n7 – 9\n08:00:00 – 08:01:00",
+      "chart_points": 3,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Your Spotify\n\nDane testowe · obserwacje sesji\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPiosenki\n129\n123 – 129\n08:00:00 – 08:01:00\nCzas\n9g26m\n9g6m – 9g26m\n08:00:00 – 08:01:00\nWykonawcy\n63\n61 – 63\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-pl-dark.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ghostfolio\n\nDane testowe · obserwacje sesji\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDzisiaj\n1,1%\n1,1% – 1,6%\n08:00:00 – 08:01:00\nRok\n7%\n7% – 7,5%\n08:00:00 – 08:01:00\nOd początku\n12,3%\n12,3% – 12,8%\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "dispatcharr-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Dispatcharr\n\nDane testowe · obserwacje sesji\n\n40\nKanały\n4\nStrumienie\n6\nKlienci\n14 Mbit/s\nŁączna przepływność strumieni\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n4\n2 – 4\n08:00:00 – 08:01:00\nKlienci\n6\n3 – 6\n08:00:00 – 08:01:00\nKanały\n40\n38 – 40\n08:00:00 – 08:01:00\nŁączna przepływność strumieni\n14,00 Mbit/s\n7,00 Mbit/s – 14,00 Mbit/s\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "minecraft-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Minecraft\n\nDane testowe · obserwacje sesji\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nGracze\n18\n12 – 18\n08:00:00 – 08:01:00\nOpóźnienie\n34 ms\n28 ms – 34 ms\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "ombi-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ombi\n\nDane testowe · obserwacje sesji\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nOczekiwane\n6\n6 – 8\n08:00:00 – 08:01:00\nZaakceptowane\n18\n14 – 18\n08:00:00 – 08:01:00\nDostępne\n95\n92 – 95\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "sportarr-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Sportarr\n\nDane testowe · obserwacje sesji\n\n83\nPoszukiwane\n6\nW kolejce\n13\nLigi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n83\n83 – 88\n08:00:00 – 08:01:00\nW kolejce\n6\n4 – 6\n08:00:00 – 08:01:00\nLigi\n13\n11 – 13\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "suwayomi-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Suwayomi\n\nDane testowe · obserwacje sesji\n\n471\nPobrano\n697\nNiepobrane\n317\nPrzeczytane\n851\nNieprzeczytane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobrano\n471\n462 – 471\n08:00:00 – 08:01:00\nNiepobrane\n697\n697 – 706\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "tracearr-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Tracearr\n\nDane testowe · obserwacje sesji\n\n7\nStrumienie\n3\nTranskodowania\n4\nOdtwarzanie bezpośrednie\n38 Mbps\nPrzepływność\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nStrumienie\n7\n3 – 7\n08:00:00 – 08:01:00\nTranskodowania\n3\n1 – 3\n08:00:00 – 08:01:00\nOdtwarzanie bezpośrednie\n4\n2 – 4\n08:00:00 – 08:01:00\nPrzepływność\n38,00 Mbit/s\n18,00 Mbit/s – 38,00 Mbit/s\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "trilium-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Trilium\n\nDane testowe · obserwacje sesji\n\nv0.99.0\nWersja\n1291\nNotatki\n147 MB\nRozmiar bazy danych\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNotatki\n1291\n1284 – 1291\n08:00:00 – 08:01:00\nRozmiar bazy danych\n146,8 MB\n138,41 MB – 146,8 MB\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "unifi_drive-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "UniFi Drive\n\nDane testowe · obserwacje sesji\n\n4 TB\nCałkowite\n1,78 TB\nUżyte\n2,22 TB\nWolne\nZdrowy\nStan\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżyte\n1,78 TB\n1,7 TB – 1,78 TB\n08:00:00 – 08:01:00\nWolne\n2,22 TB\n2,22 TB – 2,3 TB\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 4
+    },
+    {
+      "file": "vikunja-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Vikunja\n\nDane testowe · obserwacje sesji\n\n6\nAktywne Projekty\n10\nZadania w tym tygodniu\n4\nZaległe zadania\n5\nZadania w toku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne Projekty\n6\n4 – 6\n08:00:00 – 08:01:00\nZadania w tym tygodniu\n10\n8 – 10\n08:00:00 – 08:01:00\nZaległe zadania\n4\n2 – 4\n08:00:00 – 08:01:00\nZadania w toku\n5\n3 – 5\n08:00:00 – 08:01:00",
+      "chart_points": 12,
+      "counter_checks": 4
+    },
+    {
+      "file": "xteve-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "xTeVe\n\nDane testowe · obserwacje sesji\n\n329\nWszystkie strumienie\n37\nAktywne strumienie\n276\nKanały XEPG\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne strumienie\n37\n32 – 37\n08:00:00 – 08:01:00\nWszystkie strumienie\n329\n324 – 329\n08:00:00 – 08:01:00\nKanały XEPG\n276\n271 – 276\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "lubelogger-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "LubeLogger\n\nDane testowe · obserwacje sesji\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWpisy serwisowe\n61\n57 – 61\n08:00:00 – 08:01:00\nPrzypomnienia\n7\n7 – 9\n08:00:00 – 08:01:00",
+      "chart_points": 6,
+      "counter_checks": 3
+    },
+    {
+      "file": "sparkyfitness-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "SparkyFitness\n\nDane testowe · obserwacje sesji\n\n1440\nZjedzone\n277\nSpalone\n937\nPozostało\n4600\nKroki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZjedzone\n1440\n1340 – 1440\n08:00:00 – 08:01:00\nSpalone\n277\n231 – 277\n08:00:00 – 08:01:00\nKroki\n4600\n4210 – 4600\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 4
+    },
+    {
+      "file": "wallos-pl-light.webp",
+      "size": [
+        664,
+        365
+      ],
+      "text": "Wallos\n\nDane testowe · obserwacje sesji\n\n9\nSubskrypcje\nFixture service 1\nNastępna płatność\n€42.00\nTen Miesiąc\n€42.00\nNastępny miesiąc\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSubskrypcje\n9\n7 – 9\n08:00:00 – 08:01:00",
+      "chart_points": 3,
+      "counter_checks": 4
+    },
+    {
+      "file": "yourspotify-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Your Spotify\n\nDane testowe · obserwacje sesji\n\n129\nPiosenki\n9g26m\nCzas\n63\nWykonawcy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPiosenki\n129\n123 – 129\n08:00:00 – 08:01:00\nCzas\n9g26m\n9g6m – 9g26m\n08:00:00 – 08:01:00\nWykonawcy\n63\n61 – 63\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    },
+    {
+      "file": "ghostfolio-pl-light.webp",
+      "size": [
+        664,
+        504
+      ],
+      "text": "Ghostfolio\n\nDane testowe · obserwacje sesji\n\n+1,1%\nDzisiaj\n+7%\nRok\n+12,3%\nOd początku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDzisiaj\n1,1%\n1,1% – 1,6%\n08:00:00 – 08:01:00\nRok\n7%\n7% – 7,5%\n08:00:00 – 08:01:00\nOd początku\n12,3%\n12,3% – 12,8%\n08:00:00 – 08:01:00",
+      "chart_points": 9,
+      "counter_checks": 3
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      0,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "xTeVe",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "xTeVe",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "xTeVe",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "xTeVe",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "xTeVe",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "xTeVe",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Dispatcharr",
+      "channels"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Dispatcharr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ghostfolio",
+      "max"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ghostfolio",
+      "today"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ghostfolio",
+      "year"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Minecraft",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "SparkyFitness",
+      "stats"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Sportarr",
+      "leagues"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Sportarr",
+      "queue"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Sportarr",
+      "wanted/missing"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Suwayomi",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Tracearr",
+      "streams"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Trilium",
+      "metrics"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "UniFi Drive",
+      "storage"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Vikunja",
+      "projects"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Vikunja",
+      "tasks"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Wallos",
+      "get_monthly_cost"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Wallos",
+      "get_subscriptions"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Your Spotify",
+      "artists"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Your Spotify",
+      "songs"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Your Spotify",
+      "time"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "xTeVe",
+      ""
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": false,
+  "catalogue": "activity-fixtures.json",
+  "source": "9ecd546f9f878466baee0f715ba75fdd53d7adca",
+  "fixture_sha256": "aaaf74e67b7075c24bfefab505d120839999acc9b2f74ae98d6688a3b6ca6d64"
+}

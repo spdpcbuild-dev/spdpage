@@ -67,6 +67,7 @@ vi.mock("widgets/widgets", () => ({
 }));
 
 import servicesProxy from "pages/api/services/proxy";
+import { widgetRevisions, widgetSnapshot } from "utils/config/widget-revision";
 
 function createMockRes() {
   const res = {
@@ -97,6 +98,44 @@ function createMockRes() {
 describe("pages/api/services/proxy", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("rejects obsolete or differently scoped revisions before any upstream proxy call and preserves legacy requests", async () => {
+    const old = { type: "linkwarden", url: "https://private.test", key: "old" };
+    const current = { ...old, key: "new" };
+    const oldRevision = widgetRevisions(old, "g", "s", 0).configurationRevision;
+    const revision = widgetRevisions(current, "g", "s", 0).configurationRevision;
+    getServiceWidget.mockResolvedValue(current);
+    const request = (revision, service = "s") => ({
+      method: "GET",
+      headers: { host: "localhost:3000" },
+      query: {
+        group: "g",
+        service,
+        index: "0",
+        endpoint: "collections",
+        ...(revision === undefined ? {} : { revision }),
+      },
+    });
+    const stale = createMockRes();
+    await servicesProxy(request(oldRevision), stale);
+    expect(stale.statusCode).toBe(409);
+    expect(stale.headers["Cache-Control"]).toBe("private, no-store");
+    expect(handlerFn.handler).not.toHaveBeenCalled();
+    const wrongScope = createMockRes();
+    await servicesProxy(request(revision, "other"), wrongScope);
+    expect(wrongScope.statusCode).toBe(409);
+    expect(handlerFn.handler).not.toHaveBeenCalled();
+    handlerFn.handler.mockImplementation(async (req, res) => {
+      expect(widgetSnapshot(req.query.group, req.query.service, req.query.index)).toBe(current);
+      return res.status(200).json({ ok: true });
+    });
+    const valid = createMockRes();
+    await servicesProxy(request(revision), valid);
+    expect(valid.statusCode).toBe(200);
+    const legacy = createMockRes();
+    await servicesProxy(request(undefined), legacy);
+    expect(legacy.statusCode).toBe(200);
   });
 
   it.each([

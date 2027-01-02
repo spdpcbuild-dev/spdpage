@@ -38,36 +38,46 @@ export default function Component({ service: configuredService }) {
   return (
     <Container service={service}>
       <Block label="fritzbox.connectionStatus" value={t(`fritzbox.connectionStatus${fritzboxData.connectionStatus}`)} />
-      <Block label="fritzbox.uptime" value={t("common.duration", { value: fritzboxData.uptime })} />
+      <Block
+        label="fritzbox.uptime"
+        metricRaw={fritzboxData.metricReadings?.uptime ?? null}
+        value={t("common.duration", { value: fritzboxData.uptime })}
+      />
       <Block
         label="fritzbox.maxDown"
         value={t("common.byterate", { value: fritzboxData.maxDown / 8, decimals: 1 })}
         highlightValue={fritzboxData.maxDown / 8}
+        metricRaw={Number.isFinite(fritzboxData.metricReadings?.maxDown) ? fritzboxData.metricReadings.maxDown / 8 : null}
       />
       <Block
         label="fritzbox.maxUp"
         value={t("common.byterate", { value: fritzboxData.maxUp / 8, decimals: 1 })}
         highlightValue={fritzboxData.maxUp / 8}
+        metricRaw={Number.isFinite(fritzboxData.metricReadings?.maxUp) ? fritzboxData.metricReadings.maxUp / 8 : null}
       />
       <Block
         label="fritzbox.down"
         value={t("common.byterate", { value: fritzboxData.down, decimals: 1 })}
         highlightValue={fritzboxData.down}
+        metricRaw={fritzboxData.metricReadings?.down ?? null}
       />
       <Block
         label="fritzbox.up"
         value={t("common.byterate", { value: fritzboxData.up, decimals: 1 })}
         highlightValue={fritzboxData.up}
+        metricRaw={fritzboxData.metricReadings?.up ?? null}
       />
       <Block
         label="fritzbox.received"
         value={t("common.bytes", { value: fritzboxData.received })}
         highlightValue={fritzboxData.received}
+        metricRaw={fritzboxData.metricReadings?.received ?? null}
       />
       <Block
         label="fritzbox.sent"
         value={t("common.bytes", { value: fritzboxData.sent })}
         highlightValue={fritzboxData.sent}
+        metricRaw={fritzboxData.metricReadings?.sent ?? null}
       />
       <Block label="fritzbox.externalIPAddress" value={fritzboxData.externalIPAddress} />
       <Block label="fritzbox.externalIPv6Address" value={fritzboxData.externalIPv6Address} />

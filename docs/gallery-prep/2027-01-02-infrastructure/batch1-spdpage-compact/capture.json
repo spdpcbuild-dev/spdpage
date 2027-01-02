@@ -1,0 +1,674 @@
+{
+  "captures": [
+    {
+      "file": "diskstation-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology DiskStation\n\nFixture data\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nFixture data\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gatus\n\nFixture data\n\n4\nSites Up\n0\nSites Down\n75%\nUptime",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Healthchecks\n\nFixture data\n\n10\nUp\n0\nDown",
+      "chart_points": 0,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nFixture data\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "File Browser\n\nFixture data\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "TP-Link Omada\n\nFixture data\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "evcc\n\nFixture data\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "diskstation-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology DiskStation\n\nFixture data\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nFixture data\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gatus\n\nFixture data\n\n4\nSites Up\n0\nSites Down\n75%\nUptime",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Healthchecks\n\nFixture data\n\n10\nUp\n0\nDown",
+      "chart_points": 0,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nFixture data\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "File Browser\n\nFixture data\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "TP-Link Omada\n\nFixture data\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "evcc\n\nFixture data\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "diskstation-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology DiskStation\n\nDane testowe\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nDane testowe\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gatus\n\nDane testowe\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Healthchecks\n\nDane testowe\n\n10\nDziała\n0\nNie działa",
+      "chart_points": 0,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nDane testowe\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "File Browser\n\nDane testowe\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "TP-Link Omada\n\nDane testowe\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "evcc\n\nDane testowe\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "diskstation-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology DiskStation\n\nDane testowe\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "qnap-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nDane testowe\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "gatus-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Gatus\n\nDane testowe\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "healthchecks-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Healthchecks\n\nDane testowe\n\n10\nDziała\n0\nNie działa",
+      "chart_points": 0,
+      "counter_checks": 2
+    },
+    {
+      "file": "arcane-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nDane testowe\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "filebrowser-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "File Browser\n\nDane testowe\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem",
+      "chart_points": 0,
+      "counter_checks": 3
+    },
+    {
+      "file": "omada-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "TP-Link Omada\n\nDane testowe\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy",
+      "chart_points": 0,
+      "counter_checks": 4
+    },
+    {
+      "file": "evcc-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "evcc\n\nDane testowe\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka",
+      "chart_points": 0,
+      "counter_checks": 4
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "evcc",
+      "state"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "evcc",
+      "state"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Arcane",
+      "containers"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Arcane",
+      "images"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Arcane",
+      "updates"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "File Browser",
+      "usage"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Gatus",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Healthchecks",
+      "checks"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "QNAP",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Synology DiskStation",
+      "system_storage"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Synology DiskStation",
+      "utilization"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "TP-Link Omada",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "evcc",
+      "state"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": true,
+  "catalogue": "infrastructure-fixtures.json",
+  "source": "ca06add4e9f20592236a35c6c212a84ec821c254"
+}

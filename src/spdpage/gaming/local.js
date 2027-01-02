@@ -13,7 +13,10 @@ export const baseOf = (value) => {
   return url;
 };
 
-export function askLocal(address, { method = "GET", headers = {}, body, limit = 20 * 1024 * 1024, enough } = {}) {
+export function askLocal(
+  address,
+  { method = "GET", headers = {}, body, limit = 20 * 1024 * 1024, enough, strictTLS = false } = {},
+) {
   return new Promise((resolve, reject) => {
     const secure = address.startsWith("https:");
     const data = body === undefined ? null : Buffer.from(body);
@@ -25,7 +28,7 @@ export function askLocal(address, { method = "GET", headers = {}, body, limit = 
         {
           method,
           headers: { ...headers, ...(data && { "Content-Length": data.length }) },
-          ...(secure && { rejectUnauthorized: false }),
+          ...(secure && { rejectUnauthorized: strictTLS }),
         },
         (response) => {
           const chunks = [];

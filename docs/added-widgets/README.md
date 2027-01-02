@@ -59,6 +59,7 @@ The data in the pictures is made up.
 | [HBM](hbm.md)             | new           | backups: successful, with warnings and failed; alarms             | API key                         | yes                                      |
 | [PeaNUT](peanut.md) | extended look | UPS measurements and independently selectable live charts | NUT via PeaNUT | partly |
 | [Portainer](portainer.md) | extended look | every environment, containers that need a look, stacks            | access token                    | partly                                   |
+| [Backup details (Backrest, Duplicati, Kopia, UrBackup, PBS)](backup-details.md) | extended look | configurable jobs, stores, recent operations, status and sizes | existing widget credentials | no |
 
 ## Hosts and disks
 
@@ -157,3 +158,15 @@ The third way is to change one line, `image`, to [SPDpage](../../README.md): it 
 ---
 
 Useful? You can [buy me a coffee](https://buymeacoffee.com/spdpc) ☕. Something does not work? [Write here](https://github.com/spdpcbuild-dev/spdpage/issues).
+
+[Storage appliances (DiskStation, QNAP, TrueNAS, OpenMediaVault, UniFi Drive)](storage-details.md) — extended details and observed charts.
+
+- [Extended DNS, proxy and mesh-network widgets](network-extra.md)
+
+- [Extended reading, statistics and ROM library widgets](reading-details.md)
+
+- [Extended operations monitoring widgets](ops-monitoring.md)
+
+[Household and knowledge (Homebox, Mealie, Paperless-ngx, PlantIt, Changedetection.io, FreshRSS, Miniflux)](knowledge-details.md) — aggregate details and observed charts.
+
+[Private household, subscription and health widgets](household-private-details.md) — opt-in observed charts and intentional privacy deferrals.
