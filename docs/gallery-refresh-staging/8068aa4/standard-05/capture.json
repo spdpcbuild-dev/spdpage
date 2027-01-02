@@ -1,0 +1,995 @@
+{
+  "captures": [
+    {
+      "file": "unraid-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unraid\n\nFixture data\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications",
+      "sha256": "264f0d9e56e7510d8b8cf9d250a4ff7f7e0db8b6e677e3a46ceb1d613f6950d3",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Syncthing Relay Server\n\nFixture data\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate",
+      "sha256": "c9b170d6d72303ac63ed8a73299c02b5182475376daab30ef274b6da0ee1e6d5",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing",
+      "sha256": "d428527607832a9e05108ed62a9a1b71ff319e901b1a582d70fb02c00d00007d",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenMediaVault\n\nFixture data\n\n9\nRunning\n1\nStopped\n10\nTotal",
+      "sha256": "1df5b6cf33f354463e72d0e94b774953444bb530e0d301bd2043a815467040e1",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Disk Station\n\nFixture data\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM",
+      "sha256": "31a345939b7a3a65a319c52c93ccd7de97645643453b1c41c04d17fab2669764",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nFixture data\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage",
+      "sha256": "0a01b194e6b054b3f3d9558384e90ec6eb4ce88d49cb494028bcf5d2791139be",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gatus\n\nFixture data\n\n4\nSites Up\n0\nSites Down\n75%\nUptime",
+      "sha256": "252aff37fbaeb3201a77d56183ff6b625c542dbaf23b78d5735bd378f761c11b",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Health checks\n\nFixture data\n\n10\nUp\n0\nDown",
+      "sha256": "625d33fc1379fda031e796bf4c0d942cb080179df9c922004660bb13ab6bdabd",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nFixture data\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates",
+      "sha256": "51bd4774a91f31a4bce747e722fa142a3f05da48aaccf5beb36648f23fad8205",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Filebrowser\n\nFixture data\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal",
+      "sha256": "3d1bd9f9d2cfd26b18aa3d78a60dcba43ba5508db361017c5bd13ea623e878a6",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Omada\n\nFixture data\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways",
+      "sha256": "60a3230af13a11145325bcb887f7c3b95a7a847565b6ff5509999b6e907f31c3",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "EVCC\n\nFixture data\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger",
+      "sha256": "a52ba689a2a73aaeb4924dd9265ca15ac3cc82231d4e600bd522710ec0c14af6",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDownload\n2.2 MB/s\nUpload",
+      "sha256": "a5445dbebcb13208093e7869d6f4c52abf34c79b299aea4d82f5764f20ee9c0f",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Syncthing\n\nFixture data\n\n4 / 4\nConnected\n98%\nSynced\n0\nErrors\n64 GiB\nStorage",
+      "sha256": "caf8335892bfde108734949d9c7c587ecea15f191c6716961506c60c20e8b94e",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ArgoCD\n\nFixture data\n\n8\nApps\n7\nSynced\n1\nOut Of Sync\n8\nHealthy",
+      "sha256": "abfdb5bca70879c95b3a46e2bb7c0561a2cd32f6c8c6ab730145afe1a4bab4d0",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Watchtower\n\nFixture data\n\n12\nScanned\n2\nUpdated\n0\nFailed",
+      "sha256": "762272c84512c6ab53214869b69e9bd114ff4fdbe2b3b7cd83395ba4ef5b5a83",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Zabbix\n\nFixture data\n\n2\nWarning\n2\nAverage\n1\nHigh\n0\nDisaster",
+      "sha256": "bb6aabb3b263d78e5466a228a9e23585f872b0b889ac39ff376dbf62bede975a",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Download Station\n\nFixture data\n\n1\nLeech\n12 MB/s\nDownload\n3\nSeed\n2 MB/s\nUpload",
+      "sha256": "f10d60fe50462b14a9973cc705f5b2e447f67cdbf7e3f8ea1183f963741878df",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "SABnzbd\n\nFixture data\n\n19 MB/s\nRate\n2\nQueue\n00:01:30\nTime Left",
+      "sha256": "5b2c9faf925e512d89feb60f18518b228b316b0aabea7cd7567e5912f3ce7aff",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookOrbit\n\nFixture data\n\n1,285\nBooks\n578\nAuthors\n134\nSeries\n6.2 GiB\nStorage",
+      "sha256": "ebd277fa2469ec813f9f3c443087932dc296552ae8786a7429063d21bcdabdfe",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    },
+    {
+      "file": "unraid-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unraid\n\nFixture data\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications",
+      "sha256": "d2b410ba0a6a681e905bc1cc57930bc9fc83985f276fc48443e04b4cba8920e5",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Syncthing Relay Server\n\nFixture data\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate",
+      "sha256": "13d709ae049af548cec1a32a0f6a77fd19d255a325a48cd51be9be03c57da6f2",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing",
+      "sha256": "30030a2252e788f2c4fe39148773b0e15e86207a2ec8eb48a0dde20f89ec2bdd",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenMediaVault\n\nFixture data\n\n9\nRunning\n1\nStopped\n10\nTotal",
+      "sha256": "71ade7c725596940005b5433ba3f5d2cd9162c94d94ba7a9f247807999d693ac",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Disk Station\n\nFixture data\n\n30 Days\nUptime\n2 TiB\nAvailable\n21%\nCPU\n56%\nMEM",
+      "sha256": "a642184dfda64742969bd5593b458caa15414797640226f15c7373d4a630fc8a",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nFixture data\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage",
+      "sha256": "fd31f631e8679b762f64abc1962f3d63e128132aca78207d7d41812d05948a03",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gatus\n\nFixture data\n\n4\nSites Up\n0\nSites Down\n75%\nUptime",
+      "sha256": "537459a95e8645fc238dfb80911046c1470c45ab1f7aadb6aa12d0c9cf57c8ad",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Health checks\n\nFixture data\n\n10\nUp\n0\nDown",
+      "sha256": "93982fdf06f2004ffb017e0135e44a42630c4530de721be251d576395c838797",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nFixture data\n\n22\nRunning\n0\nStopped\n22\nTotal\n1\nImage Updates",
+      "sha256": "aec9cc27370c38226e5f2e33ca73d1cb413fb193cc5292315411a36fe20f2b07",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Filebrowser\n\nFixture data\n\n582 GB\nAvailable\n418 GB\nUsed\n1 TB\nTotal",
+      "sha256": "35e8c794ef734121b392b36fe44e2fed15537808c6ce08bde455823915fe02ee",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Omada\n\nFixture data\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways",
+      "sha256": "78ebde5fbb5953a69a6adc2d2d181282a0eb788713d0ac99ce6ab3fe0e6c2651",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "EVCC\n\nFixture data\n\n3.2 kW\nProduction\n0.9 kW\nGrid\n1.3 kW\nConsumption\n2.8 kW\nCharger",
+      "sha256": "478b946b387629085fa4030aa3b795478d48de7fb7d99f3612b5d1146cdf195a",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FRITZ!Box\n\nFixture data\n\nConnected\nStatus\n1d\nUptime\n32.0 MB/s\nDownload\n2.2 MB/s\nUpload",
+      "sha256": "58db84afc830d3cd76e43fd9ff787e4f88c86b1981f1d75c92923183eaccbe30",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Syncthing\n\nFixture data\n\n4 / 4\nConnected\n98%\nSynced\n0\nErrors\n64 GiB\nStorage",
+      "sha256": "098950e4bc0199b73b32f6d6d88ff0df2c955ccb4cf612365fe17db0059701b2",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ArgoCD\n\nFixture data\n\n8\nApps\n7\nSynced\n1\nOut Of Sync\n8\nHealthy",
+      "sha256": "36abeff6d53ee7ca45f6d526bb945d397072cddde1dddbe27c0795174b86c507",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Watchtower\n\nFixture data\n\n12\nScanned\n2\nUpdated\n0\nFailed",
+      "sha256": "5fa5bc7b6e316361f42d9079c6f3ce38312fc449b81333a56424cee1722a64c8",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Zabbix\n\nFixture data\n\n2\nWarning\n2\nAverage\n1\nHigh\n0\nDisaster",
+      "sha256": "047f78f55961e4a336dcb3a1bb87502882f629a14c9b43ba49e359a654c7ac25",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Download Station\n\nFixture data\n\n1\nLeech\n12 MB/s\nDownload\n3\nSeed\n2 MB/s\nUpload",
+      "sha256": "67bae8ac96e949c3a6237c87114610184d713260e771147b8b17cce95a9f406c",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "SABnzbd\n\nFixture data\n\n19 MB/s\nRate\n2\nQueue\n00:01:30\nTime Left",
+      "sha256": "2deb87ba3c751ae5c9f51457b57497148426e41b2aa844386549f6f3ce361551",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookOrbit\n\nFixture data\n\n1,285\nBooks\n578\nAuthors\n134\nSeries\n6.2 GiB\nStorage",
+      "sha256": "96a98b04449eed2c31e92998b10383304d1a03186853ee0066b19511c59e24cf",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    },
+    {
+      "file": "unraid-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia",
+      "sha256": "756f3abfa67722cf6bd6774bdb3e6ff26ad3ce9f8835177d9c60a263c8c3a54c",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Syncthing Relay Server\n\nDane testowe\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość",
+      "sha256": "133f6a196967cd9335e353a2cd5d6db9c0914f127631426582f4e0e06803d727",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing",
+      "sha256": "234ae52f1eaab8c8e13b68a87a432546b47c88846b84a1fdd90a08578073db78",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenMediaVault\n\nDane testowe\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem",
+      "sha256": "8670f97c8754f43074b9cae3956c7c1f969b1b0b5a547a0c1bc3487239626ed9",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Disk Station\n\nDane testowe\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM",
+      "sha256": "04988cccbc4c3c628db8bfefee98ed0375b250681531cc0a7d7b4b0dd70045d0",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nDane testowe\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli",
+      "sha256": "8cbd8b6d53349c9987f157d55d46b341c1620c16e91902d36de0e906218b198c",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gatus\n\nDane testowe\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania",
+      "sha256": "f48d56f5b01db340dc3623c3e46747cd5eb6499b8573fd24b81af7189892a84b",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Health checks\n\nDane testowe\n\n10\nDziała\n0\nNie działa",
+      "sha256": "a546d843b25af19ee0b21145e474efc7178c294552eb653e7097f11194f6a227",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nDane testowe\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów",
+      "sha256": "920ea7c7ba88a4e9a574bfc95bec555eda98cb112c5c1a30727de3e552aa2812",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Filebrowser\n\nDane testowe\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem",
+      "sha256": "b2e32dfdd497935fb57b9984200de183cca28d63819e5eea8562662a91f7bdd4",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Omada\n\nDane testowe\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy",
+      "sha256": "c52a3bd6c0eb63b00f129a1d37c71a5f6f8ab3f153f90cd26ac9e372c899fb7a",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "EVCC\n\nDane testowe\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka",
+      "sha256": "97a68f3346e3c5dd4402705149ffef73b08d2226318b20d6b4168151618c228a",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nPobieranie\n2,2 MB/s\nWysyłanie",
+      "sha256": "b1f87b209979f2d60d452c2d7c53db7f8595cea36b1ea450913b5476e1ac08cc",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Syncthing\n\nDane testowe\n\n4 / 4\nPołączonych\n98%\nZsynchronizowane\n0\nBłędy\n64 GiB\nPamięć",
+      "sha256": "27392712cf097b1c87f2fe4cb03d944dba32b9083fa34b25f4441cffbc6f00ab",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ArgoCD\n\nDane testowe\n\n8\nAplikacje\n7\nSynchronizowane\n1\nBez synchronizacji\n8\nZdrowe",
+      "sha256": "19f173d116f0bfc6b5202bd241d202fd780eb50e64acb87e13d4b79865afa6c5",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Watchtower\n\nDane testowe\n\n12\nZeskanowane\n2\nZaktualizowane\n0\nNiepowodzenie",
+      "sha256": "d88c2df137b1c40cf3a953d2df5ede92c1f45880bad99f1ebe8238caf56c567b",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Zabbix\n\nDane testowe\n\n2\nOstrzeżenie\n2\nŚrednia\n1\nWysokie\n0\nKatastrofa",
+      "sha256": "39c40ae34238b7b44a15ec6035b902223bb6dbd338f19b1cbabe23900280bc30",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Download Station\n\nDane testowe\n\n1\nPobierane\n12 MB/s\nPobieranie\n3\nUdostępnianie\n2 MB/s\nWysyłanie",
+      "sha256": "2ec1f408f50c4637015b5c2b29621460c276c74292c3e0367f11b3425d41e004",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "SABnzbd\n\nDane testowe\n\n19 MB/s\nSzybkość\n2\nKolejka\n00:01:30\nPozostało",
+      "sha256": "611e893865aa49cf49d0a8b26ec38b0faba08b0d169c42f7fc9a95bbb13c09cc",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookOrbit\n\nDane testowe\n\n1285\nKsiążki\n578\nAutorzy\n134\nSerie\n6,2 GiB\nPamięć",
+      "sha256": "12a5ed2d28a591ddec9784df00416c68c576ca9026df1c2313581d930c104910",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    },
+    {
+      "file": "unraid-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia",
+      "sha256": "4f408a6cc64f8df84aecc997ff03f61706237239eb6f0002c07e068645e537b1",
+      "icon": "unraid",
+      "extendedSupported": true
+    },
+    {
+      "file": "strelaysrv-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Syncthing Relay Server\n\nDane testowe\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość",
+      "sha256": "4dc7be4a7a376f8a97f86b0e97f338b4f4ea1355f19675a686c9a5f1aa239c61",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing",
+      "sha256": "f38fe5e27743dfff3c5e0a2ef9aaf59651f711fd992a91a151c806ea9127eb51",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenMediaVault\n\nDane testowe\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem",
+      "sha256": "8899a515f1b477b090ba4958b73014d5734d51881c6c1002004e5b3a357d7499",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "diskstation-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Disk Station\n\nDane testowe\n\n30 Dni\nCzas działania\n2 TiB\nDostępne\n21%\nProcesor\n56%\nRAM",
+      "sha256": "66743361c2559175e2cf032eb6765a5fb1eb7f8ec14b572025635bdc704364bf",
+      "icon": "synology",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "QNAP\n\nDane testowe\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli",
+      "sha256": "5b460575200108fa8f3a9c823928fefa51661d0270bfedadf4d354fbb8b1e101",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "gatus-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Gatus\n\nDane testowe\n\n4\nDziałające strony\n0\nNiedziałające strony\n75%\nCzas działania",
+      "sha256": "2d37d0f38f10433425c57e5de37167c97d5359773418ca378ebe02aef7873780",
+      "icon": "gatus",
+      "extendedSupported": true
+    },
+    {
+      "file": "healthchecks-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Health checks\n\nDane testowe\n\n10\nDziała\n0\nNie działa",
+      "sha256": "5ef08742921ea9b648e137653811e3325aa44ab354bec7a2d721fb2015785598",
+      "icon": "healthchecks",
+      "extendedSupported": true
+    },
+    {
+      "file": "arcane-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Arcane\n\nDane testowe\n\n22\nDziała\n0\nZatrzymane\n22\nRazem\n1\nAktualizacje obrazów",
+      "sha256": "d2725d688aa876bb643f52259de0d632e202b340ac7bbae316757c33c3bbb5c6",
+      "icon": "arcane",
+      "extendedSupported": true
+    },
+    {
+      "file": "filebrowser-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Filebrowser\n\nDane testowe\n\n582 GB\nDostępne\n418 GB\nUżyte\n1 TB\nRazem",
+      "sha256": "7866aeb3f00eb556117d8b6825e24642b0151721a374fe1c90f7b6d9a266efe3",
+      "icon": "filebrowser",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Omada\n\nDane testowe\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy",
+      "sha256": "91c25acf0b69fb550bf4b1b90e6f1b5c50bd959fad6b6ebeddf1b854843c48d9",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "evcc-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "EVCC\n\nDane testowe\n\n3,2 kW\nProdukcja\n0,9 kW\nSiatka\n1,3 kW\nZużycie\n2,8 kW\nŁadowarka",
+      "sha256": "75a6d738c01c5707d8bd9359f24e7c79cbf12bc41e91feb0d89e038a3716b66f",
+      "icon": "evcc",
+      "extendedSupported": true
+    },
+    {
+      "file": "fritzbox-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "FRITZ!Box\n\nDane testowe\n\nPołączono\nStatus\n1d\nCzas działania\n32,0 MB/s\nPobieranie\n2,2 MB/s\nWysyłanie",
+      "sha256": "388fca2d7e257209c8e0ed43b756785bb52c6ac85c6d6b335f8f88be19922342",
+      "icon": "avm-fritzbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "syncthing-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Syncthing\n\nDane testowe\n\n4 / 4\nPołączonych\n98%\nZsynchronizowane\n0\nBłędy\n64 GiB\nPamięć",
+      "sha256": "9bdf74b130acab1853f63ba4ac3ddf7edbe7e1eaa29f4ece4272ece04ed8f670",
+      "icon": "syncthing",
+      "extendedSupported": true
+    },
+    {
+      "file": "argocd-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "ArgoCD\n\nDane testowe\n\n8\nAplikacje\n7\nSynchronizowane\n1\nBez synchronizacji\n8\nZdrowe",
+      "sha256": "c9405b938a73e92ff9dff8b6559647d09583969bce26247d14c3441a9549b197",
+      "icon": "argo-cd",
+      "extendedSupported": true
+    },
+    {
+      "file": "watchtower-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Watchtower\n\nDane testowe\n\n12\nZeskanowane\n2\nZaktualizowane\n0\nNiepowodzenie",
+      "sha256": "f063b81582c43c1af392e7b934aeb01d8193fff89f5a40e4bb7f230e636fc23a",
+      "icon": "watchtower",
+      "extendedSupported": true
+    },
+    {
+      "file": "zabbix-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Zabbix\n\nDane testowe\n\n2\nOstrzeżenie\n2\nŚrednia\n1\nWysokie\n0\nKatastrofa",
+      "sha256": "58062d527400e692226c72df7c0826f94796bf73981c35af72d445ecf6780879",
+      "icon": "zabbix",
+      "extendedSupported": true
+    },
+    {
+      "file": "downloadstation-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Synology Download Station\n\nDane testowe\n\n1\nPobierane\n12 MB/s\nPobieranie\n3\nUdostępnianie\n2 MB/s\nWysyłanie",
+      "sha256": "dbbf108bd29c4f87a99c5683e8e4add2db4fe7e4fc2ccc62ecc93c18459eca53",
+      "icon": "synology-download-station",
+      "extendedSupported": true
+    },
+    {
+      "file": "sabnzbd-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "SABnzbd\n\nDane testowe\n\n19 MB/s\nSzybkość\n2\nKolejka\n00:01:30\nPozostało",
+      "sha256": "79847733205c72d7ecba60b66d80f5897b560cf9870159375e159cb654bf2b59",
+      "icon": "sabnzbd",
+      "extendedSupported": true
+    },
+    {
+      "file": "bookorbit-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "BookOrbit\n\nDane testowe\n\n1285\nKsiążki\n578\nAutorzy\n134\nSerie\n6,2 GiB\nPamięć",
+      "sha256": "efdb50d15cb06de2aa46882e1d3f6552f7165530f51c50fa17ec9af0aff4d889",
+      "icon": "bookorbit",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Arcane",
+      "containers"
+    ],
+    [
+      "Arcane",
+      "images"
+    ],
+    [
+      "Arcane",
+      "updates"
+    ],
+    [
+      "ArgoCD",
+      "applications"
+    ],
+    [
+      "BookOrbit",
+      ""
+    ],
+    [
+      "EVCC",
+      "state"
+    ],
+    [
+      "FRITZ!Box",
+      "status"
+    ],
+    [
+      "Filebrowser",
+      "usage"
+    ],
+    [
+      "Gatus",
+      "status"
+    ],
+    [
+      "Health checks",
+      "checks"
+    ],
+    [
+      "MySpeed",
+      "info"
+    ],
+    [
+      "Omada",
+      "info"
+    ],
+    [
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "QNAP",
+      "status"
+    ],
+    [
+      "SABnzbd",
+      "queue"
+    ],
+    [
+      "Syncthing",
+      "completion"
+    ],
+    [
+      "Syncthing",
+      "connections"
+    ],
+    [
+      "Syncthing",
+      "error"
+    ],
+    [
+      "Syncthing Relay Server",
+      "status"
+    ],
+    [
+      "Synology Disk Station",
+      "system_info"
+    ],
+    [
+      "Synology Disk Station",
+      "system_storage"
+    ],
+    [
+      "Synology Disk Station",
+      "utilization"
+    ],
+    [
+      "Synology Download Station",
+      "list"
+    ],
+    [
+      "Unraid",
+      ""
+    ],
+    [
+      "Watchtower",
+      "watchtower"
+    ],
+    [
+      "Zabbix",
+      "trigger"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
