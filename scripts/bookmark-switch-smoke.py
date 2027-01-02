@@ -35,6 +35,9 @@ def verify_group_rows(rows, menu=False):
     for row in rows.all():
         bounds = row.bounding_box()
         name = row.locator(name_selector).bounding_box()
+        label = row.locator(".sp-menu-group-name" if menu else ".sp-group-name-text")
+        assert label.evaluate("node => getComputedStyle(node).fontSize === '14px'")
+        assert label.evaluate("node => parseFloat(getComputedStyle(node).lineHeight) >= 18")
         order = row.locator(order_selector).bounding_box()
         counter = row.locator(".sp-group-count")
         count = counter.bounding_box()
@@ -155,6 +158,10 @@ def verify(page, url, switch_case, config, appearance, width):
     listing = page.locator("aside.sp-editor[data-page='bookmarks']")
     listing.wait_for()
     verify_group_rows(listing.locator(".sp-group-head"))
+    entry = listing.locator(".sp-list-main:visible").first
+    entry.wait_for()
+    assert entry.evaluate("node => getComputedStyle(node).fontSize === '14px'")
+    assert entry.evaluate("node => parseFloat(getComputedStyle(node).minHeight) >= 46")
     if switch_case == "single" and width > 800:
         verify_editor_docking(page, listing)
         # Going back from a bookmark shows its section unfolded.
@@ -194,6 +201,7 @@ def verify(page, url, switch_case, config, appearance, width):
         first = groups.first
         first.locator(".sp-menu-group-label").click()
         assert first.get_attribute("open") is not None
+        assert first.locator(".sp-list-main").first.evaluate("node => getComputedStyle(node).fontSize === '14px'")
         first.locator(".sp-menu-group-label").click()
         assert first.get_attribute("open") is None
         menu_settings.get_by_role("button", name="Back", exact=True).click()
@@ -202,6 +210,22 @@ def verify(page, url, switch_case, config, appearance, width):
     listing.get_by_role("button", name="Back", exact=True).click()
     listing.wait_for(state="hidden")
     assert not page.locator("#footer .sp-footer-button[aria-pressed='true']").count()
+    if switch_case == "single":
+        page.locator("#footer").get_by_role("button", name="Edit", exact=True).click()
+        widget_editor = page.locator("aside.sp-editor[data-page='home']")
+        widget_editor.wait_for()
+        service_group = widget_editor.get_by_role("button", name="Services", exact=True)
+        service_group.wait_for()
+        verify_group_rows(widget_editor.locator(".sp-group-head"))
+        if service_group.get_attribute("aria-expanded") == "false":
+            service_group.click()
+        fixture = widget_editor.locator(".sp-list-main:visible").first
+        fixture.wait_for()
+        assert fixture.evaluate("node => getComputedStyle(node).fontSize === '14px'")
+        assert fixture.evaluate("node => parseFloat(getComputedStyle(node).minHeight) >= 46")
+        widget_editor.locator("button.sp-done").click()
+        widget_editor.wait_for(state="hidden")
+        assert not page.locator("#footer .sp-footer-button[aria-pressed='true']").count()
     print(f"PASS {switch_case} {width}")
 
 
