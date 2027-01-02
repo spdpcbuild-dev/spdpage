@@ -1,0 +1,1035 @@
+{
+  "captures": [
+    {
+      "file": "pihole-en-dark.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "PiHole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity\nDNS summary\nTotal DNS queries\n18,214\nBlocked by filters\n3,824\nCache / local replies\n2,710\nForwarded\n11,680\nClients\n12\nDNS query types (Pi-hole 6)\nA\n11,420\nAAAA\n6,284\nPTR\n510\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 184\n1/1/27, 9:00 AM\n920 / 200",
+      "sha256": "b2e18ddc898ea312138e86018eb17bead654b42a79333cae8b226428dcee5b27",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-en-dark.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n58%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n1 day ago\n476.8 MiB\nDemo documentation\n2 days ago\n143.1 MiB",
+      "sha256": "1d5d56102338b4132411d3fbc21b56c3faa656696ae33322a98eebf34c255534",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-en-dark.webp",
+      "size": [
+        664,
+        354
+      ],
+      "text": "Radarr\n\nFixture data\n\n5\nWanted\n8\nMissing\n1\nQueued\n128\nMovies\nDownloading\nS\nSample movie A\n2026\n3m\n75%\nComing soon\nS\nSample movie B\n2027\ntomorrow · digital release\nJan 3\nS\nSample movie C\n2027\nin 6 days · downloaded\nJan 8",
+      "sha256": "ead803cab10d1cb264d0f330b58b49ca0da3d39281cfba1dfdbafc5843c923f5",
+      "icon": "radarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-en-dark.webp",
+      "size": [
+        664,
+        344
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRunning\n2\nStopped\n14\nTotal\nEnvironments\nDemo environment A\nstacks: 5 · images: 12 GB\n12 / 14\nDemo environment B\nNeed a look\nDemo container\nDemo environment A · Health check failed\nunhealthy\nDemo stack\nstack stopped",
+      "sha256": "c5cc5dcb2fb68d322a0f8e112b7931a881d928ae83e6c6e9f52e7bdf980e5469",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-en-dark.webp",
+      "size": [
+        664,
+        518
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nD\nDemo nature series\nDemo viewer B · paused\n12 min\nRecently added films\nS\nSample documentary\n1 day ago\nRecently added series\nS\nSample series\n23 hours ago\nRecently added albums\nD\nDemo album\n1 day ago",
+      "sha256": "2b00a75712580a75c6b4f71151ec25e4c835f5496c2d5596413d261c44f79fd0",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-en-dark.webp",
+      "size": [
+        664,
+        308
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries\nFrom your photos\n2024",
+      "sha256": "39c531df29207f1118b74d19d1a969146ad37143a30a7c744d6b4d6d4d912747",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-en-dark.webp",
+      "size": [
+        664,
+        293
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDatastore\n1\nFailed Tasks 24h\n8%\nCPU\n38%\nMemory\nDatastores\ndemo-store\n240 GB / 500 GB\nRecent operations\nbackup\nSuccessful\nLast: 1/1/27, 10:00 AM\nverify\nErrors\nLast: 1/1/27, 10:00 AM",
+      "sha256": "0605960863d10fb38c6b358fa9e8bc58d52404f686487b926a7e250d5195ab74",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-en-dark.webp",
+      "size": [
+        664,
+        620
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs\nResources by type\nTotal\n32\nAgents / hosts\n3\nVirtual machines\n8\nSystem containers\n12\nDocker resources\n9\nResources by state\nOnline\n3\nRunning\n25\nStopped\n4\nResources by source\nProxmox\n23\nDocker\n9\nHealth verdicts\nActive alerts\n1\nOK\n27\nNeeds attention\n4\nCritical\n1",
+      "sha256": "c1a8ac1a2b7b033b2cf69f7cde6e211385ba6311a810c31529b7930e62449802",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-en-dark.webp",
+      "size": [
+        664,
+        400
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers\nNodes (returned)\nNode 1\nServers: 3 · Configured RAM allocation: 4.3 GB · Configured RAM capacity: 8.6 GB · Configured disk allocation: 32.2 GB · Configured disk capacity: 64.4 GB · RAM overallocation: Unlimited · Disk overallocation: 0%\nConfigured\nNode 2\nServers: 2 · Configured RAM allocation: 2.1 GB · Configured RAM capacity: 4.3 GB · Configured disk allocation: 10.7 GB · Configured disk capacity: 32.2 GB\nMaintenance",
+      "sha256": "7562ad942ccbb7a3e76afab266ba0ec7ad3f0edcd3e1450cb6b975d64013fb1b",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-en-dark.webp",
+      "size": [
+        664,
+        484
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGrabs\n1,940\nQueries\n0\nFail Grabs\n3\nFail Queries\nIndexer details\nDemo indexer A\nQueries\n1,120\nGrabs\n87\nFail Queries\n3\nFail Grabs\n0\nResponse time\n238 ms\nGrab response time\n324 ms\nRSS queries\n205\nAuthentication queries\n14\nFailed RSS queries\n0\nFailed authentication queries\n0\nDemo indexer B\nQueries\n820\nGrabs\n38\nFail Queries\n0\nFail Grabs\n0\nResponse time\n189 ms\nGrab response time\n230 ms\nRSS queries\n110\nAuthentication queries\n3\nFailed RSS queries\n0\nFailed authentication queries\n0",
+      "sha256": "ad66ef3916b5e889dec918da6a5b7f31996e5bf5b418a5f59633af90e218c8e2",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Plant-it\n\nFixture data\n\n32\nEvents\n14\nPlants\n17\nPhotos\n8\nSpecies\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlants\n14\n12 – 14\n8:00:00 AM – 8:01:00 AM\nEvents\n32\n28 – 32\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "71de9fd353d21e8a9aa2a6d97d5d32195bb22533f5c89eb762923d7cb4dc76d6",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Prometheus\n\nFixture data\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTargets Up\n24\n19 – 24\n8:00:00 AM – 8:01:00 AM\nTargets Down\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM\nTotal Targets\n25\n22 – 25\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "62621e1b9dd31cf06e35018b166c5eeebc6a527c198fa3581d729d5305e44788",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Proxmox\n\nFixture data\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n19%\n19% – 37%\n8:00:00 AM – 8:01:00 AM\nMEM\n56.25%\n53.13% – 59.38%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "04044537344d402545c9f5335f06fd94c36e31acb97db0e17b1b5259fd82197f",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "pfSense\n\nFixture data\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLoad Avg\n0.41\n0.32 – 0.72\n8:00:00 AM – 8:01:00 AM\nMem Usage\n45%\n42% – 48%\n8:00:00 AM – 8:01:00 AM\nTemp\n47°C\n46°C – 48°C\n8:00:00 AM – 8:01:00 AM\nDisk Usage\n35%\n33% – 35%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "df59b50505c5b3d0caa94de56b44a054a64c6b458efb91f4592ab13079fc16cd",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "QNAP\n\nFixture data\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Usage\n22%\n18% – 31%\n8:00:00 AM – 8:01:00 AM\nMEM Usage\n51.42%\n49.95% – 53.61%\n8:00:00 AM – 8:01:00 AM\nSystem Temp\n39°C\n38°C – 40°C\n8:00:00 AM – 8:01:00 AM\nPool Usage\n52.55%\n52.5% – 52.55%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "9b5a98c65844f0bdb94d0553e8f592edcdda72b8109ae55399898ec809f209d4",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Readarr\n\nFixture data\n\n10\nWanted\n4\nQueued\n236\nBooks\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n10\n10 – 12\n8:00:00 AM – 8:01:00 AM\nBooks\n236\n234 – 236\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "8977da52234504b1f680bc7eb5722feeb99682c8b7a1d3784f5608d72a0d5173",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Pyload\n\nFixture data\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSpeed\n4.19 MB/s\n2.10 MB/s – 4.19 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "1a60e2740f8d2be08fe5928090902775adca35f71e5206b532d67c76c3e0f0be",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "qui\n\nFixture data\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n10.00 MiB/s\n8.00 MiB/s – 10.00 MiB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n976.56 kiB/s\n781.25 kiB/s – 976.56 kiB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e2461a99ec15be6d42c27782c760ce9ff212ee0f448fc0135f9728c94fec7ebb",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-en-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "PlayStation Network\n\nFixture data\n\nP\nPlayerOne\nOnline · PS5\n312\nLevel\n7\nPlatinum\n777\nTrophies\nActive\nPS Plus\nRecently played\nDeep Rally\n1 h\nWho is playing\nA\nAda\nOnline",
+      "sha256": "7ea8846f0c09cfdf37f82b142d56fd8ec735f4b1503d810a632041252a0cd6c0",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-en-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "RetroAchievements\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12,450\nPoints\n920\nPlace\n15\nMastered\n30\nBeaten\nRecently played\nDeep Rally\n1 h\nFriends\nA\nAda\nOnline",
+      "sha256": "622f9f0b66eb343ce835be91a9faed735daab30a9b7eba246afe2af9fb4ea217",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "pihole-en-light.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "PiHole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity\nDNS summary\nTotal DNS queries\n18,214\nBlocked by filters\n3,824\nCache / local replies\n2,710\nForwarded\n11,680\nClients\n12\nDNS query types (Pi-hole 6)\nA\n11,420\nAAAA\n6,284\nPTR\n510\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 184\n1/1/27, 9:00 AM\n920 / 200",
+      "sha256": "1ab4e440080bd0a2801f7fdeb362f32c0347570407e9b840589b874e8bebdef7",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-en-light.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload\nDownloading\nDemo Linux ISO\n2.2 GiB / 3.7 GiB · 5.0 MiB/s · 5m20s\n58%\nPublic sample archive\n572.2 MiB / 1.9 GiB · waiting\n30%\nFinished lately\nOpen dataset\n1 day ago\n476.8 MiB\nDemo documentation\n2 days ago\n143.1 MiB",
+      "sha256": "2bd4181080d0a4439b12a69bb1ab78ace40a5594daf1e2e151b28b8e188f006e",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-en-light.webp",
+      "size": [
+        664,
+        354
+      ],
+      "text": "Radarr\n\nFixture data\n\n5\nWanted\n8\nMissing\n1\nQueued\n128\nMovies\nDownloading\nS\nSample movie A\n2026\n3m\n75%\nComing soon\nS\nSample movie B\n2027\ntomorrow · digital release\nJan 3\nS\nSample movie C\n2027\nin 6 days · downloaded\nJan 8",
+      "sha256": "7919200bbd3519687b0ca39f427de9839e4286b75f630ba0d22f96f669f88cb2",
+      "icon": "radarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-en-light.webp",
+      "size": [
+        664,
+        344
+      ],
+      "text": "Portainer\n\nFixture data\n\n12\nRunning\n2\nStopped\n14\nTotal\nEnvironments\nDemo environment A\nstacks: 5 · images: 12 GB\n12 / 14\nDemo environment B\nNeed a look\nDemo container\nDemo environment A · Health check failed\nunhealthy\nDemo stack\nstack stopped",
+      "sha256": "e500f01c4c433a30da62469f5692e886efdfaac48f2773695fd329ec256745fa",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-en-light.webp",
+      "size": [
+        664,
+        518
+      ],
+      "text": "Plex\n\nFixture data\n\n2\nActive Streams\n340\nAlbums\n128\nMovies\n42\nTV Shows\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nD\nDemo nature series\nDemo viewer B · paused\n12 min\nRecently added films\nS\nSample documentary\n1 day ago\nRecently added series\nS\nSample series\n23 hours ago\nRecently added albums\nD\nDemo album\n1 day ago",
+      "sha256": "48ff57fffb9f74c0a29e9ea96bdceeb80aafa4a4adb487b2863f1540c2275bfd",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-en-light.webp",
+      "size": [
+        664,
+        308
+      ],
+      "text": "PhotoPrism\n\nFixture data\n\n32\nAlbums\n18,420\nPhotos\n420\nVideos\n12\nPeople\n36\nFavorites\n7\nTo Review\n24\nPlaces\n3\nCountries\nFrom your photos\n2024",
+      "sha256": "e459658e7f0e1140da04383c102d04ad2e2c06b245a755fc24067c494b22c861",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-en-light.webp",
+      "size": [
+        664,
+        293
+      ],
+      "text": "Proxmox Backup Server\n\nFixture data\n\n48%\nDatastore\n1\nFailed Tasks 24h\n8%\nCPU\n38%\nMemory\nDatastores\ndemo-store\n240 GB / 500 GB\nRecent operations\nbackup\nSuccessful\nLast: 1/1/27, 10:00 AM\nverify\nErrors\nLast: 1/1/27, 10:00 AM",
+      "sha256": "cafa189654a3f0db3d0c46c49d525cf6d9a92b69c6621591340918a1dc938e51",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-en-light.webp",
+      "size": [
+        664,
+        620
+      ],
+      "text": "Pulse\n\nFixture data\n\n3\nNodes\n8\nVMs\n12\nLXCs\nResources by type\nTotal\n32\nAgents / hosts\n3\nVirtual machines\n8\nSystem containers\n12\nDocker resources\n9\nResources by state\nOnline\n3\nRunning\n25\nStopped\n4\nResources by source\nProxmox\n23\nDocker\n9\nHealth verdicts\nActive alerts\n1\nOK\n27\nNeeds attention\n4\nCritical\n1",
+      "sha256": "af4c5b284b57520b70c8d43784ef88b439775e55ae3be56d169a391852bb09e7",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-en-light.webp",
+      "size": [
+        664,
+        400
+      ],
+      "text": "Pterodactyl\n\nFixture data\n\n2\nNodes\n5\nServers\nNodes (returned)\nNode 1\nServers: 3 · Configured RAM allocation: 4.3 GB · Configured RAM capacity: 8.6 GB · Configured disk allocation: 32.2 GB · Configured disk capacity: 64.4 GB · RAM overallocation: Unlimited · Disk overallocation: 0%\nConfigured\nNode 2\nServers: 2 · Configured RAM allocation: 2.1 GB · Configured RAM capacity: 4.3 GB · Configured disk allocation: 10.7 GB · Configured disk capacity: 32.2 GB\nMaintenance",
+      "sha256": "ab678e03ae0840bcfe138814914126bfd5d48c78d6d0ddaa099f68e72a33efb6",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-en-light.webp",
+      "size": [
+        664,
+        484
+      ],
+      "text": "Prowlarr\n\nFixture data\n\n125\nGrabs\n1,940\nQueries\n0\nFail Grabs\n3\nFail Queries\nIndexer details\nDemo indexer A\nQueries\n1,120\nGrabs\n87\nFail Queries\n3\nFail Grabs\n0\nResponse time\n238 ms\nGrab response time\n324 ms\nRSS queries\n205\nAuthentication queries\n14\nFailed RSS queries\n0\nFailed authentication queries\n0\nDemo indexer B\nQueries\n820\nGrabs\n38\nFail Queries\n0\nFail Grabs\n0\nResponse time\n189 ms\nGrab response time\n230 ms\nRSS queries\n110\nAuthentication queries\n3\nFailed RSS queries\n0\nFailed authentication queries\n0",
+      "sha256": "5ab6a305b4cc94b8e442205915e1ada6311ffd28d6eb1e2ebecffe50484b1ed7",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Plant-it\n\nFixture data\n\n32\nEvents\n14\nPlants\n17\nPhotos\n8\nSpecies\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlants\n14\n12 – 14\n8:00:00 AM – 8:01:00 AM\nEvents\n32\n28 – 32\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "d924e66186ff549e2810a9c2dbb15d5bce0355b4122be27391b7c80ae8fa9e4f",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Prometheus\n\nFixture data\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTargets Up\n24\n19 – 24\n8:00:00 AM – 8:01:00 AM\nTargets Down\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM\nTotal Targets\n25\n22 – 25\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0ad530543fb79ff9362ccca136153ba1e07cd5f7e0d6fbf11319d63c02021178",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Proxmox\n\nFixture data\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n19%\n19% – 37%\n8:00:00 AM – 8:01:00 AM\nMEM\n56.25%\n53.13% – 59.38%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "25177917c1ade35adba83b570effe67d98427d6213f41d3185812d7f211ba50a",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "pfSense\n\nFixture data\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLoad Avg\n0.41\n0.32 – 0.72\n8:00:00 AM – 8:01:00 AM\nMem Usage\n45%\n42% – 48%\n8:00:00 AM – 8:01:00 AM\nTemp\n47°C\n46°C – 48°C\n8:00:00 AM – 8:01:00 AM\nDisk Usage\n35%\n33% – 35%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "725bcb844dfbc4ed1530fda5ceec5f39afc63fec2e1525433e16364d4d0e06dd",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "QNAP\n\nFixture data\n\n22%\nCPU Usage\n51%\nMEM Usage\n39°C\nSystem Temp\n53%\nPool Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Usage\n22%\n18% – 31%\n8:00:00 AM – 8:01:00 AM\nMEM Usage\n51.42%\n49.95% – 53.61%\n8:00:00 AM – 8:01:00 AM\nSystem Temp\n39°C\n38°C – 40°C\n8:00:00 AM – 8:01:00 AM\nPool Usage\n52.55%\n52.5% – 52.55%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "8a3a69b7b6ee992bb107cdd2824e5ca33dc799896002a6f83993ee3e2212b547",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Readarr\n\nFixture data\n\n10\nWanted\n4\nQueued\n236\nBooks\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n10\n10 – 12\n8:00:00 AM – 8:01:00 AM\nBooks\n236\n234 – 236\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "24e2c1447bee0d6ed9d52a2ad0711986c740e7450fa0ab89754db6c51f602b14",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Pyload\n\nFixture data\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nSpeed\n4.19 MB/s\n2.10 MB/s – 4.19 MB/s\n8:00:00 AM – 8:01:00 AM\nQueue\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "ad4ef930a35242a43a524f8817845f3e6b2f02e40528fd46847d181b0ed720b2",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "qui\n\nFixture data\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n10.00 MiB/s\n8.00 MiB/s – 10.00 MiB/s\n8:00:00 AM – 8:01:00 AM\nUpload\n976.56 kiB/s\n781.25 kiB/s – 976.56 kiB/s\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "649289f15962aa162172cf3c389cff7bbcf23ab52837157f27bc3ce1f3bb0c0d",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-en-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "PlayStation Network\n\nFixture data\n\nP\nPlayerOne\nOnline · PS5\n312\nLevel\n7\nPlatinum\n777\nTrophies\nActive\nPS Plus\nRecently played\nDeep Rally\n1 h\nWho is playing\nA\nAda\nOnline",
+      "sha256": "ea33071eead0a025bdefc532cc45f28036882a06a46109647ab72538a84fbcdd",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-en-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "RetroAchievements\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12,450\nPoints\n920\nPlace\n15\nMastered\n30\nBeaten\nRecently played\nDeep Rally\n1 h\nFriends\nA\nAda\nOnline",
+      "sha256": "91a776329f83331bc42ee9c4429f0410a8880bdb80dcf2f51fd3bf53d84188ff",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "pihole-pl-dark.webp",
+      "size": [
+        664,
+        531
+      ],
+      "text": "PiHole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n18 214\nZablokowane przez filtry\n3824\nOdpowiedzi z pamięci podręcznej / lokalne\n2710\nPrzekazane\n11 680\nKlienci\n12\nTypy zapytań DNS (Pi-hole 6)\nA\n11 420\nAAAA\n6284\nPTR\n510\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 184\n1.01.2027, 09:00\n920 / 200",
+      "sha256": "187444fc7ab76edb36a9eb3e53e8b9aadee8c7b1fa3585959313211797a1675b",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-pl-dark.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n58%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n1 dzień temu\n476,8 MiB\nDemo documentation\n2 dni temu\n143,1 MiB",
+      "sha256": "8a4872df5d8b5f00d6892f4bdbb3990432e02bfc742d77653c67268adc94ef1d",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-pl-dark.webp",
+      "size": [
+        664,
+        355
+      ],
+      "text": "Radarr\n\nDane testowe\n\n5\nPoszukiwane\n8\nBrakujące\n1\nW kolejce\n128\nFilmy\nPobierane\nS\nSample movie A\n2026\n3m\n75%\nNadchodzi\nS\nSample movie B\n2027\njutro · premiera cyfrowa\n3 sty\nS\nSample movie C\n2027\nza 6 dni · pobrane\n8 sty",
+      "sha256": "49e6f25b214e96d735ac135eba79ce012da84234b704f19a8662f6f5cc1b99bd",
+      "icon": "radarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-pl-dark.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDziała\n2\nZatrzymane\n14\nRazem\nŚrodowiska\nDemo environment A\nstacki: 5 · obrazy: 12 GB\n12 / 14\nDemo environment B\nWymagają uwagi\nDemo container\nDemo environment A · Health check failed\nniezdrowy\nDemo stack\nstack zatrzymany",
+      "sha256": "c6f21c43647c8752cc2c85ccd909eee33925f35be2f5ae96a14c3cbbbce01306",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-pl-dark.webp",
+      "size": [
+        664,
+        518
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nD\nDemo nature series\nDemo viewer B · pauza\n12 min\nOstatnio dodane filmy\nS\nSample documentary\n1 dzień temu\nOstatnio dodane seriale\nS\nSample series\n23 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n1 dzień temu",
+      "sha256": "c55e83b53fbf9e10705b306ae1557b9c8afbabe65061a1cfdcd067fc70af46ae",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-pl-dark.webp",
+      "size": [
+        664,
+        308
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje\nZ Twoich zdjęć\n2024",
+      "sha256": "62f59b23c5c15a91ff9da0ac507f84bea9ce9816411f8182f0a9304a20f7648f",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-pl-dark.webp",
+      "size": [
+        664,
+        293
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMagazyn danych\n1\nNieudane zadania 24h\n8%\nProcesor\n38%\nPamięć\nMagazyny\ndemo-store\n240 GB / 500 GB\nOstatnie operacje\nbackup\nUdane\nOstatnia: 1.01.2027, 10:00\nverify\nBłędy\nOstatnia: 1.01.2027, 10:00",
+      "sha256": "9d0bdfb0e3bdc16c310a21bb9546fa0bc664f6c65f1005ceee38ecf4a2e918f1",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-pl-dark.webp",
+      "size": [
+        664,
+        621
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC\nZasoby wg typu\nŁącznie\n32\nAgenty / hosty\n3\nMaszyny wirtualne\n8\nKontenery systemowe\n12\nZasoby Dockera\n9\nZasoby wg stanu\nDostępny\n3\nUruchomione\n25\nZatrzymane\n4\nZasoby wg źródła\nProxmox\n23\nDocker\n9\nOcena kondycji\nAktywne alerty\n1\nOK\n27\nWymaga uwagi\n4\nKrytyczny\n1",
+      "sha256": "7cf1297224cc0cbef826388223db4d2338ffc8311eff50736d18758b0a04bfb2",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-pl-dark.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery\nWęzły (zwrócone)\nWęzeł 1\nSerwery: 3 · Przydział RAM: 4,3 GB · Skonfigurowana pojemność RAM: 8,6 GB · Przydział dysku: 32,2 GB · Skonfigurowana pojemność dysku: 64,4 GB · Nadsubskrypcja RAM: Bez limitu · Nadsubskrypcja dysku: 0%\nSkonfigurowany\nWęzeł 2\nSerwery: 2 · Przydział RAM: 2,1 GB · Skonfigurowana pojemność RAM: 4,3 GB · Przydział dysku: 10,7 GB · Skonfigurowana pojemność dysku: 32,2 GB\nKonserwacja",
+      "sha256": "efa8b3dc446a46eea7362b028d958120eeb874e340cd6ab808b31456ba4f7ace",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-pl-dark.webp",
+      "size": [
+        664,
+        517
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPochwycenia\n1940\nZapytania\n0\nNieudane pochwycenia\n3\nNieudane zapytania\nSzczegóły indeksatorów\nDemo indexer A\nZapytania\n1120\nPochwycenia\n87\nNieudane zapytania\n3\nNieudane pochwycenia\n0\nCzas odpowiedzi\n238 ms\nCzas odpowiedzi pobrania\n324 ms\nZapytania RSS\n205\nZapytania uwierzytelniające\n14\nNieudane zapytania RSS\n0\nNieudane uwierzytelnienia\n0\nDemo indexer B\nZapytania\n820\nPochwycenia\n38\nNieudane zapytania\n0\nNieudane pochwycenia\n0\nCzas odpowiedzi\n189 ms\nCzas odpowiedzi pobrania\n230 ms\nZapytania RSS\n110\nZapytania uwierzytelniające\n3\nNieudane zapytania RSS\n0\nNieudane uwierzytelnienia\n0",
+      "sha256": "8b8741c55e65b8b37141f32887de25277e7224db1a70f279b7134c208a1b2b5a",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Plant-it\n\nDane testowe\n\n32\nWydarzenia\n14\nRośliny\n17\nZdjęcia\n8\nGatunki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nRośliny\n14\n12 – 14\n08:00:00 – 08:01:00\nWydarzenia\n32\n28 – 32\n08:00:00 – 08:01:00",
+      "sha256": "dd54e2e1b733376ea987ed2156796f4ab2ed7248be48a38867be170f4cb12b90",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Prometheus\n\nDane testowe\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCele włączone\n24\n19 – 24\n08:00:00 – 08:01:00\nCele wyłączone\n1\n1 – 3\n08:00:00 – 08:01:00\nWszystkich Celi\n25\n22 – 25\n08:00:00 – 08:01:00",
+      "sha256": "3d6036e3c2836004f823943f7470c7ba9d9c23ef78bf8e8aab4534c0c857db86",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Proxmox\n\nDane testowe\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n19%\n19% – 37%\n08:00:00 – 08:01:00\nRAM\n56,25%\n53,13% – 59,38%\n08:00:00 – 08:01:00",
+      "sha256": "36febdc584fce06068782662527fc7843e7c2dd8409c1ea9a34d84e63dc80436",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "pfSense\n\nDane testowe\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nŚr. Obciążenie\n0,41\n0,32 – 0,72\n08:00:00 – 08:01:00\nUżycie pamięci\n45%\n42% – 48%\n08:00:00 – 08:01:00\nTemperatura\n47°C\n46°C – 48°C\n08:00:00 – 08:01:00\nUżycie dysku\n35%\n33% – 35%\n08:00:00 – 08:01:00",
+      "sha256": "a8e72ea4cf5e86c440e5a8ada12dab8bcdd930f181d0d5e38cbd47c62b63ecbb",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "QNAP\n\nDane testowe\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżycie CPU\n22%\n18% – 31%\n08:00:00 – 08:01:00\nUżycie pamięci\n51,42%\n49,95% – 53,61%\n08:00:00 – 08:01:00\nTemperatura systemu\n39°C\n38°C – 40°C\n08:00:00 – 08:01:00\nWykorzystanie puli\n52,55%\n52,5% – 52,55%\n08:00:00 – 08:01:00",
+      "sha256": "216bccf3af1a458dbcfab111247d34bdb7e89e6833e3eafd1bfbd90ca7859474",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Readarr\n\nDane testowe\n\n10\nPoszukiwane\n4\nW kolejce\n236\nKsiążki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n10\n10 – 12\n08:00:00 – 08:01:00\nKsiążki\n236\n234 – 236\n08:00:00 – 08:01:00",
+      "sha256": "0b06688e735d7de70adc6ff8e050d82da71bda8dabbb1cf9dc2fca6a360bb874",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Pyload\n\nDane testowe\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrędkość\n4,19 MB/s\n2,10 MB/s – 4,19 MB/s\n08:00:00 – 08:01:00\nW kolejce\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "sha256": "20ce10cf1ebdf329eae099fdfbc9dc93b4b143e4fb82e3257b503f25197ecbd1",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "qui\n\nDane testowe\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n10,00 MiB/s\n8,00 MiB/s – 10,00 MiB/s\n08:00:00 – 08:01:00\nWysyłanie\n976,56 kiB/s\n781,25 kiB/s – 976,56 kiB/s\n08:00:00 – 08:01:00",
+      "sha256": "a2b0a37ff68e1b9c72ce6ddc34cc6b0b0f27ba8399e8b45e941479e8d4a86e2b",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-pl-dark.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "PlayStation Network\n\nDane testowe\n\nP\nPlayerOne\nDostępny · PS5\n312\nPoziom\n7\nPlatyna\n777\nTrofea\nAktywny\nPS Plus\nOstatnio grane\nDeep Rally\n1 godz.\nKto teraz gra\nA\nAda\nDostępny",
+      "sha256": "0c7e1b39daf99f91ad22b346b33ff11cf8296cd8ecaa7ae00e339401e8f4f080",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-pl-dark.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "RetroAchievements\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 450\nPunkty\n920\nMiejsce\n15\nNa 100%\n30\nUkończone gry\nOstatnio grane\nDeep Rally\n1 godz.\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "40e2aa9e9cbfbe93ee1c3c7f1e188bbfd0c7cbe4a3d7db9b2fcfd80fd1d227ed",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "pihole-pl-light.webp",
+      "size": [
+        664,
+        531
+      ],
+      "text": "PiHole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n18 214\nZablokowane przez filtry\n3824\nOdpowiedzi z pamięci podręcznej / lokalne\n2710\nPrzekazane\n11 680\nKlienci\n12\nTypy zapytań DNS (Pi-hole 6)\nA\n11 420\nAAAA\n6284\nPTR\n510\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 184\n1.01.2027, 09:00\n920 / 200",
+      "sha256": "a75baf7fbd2eefabffa2961a368bb56091954bfc2bda4c2d65df3ceac47efc92",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-pl-light.webp",
+      "size": [
+        664,
+        338
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie\nPobierane\nDemo Linux ISO\n2,2 GiB / 3,7 GiB · 5,0 MiB/s · 5m20s\n58%\nPublic sample archive\n572,2 MiB / 1,9 GiB · czeka\n30%\nOstatnio pobrane\nOpen dataset\n1 dzień temu\n476,8 MiB\nDemo documentation\n2 dni temu\n143,1 MiB",
+      "sha256": "b26208eef570d7e132f72987b175e69ebb2a0ccaa8741bfa2706ff529d78b7bc",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-pl-light.webp",
+      "size": [
+        664,
+        355
+      ],
+      "text": "Radarr\n\nDane testowe\n\n5\nPoszukiwane\n8\nBrakujące\n1\nW kolejce\n128\nFilmy\nPobierane\nS\nSample movie A\n2026\n3m\n75%\nNadchodzi\nS\nSample movie B\n2027\njutro · premiera cyfrowa\n3 sty\nS\nSample movie C\n2027\nza 6 dni · pobrane\n8 sty",
+      "sha256": "1d8176538815835eb96f3da15f194d98f49ab6abec4a5a08dcbe90a1d68d9fc1",
+      "icon": "radarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "portainer-pl-light.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Portainer\n\nDane testowe\n\n12\nDziała\n2\nZatrzymane\n14\nRazem\nŚrodowiska\nDemo environment A\nstacki: 5 · obrazy: 12 GB\n12 / 14\nDemo environment B\nWymagają uwagi\nDemo container\nDemo environment A · Health check failed\nniezdrowy\nDemo stack\nstack zatrzymany",
+      "sha256": "e47e65f4d52b2fce82c9103ba66263180745517800501ad480195be734284316",
+      "icon": "portainer",
+      "extendedSupported": true
+    },
+    {
+      "file": "plex-pl-light.webp",
+      "size": [
+        664,
+        518
+      ],
+      "text": "Plex\n\nDane testowe\n\n2\nAktywne strumienie\n340\nAlbumy\n128\nFilmy\n42\nSeriale\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nD\nDemo nature series\nDemo viewer B · pauza\n12 min\nOstatnio dodane filmy\nS\nSample documentary\n1 dzień temu\nOstatnio dodane seriale\nS\nSample series\n23 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n1 dzień temu",
+      "sha256": "e1a349f5a2aa792a715c0a3a4412819f97facef087da4e09e719ce171787c49e",
+      "icon": "plex",
+      "extendedSupported": true
+    },
+    {
+      "file": "photoprism-pl-light.webp",
+      "size": [
+        664,
+        308
+      ],
+      "text": "PhotoPrism\n\nDane testowe\n\n32\nAlbumy\n18 420\nZdjęcia\n420\nPliki wideo\n12\nLudzie\n36\nUlubione\n7\nDo przejrzenia\n24\nMiejsca\n3\nKraje\nZ Twoich zdjęć\n2024",
+      "sha256": "5febd3d70f219ca7980067925df71aad434fadae0b8bced65fa2b3827d8eb9a2",
+      "icon": "photoprism",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmoxbackupserver-pl-light.webp",
+      "size": [
+        664,
+        293
+      ],
+      "text": "Proxmox Backup Server\n\nDane testowe\n\n48%\nMagazyn danych\n1\nNieudane zadania 24h\n8%\nProcesor\n38%\nPamięć\nMagazyny\ndemo-store\n240 GB / 500 GB\nOstatnie operacje\nbackup\nUdane\nOstatnia: 1.01.2027, 10:00\nverify\nBłędy\nOstatnia: 1.01.2027, 10:00",
+      "sha256": "8c932802f81d70dfb8ad5f0d33969fa4cb4a237d3b75ea9a8ee13538aac5f81b",
+      "icon": "proxmox-backup-server",
+      "extendedSupported": true
+    },
+    {
+      "file": "pulse-pl-light.webp",
+      "size": [
+        664,
+        621
+      ],
+      "text": "Pulse\n\nDane testowe\n\n3\nWęzły\n8\nMaszyny\n12\nKontenery LXC\nZasoby wg typu\nŁącznie\n32\nAgenty / hosty\n3\nMaszyny wirtualne\n8\nKontenery systemowe\n12\nZasoby Dockera\n9\nZasoby wg stanu\nDostępny\n3\nUruchomione\n25\nZatrzymane\n4\nZasoby wg źródła\nProxmox\n23\nDocker\n9\nOcena kondycji\nAktywne alerty\n1\nOK\n27\nWymaga uwagi\n4\nKrytyczny\n1",
+      "sha256": "1f06d74abfee832e5bae5a9a348470c2c9a3895448a2f3b540e1919bfaff3fb1",
+      "icon": "pulse",
+      "extendedSupported": true
+    },
+    {
+      "file": "pterodactyl-pl-light.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "Pterodactyl\n\nDane testowe\n\n2\nWęzły\n5\nSerwery\nWęzły (zwrócone)\nWęzeł 1\nSerwery: 3 · Przydział RAM: 4,3 GB · Skonfigurowana pojemność RAM: 8,6 GB · Przydział dysku: 32,2 GB · Skonfigurowana pojemność dysku: 64,4 GB · Nadsubskrypcja RAM: Bez limitu · Nadsubskrypcja dysku: 0%\nSkonfigurowany\nWęzeł 2\nSerwery: 2 · Przydział RAM: 2,1 GB · Skonfigurowana pojemność RAM: 4,3 GB · Przydział dysku: 10,7 GB · Skonfigurowana pojemność dysku: 32,2 GB\nKonserwacja",
+      "sha256": "a3fd64b9c755bc847d78fbce209f594d5c68845ec00195771b496a05fd5826d6",
+      "icon": "pterodactyl",
+      "extendedSupported": true
+    },
+    {
+      "file": "prowlarr-pl-light.webp",
+      "size": [
+        664,
+        517
+      ],
+      "text": "Prowlarr\n\nDane testowe\n\n125\nPochwycenia\n1940\nZapytania\n0\nNieudane pochwycenia\n3\nNieudane zapytania\nSzczegóły indeksatorów\nDemo indexer A\nZapytania\n1120\nPochwycenia\n87\nNieudane zapytania\n3\nNieudane pochwycenia\n0\nCzas odpowiedzi\n238 ms\nCzas odpowiedzi pobrania\n324 ms\nZapytania RSS\n205\nZapytania uwierzytelniające\n14\nNieudane zapytania RSS\n0\nNieudane uwierzytelnienia\n0\nDemo indexer B\nZapytania\n820\nPochwycenia\n38\nNieudane zapytania\n0\nNieudane pochwycenia\n0\nCzas odpowiedzi\n189 ms\nCzas odpowiedzi pobrania\n230 ms\nZapytania RSS\n110\nZapytania uwierzytelniające\n3\nNieudane zapytania RSS\n0\nNieudane uwierzytelnienia\n0",
+      "sha256": "a531b782c2bd17beadcb8c330b17b14213572b613c1e0d917647f178e760472e",
+      "icon": "prowlarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "plantit-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Plant-it\n\nDane testowe\n\n32\nWydarzenia\n14\nRośliny\n17\nZdjęcia\n8\nGatunki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nRośliny\n14\n12 – 14\n08:00:00 – 08:01:00\nWydarzenia\n32\n28 – 32\n08:00:00 – 08:01:00",
+      "sha256": "31d149c0cd2d1c64277b36f515fabb383f4fbac5af46021b7caaa6c96186b2b1",
+      "icon": "plant-it",
+      "extendedSupported": true
+    },
+    {
+      "file": "prometheus-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Prometheus\n\nDane testowe\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCele włączone\n24\n19 – 24\n08:00:00 – 08:01:00\nCele wyłączone\n1\n1 – 3\n08:00:00 – 08:01:00\nWszystkich Celi\n25\n22 – 25\n08:00:00 – 08:01:00",
+      "sha256": "699a6b98c0391094bad8e8b9cb0e28738602bca71ebe9bd8185931aee0a3547d",
+      "icon": "prometheus",
+      "extendedSupported": true
+    },
+    {
+      "file": "proxmox-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Proxmox\n\nDane testowe\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n19%\n19% – 37%\n08:00:00 – 08:01:00\nRAM\n56,25%\n53,13% – 59,38%\n08:00:00 – 08:01:00",
+      "sha256": "072873cf3e2e126250fa4750d2e5f619bba96116745ddacc398ec1d789c90acf",
+      "icon": "proxmox",
+      "extendedSupported": true
+    },
+    {
+      "file": "pfsense-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "pfSense\n\nDane testowe\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nŚr. Obciążenie\n0,41\n0,32 – 0,72\n08:00:00 – 08:01:00\nUżycie pamięci\n45%\n42% – 48%\n08:00:00 – 08:01:00\nTemperatura\n47°C\n46°C – 48°C\n08:00:00 – 08:01:00\nUżycie dysku\n35%\n33% – 35%\n08:00:00 – 08:01:00",
+      "sha256": "055078db5155a6fdfbf18a7d2e7811985b9a6cb1f6d80afe7bfb72ec1742a6e3",
+      "icon": "pfsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "qnap-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "QNAP\n\nDane testowe\n\n22%\nUżycie CPU\n51%\nUżycie pamięci\n39°C\nTemperatura systemu\n53%\nWykorzystanie puli\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżycie CPU\n22%\n18% – 31%\n08:00:00 – 08:01:00\nUżycie pamięci\n51,42%\n49,95% – 53,61%\n08:00:00 – 08:01:00\nTemperatura systemu\n39°C\n38°C – 40°C\n08:00:00 – 08:01:00\nWykorzystanie puli\n52,55%\n52,5% – 52,55%\n08:00:00 – 08:01:00",
+      "sha256": "fce52b245d4f65b63ad2c2d7c1e9ad602bee014550d0e9b9044a57e3ba0b65a8",
+      "icon": "qnap",
+      "extendedSupported": true
+    },
+    {
+      "file": "readarr-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Readarr\n\nDane testowe\n\n10\nPoszukiwane\n4\nW kolejce\n236\nKsiążki\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n10\n10 – 12\n08:00:00 – 08:01:00\nKsiążki\n236\n234 – 236\n08:00:00 – 08:01:00",
+      "sha256": "55472ce1adc1fc89c49779f2eb30b192362ff150f1b781bbfbc123996afa0db5",
+      "icon": "readarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "pyload-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Pyload\n\nDane testowe\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrędkość\n4,19 MB/s\n2,10 MB/s – 4,19 MB/s\n08:00:00 – 08:01:00\nW kolejce\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "sha256": "62bb5a5555b9bef825a3358cba727474c2e6c171306f5bf1f649ec79a8d7ec7f",
+      "icon": "pyload",
+      "extendedSupported": true
+    },
+    {
+      "file": "qui-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "qui\n\nDane testowe\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n10,00 MiB/s\n8,00 MiB/s – 10,00 MiB/s\n08:00:00 – 08:01:00\nWysyłanie\n976,56 kiB/s\n781,25 kiB/s – 976,56 kiB/s\n08:00:00 – 08:01:00",
+      "sha256": "3bc4cfc2a9eb0189d5b7c53e339abab0d8b2b0f8528e2d2f74c2abe1fb82ffb8",
+      "icon": "qui",
+      "extendedSupported": true
+    },
+    {
+      "file": "psn-pl-light.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "PlayStation Network\n\nDane testowe\n\nP\nPlayerOne\nDostępny · PS5\n312\nPoziom\n7\nPlatyna\n777\nTrofea\nAktywny\nPS Plus\nOstatnio grane\nDeep Rally\n1 godz.\nKto teraz gra\nA\nAda\nDostępny",
+      "sha256": "d169430723e22c149082b5ac66714abee465ec8b038817048b8be292d594933a",
+      "icon": "playstation",
+      "extendedSupported": true
+    },
+    {
+      "file": "retroachievements-pl-light.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "RetroAchievements\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 450\nPunkty\n920\nMiejsce\n15\nNa 100%\n30\nUkończone gry\nOstatnio grane\nDeep Rally\n1 godz.\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "f0da60f3f0d86b9674ea605280fcf24bf373d7bdfc91b671a012cc48c321af46",
+      "icon": "retroachievements.webp",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "PhotoPrism",
+      ""
+    ],
+    [
+      "PhotoPrism",
+      "extended"
+    ],
+    [
+      "PiHole",
+      ""
+    ],
+    [
+      "PiHole",
+      "extended"
+    ],
+    [
+      "Plant-it",
+      "plantit"
+    ],
+    [
+      "PlayStation Network",
+      "summary"
+    ],
+    [
+      "Plex",
+      "extended"
+    ],
+    [
+      "Plex",
+      "unified"
+    ],
+    [
+      "Portainer",
+      "docker/summary"
+    ],
+    [
+      "Portainer",
+      "extended"
+    ],
+    [
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "Prowlarr",
+      "extended"
+    ],
+    [
+      "Prowlarr",
+      "indexerstats"
+    ],
+    [
+      "Proxmox",
+      "cluster/resources"
+    ],
+    [
+      "Proxmox Backup Server",
+      "extended"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/status"
+    ],
+    [
+      "Proxmox Backup Server",
+      "nodes/localhost/tasks"
+    ],
+    [
+      "Proxmox Backup Server",
+      "status/datastore-usage"
+    ],
+    [
+      "Pterodactyl",
+      "extended"
+    ],
+    [
+      "Pterodactyl",
+      "nodes"
+    ],
+    [
+      "Pulse",
+      "extended"
+    ],
+    [
+      "Pulse",
+      "summary"
+    ],
+    [
+      "Pyload",
+      "status"
+    ],
+    [
+      "QNAP",
+      "status"
+    ],
+    [
+      "Radarr",
+      "extended"
+    ],
+    [
+      "Radarr",
+      "movie"
+    ],
+    [
+      "Radarr",
+      "queue/details"
+    ],
+    [
+      "Radarr",
+      "queue/status"
+    ],
+    [
+      "Readarr",
+      "book"
+    ],
+    [
+      "Readarr",
+      "queue/status"
+    ],
+    [
+      "Readarr",
+      "wanted/missing"
+    ],
+    [
+      "RetroAchievements",
+      "summary"
+    ],
+    [
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pfSense",
+      "system"
+    ],
+    [
+      "qBittorrent",
+      "torrents"
+    ],
+    [
+      "qui",
+      "torrentsAll"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}
