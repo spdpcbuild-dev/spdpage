@@ -1,0 +1,716 @@
+[
+  {
+    "type": "diskstation",
+    "name": "Synology DiskStation",
+    "icon": "synology",
+    "options": {
+      "fields": [
+        "uptime",
+        "volumeAvailable",
+        "resources.cpu",
+        "resources.mem"
+      ],
+      "metricHistory": "diskstation.volumeAvailable,resources.cpu,resources.mem"
+    },
+    "steps": [
+      {
+        "system_info": {
+          "data": {
+            "up_time": "720:15:00"
+          }
+        },
+        "system_storage": {
+          "data": {
+            "vol_info": [
+              {
+                "name": "Volume 1",
+                "used_size": "1800000000000",
+                "total_size": "4000000000000"
+              }
+            ]
+          }
+        },
+        "utilization": {
+          "data": {
+            "cpu": {
+              "user_load": "21",
+              "system_load": "5"
+            },
+            "memory": {
+              "real_usage": "54"
+            }
+          }
+        }
+      },
+      {
+        "system_info": {
+          "data": {
+            "up_time": "720:15:30"
+          }
+        },
+        "system_storage": {
+          "data": {
+            "vol_info": [
+              {
+                "name": "Volume 1",
+                "used_size": "1800300000000",
+                "total_size": "4000000000000"
+              }
+            ]
+          }
+        },
+        "utilization": {
+          "data": {
+            "cpu": {
+              "user_load": "43",
+              "system_load": "5"
+            },
+            "memory": {
+              "real_usage": "59"
+            }
+          }
+        }
+      },
+      {
+        "system_info": {
+          "data": {
+            "up_time": "720:15:59"
+          }
+        },
+        "system_storage": {
+          "data": {
+            "vol_info": [
+              {
+                "name": "Volume 1",
+                "used_size": "1800600000000",
+                "total_size": "4000000000000"
+              }
+            ]
+          }
+        },
+        "utilization": {
+          "data": {
+            "cpu": {
+              "user_load": "16",
+              "system_load": "5"
+            },
+            "memory": {
+              "real_usage": "56"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "qnap",
+    "name": "QNAP",
+    "icon": "qnap",
+    "options": {
+      "fields": [
+        "cpuUsage",
+        "memUsage",
+        "systemTempC",
+        "poolUsage"
+      ],
+      "metricHistory": "qnap.cpuUsage,qnap.memUsage,qnap.systemTempC,qnap.poolUsage"
+    },
+    "steps": [
+      {
+        "status": {
+          "system": {
+            "cpu_usage": {
+              "_cdata": "18 %"
+            },
+            "total_memory": {
+              "_cdata": "8192"
+            },
+            "free_memory": {
+              "_cdata": "4100"
+            },
+            "sys_tempc": {
+              "_text": "38"
+            }
+          },
+          "volume": {
+            "volumeUseList": {
+              "volumeUse": {
+                "total_size": {
+                  "_cdata": "4000000"
+                },
+                "free_size": {
+                  "_cdata": "1900000"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "status": {
+          "system": {
+            "cpu_usage": {
+              "_cdata": "31 %"
+            },
+            "total_memory": {
+              "_cdata": "8192"
+            },
+            "free_memory": {
+              "_cdata": "3800"
+            },
+            "sys_tempc": {
+              "_text": "40"
+            }
+          },
+          "volume": {
+            "volumeUseList": {
+              "volumeUse": {
+                "total_size": {
+                  "_cdata": "4000000"
+                },
+                "free_size": {
+                  "_cdata": "1899000"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "status": {
+          "system": {
+            "cpu_usage": {
+              "_cdata": "22 %"
+            },
+            "total_memory": {
+              "_cdata": "8192"
+            },
+            "free_memory": {
+              "_cdata": "3980"
+            },
+            "sys_tempc": {
+              "_text": "39"
+            }
+          },
+          "volume": {
+            "volumeUseList": {
+              "volumeUse": {
+                "total_size": {
+                  "_cdata": "4000000"
+                },
+                "free_size": {
+                  "_cdata": "1898000"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "gatus",
+    "name": "Gatus",
+    "icon": "gatus",
+    "options": {
+      "fields": [
+        "up",
+        "down",
+        "uptime"
+      ],
+      "metricHistory": "gatus.up,gatus.down,gatus.uptime"
+    },
+    "steps": [
+      {
+        "status": {
+          "service-1": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          },
+          "service-2": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": false
+              }
+            ]
+          },
+          "service-3": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": false
+              }
+            ]
+          },
+          "service-4": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "status": {
+          "service-1": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          },
+          "service-2": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": false
+              }
+            ]
+          },
+          "service-3": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          },
+          "service-4": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "status": {
+          "service-1": {
+            "results": [
+              {
+                "success": false
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          },
+          "service-2": {
+            "results": [
+              {
+                "success": false
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          },
+          "service-3": {
+            "results": [
+              {
+                "success": false
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          },
+          "service-4": {
+            "results": [
+              {
+                "success": true
+              },
+              {
+                "success": true
+              },
+              {
+                "success": true
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "healthchecks",
+    "name": "Healthchecks",
+    "icon": "healthchecks",
+    "options": {
+      "fields": [
+        "up",
+        "down"
+      ],
+      "metricHistory": "healthchecks.up,healthchecks.down"
+    },
+    "steps": [
+      {
+        "checks": {
+          "checks": [
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "down"
+            },
+            {
+              "status": "down"
+            },
+            {
+              "status": "paused"
+            }
+          ]
+        }
+      },
+      {
+        "checks": {
+          "checks": [
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "down"
+            },
+            {
+              "status": "paused"
+            }
+          ]
+        }
+      },
+      {
+        "checks": {
+          "checks": [
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "up"
+            },
+            {
+              "status": "paused"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "arcane",
+    "name": "Arcane",
+    "icon": "arcane",
+    "options": {
+      "fields": [
+        "running",
+        "stopped",
+        "total",
+        "image_updates"
+      ],
+      "metricHistory": "arcane.running,arcane.stopped,arcane.image_updates",
+      "env": "fixture",
+      "version": 1
+    },
+    "steps": [
+      {
+        "containers": {
+          "runningContainers": 19,
+          "stoppedContainers": 3,
+          "totalContainers": 22
+        },
+        "images": {
+          "totalImages": 28,
+          "imagesInuse": 24,
+          "imagesUnused": 4
+        },
+        "updates": {
+          "imagesWithUpdates": 4
+        }
+      },
+      {
+        "containers": {
+          "runningContainers": 20,
+          "stoppedContainers": 2,
+          "totalContainers": 22
+        },
+        "images": {
+          "totalImages": 28,
+          "imagesInuse": 24,
+          "imagesUnused": 4
+        },
+        "updates": {
+          "imagesWithUpdates": 3
+        }
+      },
+      {
+        "containers": {
+          "runningContainers": 22,
+          "stoppedContainers": 0,
+          "totalContainers": 22
+        },
+        "images": {
+          "totalImages": 28,
+          "imagesInuse": 24,
+          "imagesUnused": 4
+        },
+        "updates": {
+          "imagesWithUpdates": 1
+        }
+      }
+    ]
+  },
+  {
+    "type": "filebrowser",
+    "name": "File Browser",
+    "icon": "filebrowser",
+    "options": {
+      "fields": [
+        "available",
+        "used",
+        "total"
+      ],
+      "metricHistory": "filebrowser.available,filebrowser.used"
+    },
+    "steps": [
+      {
+        "usage": {
+          "total": 1000000000000,
+          "used": 416000000000
+        }
+      },
+      {
+        "usage": {
+          "total": 1000000000000,
+          "used": 417000000000
+        }
+      },
+      {
+        "usage": {
+          "total": 1000000000000,
+          "used": 418000000000
+        }
+      }
+    ]
+  },
+  {
+    "type": "omada",
+    "name": "TP-Link Omada",
+    "icon": "omada",
+    "options": {
+      "fields": [
+        "connectedAp",
+        "activeUser",
+        "alerts",
+        "connectedGateways"
+      ],
+      "metricHistory": "omada.activeUser,omada.alerts"
+    },
+    "steps": [
+      {
+        "info": {
+          "connectedAp": 4,
+          "activeUser": 24,
+          "alerts": 2,
+          "connectedGateways": 1,
+          "connectedSwitches": 3
+        }
+      },
+      {
+        "info": {
+          "connectedAp": 4,
+          "activeUser": 31,
+          "alerts": 1,
+          "connectedGateways": 1,
+          "connectedSwitches": 3
+        }
+      },
+      {
+        "info": {
+          "connectedAp": 4,
+          "activeUser": 28,
+          "alerts": 0,
+          "connectedGateways": 1,
+          "connectedSwitches": 3
+        }
+      }
+    ]
+  },
+  {
+    "type": "evcc",
+    "name": "evcc",
+    "icon": "evcc",
+    "options": {
+      "fields": [
+        "pv_power",
+        "grid_power",
+        "home_power",
+        "charge_power"
+      ],
+      "metricHistory": "evcc.pv_power,evcc.grid_power,evcc.home_power,evcc.charge_power"
+    },
+    "steps": [
+      {
+        "state": {
+          "pvPower": 2200,
+          "gridPower": 800,
+          "homePower": 1000,
+          "loadpoints": [
+            {
+              "chargePower": 2000
+            }
+          ]
+        }
+      },
+      {
+        "state": {
+          "pvPower": 2600,
+          "gridPower": 1000,
+          "homePower": 1200,
+          "loadpoints": [
+            {
+              "chargePower": 2400
+            }
+          ]
+        }
+      },
+      {
+        "state": {
+          "pvPower": 3200,
+          "gridPower": 900,
+          "homePower": 1300,
+          "loadpoints": [
+            {
+              "chargePower": 2800
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

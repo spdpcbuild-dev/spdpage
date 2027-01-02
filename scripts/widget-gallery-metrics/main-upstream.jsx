@@ -20,12 +20,29 @@ import Changedetection from "widgets/changedetectionio/component";
 import FreshRSS from "widgets/freshrss/component";
 import Miniflux from "widgets/miniflux/component";
 import Tandoor from "widgets/tandoor/component";
+import DiskStation from "widgets/diskstation/component";
+import Qnap from "widgets/qnap/component";
+import Gatus from "widgets/gatus/component";
+import Healthchecks from "widgets/healthchecks/component";
+import Arcane from "widgets/arcane/component";
+import FileBrowser from "widgets/filebrowser/component";
+import Omada from "widgets/omada/component";
+import Evcc from "widgets/evcc/component";
+import Prometheus from "widgets/prometheus/component";
+import Proxmox from "widgets/proxmox/component";
+import PfSense from "widgets/pfsense/component";
+import OpnSense from "widgets/opnsense/component";
+import Unraid from "widgets/unraid/component";
+import StRelay from "widgets/strelaysrv/component";
+import MySpeed from "widgets/myspeed/component";
+import OpenMediaVault from "widgets/openmediavault/component";
+
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
+const compact = { prometheus: Prometheus, proxmox: Proxmox, pfsense: PfSense, opnsense: OpnSense, unraid: Unraid, strelaysrv: StRelay, myspeed: MySpeed, openmediavault: OpenMediaVault, diskstation: DiskStation, qnap: Qnap, gatus: Gatus, healthchecks: Healthchecks, arcane: Arcane, filebrowser: FileBrowser, omada: Omada, evcc: Evcc, fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
 globalThis.React = React;
 
 async function setup() {

@@ -10,7 +10,10 @@ export default {
     transform(code, id) {
       // The application config contains the production formatters, but is exported
       // as CommonJS for Next. Keep their implementation unchanged for this harness.
-      if (id.endsWith("/next-i18next.config.js")) return code.replace("module.exports =", "export default");
+      if (id.endsWith("/next-i18next.config.js")) {
+        return code.replace("module.exports =", "const galleryConfig =")
+          + "\nexport default galleryConfig; export const { i18n } = galleryConfig;\n";
+      }
       return null;
     },
   }],

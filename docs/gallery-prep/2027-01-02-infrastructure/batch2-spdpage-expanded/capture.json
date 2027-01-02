@@ -1,0 +1,1146 @@
+{
+  "captures": [
+    {
+      "file": "prometheus-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Prometheus\n\nFixture data · session observations\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTargets Up\n24\n19 – 24\n8:00:00 AM – 8:01:00 AM\nTargets Down\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM\nTotal Targets\n25\n22 – 25\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "proxmox-en-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Proxmox VE\n\nFixture data · session observations\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n19%\n19% – 37%\n8:00:00 AM – 8:01:00 AM\nMEM\n56.25%\n53.13% – 59.38%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "pfsense-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "pfSense\n\nFixture data · session observations\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLoad Avg\n0.41\n0.32 – 0.72\n8:00:00 AM – 8:01:00 AM\nMem Usage\n45%\n42% – 48%\n8:00:00 AM – 8:01:00 AM\nTemp\n47°C\n46°C – 48°C\n8:00:00 AM – 8:01:00 AM\nDisk Usage\n35%\n33% – 35%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12
+    },
+    {
+      "file": "opnsense-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "OPNsense\n\nFixture data · session observations\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Load\n10.7%\n5.9% – 18%\n8:00:00 AM – 8:01:00 AM\nWAN sent (total)\n1.7 GB\n1.5 GB – 1.7 GB\n8:00:00 AM – 8:01:00 AM\nWAN received (total)\n5.1 GB\n4.2 GB – 5.1 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "unraid-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Unraid\n\nFixture data · session observations\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n35%\n28% – 42%\n8:00:00 AM – 8:01:00 AM\nMemory Used (%)\n56.25%\n53.13% – 62.5%\n8:00:00 AM – 8:01:00 AM\nArray Used (%)\n47.75%\n47.5% – 47.75%\n8:00:00 AM – 8:01:00 AM\nNotifications\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12
+    },
+    {
+      "file": "strelaysrv-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing Relay\n\nFixture data · session observations\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRelayed\n20 GB\n18 GB – 20 GB\n8:00:00 AM – 8:01:00 AM\nSessions\n5\n4 – 6\n8:00:00 AM – 8:01:00 AM\nConnections\n10\n9 – 12\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "myspeed-en-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "MySpeed\n\nFixture data · session observations\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n704.00 Mbit/s\n580.00 Mbit/s – 704.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nUpload\n112.00 Mbit/s\n95.00 Mbit/s – 112.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nPing\n10.8 ms\n10.8 ms – 13.2 ms\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "openmediavault-en-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "OpenMediaVault\n\nFixture data · session observations\n\n9\nRunning\n1\nStopped\n10\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM\nStopped\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "prometheus-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Prometheus\n\nFixture data · session observations\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTargets Up\n24\n19 – 24\n8:00:00 AM – 8:01:00 AM\nTargets Down\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM\nTotal Targets\n25\n22 – 25\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "proxmox-en-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Proxmox VE\n\nFixture data · session observations\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n19%\n19% – 37%\n8:00:00 AM – 8:01:00 AM\nMEM\n56.25%\n53.13% – 59.38%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "pfsense-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "pfSense\n\nFixture data · session observations\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLoad Avg\n0.41\n0.32 – 0.72\n8:00:00 AM – 8:01:00 AM\nMem Usage\n45%\n42% – 48%\n8:00:00 AM – 8:01:00 AM\nTemp\n47°C\n46°C – 48°C\n8:00:00 AM – 8:01:00 AM\nDisk Usage\n35%\n33% – 35%\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12
+    },
+    {
+      "file": "opnsense-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "OPNsense\n\nFixture data · session observations\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Load\n10.7%\n5.9% – 18%\n8:00:00 AM – 8:01:00 AM\nWAN sent (total)\n1.7 GB\n1.5 GB – 1.7 GB\n8:00:00 AM – 8:01:00 AM\nWAN received (total)\n5.1 GB\n4.2 GB – 5.1 GB\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "unraid-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Unraid\n\nFixture data · session observations\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU\n35%\n28% – 42%\n8:00:00 AM – 8:01:00 AM\nMemory Used (%)\n56.25%\n53.13% – 62.5%\n8:00:00 AM – 8:01:00 AM\nArray Used (%)\n47.75%\n47.5% – 47.75%\n8:00:00 AM – 8:01:00 AM\nNotifications\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 12
+    },
+    {
+      "file": "strelaysrv-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing Relay\n\nFixture data · session observations\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRelayed\n20 GB\n18 GB – 20 GB\n8:00:00 AM – 8:01:00 AM\nSessions\n5\n4 – 6\n8:00:00 AM – 8:01:00 AM\nConnections\n10\n9 – 12\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "myspeed-en-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "MySpeed\n\nFixture data · session observations\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n704.00 Mbit/s\n580.00 Mbit/s – 704.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nUpload\n112.00 Mbit/s\n95.00 Mbit/s – 112.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nPing\n10.8 ms\n10.8 ms – 13.2 ms\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 9
+    },
+    {
+      "file": "openmediavault-en-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "OpenMediaVault\n\nFixture data · session observations\n\n9\nRunning\n1\nStopped\n10\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM\nStopped\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "chart_points": 6
+    },
+    {
+      "file": "prometheus-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Prometheus\n\nDane testowe · obserwacje sesji\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCele włączone\n24\n19 – 24\n08:00:00 – 08:01:00\nCele wyłączone\n1\n1 – 3\n08:00:00 – 08:01:00\nWszystkich Celi\n25\n22 – 25\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "proxmox-pl-dark.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Proxmox VE\n\nDane testowe · obserwacje sesji\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n19%\n19% – 37%\n08:00:00 – 08:01:00\nRAM\n56,25%\n53,13% – 59,38%\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "pfsense-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "pfSense\n\nDane testowe · obserwacje sesji\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nŚr. Obciążenie\n0,41\n0,32 – 0,72\n08:00:00 – 08:01:00\nUżycie pamięci\n45%\n42% – 48%\n08:00:00 – 08:01:00\nTemperatura\n47°C\n46°C – 48°C\n08:00:00 – 08:01:00\nUżycie dysku\n35%\n33% – 35%\n08:00:00 – 08:01:00",
+      "chart_points": 12
+    },
+    {
+      "file": "opnsense-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "OPNsense\n\nDane testowe · obserwacje sesji\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n10,7%\n5,9% – 18%\n08:00:00 – 08:01:00\nWAN wysłane (suma)\n1,7 GB\n1,5 GB – 1,7 GB\n08:00:00 – 08:01:00\nWAN odebrane (suma)\n5,1 GB\n4,2 GB – 5,1 GB\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "unraid-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Unraid\n\nDane testowe · obserwacje sesji\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCPU\n35%\n28% – 42%\n08:00:00 – 08:01:00\nUżyta pamięć (%)\n56,25%\n53,13% – 62,5%\n08:00:00 – 08:01:00\nUżyto macierzy (%)\n47,75%\n47,5% – 47,75%\n08:00:00 – 08:01:00\nPowiadomienia\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 12
+    },
+    {
+      "file": "strelaysrv-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing Relay\n\nDane testowe · obserwacje sesji\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzekazane\n20 GB\n18 GB – 20 GB\n08:00:00 – 08:01:00\nSesje\n5\n4 – 6\n08:00:00 – 08:01:00\nPołączenia\n10\n9 – 12\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "myspeed-pl-dark.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "MySpeed\n\nDane testowe · obserwacje sesji\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n704,00 Mbit/s\n580,00 Mbit/s – 704,00 Mbit/s\n08:00:00 – 08:01:00\nWysyłanie\n112,00 Mbit/s\n95,00 Mbit/s – 112,00 Mbit/s\n08:00:00 – 08:01:00\nPing\n10,8 ms\n10,8 ms – 13,2 ms\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "openmediavault-pl-dark.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "OpenMediaVault\n\nDane testowe · obserwacje sesji\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziałające\n9\n7 – 9\n08:00:00 – 08:01:00\nZatrzymane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "prometheus-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Prometheus\n\nDane testowe · obserwacje sesji\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCele włączone\n24\n19 – 24\n08:00:00 – 08:01:00\nCele wyłączone\n1\n1 – 3\n08:00:00 – 08:01:00\nWszystkich Celi\n25\n22 – 25\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "proxmox-pl-light.webp",
+      "size": [
+        664,
+        362
+      ],
+      "text": "Proxmox VE\n\nDane testowe · obserwacje sesji\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n19%\n19% – 37%\n08:00:00 – 08:01:00\nRAM\n56,25%\n53,13% – 59,38%\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    },
+    {
+      "file": "pfsense-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "pfSense\n\nDane testowe · obserwacje sesji\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nŚr. Obciążenie\n0,41\n0,32 – 0,72\n08:00:00 – 08:01:00\nUżycie pamięci\n45%\n42% – 48%\n08:00:00 – 08:01:00\nTemperatura\n47°C\n46°C – 48°C\n08:00:00 – 08:01:00\nUżycie dysku\n35%\n33% – 35%\n08:00:00 – 08:01:00",
+      "chart_points": 12
+    },
+    {
+      "file": "opnsense-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "OPNsense\n\nDane testowe · obserwacje sesji\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n10,7%\n5,9% – 18%\n08:00:00 – 08:01:00\nWAN wysłane (suma)\n1,7 GB\n1,5 GB – 1,7 GB\n08:00:00 – 08:01:00\nWAN odebrane (suma)\n5,1 GB\n4,2 GB – 5,1 GB\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "unraid-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Unraid\n\nDane testowe · obserwacje sesji\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nCPU\n35%\n28% – 42%\n08:00:00 – 08:01:00\nUżyta pamięć (%)\n56,25%\n53,13% – 62,5%\n08:00:00 – 08:01:00\nUżyto macierzy (%)\n47,75%\n47,5% – 47,75%\n08:00:00 – 08:01:00\nPowiadomienia\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 12
+    },
+    {
+      "file": "strelaysrv-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "Syncthing Relay\n\nDane testowe · obserwacje sesji\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzekazane\n20 GB\n18 GB – 20 GB\n08:00:00 – 08:01:00\nSesje\n5\n4 – 6\n08:00:00 – 08:01:00\nPołączenia\n10\n9 – 12\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "myspeed-pl-light.webp",
+      "size": [
+        664,
+        501
+      ],
+      "text": "MySpeed\n\nDane testowe · obserwacje sesji\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n704,00 Mbit/s\n580,00 Mbit/s – 704,00 Mbit/s\n08:00:00 – 08:01:00\nWysyłanie\n112,00 Mbit/s\n95,00 Mbit/s – 112,00 Mbit/s\n08:00:00 – 08:01:00\nPing\n10,8 ms\n10,8 ms – 13,2 ms\n08:00:00 – 08:01:00",
+      "chart_points": 9
+    },
+    {
+      "file": "openmediavault-pl-light.webp",
+      "size": [
+        664,
+        363
+      ],
+      "text": "OpenMediaVault\n\nDane testowe · obserwacje sesji\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziałające\n9\n7 – 9\n08:00:00 – 08:01:00\nZatrzymane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "chart_points": 6
+    }
+  ],
+  "routes": [
+    [
+      "en",
+      "dark",
+      0,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      0,
+      "pfSense",
+      "system"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      1,
+      "pfSense",
+      "system"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "dark",
+      2,
+      "pfSense",
+      "system"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      0,
+      "pfSense",
+      "system"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      1,
+      "pfSense",
+      "system"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "en",
+      "light",
+      2,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      0,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      1,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "dark",
+      2,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      0,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      1,
+      "pfSense",
+      "system"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "MySpeed",
+      "info"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OPNsense",
+      "activity"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OPNsense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Prometheus",
+      "targets"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Proxmox VE",
+      "cluster/resources"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Syncthing Relay",
+      "status"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "Unraid",
+      ""
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "pfSense",
+      "interface"
+    ],
+    [
+      "pl",
+      "light",
+      2,
+      "pfSense",
+      "system"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-02T08:00:00+00:00",
+  "steps_seconds": [
+    0,
+    30,
+    60
+  ],
+  "upstream": false,
+  "compact": false,
+  "catalogue": "infrastructure2-fixtures.json",
+  "source": "ac392ca0bfd7536bc83bd06b35ff1d713295d1f7"
+}

@@ -727,8 +727,8 @@
     "opnsense": {
         "cpu": "CPU Load",
         "memory": "Active Memory",
-        "wanUpload": "WAN Upload",
-        "wanDownload": "WAN Download"
+        "wanUpload": "WAN sent (total)",
+        "wanDownload": "WAN received (total)"
     },
     "moonraker": {
         "printer_state": "Printer State",

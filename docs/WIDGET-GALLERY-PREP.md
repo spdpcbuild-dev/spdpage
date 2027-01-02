@@ -99,3 +99,9 @@ The indexed gallery now contains 668 native images, 64 widget types, and 652 pre
 Skatalogowano 668 natywnych obrazów, 64 typy widgetów i 652 preferowane warianty. Po integracji aktualnych poprawek dev zaliczono 257 testów celowanych. Nowa partia obejmuje osiem kompaktowych widgetów i Netdata na desktopie/mobilnie: karty hostów, stan offline, dziedziczone ustawienia i aktualny RX/TX. Dane testowe, EN/PL oraz oba motywy. Bez publikacji obrazu lub witryny.
 
 All five numbered native gallery batches now include standard cards: 160 compact captures, four variants per widget. Additional 128 captures in `2027-01-02-standard` use the synchronized shared layout and preserve source/fixture evidence. / Wszystkie pięć partii zawiera również 160 standardowych kafelków w czterech wariantach; 128 dodatkowych w katalogu standard z zachowaniem manifestów.
+
+## 2027-01-02: infrastructure observations / obserwacje infrastruktury
+
+[New native capture batch](gallery-prep/2027-01-02-infrastructure/README.md): 192 EN/PL × dark/light fixture-backed screenshots of 16 additional widgets, in SPDpage standard/extended and Homepage v2.11.0 standard. The extended harness asserts three distinct observed samples per enabled chart and no unexpected API or page errors. OPNsense cumulative WAN-byte labels now explicitly say total in all six application languages, not a transfer rate. Gallery inventory is 988 screenshots / 80 widget types / 972 preferred variants.
+
+[Nowa partia natywna](gallery-prep/2027-01-02-infrastructure/README.md): 192 zrzuty 16 dodatkowych widgetów w EN/PL i obu motywach, SPDpage standardowy/rozszerzony oraz Homepage v2.11.0 standardowy. Test rozszerzony wymaga trzech różnych obserwacji każdego wybranego wykresu i braku nieoczekiwanych wywołań/błędów przeglądarki. Nazwy sumarycznych liczników WAN OPNsense w sześciu językach nie sugerują prędkości. Indeks: 988 zrzutów / 80 typów / 972 preferowane warianty.

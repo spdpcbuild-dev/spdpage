@@ -115,11 +115,15 @@ with (out / "server.log").open("w") as log:
                     if not args.upstream and not args.compact:
                         total_charts = sum(len(w["options"]["metricHistory"].split(",")) for w in widgets)
                         def wait_points(count):
-                            page.wait_for_function(
-                                """([charts, count]) => {
-                                  const all = [...document.querySelectorAll('[data-metric-history]')];
-                                  return all.length === charts && all.every(el => el.querySelectorAll('circle').length === count);
-                                }""", arg=[total_charts,count], timeout=30000)
+                            try:
+                                page.wait_for_function(
+                                    """([charts, count]) => {
+                                      const all = [...document.querySelectorAll('[data-metric-history]')];
+                                      return all.length === charts && all.every(el => el.querySelectorAll('circle').length === count);
+                                    }""", arg=[total_charts,count], timeout=30000)
+                            except Exception:
+                                print("Chart observation mismatch", count, page.evaluate("""() => [...document.querySelectorAll('li.service[data-type]')].map(card => ({type:card.dataset.type, charts:[...card.querySelectorAll('[data-metric-history]')].map(el=>({id:el.dataset.metricHistory, points:el.querySelectorAll('circle').length}))}))"""), flush=True)
+                                raise
                         wait_points(1)
                         for step in (1, 2):
                             scene["step"] = step
