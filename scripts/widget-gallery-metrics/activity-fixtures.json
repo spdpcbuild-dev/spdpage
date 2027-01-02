@@ -1,0 +1,1581 @@
+[
+  {
+    "type": "dispatcharr",
+    "name": "Dispatcharr",
+    "icon": "dispatcharr",
+    "options": {
+      "fields": [
+        "channels",
+        "streams",
+        "clients",
+        "aggregateBitrate"
+      ],
+      "metricHistory": "dispatcharr.channels,dispatcharr.streams,dispatcharr.clients,dispatcharr.aggregateBitrate"
+    },
+    "steps": [
+      {
+        "channels": {
+          "count": 38
+        },
+        "streams": {
+          "count": 2,
+          "clients": 3,
+          "bitrate": 7000000
+        }
+      },
+      {
+        "channels": {
+          "count": 39
+        },
+        "streams": {
+          "count": 3,
+          "clients": 5,
+          "bitrate": 10500000
+        }
+      },
+      {
+        "channels": {
+          "count": 40
+        },
+        "streams": {
+          "count": 4,
+          "clients": 6,
+          "bitrate": 14000000
+        }
+      }
+    ],
+    "upstreamSteps": [
+      {
+        "channels": [
+          {
+            "id": 0,
+            "name": "Fixture channel 0"
+          },
+          {
+            "id": 1,
+            "name": "Fixture channel 1"
+          },
+          {
+            "id": 2,
+            "name": "Fixture channel 2"
+          },
+          {
+            "id": 3,
+            "name": "Fixture channel 3"
+          },
+          {
+            "id": 4,
+            "name": "Fixture channel 4"
+          },
+          {
+            "id": 5,
+            "name": "Fixture channel 5"
+          },
+          {
+            "id": 6,
+            "name": "Fixture channel 6"
+          },
+          {
+            "id": 7,
+            "name": "Fixture channel 7"
+          },
+          {
+            "id": 8,
+            "name": "Fixture channel 8"
+          },
+          {
+            "id": 9,
+            "name": "Fixture channel 9"
+          },
+          {
+            "id": 10,
+            "name": "Fixture channel 10"
+          },
+          {
+            "id": 11,
+            "name": "Fixture channel 11"
+          },
+          {
+            "id": 12,
+            "name": "Fixture channel 12"
+          },
+          {
+            "id": 13,
+            "name": "Fixture channel 13"
+          },
+          {
+            "id": 14,
+            "name": "Fixture channel 14"
+          },
+          {
+            "id": 15,
+            "name": "Fixture channel 15"
+          },
+          {
+            "id": 16,
+            "name": "Fixture channel 16"
+          },
+          {
+            "id": 17,
+            "name": "Fixture channel 17"
+          },
+          {
+            "id": 18,
+            "name": "Fixture channel 18"
+          },
+          {
+            "id": 19,
+            "name": "Fixture channel 19"
+          },
+          {
+            "id": 20,
+            "name": "Fixture channel 20"
+          },
+          {
+            "id": 21,
+            "name": "Fixture channel 21"
+          },
+          {
+            "id": 22,
+            "name": "Fixture channel 22"
+          },
+          {
+            "id": 23,
+            "name": "Fixture channel 23"
+          },
+          {
+            "id": 24,
+            "name": "Fixture channel 24"
+          },
+          {
+            "id": 25,
+            "name": "Fixture channel 25"
+          },
+          {
+            "id": 26,
+            "name": "Fixture channel 26"
+          },
+          {
+            "id": 27,
+            "name": "Fixture channel 27"
+          },
+          {
+            "id": 28,
+            "name": "Fixture channel 28"
+          },
+          {
+            "id": 29,
+            "name": "Fixture channel 29"
+          },
+          {
+            "id": 30,
+            "name": "Fixture channel 30"
+          },
+          {
+            "id": 31,
+            "name": "Fixture channel 31"
+          },
+          {
+            "id": 32,
+            "name": "Fixture channel 32"
+          },
+          {
+            "id": 33,
+            "name": "Fixture channel 33"
+          },
+          {
+            "id": 34,
+            "name": "Fixture channel 34"
+          },
+          {
+            "id": 35,
+            "name": "Fixture channel 35"
+          },
+          {
+            "id": 36,
+            "name": "Fixture channel 36"
+          },
+          {
+            "id": 37,
+            "name": "Fixture channel 37"
+          }
+        ],
+        "streams": {
+          "count": 2
+        }
+      },
+      {
+        "channels": [
+          {
+            "id": 0,
+            "name": "Fixture channel 0"
+          },
+          {
+            "id": 1,
+            "name": "Fixture channel 1"
+          },
+          {
+            "id": 2,
+            "name": "Fixture channel 2"
+          },
+          {
+            "id": 3,
+            "name": "Fixture channel 3"
+          },
+          {
+            "id": 4,
+            "name": "Fixture channel 4"
+          },
+          {
+            "id": 5,
+            "name": "Fixture channel 5"
+          },
+          {
+            "id": 6,
+            "name": "Fixture channel 6"
+          },
+          {
+            "id": 7,
+            "name": "Fixture channel 7"
+          },
+          {
+            "id": 8,
+            "name": "Fixture channel 8"
+          },
+          {
+            "id": 9,
+            "name": "Fixture channel 9"
+          },
+          {
+            "id": 10,
+            "name": "Fixture channel 10"
+          },
+          {
+            "id": 11,
+            "name": "Fixture channel 11"
+          },
+          {
+            "id": 12,
+            "name": "Fixture channel 12"
+          },
+          {
+            "id": 13,
+            "name": "Fixture channel 13"
+          },
+          {
+            "id": 14,
+            "name": "Fixture channel 14"
+          },
+          {
+            "id": 15,
+            "name": "Fixture channel 15"
+          },
+          {
+            "id": 16,
+            "name": "Fixture channel 16"
+          },
+          {
+            "id": 17,
+            "name": "Fixture channel 17"
+          },
+          {
+            "id": 18,
+            "name": "Fixture channel 18"
+          },
+          {
+            "id": 19,
+            "name": "Fixture channel 19"
+          },
+          {
+            "id": 20,
+            "name": "Fixture channel 20"
+          },
+          {
+            "id": 21,
+            "name": "Fixture channel 21"
+          },
+          {
+            "id": 22,
+            "name": "Fixture channel 22"
+          },
+          {
+            "id": 23,
+            "name": "Fixture channel 23"
+          },
+          {
+            "id": 24,
+            "name": "Fixture channel 24"
+          },
+          {
+            "id": 25,
+            "name": "Fixture channel 25"
+          },
+          {
+            "id": 26,
+            "name": "Fixture channel 26"
+          },
+          {
+            "id": 27,
+            "name": "Fixture channel 27"
+          },
+          {
+            "id": 28,
+            "name": "Fixture channel 28"
+          },
+          {
+            "id": 29,
+            "name": "Fixture channel 29"
+          },
+          {
+            "id": 30,
+            "name": "Fixture channel 30"
+          },
+          {
+            "id": 31,
+            "name": "Fixture channel 31"
+          },
+          {
+            "id": 32,
+            "name": "Fixture channel 32"
+          },
+          {
+            "id": 33,
+            "name": "Fixture channel 33"
+          },
+          {
+            "id": 34,
+            "name": "Fixture channel 34"
+          },
+          {
+            "id": 35,
+            "name": "Fixture channel 35"
+          },
+          {
+            "id": 36,
+            "name": "Fixture channel 36"
+          },
+          {
+            "id": 37,
+            "name": "Fixture channel 37"
+          },
+          {
+            "id": 38,
+            "name": "Fixture channel 38"
+          }
+        ],
+        "streams": {
+          "count": 3
+        }
+      },
+      {
+        "channels": [
+          {
+            "id": 0,
+            "name": "Fixture channel 0"
+          },
+          {
+            "id": 1,
+            "name": "Fixture channel 1"
+          },
+          {
+            "id": 2,
+            "name": "Fixture channel 2"
+          },
+          {
+            "id": 3,
+            "name": "Fixture channel 3"
+          },
+          {
+            "id": 4,
+            "name": "Fixture channel 4"
+          },
+          {
+            "id": 5,
+            "name": "Fixture channel 5"
+          },
+          {
+            "id": 6,
+            "name": "Fixture channel 6"
+          },
+          {
+            "id": 7,
+            "name": "Fixture channel 7"
+          },
+          {
+            "id": 8,
+            "name": "Fixture channel 8"
+          },
+          {
+            "id": 9,
+            "name": "Fixture channel 9"
+          },
+          {
+            "id": 10,
+            "name": "Fixture channel 10"
+          },
+          {
+            "id": 11,
+            "name": "Fixture channel 11"
+          },
+          {
+            "id": 12,
+            "name": "Fixture channel 12"
+          },
+          {
+            "id": 13,
+            "name": "Fixture channel 13"
+          },
+          {
+            "id": 14,
+            "name": "Fixture channel 14"
+          },
+          {
+            "id": 15,
+            "name": "Fixture channel 15"
+          },
+          {
+            "id": 16,
+            "name": "Fixture channel 16"
+          },
+          {
+            "id": 17,
+            "name": "Fixture channel 17"
+          },
+          {
+            "id": 18,
+            "name": "Fixture channel 18"
+          },
+          {
+            "id": 19,
+            "name": "Fixture channel 19"
+          },
+          {
+            "id": 20,
+            "name": "Fixture channel 20"
+          },
+          {
+            "id": 21,
+            "name": "Fixture channel 21"
+          },
+          {
+            "id": 22,
+            "name": "Fixture channel 22"
+          },
+          {
+            "id": 23,
+            "name": "Fixture channel 23"
+          },
+          {
+            "id": 24,
+            "name": "Fixture channel 24"
+          },
+          {
+            "id": 25,
+            "name": "Fixture channel 25"
+          },
+          {
+            "id": 26,
+            "name": "Fixture channel 26"
+          },
+          {
+            "id": 27,
+            "name": "Fixture channel 27"
+          },
+          {
+            "id": 28,
+            "name": "Fixture channel 28"
+          },
+          {
+            "id": 29,
+            "name": "Fixture channel 29"
+          },
+          {
+            "id": 30,
+            "name": "Fixture channel 30"
+          },
+          {
+            "id": 31,
+            "name": "Fixture channel 31"
+          },
+          {
+            "id": 32,
+            "name": "Fixture channel 32"
+          },
+          {
+            "id": 33,
+            "name": "Fixture channel 33"
+          },
+          {
+            "id": 34,
+            "name": "Fixture channel 34"
+          },
+          {
+            "id": 35,
+            "name": "Fixture channel 35"
+          },
+          {
+            "id": 36,
+            "name": "Fixture channel 36"
+          },
+          {
+            "id": 37,
+            "name": "Fixture channel 37"
+          },
+          {
+            "id": 38,
+            "name": "Fixture channel 38"
+          },
+          {
+            "id": 39,
+            "name": "Fixture channel 39"
+          }
+        ],
+        "streams": {
+          "count": 4
+        }
+      }
+    ]
+  },
+  {
+    "type": "minecraft",
+    "name": "Minecraft",
+    "icon": "minecraft",
+    "options": {
+      "fields": [
+        "status",
+        "players",
+        "version",
+        "latency"
+      ],
+      "metricHistory": "minecraft.players,minecraft.latency"
+    },
+    "steps": [
+      {
+        "status": {
+          "online": true,
+          "players": {
+            "online": 12,
+            "max": 40
+          },
+          "version": "1.21.4",
+          "latency": 31
+        }
+      },
+      {
+        "status": {
+          "online": true,
+          "players": {
+            "online": 15,
+            "max": 40
+          },
+          "version": "1.21.4",
+          "latency": 28
+        }
+      },
+      {
+        "status": {
+          "online": true,
+          "players": {
+            "online": 18,
+            "max": 40
+          },
+          "version": "1.21.4",
+          "latency": 34
+        }
+      }
+    ]
+  },
+  {
+    "type": "ombi",
+    "name": "Ombi",
+    "icon": "ombi",
+    "options": {
+      "fields": [
+        "pending",
+        "approved",
+        "available"
+      ],
+      "metricHistory": "ombi.pending,ombi.approved,ombi.available"
+    },
+    "steps": [
+      {
+        "Request/count": {
+          "pending": 8,
+          "approved": 14,
+          "available": 92
+        }
+      },
+      {
+        "Request/count": {
+          "pending": 7,
+          "approved": 16,
+          "available": 93
+        }
+      },
+      {
+        "Request/count": {
+          "pending": 6,
+          "approved": 18,
+          "available": 95
+        }
+      }
+    ]
+  },
+  {
+    "type": "sportarr",
+    "name": "Sportarr",
+    "icon": "sportarr",
+    "options": {
+      "fields": [
+        "wanted",
+        "queued",
+        "leagues"
+      ],
+      "metricHistory": "sportarr.wanted,sportarr.queued,sportarr.leagues"
+    },
+    "steps": [
+      {
+        "wanted/missing": {
+          "totalRecords": 88
+        },
+        "queue": {
+          "total": 4
+        },
+        "leagues": {
+          "total": 11
+        }
+      },
+      {
+        "wanted/missing": {
+          "totalRecords": 86
+        },
+        "queue": {
+          "total": 5
+        },
+        "leagues": {
+          "total": 12
+        }
+      },
+      {
+        "wanted/missing": {
+          "totalRecords": 83
+        },
+        "queue": {
+          "total": 6
+        },
+        "leagues": {
+          "total": 13
+        }
+      }
+    ]
+  },
+  {
+    "type": "suwayomi",
+    "name": "Suwayomi",
+    "icon": "suwayomi",
+    "options": {
+      "fields": [
+        "download",
+        "nondownload",
+        "read",
+        "unread"
+      ],
+      "metricHistory": "suwayomi.download,suwayomi.nondownload"
+    },
+    "steps": [
+      {
+        "": [
+          {
+            "label": "suwayomi.download",
+            "count": 462
+          },
+          {
+            "label": "suwayomi.nondownload",
+            "count": 706
+          },
+          {
+            "label": "suwayomi.read",
+            "count": 313
+          },
+          {
+            "label": "suwayomi.unread",
+            "count": 855
+          }
+        ]
+      },
+      {
+        "": [
+          {
+            "label": "suwayomi.download",
+            "count": 466
+          },
+          {
+            "label": "suwayomi.nondownload",
+            "count": 702
+          },
+          {
+            "label": "suwayomi.read",
+            "count": 314
+          },
+          {
+            "label": "suwayomi.unread",
+            "count": 854
+          }
+        ]
+      },
+      {
+        "": [
+          {
+            "label": "suwayomi.download",
+            "count": 471
+          },
+          {
+            "label": "suwayomi.nondownload",
+            "count": 697
+          },
+          {
+            "label": "suwayomi.read",
+            "count": 317
+          },
+          {
+            "label": "suwayomi.unread",
+            "count": 851
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "tracearr",
+    "name": "Tracearr",
+    "icon": "tracearr",
+    "options": {
+      "fields": [
+        "streams",
+        "transcodes",
+        "directplay",
+        "bitrate"
+      ],
+      "metricHistory": "tracearr.streams,tracearr.transcodes,tracearr.directplay,tracearr.bitrate",
+      "view": "summary"
+    },
+    "steps": [
+      {
+        "streams": {
+          "summary": {
+            "total": 3,
+            "transcodes": 1,
+            "directPlays": 2,
+            "totalBitrate": "18 Mbps"
+          }
+        }
+      },
+      {
+        "streams": {
+          "summary": {
+            "total": 5,
+            "transcodes": 2,
+            "directPlays": 3,
+            "totalBitrate": "26.5 Mbps"
+          }
+        }
+      },
+      {
+        "streams": {
+          "summary": {
+            "total": 7,
+            "transcodes": 3,
+            "directPlays": 4,
+            "totalBitrate": "38 Mbps"
+          }
+        }
+      }
+    ],
+    "upstreamSteps": [
+      {
+        "streams": {
+          "summary": {
+            "total": 3,
+            "transcodes": 1,
+            "directPlays": 2,
+            "totalBitrate": "18 Mbps"
+          },
+          "data": [
+            {
+              "id": 0,
+              "progressMs": 420000
+            },
+            {
+              "id": 1,
+              "progressMs": 421000
+            },
+            {
+              "id": 2,
+              "progressMs": 422000
+            }
+          ]
+        }
+      },
+      {
+        "streams": {
+          "summary": {
+            "total": 5,
+            "transcodes": 2,
+            "directPlays": 3,
+            "totalBitrate": "26.5 Mbps"
+          },
+          "data": [
+            {
+              "id": 0,
+              "progressMs": 420000
+            },
+            {
+              "id": 1,
+              "progressMs": 421000
+            },
+            {
+              "id": 2,
+              "progressMs": 422000
+            },
+            {
+              "id": 3,
+              "progressMs": 423000
+            },
+            {
+              "id": 4,
+              "progressMs": 424000
+            }
+          ]
+        }
+      },
+      {
+        "streams": {
+          "summary": {
+            "total": 7,
+            "transcodes": 3,
+            "directPlays": 4,
+            "totalBitrate": "38 Mbps"
+          },
+          "data": [
+            {
+              "id": 0,
+              "progressMs": 420000
+            },
+            {
+              "id": 1,
+              "progressMs": 421000
+            },
+            {
+              "id": 2,
+              "progressMs": 422000
+            },
+            {
+              "id": 3,
+              "progressMs": 423000
+            },
+            {
+              "id": 4,
+              "progressMs": 424000
+            },
+            {
+              "id": 5,
+              "progressMs": 425000
+            },
+            {
+              "id": 6,
+              "progressMs": 426000
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "trilium",
+    "name": "Trilium",
+    "icon": "trilium",
+    "options": {
+      "fields": [
+        "version",
+        "notesCount",
+        "dbSize"
+      ],
+      "metricHistory": "trilium.notesCount,trilium.dbSize"
+    },
+    "steps": [
+      {
+        "metrics": {
+          "version": {
+            "app": "0.99.0"
+          },
+          "database": {
+            "activeNotes": 1284
+          },
+          "statistics": {
+            "databaseSizeBytes": 138412032
+          }
+        }
+      },
+      {
+        "metrics": {
+          "version": {
+            "app": "0.99.0"
+          },
+          "database": {
+            "activeNotes": 1287
+          },
+          "statistics": {
+            "databaseSizeBytes": 141557760
+          }
+        }
+      },
+      {
+        "metrics": {
+          "version": {
+            "app": "0.99.0"
+          },
+          "database": {
+            "activeNotes": 1291
+          },
+          "statistics": {
+            "databaseSizeBytes": 146800640
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "unifi_drive",
+    "name": "UniFi Drive",
+    "icon": "unifi-drive",
+    "options": {
+      "fields": [
+        "unifi_drive.total",
+        "unifi_drive.used",
+        "unifi_drive.available",
+        "unifi_drive.status"
+      ],
+      "metricHistory": "unifi_drive.used,unifi_drive.available"
+    },
+    "steps": [
+      {
+        "storage": {
+          "pools": [
+            {
+              "capacity": 4000000000000,
+              "usage": 1700000000000,
+              "status": "fullyOperational"
+            }
+          ]
+        }
+      },
+      {
+        "storage": {
+          "pools": [
+            {
+              "capacity": 4000000000000,
+              "usage": 1740000000000,
+              "status": "fullyOperational"
+            }
+          ]
+        }
+      },
+      {
+        "storage": {
+          "pools": [
+            {
+              "capacity": 4000000000000,
+              "usage": 1780000000000,
+              "status": "fullyOperational"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "vikunja",
+    "name": "Vikunja",
+    "icon": "vikunja",
+    "options": {
+      "fields": [
+        "projects",
+        "tasks7d",
+        "tasksOverdue",
+        "tasksInProgress"
+      ],
+      "metricHistory": "vikunja.projects,vikunja.tasks7d,vikunja.tasksOverdue,vikunja.tasksInProgress"
+    },
+    "steps": [
+      {
+        "projects": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          },
+          {
+            "id": 3
+          },
+          {
+            "id": 4
+          }
+        ],
+        "tasks": [
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          }
+        ]
+      },
+      {
+        "projects": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          },
+          {
+            "id": 3
+          },
+          {
+            "id": 4
+          },
+          {
+            "id": 5
+          }
+        ],
+        "tasks": [
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          }
+        ]
+      },
+      {
+        "projects": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          },
+          {
+            "id": 3
+          },
+          {
+            "id": 4
+          },
+          {
+            "id": 5
+          },
+          {
+            "id": 6
+          }
+        ],
+        "tasks": [
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-01T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": true
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          },
+          {
+            "dueDateIsDefault": false,
+            "dueDate": "2027-01-06T10:00:00Z",
+            "inProgress": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "xteve",
+    "name": "xTeVe",
+    "icon": "xteve",
+    "options": {
+      "fields": [
+        "streams_all",
+        "streams_active",
+        "streams_xepg"
+      ],
+      "metricHistory": "xteve.streams_all,xteve.streams_active,xteve.streams_xepg"
+    },
+    "steps": [
+      {
+        "": {
+          "streams.all": 324,
+          "streams.active": 32,
+          "streams.xepg": 271
+        }
+      },
+      {
+        "": {
+          "streams.all": 326,
+          "streams.active": 34,
+          "streams.xepg": 273
+        }
+      },
+      {
+        "": {
+          "streams.all": 329,
+          "streams.active": 37,
+          "streams.xepg": 276
+        }
+      }
+    ]
+  },
+  {
+    "type": "lubelogger",
+    "name": "LubeLogger",
+    "icon": "lubelogger",
+    "options": {
+      "fields": [
+        "vehicles",
+        "serviceRecords",
+        "reminders"
+      ],
+      "metricHistory": "lubelogger.serviceRecords,lubelogger.reminders"
+    },
+    "steps": [
+      {
+        "vehicleinfo": [
+          {
+            "vehicleData": {
+              "id": 1
+            },
+            "serviceRecordCount": 32,
+            "veryUrgentReminderCount": 0,
+            "urgentReminderCount": 1,
+            "notUrgentReminderCount": 4
+          },
+          {
+            "vehicleData": {
+              "id": 2
+            },
+            "serviceRecordCount": 25,
+            "veryUrgentReminderCount": 0,
+            "urgentReminderCount": 1,
+            "notUrgentReminderCount": 3
+          }
+        ]
+      },
+      {
+        "vehicleinfo": [
+          {
+            "vehicleData": {
+              "id": 1
+            },
+            "serviceRecordCount": 33,
+            "veryUrgentReminderCount": 0,
+            "urgentReminderCount": 1,
+            "notUrgentReminderCount": 3
+          },
+          {
+            "vehicleData": {
+              "id": 2
+            },
+            "serviceRecordCount": 26,
+            "veryUrgentReminderCount": 0,
+            "urgentReminderCount": 1,
+            "notUrgentReminderCount": 3
+          }
+        ]
+      },
+      {
+        "vehicleinfo": [
+          {
+            "vehicleData": {
+              "id": 1
+            },
+            "serviceRecordCount": 34,
+            "veryUrgentReminderCount": 0,
+            "urgentReminderCount": 1,
+            "notUrgentReminderCount": 2
+          },
+          {
+            "vehicleData": {
+              "id": 2
+            },
+            "serviceRecordCount": 27,
+            "veryUrgentReminderCount": 0,
+            "urgentReminderCount": 1,
+            "notUrgentReminderCount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "sparkyfitness",
+    "name": "SparkyFitness",
+    "icon": "sparky-fitness",
+    "options": {
+      "fields": [
+        "eaten",
+        "burned",
+        "remaining",
+        "steps"
+      ],
+      "metricHistory": "sparkyfitness.eaten,sparkyfitness.burned,sparkyfitness.steps"
+    },
+    "steps": [
+      {
+        "stats": {
+          "eaten": 1340,
+          "burned": 231,
+          "remaining": 991,
+          "steps": 4210
+        }
+      },
+      {
+        "stats": {
+          "eaten": 1390,
+          "burned": 253,
+          "remaining": 963,
+          "steps": 4400
+        }
+      },
+      {
+        "stats": {
+          "eaten": 1440,
+          "burned": 277,
+          "remaining": 937,
+          "steps": 4600
+        }
+      }
+    ],
+    "upstreamOptions": {
+      "fields": null
+    }
+  },
+  {
+    "type": "wallos",
+    "name": "Wallos",
+    "icon": "wallos",
+    "options": {
+      "fields": [
+        "activeSubscriptions",
+        "nextRenewingSubscription",
+        "thisMonthlyCost",
+        "nextMonthlyCost"
+      ],
+      "metricHistory": "wallos.activeSubscriptions"
+    },
+    "steps": [
+      {
+        "get_subscriptions": {
+          "subscriptions": [
+            {
+              "name": "Fixture service 1"
+            },
+            {
+              "name": "Fixture service 2"
+            },
+            {
+              "name": "Fixture service 3"
+            },
+            {
+              "name": "Fixture service 4"
+            },
+            {
+              "name": "Fixture service 5"
+            },
+            {
+              "name": "Fixture service 6"
+            },
+            {
+              "name": "Fixture service 7"
+            }
+          ]
+        },
+        "get_monthly_cost": {
+          "localized_monthly_cost": "\u20ac42.00"
+        }
+      },
+      {
+        "get_subscriptions": {
+          "subscriptions": [
+            {
+              "name": "Fixture service 1"
+            },
+            {
+              "name": "Fixture service 2"
+            },
+            {
+              "name": "Fixture service 3"
+            },
+            {
+              "name": "Fixture service 4"
+            },
+            {
+              "name": "Fixture service 5"
+            },
+            {
+              "name": "Fixture service 6"
+            },
+            {
+              "name": "Fixture service 7"
+            },
+            {
+              "name": "Fixture service 8"
+            }
+          ]
+        },
+        "get_monthly_cost": {
+          "localized_monthly_cost": "\u20ac42.00"
+        }
+      },
+      {
+        "get_subscriptions": {
+          "subscriptions": [
+            {
+              "name": "Fixture service 1"
+            },
+            {
+              "name": "Fixture service 2"
+            },
+            {
+              "name": "Fixture service 3"
+            },
+            {
+              "name": "Fixture service 4"
+            },
+            {
+              "name": "Fixture service 5"
+            },
+            {
+              "name": "Fixture service 6"
+            },
+            {
+              "name": "Fixture service 7"
+            },
+            {
+              "name": "Fixture service 8"
+            },
+            {
+              "name": "Fixture service 9"
+            }
+          ]
+        },
+        "get_monthly_cost": {
+          "localized_monthly_cost": "\u20ac42.00"
+        }
+      }
+    ]
+  },
+  {
+    "type": "yourspotify",
+    "name": "Your Spotify",
+    "icon": "your-spotify",
+    "options": {
+      "fields": [
+        "songs",
+        "time",
+        "artists"
+      ],
+      "metricHistory": "yourspotify.songs,yourspotify.time,yourspotify.artists"
+    },
+    "steps": [
+      {
+        "songs": 123,
+        "time": 32800000,
+        "artists": 61
+      },
+      {
+        "songs": 126,
+        "time": 33400000,
+        "artists": 62
+      },
+      {
+        "songs": 129,
+        "time": 34000000,
+        "artists": 63
+      }
+    ]
+  },
+  {
+    "type": "ghostfolio",
+    "name": "Ghostfolio",
+    "icon": "ghostfolio",
+    "options": {
+      "fields": [
+        "gross_percent_today",
+        "gross_percent_1y",
+        "gross_percent_max"
+      ],
+      "metricHistory": "ghostfolio.gross_percent_today,ghostfolio.gross_percent_1y,ghostfolio.gross_percent_max"
+    },
+    "steps": [
+      {
+        "today": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.014
+          }
+        },
+        "year": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.073
+          }
+        },
+        "max": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.126
+          }
+        }
+      },
+      {
+        "today": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.016
+          }
+        },
+        "year": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.075
+          }
+        },
+        "max": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.128
+          }
+        }
+      },
+      {
+        "today": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.011
+          }
+        },
+        "year": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.07
+          }
+        },
+        "max": {
+          "performance": {
+            "netPerformancePercentageWithCurrencyEffect": 0.123
+          }
+        }
+      }
+    ]
+  }
+]

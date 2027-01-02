@@ -64,13 +64,28 @@ import Specialist8 from "widgets/hdhomerun/component";
 import Specialist9 from "widgets/karakeep/component";
 import Specialist10 from "widgets/linkwarden/component";
 import Specialist11 from "widgets/mastodon/component";
+import ActivityFixture0 from "widgets/dispatcharr/component";
+import ActivityFixture1 from "widgets/minecraft/component";
+import ActivityFixture2 from "widgets/ombi/component";
+import ActivityFixture3 from "widgets/sportarr/component";
+import ActivityFixture4 from "widgets/suwayomi/component";
+import ActivityFixture5 from "widgets/tracearr/component";
+import ActivityFixture6 from "widgets/trilium/component";
+import ActivityFixture7 from "widgets/unifi_drive/component";
+import ActivityFixture8 from "widgets/vikunja/component";
+import ActivityFixture9 from "widgets/xteve/component";
+import ActivityFixture10 from "widgets/lubelogger/component";
+import ActivityFixture11 from "widgets/sparkyfitness/component";
+import ActivityFixture12 from "widgets/wallos/component";
+import ActivityFixture13 from "widgets/yourspotify/component";
+import ActivityFixture14 from "widgets/ghostfolio/component";
 
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { azuredevops: Specialist0, calibreweb: Specialist1, channelsdvrserver: Specialist2, esphome: Specialist3, gitlab: Specialist4, mailcow: Specialist5, octoprint: Specialist6, booklore: Specialist7, hdhomerun: Specialist8, karakeep: Specialist9, linkwarden: Specialist10, mastodon: Specialist11, nzbget: DownloadFixture0, pyload: DownloadFixture1, transmission: DownloadFixture2, deluge: DownloadFixture3, flood: DownloadFixture4, qui: DownloadFixture5, tdarr: DownloadFixture6, jdownloader: DownloadFixture7, rutorrent: DownloadFixture8, autobrr: DownloadFixture9, develancacheui: DownloadFixture10, fileflows: DownloadFixture11, medusa: DownloadFixture12, mylar: DownloadFixture13, readarr: DownloadFixture14, slskd: DownloadFixture15, prometheus: Prometheus, proxmox: Proxmox, pfsense: PfSense, opnsense: OpnSense, unraid: Unraid, strelaysrv: StRelay, myspeed: MySpeed, openmediavault: OpenMediaVault, diskstation: DiskStation, qnap: Qnap, gatus: Gatus, healthchecks: Healthchecks, arcane: Arcane, filebrowser: FileBrowser, omada: Omada, evcc: Evcc, fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
+const compact = { dispatcharr: ActivityFixture0, minecraft: ActivityFixture1, ombi: ActivityFixture2, sportarr: ActivityFixture3, suwayomi: ActivityFixture4, tracearr: ActivityFixture5, trilium: ActivityFixture6, unifi_drive: ActivityFixture7, vikunja: ActivityFixture8, xteve: ActivityFixture9, lubelogger: ActivityFixture10, sparkyfitness: ActivityFixture11, wallos: ActivityFixture12, yourspotify: ActivityFixture13, ghostfolio: ActivityFixture14, azuredevops: Specialist0, calibreweb: Specialist1, channelsdvrserver: Specialist2, esphome: Specialist3, gitlab: Specialist4, mailcow: Specialist5, octoprint: Specialist6, booklore: Specialist7, hdhomerun: Specialist8, karakeep: Specialist9, linkwarden: Specialist10, mastodon: Specialist11, nzbget: DownloadFixture0, pyload: DownloadFixture1, transmission: DownloadFixture2, deluge: DownloadFixture3, flood: DownloadFixture4, qui: DownloadFixture5, tdarr: DownloadFixture6, jdownloader: DownloadFixture7, rutorrent: DownloadFixture8, autobrr: DownloadFixture9, develancacheui: DownloadFixture10, fileflows: DownloadFixture11, medusa: DownloadFixture12, mylar: DownloadFixture13, readarr: DownloadFixture14, slskd: DownloadFixture15, prometheus: Prometheus, proxmox: Proxmox, pfsense: PfSense, opnsense: OpnSense, unraid: Unraid, strelaysrv: StRelay, myspeed: MySpeed, openmediavault: OpenMediaVault, diskstation: DiskStation, qnap: Qnap, gatus: Gatus, healthchecks: Healthchecks, arcane: Arcane, filebrowser: FileBrowser, omada: Omada, evcc: Evcc, fritzbox: FritzBox, syncthing: Syncthing, argocd: ArgoCD, watchtower: Watchtower, zabbix: Zabbix, downloadstation: DownloadStation, sabnzbd: SABnzbd, bookorbit: BookOrbit, homebox: Homebox, mealie: Mealie, paperlessngx: Paperless, plantit: Plantit, changedetectionio: Changedetection, freshrss: FreshRSS, miniflux: Miniflux, tandoor: Tandoor };
 globalThis.React = React;
 
 async function setup() {
@@ -89,6 +104,10 @@ async function setup() {
 
   function Card({ item }) {
     const { metricHistory, ...options } = item.options;
+    for (const [key, value] of Object.entries(item.upstreamOptions ?? {})) {
+      if (value === null) delete options[key];
+      else options[key] = value;
+    }
     const widget = { type: item.type, service_name: item.name, service_group: "Capture", index: 0, url: "http://example.test", ...options };
     const Compact = compact[item.type];
     return (
