@@ -1,0 +1,1015 @@
+{
+  "captures": [
+    {
+      "file": "backrest-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added",
+      "sha256": "e0001036b0842d5b5c5843d0723038e1a26cb197a09a94523551aa17f32b398f",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "duplicati-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJobs\n2 days ago\nLast Run\n10 hours ago\nNext Run\n0\nErrors",
+      "sha256": "c3588533af068ebd9fdf2852af4c1ee47298fe3c59a7fb680e1acd72ee4645ef",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "pihole-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PiHole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity",
+      "sha256": "3bb8867dbef5f6075ff8f927610630d4de9f20282b38865d2206556908f39f2b",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "technitium-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium DNS Server\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached",
+      "sha256": "3a236f4d4d2ae5c3b8107cb13d6e54e805d188d14279568ee8e9518818878de2",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware",
+      "sha256": "5f0d776cd73664fd8b588af7fc43213efeeee9fd52cafc0d839590b2fd300e24",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "npm-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal",
+      "sha256": "99ba7ab8c8ad8dd7bd5d4ca5a01d3903ccba181f9e722b8e518e87594ec3320a",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers",
+      "sha256": "c672c07dead710d0fdb4b8aef675d9446cb528aadc06a7b0522246b570c3e1cf",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "grafana-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered",
+      "sha256": "50a5ac55266d82b20c1bd873749112b434190eb525953ee35c09a3ff94b4f8bd",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNas\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts",
+      "sha256": "15aa9e999c80d54a5fd34f60145e2153effc093b039844366faf33b2ac1117b2",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "komga-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nFixture data\n\n3\nLibraries\n75\nSeries\n429\nBooks",
+      "sha256": "a789d12a84dcd1730caf07f5870a2c19edc193430c115111083ab1d5fb720769",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "romm-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Romm\n\nFixture data\n\n3\nPlatforms\n85\nGames\n12\nSaves\n8\nStates",
+      "sha256": "44e6a38772d76e4571f0b73214cb00bfbce986d170654153e305208b53787bf1",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nFixture data\n\n1\nSites Up\n1\nSites Down",
+      "sha256": "c33aa230bcf9ec649e03e66dbda95ec898d48af98f3ec8e59efa9e3ad61cd6bb",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Komodo\n\nFixture data\n\n2 / 3\nServers\n5 / 6\nStacks\n12 / 14\nContainers",
+      "sha256": "17796cf272b32c3e73deef11fa430cb50fd882535f890a0752c1b4bd821722ec",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Crowdsec\n\nFixture data\n\n4\nAlerts\n2\nBans",
+      "sha256": "46493f74af713fccfdc933422c529e76da6faa00dd2e3a45fc65b15c5eb367da",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenDTU\n\nFixture data\n\n2410Wh\nToday\n33%\nPower %\n530W\nPower\n1600W\nLimit",
+      "sha256": "5c431ca0b9c32b38bdf06e1f3b31083a04999159820a2a57dcc626c95418b662",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Spoolman\n\nFixture data\n\n72%\nPLA A\n0%\nPETG B",
+      "sha256": "f4c0e5e29ed825eff3452c3e9098aa595a6921500f8446a95408d77df01cdbeb",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-en-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules",
+      "sha256": "5abb15896f42776f9a5d1deb0ab7e1e1221cf93bf87281ed6fb7e8988c05344d",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload",
+      "sha256": "f5b67a3e19c62f462f6657b6cfeb27eb1c2d1b17878baff1c644af699d184cbd",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Sonarr\n\nFixture data\n\n4\nWanted\n4\nMissing\n2\nQueued\n2\nSeries",
+      "sha256": "9be2d0c379b22375e134de8dc69952c068bf10b7bbe4efc787547ed6087c7434",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Radarr\n\nFixture data\n\n5\nWanted\n8\nMissing\n1\nQueued\n128\nMovies",
+      "sha256": "a63e30b49861fb268f215e91ee6145b86f6953f68bc32c6fdd10a4c12d991aaf",
+      "icon": "radarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "backrest-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added",
+      "sha256": "1a4451961bc5b0646b187cb8ed8bb282553e29e6faf40ddb8238dbc669975522",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "duplicati-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nFixture data\n\n3\nJobs\n2 days ago\nLast Run\n10 hours ago\nNext Run\n0\nErrors",
+      "sha256": "661daf9a1bbfdbb96cf7cd776ca787b335e7ac4a362b51b1a97c13278ce54a6e",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "pihole-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PiHole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity",
+      "sha256": "7c797040f1d9dd5af1fba94e7c1cbc8e3842147c1af3450c8028242badd5025b",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "technitium-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium DNS Server\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached",
+      "sha256": "586893685c8f0b0935fa4267419cd4085499d12ce630aa88765139be10948a14",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware",
+      "sha256": "df883c9fc26bcd0ef0ad6efef3ff5b8e89714dd3f284da2936523950b7e97254",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "npm-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal",
+      "sha256": "59b13c1e02ff74e1275ed5f07d03f99e63dc5f54847d188c1f1b0f7fbc5d26ca",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers",
+      "sha256": "289b783cd05dc340c9efa92ad6e2669cf75cc5f2a2af655853d37e417796748a",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "grafana-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered",
+      "sha256": "76f8a41c20f24171a561c5da55867a08a6c90a08c45d10825c2630311ff401d0",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNas\n\nFixture data\n\n0.65\nSystem Load\n20d\nUptime\n1\nAlerts",
+      "sha256": "8e1e1d07c516088dc1afb5474f6b5ce9354c920b65f94477b1ba9fad5d692aee",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "komga-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nFixture data\n\n3\nLibraries\n75\nSeries\n429\nBooks",
+      "sha256": "c2c53349824da8e29d0bd70782fb7b2c6d75561a694c6890db238882b906d96f",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "romm-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Romm\n\nFixture data\n\n3\nPlatforms\n85\nGames\n12\nSaves\n8\nStates",
+      "sha256": "eec68899b1b9aeda9cb2e28846f6cf20400b8519d9e11183732efa8f04df06e9",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nFixture data\n\n1\nSites Up\n1\nSites Down",
+      "sha256": "5f6b089d80d2ba34951ee0a3c8cf3ed73710d911bd41752ab7f4543de2d3da77",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Komodo\n\nFixture data\n\n2 / 3\nServers\n5 / 6\nStacks\n12 / 14\nContainers",
+      "sha256": "62c440ca92413ace349a03884a8a58099e3a132a0c60a7983b4b6739b8867cda",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Crowdsec\n\nFixture data\n\n4\nAlerts\n2\nBans",
+      "sha256": "056272c41287acd765a0239cd93833a976659411efdb0f579a2fdc92109bb9de",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenDTU\n\nFixture data\n\n2410Wh\nToday\n33%\nPower %\n530W\nPower\n1600W\nLimit",
+      "sha256": "38c9637cc4f8388b95270eadaf3fe70591d01e8aa02ef3dd10398823547ba942",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Spoolman\n\nFixture data\n\n72%\nPLA A\n0%\nPETG B",
+      "sha256": "3ef2be36218748c4924afeae41f5634dd590b6386e37404c45d6fd69262fe93a",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-en-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nFixture data\n\n18\nSuccessful\n2\nWarnings\n1\nFailed\n1\nAlarms\n3\nHosts\n2\nQueued\n5\nSchedules",
+      "sha256": "760cbc18d2c24a2046385cca99ebee4422dddf48a46474aebf2aace746b9d7b7",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qBittorrent\n\nFixture data\n\n2\nLeech\n2\nComplete\n2\nSeed\n5.0 MiB/s\nDownload\n373.2 kiB/s\nUpload",
+      "sha256": "223f1819a671da652a413d9c7c928fb5a898f8615c6c867db9993cf0c0069da5",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Sonarr\n\nFixture data\n\n4\nWanted\n4\nMissing\n2\nQueued\n2\nSeries",
+      "sha256": "b09e3be84a2d4923887ac320c9b1e23d9aad53db9f9205b51492744772cc5809",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Radarr\n\nFixture data\n\n5\nWanted\n8\nMissing\n1\nQueued\n128\nMovies",
+      "sha256": "9407756371e052c30520d003bdfc2ed294cb763e95b800c7edb61308863c8e72",
+      "icon": "radarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "backrest-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty",
+      "sha256": "a70cb32910e0cc65feb064d2860972bc7807d5b67c9823281737b4228cad15e5",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "duplicati-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n2 dni temu\nOstatnie uruchomienie\n10 godzin temu\nNastępne uruchomienie\n0\nBłędy",
+      "sha256": "028e5ac1a256ea1bb69a7b49fef3ed7231055f55e24951f1ee38f909d8a8f110",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "pihole-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PiHole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja",
+      "sha256": "f949d0f028a252bb26d0f1a05cdf96e4317990b0ccf92abd87ade42a65bde6f3",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "technitium-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium DNS Server\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane",
+      "sha256": "77a2b620b1a63e3ae4ac989018eb6aa90d7de4f6dc274d362a8dca2175e1fe8e",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy",
+      "sha256": "bbac758d11277832c47e87a2c6c86421484d63f108bfa93a8bb280b11097b516",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "npm-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem",
+      "sha256": "367744f777e42bf05fe18e620e7a293529910c026ae7de3f0875ba0288e0f76f",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy",
+      "sha256": "0dbc46fc310db57cd6add3b30af599b7d8bf52bbecbfb8cf0b7ee7be63680c5e",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "grafana-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty",
+      "sha256": "8da3e68ba240db5e884c687fe1a46728684b0d063894ad9449e535fc1831be2d",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNas\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty",
+      "sha256": "515a79524e55f088a894c26b740405bcdc03f9f265cead6e265ac893ac10e429",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "komga-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nDane testowe\n\n3\nBiblioteki\n75\nSerie\n429\nKsiążki",
+      "sha256": "0fe3d02e568559aa6f2ca92f0517b4e3252dcdd37a855377bc3d84ac84f6ee0f",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "romm-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Romm\n\nDane testowe\n\n3\nPlatformy\n85\nGry\n12\nZapisy\n8\nStany",
+      "sha256": "c3fac771847c24bbd92c20b9aa5e48b0d853419ac4a2831992cfdb8193b0669e",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nDane testowe\n\n1\nDziałające strony\n1\nNiedziałające strony",
+      "sha256": "843323b2bd509a238170258b75b0c91c10db12e5b87b4b5748f93245be669a85",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Komodo\n\nDane testowe\n\n2 / 3\nSerwery\n5 / 6\nStosy\n12 / 14\nKontenery",
+      "sha256": "89cf52bdfc283e8e466e3ec4a999d798770141f47ed5446c8ef644385ebfb59d",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Crowdsec\n\nDane testowe\n\n4\nAlerty\n2\nBany",
+      "sha256": "c6fbcbee69b7d79dc611ade72a1b45300fea357c821b0a2f91f1f036c96b684c",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenDTU\n\nDane testowe\n\n2410Wh\nDzisiaj\n33%\nMoc %\n530W\nZasilanie\n1600W\nLimit",
+      "sha256": "d0605baed03ab49b4bd8ebc3ce77d167704346c827aeceabb7997930bd169454",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Spoolman\n\nDane testowe\n\n72%\nPLA A\n0%\nPETG B",
+      "sha256": "145c3236840f216c51738204eb671af963fb7df5e2ef449b12318abef2897f37",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-pl-dark.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy",
+      "sha256": "9c2ba587f933c8b9b6d87aedd3740e49fe9dbac28a77f922039cbfcadda2c123",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie",
+      "sha256": "6ee4474ae5c745cffe7a0f7b5fa912d1cf2dbe7547ea745fda4ef51f6a78ecfa",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Sonarr\n\nDane testowe\n\n4\nPoszukiwane\n4\nBrakujące\n2\nW kolejce\n2\nSeriale",
+      "sha256": "43e581a47dc4719c7e1ee02003f6abe2bf04fc3564bbaa3fd897a5a223da0144",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Radarr\n\nDane testowe\n\n5\nPoszukiwane\n8\nBrakujące\n1\nW kolejce\n128\nFilmy",
+      "sha256": "0270b255c6d87a4f293adae964461b9f64fd1ec85b53e90e87660adfd194e083",
+      "icon": "radarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "backrest-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty",
+      "sha256": "3978ac22981275b0af83250755d3ac66c0f33d36ac9d255b5a27fb7e2d5e0530",
+      "icon": "backrest",
+      "extendedSupported": true
+    },
+    {
+      "file": "duplicati-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n2 dni temu\nOstatnie uruchomienie\n10 godzin temu\nNastępne uruchomienie\n0\nBłędy",
+      "sha256": "bd0c76cc87848d1297617831889f19852951e7b0b2923d6db44b5d83de6ac0d7",
+      "icon": "duplicati",
+      "extendedSupported": true
+    },
+    {
+      "file": "pihole-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "PiHole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja",
+      "sha256": "c72624642642d6200e2222825d9e17cdeee2c9e9f73451c3ebf0d11174086b78",
+      "icon": "pi-hole",
+      "extendedSupported": true
+    },
+    {
+      "file": "technitium-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Technitium DNS Server\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane",
+      "sha256": "dde754e4f582fb526615cbf24fda6227ca6003bb1b5da141d3cf1497515d88d0",
+      "icon": "technitium",
+      "extendedSupported": true
+    },
+    {
+      "file": "traefik-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy",
+      "sha256": "373349035d42c542328b0da1bb4c42c78496a4c45c219c549dbc76c3507b67ec",
+      "icon": "traefik",
+      "extendedSupported": true
+    },
+    {
+      "file": "npm-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem",
+      "sha256": "5316c8e42627471263b0b0d384b5a3824ca56a760879b277355cbca984f8e121",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy",
+      "sha256": "6c7d9ad8c35b2d73df83f503b4876c7ca52558d19c45eccf8053046fac8f5ff5",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "grafana-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty",
+      "sha256": "f1122bab19a297f113f34c227b3f98f7338edc8d66cbc1f950dbb172bfac586e",
+      "icon": "grafana",
+      "extendedSupported": true
+    },
+    {
+      "file": "truenas-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "TrueNas\n\nDane testowe\n\n0,65\nObciążenie systemu\n20d\nCzas działania\n1\nAlerty",
+      "sha256": "c36d77b36b2141e99524dc0c0cbf11202d11a03abca29600ab73c5c456fc83ea",
+      "icon": "truenas",
+      "extendedSupported": true
+    },
+    {
+      "file": "komga-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Komga\n\nDane testowe\n\n3\nBiblioteki\n75\nSerie\n429\nKsiążki",
+      "sha256": "9f6011505b94e9a67981afb2e5810585488853d6cc26bb7a0cdaf6c2a15ed604",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "romm-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Romm\n\nDane testowe\n\n3\nPlatformy\n85\nGry\n12\nZapisy\n8\nStany",
+      "sha256": "58ed63c8e59750db5d80514fd9b8a08bb31bc05d7cc8cc8b27040aee28b88ec4",
+      "icon": "romm",
+      "extendedSupported": true
+    },
+    {
+      "file": "uptimerobot-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "UptimeRobot\n\nDane testowe\n\n1\nDziałające strony\n1\nNiedziałające strony",
+      "sha256": "b72a84fba6ea131e1381bd186a29dcb27f955594df0da418aad49074679d09a5",
+      "icon": "uptimerobot",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Komodo\n\nDane testowe\n\n2 / 3\nSerwery\n5 / 6\nStosy\n12 / 14\nKontenery",
+      "sha256": "101420810f4aa131e8588fe9ea46acfe388c2d8a748ac94a95499982136f7662",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "crowdsec-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Crowdsec\n\nDane testowe\n\n4\nAlerty\n2\nBany",
+      "sha256": "faf2bced6b8e5f44da9ca4d3ccfbd85c8dd8ffabd750959b6e8ce81d6a654965",
+      "icon": "crowdsec",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "OpenDTU\n\nDane testowe\n\n2410Wh\nDzisiaj\n33%\nMoc %\n530W\nZasilanie\n1600W\nLimit",
+      "sha256": "a396d5a217586dff9e80f036cedbb72ac97d9909890547544b51e87cd6a68e4f",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "spoolman-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Spoolman\n\nDane testowe\n\n72%\nPLA A\n0%\nPETG B",
+      "sha256": "86d1366b14d03a98b0527e1ecb85e878bc15b3927694f39867d4953ac6980d38",
+      "icon": "spoolman",
+      "extendedSupported": true
+    },
+    {
+      "file": "hbm-pl-light.webp",
+      "size": [
+        664,
+        212
+      ],
+      "text": "HBM (HomeLab Backup Manager)\n\nDane testowe\n\n18\nUdane\n2\nOstrzeżenia\n1\nNieudane\n1\nAlarmy\n3\nHosty\n2\nW kolejce\n5\nHarmonogramy",
+      "sha256": "0c037a3aae4f16785badd582188287b820e6c5c3d9a8481398fdaf7f47c0094c",
+      "icon": "hbm.svg",
+      "extendedSupported": true
+    },
+    {
+      "file": "qbittorrent-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "qBittorrent\n\nDane testowe\n\n2\nPobierane\n2\nUkończone\n2\nUdostępnianie\n5,0 MiB/s\nPobieranie\n373,2 kiB/s\nWysyłanie",
+      "sha256": "e36ed74ce664be8caaac1a6f3cdbbbec4e0ca010adc5d0e68d304c024de6cf21",
+      "icon": "qbittorrent",
+      "extendedSupported": true
+    },
+    {
+      "file": "sonarr-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Sonarr\n\nDane testowe\n\n4\nPoszukiwane\n4\nBrakujące\n2\nW kolejce\n2\nSeriale",
+      "sha256": "75c8bd98981fb1746405415d32a4bdabdf67ccbeb4ee3803cd9ec3fef30c8729",
+      "icon": "sonarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "radarr-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Radarr\n\nDane testowe\n\n5\nPoszukiwane\n8\nBrakujące\n1\nW kolejce\n128\nFilmy",
+      "sha256": "be26224f6db93d441a2f123c407bf1bbb309e45e9bc69edf8da55e92e707549f",
+      "icon": "radarr",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Backrest",
+      "summary"
+    ],
+    [
+      "Crowdsec",
+      "alerts"
+    ],
+    [
+      "Crowdsec",
+      "bans"
+    ],
+    [
+      "Duplicati",
+      ""
+    ],
+    [
+      "Grafana",
+      "grafana"
+    ],
+    [
+      "Grafana",
+      "stats"
+    ],
+    [
+      "HBM (HomeLab Backup Manager)",
+      "summary"
+    ],
+    [
+      "Komga",
+      ""
+    ],
+    [
+      "Komodo",
+      "containers"
+    ],
+    [
+      "Komodo",
+      "servers"
+    ],
+    [
+      "Komodo",
+      "stacks"
+    ],
+    [
+      "NetBird",
+      "peers"
+    ],
+    [
+      "NetBird",
+      "users"
+    ],
+    [
+      "Nginx Proxy Manager",
+      "hosts"
+    ],
+    [
+      "OpenDTU",
+      ""
+    ],
+    [
+      "PiHole",
+      ""
+    ],
+    [
+      "Radarr",
+      "movie"
+    ],
+    [
+      "Radarr",
+      "queue/details"
+    ],
+    [
+      "Radarr",
+      "queue/status"
+    ],
+    [
+      "Romm",
+      "statistics"
+    ],
+    [
+      "Sonarr",
+      "queue"
+    ],
+    [
+      "Sonarr",
+      "queue/details"
+    ],
+    [
+      "Sonarr",
+      "series"
+    ],
+    [
+      "Sonarr",
+      "wanted/missing"
+    ],
+    [
+      "Spoolman",
+      "spools"
+    ],
+    [
+      "Technitium DNS Server",
+      "stats"
+    ],
+    [
+      "Traefik",
+      "overview"
+    ],
+    [
+      "TrueNas",
+      "alerts"
+    ],
+    [
+      "TrueNas",
+      "status"
+    ],
+    [
+      "UptimeRobot",
+      "getmonitors"
+    ],
+    [
+      "qBittorrent",
+      "torrents"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
