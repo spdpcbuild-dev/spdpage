@@ -746,3 +746,30 @@ Zrobione i opublikowane 29 grudnia 2026 o 22:34 pod tym samym numerem, `latest` 
 
 
 2027-01-02: Owner authorized merging the overnight widget expansion and the morning DEV changes without increasing 1.0.8-dev. Preserve the 11-category picker, standard/extended and preview semantics, centred counters, local Netdata, and destructive second-click confirmation. Regenerate the bilingual visual catalogue against the integrated runtime before promoting its visuals to the product website. / Właściciel zatwierdził scalenie nocnej partii i porannych poprawek bez podnoszenia wersji. Zachować kategorie, semantykę widoków i podglądu, centrowanie, lokalny Netdata i czerwone potwierdzenie. Odświeżyć dwujęzyczny katalog po scaleniu przed publikacją wizualizacji na witrynie.
+
+
+## Owner acceptance — 2 January 2027 / Odbiór właściciela — 2 stycznia 2027
+
+### English
+
+Version **1.0.8-dev**: owner acceptance checklist reviewed on 2 January 2027 at 16:34 CET. Five of sixteen items are marked completed by the owner (Google Tasks); eleven remain open. Record these individual checks as owner-confirmed, not as a new independent CI or runtime inspection:
+
+- [x] Image refresh: version, container health, and settings retained.
+- [x] Interface stability in edit and normal modes (no resets during the checked scenarios).
+- [x] Standard metric tiles: value and label centred vertically and horizontally, text wrapping.
+- [x] HBM, Speedtest and other widget compact layouts compared on mobile and desktop.
+- [x] Widget picker: categories, global and category-specific search, alphabetical ordering.
+
+The completed deployment check does not identify a source revision, image digest or deployment timestamp; in particular, it does not prove installation of the later Tailscale refresh `1546efa`. Its separate acceptance check remains open. This is partial acceptance only, not a beta approval, a completed observation window, or acceptance of untested widgets.
+
+### Polski
+
+Wersja **1.0.8-dev**: 2 stycznia 2027 r. o 16:34 CET odczytano listę odbiorową. Właściciel odhaczył pięć z szesnastu pozycji w Google Tasks; jedenaście pozostaje otwartych. Odbiór właściciela, nie nowe niezależne CI ani odczyt kontenera:
+
+- [x] Odświeżenie obrazu: wersja, health oraz zachowanie ustawień.
+- [x] Stabilność interfejsu w trybie edycji i bez niego (brak resetów w sprawdzonych scenariuszach).
+- [x] Kafelki standardowe: wyśrodkowane wartości i podpisy w pionie i poziomie, zawijanie tekstu.
+- [x] Układ kompaktowych kafelków HBM, Speedtest i pozostałych widgetów porównany na telefonie i komputerze.
+- [x] Dodawanie widgetu: kategorie, wyszukiwanie globalne i w obrębie kategorii, porządek alfabetyczny.
+
+Pozycja dotycząca odświeżenia obrazu nie podaje rewizji, digestu ani godziny instalacji; nie potwierdza w szczególności wdrożenia późniejszej poprawki Tailscale `1546efa`. Odrębny test Tailscale pozostaje otwarty. To częściowy odbiór, nie zgoda na betę, ukończone okno obserwacji ani odbiór nieprzetestowanych widgetów.
