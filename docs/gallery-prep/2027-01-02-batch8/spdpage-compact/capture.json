@@ -1,0 +1,263 @@
+{
+  "captures": [
+    {
+      "file": "emby-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "mikrotik-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MikroTik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "navidrome-en-dark.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-en-dark.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "CoinMarketCap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-en-dark.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "emby-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nFixture data\n\n124\nMovies\n38\nSeries\n760\nEpisodes\n2,040\nSongs",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "mikrotik-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MikroTik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "navidrome-en-light.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-en-light.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "CoinMarketCap\n\nFixture data\n\n1 Day\nDemo token\n$123.45\n1.25%",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-en-light.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "Stocks\n\nFixture data\n\nDEMO\n1.25%\n$123.45",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "emby-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "mikrotik-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MikroTik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "navidrome-pl-dark.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-pl-dark.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "CoinMarketCap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-pl-dark.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD",
+      "theme": "spdpage theme-slate scheme-dark dark",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "emby-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Emby\n\nDane testowe\n\n124\nFilmy\n38\nSeriale\n760\nOdcinki\n2040\nPiosenki",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "mikrotik-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "MikroTik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 4,
+      "row_checks": 0
+    },
+    {
+      "file": "navidrome-pl-light.webp",
+      "size": [
+        664,
+        100
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "coinmarketcap-pl-light.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "CoinMarketCap\n\nDane testowe\n\n1 dzień\nDemo token\n123,45 USD\n1.25%",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    },
+    {
+      "file": "stocks-pl-light.webp",
+      "size": [
+        664,
+        104
+      ],
+      "text": "Stocks\n\nDane testowe\n\nDEMO\n1.25%\n123,45 USD",
+      "theme": "spdpage theme-slate scheme-light light",
+      "counter_checks": 0,
+      "row_checks": 0
+    }
+  ],
+  "routes": [
+    [
+      "CoinMarketCap",
+      "v1/cryptocurrency/quotes/latest"
+    ],
+    [
+      "Emby",
+      "Count"
+    ],
+    [
+      "MikroTik",
+      "leases"
+    ],
+    [
+      "MikroTik",
+      "system"
+    ],
+    [
+      "Navidrome",
+      "getNowPlaying"
+    ],
+    [
+      "Stocks",
+      "quote"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "fixture_clock": "2027-01-01T12:00:00Z",
+  "mode": "components",
+  "upstream": false,
+  "compact": true,
+  "batch": "8",
+  "mobile_widget": null,
+  "widget": null,
+  "settings_widget": null,
+  "peanut_series": false,
+  "peanut_steps": [],
+  "source": "b0ecaf92d865b0f25b63d2d10f542bdc9b644bba"
+}

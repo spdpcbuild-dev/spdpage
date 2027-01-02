@@ -65,13 +65,18 @@ import BatchSeven6 from "widgets/glances/component";
 import BatchSeven7 from "widgets/frigate/component";
 import BatchSeven8 from "widgets/moonraker/component";
 import BatchSeven9 from "widgets/pterodactyl/component";
+import BatchEight0 from "widgets/emby/component";
+import BatchEight1 from "widgets/mikrotik/component";
+import BatchEight2 from "widgets/navidrome/component";
+import BatchEight3 from "widgets/coinmarketcap/component";
+import BatchEight4 from "widgets/stocks/component";
 
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";
 import "styles/theme.css";
 
-const compact = { apcups: BatchSeven0, dockhand: BatchSeven1, whatsupdocker: BatchSeven2, pulse: BatchSeven3, homebridge: BatchSeven4, gotify: BatchSeven5, glances: BatchSeven6, frigate: BatchSeven7, moonraker: BatchSeven8, pterodactyl: BatchSeven9, headscale: BatchSix0, tailscale: BatchSix1, gluetun: BatchSix2, cloudflared: BatchSix3, nextdns: BatchSix4, authentik: BatchSix5, netalertx: BatchSix6, pangolin: BatchSix7, wgeasy: BatchSix8, unifi: BatchSix9, kopia: BatchSix10, urbackup: BatchSix11, proxmoxbackupserver: BatchSix12, caddy: Caddy, plex: Plex, jellyfin: Jellyfin, immich: Immich, photoprism: PhotoPrism, nextcloud: Nextcloud, homeassistant: HomeAssistant,  netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
+const compact = { emby: BatchEight0, mikrotik: BatchEight1, navidrome: BatchEight2, coinmarketcap: BatchEight3, stocks: BatchEight4, apcups: BatchSeven0, dockhand: BatchSeven1, whatsupdocker: BatchSeven2, pulse: BatchSeven3, homebridge: BatchSeven4, gotify: BatchSeven5, glances: BatchSeven6, frigate: BatchSeven7, moonraker: BatchSeven8, pterodactyl: BatchSeven9, headscale: BatchSix0, tailscale: BatchSix1, gluetun: BatchSix2, cloudflared: BatchSix3, nextdns: BatchSix4, authentik: BatchSix5, netalertx: BatchSix6, pangolin: BatchSix7, wgeasy: BatchSix8, unifi: BatchSix9, kopia: BatchSix10, urbackup: BatchSix11, proxmoxbackupserver: BatchSix12, caddy: Caddy, plex: Plex, jellyfin: Jellyfin, immich: Immich, photoprism: PhotoPrism, nextcloud: Nextcloud, homeassistant: HomeAssistant,  netdata: Netdata, uptimekuma: UptimeKuma, adguard: AdGuard, portainer: Portainer, beszel: Beszel, scrutiny: Scrutiny, checkmk: Checkmk, gitea: Gitea,  backrest: Backrest, duplicati: Duplicati, grafana: Grafana, npm: NPM, netbird: Netbird, pihole: PiHole, technitium: Technitium, traefik: Traefik, truenas: TrueNAS, komga: Komga, romm: RomM, uptimerobot: UptimeRobot, komodo: Komodo, crowdsec: CrowdSec, opendtu: OpenDTU, spoolman: Spoolman, qbittorrent: Qbit, sonarr: Sonarr, radarr: Radarr, lidarr: Lidarr, seerr: Seerr, speedtest: Speedtest, peanut: Peanut };
 globalThis.React = React;
 
 async function setup() {

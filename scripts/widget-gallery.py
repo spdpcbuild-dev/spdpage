@@ -25,7 +25,7 @@ parser.add_argument("--dev", action="store_true")
 parser.add_argument("--turbopack", action="store_true", help="Use Next development Turbopack")
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--port", type=int, default=3997)
-parser.add_argument("--batch", choices=("1", "2", "3", "4", "5", "6", "7"), default="1", help="Preserve the original gallery; opt into batches 2–7")
+parser.add_argument("--batch", choices=("1", "2", "3", "4", "5", "6", "7", "8"), default="1", help="Preserve the original gallery; opt into batches 2–8")
 selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--widget", help="Capture a single widget at desktop viewport")
 selection.add_argument("--mobile-widget", help="Capture a single widget at 390px viewport")
@@ -199,6 +199,11 @@ if args.batch == "6":
 
 if args.batch == "7":
     from widget_gallery_batch7 import TYPES, GROUPS
+
+    types, groups = TYPES, GROUPS
+
+if args.batch == "8":
+    from widget_gallery_batch8 import TYPES, GROUPS
 
     types, groups = TYPES, GROUPS
 
@@ -384,9 +389,15 @@ def main():
                                     card.locator(".service-block-value").first.wait_for(timeout=20_000)
                                     page.wait_for_function("(name) => [...document.querySelectorAll('li.service')].some((el) => el.dataset.name === name && [...el.querySelectorAll('.service-block-value')].some((value) => value.textContent.trim() !== '-'))", arg=name, timeout=20_000)
                                 assert card.locator(".sp-extended").count() == 0
+                                assert card.locator("[data-quote-details]").count() == 0
                             else:
                                 heading = (["Available metrics", "Dostępne metryki"] if args.settings_widget else item["expected"])[language == "pl"]
-                                card.locator(".sp-extended").get_by_text(heading, exact=False).first.wait_for(timeout=20_000)
+                                if item.get("inline_detail"):
+                                    detail = card.locator(f'[data-quote-details][aria-label="{heading}"]')
+                                    detail.first.wait_for(timeout=20_000)
+                                    assert detail.locator("[data-quote-field]").count() == len(item["options"]["quoteDetails"].split(","))
+                                else:
+                                    card.locator(".sp-extended").get_by_text(heading, exact=False).first.wait_for(timeout=20_000)
                                 if args.settings_widget:
                                     card.locator(".sp-netdata-category").first.wait_for(timeout=20_000)
                                     card.locator(".sp-netdata-metric-option").first.wait_for(timeout=20_000)
