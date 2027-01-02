@@ -828,8 +828,8 @@ footer .by a {
     font-size: 14px;
   }
 }
-/* On phones and narrow tablets they unfold from a button at the end. */
-@media (max-width: 919px) {
+/* On smaller desktops, tablets and phones they unfold from a button at the end. */
+@media (max-width: 1199px) {
   .top .tongues {
     margin-left: auto;
   }

@@ -203,6 +203,7 @@ const sections = (t, language) => {
   const named = manuals.filter(({name}) => !["recommended-stack","widget-catalogue-maintenance"].includes(name)).map((manual) => [t.nav.manuals[manual.name] ?? manualOf(manual, language).title, manual.path]);
   return [
     [t.nav.widgets, "#widgets"],
+    [t.recommendedStack, "recommended-stack/"],
     [t.nav.install, "#install"],
     ...named.slice(0, 1),
     [t.nav.guide, "guide/"],
@@ -384,7 +385,7 @@ function home(language, groups) {
   <h3>${escape(item.name)}</h3><p>${escape(item.about)}</p><small>${escape(group)}${item.views.extended ? ` · ${t.kinds.extended}` : ""}</small></a></li>`;
 })).join("")}</ul>
 <p class="none" hidden>${t.noCatalogueResults}</p>
-<p class="edit"><a href="${REPO}/blob/${sourceRef}/docs/widget-catalogue${suffix(language)}.md">${t.completeCatalogue}</a> · <a href="${base}recommended-stack/">${t.recommendedStack}</a></p>
+<p class="edit"><a href="${REPO}/blob/${sourceRef}/docs/widget-catalogue${suffix(language)}.md">${t.completeCatalogue}</a></p>
 </section>
 ${t.show
   .map(

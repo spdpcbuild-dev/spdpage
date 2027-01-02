@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
+
 import { documentedCatalogueGroups, loadCatalogue } from "../catalogue.mjs";
 
 const root = resolve(fileURLToPath(new URL("../../", import.meta.url)));

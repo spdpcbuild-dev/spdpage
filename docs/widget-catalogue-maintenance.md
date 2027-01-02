@@ -4,6 +4,8 @@
 
 The source of the product finder is the bilingual documentation table in [widget-catalogue.md](widget-catalogue.md) / [widget-catalogue.pl.md](widget-catalogue.pl.md), not a manually maintained list on the website. Each row has a stable widget ID and category ID. The website parses these tables for names, descriptions, categories and order; the image manifest supplies the verified language/theme variants. Never edit generated HTML.
 
+The product site has two independent destinations: Widgets (the visual catalogue and search) and Recommended apps (`/recommended-stack/`, generated exclusively from recommended-stack.md). Do not duplicate the widget catalogue inside the recommended-apps page. In the GUI, the widget category and search controls filter the existing list without changing saved configuration.
+
 ## Publishing the selected branch
 
 - Default source: **latest**. A push changing docs, website files or relevant application configuration on the selected branch automatically runs Project page and publishes GitHub Pages from the exact selected commit.

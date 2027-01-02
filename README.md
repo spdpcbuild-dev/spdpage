@@ -8,7 +8,7 @@ A self-hosted start page for your homelab: themes, editing from the browser and 
 
 **[Project page](https://spdpcbuild-dev.github.io/spdpage/)**: try the themes, search the widgets and get a ready `compose.yaml`.
 
-**[Recommended companion applications and complete widget catalogue by category](docs/recommended-stack.md)**. **[Visual widget catalogue](docs/widget-catalogue.md)**.
+**[Recommended companion applications](docs/recommended-stack.md)**. **[Visual widget catalogue](docs/widget-catalogue.md)**.
 
 SPDpage is a **modified version of [Homepage](https://github.com/gethomepage/homepage)**, forked from release 2.11.0 on 2026-12-24. It is an independent project and is not affiliated with or endorsed by the Homepage authors. See [NOTICE.md](NOTICE.md).
 

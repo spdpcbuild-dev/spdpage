@@ -8,7 +8,7 @@ Własna strona startowa dla homelabu: motywy, edycja z przeglądarki i monitorin
 
 **[Strona projektu](https://spdpcbuild-dev.github.io/spdpage/pl/)**: przełączanie motywów, wyszukiwarka widgetów i gotowy `compose.yaml`.
 
-**[Zalecane aplikacje i pełny katalog widgetów według kategorii](docs/recommended-stack.pl.md)**. **[Wizualny katalog widgetów](docs/widget-catalogue.pl.md)**.
+**[Zalecane aplikacje](docs/recommended-stack.pl.md)**. **[Wizualny katalog widgetów](docs/widget-catalogue.pl.md)**.
 
 SPDpage to **zmodyfikowana wersja [Homepage](https://github.com/gethomepage/homepage)**, wydzielona z wydania 2.11.0 w dniu 24.12.2026. To niezależny projekt, niezwiązany z autorami Homepage i przez nich nie firmowany. Zobacz [NOTICE.md](NOTICE.md) (po angielsku).
 

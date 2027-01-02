@@ -13,11 +13,27 @@ try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or shutil.which("google-chrome") or shutil.which("chromium"),args=["--no-sandbox","--disable-dev-shm-usage"])
         for lang in ("en","pl"):
-            for width in (1440,390):
+            for width in (1440,1024,390):
                 context=browser.new_context(viewport={"width":width,"height":990},locale="pl-PL" if lang=="pl" else "en-GB")
                 context.route("**/*",lambda route:route.continue_() if route.request.url.startswith(url+"/") else route.abort())
                 page=context.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 page.goto(url+("/pl/" if lang=="pl" else "/"))
+                page.locator("#widget-category").wait_for()
+                home_url=url+("/pl/" if lang=="pl" else "/")
+                if page.locator(".burger").is_visible():
+                    page.locator(".burger").click()
+                link=page.locator("#menu a").filter(has_text="Zalecane aplikacje" if lang=="pl" else "Recommended apps")
+                assert link.count()==1
+                assert page.locator("#widgets a[href$='recommended-stack/']").count()==0
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"), "home horizontal overflow"
+                link.click()
+                assert page.url==home_url+"recommended-stack/"
+                assert page.locator("main table").count()==1
+                assert page.locator("main table tbody tr").count()==13
+                assert page.locator("#widget-category, .catalogue-form, .wall").count()==0
+                assert page.locator("#menu a[aria-current=page]").count()==1
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"), "recommended apps horizontal overflow"
+                page.goto(home_url)
                 page.locator("#widget-category").wait_for()
                 cards=page.locator(".wall li")
                 assert cards.count()==expected

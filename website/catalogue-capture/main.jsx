@@ -10,6 +10,7 @@ import { hasExtended, hasLists } from "spdpage/extended/kinds";
 import Extended from "spdpage/extended";
 import { readable } from "spdpage/icon-names";
 import { applications, glyphs } from "spdpage/glyphs";
+
 import config from "../../next-i18next.config.js";
 import "styles/globals.css";
 import "styles/manrope.css";

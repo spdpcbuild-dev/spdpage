@@ -4,6 +4,8 @@
 
 Wyszukiwarka produktu korzysta bezpośrednio z dwujęzycznej tabeli dokumentacji [widget-catalogue.md](widget-catalogue.md) / [widget-catalogue.pl.md](widget-catalogue.pl.md). Nie ma ręcznie utrzymywanej drugiej listy na witrynie. Każdy wiersz ma trwały identyfikator widgetu i kategorii. Strona odczytuje z tabel nazwy, opisy, kategorie oraz kolejność; manifest obrazów dostarcza zweryfikowane warianty językowe i motywy. Nie edytujemy wygenerowanego HTML.
 
+Witryna ma dwa niezależne miejsca: Widgety (wizualny katalog i wyszukiwarka) oraz Zalecane aplikacje (`/pl/recommended-stack/`, generowane wyłącznie z recommended-stack.pl.md). Nie powielamy katalogu widgetów na podstronie zalecanych aplikacji. W GUI wybór kategorii i wyszukiwanie filtrują listę bez zmiany zapisanej konfiguracji.
+
 ## Publikacja wybranej gałęzi
 
 - Domyślne źródło: **latest**. Push zmieniający dokumentację, witrynę lub odpowiednie ustawienia aplikacji na wybranej gałęzi automatycznie uruchamia Project page i publikuje GitHub Pages z dokładnie tego commitu.
