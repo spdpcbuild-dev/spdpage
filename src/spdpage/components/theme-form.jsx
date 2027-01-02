@@ -304,7 +304,12 @@ export default function ThemeForm() {
             </button>
           )}
           {id && (
-            <button type="button" className="sp-button" disabled={busy} onClick={remove}>
+            <button
+              type="button"
+              className={`sp-button${asked ? " sp-confirm-delete" : ""}`}
+              disabled={busy}
+              onClick={remove}
+            >
               {text(asked ? "confirmDelete" : "delete")}
             </button>
           )}

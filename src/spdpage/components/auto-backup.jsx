@@ -214,7 +214,7 @@ export default function AutoBackup({ onSave, onRestore }) {
                 </button>
                 <button
                   type="button"
-                  className={`sp-button ${asked === name ? "" : "sp-square"}`}
+                  className={`sp-button ${asked === name ? "sp-confirm-delete" : "sp-square"}`}
                   aria-label={`${text("delete")}: ${name}`}
                   disabled={busy}
                   onClick={() => {

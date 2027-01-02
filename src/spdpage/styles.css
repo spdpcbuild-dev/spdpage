@@ -175,6 +175,16 @@ html.spdpage #inner_wrapper > div {
   color: rgb(var(--sp-on-accent));
   border-color: transparent;
 }
+/* Keep the first delete click neutral; only the armed confirmation is destructive. */
+.sp-button.sp-confirm-delete {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+.sp-button.sp-confirm-delete:hover:not(:disabled) {
+  background: #991b1b;
+  border-color: #991b1b;
+}
 .sp-button:disabled {
   opacity: 0.6;
   cursor: default;

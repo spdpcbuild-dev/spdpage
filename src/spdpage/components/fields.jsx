@@ -126,7 +126,7 @@ export function SaveRow({ busy, onDelete }) {
       {onDelete && (
         <button
           type="button"
-          className="sp-button"
+          className={`sp-button${asked ? " sp-confirm-delete" : ""}`}
           disabled={busy}
           onClick={() => (asked ? onDelete() : setAsked(true))}
         >
