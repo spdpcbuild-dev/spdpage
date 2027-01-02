@@ -46,6 +46,8 @@ const words = {
     and: "and",
     gear: "Gear",
     edit: "Edit",
+    chartSession:
+      "Opted-in widget charts keep collecting while the dashboard is open, including with a closed preview; source-native histories are retrieved from their own service. Local session samples are not persisted across a full dashboard reload.",
     also: "The editor also writes the YAML files, `custom.css` and `custom.js`. Your own themes are in `config/themes/`.",
   },
   pl: {
@@ -60,6 +62,8 @@ const words = {
     and: "i",
     gear: "Koło zębate",
     edit: "Edytuj",
+    chartSession:
+      "Włączone wykresy widgetów zbierają odczyty podczas działania dashboardu, także przy zamkniętym podglądzie; historia natywna pochodzi z danego narzędzia. Próbki lokalnej sesji nie są zapisywane po pełnym przeładowaniu dashboardu.",
     also: "Edytor zapisuje też pliki YAML, `custom.css` i `custom.js`. Własne motywy są w `config/themes/`.",
   },
 };
@@ -84,10 +88,16 @@ const places = [
   ["gear", "notificationSettings", ["attention", "attention", "attentionHint", "attention_"]],
   ["gear", "notificationSettings", ["news", "news", "newsHint", "attention_"]],
   ["gear", "updates", ["updates", "updatesShow", "updatesHint", "attention_"]],
-  ["edit", "bookmarks", ["bookmarks", "places", "", "links_"], ["linksView", "linksView", "", "links_"]],
-  ["edit", "bookmarks", ["linksAlign", "linksAlign", "", "side_"], ["menuOpens", "menuOpens", "", "menuOpens_"]],
-  ["edit", "hostsTitle", ["hostCharts", "chartView", "", { day: "lastDay", live: "chartLive" }]],
-  ["edit", "hostsTitle", ["hostsEvery", "hostsEvery", "hostsEveryHint"], ["diskSpace", "diskSpace", "", "space_"]],
+  ["edit", "bookmarkSettings", ["bookmarks", "places", "", "links_"], ["linksView", "linksView", "", "links_"]],
+  [
+    "edit",
+    "bookmarkSettings",
+    ["linksAlign", "linksAlign", "", "side_"],
+    ["menuOpens", "menuOpens", "", "menuOpens_"],
+  ],
+  ["gear", ["general", "globalChartView"], ["hostCharts", "chartView", "", { day: "lastDay", live: "chartLive" }]],
+  ["gear", ["general", "globalChartView"], ["hostsEvery", "hostsEvery", "hostsEveryHint"]],
+  ["edit", "hostsTitle", ["diskSpace", "diskSpace", "", "space_"]],
 ];
 // Kept in the same file, but not a setting with a list of choices; the manual describes them in its own words.
 const others = [
@@ -181,13 +191,14 @@ function makeParts(language) {
         ? `${word.choose}: ${values.map((value) => `${nameOf(item, value)} ${code(value)}`).join(", ")}.`
         : `${word.range} ${nameOf(item, range[0])} ${word.to} ${nameOf(item, range[1])}.`,
       sentence(`${word.first}: ${nameOf(item, defaults[key])}`),
+      key === "hostsEvery" && word.chartSession,
     ]
       .filter(Boolean)
       .join(" ");
   };
   const pages = new Map();
   for (const [where, page, ...items] of places) {
-    const title = `${word[where]} > ${text(page)}`;
+    const title = [word[where], ...[page].flat().map(text)].join(" > ");
     pages.set(title, [...(pages.get(title) ?? []), ...items]);
   }
   const example = { theme: "orbit", icons: "glass" };
