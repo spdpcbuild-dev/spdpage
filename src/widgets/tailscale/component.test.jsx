@@ -73,6 +73,8 @@ describe("widgets/tailscale/component", () => {
   it.each([
     ["ops+vpn@example.net", "ops+vpn"],
     ["local-user", "local-user"],
+    ["  ops@example.net  ", "ops"],
+    ["Name <ops@example.net>", "ops"],
     ["team.service@corp.example", "team.service"],
   ])("shows the identifier without the email domain: %s", (user, expected) => {
     useWidgetAPI.mockReturnValue({ data: { ...fullData, user }, error: undefined });

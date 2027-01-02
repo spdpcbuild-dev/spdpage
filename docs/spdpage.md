@@ -96,17 +96,20 @@ The names and choices as they stand in the program, with the name of each in `ap
 
 - **Tell about newer versions** (`updates`). A mark on the tile when Dozzle finds a newer image. SPDpage only tells: a click opens the container in Dozzle, where you update it. Choices: Show `show`, Hide `hide`. At first: Show.
 
-### Edit > Bookmarks
+### Edit > Bookmark settings
 
 - **Where links are shown** (`bookmarks`). Choices: Above the hosts, as buttons `above`, Below the hosts, as buttons `below`, Classic, at the bottom of the page `bottom`. At first: Above the hosts, as buttons.
 - **Look of the link buttons** (`linksView`). Choices: Small tiles `small`, Large tiles `large`, Bookmarks menu `single`. At first: Small tiles.
 - **Alignment of the buttons** (`linksAlign`). Choices: On the left `left`, In the middle `center`, On the right `right`. At first: On the left.
 - **How the menu opens** (`menuOpens`). Choices: Unfolds under the button `drop`, As a window `window`. At first: Unfolds under the button.
 
-### Edit > Hosts and disks
+### Gear > Page settings > Global chart settings
 
 - **Charts** (`hostCharts`). Choices: Last 24 hours `day`, Live `live`. At first: Last 24 hours.
-- **Refresh the readings** (`hostsEvery`). Applies to all SPDpage charts and host readings. Actual history depends on the source. Shorter intervals increase load. From 1 s to 10 s. At first: Usual (Beszel once a minute).
+- **Refresh the readings** (`hostsEvery`). Applies to all SPDpage charts and host readings. Actual history depends on the source. Shorter intervals increase load. From 1 s to 10 s. At first: Usual (Beszel once a minute). Opted-in widget charts keep collecting while the dashboard is open, including with a closed preview; source-native histories are retrieved from their own service. Local session samples are not persisted across a full dashboard reload.
+
+### Edit > Hosts and disks
+
 - **Space on the disks** (`diskSpace`). Choices: Used of the total `used`, Free of the total `free`. At first: Used of the total.
 
 <!-- end -->

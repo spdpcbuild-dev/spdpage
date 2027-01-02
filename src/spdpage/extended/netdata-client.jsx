@@ -15,6 +15,7 @@ export function useNetdata(widget, mode, parameters = {}, refreshInterval = 0) {
   const address = netdataAddress(widget, mode, parameters);
   return useSWR(address, {
     refreshInterval,
+    ...(refreshInterval > 0 && { dedupingInterval: Math.min(1000, refreshInterval / 2), refreshWhenHidden: true }),
     revalidateOnFocus: false,
     fetcher: async (url) => {
       const response = await fetch(url);

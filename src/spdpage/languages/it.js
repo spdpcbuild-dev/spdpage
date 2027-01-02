@@ -294,6 +294,7 @@ export const text = {
   rows: "Righe",
   columns: "Colonne",
   bookmarks: "Segnalibri",
+  bookmarkSettings: "Impostazioni dei segnalibri",
   menu: "Nei menu",
   sections: "Nelle sezioni",
   settings: "Impostazioni",
@@ -698,7 +699,7 @@ export const text = {
   ext_recent: "Aggiunti di recente",
   metricHistory: "Cronologia delle metriche osservate",
   metricHistoryHint:
-    "Segue le impostazioni globali dei grafici e registra le variazioni a vista aperta. Nessuna cronologia salvata; scegli un grafico per metrica.",
+    "Segue le impostazioni globali dei grafici e registra le variazioni con SPDpage aperto, anche ad anteprima chiusa. Nessuna cronologia salvata; scegli un grafico per metrica.",
   metricHistoryUnavailable: "Al momento non è disponibile alcuna lettura numerica.",
   ext_newMovies: "Film aggiunti di recente",
   ext_newSeries: "Serie aggiunte di recente",

@@ -58,4 +58,6 @@ it("follows the shared live chart refresh setting", () => {
     </AppearanceContext.Provider>,
   );
   expect(useWidgetAPI.mock.calls.at(-1)[2].refreshInterval).toBe(4000);
+  expect(useWidgetAPI.mock.calls.at(-1)[2].chartMode).toBe("live");
+  expect(useWidgetAPI.mock.calls.at(-1)[3].dedupingInterval).toBe(0);
 });

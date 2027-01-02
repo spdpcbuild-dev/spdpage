@@ -152,10 +152,11 @@ const useCharted = () => useSyncExternalStore(listen, readCharted, () => none);
 export function useHosts(active, appearance) {
   const open = useCharted();
   const charts = appearance?.hostCharts === "live" ? open : none;
-  const every = appearance?.hostsEvery || (charts.length ? 2 : 0);
+  const every = appearance?.hostsEvery || (appearance?.hostCharts === "live" ? 2 : 0);
   const query = new URLSearchParams([...(every ? [["every", every]] : []), ...charts.map((name) => ["chart", name])]);
   const { data } = useSWR(active ? `/api/spdpage/hosts?${query}` : null, {
     refreshInterval: every ? every * 1000 : 5000,
+    refreshWhenHidden: appearance?.hostCharts === "live",
     dedupingInterval: every ? 500 : 2000,
     keepPreviousData: true,
   });

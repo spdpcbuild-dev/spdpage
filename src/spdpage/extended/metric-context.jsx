@@ -1,23 +1,24 @@
-import {
-  Children,
-  createContext,
-  Fragment,
-  isValidElement,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { Children, createContext, Fragment, isValidElement, useCallback, useContext, useEffect, useMemo } from "react";
 
 import { useChartPolicy } from "../chart-policy";
 
+import { useChartSession } from "./chart-sessions";
+import { useFull } from "./full";
 import { appendMetric, metricFields, metricValue, selectedMetrics } from "./metric-history";
 
 const MetricContext = createContext(null);
 
-export function MetricHistoryProvider({ widget, children }) {
-  const [history, setHistory] = useState({});
+const emptyHistory = Object.freeze({});
+const emptyFields = Object.freeze({});
+
+export function MetricHistoryProvider({ widget, identity = widget.type, children }) {
+  const full = useFull();
+  const {
+    value: history,
+    set: setHistory,
+    shared,
+  } = useChartSession(`metric:${widget.index ?? 0}`, identity, emptyHistory);
+  const collect = !full || !shared;
   const { mode, seconds, refresh, sample } = useChartPolicy();
   const policy = useMemo(
     () => (mode === "legacy" ? null : { mode, seconds, refresh, sample }),
@@ -37,7 +38,7 @@ export function MetricHistoryProvider({ widget, children }) {
         );
       });
     },
-    [policy],
+    [policy, setHistory],
   );
   const fields = useMemo(
     () =>
@@ -49,7 +50,10 @@ export function MetricHistoryProvider({ widget, children }) {
       ),
     [widget.type, widget.metricHistory, widget.method],
   );
-  const context = useMemo(() => ({ fields, history, record, policy }), [fields, history, record, policy]);
+  const context = useMemo(
+    () => ({ fields: collect ? fields : emptyFields, history, record: collect ? record : null, policy }),
+    [collect, fields, history, record, policy],
+  );
   return <MetricContext.Provider value={context}>{children}</MetricContext.Provider>;
 }
 

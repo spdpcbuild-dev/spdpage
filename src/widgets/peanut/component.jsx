@@ -1,7 +1,9 @@
 import Block from "components/services/widget/block";
 import Container from "components/services/widget/container";
 import { useTranslation } from "next-i18next/pages";
+import { usePeanutSession } from "spdpage/extended/peanut-view";
 
+import { selectedPeanutCharts } from "spdpage/extended/peanut-charts";
 import {
   compactPeanutFields,
   peanutFieldById,
@@ -16,7 +18,11 @@ export default function Component({ service }) {
   const { widget } = service;
   const { t } = useTranslation();
   const text = useText();
-  const { data: upsData, error: upsError } = useWidgetAPI(widget, "devices");
+  const { value: session, shared } = usePeanutSession(widget);
+  const charted = shared && selectedPeanutCharts(widget.peanutCharts).length > 0;
+  const result = useWidgetAPI(widget, charted ? "" : "devices");
+  const upsData = charted ? session.reading : result.data;
+  const upsError = upsData?.error || result.error;
 
   if (upsError) return <Container service={service} error={upsError} />;
 

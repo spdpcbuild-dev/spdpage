@@ -298,6 +298,7 @@ export const text = {
   rows: "Zeilen",
   columns: "Spalten",
   bookmarks: "Lesezeichen",
+  bookmarkSettings: "Lesezeichen-Einstellungen",
   menu: "In Menüs",
   sections: "In Bereichen",
   settings: "Einstellungen",
@@ -704,7 +705,7 @@ export const text = {
   ext_recent: "Zuletzt hinzugefügt",
   metricHistory: "Verlauf beobachteter Messwerte",
   metricHistoryHint:
-    "Folgt den globalen Diagrammeinstellungen und erfasst Änderungen in der geöffneten Ansicht. Kein gespeicherter Verlauf; wählen Sie pro Messwert ein Diagramm.",
+    "Folgt den globalen Diagrammeinstellungen und erfasst Änderungen bei geöffnetem SPDpage, auch bei geschlossener Vorschau. Kein gespeicherter Verlauf; wählen Sie pro Messwert ein Diagramm.",
   metricHistoryUnavailable: "Derzeit ist kein numerischer Messwert verfügbar.",
   ext_newMovies: "Zuletzt hinzugefügte Filme",
   ext_newSeries: "Zuletzt hinzugefügte Serien",

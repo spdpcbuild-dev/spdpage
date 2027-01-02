@@ -4,6 +4,8 @@ import { useChartPolicy } from "../chart-policy";
 import useClock from "../clock";
 import useText from "../text";
 
+import { useHasChartSession } from "./chart-sessions";
+import { useFull } from "./full";
 import { chartPageSize, localChoices, netdataPeriod, netdataText } from "./netdata";
 import { isTrafficMetric, metricName, trafficDimension, trafficValue } from "./netdata-catalog";
 import { useNetdata } from "./netdata-client";
@@ -30,7 +32,7 @@ export function historyPath(points, index, range) {
   }
   return path.trim();
 }
-function Metric({ widget, choice, period, refresh, text, locale }) {
+function Metric({ widget, choice, period, refresh, text, locale, collectOnly = false }) {
   const hours = useClock();
   const [dimensionPage, setDimensionPage] = useState(0);
   const { data, error } = useNetdata(
@@ -45,6 +47,7 @@ function Metric({ widget, choice, period, refresh, text, locale }) {
     },
     refresh,
   );
+  if (collectOnly) return null;
   if (!data || error || data.problem)
     return (
       <figure className="sp-netdata-chart">
@@ -139,8 +142,28 @@ function Metric({ widget, choice, period, refresh, text, locale }) {
     </figure>
   );
 }
+export function NetdataCollector({ widget }) {
+  const policy = useChartPolicy(netdataPeriod(widget.netdataPeriod), 30_000);
+  const locale = useText().language;
+  return localChoices(widget)
+    .filter((choice) => choice.history)
+    .map((choice) => (
+      <Metric
+        key={choice.key}
+        widget={widget}
+        choice={choice}
+        period={policy.seconds}
+        refresh={policy.refresh}
+        locale={locale}
+        collectOnly
+      />
+    ));
+}
+
 export default function NetdataDetails({ widget }) {
   const locale = useText().language;
+  const full = useFull();
+  const shared = useHasChartSession();
   const policy = useChartPolicy(netdataPeriod(widget.netdataPeriod), 30_000);
   const text = (key) => netdataText(locale, key);
   const [requestedPage, setPage] = useState(0);
@@ -157,7 +180,7 @@ export default function NetdataDetails({ widget }) {
             widget={widget}
             choice={choice}
             period={policy.seconds}
-            refresh={policy.refresh}
+            refresh={full && shared && choice.history ? 0 : policy.refresh}
             text={text}
             locale={locale}
           />

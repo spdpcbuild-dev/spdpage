@@ -5,6 +5,7 @@ import { useContext, useState } from "react";
 import { usePreview } from "spdpage/components/preview";
 import { TileState } from "spdpage/components/uptime";
 import { useAppearance } from "spdpage/context";
+import { ChartSessionsProvider } from "spdpage/extended/chart-sessions";
 import { SettingsContext } from "utils/contexts/settings";
 import Docker from "widgets/docker/component";
 import Kubernetes from "widgets/kubernetes/component";
@@ -212,15 +213,17 @@ export default function Item({ service, groupName, useEqualHeights, displayName,
         )}
 
         <TileState group={groupName} name={service.name} uptime={uptime} update={update} />
-        {preview.parts}
-        {service.widgets.map((widget) => (
-          <BasicContext.Provider
-            value={(preview.basic || (active && extras && hasLists(widget.type))) && !isExtended(widget)}
-            key={widget.index}
-          >
-            <Widget widget={widget} service={service} />
-          </BasicContext.Provider>
-        ))}
+        <ChartSessionsProvider>
+          {preview.parts}
+          {service.widgets.map((widget) => (
+            <BasicContext.Provider
+              value={(preview.basic || (active && extras && hasLists(widget.type))) && !isExtended(widget)}
+              key={widget.index}
+            >
+              <Widget widget={widget} service={service} />
+            </BasicContext.Provider>
+          ))}
+        </ChartSessionsProvider>
       </div>
     </li>
   );

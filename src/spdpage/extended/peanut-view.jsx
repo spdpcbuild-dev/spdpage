@@ -1,9 +1,11 @@
 import { useTranslation } from "next-i18next/pages";
-import { useId, useState } from "react";
+import { useId } from "react";
 
 import { useChartPolicy } from "../chart-policy";
 import useText from "../text";
 
+import { useChartSession } from "./chart-sessions";
+import { useFull } from "./full";
 import PeanutCharts from "./peanut-chart-view";
 import { appendPeanutSample, PEANUT_INTERVAL, PEANUT_LIMIT, selectedPeanutCharts } from "./peanut-charts";
 import {
@@ -18,13 +20,27 @@ import {
 
 import useWidgetAPI from "utils/proxy/use-widget-api";
 
-export default function PeanutDetails({ widget }) {
-  // Remount if the editor changes the service identity or toggles chart collection.
-  const key = JSON.stringify([widget.service_group, widget.service_name, widget.index, widget.peanutCharts]);
-  return <PeanutContent key={key} widget={widget} />;
+const emptySession = Object.freeze({ samples: [], reading: undefined });
+
+export function usePeanutSession(widget) {
+  const identity = JSON.stringify([
+    widget.connectionRevision,
+    widget.service_group,
+    widget.service_name,
+    widget.index,
+    widget.url,
+    widget.key,
+  ]);
+  return useChartSession(`peanut:${widget.index ?? 0}`, identity, emptySession);
 }
 
-function PeanutContent({ widget }) {
+export default function PeanutDetails({ widget, collectOnly = false }) {
+  // Remount if the editor changes the service identity or toggles chart collection.
+  const key = JSON.stringify([widget.service_group, widget.service_name, widget.index, widget.peanutCharts]);
+  return <PeanutContent key={key} widget={widget} collectOnly={collectOnly} />;
+}
+
+function PeanutContent({ widget, collectOnly }) {
   const text = useText();
   const { t } = useTranslation();
   const charts = selectedPeanutCharts(widget.peanutCharts);
@@ -34,25 +50,45 @@ function PeanutContent({ widget }) {
   const visible = (readings) =>
     readings.filter(({ at }) => at >= (readings.at(-1)?.at ?? 0) - policy.seconds * 1000).slice(-limit);
   const seriesId = useId();
-  const [samples, setSamples] = useState([]);
+  const { value: session, set, shared } = usePeanutSession(widget);
+  const full = useFull();
+  const collect = charts.length > 0 && (!full || !shared);
+  const samples = session.samples;
   // With no charts the compact and extended values share SWR's cache.
   // Chart polling uses the same GET endpoint and receives actual successful responses.
-  // The unused query ID keeps simultaneous dashboard/preview instances independent.
-  const { data, error } = useWidgetAPI(
+  // The query ID isolates the tile collector from another independently mounted tile.
+  const result = useWidgetAPI(
     widget,
-    "devices",
-    charts.length ? { refreshInterval: policy.refresh, seriesId } : undefined,
-    charts.length
+    charts.length && !collect ? "" : "devices",
+    collect ? { refreshInterval: policy.refresh, seriesId, chartMode: policy.mode } : undefined,
+    collect
       ? {
+          // SWR normally deduplicates requests for two seconds. This private series has its own cadence,
+          // and changing the mode must also revalidate when the chosen refresh interval stays the same.
+          dedupingInterval: 0,
+          refreshWhenHidden: true,
+          revalidateOnMount: true,
           onSuccess: (reading) =>
-            setSamples((old) => visible(appendPeanutSample(old, reading, Date.now(), policy.sample * 0.9, limit))),
+            set((old) => ({
+              reading,
+              samples: visible(appendPeanutSample(old.samples, reading, Date.now(), policy.sample * 0.9, limit)),
+            })),
         }
       : {},
   );
 
+  if (collectOnly) return null;
+  const data = charts.length && !collect ? session.reading : result.data;
+  const error = result.error || data?.error;
   if (error || !data)
     return charts.length ? (
-      <PeanutCharts samples={visible(samples)} charts={charts} language={text.language} interval={policy.sample} />
+      <PeanutCharts
+        samples={visible(samples)}
+        charts={charts}
+        language={text.language}
+        interval={policy.sample}
+        refresh={policy.refresh}
+      />
     ) : null;
   const chosen = new Set(selectedPeanutFields(widget.peanutDetails));
   const compact = new Set(selectedCompactPeanutFields(widget.fields));
@@ -90,7 +126,13 @@ function PeanutContent({ widget }) {
           </dl>
         </section>
       ))}
-      <PeanutCharts samples={visible(samples)} charts={charts} language={text.language} interval={policy.sample} />
+      <PeanutCharts
+        samples={visible(samples)}
+        charts={charts}
+        language={text.language}
+        interval={policy.sample}
+        refresh={policy.refresh}
+      />
     </div>
   );
 }

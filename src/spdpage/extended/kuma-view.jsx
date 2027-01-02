@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useChartPolicy } from "../chart-policy";
 import useText from "../text";
 
+import { useHasChartSession } from "./chart-sessions";
+import { useFull } from "./full";
 import { kumaEnabled, kumaHistoryCount } from "./kuma-settings";
 import { Problem, useExtended } from "./use-extended";
 
@@ -249,17 +251,25 @@ export function KumaResults({ data, widget, text, policy = { mode: "legacy" } })
   );
 }
 
+export function KumaCollector({ widget }) {
+  const policy = useChartPolicy(undefined, 60_000);
+  useExtended(widget, policy.refresh);
+  return null;
+}
+
 export default function Kuma({ widget }) {
   const text = useText();
   const policy = useChartPolicy(undefined, 60_000);
   const chartEnabled = kumaEnabled(widget, "kumaChart");
+  const full = useFull();
+  const shared = useHasChartSession();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!chartEnabled) return undefined;
     const timer = setInterval(() => setNow(Date.now()), policy.refresh);
     return () => clearInterval(timer);
   }, [chartEnabled, policy.refresh]);
-  const data = useExtended(widget, chartEnabled ? policy.refresh : 60_000);
+  const data = useExtended(widget, chartEnabled ? (full && shared ? 0 : policy.refresh) : 60_000);
   if (!data) return null;
   if (data.problem) return <Problem reason={data.problem} />;
   return <KumaResults data={data} widget={widget} text={text} policy={{ ...policy, now }} />;

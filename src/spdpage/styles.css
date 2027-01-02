@@ -3073,6 +3073,11 @@ body:has(.sp-content[data-editing="true"]) .sp-tiles .service-card {
   font-weight: 600;
   cursor: pointer;
 }
+.sp-bookmark-settings-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 .sp-links svg {
   width: 22px;
   height: 22px;

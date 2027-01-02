@@ -1,5 +1,5 @@
-import useSWR from "swr";
 import { useMetricHistory } from "spdpage/extended/metric-context";
+import useSWR from "swr";
 
 import { formatProxyUrl } from "./api-helpers";
 
@@ -13,6 +13,10 @@ export default function useWidgetAPI(widget, endpoint, queryParams, swrConfig = 
   // into charts. Never create an extra background polling stream.
   if (history?.policy && Object.keys(history.fields).length) {
     config.refreshInterval = history.policy.refresh;
+    config.dedupingInterval = Math.min(1000, history.policy.refresh / 2);
+    config.refreshWhenHidden = true;
+    // Record fresh equal-valued JSON replies as actual observations too.
+    config.compare = Object.is;
   }
   let url = formatProxyUrl(widget, endpoint, queryParams);
   if (diagnosticRevision) {

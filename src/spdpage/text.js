@@ -299,6 +299,7 @@ export const en = {
   rows: "Rows",
   columns: "Columns",
   bookmarks: "Bookmarks",
+  bookmarkSettings: "Bookmark settings",
   menu: "In menus",
   sections: "In sections",
   settings: "Settings",
@@ -701,7 +702,7 @@ export const en = {
   ext_recent: "Recently added",
   metricHistory: "Observed metric history",
   metricHistoryHint:
-    "Follows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.",
+    "Follows the global chart settings and records reported changes while SPDpage is open, including when the preview is closed. No saved history; choose a chart per metric.",
   metricHistoryUnavailable: "No numeric reading is currently available.",
   ext_newMovies: "Recently added films",
   ext_newSeries: "Recently added series",
@@ -1519,6 +1520,7 @@ export const pl = {
   rows: "Poziome",
   columns: "Pionowe",
   bookmarks: "Zakładki",
+  bookmarkSettings: "Ustawienia Zakładek",
   menu: "W menu",
   sections: "W sekcjach",
   settings: "Ustawienia",
@@ -1921,7 +1923,7 @@ export const pl = {
   ext_recent: "Ostatnio dodane",
   metricHistory: "Historia obserwowanych parametrów",
   metricHistoryHint:
-    "Korzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.",
+    "Korzysta z globalnych ustawień wykresów i rejestruje zgłoszone zmiany podczas działania SPDpage, także przy zamkniętym podglądzie. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.",
   metricHistoryUnavailable: "Brak dostępnego odczytu liczbowego.",
   ext_newMovies: "Ostatnio dodane filmy",
   ext_newSeries: "Ostatnio dodane seriale",

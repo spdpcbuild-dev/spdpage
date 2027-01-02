@@ -80,7 +80,7 @@ export default function Component({ service: configuredService }) {
     return value ? t("tailscale.true") : t("tailscale.false");
   };
 
-  const userIdentifier = typeof user === "string" ? user.replace(/^([^@\s]+)@[^@\s]+$/u, "$1") : user;
+  const userIdentifier = typeof user === "string" ? (user.match(/([^@\s<>]+)@[^@\s<>]+/u)?.[1] ?? user.trim()) : user;
   const clientVersionString = clientVersion ? clientVersion.toString() : "-";
   const tagsString = tags && Array.isArray(tags) ? tags.join(", ") : "-";
 

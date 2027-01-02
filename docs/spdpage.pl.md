@@ -103,17 +103,20 @@ Nazwy i możliwości dokładnie takie jak w programie, z nazwą każdego ustawie
 
 - **Informuj o nowszych wersjach** (`updates`). Znaczek na kaflu, gdy Dozzle znajdzie nowszy obraz. SPDpage tylko powiadamia: kliknięcie otwiera kontener w Dozzle i tam go aktualizujesz. Do wyboru: Pokaż `show`, Ukryj `hide`. Na początku: Pokaż.
 
-### Edytuj > Zakładki
+### Edytuj > Ustawienia Zakładek
 
 - **Gdzie pokazać linki** (`bookmarks`). Do wyboru: Nad hostami, jako przyciski `above`, Pod hostami, jako przyciski `below`, Klasycznie, na samym dole `bottom`. Na początku: Nad hostami, jako przyciski.
 - **Wygląd przycisków z linkami** (`linksView`). Do wyboru: Małe kafle `small`, Duże kafle `large`, Menu Zakładek `single`. Na początku: Małe kafle.
 - **Wyrównanie przycisków** (`linksAlign`). Do wyboru: Po lewej `left`, Na środku `center`, Po prawej `right`. Na początku: Po lewej.
 - **Jak otwiera się menu** (`menuOpens`). Do wyboru: Rozwija się pod przyciskiem `drop`, Jako okno `window`. Na początku: Rozwija się pod przyciskiem.
 
-### Edytuj > Hosty i dyski
+### Koło zębate > Ustawienia strony > Globalne ustawienia wykresów
 
 - **Wykresy** (`hostCharts`). Do wyboru: Ostatnie 24 godziny `day`, Na żywo `live`. Na początku: Ostatnie 24 godziny.
-- **Odświeżanie odczytów** (`hostsEvery`). Dotyczy wszystkich wykresów SPDpage oraz odczytów hostów. Historia zależy od źródła danych. Krótszy interwał zwiększa obciążenie. Od 1 s do 10 s. Na początku: Zwykłe (Beszel raz na minutę).
+- **Odświeżanie odczytów** (`hostsEvery`). Dotyczy wszystkich wykresów SPDpage oraz odczytów hostów. Historia zależy od źródła danych. Krótszy interwał zwiększa obciążenie. Od 1 s do 10 s. Na początku: Zwykłe (Beszel raz na minutę). Włączone wykresy widgetów zbierają odczyty podczas działania dashboardu, także przy zamkniętym podglądzie; historia natywna pochodzi z danego narzędzia. Próbki lokalnej sesji nie są zapisywane po pełnym przeładowaniu dashboardu.
+
+### Edytuj > Hosty i dyski
+
 - **Miejsce na dyskach** (`diskSpace`). Do wyboru: Zajęte z całości `used`, Wolne z całości `free`. Na początku: Zajęte z całości.
 
 <!-- end -->

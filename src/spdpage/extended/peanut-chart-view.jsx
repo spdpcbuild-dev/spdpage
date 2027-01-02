@@ -1,10 +1,12 @@
 import useClock from "../clock";
+import useText from "../text";
 
 import { peanutChartCopy, peanutChartSeries } from "./peanut-charts";
 import { peanutFieldById, peanutLabel } from "./peanut-fields";
 
-export default function PeanutCharts({ samples, charts, language, interval }) {
+export default function PeanutCharts({ samples, charts, language, interval, refresh = interval }) {
   const hours = useClock();
+  const text = useText();
   if (!charts.length) return null;
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
   const time = new Intl.DateTimeFormat(language, { timeStyle: interval < 60_000 ? "medium" : "short", ...hours });
@@ -12,6 +14,7 @@ export default function PeanutCharts({ samples, charts, language, interval }) {
     <section className="sp-peanut-charts">
       <h4>{peanutLabel(peanutChartCopy.title, language)}</h4>
       <p className="gaming-note">{peanutLabel(peanutChartCopy.hint, language)}</p>
+      <p className="gaming-note">{`${text("hostsEvery")}: ${text("everyWord")} ${refresh / 1000} s`}</p>
       {charts.map((id) => {
         const { label, unit } = peanutFieldById[id];
         const series = peanutChartSeries(samples, id, 300, 80, interval);

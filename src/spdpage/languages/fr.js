@@ -297,6 +297,7 @@ export const text = {
   rows: "Lignes",
   columns: "Colonnes",
   bookmarks: "Favoris",
+  bookmarkSettings: "Paramètres des favoris",
   menu: "Dans des menus",
   sections: "Dans des sections",
   settings: "Réglages",
@@ -703,7 +704,7 @@ export const text = {
   ext_recent: "Ajouts récents",
   metricHistory: "Historique des mesures observées",
   metricHistoryHint:
-    "Suit les réglages globaux des graphiques et enregistre les changements pendant l’ouverture de la vue. Aucun historique enregistré ; choisissez un graphique par mesure.",
+    "Suit les réglages globaux des graphiques et enregistre les changements lorsque SPDpage est ouvert, même si l’aperçu est fermé. Aucun historique enregistré ; choisissez un graphique par mesure.",
   metricHistoryUnavailable: "Aucune mesure numérique n’est actuellement disponible.",
   ext_newMovies: "Films ajoutés récemment",
   ext_newSeries: "Séries ajoutées récemment",

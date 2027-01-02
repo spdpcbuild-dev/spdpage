@@ -30,6 +30,7 @@ function show(wide = true, access = "open", pending = 0) {
   vi.stubGlobal("matchMedia", () => ({ matches: wide, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
   const appearance = {
     appearance: defaults,
+    change: vi.fn(),
     saved: defaults,
     previous: {},
     themes: [],
@@ -39,7 +40,7 @@ function show(wide = true, access = "open", pending = 0) {
     forgetStatus,
     access,
   };
-  const editor = { go: vi.fn(), load: vi.fn(), data: { services: [], bookmarks: [], revision: 1 } };
+  const editor = { go: vi.fn(), load: vi.fn(), data: { services: [], bookmarks: [], general: {}, revision: 1 } };
   render(
     <AppearanceContext.Provider value={appearance}>
       <EditorContext.Provider value={editor}>
@@ -49,6 +50,7 @@ function show(wide = true, access = "open", pending = 0) {
       </EditorContext.Provider>
     </AppearanceContext.Provider>,
   );
+  return appearance;
 }
 
 afterEach(() => {
@@ -91,6 +93,27 @@ describe("Settings panel", () => {
       ["Configuration files", "Wizard and import", "Backup", "Diagnostics"],
       ["About SPDpage"],
     ]);
+  });
+
+  it.each([true, false])("places global chart preferences in page settings (wide=%s)", (wide) => {
+    const appearance = show(wide);
+    fireEvent.click(button("Page settings"));
+    const group = screen.getByRole("group", { name: "Global chart settings" });
+    fireEvent.click(within(group).getByRole("button", { name: "Live" }));
+    expect(appearance.change).toHaveBeenCalledWith({ hostCharts: "live" });
+    fireEvent.change(within(group).getByRole("combobox", { name: "Refresh the readings" }), {
+      target: { value: "5" },
+    });
+    expect(appearance.change).toHaveBeenCalledWith({ hostsEvery: 5 });
+    if (!wide) fireEvent.click(button("Back"));
+    fireEvent.click(button("Page layout"));
+    expect(screen.queryByRole("group", { name: "Global chart settings" })).toBeNull();
+  });
+
+  it("does not display global chart preferences without edit access", () => {
+    show(true, "locked");
+    fireEvent.click(button("Page settings"));
+    expect(screen.queryByRole("group", { name: "Global chart settings" })).toBeNull();
   });
 
   it("keeps the family form and notifications inside settings", () => {

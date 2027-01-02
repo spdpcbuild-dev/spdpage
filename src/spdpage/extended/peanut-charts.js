@@ -21,12 +21,12 @@ export const peanutChartCopy = {
     "Grafici in tempo reale",
   ],
   hint: [
-    "Uses the global chart settings. Actual readings while this view is open; earlier history is unavailable.",
-    "Korzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.",
-    "Verwendet die globalen Diagrammeinstellungen. Echte Messwerte bei geöffneter Ansicht; ältere Daten sind nicht verfügbar.",
-    "Utiliza los ajustes globales de gráficos. Lecturas reales con la vista abierta; no hay historial anterior.",
-    "Utilise les réglages globaux des graphiques. Mesures réelles lorsque la vue est ouverte ; historique antérieur indisponible.",
-    "Usa le impostazioni globali dei grafici. Misure reali a vista aperta; cronologia precedente non disponibile.",
+    "Uses the global chart settings. Actual readings while SPDpage is open, including when the preview is closed; earlier history is unavailable.",
+    "Korzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas działania SPDpage, także przy zamkniętym podglądzie; wcześniejsza historia jest niedostępna.",
+    "Verwendet die globalen Diagrammeinstellungen. Echte Messwerte bei geöffnetem SPDpage, auch bei geschlossener Vorschau; ältere Daten sind nicht verfügbar.",
+    "Utiliza los ajustes globales de gráficos. Lecturas reales con SPDpage abierto, incluso con la vista previa cerrada; no hay historial anterior.",
+    "Utilise les réglages globaux des graphiques. Mesures réelles lorsque SPDpage est ouvert, même si l’aperçu est fermé ; historique antérieur indisponible.",
+    "Usa le impostazioni globali dei grafici. Misure reali con SPDpage aperto, anche ad anteprima chiusa; cronologia precedente non disponibile.",
   ],
   waiting: [
     "Waiting for readings",

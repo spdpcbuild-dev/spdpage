@@ -43,7 +43,7 @@ import { Card, differs, NumberField, Pick, Segments, Slider } from "./cards";
 import DiagnosticsView from "./diagnostics-view";
 import DiscoveryView, { discoveryPendingKey, DiscoveryProposals, readPendingCount } from "./discovery-view";
 import { FamilyForm, FamilyList } from "./family-form";
-import { Field } from "./fields";
+import { Choice, Field, Select } from "./fields";
 import FilesView from "./files-view";
 import GeneralForm from "./general-form";
 import useMovePanel from "./move-panel";
@@ -230,6 +230,35 @@ function Language({ access }) {
       </Card>
       {error && <p role="alert">{text(error.key)}</p>}
     </>
+  );
+}
+
+// One shared chart policy, independent of the host inventory or selected widget.
+function GlobalChartSettings() {
+  const text = useText();
+  const { appearance, change } = useAppearance();
+  return (
+    <Card label={text("globalChartView")} sets={["hostCharts", "hostsEvery"]} wide>
+      <Choice
+        label={text("chartView")}
+        value={appearance.hostCharts}
+        options={[
+          ["day", text("lastDay")],
+          ["live", text("chartLive")],
+        ]}
+        onChange={(hostCharts) => change({ hostCharts })}
+      />
+      <Select
+        label={text("hostsEvery")}
+        value={String(appearance.hostsEvery)}
+        options={[
+          ["0", text("everyUsual")],
+          ...Array.from({ length: 10 }, (_, index) => [String(index + 1), `${text("everyWord")} ${index + 1} s`]),
+        ]}
+        onChange={(value) => change({ hostsEvery: Number(value) })}
+      />
+      <p className="sp-hint">{text("hostsEveryHint")}</p>
+    </Card>
   );
 }
 
@@ -755,6 +784,7 @@ export default function AppearancePanel({ first = null, onClose }) {
                       : {})}
                 />
               )}
+              {page === "general" && access === "open" && <GlobalChartSettings />}
               {page && content[page]}
             </div>
           )}

@@ -28,7 +28,15 @@ export const addressOf = (widget, image) =>
   })}`;
 
 export function useExtended(widget, refreshInterval) {
-  const { data, error } = useSWR(addressOf(widget), { refreshInterval });
+  const { data, error } = useSWR(addressOf(widget), {
+    refreshInterval,
+    ...(widget.type === "uptimekuma" &&
+      kumaEnabled(widget, "kumaChart") &&
+      refreshInterval > 0 && {
+        dedupingInterval: Math.min(1000, refreshInterval / 2),
+        refreshWhenHidden: true,
+      }),
+  });
   return error ? { problem: "down" } : data;
 }
 

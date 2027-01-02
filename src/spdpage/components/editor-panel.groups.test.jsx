@@ -27,6 +27,8 @@ it("keeps section name, edit, order and expansion controls together above the li
     </LanguageContext.Provider>
   );
   const { rerender } = render(show("Services"));
+  const bookmarks = screen.getByRole("button", { name: "Ustawienia Zakładek" });
+  expect(bookmarks.querySelector(".sp-bookmark-settings-label svg")).toBeTruthy();
   const header = screen.getByRole("button", { name: "Services" }).closest(".sp-group-head");
   expect(header).toBeTruthy();
   expect(within(header).getByRole("button", { name: "Services" })).toHaveAttribute("aria-expanded", "true");
