@@ -1,0 +1,819 @@
+{
+  "captures": [
+    {
+      "file": "riot-en-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Riot Games\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\nGold II\nSolo/Duo rank\n32\nLeague points\n54.2%\nVictories\n78\nLevel",
+      "sha256": "bd8638d6494b7974c622c9ce9b49ab2d69052a8257c0dc4a90f88859b3d63817",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-en-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Xbox\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n52,300\nGamerscore\n642\nAchievements\n112\nGames\n3\nFriends online",
+      "sha256": "daa5f99007cb857caae783f002f20dcf32fea6b6963f74dd47242e08335a4552",
+      "icon": "xbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-en-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Wargaming.net\n\nFixture data\n\nP\nPlayerOne\nLast battle 22 hours ago\n12,345\nBattles\n52.4%\nVictories\n1,060\nAverage damage\n6,120\nRating",
+      "sha256": "228eaa2d976192485e0155f71a37876819a3a64fa2775c91f61cde45d6cd9545",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-en-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Battle.net\n\nFixture data\n\nP\nPlayerOne\nLast played 22 hours ago\n812\nParagon\n50,123\nElites killed\n421,345\nMonsters killed\n3\nHeroes",
+      "sha256": "525a12ca800bb33b7fa1ec815013bbaa51022314419a57d7072eb033413ae530",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-en-dark.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "Dozzle\n\nFixture data\n\n24\nRunning\n2\nStopped\n1\nFailing\n3\nAvailable updates",
+      "sha256": "9d7541ee4491ae5b7104a4d77c1ccf436392cd6b94fee7dab37084428d2ae7e7",
+      "icon": "dozzle",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-en-dark.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "RustDesk\n\nFixture data\n\n3\nOnline\n1\nOffline\n4\nDevices\nworks\nRelay",
+      "sha256": "f9a96c232fc8570f016b127c3abecff5ecfe0a9d9f98fa8e32d192a11e2b901b",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    },
+    {
+      "file": "calendar-en-dark.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Calendar\n\nFixture data\n\n<January 2027>\nMon\nTue\nWed\nThu\nFri\nSat\nSun\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14",
+      "sha256": "e90713d31990c85943347d02a1231b3276fcde859b0204b9c4ebca13c1cb0fc7",
+      "icon": "calendar",
+      "extendedSupported": false
+    },
+    {
+      "file": "customapi-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Custom API\n\nFixture data\n\n32\nActive\n4\nPending",
+      "sha256": "e4b80a8028eb4c78806b6855261a77eea79ba534db22a4aba9c03333401a1855",
+      "icon": "code-tags",
+      "extendedSupported": false
+    },
+    {
+      "file": "feed-en-dark.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Feed\n\nFixture data\n\nHomeLab report\n20h ago\nStorage update\n22h ago",
+      "sha256": "a1cb78d3c4c0d8c220d0603fe6a62dc4df746eff87b5d11d7eb50739bad34131",
+      "icon": "rss",
+      "extendedSupported": false
+    },
+    {
+      "file": "firefly-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Firefly III\n\nFixture data\n\n€ 12,450.00\nNet Worth\n€ 840.00 / € 1,500.00\nBudget",
+      "sha256": "a44997661c6b1e0d390ebbc0492dc116e71018167eb442b32905efa1e5be47ad",
+      "icon": "firefly",
+      "extendedSupported": false
+    },
+    {
+      "file": "iframe-en-dark.webp",
+      "size": [
+        664,
+        248
+      ],
+      "text": "iFrame\n\nFixture data",
+      "sha256": "2fbb92f40019b4fc022a85e02ca3d60688d570c757b2095f0adb0f75f91164e4",
+      "icon": "web",
+      "extendedSupported": false
+    },
+    {
+      "file": "mjpeg-en-dark.webp",
+      "size": [
+        664,
+        140
+      ],
+      "text": "MJPEG\n\nFixture data",
+      "sha256": "b9f8f0e1ee4a7444cb26c400f8b2da28f36232468bc09855bcf49357db41c386",
+      "icon": "camera",
+      "extendedSupported": false
+    },
+    {
+      "file": "ntfy-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ntfy\n\nFixture data\n\nDemo alert\nTitle\nBackup completed\nMessage\nDefault\nPriority\n30 minutes ago\nLast Received",
+      "sha256": "e568baadc6e48cd81eae29299e3053f8a9d4fa143a19b6193141305e8a46967e",
+      "icon": "ntfy",
+      "extendedSupported": false
+    },
+    {
+      "file": "openwrt-en-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenWRT\n\nFixture data\n\n7d\nUptime\n0.24 0.21 0.19\nCPU Load Avg (5m)",
+      "sha256": "d44b2027954c190f0933ccac6e30bf757140651435deecf0793fa0e322cfcec7",
+      "icon": "openwrt",
+      "extendedSupported": false
+    },
+    {
+      "file": "prometheusmetric-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus Metric\n\nFixture data\n\n42\nSample metric",
+      "sha256": "f05ec316368565b6de665dcb6915b86014d0a22b9dcb612f3c185fd38245dac1",
+      "icon": "prometheus",
+      "extendedSupported": false
+    },
+    {
+      "file": "stash-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Stash\n\nFixture data\n\n42\nScenes\n120\nImages\n5\nGalleries\n12\nTags",
+      "sha256": "1c8c9e092e8459194bd0b01568c167b9deb83099db2c4fcf6e064e13849e941a",
+      "icon": "stash",
+      "extendedSupported": false
+    },
+    {
+      "file": "swagdashboard-en-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SWAG Dashboard\n\nFixture data\n\n12\nProxied\n6\nWith Auth\n2\nOutdated\n4\nBanned",
+      "sha256": "a3b6fd0e3090b1e623ba261109543bd124a3b4741c045f12a43e29f34b89a209",
+      "icon": "shield-check",
+      "extendedSupported": false
+    },
+    {
+      "file": "riot-en-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Riot Games\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\nGold II\nSolo/Duo rank\n32\nLeague points\n54.2%\nVictories\n78\nLevel",
+      "sha256": "04e287fc372f12896f34caf748037233d01108c617257ca6dc8a3073e3babea0",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-en-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Xbox\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n52,300\nGamerscore\n642\nAchievements\n112\nGames\n3\nFriends online",
+      "sha256": "8988b299b679cd50f912967ff4608d80db0af3695b38a92866c718989b6e351a",
+      "icon": "xbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-en-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Wargaming.net\n\nFixture data\n\nP\nPlayerOne\nLast battle 22 hours ago\n12,345\nBattles\n52.4%\nVictories\n1,060\nAverage damage\n6,120\nRating",
+      "sha256": "a1494e52d6e3eda96507827b601b386a5a546d0ef73e59f0b1cbde21b58430b4",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-en-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Battle.net\n\nFixture data\n\nP\nPlayerOne\nLast played 22 hours ago\n812\nParagon\n50,123\nElites killed\n421,345\nMonsters killed\n3\nHeroes",
+      "sha256": "c466234e3857ca5ea5884883da71eacc6305e13cb655858d6cbc03e06dbbc554",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-en-light.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "Dozzle\n\nFixture data\n\n24\nRunning\n2\nStopped\n1\nFailing\n3\nAvailable updates",
+      "sha256": "bb8eb16a3f1877e0b8276516ab972442aa4385ef56b6af82122bd8198bab8b40",
+      "icon": "dozzle",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-en-light.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "RustDesk\n\nFixture data\n\n3\nOnline\n1\nOffline\n4\nDevices\nworks\nRelay",
+      "sha256": "f3015c47ad6fcbd62ace6c05101067a89214ddd228c2e338058aa524571bc55b",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    },
+    {
+      "file": "calendar-en-light.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Calendar\n\nFixture data\n\n<January 2027>\nMon\nTue\nWed\nThu\nFri\nSat\nSun\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14",
+      "sha256": "744f076636679e32c07d7d3870f7bd758729b305ef028eaf19336f6c9a352fb9",
+      "icon": "calendar",
+      "extendedSupported": false
+    },
+    {
+      "file": "customapi-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Custom API\n\nFixture data\n\n32\nActive\n4\nPending",
+      "sha256": "4d094f18ba15855a75efbab9fd76f059bf3930cc31bcba7dbe7b37d45d877434",
+      "icon": "code-tags",
+      "extendedSupported": false
+    },
+    {
+      "file": "feed-en-light.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Feed\n\nFixture data\n\nHomeLab report\n20h ago\nStorage update\n22h ago",
+      "sha256": "1f1f39eacbb05742a55f97e8601f2b8e2d8ece91492e44f50b2fae2530c75b1c",
+      "icon": "rss",
+      "extendedSupported": false
+    },
+    {
+      "file": "firefly-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Firefly III\n\nFixture data\n\n€ 12,450.00\nNet Worth\n€ 840.00 / € 1,500.00\nBudget",
+      "sha256": "c85c4df6d2ae807b4843cb694c469cbf31cdaeb0b133dbf883eb694ee035d65e",
+      "icon": "firefly",
+      "extendedSupported": false
+    },
+    {
+      "file": "iframe-en-light.webp",
+      "size": [
+        664,
+        248
+      ],
+      "text": "iFrame\n\nFixture data",
+      "sha256": "7157b4b1ec3166030789b90e353df9c11a79789daf4b080af6d8907e2c8a3522",
+      "icon": "web",
+      "extendedSupported": false
+    },
+    {
+      "file": "mjpeg-en-light.webp",
+      "size": [
+        664,
+        140
+      ],
+      "text": "MJPEG\n\nFixture data",
+      "sha256": "7589fa403e0b3c00f1364f956a21c5b0cc11017a7b309394e8a4abc7f4281e83",
+      "icon": "camera",
+      "extendedSupported": false
+    },
+    {
+      "file": "ntfy-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ntfy\n\nFixture data\n\nDemo alert\nTitle\nBackup completed\nMessage\nDefault\nPriority\n30 minutes ago\nLast Received",
+      "sha256": "cb9dc9794601e0df0ec77079cedead72ef191a7eb9268c9265009278e8ce74d1",
+      "icon": "ntfy",
+      "extendedSupported": false
+    },
+    {
+      "file": "openwrt-en-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenWRT\n\nFixture data\n\n7d\nUptime\n0.24 0.21 0.19\nCPU Load Avg (5m)",
+      "sha256": "a076390e563575894bade1b4872f870553b1409c1dee46fae7448ae5f12fd0d0",
+      "icon": "openwrt",
+      "extendedSupported": false
+    },
+    {
+      "file": "prometheusmetric-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus Metric\n\nFixture data\n\n42\nSample metric",
+      "sha256": "08cdc8dfdc4c88924efcc17af9bf0ec4b322a691819d0cad5f3140783abce03d",
+      "icon": "prometheus",
+      "extendedSupported": false
+    },
+    {
+      "file": "stash-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Stash\n\nFixture data\n\n42\nScenes\n120\nImages\n5\nGalleries\n12\nTags",
+      "sha256": "1cd8843468e639928e0265ad48676742451ed1cc3504bb29de9eb90df9b19164",
+      "icon": "stash",
+      "extendedSupported": false
+    },
+    {
+      "file": "swagdashboard-en-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SWAG Dashboard\n\nFixture data\n\n12\nProxied\n6\nWith Auth\n2\nOutdated\n4\nBanned",
+      "sha256": "f62f6d39ba1d53576817e9f9d75e06353cd06b6f09ac9e374ed592a2a844de56",
+      "icon": "shield-check",
+      "extendedSupported": false
+    },
+    {
+      "file": "riot-pl-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Riot Games\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\nGold II\nRanga Solo/Duo\n32\nPunkty ligowe\n54,2%\nWygrane\n78\nPoziom",
+      "sha256": "e0a480bbf9a15910162dc5bb297ec424d4d1217c91be5e5a1c6828a2a7c1583a",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-pl-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Xbox\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n52 300\nGamerscore\n642\nOsiągnięcia\n112\nGry\n3\nZnajomi online",
+      "sha256": "be1135c6526c4a563619c971e6ba8785c7984488d3398741fde99b51049d5690",
+      "icon": "xbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-pl-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Wargaming.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia bitwa 22 godziny temu\n12 345\nBitwy\n52,4%\nWygrane\n1060\nŚrednie obrażenia\n6120\nRanking",
+      "sha256": "16400babe29874d875c9396f98b608780268412440260901d926bd65c0b56325",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-pl-dark.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Battle.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia gra 22 godziny temu\n812\nParagon\n50 123\nZabite elity\n421 345\nZabite potwory\n3\nBohaterowie",
+      "sha256": "5c6dcc9094028349cd1515f10c307a138995f9e24f5031223b846c16667a8903",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-pl-dark.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "Dozzle\n\nDane testowe\n\n24\nDziała\n2\nZatrzymane\n1\nNiesprawne\n3\nDostępne aktualizacje",
+      "sha256": "977345910f8a481eaa1f6cc89d77f93aa6c7ff60ba859c4230c45998cfd85a50",
+      "icon": "dozzle",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-pl-dark.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "RustDesk\n\nDane testowe\n\n3\nDostępny\n1\nNiedostępny\n4\nUrządzenia\ndziała\nPrzekaźnik",
+      "sha256": "28e09d3f61a8c6aaaefb5ac8ee83cd14769be91e01ded63f38e75d1870c2efdb",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    },
+    {
+      "file": "calendar-pl-dark.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Calendar\n\nDane testowe\n\n<styczeń 2027>\npon.\nwt.\nśr.\nczw.\npt.\nsob.\nniedz.\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14",
+      "sha256": "65647bf740c88122c2827e6b9e8375a2214cd97a9479077139ccbec15496f68a",
+      "icon": "calendar",
+      "extendedSupported": false
+    },
+    {
+      "file": "customapi-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Custom API\n\nDane testowe\n\n32\nAktywne\n4\nOczekujące",
+      "sha256": "3d619e15fe8c0547dec771674724e6d1b8a5b713d51ad96ce19b62498e82abdb",
+      "icon": "code-tags",
+      "extendedSupported": false
+    },
+    {
+      "file": "feed-pl-dark.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Feed\n\nDane testowe\n\nRaport HomeLab\n20 g. temu\nAktualizacja pamięci\n22 g. temu",
+      "sha256": "37bcf513b91da8f21a34ae6da0e52cf6e59db546cf756cba76fa4a07a5aeb3ab",
+      "icon": "rss",
+      "extendedSupported": false
+    },
+    {
+      "file": "firefly-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Firefly III\n\nDane testowe\n\n€ 12,450.00\nWartość netto\n€ 840,00 / € 1500,00\nBudżet",
+      "sha256": "12c77827aaf0db77b5c9c2a12c51d9cf1e96a89b60e03953f5901925889ef2cf",
+      "icon": "firefly",
+      "extendedSupported": false
+    },
+    {
+      "file": "iframe-pl-dark.webp",
+      "size": [
+        664,
+        248
+      ],
+      "text": "iFrame\n\nDane testowe",
+      "sha256": "ba35b873fa7cd32db0c38ebd8ffc614009e49e310968a15b2db375c8d649aaa8",
+      "icon": "web",
+      "extendedSupported": false
+    },
+    {
+      "file": "mjpeg-pl-dark.webp",
+      "size": [
+        664,
+        140
+      ],
+      "text": "MJPEG\n\nDane testowe",
+      "sha256": "d7f2c7dfdcd0a6408528afd0aea2d1f104904a4d46263f20b2028641fe20f83a",
+      "icon": "camera",
+      "extendedSupported": false
+    },
+    {
+      "file": "ntfy-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ntfy\n\nDane testowe\n\nAlert testowy\nTytuł\nKopia zakończona\nWiadomość\nDomyślny\nPriorytet\n30 minut temu\nOstatnio odebrane",
+      "sha256": "703ca688ced9f1839114cc6ebdd198ffac16e0ca20b4f333c27996748e7c540b",
+      "icon": "ntfy",
+      "extendedSupported": false
+    },
+    {
+      "file": "openwrt-pl-dark.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenWRT\n\nDane testowe\n\n7d\nCzas działania\n0.24 0.21 0.19\nŚr. obciążenie CPU (5m)",
+      "sha256": "99883dbb31c68827f005fe1feeed3b943d8fe15e0d25c40bcf13175c1d34c754",
+      "icon": "openwrt",
+      "extendedSupported": false
+    },
+    {
+      "file": "prometheusmetric-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus Metric\n\nDane testowe\n\n42\nMiernik testowy",
+      "sha256": "40fc38ac225976bfdc3b8fefdbe8bf6f6c3a45042b97d51ca36e0e83dfd59f0e",
+      "icon": "prometheus",
+      "extendedSupported": false
+    },
+    {
+      "file": "stash-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Stash\n\nDane testowe\n\n42\nSceny\n120\nObrazy\n5\nGalerie\n12\nTagi",
+      "sha256": "a2e681b1fc696a576dabf74a91ec37ee616ec6035360667ebbaef90a1e3d3977",
+      "icon": "stash",
+      "extendedSupported": false
+    },
+    {
+      "file": "swagdashboard-pl-dark.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SWAG Dashboard\n\nDane testowe\n\n12\nProxy\n6\nZ uwietrzytelnieniem\n2\nNieaktualne\n4\nZbanowano",
+      "sha256": "20360c72f66eb760d73f6619f9f6feabb9dd6910da25cad30a76d458e02759d0",
+      "icon": "shield-check",
+      "extendedSupported": false
+    },
+    {
+      "file": "riot-pl-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Riot Games\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\nGold II\nRanga Solo/Duo\n32\nPunkty ligowe\n54,2%\nWygrane\n78\nPoziom",
+      "sha256": "866e3de89dbfa5a4b052e93a84612f26564c77057a8c5c11eda01b20b696f3f9",
+      "icon": "riot",
+      "extendedSupported": true
+    },
+    {
+      "file": "xbox-pl-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Xbox\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n52 300\nGamerscore\n642\nOsiągnięcia\n112\nGry\n3\nZnajomi online",
+      "sha256": "b5fd41f6744dcd67d9f282a39d1e9ac774118995dbd88db204d58f0256ad93ec",
+      "icon": "xbox",
+      "extendedSupported": true
+    },
+    {
+      "file": "wargaming-pl-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Wargaming.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia bitwa 22 godziny temu\n12 345\nBitwy\n52,4%\nWygrane\n1060\nŚrednie obrażenia\n6120\nRanking",
+      "sha256": "c804e695cfa5a91573a33bd7d93b4aa92cadab089c5095edadeb59fec6804e8c",
+      "icon": "wargaming.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "battlenet-pl-light.webp",
+      "size": [
+        664,
+        208
+      ],
+      "text": "Battle.net\n\nDane testowe\n\nP\nPlayerOne\nOstatnia gra 22 godziny temu\n812\nParagon\n50 123\nZabite elity\n421 345\nZabite potwory\n3\nBohaterowie",
+      "sha256": "acebb8522b4231c88bc2a0f0878dbd2f64b252798e0d61ee2cf78feb24620a68",
+      "icon": "battlenet.webp",
+      "extendedSupported": true
+    },
+    {
+      "file": "dozzle-pl-light.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "Dozzle\n\nDane testowe\n\n24\nDziała\n2\nZatrzymane\n1\nNiesprawne\n3\nDostępne aktualizacje",
+      "sha256": "e04999e85aa384e14f505e50ac9bca38ea4307f92cb9144fcf6640442c809122",
+      "icon": "dozzle",
+      "extendedSupported": true
+    },
+    {
+      "file": "rustdesk-pl-light.webp",
+      "size": [
+        664,
+        146
+      ],
+      "text": "RustDesk\n\nDane testowe\n\n3\nDostępny\n1\nNiedostępny\n4\nUrządzenia\ndziała\nPrzekaźnik",
+      "sha256": "18f0f9ee219409e5b3076df56dd53a105bd93313b2f51ac31a06452ac7ca0c1e",
+      "icon": "rustdesk",
+      "extendedSupported": true
+    },
+    {
+      "file": "calendar-pl-light.webp",
+      "size": [
+        664,
+        345
+      ],
+      "text": "Calendar\n\nDane testowe\n\n<styczeń 2027>\npon.\nwt.\nśr.\nczw.\npt.\nsob.\nniedz.\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14",
+      "sha256": "c57845f865fb963564037ef65750c6ac8c104770e0e15ec15755916ded64b32d",
+      "icon": "calendar",
+      "extendedSupported": false
+    },
+    {
+      "file": "customapi-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "Custom API\n\nDane testowe\n\n32\nAktywne\n4\nOczekujące",
+      "sha256": "464569e38f6984c3017b90839fb2bd5af353cbd0c888f7faaa4b9ebf503e6e90",
+      "icon": "code-tags",
+      "extendedSupported": false
+    },
+    {
+      "file": "feed-pl-light.webp",
+      "size": [
+        664,
+        124
+      ],
+      "text": "Feed\n\nDane testowe\n\nRaport HomeLab\n20 g. temu\nAktualizacja pamięci\n22 g. temu",
+      "sha256": "5b2152dba3ba568c0b15638c9869e350775e9cbc43d43b35e31cb8a5bd5f1687",
+      "icon": "rss",
+      "extendedSupported": false
+    },
+    {
+      "file": "firefly-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Firefly III\n\nDane testowe\n\n€ 12,450.00\nWartość netto\n€ 840,00 / € 1500,00\nBudżet",
+      "sha256": "002eaca31c1b9123d2512293f5b6268b0a531f80d753616dffefaada518960b5",
+      "icon": "firefly",
+      "extendedSupported": false
+    },
+    {
+      "file": "iframe-pl-light.webp",
+      "size": [
+        664,
+        248
+      ],
+      "text": "iFrame\n\nDane testowe",
+      "sha256": "d0faf6ee406554a4f3821fc5b17458b16362784f704e038ad607651eefe9e6fb",
+      "icon": "web",
+      "extendedSupported": false
+    },
+    {
+      "file": "mjpeg-pl-light.webp",
+      "size": [
+        664,
+        140
+      ],
+      "text": "MJPEG\n\nDane testowe",
+      "sha256": "62d9110747c93d324a97dfba9ba40890930c63952d71d96d012a9e6e1f287c76",
+      "icon": "camera",
+      "extendedSupported": false
+    },
+    {
+      "file": "ntfy-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "ntfy\n\nDane testowe\n\nAlert testowy\nTytuł\nKopia zakończona\nWiadomość\nDomyślny\nPriorytet\n30 minut temu\nOstatnio odebrane",
+      "sha256": "14bbe3f2bdb3e47264445bcf7fc7917662616ab5ff99beac4b52cc64e6931a4e",
+      "icon": "ntfy",
+      "extendedSupported": false
+    },
+    {
+      "file": "openwrt-pl-light.webp",
+      "size": [
+        664,
+        143
+      ],
+      "text": "OpenWRT\n\nDane testowe\n\n7d\nCzas działania\n0.24 0.21 0.19\nŚr. obciążenie CPU (5m)",
+      "sha256": "054aeb0d5345f2eccc804a059a6e312926118783c2b095b9730982f9bc3b9c29",
+      "icon": "openwrt",
+      "extendedSupported": false
+    },
+    {
+      "file": "prometheusmetric-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Prometheus Metric\n\nDane testowe\n\n42\nMiernik testowy",
+      "sha256": "9adf0d4819fcf5bef1e44129e87df2b149d5de196e9f797cb8e761b475df9ee1",
+      "icon": "prometheus",
+      "extendedSupported": false
+    },
+    {
+      "file": "stash-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "Stash\n\nDane testowe\n\n42\nSceny\n120\nObrazy\n5\nGalerie\n12\nTagi",
+      "sha256": "6745847a130e08cd1c283f6bf728d940f091cb0bbf528ed87216029a9583c1b3",
+      "icon": "stash",
+      "extendedSupported": false
+    },
+    {
+      "file": "swagdashboard-pl-light.webp",
+      "size": [
+        664,
+        142
+      ],
+      "text": "SWAG Dashboard\n\nDane testowe\n\n12\nProxy\n6\nZ uwietrzytelnieniem\n2\nNieaktualne\n4\nZbanowano",
+      "sha256": "c3f16b0c9003e9eacfb940f91829b03abaa303054d9014432f2d592cd6a44828",
+      "icon": "shield-check",
+      "extendedSupported": false
+    }
+  ],
+  "routes": [
+    [
+      "Battle.net",
+      "summary"
+    ],
+    [
+      "Custom API",
+      ""
+    ],
+    [
+      "Dozzle",
+      "summary"
+    ],
+    [
+      "Feed",
+      ""
+    ],
+    [
+      "Firefly III",
+      "budgets"
+    ],
+    [
+      "Firefly III",
+      "summary"
+    ],
+    [
+      "OpenWRT",
+      ""
+    ],
+    [
+      "Prometheus Metric",
+      "query"
+    ],
+    [
+      "Riot Games",
+      "summary"
+    ],
+    [
+      "RustDesk",
+      "summary"
+    ],
+    [
+      "SWAG Dashboard",
+      "overview"
+    ],
+    [
+      "Stash",
+      "stats"
+    ],
+    [
+      "Wargaming.net",
+      "summary"
+    ],
+    [
+      "Xbox",
+      "summary"
+    ],
+    [
+      "ntfy",
+      "messages"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "standard",
+  "fixture": true
+}
