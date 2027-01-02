@@ -7,7 +7,8 @@
         142
       ],
       "text": "NZBGet\n\nFixture data\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "pyload-en-dark.webp",
@@ -16,7 +17,8 @@
         142
       ],
       "text": "pyLoad\n\nFixture data\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "transmission-en-dark.webp",
@@ -25,7 +27,8 @@
         142
       ],
       "text": "Transmission\n\nFixture data\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "deluge-en-dark.webp",
@@ -34,7 +37,8 @@
         142
       ],
       "text": "Deluge\n\nFixture data\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "flood-en-dark.webp",
@@ -43,7 +47,8 @@
         142
       ],
       "text": "Flood\n\nFixture data\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "qui-en-dark.webp",
@@ -52,7 +57,8 @@
         142
       ],
       "text": "Qui\n\nFixture data\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "tdarr-en-dark.webp",
@@ -61,7 +67,8 @@
         143
       ],
       "text": "Tdarr\n\nFixture data\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "jdownloader-en-dark.webp",
@@ -70,7 +77,8 @@
         143
       ],
       "text": "JDownloader\n\nFixture data\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "nzbget-en-light.webp",
@@ -79,7 +87,8 @@
         142
       ],
       "text": "NZBGet\n\nFixture data\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "pyload-en-light.webp",
@@ -88,7 +97,8 @@
         142
       ],
       "text": "pyLoad\n\nFixture data\n\n4 MB/s\nSpeed\n3\nActive\n6\nQueue\n21\nTotal",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "transmission-en-light.webp",
@@ -97,7 +107,8 @@
         142
       ],
       "text": "Transmission\n\nFixture data\n\n1\nLeech\n6 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "deluge-en-light.webp",
@@ -106,7 +117,8 @@
         142
       ],
       "text": "Deluge\n\nFixture data\n\n1\nLeech\n9 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "flood-en-light.webp",
@@ -115,7 +127,8 @@
         142
       ],
       "text": "Flood\n\nFixture data\n\n1\nLeech\n7 MB/s\nDownload\n1\nSeed\n1 MB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "qui-en-light.webp",
@@ -124,7 +137,8 @@
         142
       ],
       "text": "Qui\n\nFixture data\n\n2 / 4\nLeech\n10.0 MiB/s\nDownload\n5 / 8\nSeed\n976.6 kiB/s\nUpload",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "tdarr-en-light.webp",
@@ -133,7 +147,8 @@
         143
       ],
       "text": "Tdarr\n\nFixture data\n\n13\nQueue\n65\nProcessed\n1\nErrored\n18.4 GB\nSaved",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "jdownloader-en-light.webp",
@@ -142,7 +157,8 @@
         143
       ],
       "text": "JDownloader\n\nFixture data\n\n6\nQueue\n6.29 GB\nSize\n3.06 GB\nRemaining\n5 MB/s\nSpeed",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "nzbget-pl-dark.webp",
@@ -151,7 +167,8 @@
         142
       ],
       "text": "NZBGet\n\nDane testowe\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "pyload-pl-dark.webp",
@@ -160,7 +177,8 @@
         142
       ],
       "text": "pyLoad\n\nDane testowe\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "transmission-pl-dark.webp",
@@ -169,7 +187,8 @@
         142
       ],
       "text": "Transmission\n\nDane testowe\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "deluge-pl-dark.webp",
@@ -178,7 +197,8 @@
         142
       ],
       "text": "Deluge\n\nDane testowe\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "flood-pl-dark.webp",
@@ -187,7 +207,8 @@
         142
       ],
       "text": "Flood\n\nDane testowe\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "qui-pl-dark.webp",
@@ -196,7 +217,8 @@
         142
       ],
       "text": "Qui\n\nDane testowe\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "tdarr-pl-dark.webp",
@@ -205,7 +227,8 @@
         143
       ],
       "text": "Tdarr\n\nDane testowe\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "jdownloader-pl-dark.webp",
@@ -214,7 +237,8 @@
         143
       ],
       "text": "JDownloader\n\nDane testowe\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "nzbget-pl-light.webp",
@@ -223,7 +247,8 @@
         142
       ],
       "text": "NZBGet\n\nDane testowe\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "pyload-pl-light.webp",
@@ -232,7 +257,8 @@
         142
       ],
       "text": "pyLoad\n\nDane testowe\n\n4 MB/s\nPrędkość\n3\nAktywne\n6\nW kolejce\n21\nRazem",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "transmission-pl-light.webp",
@@ -241,7 +267,8 @@
         142
       ],
       "text": "Transmission\n\nDane testowe\n\n1\nPobierane\n6 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "deluge-pl-light.webp",
@@ -250,7 +277,8 @@
         142
       ],
       "text": "Deluge\n\nDane testowe\n\n1\nPobierane\n9 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "flood-pl-light.webp",
@@ -259,7 +287,8 @@
         142
       ],
       "text": "Flood\n\nDane testowe\n\n1\nPobierane\n7 MB/s\nPobieranie\n1\nUdostępnianie\n1 MB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "qui-pl-light.webp",
@@ -268,7 +297,8 @@
         142
       ],
       "text": "Qui\n\nDane testowe\n\n2 / 4\nPobierane\n10,0 MiB/s\nPobieranie\n5 / 8\nUdostępnianie\n976,6 kiB/s\nWysyłanie",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "tdarr-pl-light.webp",
@@ -277,7 +307,8 @@
         143
       ],
       "text": "Tdarr\n\nDane testowe\n\n13\nW kolejce\n65\nPrzetworzone\n1\nBłędne\n18,4 GB\nZapisane",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "jdownloader-pl-light.webp",
@@ -286,7 +317,8 @@
         143
       ],
       "text": "JDownloader\n\nDane testowe\n\n6\nW kolejce\n6,29 GB\nRozmiar\n3,06 GB\nPozostało\n5 MB/s\nPrędkość",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     }
   ],
   "routes": [
@@ -526,5 +558,5 @@
   "upstream": false,
   "compact": true,
   "catalogue": "downloads-fixtures.json",
-  "source": "7ed4553d73d0823d941cb8fea4791bfe1a858405"
+  "source": "ca06add4e9f20592236a35c6c212a84ec821c254"
 }

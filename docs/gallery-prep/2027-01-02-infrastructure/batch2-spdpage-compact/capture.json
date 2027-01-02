@@ -7,7 +7,8 @@
         142
       ],
       "text": "Prometheus\n\nFixture data\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "proxmox-en-dark.webp",
@@ -16,7 +17,8 @@
         142
       ],
       "text": "Proxmox VE\n\nFixture data\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "pfsense-en-dark.webp",
@@ -25,7 +27,8 @@
         212
       ],
       "text": "pfSense\n\nFixture data\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 5
     },
     {
       "file": "opnsense-en-dark.webp",
@@ -34,7 +37,8 @@
         142
       ],
       "text": "OPNsense\n\nFixture data\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "unraid-en-dark.webp",
@@ -43,7 +47,8 @@
         142
       ],
       "text": "Unraid\n\nFixture data\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "strelaysrv-en-dark.webp",
@@ -52,7 +57,8 @@
         142
       ],
       "text": "Syncthing Relay\n\nFixture data\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "myspeed-en-dark.webp",
@@ -61,7 +67,8 @@
         143
       ],
       "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "openmediavault-en-dark.webp",
@@ -70,7 +77,8 @@
         143
       ],
       "text": "OpenMediaVault\n\nFixture data\n\n9\nRunning\n1\nStopped\n10\nTotal",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "prometheus-en-light.webp",
@@ -79,7 +87,8 @@
         142
       ],
       "text": "Prometheus\n\nFixture data\n\n24\nTargets Up\n1\nTargets Down\n25\nTotal Targets",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "proxmox-en-light.webp",
@@ -88,7 +97,8 @@
         142
       ],
       "text": "Proxmox VE\n\nFixture data\n\n4 / 5\nVMs\n7 / 7\nLXC\n19%\nCPU\n56%\nMEM",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "pfsense-en-light.webp",
@@ -97,7 +107,8 @@
         212
       ],
       "text": "pfSense\n\nFixture data\n\n0.41\nLoad Avg\n45%\nMem Usage\n47°C\nTemp\nUp\nWAN Status\n35%\nDisk Usage",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 5
     },
     {
       "file": "opnsense-en-light.webp",
@@ -106,7 +117,8 @@
         142
       ],
       "text": "OPNsense\n\nFixture data\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "unraid-en-light.webp",
@@ -115,7 +127,8 @@
         142
       ],
       "text": "Unraid\n\nFixture data\n\nStarted\nStatus\n56%\nMemory Used\n35%\nCPU\n1\nNotifications",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "strelaysrv-en-light.webp",
@@ -124,7 +137,8 @@
         142
       ],
       "text": "Syncthing Relay\n\nFixture data\n\n5\nSessions\n10\nConnections\n20 GB\nRelayed\n29 b/s\nRate",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "myspeed-en-light.webp",
@@ -133,7 +147,8 @@
         143
       ],
       "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "openmediavault-en-light.webp",
@@ -142,7 +157,8 @@
         143
       ],
       "text": "OpenMediaVault\n\nFixture data\n\n9\nRunning\n1\nStopped\n10\nTotal",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "prometheus-pl-dark.webp",
@@ -151,7 +167,8 @@
         142
       ],
       "text": "Prometheus\n\nDane testowe\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "proxmox-pl-dark.webp",
@@ -160,7 +177,8 @@
         142
       ],
       "text": "Proxmox VE\n\nDane testowe\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "pfsense-pl-dark.webp",
@@ -169,7 +187,8 @@
         212
       ],
       "text": "pfSense\n\nDane testowe\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 5
     },
     {
       "file": "opnsense-pl-dark.webp",
@@ -178,7 +197,8 @@
         142
       ],
       "text": "OPNsense\n\nDane testowe\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "unraid-pl-dark.webp",
@@ -187,7 +207,8 @@
         142
       ],
       "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "strelaysrv-pl-dark.webp",
@@ -196,7 +217,8 @@
         142
       ],
       "text": "Syncthing Relay\n\nDane testowe\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "myspeed-pl-dark.webp",
@@ -205,7 +227,8 @@
         143
       ],
       "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "openmediavault-pl-dark.webp",
@@ -214,7 +237,8 @@
         143
       ],
       "text": "OpenMediaVault\n\nDane testowe\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "prometheus-pl-light.webp",
@@ -223,7 +247,8 @@
         142
       ],
       "text": "Prometheus\n\nDane testowe\n\n24\nCele włączone\n1\nCele wyłączone\n25\nWszystkich Celi",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "proxmox-pl-light.webp",
@@ -232,7 +257,8 @@
         142
       ],
       "text": "Proxmox VE\n\nDane testowe\n\n4 / 5\nMaszyn wirtualnych\n7 / 7\nKontenery LXC\n19%\nProcesor\n56%\nRAM",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "pfsense-pl-light.webp",
@@ -241,7 +267,8 @@
         212
       ],
       "text": "pfSense\n\nDane testowe\n\n0.41\nŚr. Obciążenie\n45%\nUżycie pamięci\n47°C\nTemperatura\nDziała\nStatus WAN\n35%\nUżycie dysku",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 5
     },
     {
       "file": "opnsense-pl-light.webp",
@@ -250,7 +277,8 @@
         142
       ],
       "text": "OPNsense\n\nDane testowe\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "unraid-pl-light.webp",
@@ -259,7 +287,8 @@
         142
       ],
       "text": "Unraid\n\nDane testowe\n\nRozpoczęte\nStatus\n56%\nUżyta pamięć\n35%\nCPU\n1\nPowiadomienia",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "strelaysrv-pl-light.webp",
@@ -268,7 +297,8 @@
         142
       ],
       "text": "Syncthing Relay\n\nDane testowe\n\n5\nSesje\n10\nPołączenia\n20 GB\nPrzekazane\n29 b/s\nSzybkość",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 4
     },
     {
       "file": "myspeed-pl-light.webp",
@@ -277,7 +307,8 @@
         143
       ],
       "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     },
     {
       "file": "openmediavault-pl-light.webp",
@@ -286,7 +317,8 @@
         143
       ],
       "text": "OpenMediaVault\n\nDane testowe\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem",
-      "chart_points": 0
+      "chart_points": 0,
+      "counter_checks": 3
     }
   ],
   "routes": [
@@ -582,5 +614,5 @@
   "upstream": false,
   "compact": true,
   "catalogue": "infrastructure2-fixtures.json",
-  "source": "ac392ca0bfd7536bc83bd06b35ff1d713295d1f7"
+  "source": "ca06add4e9f20592236a35c6c212a84ec821c254"
 }
