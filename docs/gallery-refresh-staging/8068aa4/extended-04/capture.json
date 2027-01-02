@@ -1,0 +1,1043 @@
+{
+  "captures": [
+    {
+      "file": "npm-en-dark.webp",
+      "size": [
+        664,
+        280
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal\nProxy hosts / HTTP routers\nHost 1\nEnabled · Online · TLS\nHost 2\nDisabled · Offline · No TLS\nCertificates by expiry\nCertificate 1\nExpires: 2/1/27, 12:00 AM\nCertificate 2\nExpires: 3/4/27, 12:00 AM",
+      "sha256": "0546a7d7153896a2e051dda415832eaad5939ff0ccfcef233f3ceed7e9a3e793",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-en-dark.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLinux · 0.14.0 · Last seen: 1/1/27, 8:00 AM\nOnline\nDevice 2\nWindows · 0.14.0 · Last seen: 1/1/27, 9:00 AM\nOffline · Login expired",
+      "sha256": "2682b858dc48c1926e98fb4b173918e03ba1983465e83acba204952e780ebd89",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-en-dark.webp",
+      "size": [
+        664,
+        348
+      ],
+      "text": "OpenDTU\n\nFixture data\n\n2410Wh\nToday\n33%\nPower %\n530W\nPower\n1600W\nLimit\nInverters\nInverter 1\nOutput power: 530 W · Today's energy: 2,410 Wh · Total energy: 128 kWh · Temperature: 36.2 °C · Efficiency: 93% · Power limit: 800 W · Reading age: 12s\nProducing\nInverter 2\nPower limit: 800 W · Reading age: 2h\nOffline",
+      "sha256": "2031687ac07659017c86b84ae3a31742dc6146428c4e3f80f59f9bd41e43d42e",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-en-dark.webp",
+      "size": [
+        664,
+        784
+      ],
+      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nUses the global chart settings. Actual readings while this view is open; earlier history is unavailable.\n\nUPS load\n24 %\n24 – 24 %\n8:00:00 AM – 8:01:00 AM\nOutput power\n145 W\n145 – 145 W\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "5bda3152e302bac44c4479ae8daf1a80d0e9fa5a9eba8c913bb93af396a289c0",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-en-dark.webp",
+      "size": [
+        664,
+        633
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)\nCPU utilization\n%\nUser processes\n17 %\nSystem processes\n5.4 %\n3 – 17 %\n1/1/27, 8:00:00 AM – 1/1/27, 9:00:00 AM\n●\nUser processes\n●\nSystem processes\nRAM usage\nMiB\nUsed\n7,808 MiB\nFree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nMB/s\nIncoming (RX)\n21 MB/s\nOutgoing (TX)\n8.5 MB/s\n8 – 27.5 MB/s\n1/1/27, 8:00:00 AM – 1/1/27, 9:00:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)",
+      "sha256": "5c284ba828336f4d348dc521346bfe6b1913e666a2389822f86866e50cadf177",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-en-dark.webp",
+      "size": [
+        664,
+        369
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates\nComing up\nDemo team meeting\nJan 1\nDemo review\ntoday · 1:00 PM\nJan 2\nLatest changes in files\nDemo notes.md\n1 day ago\nDemo report.pdf\n23 hours ago",
+      "sha256": "4ae1c57fe23d62b4b9ddc04a9343ead4470cd82b05a4e808b2dd74677716389d",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-en-dark.webp",
+      "size": [
+        664,
+        610
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency\nDevices\nDemo router\nIP address: 192.0.2.10 · Type: router · Site: Demo site · Group: Infrastructure · Health: Healthy · Expected state: Online · Latency (24h average): 1.8 ms · Uptime (24h): 100% · Uptime (7d): 99.8% · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 1.1 ms / 2 ms / – / 1.8 ms\nOnline\nDemo server\nIP address: 192.0.2.20 · Health: Warning · Expected state: Online · Uptime (24h): 95% · Uptime (7d): 99% · Last check: 1/1/2027, 8:00:00 AM · Down since: 1/1/2027, 8:00:00 AM\nOffline\nDemo workstation\nIP address: 192.0.2.30\nPaused",
+      "sha256": "c6244915c31ddf9596f44ad3f704be47db0aac06c2118c4d43212158cdf821b2",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-en-dark.webp",
+      "size": [
+        664,
+        562
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDefault resolution\n2,310\nBlocked\n510\nExplicitly allowed\nDNS status (24h)\nDefault resolution\n14,780\nBlocked\n2,310\nExplicitly allowed\n510\nDNS protocols (24h)\nDNS-over-HTTPS\n16,000\nUDP\n1,600\nDNS record types (24h)\nA\n12,600\nAAAA\n5,000\nDNS encryption (24h)\nEncrypted\n16,000\nUnencrypted\n1,600\nDNSSEC validation (24h)\nValidated\n11,000\nUnsigned\n6,600",
+      "sha256": "5c7ccde3f5925a0b27145ffd272801983b92b7520fd93b06acd36704e88ba5f3",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-en-dark.webp",
+      "size": [
+        664,
+        449
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTotal\n28\nConnected\n2\nNew Devices\n1\nDown Alerts\nDiscovery totals\nDevices\n34\nConnected\n28\nFavorites\n4\nNew devices\n2\nDown alerts\n1\nArchived\n0\nDown devices (REST)\nDevice 1\nFavorite\nNew devices (REST)\nDevice 1\n—\nDevice 2\n—",
+      "sha256": "b82316bc7aafd28521a71971b01c70c65984a50031bbbf55d6320a292dfa2e1a",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-en-dark.webp",
+      "size": [
+        664,
+        284
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSites\n2 / 2\nResources\n2 / 3\nTargets\n310 MB\nTraffic\nSites (returned page)\nSite 1\nnewt · Online · 240 MB\nSite 2\nwireguard · Online · 70 MB\nResources (returned page)\nResource 1\nHTTP · Healthy · Enabled · Targets: 1\nResource 2\nTCP · Enabled · Targets: 2",
+      "sha256": "418984812447752a44352d5a86ddb04262f88de892d9edcf460ba6bf414b0769",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-en-dark.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album\nLibrary overview\nLibraries\n2\nActive streams\n1\nScanner status\nScanner status\nIdle\nFiles scanned\n24,510\nFolders scanned\n1,820\nShow newest albums\nDemo collection\nDemo artist\nTracks\n10\nDuration\n43m\nSample album\nExample artist\nTracks\n8\nDuration\n35m",
+      "sha256": "0ff039c4af3c4add515c672e9145eb7b33117e8b259ff29dc4f405ab866fc178",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OctoPrint\n\nFixture data\n\nPrinting\nStatus\n210.3 °C\nTool temp\n60.2 °C\nBed temp\n37.40%\nCompletion\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTool temp\n210.3°C\n208.4°C – 210.3°C\n8:00:00 AM – 8:01:00 AM\nBed temp\n60.2°C\n59.7°C – 60.2°C\n8:00:00 AM – 8:01:00 AM\nCompletion\n37.4%\n34.1% – 37.4%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e5ead712f617cbf973fdb5de90a0d62efb96c0afed8e9f25047a5e46c129648e",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-en-dark.webp",
+      "size": [
+        664,
+        442
+      ],
+      "text": "Paperless-ngx\n\nFixture data\n\n4\nInbox\n226\nTotal\nAggregate details\n14\nTags\n5\nDocument types\n176\nPDF documents\n42\nImage documents\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nInbox\n4\n4 – 8\n8:00:00 AM – 8:01:00 AM\nTotal\n226\n220 – 226\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "5256483a2185fb92a8c68134b92c8a76b3e2e1914b1b1277d9352e9751b04f03",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OPNSense\n\nFixture data\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Load\n10.7%\n5.9% – 18%\n8:00:00 AM – 8:01:00 AM\nWAN sent (total)\n1.7 GB\n1.5 GB – 1.7 GB\n8:00:00 AM – 8:01:00 AM\nWAN received (total)\n5.1 GB\n4.2 GB – 5.1 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "4406314896315cd2b2904e1f1321d92eef794d5fe95c6c74149955ac46fefa54",
+      "icon": "opnsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n704.00 Mbit/s\n580.00 Mbit/s – 704.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nUpload\n112.00 Mbit/s\n95.00 Mbit/s – 112.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nPing\n10.8 ms\n10.8 ms – 13.2 ms\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "775efc0fc05800083bf2f35e6830d68c7a52b5ea26b4dcf9f1b5bf347f39c4e1",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "OpenMediaVault\n\nFixture data\n\n9\nRunning\n1\nStopped\n10\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM\nStopped\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e5a094e05fb390c3fb044d10602b5b5496aef3904651514fdda5f876a22c142e",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Omada\n\nFixture data\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive devices\n28\n24 – 31\n8:00:00 AM – 8:01:00 AM\nAlerts\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "1f4f96450187ab14ff50046b8539e79f5a94e2f9ef83f0ee378858647425335b",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "NZBget\n\nFixture data\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRate\n10.49 MB/s\n6.29 MB/s – 10.49 MB/s\n8:00:00 AM – 8:01:00 AM\nRemaining\n2.2 GB\n2.2 GB – 2.52 GB\n8:00:00 AM – 8:01:00 AM\nDownloaded\n3.57 GB\n3.25 GB – 3.57 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "bc020b28082c02d1c957c16ab9e1460301b6455bcdc181565cf04290107729d4",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ombi\n\nFixture data\n\n6\nPending\n18\nApproved\n95\nAvailable\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPending\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM\nApproved\n18\n14 – 18\n8:00:00 AM – 8:01:00 AM\nAvailable\n95\n92 – 95\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "b9439158f92fedde3b7dc46c8a867b85796efd7ee7ce2e62a3ea51d4554217f9",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-en-dark.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Nintendo Switch\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12 h\nTime in this game\n12/20/2026\nFirst played\n22 hours ago\nStarted\nRecently played\nDeep Rally\n1 h\nFriends\nA\nAda\nOnline",
+      "sha256": "f3e83e66b7fcbdcfdb458f76e3e246db98013ad91ab724a38ae9620325622582",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    },
+    {
+      "file": "npm-en-light.webp",
+      "size": [
+        664,
+        280
+      ],
+      "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal\nProxy hosts / HTTP routers\nHost 1\nEnabled · Online · TLS\nHost 2\nDisabled · Offline · No TLS\nCertificates by expiry\nCertificate 1\nExpires: 2/1/27, 12:00 AM\nCertificate 2\nExpires: 3/4/27, 12:00 AM",
+      "sha256": "da44c9a2f91934d83f52dd0efb156fc34c9981477f15993277781c2697eb96b5",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-en-light.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLinux · 0.14.0 · Last seen: 1/1/27, 8:00 AM\nOnline\nDevice 2\nWindows · 0.14.0 · Last seen: 1/1/27, 9:00 AM\nOffline · Login expired",
+      "sha256": "435e583b28e22bfc1a26feea46fead0e22c4fda889e135eda95e5920b8c0b7b8",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-en-light.webp",
+      "size": [
+        664,
+        348
+      ],
+      "text": "OpenDTU\n\nFixture data\n\n2410Wh\nToday\n33%\nPower %\n530W\nPower\n1600W\nLimit\nInverters\nInverter 1\nOutput power: 530 W · Today's energy: 2,410 Wh · Total energy: 128 kWh · Temperature: 36.2 °C · Efficiency: 93% · Power limit: 800 W · Reading age: 12s\nProducing\nInverter 2\nPower limit: 800 W · Reading age: 2h\nOffline",
+      "sha256": "bb077fe0806d04003624185b6eb9c8bd481516bbadaeab031395a9c1d2b991a4",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-en-light.webp",
+      "size": [
+        664,
+        784
+      ],
+      "text": "PeaNUT\n\nFixture data\n\n231.2 V\nInput voltage\n230.1 V\nOutput voltage\n24 %\nUPS Load\n145 W\nOutput power\nUPS details\nBattery\nBattery charge\n100 %\nEstimated runtime\n26 min\nBattery voltage\n13.4 V\nUPS and power\nUPS status\nOnline\nInput\nInput frequency\n50.1 Hz\nOutput\nOutput frequency\n50 Hz\nDevice\nModel\nDemo UPS\nLive UPS charts\n\nUses the global chart settings. Actual readings while this view is open; earlier history is unavailable.\n\nUPS load\n24 %\n24 – 24 %\n8:00:00 AM – 8:01:00 AM\nOutput power\n145 W\n145 – 145 W\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "d78c5605890a80097a53c2d0eaa23e2f01a69163decb88a307a67bcd063606f6",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-en-light.webp",
+      "size": [
+        664,
+        633
+      ],
+      "text": "Netdata\n\nFixture data\n\n2\nWarnings\n1\nCriticals\n22.4%\nCPU (local)\n48.8%\nRAM (local)\n21 MB/s\nIncoming (RX)\n8.5 MB/s\nOutgoing (TX)\nCPU utilization\n%\nUser processes\n17 %\nSystem processes\n5.4 %\n3 – 17 %\n1/1/27, 8:00:00 AM – 1/1/27, 9:00:00 AM\n●\nUser processes\n●\nSystem processes\nRAM usage\nMiB\nUsed\n7,808 MiB\nFree\n8,192 MiB\nTotal network traffic speed (RX/TX)\nMB/s\nIncoming (RX)\n21 MB/s\nOutgoing (TX)\n8.5 MB/s\n8 – 27.5 MB/s\n1/1/27, 8:00:00 AM – 1/1/27, 9:00:00 AM\n●\nIncoming (RX)\n●\nOutgoing (TX)",
+      "sha256": "549c30be5417f75b89b4bd6d8e11eab61172e99419eeefe3769712c048323a9f",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-en-light.webp",
+      "size": [
+        664,
+        369
+      ],
+      "text": "Nextcloud\n\nFixture data\n\n391.2 GiB\nFree Space\n4\nActive Users\n18,420\nFiles\n12\nShared Items\n6\nUsers\n2\nActive Now\n5\nPublic Links\n0\nLinks Without Password\n305.2 MiB\nDatabase Size\n33.0.2 → 33.0.3\nNextcloud Version\n3\nApp Updates\nComing up\nDemo team meeting\nJan 1\nDemo review\ntoday · 1:00 PM\nJan 2\nLatest changes in files\nDemo notes.md\n1 day ago\nDemo report.pdf\n23 hours ago",
+      "sha256": "d0ae42fa90ef24ca8ebe30072d255428eabbcdd5918ac79828e471ec9c8435dd",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-en-light.webp",
+      "size": [
+        664,
+        610
+      ],
+      "text": "NetMap\n\nFixture data\n\n3\nDevices\n1\nOnline\n1\nOffline\n1\nUnhealthy\n1\nPaused\n1.8 ms\nLatency\nDevices\nDemo router\nIP address: 192.0.2.10 · Type: router · Site: Demo site · Group: Infrastructure · Health: Healthy · Expected state: Online · Latency (24h average): 1.8 ms · Uptime (24h): 100% · Uptime (7d): 99.8% · Last check: 1/1/2027, 8:00:00 AM · Recent measurements: 1.1 ms / 2 ms / – / 1.8 ms\nOnline\nDemo server\nIP address: 192.0.2.20 · Health: Warning · Expected state: Online · Uptime (24h): 95% · Uptime (7d): 99% · Last check: 1/1/2027, 8:00:00 AM · Down since: 1/1/2027, 8:00:00 AM\nOffline\nDemo workstation\nIP address: 192.0.2.30\nPaused",
+      "sha256": "6186d56aeb5d3f6971ba93c250d32f9753f24a380be319c3f5f244e0609f90c8",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-en-light.webp",
+      "size": [
+        664,
+        562
+      ],
+      "text": "NextDNS\n\nFixture data\n\n14,780\nDefault resolution\n2,310\nBlocked\n510\nExplicitly allowed\nDNS status (24h)\nDefault resolution\n14,780\nBlocked\n2,310\nExplicitly allowed\n510\nDNS protocols (24h)\nDNS-over-HTTPS\n16,000\nUDP\n1,600\nDNS record types (24h)\nA\n12,600\nAAAA\n5,000\nDNS encryption (24h)\nEncrypted\n16,000\nUnencrypted\n1,600\nDNSSEC validation (24h)\nValidated\n11,000\nUnsigned\n6,600",
+      "sha256": "ff79e9550c8f9afce86ddc5659fddf9dcdf1040959c8ff056d63d41f3c7caeb9",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-en-light.webp",
+      "size": [
+        664,
+        449
+      ],
+      "text": "NetAlertX\n\nFixture data\n\n34\nTotal\n28\nConnected\n2\nNew Devices\n1\nDown Alerts\nDiscovery totals\nDevices\n34\nConnected\n28\nFavorites\n4\nNew devices\n2\nDown alerts\n1\nArchived\n0\nDown devices (REST)\nDevice 1\nFavorite\nNew devices (REST)\nDevice 1\n—\nDevice 2\n—",
+      "sha256": "12c965beea6930af1c87c266dcc135741d2f51beff0f436948eea51a44c329fe",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-en-light.webp",
+      "size": [
+        664,
+        284
+      ],
+      "text": "Pangolin\n\nFixture data\n\n2 / 2\nSites\n2 / 2\nResources\n2 / 3\nTargets\n310 MB\nTraffic\nSites (returned page)\nSite 1\nnewt · Online · 240 MB\nSite 2\nwireguard · Online · 70 MB\nResources (returned page)\nResource 1\nHTTP · Healthy · Enabled · Targets: 1\nResource 2\nTCP · Enabled · Targets: 2",
+      "sha256": "29e5fbf670073fc22a7ea73d793ff5e448f34e1c283c2e1b751aa65f8881d6bd",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-en-light.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nFixture data\n\nDemo artist - Sample track — Demo album\nLibrary overview\nLibraries\n2\nActive streams\n1\nScanner status\nScanner status\nIdle\nFiles scanned\n24,510\nFolders scanned\n1,820\nShow newest albums\nDemo collection\nDemo artist\nTracks\n10\nDuration\n43m\nSample album\nExample artist\nTracks\n8\nDuration\n35m",
+      "sha256": "29bf4bd969a3ca090439e07bd1e43831b2a94c460802d9f298d9a44bb02c0218",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OctoPrint\n\nFixture data\n\nPrinting\nStatus\n210.3 °C\nTool temp\n60.2 °C\nBed temp\n37.40%\nCompletion\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nTool temp\n210.3°C\n208.4°C – 210.3°C\n8:00:00 AM – 8:01:00 AM\nBed temp\n60.2°C\n59.7°C – 60.2°C\n8:00:00 AM – 8:01:00 AM\nCompletion\n37.4%\n34.1% – 37.4%\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "26c0f9e34927130bcabeb6a1fc8f6ac90942102e4c251d26a371113f44559e78",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-en-light.webp",
+      "size": [
+        664,
+        442
+      ],
+      "text": "Paperless-ngx\n\nFixture data\n\n4\nInbox\n226\nTotal\nAggregate details\n14\nTags\n5\nDocument types\n176\nPDF documents\n42\nImage documents\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nInbox\n4\n4 – 8\n8:00:00 AM – 8:01:00 AM\nTotal\n226\n220 – 226\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "655e745dc35eabbc185d20216197f4bc14c7a3fbe1878aa8063d32242e46cd39",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OPNSense\n\nFixture data\n\n11%\nCPU Load\n680M\nActive Memory\n1.7 GB\nWAN sent (total)\n5.1 GB\nWAN received (total)\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nCPU Load\n10.7%\n5.9% – 18%\n8:00:00 AM – 8:01:00 AM\nWAN sent (total)\n1.7 GB\n1.5 GB – 1.7 GB\n8:00:00 AM – 8:01:00 AM\nWAN received (total)\n5.1 GB\n4.2 GB – 5.1 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "93ec56cf2bf38fcd4c5b53665e578be4540afcb850c1918be293763c4b6948f5",
+      "icon": "opnsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "MySpeed\n\nFixture data\n\n704.00 Mbit/s\nDownload\n112.00 Mbit/s\nUpload\n10.8 ms\nPing\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nDownload\n704.00 Mbit/s\n580.00 Mbit/s – 704.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nUpload\n112.00 Mbit/s\n95.00 Mbit/s – 112.00 Mbit/s\n8:00:00 AM – 8:01:00 AM\nPing\n10.8 ms\n10.8 ms – 13.2 ms\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "3f12cc306500c1d6af5a2ca155c27ba9d785494729b83f64e75c81ea8d185f68",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "OpenMediaVault\n\nFixture data\n\n9\nRunning\n1\nStopped\n10\nTotal\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRunning\n9\n7 – 9\n8:00:00 AM – 8:01:00 AM\nStopped\n1\n1 – 3\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "d3c596ca1ef337747307ef44ebacc034f3a89249fc369f0692c1f215b6d801dd",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Omada\n\nFixture data\n\n4\nConnected APs\n28\nActive devices\n0\nAlerts\n1\nConnected gateways\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nActive devices\n28\n24 – 31\n8:00:00 AM – 8:01:00 AM\nAlerts\n0\n0 – 2\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e290bd599efeb9a2efea209c0e31de0cc61367653b4c0f749d152350fa2ca86d",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "NZBget\n\nFixture data\n\n10 MB/s\nRate\n2.2 GB\nRemaining\n3.57 GB\nDownloaded\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRate\n10.49 MB/s\n6.29 MB/s – 10.49 MB/s\n8:00:00 AM – 8:01:00 AM\nRemaining\n2.2 GB\n2.2 GB – 2.52 GB\n8:00:00 AM – 8:01:00 AM\nDownloaded\n3.57 GB\n3.25 GB – 3.57 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "36146c0967361b3495d895b84ba2554435436d72c31ec3849df5ca7f6887d2d8",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ombi\n\nFixture data\n\n6\nPending\n18\nApproved\n95\nAvailable\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPending\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM\nApproved\n18\n14 – 18\n8:00:00 AM – 8:01:00 AM\nAvailable\n95\n92 – 95\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "898fc4f59b56425fce72f591fd23a47fb6ad208628bbdccf352eec981ef7f923",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-en-light.webp",
+      "size": [
+        664,
+        368
+      ],
+      "text": "Nintendo Switch\n\nFixture data\n\nP\nPlayerOne\nPlays Star Garden\n12 h\nTime in this game\n12/20/2026\nFirst played\n22 hours ago\nStarted\nRecently played\nDeep Rally\n1 h\nFriends\nA\nAda\nOnline",
+      "sha256": "7eba095a775ec3827f7952c4a475a7e428df6b83a893fbfc17e55d9187737b55",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    },
+    {
+      "file": "npm-pl-dark.webp",
+      "size": [
+        664,
+        280
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem\nHosty proxy / routery HTTP\nHost 1\nWłączony · Online · TLS\nHost 2\nWyłączony · Offline · Bez TLS\nCertyfikaty według terminu ważności\nCertyfikat 1\nWygasa: 1.02.2027, 00:00\nCertyfikat 2\nWygasa: 4.03.2027, 00:00",
+      "sha256": "baf2ca14ccba4739d764c66eccf07272ed3245a96f8c467cefa783e243860ced",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-pl-dark.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nLinux · 0.14.0 · Ostatnio widziany: 1.01.2027, 08:00\nOnline\nUrządzenie 2\nWindows · 0.14.0 · Ostatnio widziany: 1.01.2027, 09:00\nOffline · Logowanie wygasło",
+      "sha256": "4420841bd93ccae0d3607b55925f46aa53a9503535f202bd94268d62e52b9206",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-pl-dark.webp",
+      "size": [
+        664,
+        348
+      ],
+      "text": "OpenDTU\n\nDane testowe\n\n2410Wh\nDzisiaj\n33%\nMoc %\n530W\nZasilanie\n1600W\nLimit\nFalowniki\nFalownik 1\nMoc oddawana: 530 W · Energia dzisiaj: 2410 Wh · Energia łącznie: 128 kWh · Temperatura: 36,2 °C · Sprawność: 93% · Limit mocy: 800 W · Wiek odczytu: 12s\nProdukcja\nFalownik 2\nLimit mocy: 800 W · Wiek odczytu: 2g\nNiedostępny",
+      "sha256": "cbadc4a68976e5ceb420d43f01ad5ff80e67d857556d7a0794929f99d1a677ec",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-pl-dark.webp",
+      "size": [
+        664,
+        784
+      ],
+      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nKorzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.\n\nObciążenie UPS\n24 %\n24 – 24 %\n08:00:00 – 08:01:00\nMoc oddawana\n145 W\n145 – 145 W\n08:00:00 – 08:01:00",
+      "sha256": "90840ca9c5554dd5070cd237b9e1037ecc213c5a57bfc8a292831ecc950d5f48",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-pl-dark.webp",
+      "size": [
+        664,
+        674
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)\nWykorzystanie procesora\n%\nProcesy użytkownika\n17 %\nProcesy systemowe\n5,4 %\n3 – 17 %\n1.01.2027, 08:00:00 – 1.01.2027, 09:00:00\n●\nProcesy użytkownika\n●\nProcesy systemowe\nWykorzystanie pamięci RAM\nMiB\nZajęte\n7808 MiB\nWolne\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nMB/s\nRuch przychodzący (RX)\n21 MB/s\nRuch wychodzący (TX)\n8,5 MB/s\n8 – 27,5 MB/s\n1.01.2027, 08:00:00 – 1.01.2027, 09:00:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)",
+      "sha256": "5ceb33252960f356a18f37d4a0be178a56cc984caff4e6d107c0356a053ef341",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-pl-dark.webp",
+      "size": [
+        664,
+        369
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji\nNajbliższe wydarzenia\nDemo team meeting\n1 sty\nDemo review\ndzisiaj · 13:00\n2 sty\nOstatnie zmiany w plikach\nDemo notes.md\n1 dzień temu\nDemo report.pdf\n23 godziny temu",
+      "sha256": "70d35ec20bd59dbe436db39bf10721766d526bbebf16bc4e39f7e70c014453a6",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-pl-dark.webp",
+      "size": [
+        664,
+        643
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie\nUrządzenia\nDemo router\nAdres IP: 192.0.2.10 · Typ: router · Lokalizacja: Demo site · Grupa: Infrastructure · Kondycja: Prawidłowy · Oczekiwany stan: Dostępny · Opóźnienie (średnia 24h): 1,8 ms · Dostępność (24h): 100% · Dostępność (7 dni): 99,8% · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 1,1 ms / 2 ms / – / 1,8 ms\nDostępny\nDemo server\nAdres IP: 192.0.2.20 · Kondycja: Ostrzeżenie · Oczekiwany stan: Dostępny · Dostępność (24h): 95% · Dostępność (7 dni): 99% · Ostatni pomiar: 1.01.2027, 08:00:00 · Niedostępny od: 1.01.2027, 08:00:00\nNiedostępny\nDemo workstation\nAdres IP: 192.0.2.30\nWstrzymany",
+      "sha256": "f39b4ab3b1749ea4666bbd88e82ed63cfa6e422328166fede76ec0a93d2a6729",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-pl-dark.webp",
+      "size": [
+        664,
+        562
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDomyślne rozwiązywanie\n2310\nZablokowane\n510\nJawnie dozwolone\nStatus DNS (24 h)\nDomyślne rozwiązywanie\n14 780\nZablokowane\n2310\nJawnie dozwolone\n510\nProtokoły DNS (24 h)\nDNS-over-HTTPS\n16 000\nUDP\n1600\nTypy rekordów DNS (24 h)\nA\n12 600\nAAAA\n5000\nSzyfrowanie DNS (24 h)\nSzyfrowane\n16 000\nNieszyfrowane\n1600\nWeryfikacja DNSSEC (24 h)\nZweryfikowane\n11 000\nNiepodpisane\n6600",
+      "sha256": "f95dcb75a6823af04674c4f8d54bdd231a7a15889739470a59da9cef0ed3aa5b",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-pl-dark.webp",
+      "size": [
+        664,
+        449
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRazem\n28\nPołączono\n2\nNowe urządzenia\n1\nAlerty niedostępności\nLiczniki wykrywania\nUrządzenia\n34\nPołączone\n28\nUlubione\n4\nNowe urządzenia\n2\nAlerty niedostępności\n1\nZarchiwizowane\n0\nNiedostępne urządzenia (REST)\nUrządzenie 1\nUlubione\nNowe urządzenia (REST)\nUrządzenie 1\n—\nUrządzenie 2\n—",
+      "sha256": "fcf6ed04f1849fb7566bcf03caf28b21250ae2dc1744431a346f0b234391fd4e",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-pl-dark.webp",
+      "size": [
+        664,
+        284
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nStrony\n2 / 2\nZasoby\n2 / 3\nCele\n310 MB\nRuch\nLokalizacje (strona wyników)\nLokalizacja 1\nnewt · Online · 240 MB\nLokalizacja 2\nwireguard · Online · 70 MB\nZasoby (strona wyników)\nZasób 1\nHTTP · Sprawny · Włączony · Cele: 1\nZasób 2\nTCP · Włączony · Cele: 2",
+      "sha256": "b9b4f90257ef02c41d4178152a9ffe582a7f9d5feeaff6498bc8ea1379b649fa",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-pl-dark.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album\nPrzegląd biblioteki\nBiblioteki\n2\nAktywne transmisje\n1\nStan skanera\nStan skanera\nBezczynny\nPrzeskanowane pliki\n24 510\nPrzeskanowane foldery\n1820\nPokaż najnowsze albumy\nDemo collection\nDemo artist\nUtwory\n10\nCzas trwania\n43m\nSample album\nExample artist\nUtwory\n8\nCzas trwania\n35m",
+      "sha256": "9a5dbea16b94b2ef824b4f1b7f3dc57eeb3f463860230bd4005bfa555df29ebb",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OctoPrint\n\nDane testowe\n\nPrinting\nStatus\n210.3 °C\nTemperatura narzędzia\n60.2 °C\nTemp. łóżka\n37.40%\nUkończono\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nTemperatura narzędzia\n210,3°C\n208,4°C – 210,3°C\n08:00:00 – 08:01:00\nTemp. łóżka\n60,2°C\n59,7°C – 60,2°C\n08:00:00 – 08:01:00\nUkończono\n37,4%\n34,1% – 37,4%\n08:00:00 – 08:01:00",
+      "sha256": "dc15364d293994c10e53c4b575b090bed668a3e5c7d7745f047d658111dff7c4",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-pl-dark.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Paperless-ngx\n\nDane testowe\n\n4\nSkrzynka odbiorcza\n226\nRazem\nSzczegóły zbiorcze\n14\nTagi\n5\nTypy dokumentów\n176\nDokumenty PDF\n42\nDokumenty graficzne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSkrzynka odbiorcza\n4\n4 – 8\n08:00:00 – 08:01:00\nRazem\n226\n220 – 226\n08:00:00 – 08:01:00",
+      "sha256": "0571f614a32dee5edecf9656f10baf510065333269752c7654988275c3c9a95b",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OPNSense\n\nDane testowe\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n10,7%\n5,9% – 18%\n08:00:00 – 08:01:00\nWAN wysłane (suma)\n1,7 GB\n1,5 GB – 1,7 GB\n08:00:00 – 08:01:00\nWAN odebrane (suma)\n5,1 GB\n4,2 GB – 5,1 GB\n08:00:00 – 08:01:00",
+      "sha256": "1b2d3b119488a8c0be1c40fb1b42fba6b013a1bfd437c98dcd7db1fb23b9f2a1",
+      "icon": "opnsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n704,00 Mbit/s\n580,00 Mbit/s – 704,00 Mbit/s\n08:00:00 – 08:01:00\nWysyłanie\n112,00 Mbit/s\n95,00 Mbit/s – 112,00 Mbit/s\n08:00:00 – 08:01:00\nPing\n10,8 ms\n10,8 ms – 13,2 ms\n08:00:00 – 08:01:00",
+      "sha256": "b8537b61f4ea5c4ebbed4d72f4323a75ace262a627684cc388aa06254e79efdd",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "OpenMediaVault\n\nDane testowe\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziałające\n9\n7 – 9\n08:00:00 – 08:01:00\nZatrzymane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "7c519ee1989f0322468aeea29c9c803a3d702cac83c5108d46ad2869307801ce",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-pl-dark.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Omada\n\nDane testowe\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne urządzenia\n28\n24 – 31\n08:00:00 – 08:01:00\nAlarmy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "dfb361d2e4296f495aed22039dc5a9615674cf7d62e5b4a08c29afa319292626",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "NZBget\n\nDane testowe\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n10,49 MB/s\n6,29 MB/s – 10,49 MB/s\n08:00:00 – 08:01:00\nPozostało\n2,2 GB\n2,2 GB – 2,52 GB\n08:00:00 – 08:01:00\nPobrano\n3,57 GB\n3,25 GB – 3,57 GB\n08:00:00 – 08:01:00",
+      "sha256": "d2b41dd73f7fa40d7633d5b7ead828bf2451dcd38d1b2e82f85126d979fe21c0",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ombi\n\nDane testowe\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nOczekiwane\n6\n6 – 8\n08:00:00 – 08:01:00\nZaakceptowane\n18\n14 – 18\n08:00:00 – 08:01:00\nDostępne\n95\n92 – 95\n08:00:00 – 08:01:00",
+      "sha256": "59dcb4eac68947042367e5f97b3b002925774532b920ee4334937167335d1171",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-pl-dark.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "Nintendo Switch\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 godz.\nCzas w tej grze\n20.12.2026\nPierwszy raz\n22 godziny temu\nPoczątek gry\nOstatnio grane\nDeep Rally\n1 godz.\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "9e7eb2fced7b8878e75785964169e2a5748041d254076929218298e3f80e95ae",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    },
+    {
+      "file": "npm-pl-light.webp",
+      "size": [
+        664,
+        280
+      ],
+      "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem\nHosty proxy / routery HTTP\nHost 1\nWłączony · Online · TLS\nHost 2\nWyłączony · Offline · Bez TLS\nCertyfikaty według terminu ważności\nCertyfikat 1\nWygasa: 1.02.2027, 00:00\nCertyfikat 2\nWygasa: 4.03.2027, 00:00",
+      "sha256": "a1ca7fd17987889a4447d7e11c74f9642060ffcb393a919c98e55893fe13089e",
+      "icon": "nginx-proxy-manager",
+      "extendedSupported": true
+    },
+    {
+      "file": "netbird-pl-light.webp",
+      "size": [
+        664,
+        356
+      ],
+      "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nLinux · 0.14.0 · Ostatnio widziany: 1.01.2027, 08:00\nOnline\nUrządzenie 2\nWindows · 0.14.0 · Ostatnio widziany: 1.01.2027, 09:00\nOffline · Logowanie wygasło",
+      "sha256": "ae5ed4ca52998465ec1e8372d948443b5b8c82ed2741576d213b48d74c1efe7b",
+      "icon": "netbird",
+      "extendedSupported": true
+    },
+    {
+      "file": "opendtu-pl-light.webp",
+      "size": [
+        664,
+        348
+      ],
+      "text": "OpenDTU\n\nDane testowe\n\n2410Wh\nDzisiaj\n33%\nMoc %\n530W\nZasilanie\n1600W\nLimit\nFalowniki\nFalownik 1\nMoc oddawana: 530 W · Energia dzisiaj: 2410 Wh · Energia łącznie: 128 kWh · Temperatura: 36,2 °C · Sprawność: 93% · Limit mocy: 800 W · Wiek odczytu: 12s\nProdukcja\nFalownik 2\nLimit mocy: 800 W · Wiek odczytu: 2g\nNiedostępny",
+      "sha256": "fe816533e22df67286e9ab3671487252f715423b07e5599b529969fef3784324",
+      "icon": "solar-power",
+      "extendedSupported": true
+    },
+    {
+      "file": "peanut-pl-light.webp",
+      "size": [
+        664,
+        784
+      ],
+      "text": "PeaNUT\n\nDane testowe\n\n231,2 V\nNapięcie wejściowe\n230,1 V\nNapięcie wyjściowe\n24 %\nObciążenie UPS\n145 W\nMoc oddawana\nSzczegóły UPS\nAkumulator\nNaładowanie baterii\n100 %\nSzacowany czas pracy\n26 min\nNapięcie baterii\n13,4 V\nUPS i moc\nStan UPS\nDostępny\nWejście\nCzęstotliwość wejściowa\n50,1 Hz\nWyjście\nCzęstotliwość wyjściowa\n50 Hz\nUrządzenie\nModel\nDemo UPS\nWykresy UPS na żywo\n\nKorzysta z globalnych ustawień wykresów. Rzeczywiste odczyty podczas otwarcia widoku; wcześniejsza historia jest niedostępna.\n\nObciążenie UPS\n24 %\n24 – 24 %\n08:00:00 – 08:01:00\nMoc oddawana\n145 W\n145 – 145 W\n08:00:00 – 08:01:00",
+      "sha256": "a8041963f9647f277bc0d94e65611d9d9b7d6f683955852ad781ee1b481cd549",
+      "icon": "peanut",
+      "extendedSupported": true
+    },
+    {
+      "file": "netdata-pl-light.webp",
+      "size": [
+        664,
+        674
+      ],
+      "text": "Netdata\n\nDane testowe\n\n2\nOstrzeżenia\n1\nKrytyczny\n22,4%\nCPU (lokalny)\n48,8%\nRAM (lokalny)\n21 MB/s\nPobieranie (RX)\n8,5 MB/s\nWysyłanie (TX)\nWykorzystanie procesora\n%\nProcesy użytkownika\n17 %\nProcesy systemowe\n5,4 %\n3 – 17 %\n1.01.2027, 08:00:00 – 1.01.2027, 09:00:00\n●\nProcesy użytkownika\n●\nProcesy systemowe\nWykorzystanie pamięci RAM\nMiB\nZajęte\n7808 MiB\nWolne\n8192 MiB\nAktualna łączna prędkość ruchu sieciowego (RX/TX)\nMB/s\nRuch przychodzący (RX)\n21 MB/s\nRuch wychodzący (TX)\n8,5 MB/s\n8 – 27,5 MB/s\n1.01.2027, 08:00:00 – 1.01.2027, 09:00:00\n●\nRuch przychodzący (RX)\n●\nRuch wychodzący (TX)",
+      "sha256": "4eff1253c8f877c80afa6520bab3d6399c49af302148bdfba1d90e54255952a0",
+      "icon": "netdata",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextcloud-pl-light.webp",
+      "size": [
+        664,
+        369
+      ],
+      "text": "Nextcloud\n\nDane testowe\n\n391,2 GiB\nWolna przestrzeń\n4\nAktywni użytkownicy\n18 420\nPliki\n12\nUdostępnione elementy\n6\nUżytkownicy\n2\nAktywni teraz\n5\nLinki publiczne\n0\nLinki bez hasła\n305,2 MiB\nRozmiar bazy\n33.0.2 → 33.0.3\nWersja Nextcloud\n3\nAktualizacje aplikacji\nNajbliższe wydarzenia\nDemo team meeting\n1 sty\nDemo review\ndzisiaj · 13:00\n2 sty\nOstatnie zmiany w plikach\nDemo notes.md\n1 dzień temu\nDemo report.pdf\n23 godziny temu",
+      "sha256": "36ef8da4dc2c083008bc7fe03505aa5681ba8850a3ec281367311aeb28f4b916",
+      "icon": "nextcloud",
+      "extendedSupported": true
+    },
+    {
+      "file": "netmap-pl-light.webp",
+      "size": [
+        664,
+        643
+      ],
+      "text": "NetMap\n\nDane testowe\n\n3\nUrządzenia\n1\nAktywne\n1\nNieaktywne\n1\nZ problemem\n1\nWstrzymane\n1,8 ms\nOpóźnienie\nUrządzenia\nDemo router\nAdres IP: 192.0.2.10 · Typ: router · Lokalizacja: Demo site · Grupa: Infrastructure · Kondycja: Prawidłowy · Oczekiwany stan: Dostępny · Opóźnienie (średnia 24h): 1,8 ms · Dostępność (24h): 100% · Dostępność (7 dni): 99,8% · Ostatni pomiar: 1.01.2027, 08:00:00 · Ostatnie pomiary: 1,1 ms / 2 ms / – / 1,8 ms\nDostępny\nDemo server\nAdres IP: 192.0.2.20 · Kondycja: Ostrzeżenie · Oczekiwany stan: Dostępny · Dostępność (24h): 95% · Dostępność (7 dni): 99% · Ostatni pomiar: 1.01.2027, 08:00:00 · Niedostępny od: 1.01.2027, 08:00:00\nNiedostępny\nDemo workstation\nAdres IP: 192.0.2.30\nWstrzymany",
+      "sha256": "0dede2b356e24a366b16e70cdc14ee59c9171cf79fdd2ebdbfb02b4bff262a95",
+      "icon": "netmap",
+      "extendedSupported": true
+    },
+    {
+      "file": "nextdns-pl-light.webp",
+      "size": [
+        664,
+        562
+      ],
+      "text": "NextDNS\n\nDane testowe\n\n14 780\nDomyślne rozwiązywanie\n2310\nZablokowane\n510\nJawnie dozwolone\nStatus DNS (24 h)\nDomyślne rozwiązywanie\n14 780\nZablokowane\n2310\nJawnie dozwolone\n510\nProtokoły DNS (24 h)\nDNS-over-HTTPS\n16 000\nUDP\n1600\nTypy rekordów DNS (24 h)\nA\n12 600\nAAAA\n5000\nSzyfrowanie DNS (24 h)\nSzyfrowane\n16 000\nNieszyfrowane\n1600\nWeryfikacja DNSSEC (24 h)\nZweryfikowane\n11 000\nNiepodpisane\n6600",
+      "sha256": "ee9241a4bc612cee3c0baad0b981bee7fbcd77db61eaa3a171a361dd0638a647",
+      "icon": "nextdns",
+      "extendedSupported": true
+    },
+    {
+      "file": "netalertx-pl-light.webp",
+      "size": [
+        664,
+        449
+      ],
+      "text": "NetAlertX\n\nDane testowe\n\n34\nRazem\n28\nPołączono\n2\nNowe urządzenia\n1\nAlerty niedostępności\nLiczniki wykrywania\nUrządzenia\n34\nPołączone\n28\nUlubione\n4\nNowe urządzenia\n2\nAlerty niedostępności\n1\nZarchiwizowane\n0\nNiedostępne urządzenia (REST)\nUrządzenie 1\nUlubione\nNowe urządzenia (REST)\nUrządzenie 1\n—\nUrządzenie 2\n—",
+      "sha256": "863e4d1eaf69acb2a313316568f11b8e975fc05cf113e5e58fccec717068d6ed",
+      "icon": "netalertx",
+      "extendedSupported": true
+    },
+    {
+      "file": "pangolin-pl-light.webp",
+      "size": [
+        664,
+        284
+      ],
+      "text": "Pangolin\n\nDane testowe\n\n2 / 2\nStrony\n2 / 2\nZasoby\n2 / 3\nCele\n310 MB\nRuch\nLokalizacje (strona wyników)\nLokalizacja 1\nnewt · Online · 240 MB\nLokalizacja 2\nwireguard · Online · 70 MB\nZasoby (strona wyników)\nZasób 1\nHTTP · Sprawny · Włączony · Cele: 1\nZasób 2\nTCP · Włączony · Cele: 2",
+      "sha256": "20426aed3652036285a4cd329026685f3e0f3bb45933d84ddba11a03445b4ed3",
+      "icon": "pangolin",
+      "extendedSupported": true
+    },
+    {
+      "file": "navidrome-pl-light.webp",
+      "size": [
+        664,
+        420
+      ],
+      "text": "Navidrome\n\nDane testowe\n\nDemo artist - Sample track — Demo album\nPrzegląd biblioteki\nBiblioteki\n2\nAktywne transmisje\n1\nStan skanera\nStan skanera\nBezczynny\nPrzeskanowane pliki\n24 510\nPrzeskanowane foldery\n1820\nPokaż najnowsze albumy\nDemo collection\nDemo artist\nUtwory\n10\nCzas trwania\n43m\nSample album\nExample artist\nUtwory\n8\nCzas trwania\n35m",
+      "sha256": "f242554cd86d41f564fa9084e886bfeff8d12982b904cabbb5d70374fdfae63e",
+      "icon": "navidrome",
+      "extendedSupported": true
+    },
+    {
+      "file": "octoprint-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OctoPrint\n\nDane testowe\n\nPrinting\nStatus\n210.3 °C\nTemperatura narzędzia\n60.2 °C\nTemp. łóżka\n37.40%\nUkończono\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nTemperatura narzędzia\n210,3°C\n208,4°C – 210,3°C\n08:00:00 – 08:01:00\nTemp. łóżka\n60,2°C\n59,7°C – 60,2°C\n08:00:00 – 08:01:00\nUkończono\n37,4%\n34,1% – 37,4%\n08:00:00 – 08:01:00",
+      "sha256": "97c492121f82d48ca562cbc10d244c0a3149b35d244082f71f80dc4f5c563850",
+      "icon": "octoprint",
+      "extendedSupported": true
+    },
+    {
+      "file": "paperlessngx-pl-light.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Paperless-ngx\n\nDane testowe\n\n4\nSkrzynka odbiorcza\n226\nRazem\nSzczegóły zbiorcze\n14\nTagi\n5\nTypy dokumentów\n176\nDokumenty PDF\n42\nDokumenty graficzne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSkrzynka odbiorcza\n4\n4 – 8\n08:00:00 – 08:01:00\nRazem\n226\n220 – 226\n08:00:00 – 08:01:00",
+      "sha256": "f32a646f245a82cedecd6925887585b934e37924fdf919f071d91ef20c1bc7df",
+      "icon": "paperless-ngx",
+      "extendedSupported": true
+    },
+    {
+      "file": "opnsense-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "OPNSense\n\nDane testowe\n\n11%\nProcesor\n680M\nPamięć rzeczywista\n1,7 GB\nWAN wysłane (suma)\n5,1 GB\nWAN odebrane (suma)\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nProcesor\n10,7%\n5,9% – 18%\n08:00:00 – 08:01:00\nWAN wysłane (suma)\n1,7 GB\n1,5 GB – 1,7 GB\n08:00:00 – 08:01:00\nWAN odebrane (suma)\n5,1 GB\n4,2 GB – 5,1 GB\n08:00:00 – 08:01:00",
+      "sha256": "c73c5ff4bb19ba79f1aea12fa43e09d4a5c065a387b1a8a1e1205c141fad05ec",
+      "icon": "opnsense",
+      "extendedSupported": true
+    },
+    {
+      "file": "myspeed-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "MySpeed\n\nDane testowe\n\n704,00 Mbit/s\nPobieranie\n112,00 Mbit/s\nWysyłanie\n10,8 ms\nPing\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPobieranie\n704,00 Mbit/s\n580,00 Mbit/s – 704,00 Mbit/s\n08:00:00 – 08:01:00\nWysyłanie\n112,00 Mbit/s\n95,00 Mbit/s – 112,00 Mbit/s\n08:00:00 – 08:01:00\nPing\n10,8 ms\n10,8 ms – 13,2 ms\n08:00:00 – 08:01:00",
+      "sha256": "860a147ec0f035bb46f7593d590d344ad890892b7b1503036349f12ae477c794",
+      "icon": "myspeed",
+      "extendedSupported": true
+    },
+    {
+      "file": "openmediavault-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "OpenMediaVault\n\nDane testowe\n\n9\nDziałające\n1\nZatrzymane\n10\nRazem\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nDziałające\n9\n7 – 9\n08:00:00 – 08:01:00\nZatrzymane\n1\n1 – 3\n08:00:00 – 08:01:00",
+      "sha256": "5cb586a3c8f09bf8d888bb7292bd388893e6153dcc86253a8a2d8b7e34eac4bd",
+      "icon": "openmediavault",
+      "extendedSupported": true
+    },
+    {
+      "file": "omada-pl-light.webp",
+      "size": [
+        664,
+        366
+      ],
+      "text": "Omada\n\nDane testowe\n\n4\nPołączone punkty dostępowe\n28\nAktywne urządzenia\n0\nAlarmy\n1\nPołączone bramy\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nAktywne urządzenia\n28\n24 – 31\n08:00:00 – 08:01:00\nAlarmy\n0\n0 – 2\n08:00:00 – 08:01:00",
+      "sha256": "0b700ca932228829112185871b4cf5511188d919aa2d4bea3e9d8873a7e1ecb5",
+      "icon": "omada",
+      "extendedSupported": true
+    },
+    {
+      "file": "nzbget-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "NZBget\n\nDane testowe\n\n10 MB/s\nSzybkość\n2,2 GB\nPozostało\n3,57 GB\nPobrano\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSzybkość\n10,49 MB/s\n6,29 MB/s – 10,49 MB/s\n08:00:00 – 08:01:00\nPozostało\n2,2 GB\n2,2 GB – 2,52 GB\n08:00:00 – 08:01:00\nPobrano\n3,57 GB\n3,25 GB – 3,57 GB\n08:00:00 – 08:01:00",
+      "sha256": "75497fe72a292d03c4ac89996fe74398e313265e5ebfa615983781647d5fc8d4",
+      "icon": "nzbget",
+      "extendedSupported": true
+    },
+    {
+      "file": "ombi-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Ombi\n\nDane testowe\n\n6\nOczekiwane\n18\nZaakceptowane\n95\nDostępne\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nOczekiwane\n6\n6 – 8\n08:00:00 – 08:01:00\nZaakceptowane\n18\n14 – 18\n08:00:00 – 08:01:00\nDostępne\n95\n92 – 95\n08:00:00 – 08:01:00",
+      "sha256": "1d5cc23c878783312fb66971c028ed3f03b81500dcd2cd62eef6610e2a39f989",
+      "icon": "ombi",
+      "extendedSupported": true
+    },
+    {
+      "file": "nintendo-pl-light.webp",
+      "size": [
+        664,
+        367
+      ],
+      "text": "Nintendo Switch\n\nDane testowe\n\nP\nPlayerOne\nGra w Star Garden\n12 godz.\nCzas w tej grze\n20.12.2026\nPierwszy raz\n22 godziny temu\nPoczątek gry\nOstatnio grane\nDeep Rally\n1 godz.\nZnajomi\nA\nAda\nDostępny",
+      "sha256": "89daebf0f8b94fae10aadfe874c1b368d6371db7f2839c7347ea1dc1f829bf13",
+      "icon": "nintendo-switch",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "MySpeed",
+      "info"
+    ],
+    [
+      "NZBget",
+      "status"
+    ],
+    [
+      "Navidrome",
+      "extended"
+    ],
+    [
+      "Navidrome",
+      "getNowPlaying"
+    ],
+    [
+      "NetAlertX",
+      "datav2"
+    ],
+    [
+      "NetAlertX",
+      "extended"
+    ],
+    [
+      "NetBird",
+      "extended"
+    ],
+    [
+      "NetBird",
+      "peers"
+    ],
+    [
+      "NetBird",
+      "users"
+    ],
+    [
+      "NetMap",
+      "devices"
+    ],
+    [
+      "NetMap",
+      "summary"
+    ],
+    [
+      "Netdata",
+      "info"
+    ],
+    [
+      "Netdata",
+      "series/@local/system.cpu"
+    ],
+    [
+      "Netdata",
+      "series/@local/system.net"
+    ],
+    [
+      "Netdata",
+      "series/@local/system.ram"
+    ],
+    [
+      "Netdata",
+      "summary"
+    ],
+    [
+      "NextDNS",
+      "analytics/status"
+    ],
+    [
+      "NextDNS",
+      "extended"
+    ],
+    [
+      "Nextcloud",
+      "extended"
+    ],
+    [
+      "Nextcloud",
+      "serverinfo"
+    ],
+    [
+      "Nextcloud",
+      "updates"
+    ],
+    [
+      "Nginx Proxy Manager",
+      "extended"
+    ],
+    [
+      "Nginx Proxy Manager",
+      "hosts"
+    ],
+    [
+      "Nintendo Switch",
+      "summary"
+    ],
+    [
+      "OPNSense",
+      "activity"
+    ],
+    [
+      "OPNSense",
+      "interface"
+    ],
+    [
+      "OctoPrint",
+      "job_stats"
+    ],
+    [
+      "OctoPrint",
+      "printer_stats"
+    ],
+    [
+      "Omada",
+      "info"
+    ],
+    [
+      "Ombi",
+      "Request/count"
+    ],
+    [
+      "OpenDTU",
+      ""
+    ],
+    [
+      "OpenDTU",
+      "extended"
+    ],
+    [
+      "OpenMediaVault",
+      ""
+    ],
+    [
+      "Pangolin",
+      "extended"
+    ],
+    [
+      "Pangolin",
+      "resources"
+    ],
+    [
+      "Pangolin",
+      "sites"
+    ],
+    [
+      "Paperless-ngx",
+      "statistics"
+    ],
+    [
+      "PeaNUT",
+      "devices"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}

@@ -1,0 +1,1055 @@
+{
+  "captures": [
+    {
+      "file": "komga-en-dark.webp",
+      "size": [
+        664,
+        538
+      ],
+      "text": "Komga\n\nFixture data\n\n3\nLibraries\n75\nSeries\n429\nBooks\nLibrary overview\nLibraries\n3\nUnavailable libraries\n1\nShow library names\nLibrary A\nLibrary B\nShow recently added series\nSample series A\nBooks\n8\nShow recently added books\nSample book B\nPages\n240\nSize\n50 MB",
+      "sha256": "ca3470878c8c47d68512768ab6c3cf4b04c709509a85a083a0529303d73938d8",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-en-dark.webp",
+      "size": [
+        664,
+        653
+      ],
+      "text": "Komodo\n\nFixture data\n\n2 / 3\nServers\n5 / 6\nStacks\n12 / 14\nContainers\nServers\nTotal\n3\nHealthy\n2\nUnhealthy\n1\nStacks\nTotal\n6\nRunning\n5\nDown\n1\nContainers\nTotal\n14\nRunning\n12\nStopped\n2\nServer list\nServer 1\nHealthy\nServer 2\nDown\nStack list\nStack 1\nRunning\nStack 2\nDown",
+      "sha256": "07b7f39a91efac2cf504fb68572095306332b494e9a4b3d61ae84b5ed45718ba",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "lidarr-en-dark.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "Lidarr\n\nFixture data\n\n2\nWanted\n5\nMissing\n1\nQueued\n2\nArtists\nDownloading\nS\nSample artist A\nSample album A\n1m30s\n42%\nComing soon\nS\nSample artist B\nSample album B\ntomorrow\nJan 3\nS\nSample artist C\nSample album C\nin 10 days · downloaded\nJan 12",
+      "sha256": "d42addbe7c7fe59ccdb54b3a565cfaa45187b936990f923dff952d3bab663483",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-en-dark.webp",
+      "size": [
+        664,
+        508
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nRecently added films\nS\nSample documentary\n1 day ago\nRecently added series\nS\nSample series\n23 hours ago\nRecently added albums\nD\nDemo album\n1 day ago",
+      "sha256": "86b56a4c6b03e7b8b334062a1b457773f76402c10af3431ac7321c41a70f2f17",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-en-dark.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n22 h\nLast Run\n10 h\nNext Run\nClients / sources\ndemo-server #1\nIdle · Last result: Successful · Errors: 0 · Files: 16384\nLast: 1/1/27, 10:00 AM · Next: 1/1/27, 10:00 PM\nSnapshot size: 42 GB\ndemo-server #2\nRunning · Last result: Successful · Errors: 0 · Files: 1820\nLast: 1/1/27, 10:00 AM\nSnapshot size: 12 GB",
+      "sha256": "00daa2f80c4bd779fbdd6ce24c3cbfb2b1e67e08bb8b0956111a7d77603b0a27",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-en-dark.webp",
+      "size": [
+        664,
+        361
+      ],
+      "text": "Moonraker (Klipper)\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status\nPrinter readings\nPrinter readings\nProgress: 35% · Current layer: 42 · Total layers: 120 · Printing time: 1h · Total job time: 1h · Filament used: 5.2 m · Fan speed: 65%\nPrinting\nNozzle\nTemperature: 205 °C · Target: 205 °C\nHeated bed\nTemperature: 60 °C · Target: 60 °C",
+      "sha256": "bff9ade17103f6538746332dceb794067f2ee3fe5cfdbbe6163bab7b6641cbab",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-en-dark.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "Mikrotik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases\nSystem resources\nCPU load\n18%\nFree RAM\n1.07 GB\nTotal RAM\n2.15 GB\nFree disk\n134 MB\nTotal disk\n268 MB\nInterfaces\nether1\nether\n↓ 2.15 GB ↑ 1.07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4.29 GB ↑ 3.22 GB",
+      "sha256": "e8ef397f13d6e9f2489e3064d84b926241c769f303e27745ce23ee3a45d32c52",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-en-dark.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSongs\n5\nMovies\n9\nEpisodes\n0\nOther\nLibrary overview\nPlayback count\n28\nDuration\n5h10m\nDaily playback\nJan 1, 2027\nPlayback count\n6\nDuration\n1h20m\nDec 31, 2026\nPlayback count\n10\nDuration\n1h35m\nDec 30, 2026\nPlayback count\n12\nDuration\n2h15m",
+      "sha256": "f9aec03382bcc6babd4ec6951d44530a7bfd221b6ee4ca69eebf07ecbdc60e9f",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-en-dark.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSeries\n784\nFiles\nLibrary statistics\nSeries\n42\nFiles\n784\nChapters\n312\nVolumes\n85\nGenres\n12\nTags\n24\nPeople\n8\nTotal size\n21 GB",
+      "sha256": "afe9ba8c06f2a0fbb0cce3aab908a9cd8d54cca36242c48fe2f723d29334140e",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-en-dark.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nItems Handled\n24\nEpisodes Handled\n8\nMovies Handled\n28 GB\nReclaimable\nCleanup and storage\nItems Handled\n35\nEpisodes Handled\n24\nMovies Handled\n8\nShows Handled\n1\nSeasons Handled\n2\nReclaimable\n28 GB\nMovie Reclaimable\n12 GB\nShow Reclaimable\n16 GB\nTotal Capacity\n1 TB\nFree space\n340 GB\nReclaimed bytes\n36 GB\nCollections\n3\nReclaimable collections\n2\nInactive collections\n1\nLargest collections\nDemo collection A\nItem count\n18\nTotal size\n12 GB\nDemo collection B\nItem count\n24\nTotal size\n16 GB",
+      "sha256": "ec5bf3195ef212060e58d4641db968f4b7f746784600e18e09a6d5c1c10d891a",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Mailcow\n\nFixture data\n\n2\nDomains\n22\nMailboxes\n19,219\nMails\n3.46 GB\nDisk usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nMailboxes\n22\n20 – 22\n8:00:00 AM – 8:01:00 AM\nMails\n19,219\n19,159 – 19,219\n8:00:00 AM – 8:01:00 AM\nDisk usage\n3.46 GB\n3.32 GB – 3.46 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "e7ed4779d39cb0f9cddf5f95ef1539d078596e3962f35f831ca4305f9eb322d7",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-en-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Karakeep\n\nFixture data\n\n829\nBookmarks\n110\nFavorites\n53\nArchived\n73\nHighlights\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nBookmarks\n829\n824 – 829\n8:00:00 AM – 8:01:00 AM\nFavorites\n110\n107 – 110\n8:00:00 AM – 8:01:00 AM\nHighlights\n73\n68 – 73\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "06454603fcd71629fd6fe06c26868f58dcb002a3a7e46f4bfd3f073ac8d54136",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Linkwarden\n\nFixture data\n\n327\nLinks\n2\nCollections\n8\nTags\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLinks\n327\n323 – 327\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "a8cba297d38195188a7c63776efb4bb5ebc906aed8115e320d26cfe20f48c90f",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-en-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Mastodon\n\nFixture data\n\n485\nUsers\n139,010\nPosts\n215\nDomains\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUsers\n485\n482 – 485\n8:00:00 AM – 8:01:00 AM\nPosts\n139,010\n138,912 – 139,010\n8:00:00 AM – 8:01:00 AM\nDomains\n215\n213 – 215\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "857ad748c9718ae2b0ce4844e5cb1c5e6f2a94f9018a3ea7fc0734591ecf7227",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Mealie\n\nFixture data\n\n42\nRecipes\n2\nUsers\n7\nCategories\n12\nTags\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n42\n36 – 42\n8:00:00 AM – 8:01:00 AM\nCategories\n7\n5 – 7\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "b48aa244d1815aa1208cfe7e9af7b459e5056b080e739aab1fe24b23b2acfd0e",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-en-dark.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Miniflux\n\nFixture data\n\n12\nUnread\n118\nRead\nAggregate details\n4\nFeeds with unread entries\n9\nFeeds reporting counters\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n12\n12 – 18\n8:00:00 AM – 8:01:00 AM\nRead\n118\n112 – 118\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "8672211bb3f7f105d71716657352a0e474a2efb37f26d59e7c5e43d9c38576f4",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Medusa\n\nFixture data\n\n12\nWanted\n13\nQueued\n32\nSeries\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n12\n12 – 14\n8:00:00 AM – 8:01:00 AM\nQueued\n13\n13 – 15\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "aa4df34f9ffe037674164d3d2633ae35950bf69a442055a229311c66e716b1df",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-en-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Mylar3\n\nFixture data\n\n8\nSeries\n105\nIssues\n6\nWanted\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nIssues\n105\n103 – 105\n8:00:00 AM – 8:01:00 AM\nWanted\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "2eb452d9d1b431fce75c3f99b58072b62f43e87901199090d839df0c0d1700f5",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Minecraft\n\nFixture data\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlayers\n18\n12 – 18\n8:00:00 AM – 8:01:00 AM\nLatency\n34 ms\n28 ms – 34 ms\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "94b69eeadfb81dff90126d86b262b21583b728eb6804596741f6d2c3acc892cb",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-en-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "LubeLogger\n\nFixture data\n\n2\nVehicles\n61\nService Records\n7\nReminders\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nService Records\n61\n57 – 61\n8:00:00 AM – 8:01:00 AM\nReminders\n7\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "d5d82829bc21d046ba3b19f9b57484e44326b0aba34f5cfea9ee952689b57922",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    },
+    {
+      "file": "komga-en-light.webp",
+      "size": [
+        664,
+        538
+      ],
+      "text": "Komga\n\nFixture data\n\n3\nLibraries\n75\nSeries\n429\nBooks\nLibrary overview\nLibraries\n3\nUnavailable libraries\n1\nShow library names\nLibrary A\nLibrary B\nShow recently added series\nSample series A\nBooks\n8\nShow recently added books\nSample book B\nPages\n240\nSize\n50 MB",
+      "sha256": "db47156da4a1c0532626ccd167fd110fef82455f487326acbd01c209e0a0b7ed",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-en-light.webp",
+      "size": [
+        664,
+        653
+      ],
+      "text": "Komodo\n\nFixture data\n\n2 / 3\nServers\n5 / 6\nStacks\n12 / 14\nContainers\nServers\nTotal\n3\nHealthy\n2\nUnhealthy\n1\nStacks\nTotal\n6\nRunning\n5\nDown\n1\nContainers\nTotal\n14\nRunning\n12\nStopped\n2\nServer list\nServer 1\nHealthy\nServer 2\nDown\nStack list\nStack 1\nRunning\nStack 2\nDown",
+      "sha256": "caeff8b54d99f4e6c9616bc442d112a5f8126655a5b25fe6edd3f9545d528650",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "lidarr-en-light.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "Lidarr\n\nFixture data\n\n2\nWanted\n5\nMissing\n1\nQueued\n2\nArtists\nDownloading\nS\nSample artist A\nSample album A\n1m30s\n42%\nComing soon\nS\nSample artist B\nSample album B\ntomorrow\nJan 3\nS\nSample artist C\nSample album C\nin 10 days · downloaded\nJan 12",
+      "sha256": "0d5bf07e5617d9cd45af38b2ec37a3091b9df2da75b8cb0b9d012c60d06a40fb",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-en-light.webp",
+      "size": [
+        664,
+        508
+      ],
+      "text": "Jellyfin\n\nFixture data\n\n128\nMovies\n42\nSeries\n911\nEpisodes\n2,040\nSongs\nNow playing\nD\nDemo feature film\nDemo viewer A · transcoding\n38 min\nRecently added films\nS\nSample documentary\n1 day ago\nRecently added series\nS\nSample series\n23 hours ago\nRecently added albums\nD\nDemo album\n1 day ago",
+      "sha256": "443277be88ef722154d0eb2dd7262371ebffa1ec4a560cf49b551523bffaaf26",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-en-light.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Kopia\n\nFixture data\n\nIDLE\nStatus\n39.1 GiB\nSize\n22 h\nLast Run\n10 h\nNext Run\nClients / sources\ndemo-server #1\nIdle · Last result: Successful · Errors: 0 · Files: 16384\nLast: 1/1/27, 10:00 AM · Next: 1/1/27, 10:00 PM\nSnapshot size: 42 GB\ndemo-server #2\nRunning · Last result: Successful · Errors: 0 · Files: 1820\nLast: 1/1/27, 10:00 AM\nSnapshot size: 12 GB",
+      "sha256": "790fe9417b4f8a7afff7e6f2de8dd4929af1d8e144d5ed2354bc0d8d572498de",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-en-light.webp",
+      "size": [
+        664,
+        361
+      ],
+      "text": "Moonraker (Klipper)\n\nFixture data\n\n42 / 120\nLayers\n35%\nProgress\nprinting\nPrint Status\nPrinter readings\nPrinter readings\nProgress: 35% · Current layer: 42 · Total layers: 120 · Printing time: 1h · Total job time: 1h · Filament used: 5.2 m · Fan speed: 65%\nPrinting\nNozzle\nTemperature: 205 °C · Target: 205 °C\nHeated bed\nTemperature: 60 °C · Target: 60 °C",
+      "sha256": "ff1779ff94f6a5d2442576ed1edb908106b71fb7d52b3afa53d60677a91cf643",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-en-light.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "Mikrotik\n\nFixture data\n\n5d12h\nUptime\n18%\nCPU Load\n50%\nMemory Used\n5\nLeases\nSystem resources\nCPU load\n18%\nFree RAM\n1.07 GB\nTotal RAM\n2.15 GB\nFree disk\n134 MB\nTotal disk\n268 MB\nInterfaces\nether1\nether\n↓ 2.15 GB ↑ 1.07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4.29 GB ↑ 3.22 GB",
+      "sha256": "b913d63bda9830293503f1f6f0d718857db3ef70441cc745cdd6e8b033ff0897",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-en-light.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "Jellystat\n\nFixture data\n\n14\nSongs\n5\nMovies\n9\nEpisodes\n0\nOther\nLibrary overview\nPlayback count\n28\nDuration\n5h10m\nDaily playback\nJan 1, 2027\nPlayback count\n6\nDuration\n1h20m\nDec 31, 2026\nPlayback count\n10\nDuration\n1h35m\nDec 30, 2026\nPlayback count\n12\nDuration\n2h15m",
+      "sha256": "0756ca3a4f971f30f2cdb9ae5a5d02efdfa76129e8282f134f0feca308c41aaf",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-en-light.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Kavita\n\nFixture data\n\n42\nSeries\n784\nFiles\nLibrary statistics\nSeries\n42\nFiles\n784\nChapters\n312\nVolumes\n85\nGenres\n12\nTags\n24\nPeople\n8\nTotal size\n21 GB",
+      "sha256": "a4f4c7095eeadf1c7eff37118a833f21cea5949cde92d984031dcbe69414b321",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-en-light.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Maintainerr\n\nFixture data\n\n35\nItems Handled\n24\nEpisodes Handled\n8\nMovies Handled\n28 GB\nReclaimable\nCleanup and storage\nItems Handled\n35\nEpisodes Handled\n24\nMovies Handled\n8\nShows Handled\n1\nSeasons Handled\n2\nReclaimable\n28 GB\nMovie Reclaimable\n12 GB\nShow Reclaimable\n16 GB\nTotal Capacity\n1 TB\nFree space\n340 GB\nReclaimed bytes\n36 GB\nCollections\n3\nReclaimable collections\n2\nInactive collections\n1\nLargest collections\nDemo collection A\nItem count\n18\nTotal size\n12 GB\nDemo collection B\nItem count\n24\nTotal size\n16 GB",
+      "sha256": "dd2a501f7ca61c7d5f587ecc19bebf12c599dde51d9324b6e1bf89fc6bf9212d",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Mailcow\n\nFixture data\n\n2\nDomains\n22\nMailboxes\n19,219\nMails\n3.46 GB\nDisk usage\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nMailboxes\n22\n20 – 22\n8:00:00 AM – 8:01:00 AM\nMails\n19,219\n19,159 – 19,219\n8:00:00 AM – 8:01:00 AM\nDisk usage\n3.46 GB\n3.32 GB – 3.46 GB\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "8a710bfaf23b39cb6ae84102599d4b1499abe72bb79b7be7c4b992410c013228",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-en-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Karakeep\n\nFixture data\n\n829\nBookmarks\n110\nFavorites\n53\nArchived\n73\nHighlights\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nBookmarks\n829\n824 – 829\n8:00:00 AM – 8:01:00 AM\nFavorites\n110\n107 – 110\n8:00:00 AM – 8:01:00 AM\nHighlights\n73\n68 – 73\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "6da16dd035bd476789a385152bafa7a1b62a157702305181e3b3d2db82b3e482",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Linkwarden\n\nFixture data\n\n327\nLinks\n2\nCollections\n8\nTags\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nLinks\n327\n323 – 327\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "f64719095909bed1e11f8215f91c8fe72933af224e713fd5d4280a259270e8c7",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-en-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Mastodon\n\nFixture data\n\n485\nUsers\n139,010\nPosts\n215\nDomains\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUsers\n485\n482 – 485\n8:00:00 AM – 8:01:00 AM\nPosts\n139,010\n138,912 – 139,010\n8:00:00 AM – 8:01:00 AM\nDomains\n215\n213 – 215\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "f9b9b019079b413dadd3189039b9d0a557e24cf729824fc043ff83f1a5f3b41c",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Mealie\n\nFixture data\n\n42\nRecipes\n2\nUsers\n7\nCategories\n12\nTags\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nRecipes\n42\n36 – 42\n8:00:00 AM – 8:01:00 AM\nCategories\n7\n5 – 7\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "78f5c95886122da4f726f509f5ae16b05a3f3c788e5060971e05d168832d7d16",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-en-light.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Miniflux\n\nFixture data\n\n12\nUnread\n118\nRead\nAggregate details\n4\nFeeds with unread entries\n9\nFeeds reporting counters\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nUnread\n12\n12 – 18\n8:00:00 AM – 8:01:00 AM\nRead\n118\n112 – 118\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "afef152f328fca5d34fa187b01ac40d50c5bf6ca96f1166cd5c3c7538ccc274e",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Medusa\n\nFixture data\n\n12\nWanted\n13\nQueued\n32\nSeries\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nWanted\n12\n12 – 14\n8:00:00 AM – 8:01:00 AM\nQueued\n13\n13 – 15\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "d161fab32bb0fbabc486c409bff783dec6e6279b1d584240f6625c95a42921af",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-en-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Mylar3\n\nFixture data\n\n8\nSeries\n105\nIssues\n6\nWanted\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nIssues\n105\n103 – 105\n8:00:00 AM – 8:01:00 AM\nWanted\n6\n6 – 8\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "88a82f2ddde66ce9b34676a4d3e039f165e7c573a2815677edd982bebba2f02e",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Minecraft\n\nFixture data\n\nOnline\nStatus\n18 / 40\nPlayers\n1.21.4\nVersion\n34 ms\nLatency\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nPlayers\n18\n12 – 18\n8:00:00 AM – 8:01:00 AM\nLatency\n34 ms\n28 ms – 34 ms\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "0a0690f4f9a882492d7bd30e20a5bf08ec94d82690393a8a218b9d768bdd2ff6",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-en-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "LubeLogger\n\nFixture data\n\n2\nVehicles\n61\nService Records\n7\nReminders\nObserved metric history\n\nFollows the global chart settings and records changes reported while this view is open. No saved history; choose a chart per metric.\n\nService Records\n61\n57 – 61\n8:00:00 AM – 8:01:00 AM\nReminders\n7\n7 – 9\n8:00:00 AM – 8:01:00 AM",
+      "sha256": "bfdac4fd7ec4511b9a0d8baa87d190edc2cabf0e6c592bcabf1b990cfe806219",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    },
+    {
+      "file": "komga-pl-dark.webp",
+      "size": [
+        664,
+        538
+      ],
+      "text": "Komga\n\nDane testowe\n\n3\nBiblioteki\n75\nSerie\n429\nKsiążki\nPrzegląd biblioteki\nBiblioteki\n3\nNiedostępne biblioteki\n1\nPokaż nazwy bibliotek\nLibrary A\nLibrary B\nPokaż ostatnio dodane serie\nSample series A\nKsiążki\n8\nPokaż ostatnio dodane książki\nSample book B\nStrony\n240\nRozmiar\n50 MB",
+      "sha256": "a6a4f564619fa9149e664adef4a407efeef40048f64f197f339a601d0a9d3c56",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-pl-dark.webp",
+      "size": [
+        664,
+        653
+      ],
+      "text": "Komodo\n\nDane testowe\n\n2 / 3\nSerwery\n5 / 6\nStosy\n12 / 14\nKontenery\nSerwery\nŁącznie\n3\nPrawidłowe\n2\nNieprawidłowe\n1\nStacki\nŁącznie\n6\nUruchomione\n5\nNiedostępny\n1\nKontenery\nŁącznie\n14\nUruchomione\n12\nZatrzymane\n2\nLista serwerów\nSerwer 1\nPrawidłowe\nSerwer 2\nNiedostępny\nLista stacków\nStack 1\nUruchomione\nStack 2\nNiedostępny",
+      "sha256": "dee3e348ee8fa30dcc3b27259c2644a87acdb81871f4882ca23ca29ba99b0659",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "lidarr-pl-dark.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "Lidarr\n\nDane testowe\n\n2\nPoszukiwane\n5\nBrakujące\n1\nW kolejce\n2\nArtyści\nPobierane\nS\nSample artist A\nSample album A\n1m30s\n42%\nNadchodzi\nS\nSample artist B\nSample album B\njutro\n3 sty\nS\nSample artist C\nSample album C\nza 10 dni · pobrane\n12 sty",
+      "sha256": "dd031e4cc6d2e50ed20553a4ff8853fbc1464703208a298192fabffbd5842abf",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-pl-dark.webp",
+      "size": [
+        664,
+        508
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nOstatnio dodane filmy\nS\nSample documentary\n1 dzień temu\nOstatnio dodane seriale\nS\nSample series\n23 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n1 dzień temu",
+      "sha256": "106693c67b88f9694b54f94733a6b558f540f982f351267beeef6bd32f0146d4",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-pl-dark.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n22 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie\nKlienci / źródła\ndemo-server #1\nBezczynne · Ostatni wynik: Udane · Błędy: 0 · Pliki: 16384\nOstatnia: 1.01.2027, 10:00 · Następna: 1.01.2027, 22:00\nRozmiar migawki: 42 GB\ndemo-server #2\nW toku · Ostatni wynik: Udane · Błędy: 0 · Pliki: 1820\nOstatnia: 1.01.2027, 10:00\nRozmiar migawki: 12 GB",
+      "sha256": "f9dc1a087b42cdfef052c01e76f2a56206c0fced015df8dcef1a6c73cf554d1a",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-pl-dark.webp",
+      "size": [
+        664,
+        378
+      ],
+      "text": "Moonraker (Klipper)\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku\nOdczyty drukarki\nOdczyty drukarki\nPostęp: 35% · Aktualna warstwa: 42 · Liczba warstw: 120 · Czas druku: 1g · Całkowity czas zadania: 1g · Zużyty filament: 5,2 m · Prędkość wentylatora: 65%\nDrukowanie\nDysza\nTemperatura: 205 °C · Cel: 205 °C\nStół grzewczy\nTemperatura: 60 °C · Cel: 60 °C",
+      "sha256": "31aac2dc98c5af213bb396b3dcde4bae199b1d561ae8ba627a83c0ec90c7626d",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-pl-dark.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "Mikrotik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy\nZasoby systemowe\nObciążenie CPU\n18%\nWolna pamięć RAM\n1,07 GB\nCałkowita pamięć RAM\n2,15 GB\nWolne miejsce na dysku\n134 MB\nPojemność dysku\n268 MB\nInterfejsy\nether1\nether\n↓ 2,15 GB ↑ 1,07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4,29 GB ↑ 3,22 GB",
+      "sha256": "e5eea9f4eab64f4b7781c59abdf8dbd01fb0338994366b0c4c725ec88a68d2b9",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-pl-dark.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPiosenki\n5\nFilmy\n9\nOdcinki\n0\nInne\nPrzegląd biblioteki\nLiczba odtworzeń\n28\nCzas trwania\n5g10m\nOdtworzenia według dni\n1 sty 2027\nLiczba odtworzeń\n6\nCzas trwania\n1g20m\n31 gru 2026\nLiczba odtworzeń\n10\nCzas trwania\n1g35m\n30 gru 2026\nLiczba odtworzeń\n12\nCzas trwania\n2g15m",
+      "sha256": "cfccbad89251b74653312818216170de108e1b5f35d4364e7d3aaba795ee3d0d",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-pl-dark.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSerie\n784\nPliki\nStatystyki biblioteki\nSerie\n42\nPliki\n784\nRozdziały\n312\nTomy\n85\nGatunki\n12\nTagi\n24\nOsoby\n8\nRozmiar całkowity\n21 GB",
+      "sha256": "8793ff5f3e469f73309682b02124f6286aeba81290abc1c428cecb122ee3aaa0",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-pl-dark.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nObsługiwane elementy\n24\nObsługiwane odcinki\n8\nObsługiwane filmy\n28 GB\nOdzyskiwalne\nPorządki i pamięć\nObsługiwane elementy\n35\nObsługiwane odcinki\n24\nObsługiwane filmy\n8\nObsługiwane seriale\n1\nObsługiwane sezony\n2\nOdzyskiwalne\n28 GB\nOdzyskiwalne z filmów\n12 GB\nOdzyskiwalne z seriali\n16 GB\nCałkowita pojemność\n1 TB\nWolne miejsce\n340 GB\nOdzyskane bajty\n36 GB\nKolekcje\n3\nKolekcje do odzyskania\n2\nNieaktywne kolekcje\n1\nNajwiększe kolekcje\nDemo collection A\nLiczba pozycji\n18\nRozmiar całkowity\n12 GB\nDemo collection B\nLiczba pozycji\n24\nRozmiar całkowity\n16 GB",
+      "sha256": "9bf4fc9e7cc637e8a97d4d5d8f02434cdb62307346508f85d76bcd57aa9b1225",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Mailcow\n\nDane testowe\n\n2\nDomeny\n22\nSkrzynki\n19 219\nPoczta\n3,46 GB\nZajętość dysku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSkrzynki\n22\n20 – 22\n08:00:00 – 08:01:00\nPoczta\n19 219\n19 159 – 19 219\n08:00:00 – 08:01:00\nZajętość dysku\n3,46 GB\n3,32 GB – 3,46 GB\n08:00:00 – 08:01:00",
+      "sha256": "2ddf6f23b1cc6a28f533243c2b77af5fa82324b3f9d9a16a814ca0e1171de906",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-pl-dark.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Karakeep\n\nDane testowe\n\n829\nZakładki\n110\nUlubione\n53\nZarchiwizowane\n73\nWyróżnione\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZakładki\n829\n824 – 829\n08:00:00 – 08:01:00\nUlubione\n110\n107 – 110\n08:00:00 – 08:01:00\nWyróżnione\n73\n68 – 73\n08:00:00 – 08:01:00",
+      "sha256": "a222c8286be8e7a3db58d36188a68d857869157ac60c0ea3502a3ab4e8b99967",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Linkwarden\n\nDane testowe\n\n327\nZapisane linki\n2\nKolekcje\n8\nTagi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZapisane linki\n327\n323 – 327\n08:00:00 – 08:01:00",
+      "sha256": "c73c54adabc8b22bc295b86d3842baecb2343714aeee205b333dc38fb51ed93f",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-pl-dark.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Mastodon\n\nDane testowe\n\n485\nUżytkownicy\n139 010\nPosty\n215\nDomeny\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżytkownicy\n485\n482 – 485\n08:00:00 – 08:01:00\nPosty\n139 010\n138 912 – 139 010\n08:00:00 – 08:01:00\nDomeny\n215\n213 – 215\n08:00:00 – 08:01:00",
+      "sha256": "edbce2c1a9cc815ca101189b5f3f21b1a5361eee208a960920c0c27692c0f48e",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Mealie\n\nDane testowe\n\n42\nPrzepisy\n2\nUżytkownicy\n7\nKategorie\n12\nTagi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n42\n36 – 42\n08:00:00 – 08:01:00\nKategorie\n7\n5 – 7\n08:00:00 – 08:01:00",
+      "sha256": "750247d0e92f0130a7173e33bbd6c7f383084603c2b16d99d9beaf8eaee02ea4",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-pl-dark.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Miniflux\n\nDane testowe\n\n12\nNieprzeczytane\n118\nPrzeczytane\nSzczegóły zbiorcze\n4\nKanały z nieprzeczytanymi wpisami\n9\nKanały z licznikami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n12\n12 – 18\n08:00:00 – 08:01:00\nPrzeczytane\n118\n112 – 118\n08:00:00 – 08:01:00",
+      "sha256": "a1e29c8d6eb268a6aee7884614dab2f59b92f6331d7010207844d762b5d78cd8",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Medusa\n\nDane testowe\n\n12\nPoszukiwane\n13\nW kolejce\n32\nSeriale\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n12\n12 – 14\n08:00:00 – 08:01:00\nW kolejce\n13\n13 – 15\n08:00:00 – 08:01:00",
+      "sha256": "0d5a4e13ad68dc264d4fa14d899d662465bced0a39862328939bb0172417f262",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-pl-dark.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Mylar3\n\nDane testowe\n\n8\nSeriale\n105\nZgłoszenia\n6\nPoszukiwane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZgłoszenia\n105\n103 – 105\n08:00:00 – 08:01:00\nPoszukiwane\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "sha256": "bf2c294cdd84291431b35c997630a0a274b9bc5c6f45cd9c0fb024b84cf6f843",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Minecraft\n\nDane testowe\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nGracze\n18\n12 – 18\n08:00:00 – 08:01:00\nOpóźnienie\n34 ms\n28 ms – 34 ms\n08:00:00 – 08:01:00",
+      "sha256": "2b9323d0b3e082e8f796868f19eb9a48e661cb9f99c5bf53c8b079c49d3bc79a",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-pl-dark.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "LubeLogger\n\nDane testowe\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWpisy serwisowe\n61\n57 – 61\n08:00:00 – 08:01:00\nPrzypomnienia\n7\n7 – 9\n08:00:00 – 08:01:00",
+      "sha256": "d6123b33fc24e18dcc04e632c044c135c5100d835119471ab48976a7aed45182",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    },
+    {
+      "file": "komga-pl-light.webp",
+      "size": [
+        664,
+        538
+      ],
+      "text": "Komga\n\nDane testowe\n\n3\nBiblioteki\n75\nSerie\n429\nKsiążki\nPrzegląd biblioteki\nBiblioteki\n3\nNiedostępne biblioteki\n1\nPokaż nazwy bibliotek\nLibrary A\nLibrary B\nPokaż ostatnio dodane serie\nSample series A\nKsiążki\n8\nPokaż ostatnio dodane książki\nSample book B\nStrony\n240\nRozmiar\n50 MB",
+      "sha256": "6ff54bce8b15bb204aea27edf9d4f9e721a43ea755a591045cf40b86e2724351",
+      "icon": "komga",
+      "extendedSupported": true
+    },
+    {
+      "file": "komodo-pl-light.webp",
+      "size": [
+        664,
+        653
+      ],
+      "text": "Komodo\n\nDane testowe\n\n2 / 3\nSerwery\n5 / 6\nStosy\n12 / 14\nKontenery\nSerwery\nŁącznie\n3\nPrawidłowe\n2\nNieprawidłowe\n1\nStacki\nŁącznie\n6\nUruchomione\n5\nNiedostępny\n1\nKontenery\nŁącznie\n14\nUruchomione\n12\nZatrzymane\n2\nLista serwerów\nSerwer 1\nPrawidłowe\nSerwer 2\nNiedostępny\nLista stacków\nStack 1\nUruchomione\nStack 2\nNiedostępny",
+      "sha256": "81e9a62c01467de7193284ba253636f84f3458160233c328fd973ffd18ea1094",
+      "icon": "komodo",
+      "extendedSupported": true
+    },
+    {
+      "file": "lidarr-pl-light.webp",
+      "size": [
+        664,
+        336
+      ],
+      "text": "Lidarr\n\nDane testowe\n\n2\nPoszukiwane\n5\nBrakujące\n1\nW kolejce\n2\nArtyści\nPobierane\nS\nSample artist A\nSample album A\n1m30s\n42%\nNadchodzi\nS\nSample artist B\nSample album B\njutro\n3 sty\nS\nSample artist C\nSample album C\nza 10 dni · pobrane\n12 sty",
+      "sha256": "732cf5318fa57a444da85b5a05b061f848b127e99d50f641d32d812c00f74243",
+      "icon": "lidarr",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellyfin-pl-light.webp",
+      "size": [
+        664,
+        508
+      ],
+      "text": "Jellyfin\n\nDane testowe\n\n128\nFilmy\n42\nSeriale\n911\nOdcinki\n2040\nPiosenki\nTeraz odtwarzane\nD\nDemo feature film\nDemo viewer A · transkodowanie\n38 min\nOstatnio dodane filmy\nS\nSample documentary\n1 dzień temu\nOstatnio dodane seriale\nS\nSample series\n23 godziny temu\nOstatnio dodane albumy\nD\nDemo album\n1 dzień temu",
+      "sha256": "f820e854a62a5f841a798036a9152cb7a9685d8596a3b185efe30386df546e12",
+      "icon": "jellyfin",
+      "extendedSupported": true
+    },
+    {
+      "file": "kopia-pl-light.webp",
+      "size": [
+        664,
+        282
+      ],
+      "text": "Kopia\n\nDane testowe\n\nIDLE\nStatus\n39,1 GiB\nRozmiar\n22 h\nOstatnie uruchomienie\n10 h\nNastępne uruchomienie\nKlienci / źródła\ndemo-server #1\nBezczynne · Ostatni wynik: Udane · Błędy: 0 · Pliki: 16384\nOstatnia: 1.01.2027, 10:00 · Następna: 1.01.2027, 22:00\nRozmiar migawki: 42 GB\ndemo-server #2\nW toku · Ostatni wynik: Udane · Błędy: 0 · Pliki: 1820\nOstatnia: 1.01.2027, 10:00\nRozmiar migawki: 12 GB",
+      "sha256": "f4174cac7b0289884bb0f2dd1c53d7a448ba66dd4066e173cd97f0878cb41a3b",
+      "icon": "kopia",
+      "extendedSupported": true
+    },
+    {
+      "file": "moonraker-pl-light.webp",
+      "size": [
+        664,
+        378
+      ],
+      "text": "Moonraker (Klipper)\n\nDane testowe\n\n42 / 120\nWarstwy\n35%\nPostęp\nprinting\nStatus wydruku\nOdczyty drukarki\nOdczyty drukarki\nPostęp: 35% · Aktualna warstwa: 42 · Liczba warstw: 120 · Czas druku: 1g · Całkowity czas zadania: 1g · Zużyty filament: 5,2 m · Prędkość wentylatora: 65%\nDrukowanie\nDysza\nTemperatura: 205 °C · Cel: 205 °C\nStół grzewczy\nTemperatura: 60 °C · Cel: 60 °C",
+      "sha256": "cb1914506266885404a37bb009672aec8270d7f77321cd44b9dc9f5149bce1a1",
+      "icon": "klipper",
+      "extendedSupported": true
+    },
+    {
+      "file": "mikrotik-pl-light.webp",
+      "size": [
+        664,
+        416
+      ],
+      "text": "Mikrotik\n\nDane testowe\n\n5d12h\nCzas działania\n18%\nObciążenie procesora\n50%\nZużyta pamięć\n5\nDzierżawy\nZasoby systemowe\nObciążenie CPU\n18%\nWolna pamięć RAM\n1,07 GB\nCałkowita pamięć RAM\n2,15 GB\nWolne miejsce na dysku\n134 MB\nPojemność dysku\n268 MB\nInterfejsy\nether1\nether\n↓ 2,15 GB ↑ 1,07 GB\nether2\nether\n↓ 0 B ↑ 0 B\nbridge\nbridge\n↓ 4,29 GB ↑ 3,22 GB",
+      "sha256": "5ada26b9a0f883127397c19e29538e444d4b3936613380162cb301f41f3716c2",
+      "icon": "mikrotik",
+      "extendedSupported": true
+    },
+    {
+      "file": "jellystat-pl-light.webp",
+      "size": [
+        664,
+        432
+      ],
+      "text": "Jellystat\n\nDane testowe\n\n14\nPiosenki\n5\nFilmy\n9\nOdcinki\n0\nInne\nPrzegląd biblioteki\nLiczba odtworzeń\n28\nCzas trwania\n5g10m\nOdtworzenia według dni\n1 sty 2027\nLiczba odtworzeń\n6\nCzas trwania\n1g20m\n31 gru 2026\nLiczba odtworzeń\n10\nCzas trwania\n1g35m\n30 gru 2026\nLiczba odtworzeń\n12\nCzas trwania\n2g15m",
+      "sha256": "e7163a219f2e7eebe2dd0d8f1269f81dce05f51119b7b4b0bcaec4afa9eddc57",
+      "icon": "jellystat",
+      "extendedSupported": true
+    },
+    {
+      "file": "kavita-pl-light.webp",
+      "size": [
+        664,
+        259
+      ],
+      "text": "Kavita\n\nDane testowe\n\n42\nSerie\n784\nPliki\nStatystyki biblioteki\nSerie\n42\nPliki\n784\nRozdziały\n312\nTomy\n85\nGatunki\n12\nTagi\n24\nOsoby\n8\nRozmiar całkowity\n21 GB",
+      "sha256": "8b8ab8e55b21cc6cf90791e0a757f99e33cf71bdeb1f282384e4d3aa768a7b1e",
+      "icon": "kavita",
+      "extendedSupported": true
+    },
+    {
+      "file": "maintainerr-pl-light.webp",
+      "size": [
+        664,
+        495
+      ],
+      "text": "Maintainerr\n\nDane testowe\n\n35\nObsługiwane elementy\n24\nObsługiwane odcinki\n8\nObsługiwane filmy\n28 GB\nOdzyskiwalne\nPorządki i pamięć\nObsługiwane elementy\n35\nObsługiwane odcinki\n24\nObsługiwane filmy\n8\nObsługiwane seriale\n1\nObsługiwane sezony\n2\nOdzyskiwalne\n28 GB\nOdzyskiwalne z filmów\n12 GB\nOdzyskiwalne z seriali\n16 GB\nCałkowita pojemność\n1 TB\nWolne miejsce\n340 GB\nOdzyskane bajty\n36 GB\nKolekcje\n3\nKolekcje do odzyskania\n2\nNieaktywne kolekcje\n1\nNajwiększe kolekcje\nDemo collection A\nLiczba pozycji\n18\nRozmiar całkowity\n12 GB\nDemo collection B\nLiczba pozycji\n24\nRozmiar całkowity\n16 GB",
+      "sha256": "9d305c5eb689bbbbf108a97a9e30b15487d39ce24a3b25e6f8b4d6a08a70b532",
+      "icon": "maintainerr",
+      "extendedSupported": true
+    },
+    {
+      "file": "mailcow-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Mailcow\n\nDane testowe\n\n2\nDomeny\n22\nSkrzynki\n19 219\nPoczta\n3,46 GB\nZajętość dysku\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nSkrzynki\n22\n20 – 22\n08:00:00 – 08:01:00\nPoczta\n19 219\n19 159 – 19 219\n08:00:00 – 08:01:00\nZajętość dysku\n3,46 GB\n3,32 GB – 3,46 GB\n08:00:00 – 08:01:00",
+      "sha256": "7917862890055493bc7a158291bf87e45a50154b4c3b9bd2279e6787956b6088",
+      "icon": "mailcow",
+      "extendedSupported": true
+    },
+    {
+      "file": "karakeep-pl-light.webp",
+      "size": [
+        664,
+        491
+      ],
+      "text": "Karakeep\n\nDane testowe\n\n829\nZakładki\n110\nUlubione\n53\nZarchiwizowane\n73\nWyróżnione\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZakładki\n829\n824 – 829\n08:00:00 – 08:01:00\nUlubione\n110\n107 – 110\n08:00:00 – 08:01:00\nWyróżnione\n73\n68 – 73\n08:00:00 – 08:01:00",
+      "sha256": "34066f3e199cde8419ac3b6f4b4112e682f09e6f2d2f527804f555f2e73532f5",
+      "icon": "karakeep",
+      "extendedSupported": true
+    },
+    {
+      "file": "linkwarden-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Linkwarden\n\nDane testowe\n\n327\nZapisane linki\n2\nKolekcje\n8\nTagi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZapisane linki\n327\n323 – 327\n08:00:00 – 08:01:00",
+      "sha256": "e0ad02c324d91f08a274eaa0f80953f0eb8e45f5904e3412b2839b0eba3cfe9a",
+      "icon": "linkwarden",
+      "extendedSupported": true
+    },
+    {
+      "file": "mastodon-pl-light.webp",
+      "size": [
+        664,
+        490
+      ],
+      "text": "Mastodon\n\nDane testowe\n\n485\nUżytkownicy\n139 010\nPosty\n215\nDomeny\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nUżytkownicy\n485\n482 – 485\n08:00:00 – 08:01:00\nPosty\n139 010\n138 912 – 139 010\n08:00:00 – 08:01:00\nDomeny\n215\n213 – 215\n08:00:00 – 08:01:00",
+      "sha256": "36e7a91da4daf9a8693a335eeae8cc03a96a7767fb2c051846896fab00b40ede",
+      "icon": "mastodon",
+      "extendedSupported": true
+    },
+    {
+      "file": "mealie-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Mealie\n\nDane testowe\n\n42\nPrzepisy\n2\nUżytkownicy\n7\nKategorie\n12\nTagi\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPrzepisy\n42\n36 – 42\n08:00:00 – 08:01:00\nKategorie\n7\n5 – 7\n08:00:00 – 08:01:00",
+      "sha256": "28f94ae000e0d51f68154a6db285990ef228bd04f9e40595ebe388caa1bdbfe8",
+      "icon": "mealie",
+      "extendedSupported": true
+    },
+    {
+      "file": "miniflux-pl-light.webp",
+      "size": [
+        664,
+        443
+      ],
+      "text": "Miniflux\n\nDane testowe\n\n12\nNieprzeczytane\n118\nPrzeczytane\nSzczegóły zbiorcze\n4\nKanały z nieprzeczytanymi wpisami\n9\nKanały z licznikami\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nNieprzeczytane\n12\n12 – 18\n08:00:00 – 08:01:00\nPrzeczytane\n118\n112 – 118\n08:00:00 – 08:01:00",
+      "sha256": "cd036eadb24e290bbe31205675ff09122e62bba76a4bfba09f9600b01146514e",
+      "icon": "miniflux",
+      "extendedSupported": true
+    },
+    {
+      "file": "medusa-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Medusa\n\nDane testowe\n\n12\nPoszukiwane\n13\nW kolejce\n32\nSeriale\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nPoszukiwane\n12\n12 – 14\n08:00:00 – 08:01:00\nW kolejce\n13\n13 – 15\n08:00:00 – 08:01:00",
+      "sha256": "c96c6431c0583a0cda202977746904d42620ebbe1ce99353df71864937a65c82",
+      "icon": "medusa",
+      "extendedSupported": true
+    },
+    {
+      "file": "mylar-pl-light.webp",
+      "size": [
+        664,
+        352
+      ],
+      "text": "Mylar3\n\nDane testowe\n\n8\nSeriale\n105\nZgłoszenia\n6\nPoszukiwane\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nZgłoszenia\n105\n103 – 105\n08:00:00 – 08:01:00\nPoszukiwane\n6\n6 – 8\n08:00:00 – 08:01:00",
+      "sha256": "0917609b0effd0184e60273782e8f65882e9e38e978c90393142206bc98f4244",
+      "icon": "mylar",
+      "extendedSupported": true
+    },
+    {
+      "file": "minecraft-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "Minecraft\n\nDane testowe\n\nDostępny\nStatus\n18 / 40\nGracze\n1.21.4\nWersja\n34 ms\nOpóźnienie\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nGracze\n18\n12 – 18\n08:00:00 – 08:01:00\nOpóźnienie\n34 ms\n28 ms – 34 ms\n08:00:00 – 08:01:00",
+      "sha256": "5c6c242364f1245a7ef7487e30911b25cc262171c1c3d99ab1020cc34110b8ad",
+      "icon": "minecraft",
+      "extendedSupported": true
+    },
+    {
+      "file": "lubelogger-pl-light.webp",
+      "size": [
+        664,
+        353
+      ],
+      "text": "LubeLogger\n\nDane testowe\n\n2\nPojazdy\n61\nWpisy serwisowe\n7\nPrzypomnienia\nHistoria obserwowanych parametrów\n\nKorzysta z globalnych ustawień wykresów i rejestruje zmiany zgłoszone podczas otwarcia widoku. Bez trwałego zapisu historii; wybierz wykres dla każdego parametru.\n\nWpisy serwisowe\n61\n57 – 61\n08:00:00 – 08:01:00\nPrzypomnienia\n7\n7 – 9\n08:00:00 – 08:01:00",
+      "sha256": "665767d7b23278f81a0a838de333205a92264af0b5ef1f3667305ab9927c1325",
+      "icon": "lubelogger",
+      "extendedSupported": true
+    }
+  ],
+  "routes": [
+    [
+      "Jellyfin",
+      "Count"
+    ],
+    [
+      "Jellyfin",
+      "extended"
+    ],
+    [
+      "Jellystat",
+      "extended"
+    ],
+    [
+      "Jellystat",
+      "getViewsByLibraryType"
+    ],
+    [
+      "Karakeep",
+      "stats"
+    ],
+    [
+      "Kavita",
+      "extended"
+    ],
+    [
+      "Kavita",
+      "info"
+    ],
+    [
+      "Komga",
+      ""
+    ],
+    [
+      "Komga",
+      "extended"
+    ],
+    [
+      "Komodo",
+      "containers"
+    ],
+    [
+      "Komodo",
+      "extended"
+    ],
+    [
+      "Komodo",
+      "servers"
+    ],
+    [
+      "Komodo",
+      "stacks"
+    ],
+    [
+      "Kopia",
+      "extended"
+    ],
+    [
+      "Kopia",
+      "status"
+    ],
+    [
+      "Lidarr",
+      "artist"
+    ],
+    [
+      "Lidarr",
+      "extended"
+    ],
+    [
+      "Lidarr",
+      "queue/status"
+    ],
+    [
+      "Lidarr",
+      "wanted/missing"
+    ],
+    [
+      "Linkwarden",
+      "collections"
+    ],
+    [
+      "Linkwarden",
+      "tags"
+    ],
+    [
+      "LubeLogger",
+      "vehicleinfo"
+    ],
+    [
+      "Mailcow",
+      "domains"
+    ],
+    [
+      "Maintainerr",
+      ""
+    ],
+    [
+      "Maintainerr",
+      "extended"
+    ],
+    [
+      "Mastodon",
+      "instance"
+    ],
+    [
+      "Mealie",
+      "statisticsv1"
+    ],
+    [
+      "Medusa",
+      "future"
+    ],
+    [
+      "Medusa",
+      "stats"
+    ],
+    [
+      "Mikrotik",
+      "extended"
+    ],
+    [
+      "Mikrotik",
+      "leases"
+    ],
+    [
+      "Mikrotik",
+      "system"
+    ],
+    [
+      "Minecraft",
+      "status"
+    ],
+    [
+      "Miniflux",
+      "counters"
+    ],
+    [
+      "Moonraker (Klipper)",
+      "display_status"
+    ],
+    [
+      "Moonraker (Klipper)",
+      "extended"
+    ],
+    [
+      "Moonraker (Klipper)",
+      "print_stats"
+    ],
+    [
+      "Moonraker (Klipper)",
+      "webhooks"
+    ],
+    [
+      "Mylar3",
+      "issues"
+    ],
+    [
+      "Mylar3",
+      "series"
+    ],
+    [
+      "Mylar3",
+      "wanted"
+    ]
+  ],
+  "unknown": [],
+  "errors": [],
+  "source": "8068aa46ecb5b1677e2bc4eec141a512e3638793",
+  "view": "extended",
+  "fixture": true
+}
