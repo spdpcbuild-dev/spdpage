@@ -145,12 +145,26 @@ with (out / "server.log").open("w") as log:
                         card.scroll_into_view_if_needed()
                         page.mouse.move(0,0)
                         page.wait_for_timeout(100)
+                        counter_checks = 0
+                        if not args.upstream:
+                            checks = card.evaluate("""card => [...card.querySelectorAll('[data-sp-counters] > .service-block')].map(block => {
+                              const value = block.querySelector('.service-block-value'), label = block.querySelector('.service-block-label');
+                              if (!value || !label) return null;
+                              const range = document.createRange();
+                              range.selectNodeContents(value);
+                              const lines = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size;
+                              return {value:value.textContent, label:label.textContent, centered:getComputedStyle(value).textAlign==='center' && getComputedStyle(label).textAlign==='center',
+                                overflow:value.scrollWidth>value.clientWidth+1 || label.scrollWidth>label.clientWidth+1,
+                                broken:/^[+−-]?\\d[\\d.,\\s]*%?$/.test(value.textContent) && lines!==1};
+                            }).filter(Boolean)""")
+                            assert all(c["centered"] and not c["overflow"] and not c["broken"] for c in checks), (w["type"], language, mode, checks)
+                            counter_checks = len(checks)
                         content=card.inner_text()
                         assert "NaN" not in content and "undefined" not in content
                         name=f'{w["type"]}-{language}-{mode}.webp'
                         im=Image.open(BytesIO(card.screenshot(animations="disabled"))).convert("RGB")
                         im.save(out/name,quality=91,method=6)
-                        captures.append({"file":name,"size":list(im.size),"text":content,"chart_points":card.locator("[data-metric-history] circle").count()})
+                        captures.append({"file":name,"size":list(im.size),"text":content,"chart_points":card.locator("[data-metric-history] circle").count(),"counter_checks":counter_checks})
                     context.close()
             browser.close()
         expected={(l,m,step,w["name"],endpoint) for l in ("en","pl") for m in ("dark","light") for step in ([2] if args.upstream or args.compact else [0,1,2]) for w in widgets for endpoint in w["steps"][step]}
