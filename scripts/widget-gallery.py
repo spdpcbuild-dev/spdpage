@@ -411,19 +411,18 @@ def main():
                                 }).filter(Boolean)""")
                                 assert all(c["centered"] and not c["overflow"] and not c["broken"] for c in checks), (name, language, mode, checks)
                                 counter_checks = len(checks)
-                                if args.batch == "6":
-                                    row_layout = card.evaluate("""card => [...card.querySelectorAll('[data-extended-rows] > li')].map(row => {
-                                      const bounds = row.getBoundingClientRect();
-                                      const words = row.querySelector('.gaming-words');
-                                      const detail = row.querySelector(':scope > small');
-                                      const w = words?.getBoundingClientRect(), d = detail?.getBoundingClientRect();
-                                      const name = words?.querySelector('b');
-                                      return {name:name?.textContent, readable:!name || (name.clientWidth>8 && name.scrollWidth<=name.clientWidth+1),
-                                        inside:!d || (d.right<=bounds.right+1 && d.left>=bounds.left-1 && detail.scrollWidth<=detail.clientWidth+1),
-                                        separate:!w || !d || w.right<=d.left+1};
-                                    })""")
-                                    assert all(c["readable"] and c["inside"] and c["separate"] for c in row_layout), (name, language, mode, row_layout)
-                                    row_checks = len(row_layout)
+                                row_layout = card.evaluate("""card => [...card.querySelectorAll('[data-extended-rows] > li')].map(row => {
+                                  const bounds = row.getBoundingClientRect();
+                                  const words = row.querySelector('.gaming-words');
+                                  const detail = row.querySelector(':scope > small');
+                                  const w = words?.getBoundingClientRect(), d = detail?.getBoundingClientRect();
+                                  const name = words?.querySelector('b');
+                                  return {name:name?.textContent, readable:!name || (name.clientWidth>8 && name.scrollWidth<=name.clientWidth+1),
+                                    inside:!d || (d.right<=bounds.right+1 && d.left>=bounds.left-1 && detail.scrollWidth<=detail.clientWidth+1),
+                                    separate:!w || !d || w.right<=d.left+1};
+                                })""")
+                                assert all(c["readable"] and c["inside"] and c["separate"] for c in row_layout), (name, language, mode, row_layout)
+                                row_checks = len(row_layout)
 
                             png = card.screenshot(animations="disabled")
                             from io import BytesIO

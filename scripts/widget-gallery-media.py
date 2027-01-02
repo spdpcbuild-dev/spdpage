@@ -202,6 +202,7 @@ def main():
                             page.mouse.move(0, 0)
                             page.wait_for_timeout(300)
                             counter_checks = 0
+                            row_checks = 0
                             if not args.upstream:
                                 checks = card.evaluate("""card => [...card.querySelectorAll('[data-sp-counters] > .service-block')].map(block => {
                                   const value = block.querySelector('.service-block-value'), label = block.querySelector('.service-block-label');
@@ -215,6 +216,18 @@ def main():
                                 }).filter(Boolean)""")
                                 assert all(c["centered"] and not c["overflow"] and not c["broken"] for c in checks), (name, language, mode, checks)
                                 counter_checks = len(checks)
+                                row_layout = card.evaluate("""card => [...card.querySelectorAll('[data-extended-rows] > li')].map(row => {
+                                  const bounds = row.getBoundingClientRect();
+                                  const words = row.querySelector('.gaming-words');
+                                  const detail = row.querySelector(':scope > small');
+                                  const w = words?.getBoundingClientRect(), d = detail?.getBoundingClientRect();
+                                  const name = words?.querySelector('b');
+                                  return {name:name?.textContent, readable:!name || (name.clientWidth>8 && name.scrollWidth<=name.clientWidth+1),
+                                    inside:!d || (d.right<=bounds.right+1 && d.left>=bounds.left-1 && detail.scrollWidth<=detail.clientWidth+1),
+                                    separate:!w || !d || w.right<=d.left+1};
+                                })""")
+                                assert all(c["readable"] and c["inside"] and c["separate"] for c in row_layout), (name, language, mode, row_layout)
+                                row_checks = len(row_layout)
                             png = card.screenshot(animations="disabled")
                             from io import BytesIO
                             output = out / f"{item['type']}-{language}-{mode}.webp"
@@ -225,7 +238,7 @@ def main():
                                 assert im.height > 400, "Editor content is not included in the capture frame"
                             assert all(bad not in card.inner_text() for bad in ("NaN", "undefined"))
                             summaries.append({"file": output.name, "size": list(im.size),
-                                              "text": card.inner_text(), "theme": page.locator("html").get_attribute("class"), "counter_checks": counter_checks})
+                                              "text": card.inner_text(), "theme": page.locator("html").get_attribute("class"), "counter_checks": counter_checks, "row_checks": row_checks})
                         context.close()
                 browser.close()
             if unknown or errors:

@@ -4,21 +4,23 @@
       "file": "backrest-en-dark.webp",
       "size": [
         664,
-        463
+        531
       ],
       "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added\nBackup jobs\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 3 GB\nArchive\nErrors\nLast: 12/31/26, 10:00 PM\nPhotos\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 11 GB\nDatastores\nRepository 1\nSnapshots: 87\nProtected bytes: 432 GB\nRecent operations\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · 2m4s",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 5
     },
     {
       "file": "duplicati-en-dark.webp",
       "size": [
         664,
-        288
+        339
       ],
       "text": "Duplicati\n\nFixture data\n\n3\nJobs\n14 hours ago\nLast Run\nin 10 hours\nNext Run\n0\nErrors\nBackup jobs\nDocuments\nRunning\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nStored: 28 GB\nArchive\nNotifications · Warnings: 1 · Notifications · Errors: 0\nStored: 92 GB\nPhotos\nNotifications · Warnings: 0 · Notifications · Errors: 0\nLast: 12/31/26, 10:00 PM",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 3
     },
     {
       "file": "pihole-en-dark.webp",
@@ -28,7 +30,8 @@
       ],
       "text": "Pi-hole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity\nDNS summary\nTotal DNS queries\n18,214\nBlocked by filters\n3,824\nCache / local replies\n2,710\nForwarded\n11,680\nClients\n12\nDNS query types (Pi-hole 6)\nA\n11,420\nAAAA\n6,284\nPTR\n510\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 184\n1/1/27, 9:00 AM\n920 / 200",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 10
     },
     {
       "file": "technitium-en-dark.webp",
@@ -38,7 +41,8 @@
       ],
       "text": "Technitium\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached\nDNS summary\nTotal DNS queries\n30,410\nNo error\n29,200\nServer failure\n3\nNXDOMAIN\n1,207\nCache / local replies\n10,230\nBlocked by filters\n0\nClients\n18\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 0\n1/1/27, 9:00 AM\n920 / 0",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 9
     },
     {
       "file": "traefik-en-dark.webp",
@@ -48,57 +52,63 @@
       ],
       "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware\nProxy counters by protocol\nHTTP · Routers\n12\nHTTP · Services\n8\nProxy hosts / HTTP routers\nHost 1\ndocker\nDisabled · No TLS\nHost 2\ndocker\nEnabled · TLS\nHTTP services\nService 1\ndocker\nEnabled",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 5
     },
     {
       "file": "npm-en-dark.webp",
       "size": [
         664,
-        291
+        294
       ],
       "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal\nProxy hosts / HTTP routers\nHost 1\nEnabled · Online · TLS\nHost 2\nDisabled · Offline · No TLS\nCertificates by expiry\nCertificate 1\nExpires: 2/1/27, 12:00 AM\nCertificate 2\nExpires: 3/4/27, 12:00 AM",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 4
     },
     {
       "file": "netbird-en-dark.webp",
       "size": [
         664,
-        337
+        369
       ],
       "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLinux · 0.14.0 · Last seen: 1/1/27, 8:00 AM\nOnline\nDevice 2\nWindows · 0.14.0 · Last seen: 1/1/27, 9:00 AM\nOffline · Login expired",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 2
+      "counter_checks": 2,
+      "row_checks": 6
     },
     {
       "file": "grafana-en-dark.webp",
       "size": [
         664,
-        416
+        432
       ],
       "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered\nInventory counts\nDashboards\n12\nData sources\n4\nAlert rules\n8\nAlert states\nActive\n1\nSuppressed\n2\nAlert list\nAlert 1\nStarted: 1/1/2027, 8:00:00 AM\nActive\nAlert 2\nSuppressed",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 7
     },
     {
       "file": "backrest-en-light.webp",
       "size": [
         664,
-        463
+        531
       ],
       "text": "Backrest\n\nFixture data\n\n2\nSucceeding\n1\nFailing\n3\nFailures\n40 GB\nBytes Added\nBackup jobs\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 3 GB\nArchive\nErrors\nLast: 12/31/26, 10:00 PM\nPhotos\nSuccessful\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nAdded: 11 GB\nDatastores\nRepository 1\nSnapshots: 87\nProtected bytes: 432 GB\nRecent operations\nDocuments\nSuccessful\nLast: 12/31/26, 10:00 PM · 2m4s",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 5
     },
     {
       "file": "duplicati-en-light.webp",
       "size": [
         664,
-        288
+        339
       ],
       "text": "Duplicati\n\nFixture data\n\n3\nJobs\n14 hours ago\nLast Run\nin 10 hours\nNext Run\n0\nErrors\nBackup jobs\nDocuments\nRunning\nLast: 12/31/26, 10:00 PM · Next: 1/1/27, 10:00 PM\nStored: 28 GB\nArchive\nNotifications · Warnings: 1 · Notifications · Errors: 0\nStored: 92 GB\nPhotos\nNotifications · Warnings: 0 · Notifications · Errors: 0\nLast: 12/31/26, 10:00 PM",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 3
     },
     {
       "file": "pihole-en-light.webp",
@@ -108,7 +118,8 @@
       ],
       "text": "Pi-hole\n\nFixture data\n\n18,214\nQueries\n3,824 (21%)\nBlocked\n114,725\nGravity\nDNS summary\nTotal DNS queries\n18,214\nBlocked by filters\n3,824\nCache / local replies\n2,710\nForwarded\n11,680\nClients\n12\nDNS query types (Pi-hole 6)\nA\n11,420\nAAAA\n6,284\nPTR\n510\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 184\n1/1/27, 9:00 AM\n920 / 200",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 10
     },
     {
       "file": "technitium-en-light.webp",
@@ -118,7 +129,8 @@
       ],
       "text": "Technitium\n\nFixture data\n\n30,410\nQueries\n3 (0.01%)\nFailures\n891 (2.93%)\nAuthoritative\n10,230 (33.64%)\nCached\nDNS summary\nTotal DNS queries\n30,410\nNo error\n29,200\nServer failure\n3\nNXDOMAIN\n1,207\nCache / local replies\n10,230\nBlocked by filters\n0\nClients\n18\nRecent DNS queries / blocked per interval (Pi-hole 6 or Technitium)\n1/1/27, 8:00 AM\n840 / 0\n1/1/27, 9:00 AM\n920 / 0",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 9
     },
     {
       "file": "traefik-en-light.webp",
@@ -128,77 +140,85 @@
       ],
       "text": "Traefik\n\nFixture data\n\n12\nRouters\n8\nServices\n4\nMiddleware\nProxy counters by protocol\nHTTP · Routers\n12\nHTTP · Services\n8\nProxy hosts / HTTP routers\nHost 1\ndocker\nDisabled · No TLS\nHost 2\ndocker\nEnabled · TLS\nHTTP services\nService 1\ndocker\nEnabled",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 5
     },
     {
       "file": "npm-en-light.webp",
       "size": [
         664,
-        291
+        294
       ],
       "text": "Nginx Proxy Manager\n\nFixture data\n\n8\nEnabled\n1\nDisabled\n9\nTotal\nProxy hosts / HTTP routers\nHost 1\nEnabled · Online · TLS\nHost 2\nDisabled · Offline · No TLS\nCertificates by expiry\nCertificate 1\nExpires: 2/1/27, 12:00 AM\nCertificate 2\nExpires: 3/4/27, 12:00 AM",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 4
     },
     {
       "file": "netbird-en-light.webp",
       "size": [
         664,
-        337
+        369
       ],
       "text": "NetBird\n\nFixture data\n\n2 / 3\nOnline Peers\n2\nUsers\nDevice summary\nDevices\n3\nOnline\n2\nOffline\n1\nUnknown\n0\nDevice details\nDevice 1\nLinux · 0.14.0 · Last seen: 1/1/27, 8:00 AM\nOnline\nDevice 2\nWindows · 0.14.0 · Last seen: 1/1/27, 9:00 AM\nOffline · Login expired",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 2
+      "counter_checks": 2,
+      "row_checks": 6
     },
     {
       "file": "grafana-en-light.webp",
       "size": [
         664,
-        416
+        432
       ],
       "text": "Grafana\n\nFixture data\n\n12\nDashboards\n4\nData Sources\n8\nTotal Alerts\n1\nAlerts Triggered\nInventory counts\nDashboards\n12\nData sources\n4\nAlert rules\n8\nAlert states\nActive\n1\nSuppressed\n2\nAlert list\nAlert 1\nStarted: 1/1/2027, 8:00:00 AM\nActive\nAlert 2\nSuppressed",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 7
     },
     {
       "file": "backrest-pl-dark.webp",
       "size": [
         664,
-        463
+        565
       ],
       "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty\nZadania kopii\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 3 GB\nArchive\nBłędy\nOstatnia: 31.12.2026, 22:00\nPhotos\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 11 GB\nMagazyny\nRepository 1\nMigawki: 87\nChronione dane: 432 GB\nOstatnie operacje\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · 2m4s",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 5
     },
     {
       "file": "duplicati-pl-dark.webp",
       "size": [
         664,
-        288
+        356
       ],
       "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n14 godzin temu\nOstatnie uruchomienie\nza 10 godzin\nNastępne uruchomienie\n0\nBłędy\nZadania kopii\nDocuments\nW toku\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nZapisano: 28 GB\nArchive\nPowiadomienia · Ostrzeżenia: 1 · Powiadomienia · Błędy: 0\nZapisano: 92 GB\nPhotos\nPowiadomienia · Ostrzeżenia: 0 · Powiadomienia · Błędy: 0\nOstatnia: 31.12.2026, 22:00",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 3
     },
     {
       "file": "pihole-pl-dark.webp",
       "size": [
         664,
-        508
+        545
       ],
       "text": "Pi-hole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n18 214\nZablokowane przez filtry\n3824\nOdpowiedzi z pamięci podręcznej / lokalne\n2710\nPrzekazane\n11 680\nKlienci\n12\nTypy zapytań DNS (Pi-hole 6)\nA\n11 420\nAAAA\n6284\nPTR\n510\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 184\n1.01.2027, 09:00\n920 / 200",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 10
     },
     {
       "file": "technitium-pl-dark.webp",
       "size": [
         664,
-        429
+        465
       ],
       "text": "Technitium\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n30 410\nBez błędów\n29 200\nBłąd serwera\n3\nNXDOMAIN\n1207\nOdpowiedzi z pamięci podręcznej / lokalne\n10 230\nZablokowane przez filtry\n0\nKlienci\n18\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 0\n1.01.2027, 09:00\n920 / 0",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 9
     },
     {
       "file": "traefik-pl-dark.webp",
@@ -208,77 +228,85 @@
       ],
       "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy\nLiczniki proxy według protokołu\nHTTP · Routery\n12\nHTTP · Usługi\n8\nHosty proxy / routery HTTP\nHost 1\ndocker\nWyłączony · Bez TLS\nHost 2\ndocker\nWłączony · TLS\nUsługi HTTP\nUsługa 1\ndocker\nWłączony",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 5
     },
     {
       "file": "npm-pl-dark.webp",
       "size": [
         664,
-        291
+        293
       ],
       "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem\nHosty proxy / routery HTTP\nHost 1\nWłączony · Online · TLS\nHost 2\nWyłączony · Offline · Bez TLS\nCertyfikaty według terminu ważności\nCertyfikat 1\nWygasa: 1.02.2027, 00:00\nCertyfikat 2\nWygasa: 4.03.2027, 00:00",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 4
     },
     {
       "file": "netbird-pl-dark.webp",
       "size": [
         664,
-        337
+        369
       ],
       "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nLinux · 0.14.0 · Ostatnio widziany: 1.01.2027, 08:00\nOnline\nUrządzenie 2\nWindows · 0.14.0 · Ostatnio widziany: 1.01.2027, 09:00\nOffline · Logowanie wygasło",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 2
+      "counter_checks": 2,
+      "row_checks": 6
     },
     {
       "file": "grafana-pl-dark.webp",
       "size": [
         664,
-        416
+        432
       ],
       "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty\nLiczniki zasobów\nPulpity\n12\nŹródła danych\n4\nReguły alertów\n8\nStany alertów\nAktywny\n1\nWyciszony\n2\nLista alertów\nAlert 1\nRozpoczęto: 1.01.2027, 08:00:00\nAktywny\nAlert 2\nWyciszony",
       "theme": "spdpage theme-slate scheme-dark dark",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 7
     },
     {
       "file": "backrest-pl-light.webp",
       "size": [
         664,
-        463
+        565
       ],
       "text": "Backrest\n\nDane testowe\n\n2\nPowodzenie\n1\nNiepowodzenie\n3\nNiepowodzenia\n40 GB\nDodane bajty\nZadania kopii\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 3 GB\nArchive\nBłędy\nOstatnia: 31.12.2026, 22:00\nPhotos\nUdane\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nDodano: 11 GB\nMagazyny\nRepository 1\nMigawki: 87\nChronione dane: 432 GB\nOstatnie operacje\nDocuments\nUdane\nOstatnia: 31.12.2026, 22:00 · 2m4s",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 5
     },
     {
       "file": "duplicati-pl-light.webp",
       "size": [
         664,
-        288
+        356
       ],
       "text": "Duplicati\n\nDane testowe\n\n3\nZadania\n14 godzin temu\nOstatnie uruchomienie\nza 10 godzin\nNastępne uruchomienie\n0\nBłędy\nZadania kopii\nDocuments\nW toku\nOstatnia: 31.12.2026, 22:00 · Następna: 1.01.2027, 22:00\nZapisano: 28 GB\nArchive\nPowiadomienia · Ostrzeżenia: 1 · Powiadomienia · Błędy: 0\nZapisano: 92 GB\nPhotos\nPowiadomienia · Ostrzeżenia: 0 · Powiadomienia · Błędy: 0\nOstatnia: 31.12.2026, 22:00",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 3
     },
     {
       "file": "pihole-pl-light.webp",
       "size": [
         664,
-        508
+        545
       ],
       "text": "Pi-hole\n\nDane testowe\n\n18 214\nZapytania\n3824 (21%)\nZablokowane\n114 725\nGrawitacja\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n18 214\nZablokowane przez filtry\n3824\nOdpowiedzi z pamięci podręcznej / lokalne\n2710\nPrzekazane\n11 680\nKlienci\n12\nTypy zapytań DNS (Pi-hole 6)\nA\n11 420\nAAAA\n6284\nPTR\n510\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 184\n1.01.2027, 09:00\n920 / 200",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 10
     },
     {
       "file": "technitium-pl-light.webp",
       "size": [
         664,
-        429
+        465
       ],
       "text": "Technitium\n\nDane testowe\n\n30 410\nZapytania\n3 (0,01%)\nPorażki\n891 (2,93%)\nAutorytatywne\n10 230 (33,64%)\nZbuforowane\nPodsumowanie DNS\nŁączna liczba zapytań DNS\n30 410\nBez błędów\n29 200\nBłąd serwera\n3\nNXDOMAIN\n1207\nOdpowiedzi z pamięci podręcznej / lokalne\n10 230\nZablokowane przez filtry\n0\nKlienci\n18\nOstatnie zapytania DNS / zablokowane w okresie (Pi-hole 6 lub Technitium)\n1.01.2027, 08:00\n840 / 0\n1.01.2027, 09:00\n920 / 0",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 9
     },
     {
       "file": "traefik-pl-light.webp",
@@ -288,37 +316,41 @@
       ],
       "text": "Traefik\n\nDane testowe\n\n12\nRoutery\n8\nUsługi\n4\nPośrednicy\nLiczniki proxy według protokołu\nHTTP · Routery\n12\nHTTP · Usługi\n8\nHosty proxy / routery HTTP\nHost 1\ndocker\nWyłączony · Bez TLS\nHost 2\ndocker\nWłączony · TLS\nUsługi HTTP\nUsługa 1\ndocker\nWłączony",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 5
     },
     {
       "file": "npm-pl-light.webp",
       "size": [
         664,
-        291
+        293
       ],
       "text": "Nginx Proxy Manager\n\nDane testowe\n\n8\nWłączone\n1\nWyłączone\n9\nRazem\nHosty proxy / routery HTTP\nHost 1\nWłączony · Online · TLS\nHost 2\nWyłączony · Offline · Bez TLS\nCertyfikaty według terminu ważności\nCertyfikat 1\nWygasa: 1.02.2027, 00:00\nCertyfikat 2\nWygasa: 4.03.2027, 00:00",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 3
+      "counter_checks": 3,
+      "row_checks": 4
     },
     {
       "file": "netbird-pl-light.webp",
       "size": [
         664,
-        337
+        369
       ],
       "text": "NetBird\n\nDane testowe\n\n2 / 3\nPeery online\n2\nUżytkownicy\nPodsumowanie urządzeń\nUrządzenia\n3\nOnline\n2\nOffline\n1\nNieznany\n0\nSzczegóły urządzeń\nUrządzenie 1\nLinux · 0.14.0 · Ostatnio widziany: 1.01.2027, 08:00\nOnline\nUrządzenie 2\nWindows · 0.14.0 · Ostatnio widziany: 1.01.2027, 09:00\nOffline · Logowanie wygasło",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 2
+      "counter_checks": 2,
+      "row_checks": 6
     },
     {
       "file": "grafana-pl-light.webp",
       "size": [
         664,
-        416
+        432
       ],
       "text": "Grafana\n\nDane testowe\n\n12\nPanel główny\n4\nŹródła danych\n8\nWszystkie alerty\n1\nWywołane alerty\nLiczniki zasobów\nPulpity\n12\nŹródła danych\n4\nReguły alertów\n8\nStany alertów\nAktywny\n1\nWyciszony\n2\nLista alertów\nAlert 1\nRozpoczęto: 1.01.2027, 08:00:00\nAktywny\nAlert 2\nWyciszony",
       "theme": "spdpage theme-slate scheme-light light",
-      "counter_checks": 4
+      "counter_checks": 4,
+      "row_checks": 7
     }
   ],
   "routes": [
@@ -407,5 +439,5 @@
   "settings_widget": null,
   "peanut_series": false,
   "peanut_steps": [],
-  "source": "364179a921b99ea4fa2154ae4f3434187de2c760"
+  "source": "3380f5bb6c1a0da0631d7805e71f5197d9d9424e"
 }
