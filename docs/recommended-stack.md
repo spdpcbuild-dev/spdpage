@@ -41,3 +41,5 @@ In the shortcut editor, select **Widget category** and then **Widget**. **Search
 | Other | 5 | Custom API, Gotify, iFrame, MJPEG, ntfy |
 
 Total: **177 widgets**. Classification comes from the [editor catalogue](../src/spdpage/widget-categories.json). Widgets can still be placed in any dashboard section; categories only filter the picker.
+
+[Full visual catalogue](widget-catalogue.md) · [Catalogue maintenance and site publishing](widget-catalogue-maintenance.md)

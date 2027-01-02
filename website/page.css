@@ -1017,3 +1017,33 @@ footer .by a {
     scroll-behavior: auto;
   }
 }
+
+/* The product catalogue uses the same labelled field structure as the shortcut editor. */
+.catalogue-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px,2fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 18px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: var(--sp-radius);
+  background: rgb(var(--sp-solid) / 0.92);
+}
+.catalogue-form .field { min-width: 0; margin: 0; }
+.catalogue-form label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; }
+.catalogue-form input, .catalogue-form select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--sp-line));
+  border-radius: 9px;
+  background: rgb(var(--sp-tile));
+  color: rgb(var(--sp-ink));
+  font: inherit;
+}
+.catalogue-form select option { background: rgb(var(--sp-solid)); color: rgb(var(--sp-ink)); }
+.catalogue-form .button { min-height: 46px; }
+.catalogue-views .catalogue-shot { width: 100%; max-width: 664px; height: auto; border-radius: var(--sp-radius); display:block; }
+.wall .catalogue-shot { height: auto; }
+@media (max-width: 700px) { .catalogue-form { grid-template-columns: 1fr; } }

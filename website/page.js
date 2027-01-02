@@ -4,11 +4,11 @@ const all = (query, place = document) => [...place.querySelectorAll(query)];
 // --- feature screenshot variants
 // Keep one image element and load only the active variant. The HTML has an
 // Aurora default for no-JS browsers. A saved theme is applied by the page head.
-function applyFeatureTheme(theme, images = all("img[data-theme-shots]")) {
+function applyFeatureTheme(theme, images = all("img[data-theme-shots], img[data-catalogue-shots]")) {
   images.forEach((image) => {
     let shot;
     try {
-      shot = JSON.parse(image.dataset.themeShots)[theme];
+      shot = JSON.parse(image.dataset.themeShots ?? image.dataset.catalogueShots)[theme];
     } catch {
       return;
     }
@@ -60,8 +60,8 @@ if (find) {
   const items = all("li", wall).map((item, order) => ({ item, order, ...item.dataset }));
   const found = document.querySelector(".found");
   const none = document.querySelector(".none");
-  const filters = all(".filters button");
-  let group = "";
+  const category = document.getElementById("widget-category");
+  let group = category.value;
   const plain = (value) => value.normalize("NFD").replace(/\p{M}/gu, "").replace(/[łŁ]/g, "l").toLowerCase();
   // How well a word fits: the name counts most, the text of the page least.
   const worth = (entry, word) => {
@@ -69,6 +69,7 @@ if (find) {
     if (` ${entry.name}`.includes(` ${word}`)) return 6;
     if (` ${entry.about}`.includes(` ${word}`)) return 4;
     if (entry.name.includes(word)) return 3;
+    if (entry.name.replace(/[^\p{L}\p{N}]/gu, "").includes(word.replace(/[^\p{L}\p{N}]/gu, ""))) return 3;
     return word.length > 2 && ` ${entry.text}`.includes(` ${word}`) ? 1 : 0;
   };
   const show = () => {
@@ -90,11 +91,11 @@ if (find) {
   };
   const choose = (value) => {
     group = value;
-    filters.forEach((button) => button.setAttribute("aria-pressed", button.dataset.group === value));
+    category.value = value;
     show();
   };
   find.addEventListener("input", show);
-  filters.forEach((button) => button.addEventListener("click", () => choose(button.dataset.group)));
+  category.addEventListener("change", () => choose(category.value));
   document.querySelector("[data-clear]").addEventListener("click", () => {
     find.value = "";
     choose("");

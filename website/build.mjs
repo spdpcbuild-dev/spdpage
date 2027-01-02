@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { Marked } from "marked";
 
+import { documentedCatalogueGroups, loadCatalogue } from "./catalogue.mjs";
 import { filled } from "./manual.mjs";
 import { featureVariantName, featureVariants } from "./feature-shots.mjs";
 import { highlights, notesOf, released } from "./notes.mjs";
@@ -28,6 +29,12 @@ const themes = [
 ];
 const read = (path) => readFileSync(join(root, path), "utf8");
 const { version } = JSON.parse(read("package.json"));
+const sourceBranch = process.env.SPDPAGE_SITE_BRANCH || "latest";
+if (!["latest", "dev", "beta", "rc"].includes(sourceBranch)) throw new Error("Unsupported site source branch");
+const catalogue = loadCatalogue(root, version);
+const imageTag = sourceBranch === "latest" ? "latest" : sourceBranch;
+const sourceRef = encodeURIComponent(sourceBranch);
+
 // The address changes with the content, so a browser never pairs a new page with old styles.
 const stamp = (file) =>
   createHash("sha256")
@@ -104,7 +111,7 @@ const author = {
 // --- the documentation
 // Every docs/<name>.md with a Polish <name>.pl.md beside it gets a page by itself: "manual/" for spdpage.md, else its name.
 const manuals = readdirSync(join(root, "docs"))
-  .filter((name) => name.endsWith(".pl.md") && existsSync(join(root, "docs", name.replace(".pl.md", ".md"))))
+  .filter((name) => name.endsWith(".pl.md") && name !== "widget-catalogue.pl.md" && existsSync(join(root, "docs", name.replace(".pl.md", ".md"))))
   .map((name) => name.slice(0, -6))
   .sort((a, b) => (b === "spdpage") - (a === "spdpage") || a.localeCompare(b))
   .map((name) => ({ name, path: name === "spdpage" ? "manual/" : `${name}/` }));
@@ -163,7 +170,7 @@ function markdown(source, { language, from, up, prefix = "" }) {
     if (/^docs\/added-widgets\/README(\.pl)?\.md$/.test(file)) return hash ? `${home}guide/${tail}` : `${home}#widgets`;
     const manual = manuals.find(({ name }) => file === `docs/${name}.md` || file === `docs/${name}.pl.md`);
     if (manual) return `${file.endsWith(".pl.md") ? `${up}pl/` : up}${manual.path}${tail}`;
-    return `${REPO}/blob/latest/${file}${tail}`;
+    return `${REPO}/blob/${sourceRef}/${file}${tail}`;
   };
   const marked = new Marked({
     renderer: {
@@ -193,7 +200,7 @@ function markdown(source, { language, from, up, prefix = "" }) {
 
 // Everything that stands in the header. A new manual in docs/ comes here by itself.
 const sections = (t, language) => {
-  const named = manuals.map((manual) => [t.nav.manuals[manual.name] ?? manualOf(manual, language).title, manual.path]);
+  const named = manuals.filter(({name}) => !["recommended-stack","widget-catalogue-maintenance"].includes(name)).map((manual) => [t.nav.manuals[manual.name] ?? manualOf(manual, language).title, manual.path]);
   return [
     [t.nav.widgets, "#widgets"],
     [t.nav.install, "#install"],
@@ -316,7 +323,7 @@ ${
 
 const compose = `services:
   spdpage:
-    image: ghcr.io/spdpcbuild-dev/spdpage:latest
+    image: ghcr.io/spdpcbuild-dev/spdpage:${imageTag}
     container_name: spdpage
     restart: unless-stopped
     ports:
@@ -343,7 +350,7 @@ function home(language, groups) {
   const count = groups.reduce((sum, { items }) => sum + items.length, 0);
   return ({ up, home: base, t }) => `<section class="hero">
 <h1>${t.h1}</h1>
-<p class="lede">${t.lede}</p>
+<p class="lede">${t.lede.replace("SPDpage 1.0.7", `SPDpage ${version}`)}</p>
 <p class="actions"><a class="button main" href="#install">${t.install}</a><a class="button" href="#widgets">${t.see}</a></p>
 </section>
 <section class="stage" aria-label="${t.themes}">
@@ -363,35 +370,21 @@ function home(language, groups) {
 </section>
 <section id="widgets" class="finder">
 <h2>${t.widgets}</h2>
-<p class="lede">${t.widgetsLede(count)}</p>
-<form role="search" onsubmit="return false">
-<div class="field"><input type="search" id="find" placeholder="${escape(t.search)}" aria-label="${escape(t.widgets)}" autocomplete="off" spellcheck="false"></div>
-<div class="filters" role="group" aria-label="${escape(t.widgets)}"><button type="button" data-group="" aria-pressed="true">${t.all}</button>${groups
-    .map(({ name }, i) => `<button type="button" data-group="${i}" aria-pressed="false">${escape(name)}</button>`)
-    .join("")}</div>
+<p class="lede">${t.catalogueLede(count, version)}</p>
+<form role="search" class="catalogue-form" onsubmit="return false">
+<div class="field"><label for="widget-category">${t.widgetCategory}</label><select id="widget-category">
+<option value="">${t.allCategories}</option>${groups.map(({name,id})=>`<option value="${id}">${escape(name)}</option>`).join("")}</select></div>
+<div class="field"><label for="find">${t.widgetSearch}</label><input type="search" id="find" placeholder="${escape(t.search)}" autocomplete="off" spellcheck="false"></div>
+<button type="button" class="button" data-clear>${t.clear}</button>
 </form>
 <p class="found" role="status" data-one="${escape(t.count(1))}" data-many="${escape(t.count(987))}">${t.count(count)}</p>
-<ul class="wall">${groups
-    .flatMap(({ name: group, items }, i) =>
-      items.map((item) => {
-        const page_ = item.type ? read(`docs/added-widgets/${item.type}${suffix(language)}.md`) : "";
-        const words = (value) =>
-          escape(
-            plain(value)
-              .replace(/[^\p{L}\p{N}.+]+/gu, " ")
-              .trim(),
-          );
-        const prose = page_.replace(/```[\s\S]*?```/g, " ").replace(/\]\([^)]*\)/g, "] ");
-        const href = item.type ? `${base}widgets/${item.type}/` : `${base}integrations/#${item.href.split("#")[1]}`;
-        return `<li data-group="${i}" data-name="${words(`${item.name} ${alsoCalled[item.type] ?? ""}`)}" data-about="${words(item.about)}" data-text="${words([...new Set(plain(`${prose} ${group}`).split(/[^\p{L}\p{N}]+/u))].join(" "))}"><a href="${href}">${
-          item.type
-            ? `<img src="${up}img/widgets/${item.type}${suffix(language)}.webp" alt="${escape(t.shotOf(item.name))}" ${sizeOf(`docs/added-widgets/images/${item.type}${suffix(language)}.webp`)} loading="lazy">`
-            : ""
-        }<h3>${escape(item.name)}</h3><p>${escape(item.about)}</p>${item.type === undefined || item.kind === "new" ? "" : `<small>${t.kinds.extended}</small>`}</a></li>`;
-      }),
-    )
-    .join("")}</ul>
-<p class="none" hidden>${t.none} <a href="https://gethomepage.dev/widgets/">${t.noneLink}</a>. <button type="button" class="button" data-clear>${t.clear}</button></p>
+<ul class="wall">${groups.flatMap(({name:group,items,id})=>items.map(item=>{
+  const words = value => escape(plain(value).replace(/[^\p{L}\p{N}.+]+/gu, " ").trim());
+  return `<li data-group="${id}" data-name="${words(`${item.name} ${item.id} ${alsoCalled[item.type] ?? ""}`)}" data-about="${words(item.about)}" data-text="${words(group)}"><a href="${base}widgets/${item.id}/">${catalogueImage(item,"standard",language,up,t)}
+  <h3>${escape(item.name)}</h3><p>${escape(item.about)}</p><small>${escape(group)}${item.views.extended ? ` · ${t.kinds.extended}` : ""}</small></a></li>`;
+})).join("")}</ul>
+<p class="none" hidden>${t.noCatalogueResults}</p>
+<p class="edit"><a href="${REPO}/blob/${sourceRef}/docs/widget-catalogue${suffix(language)}.md">${t.completeCatalogue}</a> · <a href="${base}recommended-stack/">${t.recommendedStack}</a></p>
 </section>
 ${t.show
   .map(
@@ -409,30 +402,39 @@ ${latest(language, base, t)}<section class="more"><h2>${t.moreH}</h2><dl>${t.mor
 <li><h3>${t.step2}</h3>${copyable(t, "docker compose up -d")}</li>
 <li><h3>${t.step3}</h3><p><code>http://<b data-address>192.168.1.10</b>:<b data-port>2233</b></code> ${t.step3b}</p></li>
 </ol>
-<div class="from"><h3>${t.fromH}</h3><p>${t.from}</p>${copyable(t, "image: ghcr.io/spdpcbuild-dev/spdpage:latest")}<p><a href="${REPO}/blob/latest/README${suffix(language)}.md#${language === "pl" ? "instalacja" : "install"}">${t.full}</a></p><p><a href="${base}homepage/">${t.compareLink}</a></p></div>
+<div class="from"><h3>${t.fromH}</h3><p>${t.from}</p>${copyable(t, `image: ghcr.io/spdpcbuild-dev/spdpage:${imageTag}`)}<p><a href="${REPO}/blob/${sourceRef}/README${suffix(language)}.md#${language === "pl" ? "instalacja" : "install"}">${t.full}</a></p><p><a href="${base}homepage/">${t.compareLink}</a></p></div>
 </section>
 <section class="faq"><h2>${t.faqH}</h2>${t.faq
     .map(([q, a]) => `<div><h3>${q}</h3><p>${a.replace("{compare}", `${base}homepage/`)}</p></div>`)
     .join("")}</section>`;
 }
 
+function catalogueImage(item, view, language, up, t) {
+  const variants = item.views[view][language];
+  const data = Object.fromEntries(themes.map(([id])=>{
+    const {mode} = JSON.parse(read(`public/spdpage/themes/${id}/theme.json`));
+    const selected = variants[mode];
+    return [id,{src:`${up}img/catalogue/${selected.file}`,width:selected.width,height:selected.height,alt:t.shotOf(item.name)}];
+  }));
+  const initial = data[themes[0][0]];
+  return `<img class="catalogue-shot" src="${escape(initial.src)}" alt="${escape(initial.alt)}" width="${initial.width}" height="${initial.height}" data-catalogue-shots="${escape(JSON.stringify(data))}" loading="lazy">`;
+}
+
 function widgetPage(language, group, item) {
   const file = `docs/added-widgets/${item.type}${suffix(language)}.md`;
-  // The first lines are the choice of the language and the title, which this page has already.
-  const source = read(file).replace(/^[\s\S]*?\n# [^\n]+\n/, "");
-  return ({ up, home: base, t }) => `<article class="doc">
+  const exists = existsSync(join(root,file));
+  const source = exists ? read(file).replace(/^[\s\S]*?\n# [^\n]+\n/, "").replace(/^!\[[^\n]*\]\([^\n]*\)\s*$/m, "") : "";
+  return ({up, home:base,t}) => `<article class="doc">
 <p class="crumb"><a href="${base}#widgets">${t.back}</a></p>
-<h1>${escape(item.name)}</h1>
-${markdown(source, { language, from: "docs/added-widgets", up })}
-<p class="edit"><a href="${REPO}/blob/latest/${file}">${t.edit}</a></p>
-</article>
-<aside class="near"><h2>${t.group}: ${escape(group.name)}</h2><ul>${group.items
-    .map((other) =>
-      other === item
-        ? `<li aria-current="page">${escape(other.name)}</li>`
-        : `<li><a href="../${other.type}/">${escape(other.name)}</a></li>`,
-    )
-    .join("")}</ul></aside>`;
+<h1>${escape(item.name)}</h1><p class="lede">${escape(item.about)}</p>
+<p class="muted">${t.fixtureCaption(version)}</p>
+<div class="catalogue-views">
+<h2>${t.standardView}</h2>${catalogueImage(item,"standard",language,up,t)}
+${item.views.extended ? `<h2>${t.extendedView}</h2>${catalogueImage(item,"extended",language,up,t)}` : ""}
+</div>
+${exists ? markdown(source,{language,from:"docs/added-widgets",up}) : `<p><a href="https://gethomepage.dev/widgets/services/${escape(item.page)}/">${t.widgetSetupLink}</a></p><p><a href="${base}guide/">${t.guideTitle}</a></p>`}
+<p class="edit"><a href="${REPO}/blob/${sourceRef}/${exists ? file : `docs/widget-catalogue${suffix(language)}.md`}">${t.edit}</a></p></article>
+<aside class="near"><h2>${t.group}: ${escape(group.name)}</h2><ul>${group.items.map(other=>other===item ? `<li aria-current="page">${escape(other.name)}</li>` : `<li><a href="../${other.id}/">${escape(other.name)}</a></li>`).join("")}</ul></aside>`;
 }
 
 // For those who look for Homepage with an editor.
@@ -449,7 +451,7 @@ ${featureImage(up, t.show[0].img, t.show[0].alt, 'class="tile-shot" ')}
       )
       .join("")}</tbody></table></div>
 <h2>${c.moveH}</h2><ol>${c.move.map((step) => `<li>${step}</li>`).join("")}</ol>
-${copyable(t, "image: ghcr.io/spdpcbuild-dev/spdpage:latest")}
+${copyable(t, `image: ghcr.io/spdpcbuild-dev/spdpage:${imageTag}`)}
 <h2>${c.backH}</h2><p>${c.back.replace("{guide}", `${base}guide/`)}</p>
 <h2>${c.stayH}</h2><p>${c.stay}</p>
 <p class="edit">${c.foot.replace("{homepage}", homepage)}</p>
@@ -484,7 +486,7 @@ const docPage =
     return `<article class="doc"><h1>${escape(title)}</h1>
 ${parts.length > 5 ? contents(parts, t) : ""}
 ${markdown(source, { language, from: posix.dirname(file), up })}
-<p class="edit"><a href="${REPO}/blob/latest/${file}">${t.edit}</a></p></article>
+<p class="edit"><a href="${REPO}/blob/${sourceRef}/${file}">${t.edit}</a></p></article>
 ${beside(language, base, t, path)}`;
   };
 
@@ -513,6 +515,7 @@ ${beside(language, base, t, "news/")}`;
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "img/shots"), { recursive: true });
 cpSync(join(root, "docs/added-widgets/images"), join(out, "img/widgets"), { recursive: true });
+cpSync(join(root, "docs/widget-catalogue-images"), join(out, "img/catalogue"), { recursive: true, filter: path => !path.endsWith("manifest.json") });
 cpSync(join(root, "public/spdpage/wallpapers"), join(out, "img/wallpapers"), { recursive: true });
 cpSync(join(root, "public/spdpage/logo.svg"), join(out, "img/logo.svg"));
 for (const card of ["card.jpg", "card.pl.jpg"]) cpSync(join(here, card), join(out, "img", card));
@@ -540,7 +543,7 @@ const colours = themes
 writeFileSync(join(out, "page.css"), colours + readFileSync(join(here, "page.css"), "utf8"));
 writeFileSync(join(out, ".nojekyll"), "");
 
-const paths = new Map([["", ["website/text.mjs", "docs/added-widgets/README.md", "docs/releases", "package.json"]]]);
+const paths = new Map([["", ["website/text.mjs", "docs/widget-catalogue.json", "docs/releases", "package.json"]]]);
 const article = (language, title, about, path, files) => ({
   "@context": "https://schema.org",
   "@type": "TechArticle",
@@ -555,7 +558,7 @@ const article = (language, title, about, path, files) => ({
 });
 for (const language of ["en", "pl"]) {
   const t = text[language];
-  const groups = listOf(language);
+  const groups = documentedCatalogueGroups(root, catalogue, language);
   const count = groups.reduce((sum, { items }) => sum + items.length, 0);
   page({
     language,
@@ -588,7 +591,7 @@ for (const language of ["en", "pl"]) {
             license: "https://www.gnu.org/licenses/gpl-3.0.html",
             isAccessibleForFree: true,
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-            downloadUrl: `${REPO}/releases/latest`,
+            downloadUrl: sourceBranch === "latest" ? `${REPO}/releases/latest` : `${REPO}/tree/${sourceRef}`,
             releaseNotes: `${SITE}${language === "pl" ? "pl/" : ""}news/`,
             softwareHelp: `${SITE}${language === "pl" ? "pl/" : ""}manual/`,
             screenshot: themes.map(([id]) => `${SITE}img/shots/desktop-${id}${language === "pl" ? "-pl" : ""}.webp`),
@@ -607,7 +610,7 @@ for (const language of ["en", "pl"]) {
     path: "homepage/",
     title: t.compare.title,
     about: t.compare.about,
-    body: comparePage(count),
+    body: comparePage(listOf(language).reduce((sum,{items}) => sum + items.length, 0)),
     kind: "article",
     trail: [[t.compare.h1, "homepage/"]],
     data: [article(language, t.compare.h1, t.compare.about, "homepage/", compared)],
@@ -615,7 +618,7 @@ for (const language of ["en", "pl"]) {
   for (const group of groups) {
     for (const item of group.items.filter(({ type }) => type)) {
       const path = `widgets/${item.type}/`;
-      const files = [`docs/added-widgets/${item.type}${suffix(language)}.md`];
+      const files = ["docs/widget-catalogue.json", `docs/added-widgets/${item.type}${suffix(language)}.md`].filter(file => existsSync(join(root,file)));
       if (language === "en") paths.set(path, files);
       const about = t.widgetAbout(item.name, item.about);
       page({
@@ -629,7 +632,7 @@ for (const language of ["en", "pl"]) {
         data: [
           {
             ...article(language, t.widgetTitle(item.name).split(" | ")[0], about, path, files),
-            image: `${SITE}img/widgets/${item.type}${suffix(language)}.webp`,
+            image: `${SITE}img/catalogue/${item.views.standard[language].dark.file}`,
           },
         ],
       });
@@ -717,5 +720,5 @@ writeFileSync(
 );
 if (!existsSync(join(out, "index.html"))) throw new Error("nothing was built");
 console.log(
-  `SPDpage ${version}: ${paths.size * 2} pages, ${readdirSync(join(out, "img/widgets")).length} pictures of widgets`,
+  `SPDpage ${version}: ${paths.size * 2} pages, ${readdirSync(join(out, "img/catalogue")).length} catalogue pictures`,
 );

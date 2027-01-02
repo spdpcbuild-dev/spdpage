@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs && node --test tests/theme-shots.test.mjs && node tests/theme-shots-ci.mjs",
-    "test": "node --test tests/theme-shots.test.mjs"
+    "build": "node build.mjs && node --test tests/*.test.mjs && node tests/theme-shots-ci.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "marked": "18.4.4"

@@ -41,3 +41,5 @@ W edytorze skrótu wybierz **Kategoria Widgetu**, a następnie **Widget**. Pole 
 | Inne | 5 | Custom API, Gotify, iFrame, MJPEG, ntfy |
 
 Łącznie: **177 widgetów**. Klasyfikacja pochodzi z [katalogu edytora](../src/spdpage/widget-categories.json). Widget może działać również w innej sekcji dashboardu; kategoria jest tylko filtrem wyboru.
+
+[Pełny katalog ze zrzutami](widget-catalogue.pl.md) · [Utrzymanie katalogu i publikacja witryny](widget-catalogue-maintenance.pl.md)

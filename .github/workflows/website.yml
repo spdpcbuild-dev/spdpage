@@ -5,7 +5,7 @@ name: Project page
 on:
   workflow_dispatch:
   push:
-    branches: [latest]
+    branches: [latest, dev, beta, rc]
     paths:
       - docs/**
       - website/**
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   page:
-    if: github.repository == 'spdpcbuild-dev/spdpage' && github.ref == 'refs/heads/latest'
+    if: github.repository == 'spdpcbuild-dev/spdpage' && github.ref_name == (vars.SPDPAGE_SITE_BRANCH || 'latest')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -42,9 +42,24 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: 24
+      - run: python3 website/catalogue-generate.py --check
       - run: npm ci && npm run build
         working-directory: website
+        env:
+          SPDPAGE_SITE_BRANCH: ${{ github.ref_name }}
+      - name: Verify the full catalogue in both languages and viewports
+        run: |
+          set -euo pipefail
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          python3 -m venv "$temp/venv"
+          "$temp/venv/bin/pip" install playwright
+          if ! command -v google-chrome && ! command -v chromium; then
+            "$temp/venv/bin/python" -m playwright install --with-deps chromium
+          fi
+          "$temp/venv/bin/python" website/tests/catalogue-browser.py website/dist --version "$(node -p 'require("./package.json").version')"
       - name: Include verified RC announcement without RC application code
+        if: github.ref_name == 'latest'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/release-policy.py pages --directory website/dist
@@ -52,6 +67,14 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: website/dist
+      - name: Verify the selected source branch has not advanced
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFIGURED_SOURCE: ${{ vars.SPDPAGE_SITE_BRANCH || 'latest' }}
+        run: |
+          set -euo pipefail
+          test "$CONFIGURED_SOURCE" = "$GITHUB_REF_NAME"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$GITHUB_REF_NAME" --jq .commit.sha)" = "$GITHUB_SHA"
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Tell the search engines about the pages
